@@ -70,15 +70,23 @@ def survey(world: World, origin, forward, width: int, depth: int,
         rows = ([], [], [], [])
         for r in range(-half, width - half):
             x, _, z = local_to_world(origin, forward, r, 0, f)
-            column = [(y, world.block(x, y, z)) for y in range(y_hi, y_lo - 1, -1)]
-            solid = [(y, b) for y, b in column if base(b) not in AIR]
-            terrain = [(y, b) for y, b in solid
-                       if not is_plant(b) and base(b) not in FLUIDS]
-            gy, gb = terrain[0] if terrain else (y_lo, "air")
+            top_y, gy, gb, wet = None, y_lo, "air", 0
+            for y in range(y_hi, y_lo - 1, -1):  # from the sky down, stopping at the ground
+                b = world.block(x, y, z)
+                name = base(b)
+                if name in AIR:
+                    continue
+                if top_y is None:
+                    top_y = y
+                if name == "water":
+                    wet += 1
+                if not is_plant(b) and name not in FLUIDS:
+                    gy, gb = y, b
+                    break
             rows[0].append(gy)
             rows[1].append(gb)
-            rows[2].append(sum(1 for y, b in solid if y > gy and base(b) == "water"))
-            rows[3].append(solid[0][0] if solid else y_lo)
+            rows[2].append(wet)
+            rows[3].append(top_y if top_y is not None else y_lo)
         for grid, row in zip((ground, ground_block, water, top), rows, strict=True):
             grid.append(row)
     return {
