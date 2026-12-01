@@ -54,6 +54,7 @@ brief or technique.
 - **Running:** `python3 -m builds.<name>.<name> out/<name>.json > out/<name>.txt`,
   then `python3 -m bridge run out/<name>.txt`. Only plain `fill` and
   `setblock` commands with whole-number positions are accepted.
+- **Status:** `bridge build`, `spec` and `run` show a beacon and boss bar while they work and remove them afterwards. The beacon only uses empty cells, so it leaves nothing behind.
 - **Saving:** when a build is finished, `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2`
   saves the box as `builds/<name>.nbt`, a vanilla structure file;
   `python3 -m bridge place <name> X Y Z` puts it back.

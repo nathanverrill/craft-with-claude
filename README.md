@@ -86,6 +86,10 @@ Consoles can't type in a server address. [MCXboxBroadcast](https://github.com/MC
 
 The friend account is whichever one signs in with the code; nothing about it is stored in this repo. To switch accounts, delete `server/plugins/Geyser-Spigot/extensions/mcxboxbroadcast/cache.json` and restart to get a new code.
 
+## Watching a build
+
+The moment a request starts, a beacon on an iron base appears at the build's site, just outside it on your side, and a boss bar at the top of the screen reads "Claude: <what you asked>". When several agents work, each gets its own bar ("scar: shaping the land"). The beam is yellow while working, green when done and red if something failed; then the beacon and bars disappear and only the build is left. `python3 -m bridge demo` shows it with a throwaway tower.
+
 ## Designed builds
 
 For more than a simple shape, name who should design and build it:
@@ -102,7 +106,7 @@ Claude surveys the ground in front of you, hands the job to the people you named
 | `scar` | Minecraft builder in Scar's style: land, cliffs, water and trees. |
 | `world-check` | Holds every build to this world's rules in `WORLD_CONFIG.md`. |
 
-The architect and the look designer know nothing about Minecraft; the builders know nothing about this world; `world-check` knows only the world. Builders write each build as a small seeded Python generator in `builds/<name>/`. `builds/` is gitignored: the repo holds the tools, not the builds. A finished build is saved with `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2` as a vanilla structure file, `builds/<name>.nbt`, and `python3 -m bridge place <name> X Y Z` puts it back. No plugin or mod is needed, and it leaves ordinary blocks.
+The architect and the look designer know nothing about Minecraft; the builders know nothing about this world; `world-check` knows only the world. For small things, like a single vehicle, a builder writes a short box spec (`python3 -m bridge spec file.json --at X Y Z`). For a whole building or landscape, builders write each build as a small seeded Python generator in `builds/<name>/`. `builds/` is gitignored: the repo holds the tools, not the builds. A finished build is saved with `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2` as a vanilla structure file, `builds/<name>.nbt`, and `python3 -m bridge place <name> X Y Z` puts it back. No plugin or mod is needed, and it leaves ordinary blocks.
 
 These agents are studies of each person's published work and methods. They are not affiliated with or endorsed by the people they are named after.
 
@@ -125,6 +129,11 @@ Only world files are deployed, so anything you build with ends up as ordinary bl
 python3 -m bridge builds                              # list parametric builds
 python3 -m bridge build eiffel height=120 --distance 20
 python3 -m bridge pose                                # where am I?
+python3 -m bridge spec house.json --distance 10       # build a list of boxes, with a status beacon
+python3 -m bridge demo                                # watch the status beacon and boss bar work
+python3 -m bridge spec car.json --at 90 80 60 --facing north  # same, at an exact spot
+python3 -m bridge status start "Build a castle"       # bar naming the request (beacon goes to the build's site); then:
+python3 -m bridge status agent scar "shaping the land"  # one bar per agent; `status done` ends it
 python3 -m bridge survey --distance 10 --name site    # read the terrain ahead into out/
 python3 -m bridge run out/build.txt                   # run a generated build
 python3 -m bridge run out/build.txt --pace 60         # same, rising layer by layer over a minute
@@ -139,11 +148,12 @@ python3 -m pytest                                     # run the tests (needs: pi
 
 ## Layout
 
-About 900 lines of Python and shell, standard library only.
+About 1,500 lines of Python and shell in `bridge/` and `scripts/`, standard library only.
 
 - `docker-compose.yml`: the server. Its data lives in `server/` (gitignored).
 - `patches/geyser.json`: the Geyser settings Bedrock needs when running in Docker.
-- `bridge/`: RCON client, geometry, parametric builds, and the terrain survey (it reads the world's region files).
+- `bridge/`: RCON client, geometry, parametric builds, the terrain survey (it reads the world's region files), the build status beacon and bars, and structure export/place.
+- `tests/`: pure-Python tests, no server needed.
 - `generators/`: `example.py`, the template for a build's generator.
 - `builds/`: your own builds, generators and saved `.nbt` files (gitignored).
 - `WORLD_CONFIG.md`: this world's rules, applied to every designed build.
