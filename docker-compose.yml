@@ -1,0 +1,33 @@
+# Local Paper server with Geyser + Floodgate so Bedrock clients can join.
+# Everything downloaded is pinned to an exact version. To update, change the
+# image digest, PAPER_BUILD and the plugin build numbers together, then test.
+services:
+  mc:
+    image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
+    environment:
+      EULA: "TRUE"
+      TYPE: PAPER
+      VERSION: "26.3" # keep in sync with the Apex server
+      PAPER_BUILD: "273"
+      MEMORY: 4G
+      USE_AIKAR_FLAGS: "true"
+      MODE: creative
+      SIMULATION_DISTANCE: 6
+      ENABLE_RCON: "true"
+      RCON_PASSWORD: ${RCON_PASSWORD:?set RCON_PASSWORD in .env}
+      # Bedrock clients are told to connect to this address (see patches/geyser.json).
+      CFG_BEDROCK_ADDRESS: ${BEDROCK_ADDRESS:?set BEDROCK_ADDRESS in .env}
+      PATCH_DEFINITIONS: /patches
+      PLUGINS: |
+        https://download.geysermc.org/v2/projects/geyser/versions/2.12.1/builds/1317/downloads/spigot
+        https://download.geysermc.org/v2/projects/floodgate/versions/2.2.5/builds/141/downloads/spigot
+    ports:
+      - "${JAVA_PORT:-25565}:25565" # Java Edition
+      - "${BEDROCK_PORT:-19132}:19132/udp" # Bedrock Edition (Geyser)
+      - "${BEDROCK_PORT:-19132}:19132/tcp" # Bedrock signaling
+      - "19133:19133/udp" # Bedrock NetherNet (WebRTC)
+      - "127.0.0.1:${RCON_PORT:-25575}:25575" # RCON, local only
+    volumes:
+      - ./server:/data
+      - ./patches:/patches:ro
+    restart: unless-stopped

@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m bridge:*)",
+      "Bash(scripts/backup.sh)",
+      "Bash(docker compose ps:*)",
+      "Bash(docker compose logs:*)"
+    ],
+    "ask": [
+      "Bash(scripts/deploy.sh:*)"
+    ]
+  }
+}

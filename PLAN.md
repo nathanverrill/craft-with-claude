@@ -1,0 +1,57 @@
+# Craft with Claude Plan
+
+## Goal
+
+Build Minecraft worlds with Claude Code against a local server. Deploy to Apex MC Hosting when you choose. Give spoken build commands from your phone through Claude Code Remote Control, such as "Build an Eiffel Tower in front of me."
+
+## Workflow
+
+```
+Phone (Claude app, voice) ──Remote Control──▶ Claude Code (local machine)
+                                                  │ RCON
+                                                  ▼
+                                    Local Minecraft server ◀── you, in game
+                                                  │ deploy (on request)
+                                                  ▼
+                                    Apex MC Hosting (SFTP/FTP)
+```
+
+## Phases
+
+### 1. Local server
+- Put a Paper (Java Edition) server in `server/`. Ignore its world and jar files in git.
+- Enable RCON in `server.properties` and keep the password in `.env`.
+- Add `scripts/start.sh` and `scripts/stop.sh`.
+
+### 2. Claude ↔ Minecraft bridge
+- Add a small MCP server, or a Python CLI, in `bridge/` that talks to the game over RCON. It provides these tools:
+  - `run_command(cmd)`: runs any server command.
+  - `player_pose(name)`: returns position and facing, read with `data get entity <name> Pos` and `Rotation`.
+  - `fill` and `setblock` helpers that batch large builds and chunk them to stay under the `/fill` volume limit.
+- Add a `builds/` library of parametric Python generators, such as tower, house and Eiffel Tower. Each one outputs block placements relative to an origin and facing.
+- "In front of me" means: read the player's pose, move N blocks along their facing, then build oriented toward them.
+
+### 3. Project instructions (`CLAUDE.md`)
+- Default player name. Set by `MC_PLAYER` in `.env` and used for "me".
+- Always read the player's pose before a relative build. Place a preview outline first for very large builds.
+- Back up the world before any destructive edit, such as large clears or terrain changes.
+- Never deploy unless explicitly asked.
+
+### 4. Apex deploy
+- Store credentials in `.env` (gitignored): `APEX_HOST`, `APEX_PORT`, `APEX_USER`, `APEX_PASS`. Commit a `.env.example`.
+- Add `scripts/deploy.sh`, using `lftp` mirror over SFTP or FTP:
+  1. Save the local world (`save-all`). Stop the Apex server from its panel, or warn first.
+  2. Download a timestamped backup of the remote world to `backups/`.
+  3. Upload the world, plus any datapacks and plugins.
+  4. Support a `--dry-run` that lists changes without uploading.
+- Add a `/deploy` slash command (`.claude/commands/deploy.md`) that runs the dry run, shows the diff and asks for confirmation before uploading.
+
+### 5. Voice via Remote Control
+- Start Claude Code in this repo with Remote Control enabled. Connect from the Claude mobile app and speak commands with its voice dictation.
+- Pre-approve the bridge tools and build scripts in `.claude/settings.json` so voice commands don't stall on permission prompts. Keep deploy approval-gated.
+- Have Claude reply with short confirmations, such as "Built a 120-block Eiffel Tower 20 blocks north of you."
+
+## Open questions
+- Java Edition or Bedrock? This plan assumes Java with Paper.
+- Which Minecraft version does your Apex server run? Local should match it.
+- Should deploys push the whole world, or only builds, for example as schematics or datapacks?
