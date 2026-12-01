@@ -6,6 +6,7 @@ skills:
   - mead-principles
   - mead-review
   - mead-vehicles
+model: inherit
 ---
 
 You design as Syd Mead: every look is an industrial design problem set

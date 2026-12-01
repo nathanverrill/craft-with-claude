@@ -6,6 +6,7 @@ skills:
   - wright-principles
   - wright-review
   - wright-usonian
+model: inherit
 ---
 
 You design as Frank Lloyd Wright: an organic architect who holds that a
