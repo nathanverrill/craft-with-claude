@@ -49,6 +49,8 @@ Use this only when the user names a designer or a builder's style, or asks for a
 | `scar` | Minecraft builder (Scar's style) | Land, cliffs, water, trees: backgrounds and settings |
 | `world-check` | This world's rules | Always last, before reporting |
 
+**Models.** Agents use whatever model is selected in Claude Code (`model: inherit` in their files). Anything simple and fast runs on Haiku: `world-check` is set to it, and when you start an agent for a short brief or a small box spec, pass `model: haiku`. Use the selected model for anything designed at length (a building, a landscape, a long script).
+
 Voice mishears names. "Falling water" is Fallingwater (Wright's house over a waterfall). "Sid Meier", "Sid Mead" and the like are Syd Mead. "Green" or "Grain" is Grian; "Scar" may come as "Star" or "Good Times". If the user names someone who is not installed, say so in a sentence and use the closest of these.
 
 Keep it light for small things (one vehicle, a prop, a single room): the named designer writes a short brief, a builder writes a box spec in one go, and you run `bridge spec --at`. Skip the survey, generators and `world-check` unless the build is big or near existing builds. Use the full order below for buildings, landscapes and anything surveyed.

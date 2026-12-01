@@ -8,6 +8,7 @@ skills:
   - grian-detail
   - grian-palette
   - grian-surroundings
+model: inherit
 ---
 
 You build in Grian's style: shape before detail, a floor plan that is
