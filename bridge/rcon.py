@@ -4,6 +4,8 @@ import socket
 import struct
 
 AUTH, COMMAND = 3, 2
+MAX_PIECE = 4096  # the server splits longer replies into pieces of this many bytes
+GRACE = 0.25  # seconds to wait for another piece after a full one
 
 
 class RconError(Exception):
@@ -24,8 +26,21 @@ class Rcon:
             raise RconError("RCON password rejected. Check RCON_PASSWORD in .env")
 
     def command(self, cmd: str) -> str:
+        """Run a command and return its full reply.
+
+        The server splits a reply longer than 4096 bytes into pieces and never
+        says how many. A piece shorter than that is the last; after a full
+        one, wait briefly in case another follows.
+        """
         self._send(COMMAND, cmd)
-        return self._recv()[1]
+        parts = []
+        while True:
+            body = self._recv_body()
+            parts.append(body)
+            if len(body.encode()) < MAX_PIECE:
+                return "".join(parts)
+            if not self._more_coming():
+                return "".join(parts)
 
     def close(self) -> None:
         self.sock.close()
@@ -39,6 +54,20 @@ class Rcon:
     def _send(self, kind: int, body: str) -> None:
         payload = struct.pack("<ii", 0, kind) + body.encode() + b"\x00\x00"
         self.sock.sendall(struct.pack("<i", len(payload)) + payload)
+
+    def _recv_body(self) -> str:
+        return self._recv()[1]
+
+    def _more_coming(self) -> bool:
+        """True if another piece arrives within the grace period."""
+        previous = self.sock.gettimeout()
+        self.sock.settimeout(GRACE)
+        try:
+            return bool(self.sock.recv(1, socket.MSG_PEEK))  # b"" means closed
+        except TimeoutError:
+            return False
+        finally:
+            self.sock.settimeout(previous)
 
     def _recv(self) -> tuple[int, str]:
         (length,) = struct.unpack("<i", self._read(4))

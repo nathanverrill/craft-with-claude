@@ -58,3 +58,13 @@ def test_builds_start_at_player_edge(name):
     assert boxes
     assert min(min(b.f1, b.f2) for b in boxes) >= -1  # never behind the player
     assert fill_commands(boxes, (0, 64, 0), (0, 1))
+
+
+def test_by_layer_splits_fills_bottom_up_and_keeps_the_rest():
+    from bridge.geometry import by_layer
+
+    assert by_layer(["fill 0 66 0 3 64 4 stone replace air", "setblock 1 70 1 glass",
+                     "fill 0 64 0 3 66 4 stone hollow"]) == [
+        "fill 0 64 0 3 64 4 stone replace air", "fill 0 65 0 3 65 4 stone replace air",
+        "fill 0 66 0 3 66 4 stone replace air", "setblock 1 70 1 glass",
+        "fill 0 64 0 3 66 4 stone hollow"]

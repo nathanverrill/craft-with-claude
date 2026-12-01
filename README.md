@@ -44,7 +44,7 @@ What this assumes:
 
 - You have [Claude Code](https://claude.com/claude-code) installed and signed in. It is what does the building.
 - You have [Docker](https://www.docker.com/products/docker-desktop/) installed and running. The Minecraft server runs inside it.
-- You have Python 3.10 or newer. Deploying also needs `lftp` (`brew install lftp`).
+- You have Python 3.10 or newer. Deploying also needs `lftp` (`brew install lftp`) and an Apex plan that offers SFTP or FTPS.
 - You own Minecraft (Java or Bedrock) to join the world.
 
 **This has only been tested on a Mac** (Apple silicon, Docker Desktop). It should work on Linux and Windows, but nobody has tried.
@@ -86,6 +86,26 @@ Consoles can't type in a server address. [MCXboxBroadcast](https://github.com/MC
 
 The friend account is whichever one signs in with the code; nothing about it is stored in this repo. To switch accounts, delete `server/plugins/Geyser-Spigot/extensions/mcxboxbroadcast/cache.json` and restart to get a new code.
 
+## Designed builds
+
+For more than a simple shape, name who should design and build it:
+
+> "Make Fallingwater 10 blocks in front of me in Grian's build style, with a background designed by Syd Mead."
+
+Claude surveys the ground in front of you, hands the job to the people you named, and builds what they come up with. Five agents are included, each with its own skills in `.claude/skills/`:
+
+| Agent | Role |
+| --- | --- |
+| `wright` | Architect in the manner of Frank Lloyd Wright. Writes the design brief and reviews the result. |
+| `mead` | Look designer in the manner of Syd Mead. Writes the look brief for a place or its background. |
+| `grian` | Minecraft builder in Grian's style: buildings and their surroundings. |
+| `scar` | Minecraft builder in Scar's style: land, cliffs, water and trees. |
+| `world-check` | Holds every build to this world's rules in `WORLD_CONFIG.md`. |
+
+The architect and the look designer know nothing about Minecraft; the builders know nothing about this world; `world-check` knows only the world. Builders write each build as a small seeded Python generator in `builds/<name>/`. `builds/` is gitignored: the repo holds the tools, not the builds. A finished build is saved with `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2` as a vanilla structure file, `builds/<name>.nbt`, and `python3 -m bridge place <name> X Y Z` puts it back. No plugin or mod is needed, and it leaves ordinary blocks.
+
+These agents are studies of each person's published work and methods. They are not affiliated with or endorsed by the people they are named after.
+
 ## Dev and production
 
 ```mermaid
@@ -105,22 +125,30 @@ Only world files are deployed, so anything you build with ends up as ordinary bl
 python3 -m bridge builds                              # list parametric builds
 python3 -m bridge build eiffel height=120 --distance 20
 python3 -m bridge pose                                # where am I?
+python3 -m bridge survey --distance 10 --name site    # read the terrain ahead into out/
+python3 -m bridge run out/build.txt                   # run a generated build
+python3 -m bridge run out/build.txt --pace 60         # same, rising layer by layer over a minute
+python3 -m bridge export house 0 60 0 30 90 30        # save a box as builds/house.nbt
+python3 -m bridge place house 100 64 100              # place it again
 python3 -m bridge cmd "time set day"                  # any server command
 scripts/backup.sh                                     # archive the world to backups/
 scripts/deploy.sh --dry-run                           # preview an Apex deploy
 docker compose down                                   # stop the server
-python3 -m pytest                                     # run the tests
+python3 -m pytest                                     # run the tests (needs: pip install pytest)
 ```
 
 ## Layout
 
-About 430 lines of Python and shell, standard library only.
+About 900 lines of Python and shell, standard library only.
 
 - `docker-compose.yml`: the server. Its data lives in `server/` (gitignored).
 - `patches/geyser.json`: the Geyser settings Bedrock needs when running in Docker.
-- `bridge/`: RCON client, geometry and build generators.
+- `bridge/`: RCON client, geometry, parametric builds, and the terrain survey (it reads the world's region files).
+- `generators/`: `example.py`, the template for a build's generator.
+- `builds/`: your own builds, generators and saved `.nbt` files (gitignored).
+- `WORLD_CONFIG.md`: this world's rules, applied to every designed build.
 - `scripts/`: world backup and Apex deploy.
-- `CLAUDE.md`, `.claude/`: instructions, permissions and the `/deploy` command for Claude Code.
+- `CLAUDE.md`, `.claude/`: instructions, permissions, the `/deploy` command, and the designer and builder agents with their skills.
 
 ## Security
 
@@ -128,7 +156,8 @@ About 430 lines of Python and shell, standard library only.
 - **RCON is the admin door, and it only opens on your own computer.** It is bound to `127.0.0.1` and protected by `RCON_PASSWORD`. Never forward that port.
 - **The game ports are open to your local network only.** Nothing is reachable from the internet unless you forward ports on your router. Don't, unless you mean to host publicly.
 - **Accounts are checked.** Java players are verified by Mojang and Bedrock players by Xbox Live.
-- **No third-party Python packages.** The bridge only accepts numbers, block ids and player names as input, so nothing else can be slipped into a server command.
+- **No third-party Python packages.** The bridge only accepts numbers, block ids and player names as input, and a generated build may contain only plain `fill` and `setblock` commands, so nothing else can be slipped into a server command.
+- **Deploys are encrypted only.** `scripts/deploy.sh` accepts `APEX_PROTO=sftp` or `ftps` and refuses plain `ftp`. It reads only the `APEX_*` lines of `.env` and never runs the file as shell.
 - **Deploys are never automatic.** Claude Code must ask before running the deploy script.
 - **Downloads are pinned.** The server image, the Paper build and the Geyser/Floodgate plugins are fixed to exact versions in `docker-compose.yml`, so a start never pulls in something new on its own. Update them deliberately, together.
 
