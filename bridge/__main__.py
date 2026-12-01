@@ -60,6 +60,23 @@ def load_env(path: Path = Path(".env")) -> None:
             os.environ.setdefault(key.strip(), value.strip())
 
 
+DIRTY = Path("out/.world-changed")  # touched when the bridge changes the world
+
+
+def mark_changed() -> None:
+    DIRTY.parent.mkdir(exist_ok=True)
+    DIRTY.touch()
+
+
+def flush_if_changed(rcon: Rcon, force: bool = False) -> None:
+    """`save-all flush` so the region files are current, but only if the bridge
+    changed the world since the last flush: every flush prints a message to
+    operators in chat. Edits made by hand in the game are not seen: pass --flush."""
+    if force or DIRTY.exists() or not any(DIRTY.parent.glob("*.json")):
+        rcon.command("save-all flush")
+        DIRTY.unlink(missing_ok=True)
+
+
 def connect() -> Rcon:
     return Rcon(
         os.environ.get("RCON_HOST", "127.0.0.1"),
@@ -122,6 +139,7 @@ def send(rcon: Rcon, cmds: list[str], pace: float,
     if status:
         status.begin(len(cmds))
     problems = set()
+    mark_changed()
     for n, cmd in enumerate(cmds, 1):
         reply = rcon.command(cmd)
         if not reply.startswith(OK_REPLIES):
@@ -183,7 +201,7 @@ def cmd_survey(rcon: Rcon, args) -> None:
     pos, yaw = player_pose(rcon, player)
     facing, forward = facing_from_yaw(yaw)
     origin = origin_in_front(pos, forward, args.distance)
-    rcon.command("save-all flush")  # the survey reads the save on disk
+    flush_if_changed(rcon, args.flush)  # the survey reads the save on disk
     world = World(os.environ.get("WORLD_REGION_DIR", REGION_DIR))
     site = survey(world, origin, forward, args.width, args.depth)
     site.update(player=player, facing=facing, distance=args.distance)
@@ -199,7 +217,7 @@ def cmd_survey(rcon: Rcon, args) -> None:
 
 def cmd_export(rcon: Rcon, args) -> None:
     """Save a box of the world to builds/<name>.nbt."""
-    rcon.command("save-all flush")  # export reads the save on disk
+    flush_if_changed(rcon, args.flush)  # export reads the save on disk
     world = World(os.environ.get("WORLD_REGION_DIR", REGION_DIR))
     lo = tuple(map(min, args.corner1, args.corner2))
     hi = tuple(map(max, args.corner1, args.corner2))
@@ -226,6 +244,7 @@ def cmd_place(rcon: Rcon, args) -> None:
         '{"pack":{"pack_format":99,"description":"temporary build placement"}}')
     (structures / source.name).write_bytes(source.read_bytes())
     x, y, z = args.position
+    mark_changed()
     try:
         rcon.command("reload")
         time.sleep(3)  # the reload runs in the background
@@ -384,6 +403,8 @@ def main() -> None:
     p.add_argument("--depth", type=int, default=48)
     p.add_argument("--player")
     p.add_argument("--name", default="site", help="file name stem in out/")
+    p.add_argument("--flush", action="store_true",
+                   help="save the world first even if the bridge changed nothing")
     p = sub.add_parser("status", help="show what a request is doing (beacon and boss bars)")
     p.add_argument("step", choices=["start", "agent", "at", "done", "fail"],
                    help='start "<request>" | agent <name> "<doing>" (no text removes it) '
@@ -412,6 +433,8 @@ def main() -> None:
     p.add_argument("name", type=name_arg)
     p.add_argument("corner1", nargs=3, type=int, metavar=("X1", "Y1", "Z1"))
     p.add_argument("corner2", nargs=3, type=int, metavar=("X2", "Y2", "Z2"))
+    p.add_argument("--flush", action="store_true",
+                   help="save the world first even if the bridge changed nothing")
     p = sub.add_parser("place", help="place builds/<name>.nbt with its low corner at X Y Z")
     p.add_argument("name", type=name_arg)
     p.add_argument("position", nargs=3, type=int, metavar=("X", "Y", "Z"))
@@ -438,6 +461,7 @@ def main() -> None:
     try:
         with connect() as rcon:
             if args.action == "cmd":
+                mark_changed()  # it may be a command that changes blocks
                 print(rcon.command(args.command))
             elif args.action == "survey":
                 cmd_survey(rcon, args)
