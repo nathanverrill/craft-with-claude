@@ -6,6 +6,12 @@
     python3 -m bridge build eiffel --distance 20 height=120 [--preview]
     python3 -m bridge survey --distance 10 --width 48 --depth 48 [--name site]
     python3 -m bridge run out/build.txt [--dry-run] [--pace 60]
+    python3 -m bridge spec out/house.json --distance 10    # a list of boxes, see spec_boxes
+    python3 -m bridge spec car.json --at X Y Z --facing north  # ... at an exact spot
+    python3 -m bridge demo [--distance 8] [--pace 12]      # watch the status beacon work
+    python3 -m bridge status start "<what was asked>" [--at X Y Z]  # beacon + bar, multi-step
+    python3 -m bridge status agent scar "shaping the land" # a bar for what one agent is doing
+    python3 -m bridge status done
     python3 -m bridge export name X1 Y1 Z1 X2 Y2 Z2    # save a box to builds/name.nbt
     python3 -m bridge place name X Y Z                  # place builds/name.nbt there
 """
@@ -13,6 +19,7 @@
 import argparse
 import inspect
 import json
+import math
 import os
 import re
 import shutil
@@ -22,10 +29,12 @@ from pathlib import Path
 
 from .builds import BUILDS
 from .geometry import (
-    by_layer, check_command, facing_from_yaw, fill_commands, footprint, origin_in_front,
+    FACINGS, Box, by_layer, check_command, facing_from_yaw, fill_commands, footprint,
+    origin_in_front,
 )
 from .rcon import Rcon, RconError
 from .region import World
+from .status import Status, marker_near, site_of
 from .structure import export_box
 from .survey import front_view, png, summary, survey, top_view
 
@@ -103,19 +112,45 @@ def parse_params(pairs: list[str]) -> dict:
     return params
 
 
-def send(rcon: Rcon, cmds: list[str], pace: float) -> tuple[int, set[str]]:
+def send(rcon: Rcon, cmds: list[str], pace: float,
+         status: Status | None = None) -> tuple[int, set[str]]:
     """Run commands and return (how many were sent, distinct error replies).
-    With `pace`, the build goes up layer by layer over that many seconds."""
+    With `pace`, the build goes up layer by layer over that many seconds.
+    With `status`, the beacon's boss bar follows along."""
     if pace > 0:
         cmds = by_layer(cmds)
+    if status:
+        status.begin(len(cmds))
     problems = set()
-    for cmd in cmds:
+    for n, cmd in enumerate(cmds, 1):
         reply = rcon.command(cmd)
         if not reply.startswith(OK_REPLIES):
             problems.add(reply)
+            if status:
+                status.failed = True
+        if status:
+            status.progress(n)
         if pace > 0:
             time.sleep(pace / len(cmds))
     return len(cmds), problems
+
+
+def run_with_status(rcon: Rcon, title: str, cmds: list[str], pace: float, pos,
+                    say: str | None = None) -> tuple[int, set[str]]:
+    """Send `cmds` with a beacon at the build's own site (just outside it, on
+    the player's side) and boss bars naming what was asked."""
+    site = site_of(cmds)
+    open_request = Status.attach(rcon)  # `bridge status start` already showed the ask
+    if open_request:
+        if site and not open_request.located:
+            open_request.move(marker_near(site, pos))
+        result = send(rcon, cmds, pace, open_request)
+        open_request.save()  # keeps a failure and the beacon's cells for `status done`
+        return result
+    origin = marker_near(site, pos) if site else tuple(math.floor(v) for v in pos)
+    with Status(rcon, say or title, origin) as status:
+        status.located = True
+        return send(rcon, cmds, pace, status)
 
 
 def cmd_build(rcon: Rcon, args) -> None:
@@ -132,7 +167,8 @@ def cmd_build(rcon: Rcon, args) -> None:
     if args.preview:
         boxes = footprint(boxes)
 
-    sent, problems = send(rcon, fill_commands(boxes, origin, forward), args.pace)
+    sent, problems = run_with_status(rcon, args.name, fill_commands(boxes, origin, forward),
+                                     args.pace, pos, args.say)
     what = "Previewed footprint of" if args.preview else "Built"
     print(f"{what} {args.name} {args.distance} blocks {facing} of {player}, "
           f"origin {origin[0]} {origin[1]} {origin[2]} ({sent} fills)")
@@ -199,6 +235,91 @@ def cmd_place(rcon: Rcon, args) -> None:
         rcon.command("reload")
 
 
+def cmd_status(rcon: Rcon, args) -> None:
+    """Open, update and close the on-screen status of a request with many steps."""
+    if args.step == "start":
+        if not args.text:
+            raise SystemExit('status start needs what was asked: status start "<the request>"')
+        player = resolve_player(rcon, args.player)
+        pos, _ = player_pose(rcon, player)
+        status = Status(rcon, " ".join(args.text), args.at or tuple(math.floor(v) for v in pos))
+        status.located = bool(args.at)  # else the first command moves it to its site
+        status.start(place_marker=bool(args.at))
+        status.save()
+        return
+    status = Status.attach(rcon)
+    if not status:
+        raise SystemExit("No status is showing. Open one with: status start \"<the request>\"")
+    if args.step == "at":
+        status.move(tuple(int(v) for v in args.text[:3]))
+        status.save()
+    elif args.step == "agent":
+        name, *doing = args.text
+        if not doing:
+            status.agent_done(name)
+        else:
+            status.agent(name, " ".join(doing))
+        status.save()
+    else:  # done or fail
+        status.finish(failed=args.step == "fail")
+        Status.forget()
+
+
+def spec_boxes(path: str) -> tuple[str, list[Box]]:
+    """Read a box spec: {"name": "...", "boxes": [{"from": [r, u, f], "to": [r, u, f],
+    "m": "stone"}]}. Positions are whole numbers in the player's frame (right, up,
+    forward from the build origin); `m` is a block id with optional [states]."""
+    try:
+        spec = json.loads(Path(path).read_text())
+        name = str(spec.get("name", Path(path).stem))
+        boxes = []
+        for b in spec["boxes"]:
+            lo, hi, block = b["from"], b["to"], b["m"].removeprefix("minecraft:")
+            if len(lo) != 3 or len(hi) != 3 or not all(isinstance(v, int) for v in lo + hi):
+                raise ValueError("from/to must be three whole numbers")
+            if not BLOCK_ID.fullmatch(block):
+                raise ValueError(f"'{block}' is not a block id")
+            boxes.append(Box(*lo, *hi, block))
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        raise SystemExit(f"{path}: {e}") from e
+    return name, boxes
+
+
+def cmd_spec(rcon: Rcon, args) -> None:
+    """Build a box spec in front of the player."""
+    name, boxes = spec_boxes(args.file)
+    player = resolve_player(rcon, args.player)
+    pos, yaw = player_pose(rcon, player)
+    facing, forward = facing_from_yaw(yaw)
+    if args.at:  # an exact spot, with the spec's forward pointing the way given
+        facing = args.facing or facing
+        forward = dict(FACINGS)[facing]
+        origin = tuple(args.at)
+    else:
+        origin = origin_in_front(pos, forward, args.distance)
+    sent, problems = run_with_status(rcon, name, fill_commands(boxes, origin, forward),
+                                     args.pace, pos, args.say)
+    where = f"at {origin[0]} {origin[1]} {origin[2]}" if args.at else \
+        f"{args.distance} blocks {facing} of {player}"
+    print(f"Built {name} {where} ({sent} fills)")
+    if problems:
+        print(f"{len(problems)} distinct errors, e.g.: {sorted(problems)[0]}")
+        sys.exit(1)
+
+
+def cmd_demo(rcon: Rcon, args) -> None:
+    """A throwaway tower, one layer per command, to watch the status beacon."""
+    player = resolve_player(rcon, args.player)
+    pos, yaw = player_pose(rcon, player)
+    _, forward = facing_from_yaw(yaw)
+    origin = origin_in_front(pos, forward, args.distance)
+    layers = [Box(-2, up, 0, 2, up, 4, "white_concrete" if up % 2 else "light_blue_concrete")
+              for up in range(12)]
+    run_with_status(rcon, "Demo tower", fill_commands(layers, origin, forward),
+                    args.pace, pos, args.say)
+    print("Demo done. The tower is real: remove it with /fill if you don't want it.")
+
+
 def read_commands(path: str) -> list[str]:
     """Commands from a generated file, refusing anything but fill/setblock."""
     cmds = []
@@ -219,7 +340,13 @@ def cmd_run(args) -> None:
         print(f"{len(cmds)} commands checked, nothing sent")
         return
     with connect() as rcon:
-        sent, problems = send(rcon, cmds, args.pace)
+        try:
+            pos, yaw = player_pose(rcon, resolve_player(rcon, args.player))
+        except RconError:
+            sent, problems = send(rcon, cmds, args.pace)  # nobody to show the beacon to
+        else:
+            sent, problems = run_with_status(rcon, Path(args.file).stem, cmds, args.pace,
+                                             pos, args.say)
     print(f"Ran {sent} commands from {args.file}")
     if problems:
         print(f"{len(problems)} distinct errors, e.g.: {sorted(problems)[0]}")
@@ -247,6 +374,7 @@ def main() -> None:
     p.add_argument("params", nargs="*", help="key=value overrides")
     p.add_argument("--distance", type=int, default=5, help="blocks ahead of the player")
     p.add_argument("--player")
+    p.add_argument("--say", help="what was asked, shown on the status bar")
     p.add_argument("--preview", action="store_true", help="only outline the footprint")
     p.add_argument("--pace", type=float, default=0, metavar="SECONDS",
                    help="build up layer by layer over this many seconds (for recording)")
@@ -256,6 +384,30 @@ def main() -> None:
     p.add_argument("--depth", type=int, default=48)
     p.add_argument("--player")
     p.add_argument("--name", default="site", help="file name stem in out/")
+    p = sub.add_parser("status", help="show what a request is doing (beacon and boss bars)")
+    p.add_argument("step", choices=["start", "agent", "at", "done", "fail"],
+                   help='start "<request>" | agent <name> "<doing>" (no text removes it) '
+                        "| at X Y Z (move the beacon) | done | fail")
+    p.add_argument("text", nargs="*")
+    p.add_argument("--player")
+    p.add_argument("--at", nargs=3, type=int, metavar=("X", "Y", "Z"),
+                   help="start: where the beacon stands (default: where the build turns out to be)")
+    p = sub.add_parser("spec", help="build a box spec (JSON) in front of a player")
+    p.add_argument("file")
+    p.add_argument("--distance", type=int, default=5, help="blocks ahead of the player")
+    p.add_argument("--player")
+    p.add_argument("--pace", type=float, default=0, metavar="SECONDS",
+                   help="build up layer by layer over this many seconds")
+    p.add_argument("--say", help="what was asked, shown on the status bar")
+    p.add_argument("--at", nargs=3, type=int, metavar=("X", "Y", "Z"),
+                   help="build at this exact spot (the spec's 0 0 0) instead of in front of you")
+    p.add_argument("--facing", choices=[name for name, _ in FACINGS],
+                   help="with --at: which way the spec's forward points (default: where you face)")
+    p = sub.add_parser("demo", help="build a small tower to watch the status beacon")
+    p.add_argument("--say", help="what was asked, shown on the status bar")
+    p.add_argument("--distance", type=int, default=8, help="blocks ahead of the player")
+    p.add_argument("--player")
+    p.add_argument("--pace", type=float, default=12, metavar="SECONDS")
     p = sub.add_parser("export", help="save a box of the world to builds/<name>.nbt")
     p.add_argument("name", type=name_arg)
     p.add_argument("corner1", nargs=3, type=int, metavar=("X1", "Y1", "Z1"))
@@ -266,6 +418,8 @@ def main() -> None:
     p = sub.add_parser("run", help="run a generated file of fill/setblock commands")
     p.add_argument("file")
     p.add_argument("--dry-run", action="store_true", help="check the file, send nothing")
+    p.add_argument("--player", help="who the status beacon appears next to")
+    p.add_argument("--say", help="what was asked, shown on the status bar")
     p.add_argument("--pace", type=float, default=0, metavar="SECONDS",
                    help="build up layer by layer over this many seconds (for recording)")
     args = parser.parse_args()
@@ -287,6 +441,12 @@ def main() -> None:
                 print(rcon.command(args.command))
             elif args.action == "survey":
                 cmd_survey(rcon, args)
+            elif args.action == "status":
+                cmd_status(rcon, args)
+            elif args.action == "spec":
+                cmd_spec(rcon, args)
+            elif args.action == "demo":
+                cmd_demo(rcon, args)
             elif args.action == "export":
                 cmd_export(rcon, args)
             elif args.action == "place":

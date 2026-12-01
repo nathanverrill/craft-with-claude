@@ -9,9 +9,14 @@ Requests often arrive by voice from a phone, so act without asking unless someth
 - `python3 -m bridge pose [player]` shows position and facing.
 - `python3 -m bridge builds` lists the parametric builds and their parameters.
 - `python3 -m bridge build <name> [key=value ...] --distance N [--preview]` builds in front of the player, facing them.
+- `python3 -m bridge spec <file.json> --distance N` builds a list of boxes (`{"name": "...", "boxes": [{"from": [right, up, forward], "to": [...], "m": "block"}]}`) in front of the player. `--at X Y Z [--facing north]` puts the spec's 0 0 0 at an exact spot instead (facing-dependent blocks use world directions).
+- `python3 -m bridge demo` builds a throwaway tower to watch the status beacon.
+- Every `build`, `spec` and `run` takes `--say "<what was asked>"`. It puts a beacon on an iron base at the build's own site, just outside it on the player's side (it only uses empty cells), and a boss bar that names the request (never block counts): yellow working, green done, red failed, then it is removed.
+- For a request with several steps or agents, open the status first and close it last: `python3 -m bridge status start "<what the user asked>" [--at X Y Z]` (add `--at` when you know where the build goes, or `status at X Y Z` later; otherwise the first command moves the beacon to its site), then `status agent <name> "<what it is doing>"` when you start each agent (`status agent <name>` removes its bar when it finishes), then `status done` (or `status fail`). Commands run in between join that request instead of showing their own.
 - `python3 -m bridge survey --distance N --width W --depth D --name <name>` reads the terrain ahead into `out/<name>.json`, with a top and a front picture.
 - `python3 -m bridge run out/<name>.txt [--dry-run]` runs a generated file of `fill`/`setblock` commands.
-- `--pace SECONDS` on `build` or `run` raises the build layer by layer over that long instead of at once. Use it only when the user wants to watch or record a build.
+- `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2` saves a box of the world as `builds/<name>.nbt` (a vanilla structure file, gitignored); `python3 -m bridge place <name> X Y Z` puts it back.
+- `--pace SECONDS` on `build`, `spec` or `run` raises the build layer by layer over that long instead of at once. Use it only when the user wants to watch or record a build.
 - `scripts/backup.sh` archives the world to `backups/`.
 - `docker compose up -d` / `docker compose down` start and stop the server.
 
@@ -25,6 +30,7 @@ Requests often arrive by voice from a phone, so act without asking unless someth
 
 - "Me" is the first `MC_PLAYER` name (from `.env`) that is online, else the only player online. Bedrock names start with `.`.
 - For anything relative ("in front of me", "to my left"), read the pose first. `build` does this itself.
+- If no parametric build fits and nobody is named, write a box spec yourself in one go and run `bridge spec`: no agents, no survey. That is the default and should take about a minute.
 - If no generator fits, either add one to `bridge/builds.py` (reusable, tested shapes) or send `fill`/`setblock` commands directly with `cmd`. Keep each `/fill` under 32768 blocks. For anything designed, see "Designed builds" below.
 - For builds wider than about 50 blocks, run with `--preview` first and confirm the spot.
 - Run `scripts/backup.sh` before destructive edits: large clears, terrain changes, anything over existing builds.
@@ -33,7 +39,7 @@ Requests often arrive by voice from a phone, so act without asking unless someth
 
 ## Designed builds
 
-Use this when the user names a designer or a builder's style, or asks for a real building, a landscape or anything a parametric build can't do. The people are agents in `.claude/agents/`; these five are the only ones installed.
+Use this only when the user names a designer or a builder's style, or asks for a real building, a landscape or anything a parametric build can't do. The people are agents in `.claude/agents/`; these five are the only ones installed.
 
 | Agent | Role | Say it for |
 | --- | --- | --- |
@@ -44,6 +50,8 @@ Use this when the user names a designer or a builder's style, or asks for a real
 | `world-check` | This world's rules | Always last, before reporting |
 
 Voice mishears names. "Falling water" is Fallingwater (Wright's house over a waterfall). "Sid Meier", "Sid Mead" and the like are Syd Mead. "Green" or "Grain" is Grian; "Scar" may come as "Star" or "Good Times". If the user names someone who is not installed, say so in a sentence and use the closest of these.
+
+Keep it light for small things (one vehicle, a prop, a single room): the named designer writes a short brief, a builder writes a box spec in one go, and you run `bridge spec --at`. Skip the survey, generators and `world-check` unless the build is big or near existing builds. Use the full order below for buildings, landscapes and anything surveyed.
 
 The order, without stopping to ask unless a rule in `WORLD_CONFIG.md` says to:
 
@@ -56,5 +64,5 @@ The order, without stopping to ask unless a rule in `WORLD_CONFIG.md` says to:
 
 ## Development
 
-- Tests: `python3 -m pytest` (pure geometry, no server needed).
+- Tests: `python3 -m pytest` (pure Python, no server needed; needs `pip install pytest`).
 - The bridge is standard library only. Don't add dependencies without a reason.
