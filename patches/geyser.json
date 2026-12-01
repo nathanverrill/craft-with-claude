@@ -1,0 +1,14 @@
+{
+  "file": "/data/plugins/Geyser-Spigot/config.yml",
+  "ops": [
+    { "$set": { "path": "$.bedrock.transport", "value": "both" } },
+    { "$set": { "path": "$.bedrock['webrtc-port']", "value": 19133 } },
+    {
+      "$set": {
+        "path": "$.bedrock.signaling['advertise-addresses']",
+        "value": "${CFG_BEDROCK_ADDRESS}",
+        "value-type": "list of string"
+      }
+    }
+  ]
+}
