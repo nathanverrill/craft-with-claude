@@ -194,8 +194,45 @@ def another(ctx: Ctx):
     detached(ctx, ["put", str(saved[-1]), "--look"], f"putting another {saved[-1].stem} where the player looks")
 
 
+# Chains: steps run one after another, each followed by a chime that rises,
+# with a short pause, so the player sees and hears every step land. They run
+# in the background, so the hook still answers at once.
+CHAINS = {
+    "phoebe": [lambda c: bunch(c, "sheep"), lambda c: scale(c, "them", "giant"), lambda c: rainbow(c)],
+}
+PAUSE = 0.9  # seconds between steps
+CHIME = "minecraft:block.note_block.bell"
+PITCHES = [1.0, 1.26, 1.5, 2.0]  # a rising arpeggio, one note a step
+
+
+def chime(ctx: Ctx, step: int):
+    pitch = PITCHES[min(step, len(PITCHES) - 1)]  # played at the player, so it is heard however far the spot is
+    ctx.cmd(f"execute at {ctx.player} run playsound {CHIME} master {ctx.player} ~ ~ ~ 1 {pitch}")
+
+
+def run_chain(rcon, player: str, name: str, spot, look_target=None, player_view=None) -> list[str]:
+    """Every step of a chain, a chime after each, a pause between them."""
+    ctx = Ctx(rcon, player, look_target, player_view)
+    ctx._spot = tuple(spot)
+    for i, step in enumerate(CHAINS[name]):
+        if i:
+            time.sleep(PAUSE)
+        step(ctx)
+        chime(ctx, i)
+    return ctx.done
+
+
+def start_chain(ctx: Ctx, name: str):
+    x, y, z = ctx.spot  # found now, so the chain lands where the player looked when they said it
+    subprocess.Popen([sys.executable, "-m", "bridge", "chain", name, str(x), str(y), str(z), ctx.player],
+                     cwd=os.getcwd(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                     start_new_session=True)
+    ctx.done.append(f"started the {name} chain at {x} {y} {z}: a bunch of sheep, then giant, then one rainbow, "
+                    "each with a chime")
+
+
 RULES = [
-    (r"phoebe", lambda c, m: (bunch(c, "sheep"), scale(c, "them", "giant"), rainbow(c))),
+    (r"phoebe", lambda c, m: start_chain(c, "phoebe")),
     (r"(?:put |make |spawn |summon )?(?:a )?(?:whole )?bunch of ([a-z ]+?)(?: (?:here|there|over there|right there|where im looking(?: right now)?))?",
      lambda c, m: bunch(c, mob(m[1])) if mob(m[1]) else None),
     (r"turn (?:the |those |these |all the |all )?([a-z ]+?) into (?:a |an )?([a-z ]+)",

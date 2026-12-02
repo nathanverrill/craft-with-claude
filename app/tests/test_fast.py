@@ -45,12 +45,12 @@ def test_everything_else_goes_to_the_model(prompt):
     assert not found or found[1][0].startswith("bunch")   # a matched phrase with an unknown mob does nothing
 
 
-def test_phoebe_is_sheep_then_giant_then_rainbow(tmp_path, monkeypatch):
+def test_phoebe_starts_its_chain(tmp_path, monkeypatch):
+    started = []
+    monkeypatch.setattr(fast.subprocess, "Popen", lambda args, **kw: started.append(args))
     done, sent = run("Phoebe!", tmp_path, monkeypatch)
-    assert sum(c.startswith("summon sheep") for c in sent) == fast.BUNCH
-    assert any("attribute @s minecraft:scale base set 5" in c and "type=sheep" in c for c in sent)
-    assert any('CustomName:"jeb_"' in c for c in sent)
-    assert len(done) == 3
+    assert started and started[0][-6:] == ["chain", "phoebe", "0", "64", "5", "Steve"]
+    assert len(done) == 1 and sent == []
 
 
 def test_them_means_what_the_fast_path_last_made(tmp_path, monkeypatch):
@@ -62,3 +62,16 @@ def test_them_means_what_the_fast_path_last_made(tmp_path, monkeypatch):
 def test_an_unknown_mob_does_nothing(tmp_path, monkeypatch):
     done, sent = run("bunch of dragons here", tmp_path, monkeypatch)
     assert done is None and sent == []
+
+
+def test_a_chain_chimes_after_every_step_and_pauses_between(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(fast, "PAUSE", 0)
+    s = Server()
+    done = fast.run_chain(s, "Steve", "phoebe", (0, 64, 5))
+    chimes = [i for i, c in enumerate(s.sent) if "playsound" in c]
+    assert len(done) == 3 and len(chimes) == 3
+    assert "summon sheep" in s.sent[chimes[0] - 1] and "scale" in s.sent[chimes[1] - 1]
+    assert "jeb_" in s.sent[chimes[2] - 1]
+    pitches = [float(s.sent[i].split()[-1]) for i in chimes]
+    assert pitches == sorted(pitches)
