@@ -44,3 +44,36 @@ def test_growing_takes_a_tenth_of_a_second_a_layer_up_to_six():
 def test_plain_commands_before_a_sweep_can_go_live():
     cmds = ["fill 0 0 0 1 1 1 stone", "setblock 2 2 2 water", "fill 0 3 0 9 9 9 air replace gravel"]
     assert live.plain_prefix(cmds) == 2 and live.plain_prefix(cmds[2:]) == 0
+
+
+class Server:
+    """Answers the few commands push_up sends, for one player."""
+
+    def __init__(self, pos):
+        self.pos, self.sent = pos, []
+
+    def command(self, cmd):
+        self.sent.append(cmd)
+        if cmd == "list":
+            return "There are 1 of a max of 20 players online: Steve"
+        if cmd.endswith(" Pos"):
+            return "Steve has the following entity data: [{}d, {}d, {}d]".format(*self.pos)
+        if cmd.endswith(" Rotation"):
+            return "Steve has the following entity data: [90.0f, 10.0f]"
+        return ""
+
+
+def test_a_player_inside_new_blocks_is_lifted_on_top_of_them():
+    from bridge.__main__ import push_up
+    cells = {(0, y, 0): "stone" for y in range(64, 70)} | {(1, 64, 0): "stone"}
+    s = Server((0.5, 64.0, 0.5))
+    assert push_up(s, ["fill 0 64 0 1 69 0 stone"], cells) == ["Steve"]
+    assert s.sent[-1] == "tp Steve 0.500 70 0.500"
+
+
+def test_players_beside_the_build_or_in_soft_blocks_stay_put():
+    from bridge.__main__ import push_up
+    cells = {(0, 64, 0): "stone", (2, 64, 0): "short_grass", (2, 65, 0): "water"}
+    for pos in ((5.5, 64.0, 0.5), (2.5, 64.0, 0.5), (0.5, 70.0, 0.5)):
+        s = Server(pos)
+        assert push_up(s, ["fill 0 64 0 2 65 0 stone"], cells) == [], pos

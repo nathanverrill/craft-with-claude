@@ -303,6 +303,50 @@ def parse_params(pairs: list[str]) -> dict:
     return params
 
 
+SOFT_BLOCKS = ("air", "cave_air", "water", "short_grass", "tall_grass", "fern", "seagrass", "sugar_cane",
+               "lily_pad", "vine", "snow", "carpet", "flower", "tulip", "orchid", "allium", "daisy", "bluet",
+               "poppy", "dandelion", "cornflower", "petals", "torch", "rail", "button", "pressure_plate")
+
+
+def stands_in(block: str) -> bool:
+    """Whether a player can stand inside this block without being stuck."""
+    name = block.split("[")[0].removeprefix("minecraft:")
+    return any(name == s or name.endswith("_" + s) or s in name for s in SOFT_BLOCKS)
+
+
+def push_up(rcon: Rcon, cmds: list[str], cells: dict | None = None) -> list[str]:
+    """Lift any player who would end up inside the new blocks to stand on top
+    of them, keeping where they look. Returns the names of those moved."""
+    site = site_of(cmds)
+    if not site:
+        return []
+    (x1, y1, z1), (x2, y2, z2) = site
+    online = [p.strip() for p in rcon.command("list").partition(":")[2].split(",") if p.strip()]
+    moved = []
+    for name in online:
+        if not PLAYER_NAME.fullmatch(name):
+            continue
+        try:
+            (px, py, pz), _ = player_pose(rcon, name)
+        except RconError:
+            continue
+        bx, by, bz = math.floor(px), math.floor(py), math.floor(pz)
+        if not (x1 <= bx <= x2 and z1 <= bz <= z2 and y1 - 1 <= by <= y2):
+            continue
+        if cells is not None:  # the top of what will be solid in their column, from their feet up
+            solid = [y for (x, y, z), b in cells.items() if x == bx and z == bz and y >= by
+                     and not stands_in(b)]
+            hit = any(y in (by, by + 1) for y in solid)
+            if not hit:
+                continue
+            top = max(solid)
+        else:  # commands with modes: be safe and lift them over the whole build
+            top = y2
+        rcon.command(f"tp {name} {px:.3f} {top + 1} {pz:.3f}")
+        moved.append(name)
+    return moved
+
+
 def send(rcon: Rcon, cmds: list[str], pace: float,
          status: Status | None = None, label: str | None = None,
          **log) -> tuple[int, set[str]]:
@@ -317,6 +361,12 @@ def send(rcon: Rcon, cmds: list[str], pace: float,
     began = time.time()
     mark_changed()
     cells = live.cells_of(cmds) if cmds else None
+    try:  # nobody gets built into: they are lifted on top first
+        moved = push_up(rcon, cmds, cells)
+    except RconError:
+        moved = []
+    if moved:
+        log = {**log, "pushed_up": moved}
     conn = live.Live.connect() if cells else None
     if conn:  # every position of one block type in one call, instead of a command each
         grow = pace if pace > 0 else live.grow_seconds(cells)  # rises layer by layer
