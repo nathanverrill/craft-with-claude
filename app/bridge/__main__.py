@@ -1154,6 +1154,10 @@ def main() -> None:
     p.add_argument("--at", nargs=3, type=int, metavar=("X", "Y", "Z"), help="start: ... here")
     p.add_argument("--facing", choices=[name for name, _ in FACINGS])
     sub.add_parser("heard", help="(prompt hook) show the request in the game at once")
+    p = sub.add_parser("chain", help="(fast path) run a chain of steps with a chime after each")
+    p.add_argument("name")
+    p.add_argument("spot", nargs=3, type=int)
+    p.add_argument("player")
     p = sub.add_parser("setup", help="first run: make .env with a generated RCON password")
     p.add_argument("--live", action="store_true",
                    help="also install the live-connection client (mcpq) into app/.deps")
@@ -1252,6 +1256,12 @@ def main() -> None:
         return
     if args.action == "report":
         return cmd_report(args)
+    if args.action == "chain":  # the fast path's chains, run in the background
+        from . import fast
+        with connect() as rcon:
+            done = fast.run_chain(rcon, args.player, args.name, args.spot)
+        stats.log_event("fast", chain=args.name, done=done)
+        return
     if args.action == "heard":
         return cmd_heard()
     Status.detach = True  # don't hold the command while the result is shown
