@@ -1,28 +1,25 @@
 """A build is a cube of blocks: what goes where, nothing else.
 
-The builder gets a brief, its cube and what the cube holds now (`bridge
-cube`), decides what blocks the cube should hold, and writes them to a file.
-`bridge put` places the file. Two formats:
+The builder gets a brief and its cube (and, when it builds on the land, the
+cube's current blocks from `bridge cube`), decides what blocks the cube
+should hold, and writes them to a file. `bridge put` places
+the file. Two formats:
 
-- **Grid** (`.grid.json`), plain text a builder can read and write, using the
-  central block codes in `bridge/blocks.json` (two characters per block, the
-  same everywhere: `St` stone, `Sa` sand, `Op` oak planks, `..` air, `~~`
-  water; `bridge blocks <word>` finds codes):
+- **Grid** (`.grid.json`), plain text a builder can read and write:
 
       {"name": "Stone hut", "origin": [6, 70, 13], "facing": "south", "size": [5, 4, 5],
-       "layers": [["CoCoCoCoCo", "CoOpOpOpCo", "CoOpOpOpCo", "CoOpOpOpCo", "CoCoCoCoCo"],
-                  ["CoCoCoCoCo", "Co......Co", "Co......Co", "Co......Co", "CoCo..CoCo"]]}
+       "palette": {".": "air", "#": "cobblestone", "o": "oak_planks", "~": "water"},
+       "layers": [["#####", "#ooo#", "#ooo#", "#ooo#", "#####"],
+                  ["#####", "#...#", "#...#", "#...#", "##.##"]]}
 
   `size` is [width, height, depth]. `layers` go from the bottom up; each
   layer is `depth` rows from the near edge (the side the player builds from)
-  away from them; each row is `width` codes from the player's left to their
-  right. The middle code of each row is straight ahead of `origin`, and the
-  bottom layer is at `origin`'s y. Two spaces mean "leave this cell as it
-  is"; a row or layer that is short leaves the rest as it is. `origin` and
-  `facing` are optional: `bridge put --at X Y Z --facing F` (the spot `bridge
-  status start` printed) says where the cube goes. A block that has no code
-  can be given one in the grid's own "extra": {"!a": "<block id>"}. Older
-  grids with a one-character "palette" are still read.
+  away from them; each row is `width` characters from the player's left to
+  their right. The middle character of each row is straight ahead of
+  `origin`, and the bottom layer is at `origin`'s y. A space means "leave
+  this cell as it is"; a row or layer that is short leaves the rest as it is.
+  `origin` and `facing` are optional: `bridge put --at X Y Z --facing F`
+  (the spot `bridge status start` printed) says where the cube goes.
 
 - **Structure** (`.nbt`), the vanilla structure file (from `bridge export`,
   Minecraft's structure blocks, or any tool that writes them): x is the
@@ -31,51 +28,16 @@ cube`), decides what blocks the cube should hold, and writes them to a file.
 
 import gzip
 import json
-from functools import cache
 from pathlib import Path
 
 from .geometry import local_to_world
 from .region import block_name, parse_nbt
 
-KEEP = "  "
-BLOCKS = Path(__file__).resolve().parent / "blocks.json"
-SHAPE = ("facing", "half", "type", "axis")  # the settings a code can carry; the game works out the rest
-
-
-@cache
-def codes() -> dict[str, str]:
-    """code -> block, from the central list."""
-    return json.loads(BLOCKS.read_text())["codes"]
-
-
-@cache
-def by_block() -> dict[str, str]:
-    return {b: c for c, b in codes().items()}
-
-
-def code_for(block: str) -> str | None:
-    """The central code for a block as the world reports it, keeping only the
-    settings that change its shape (leaf distance, stair shape and the like
-    are left to the game)."""
-    block = block.removeprefix("minecraft:")
-    table = by_block()
-    if block in table:
-        return table[block]
-    name, _, rest = block.partition("[")
-    props = dict(p.split("=", 1) for p in rest.rstrip("]").split(",") if "=" in p)
-    if name.endswith("_leaves"):
-        return table.get(f"{name}[persistent=true]")
-    kept = {k: v for k, v in props.items() if k in SHAPE}
-    if kept:
-        exact = f"{name}[{','.join(f'{k}={v}' for k, v in sorted(kept.items()))}]"
-        if exact in table:
-            return table[exact]
-    return table.get(name) if not kept or _is_default(name, kept) else None
-
-
-def _is_default(name: str, kept: dict) -> bool:
-    defaults = {"facing": "north", "half": "bottom", "type": "bottom", "axis": "y"}
-    return all(defaults.get(k) == v for k, v in kept.items())
+KEEP = " "
+FIXED = {"air": ".", "cave_air": ".", "water": "~", "lava": "!", "grass_block": "g", "dirt": "d",
+         "stone": "#", "sand": "s", "gravel": ":"}
+CHARS = [c for c in "abcefhijklmnopqrtuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789*+=-_/|<>^%&@$?;,'`()[]{}"
+         if c not in FIXED.values()]
 
 
 class CubeError(ValueError):
@@ -87,13 +49,10 @@ def read_grid(data: dict) -> tuple[tuple[int, int, int], dict]:
     on the origin (column `width // 2` is right 0)."""
     try:
         w, h, d = (int(v) for v in data["size"])
+        palette = {str(k): v for k, v in data["palette"].items()}
         layers = data["layers"]
     except (KeyError, TypeError, ValueError) as e:
-        raise CubeError(f"a grid needs size [w, h, d] and layers ({e})") from e
-    if "palette" in data:  # an older grid: one character a block, its own key
-        table, step, keep = {str(k): v for k, v in data["palette"].items()}, 1, " "
-    else:
-        table, step, keep = {**codes(), **data.get("extra", {})}, 2, KEEP
+        raise CubeError(f"a grid needs size [w, h, d], palette and layers ({e})") from e
     if len(layers) > h:
         raise CubeError(f"{len(layers)} layers but the cube is {h} high")
     cells = {}
@@ -101,53 +60,42 @@ def read_grid(data: dict) -> tuple[tuple[int, int, int], dict]:
         if len(layer) > d:
             raise CubeError(f"layer {u} has {len(layer)} rows but the cube is {d} deep")
         for f, row in enumerate(layer):
-            if len(row) > w * step:
-                raise CubeError(f"layer {u}, row {f} has {len(row) // step} cells but the cube is {w} wide")
-            if len(row) % step:
-                raise CubeError(f"layer {u}, row {f} is {len(row)} characters: codes are {step} each")
-            for i in range(0, len(row), step):
-                code = row[i:i + step]
-                if code == keep:
+            if len(row) > w:
+                raise CubeError(f"layer {u}, row {f} has {len(row)} cells but the cube is {w} wide")
+            for i, ch in enumerate(row):
+                if ch == KEEP:
                     continue
-                if code not in table:
-                    raise CubeError(f"layer {u}, row {f}: {code!r} is not a block code "
-                                    "(see bridge/blocks.json or `bridge blocks <word>`)")
-                if table[code]:
-                    cells[i // step - w // 2, u, f] = table[code].removeprefix("minecraft:")
+                if ch not in palette:
+                    raise CubeError(f"layer {u}, row {f}: {ch!r} is not in the palette")
+                if palette[ch]:
+                    cells[i - w // 2, u, f] = palette[ch].removeprefix("minecraft:")
     return (w, h, d), cells
 
 
 def to_grid(size, cells: dict, **extra) -> dict:
-    """A grid of central codes for local cells (right centred, as read_grid
-    gives them). Blocks with no code go in the grid's own "extra"."""
+    """A grid for local cells (right centred, as read_grid gives them)."""
     w, h, d = size
-    own: dict[str, str] = {}
-    mine: dict[str, str] = {}
-
-    def code(block):
-        c = code_for(block)
-        if c:
-            return c
-        if block not in mine:
-            c = "!" + "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[len(mine) % 62]
-            if len(mine) >= 62:
-                raise CubeError("more than 62 blocks with no code: run scripts/make_blocks.py")
-            mine[block], own[c] = c, block
-        return mine[block]
+    palette: dict[str, str] = {}
+    chars: dict[str, str] = {}
+    spare = iter(CHARS)
+    for block in sorted(set(cells.values())):
+        ch = FIXED.get(block)
+        if ch is None or ch in palette:
+            try:
+                ch = next(spare)
+            except StopIteration as e:
+                raise CubeError("more than 90 different blocks: use a smaller cube") from e
+        palette[ch], chars[block] = block, ch
     layers = []
     for u in range(h):
-        rows = ["".join(code(cells[(i - w // 2, u, f)]) if (i - w // 2, u, f) in cells else KEEP
-                        for i in range(w)).rstrip() for f in range(d)]
-        rows = [r + " " if len(r) % 2 else r for r in rows]  # rstrip may cut half a "  "
+        rows = ["".join(chars.get(cells.get((i - w // 2, u, f)), KEEP) for i in range(w)).rstrip()
+                for f in range(d)]
         while rows and not rows[-1]:
             rows.pop()
         layers.append(rows)
     while layers and not layers[-1]:
         layers.pop()
-    grid = {**extra, "size": [w, h, d], "layers": layers}
-    if own:
-        grid["extra"] = own
-    return grid
+    return {**extra, "size": [w, h, d], "palette": palette, "layers": layers}
 
 
 def from_world(world, origin, forward, size) -> dict:
