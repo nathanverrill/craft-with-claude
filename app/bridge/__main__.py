@@ -47,7 +47,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import ledger, stats, worlds
+from . import ledger, live, stats, worlds
 from .builds import BUILDS
 from .geometry import (
     FACINGS,
@@ -308,14 +308,28 @@ def send(rcon: Rcon, cmds: list[str], pace: float,
     """Run commands and return (how many were sent, distinct error replies).
     With `pace`, the build goes up layer by layer over that many seconds.
     With `status`, the beacon's boss bar follows along."""
+    began = time.time()
+    mark_changed()
+    cells = live.cells_of(cmds) if pace <= 0 and cmds else None
+    conn = live.Live.connect() if cells else None
+    if conn:  # every position of one block type in one call, instead of a command each
+        todo = live.groups(cells)
+        if status:
+            status.begin(len(todo))
+        calls, problems = conn.place(cells, (lambda i, n: status.progress(i)) if status else None)
+        if problems and status:
+            status.failed = True
+        stats.log_event("blocks", label=label or (status.request if status else None),
+                        transport="mcpq", commands=len(cmds), calls=calls, errors=len(problems),
+                        error_examples=sorted(problems)[:3], seconds=round(time.time() - began, 2),
+                        pace=pace, cells=stats.block_cells(cmds), **log)
+        return len(cmds), problems
     if pace > 0:
         cmds = by_layer(cmds)
     if status:
         status.begin(len(cmds))
     problems = set()
     errors = 0
-    began = time.time()
-    mark_changed()
     for n, cmd in enumerate(cmds, 1):
         reply = rcon.command(cmd)
         if not reply.startswith(OK_REPLIES):
@@ -328,7 +342,8 @@ def send(rcon: Rcon, cmds: list[str], pace: float,
         if pace > 0:
             time.sleep(pace / len(cmds))
     stats.log_event("blocks", label=label or (status.request if status else None),
-                    commands=len(cmds), errors=errors, error_examples=sorted(problems)[:3],
+                    transport="rcon", commands=len(cmds), errors=errors,
+                    error_examples=sorted(problems)[:3],
                     seconds=round(time.time() - began, 2), pace=pace,
                     cells=stats.block_cells(cmds), **log)
     return len(cmds), problems
@@ -957,7 +972,9 @@ def main() -> None:
     p.add_argument("--at", nargs=3, type=int, metavar=("X", "Y", "Z"), help="start: ... here")
     p.add_argument("--facing", choices=[name for name, _ in FACINGS])
     sub.add_parser("heard", help="(prompt hook) show the request in the game at once")
-    sub.add_parser("setup", help="first run: make .env with a generated RCON password")
+    p = sub.add_parser("setup", help="first run: make .env with a generated RCON password")
+    p.add_argument("--live", action="store_true",
+                   help="also install the live-connection client (mcpq) into app/.deps")
     p = sub.add_parser("spec", help="build a box spec (lines or JSON) in front of a player")
     p.add_argument("file", help="a spec file, or - to read it from stdin")
     where(p)
@@ -1016,7 +1033,13 @@ def main() -> None:
             print(f"{name}{inspect.signature(fn)} - {fn.__doc__}")
         return
     if args.action == "setup":
-        return cmd_setup()
+        cmd_setup()
+        if args.live:  # downloads the mcpq client from PyPI: only when asked
+            import subprocess
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", ".deps",
+                            "mcpq==2.0.2"], check=True)
+            print("Installed the live-connection client into app/.deps.")
+        return
     load_env()
     if args.action == "list":
         for entry in ledger.entries():

@@ -24,12 +24,16 @@ services:
       PLUGINS: |
         https://download.geysermc.org/v2/projects/geyser/versions/2.12.1/builds/1317/downloads/spigot
         https://download.geysermc.org/v2/projects/floodgate/versions/2.2.5/builds/141/downloads/spigot
+        https://github.com/mcpq/mcpq-plugin/releases/download/v2.3/mcpq-2.3.jar
     ports:
       - "${JAVA_PORT:-25565}:25565" # Java Edition
       - "${BEDROCK_PORT:-19132}:19132/udp" # Bedrock Edition (Geyser)
       - "${BEDROCK_PORT:-19132}:19132/tcp" # Bedrock signaling
       - "19133:19133/udp" # Bedrock NetherNet (WebRTC)
       - "127.0.0.1:${RCON_PORT:-25575}:25575" # RCON, local only
+      # Live connection for the bridge (mcpq, gRPC): local only. It has no password, so it
+      # must never be published beyond this computer. Dev only: nothing of it reaches Apex.
+      - "127.0.0.1:${MCPQ_PORT:-1789}:1789"
     volumes:
       - ./server:/data
       - ./patches:/patches:ro

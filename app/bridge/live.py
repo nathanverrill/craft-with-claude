@@ -1,0 +1,115 @@
+"""Place blocks over the live connection (the mcpq plugin, gRPC) instead of
+one RCON command at a time.
+
+RCON sends a command and waits for its reply, about a millisecond each, so a
+build of scattered blocks costs thousands of round trips. mcpq takes every
+position of one block type in one call. A batch of plain fill/setblock
+commands is turned into its final cells, grouped by block, and placed in a
+safe order: solids, then air, then fluids, then things that stand on others.
+
+Optional: used when the mcpq Python client is installed (app/.deps, see
+`python3 -m bridge setup --live`) and the plugin answers; otherwise, or for
+commands with a mode (hollow, keep, replace...), or when BRIDGE_LIVE=0, the
+bridge uses RCON as before. Dev only: nothing of this reaches Apex.
+"""
+
+import os
+import sys
+import time
+from pathlib import Path
+
+DEPS = Path(__file__).resolve().parent.parent / ".deps"
+MAX_CELLS = 2_000_000  # above this a batch goes by RCON fills instead
+FLUIDS = {"water", "lava", "seagrass", "tall_seagrass", "kelp", "kelp_plant", "bubble_column"}
+# blocks that need something under or beside them: placed last
+ATTACHED = ("lily_pad", "sugar_cane", "bamboo", "short_grass", "tall_grass", "fern", "large_fern",
+            "pink_petals", "flower", "tulip", "orchid", "allium", "bluet", "daisy", "cornflower",
+            "lily_of_the_valley", "poppy", "dandelion", "lilac", "peony", "rose_bush", "sunflower",
+            "azalea", "sapling", "torch", "lantern", "carpet", "rail", "button", "lever", "pressure_plate",
+            "door", "sign", "banner", "vine", "ladder", "snow", "moss_carpet", "candle", "bed", "fence",
+            "wall", "pane", "bars", "chain", "dripleaf", "berry", "mushroom", "hanging", "roots")
+
+
+def _order(block: str) -> int:
+    name = block.split("[")[0].removeprefix("minecraft:")
+    if name in FLUIDS:
+        return 2
+    if name.endswith("_leaves") or name in ("azalea_leaves", "flowering_azalea_leaves"):
+        return 0  # leaves are solid enough
+    if any(k in name for k in ATTACHED):
+        return 3
+    return 1 if name in ("air", "cave_air") else 0
+
+
+def cells_of(cmds: list[str]) -> dict | None:
+    """{(x, y, z): block} after the commands run in order, or None if any
+    command has a mode, is not fill/setblock, or the batch is too large."""
+    cells, total = {}, 0
+    for cmd in cmds:
+        p = cmd.split()
+        if p and p[0] == "fill" and len(p) == 8:
+            x1, y1, z1, x2, y2, z2 = map(int, p[1:7])
+            n = (abs(x2 - x1) + 1) * (abs(y2 - y1) + 1) * (abs(z2 - z1) + 1)
+            total += n
+            if total > MAX_CELLS:
+                return None
+            for x in range(min(x1, x2), max(x1, x2) + 1):
+                for y in range(min(y1, y2), max(y1, y2) + 1):
+                    for z in range(min(z1, z2), max(z1, z2) + 1):
+                        cells[x, y, z] = p[7]
+        elif p and p[0] == "setblock" and len(p) == 5:
+            cells[tuple(map(int, p[1:4]))] = p[4]
+            total += 1
+        else:
+            return None
+    return cells
+
+
+def groups(cells: dict) -> list[tuple[str, list]]:
+    """(block, positions) in placing order."""
+    by = {}
+    for pos, block in cells.items():
+        by.setdefault(block, []).append(pos)
+    return sorted(by.items(), key=lambda kv: (_order(kv[0]), kv[0]))
+
+
+class Live:
+    def __init__(self, mc, Block, Vec3):
+        self.mc, self.Block, self.Vec3 = mc, Block, Vec3
+
+    @classmethod
+    def connect(cls):
+        """A live connection, or None (not installed, switched off, or no answer)."""
+        if os.environ.get("BRIDGE_LIVE", "1") == "0":
+            return None
+        if DEPS.is_dir() and str(DEPS) not in sys.path:
+            sys.path.append(str(DEPS))
+        try:
+            from mcpq import Block, Minecraft, Vec3
+            mc = Minecraft(os.environ.get("MCPQ_HOST", "127.0.0.1"), int(os.environ.get("MCPQ_PORT", "1789")))
+            mc.getPluginVersion()  # fails fast if the plugin is not there
+            return cls(mc, Block, Vec3)
+        except Exception:  # noqa: BLE001  (any failure means: use RCON)
+            return None
+
+    def place(self, cells: dict, progress=None) -> tuple[int, set[str]]:
+        """Set the cells; return (calls made, distinct errors). Waits until
+        the last block is really in the world (writes land on the next tick)."""
+        problems, calls, last = set(), 0, None
+        todo = groups(cells)
+        for i, (block, positions) in enumerate(todo, 1):
+            try:
+                self.mc.setBlockList(self.Block(block), [self.Vec3(*p) for p in positions])
+                if _order(block) <= 1 or last is None:  # wait on something that stays put
+                    last = (block, positions[-1])
+            except Exception as e:  # noqa: BLE001
+                problems.add(f"{block}: {e}"[:200])
+            calls += 1
+            if progress:
+                progress(i, len(todo))
+        if last:
+            want = last[0].split("[")[0].removeprefix("minecraft:")
+            end = time.time() + 15
+            while time.time() < end and self.mc.getBlock(self.Vec3(*last[1])) != want:
+                time.sleep(.01)
+        return calls, problems
