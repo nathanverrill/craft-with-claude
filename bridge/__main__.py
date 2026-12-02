@@ -1,6 +1,8 @@
 """Craft with Claude bridge CLI. Run from the repo root:
 
     python3 -m bridge cmd "time set day"
+    python3 -m bridge cmd "tp @me 100 80 -40"              # @me is the player who is asking
+    python3 -m bridge go castle                            # teleport to a build from the list
     python3 -m bridge pose [player]
     python3 -m bridge builds
     python3 -m bridge build eiffel --distance 20 height=120 [--preview]
@@ -13,6 +15,10 @@
     python3 -m bridge status start "<what was asked>" [--at X Y Z]  # beacon + bar, multi-step
     python3 -m bridge status agent scar "shaping the land" # a bar for what one agent is doing
     python3 -m bridge status done
+    python3 -m bridge spec - --look <<< "cyl 0 0 0 4 12 stone hollow"  # ... where you are looking
+    python3 -m bridge list                                 # what has been built, newest last
+    python3 -m bridge undo [name]                          # put back what a build replaced
+    python3 -m bridge again [name] --look                  # build it once more somewhere else
     python3 -m bridge export name X1 Y1 Z1 X2 Y2 Z2    # save a box to builds/name.nbt
     python3 -m bridge place name X Y Z                  # place builds/name.nbt there
 """
@@ -28,14 +34,15 @@ import sys
 import time
 from pathlib import Path
 
+from . import ledger
 from .builds import BUILDS
 from .geometry import (
-    FACINGS, FILL_LIMIT, Box, by_layer, check_command, facing_from_yaw, fill_commands, footprint,
-    origin_in_front,
+    FACINGS, FILL_LIMIT, MAX_Y, MIN_Y, Box, by_layer, cell_commands, check_command,
+    facing_from_yaw, fill_commands, footprint, origin_in_front, shape_boxes,
 )
 from .rcon import Rcon, RconError
 from .region import World
-from .status import Status, marker_over, site_of
+from .status import Status, locked, marker_over, site_of, standing_markers
 from .structure import export_box
 from .survey import front_view, png, summary, survey, top_view
 
@@ -104,15 +111,77 @@ def resolve_player(rcon: Rcon, name: str | None) -> str:
     )
 
 
-def player_pose(rcon: Rcon, player: str):
-    """Return ((x, y, z), yaw) for an online player."""
+def player_view(rcon: Rcon, player: str):
+    """Return ((x, y, z), yaw, pitch) for an online player."""
     if not PLAYER_NAME.fullmatch(player):
         raise RconError(f"'{player}' is not a valid player name")
     pos = re.findall(NUM + "d", rcon.command(f"data get entity {player} Pos"))
     rot = re.findall(NUM + "f", rcon.command(f"data get entity {player} Rotation"))
     if len(pos) != 3 or len(rot) != 2:
         raise RconError(f"Player '{player}' is not online")
-    return tuple(float(v) for v in pos), float(rot[0])
+    return tuple(float(v) for v in pos), float(rot[0]), float(rot[1])
+
+
+def player_pose(rcon: Rcon, player: str):
+    """Return ((x, y, z), yaw) for an online player."""
+    pos, yaw, _ = player_view(rcon, player)
+    return pos, yaw
+
+
+EYE = 1.62  # eye height of a standing player
+REACH = 128  # blocks a look is followed
+
+
+def look_target(rcon: Rcon, pos, yaw: float, pitch: float, reach: int = REACH):
+    """Follow the player's line of sight to the first block that is not air,
+    water or a plant. Returns (the block hit, the empty cell just before it),
+    or None if nothing loaded is in the way."""
+    yr, pr = math.radians(yaw), math.radians(pitch)
+    step = (-math.sin(yr) * math.cos(pr), -math.sin(pr), math.cos(yr) * math.cos(pr))
+    eye = (pos[0], pos[1] + EYE, pos[2])
+    before = tuple(math.floor(v) for v in eye)
+    for i in range(1, reach * 4):
+        cell = tuple(math.floor(e + d * i / 4) for e, d in zip(eye, step))
+        if cell == before:
+            continue
+        if cell[1] < MIN_Y or (cell[1] > MAX_Y and step[1] >= 0):
+            return None
+        if cell[1] <= MAX_Y:
+            reply = rcon.command("execute unless block {} {} {} #minecraft:replaceable"
+                                 .format(*cell))
+            if reply.startswith("Test passed"):
+                return cell, before
+            if not reply.startswith("Test failed"):
+                return None  # not loaded: too far to see
+        before = cell
+    return None
+
+
+def placement(rcon: Rcon, args):
+    """Where a build goes and which way it faces, from --on, --at, --look or
+    --distance. Returns (player, pos, origin, facing, forward, words for it)."""
+    player = resolve_player(rcon, args.player)
+    pos, yaw, pitch = player_view(rcon, player)
+    facing, forward = facing_from_yaw(yaw)
+    if args.on:  # in the frame of something built before
+        entry = ledger.find(args.on)
+        if not entry or not entry.get("origin"):
+            raise SystemExit(f"No build called '{args.on}' with a known origin. Try: bridge list")
+        origin, facing = tuple(entry["origin"]), entry["facing"]
+        return player, pos, origin, facing, dict(FACINGS)[facing], f"on {entry['name']}"
+    if args.facing:
+        facing, forward = args.facing, dict(FACINGS)[args.facing]
+    if args.at:
+        origin = tuple(args.at)
+        return player, pos, origin, facing, forward, "at {} {} {}".format(*origin)
+    if args.look:
+        target = look_target(rcon, pos, yaw, pitch)
+        if not target:
+            raise SystemExit(f"{player} is not looking at anything within {REACH} blocks")
+        origin = target[1]
+        return player, pos, origin, facing, forward, f"where {player} is looking"
+    origin = origin_in_front(pos, forward, args.distance)
+    return player, pos, origin, facing, forward, f"{args.distance} blocks {facing} of {player}"
 
 
 def parse_params(pairs: list[str]) -> dict:
@@ -154,22 +223,55 @@ def send(rcon: Rcon, cmds: list[str], pace: float,
     return len(cmds), problems
 
 
+def take_snapshot(rcon: Rcon, cmds: list[str]):
+    """What the cells `cmds` will change hold now, read from the saved world.
+    None if there are too many, or the world's files are not on this machine."""
+    region = Path(os.environ.get("WORLD_REGION_DIR", REGION_DIR))
+    if not region.is_dir():
+        return None
+    rcon.command("save-all flush")  # always: hand-made changes must be in it too
+    DIRTY.unlink(missing_ok=True)
+    cells = ledger.snapshot(World(region), cmds)
+    for cell in standing_markers() & set(cells or ()):
+        cells[cell] = "air"  # our own beacon is not part of the world
+    return cells
+
+
 def run_with_status(rcon: Rcon, title: str, cmds: list[str], pace: float, pos,
-                    say: str | None = None) -> tuple[int, set[str]]:
+                    say: str | None = None, record: dict | None = None) -> tuple[int, set[str]]:
     """Send `cmds` with a beacon over the middle of the build's own site and
-    boss bars naming what was asked."""
+    boss bars naming what was asked. With `record` (origin, facing, spec), the
+    build is entered in the ledger with what it replaced, so it can be undone."""
     site = site_of(cmds)
-    open_request = Status.attach(rcon)  # `bridge status start` already showed the ask
-    if open_request:
-        if site:
-            open_request.cover(site)
-        result = send(rcon, cmds, pace, open_request)
-        open_request.save()  # keeps a failure and the beacon's cells for `status done`
-        return result
+
+    def remember(into=None):
+        if record is None or not site:
+            return None
+        return ledger.record(site, take_snapshot(rcon, cmds), name=title, say=say,
+                             into=into, **record)["id"]
+
+    with locked():
+        open_request = Status.attach(rcon)  # `bridge status start` already showed the ask
+        if open_request:
+            if record is not None and site:  # every step of a request is one build
+                open_request.entry = remember(open_request.entry)
+            if site:
+                open_request.cover(site)
+            result = send(rcon, cmds, pace, open_request)
+            open_request.save()  # keeps a failure and the beacon's cells for `status done`
+            return result
+    remember()
     origin = marker_over(site) if site else tuple(math.floor(v) for v in pos)
     with Status(rcon, say or title, origin) as status:
         status.located = True
-        return send(rcon, cmds, pace, status)
+        sent, problems = send(rcon, cmds, pace, status)
+        if problems:
+            status.note = sorted(problems)[0]
+        return sent, problems
+
+
+def box_lines(boxes: list[Box]) -> str:
+    return "\n".join(" ".join(map(str, box)) for box in boxes)
 
 
 def cmd_build(rcon: Rcon, args) -> None:
@@ -179,18 +281,23 @@ def cmd_build(rcon: Rcon, args) -> None:
         boxes = BUILDS[args.name](**parse_params(args.params))
     except TypeError as e:
         raise SystemExit(f"Bad parameters for {args.name}: {e}") from e
-    player = resolve_player(rcon, args.player)
-    pos, yaw = player_pose(rcon, player)
-    facing, forward = facing_from_yaw(yaw)
-    origin = origin_in_front(pos, forward, args.distance)
+    spec = box_lines(boxes)
     if args.preview:
         boxes = footprint(boxes)
-
-    sent, problems = run_with_status(rcon, args.name, fill_commands(boxes, origin, forward),
-                                     args.pace, pos, args.say)
+        spec = box_lines(boxes)
     what = "Previewed footprint of" if args.preview else "Built"
-    print(f"{what} {args.name} {args.distance} blocks {facing} of {player}, "
-          f"origin {origin[0]} {origin[1]} {origin[2]} ({sent} fills)")
+    place_boxes(rcon, args, args.name, boxes, spec, what)
+
+
+def place_boxes(rcon: Rcon, args, name: str, boxes: list[Box], spec: str,
+                what: str = "Built") -> None:
+    """Build local boxes where the placement arguments say, and report."""
+    player, pos, origin, facing, forward, where = placement(rcon, args)
+    sent, problems = run_with_status(
+        rcon, name, fill_commands(boxes, origin, forward), args.pace, pos, args.say,
+        record={"origin": origin, "facing": facing, "spec": spec})
+    frame = "" if args.at else f", origin {origin[0]} {origin[1]} {origin[2]}"
+    print(f"{what} {name} {where}{frame}, facing {facing} ({sent} fills)")
     if problems:
         print(f"{len(problems)} distinct errors, e.g.: {sorted(problems)[0]}")
         sys.exit(1)
@@ -262,27 +369,31 @@ def cmd_status(rcon: Rcon, args) -> None:
             raise SystemExit('status start needs what was asked: status start "<the request>"')
         player = resolve_player(rcon, args.player)
         pos, _ = player_pose(rcon, player)
-        status = Status(rcon, " ".join(args.text), args.at or tuple(math.floor(v) for v in pos))
-        status.located = bool(args.at)  # else the first command moves it to its site
-        status.start(place_marker=bool(args.at))
-        status.save()
+        with locked():
+            status = Status(rcon, " ".join(args.text),
+                            args.at or tuple(math.floor(v) for v in pos))
+            status.located = bool(args.at)  # else the first command moves it to its site
+            status.start(place_marker=bool(args.at))
+            status.save()
         return
-    status = Status.attach(rcon)
-    if not status:
-        raise SystemExit("No status is showing. Open one with: status start \"<the request>\"")
-    if args.step == "at":
-        status.move(tuple(int(v) for v in args.text[:3]))
-        status.save()
-    elif args.step == "agent":
-        name, *doing = args.text
-        if not doing:
-            status.agent_done(name)
+    with locked():
+        status = Status.attach(rcon)
+        if not status:
+            raise SystemExit("No status is showing. Open one with: status start \"<the request>\"")
+        if args.step == "at":
+            status.move(tuple(int(v) for v in args.text[:3]))
+            status.save()
+        elif args.step == "agent":
+            name, *doing = args.text
+            if not doing:
+                status.agent_done(name)
+            else:
+                status.agent(name, " ".join(doing))
+            status.save()
         else:
-            status.agent(name, " ".join(doing))
-        status.save()
-    else:  # done or fail
-        status.finish(failed=args.step == "fail")
-        Status.forget()
+            Status.forget()
+    if args.step in ("done", "fail"):  # the text, if any, is the line for chat
+        status.finish(failed=args.step == "fail", note=" ".join(args.text))
 
 
 FILL_MODE = re.compile(r"hollow|outline|keep|destroy|replace [a-z0-9_:]+(\[[a-z0-9_=,]+\])?")
@@ -303,70 +414,129 @@ def spec_box(lo, hi, block: str, mode: str = "") -> Box:
     return Box(*lo, *hi, block)
 
 
-def spec_boxes(path: str) -> tuple[str, list[Box]]:
-    """Read a box spec from a file, or from stdin when `path` is "-".
+SHAPES = ("cyl", "sphere", "dome", "pyramid", "line")
 
-    Positions are whole numbers in the player's frame (right, up, forward from
-    the build origin). Two forms:
 
-    Lines, the short one: `r1 u1 f1 r2 u2 f2 block [mode]`, one box per line,
-    where mode is hollow, outline, keep, destroy or `replace <block>`. A first
-    line starting with # is the name.
+def parse_spec(text: str, name: str = "build") -> tuple[str, list[Box]]:
+    """Boxes from a spec. Positions are whole numbers in the player's frame
+    (right, up, forward from the build origin). Two forms:
+
+    Lines, the short one, one box or shape per line. A first line starting
+    with # is the name.
+        r1 u1 f1 r2 u2 f2 block [mode]   mode: hollow, outline, keep, destroy, replace <block>
+        cyl r u f radius height block [hollow]
+        sphere r u f radius block [hollow]      dome ... is its upper half
+        pyramid r1 u f1 r2 f2 block [hollow]    a stepped roof over that rectangle
+        line r1 u1 f1 r2 u2 f2 block
 
     JSON: {"name": "...", "boxes": [{"from": [r, u, f], "to": [r, u, f],
     "m": "stone", "mode": "hollow"}]}.
     """
-    try:
-        text = sys.stdin.read() if path == "-" else Path(path).read_text()
-        name = "build" if path == "-" else Path(path).stem
-        boxes = []
-        if text.lstrip().startswith("{"):
-            spec = json.loads(text)
-            name = str(spec.get("name", name))
-            for b in spec["boxes"]:
-                boxes.append(spec_box(b["from"], b["to"], b["m"], b.get("mode", "")))
-        else:
-            for n, line in enumerate(text.splitlines(), 1):
-                line = line.strip()
-                if line.startswith("#"):
-                    if not boxes and n == 1:
-                        name = line.lstrip("# ") or name
+    boxes = []
+    if text.lstrip().startswith("{"):
+        spec = json.loads(text)
+        name = str(spec.get("name", name))
+        for b in spec["boxes"]:
+            boxes.append(spec_box(b["from"], b["to"], b["m"], b.get("mode", "")))
+    else:
+        for n, line in enumerate(text.splitlines(), 1):
+            line = line.strip()
+            if line.startswith("#"):
+                if not boxes and n == 1:
+                    name = line.lstrip("# ") or name
+                continue
+            if not line:
+                continue
+            try:
+                parts = line.split()
+                if parts[0] in SHAPES:
+                    kind, *rest = parts
+                    hollow = rest[-1] == "hollow"
+                    *nums, block = rest[:-1] if hollow else rest
+                    block = block.removeprefix("minecraft:")
+                    if not BLOCK_ID.fullmatch(block):
+                        raise ValueError(f"'{block}' is not a block id")
+                    boxes += shape_boxes(kind, [int(v) for v in nums], block, hollow)
                     continue
-                if not line:
-                    continue
-                parts = line.split(None, 7)
-                try:
-                    if len(parts) < 7:
-                        raise ValueError("expected: r1 u1 f1 r2 u2 f2 block [mode]")
-                    nums = [int(v) for v in parts[:6]]
-                    boxes.append(spec_box(nums[:3], nums[3:], parts[6],
-                                          " ".join(parts[7:]).strip()))
-                except ValueError as e:
-                    raise ValueError(f"line {n}: {e}") from e
-        if not boxes:
-            raise ValueError("no boxes")
-    except (OSError, ValueError, KeyError, TypeError) as e:
-        raise SystemExit(f"{path}: {e}") from e
+                if len(parts) < 7:
+                    raise ValueError("expected: r1 u1 f1 r2 u2 f2 block [mode]")
+                nums = [int(v) for v in parts[:6]]
+                boxes.append(spec_box(nums[:3], nums[3:], parts[6], " ".join(parts[7:])))
+            except ValueError as e:
+                raise ValueError(f"line {n}: {e}") from e
+    if not boxes:
+        raise ValueError("no boxes")
     return name, boxes
 
 
+def spec_boxes(path: str) -> tuple[str, str, list[Box]]:
+    """Read a box spec from a file, or from stdin when `path` is "-".
+    Returns (name, the spec's text, boxes)."""
+    try:
+        text = sys.stdin.read() if path == "-" else Path(path).read_text()
+        name, boxes = parse_spec(text, "build" if path == "-" else Path(path).stem)
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        raise SystemExit(f"{path}: {e}") from e
+    return name, text, boxes
+
+
 def cmd_spec(rcon: Rcon, args) -> None:
-    """Build a box spec in front of the player."""
-    name, boxes = spec_boxes(args.file)
+    """Build a box spec in front of the player, or wherever the arguments say."""
+    name, text, boxes = spec_boxes(args.file)
+    place_boxes(rcon, args, name, boxes, text)
+
+
+def cmd_again(rcon: Rcon, args) -> None:
+    """Build something from the ledger once more, somewhere else."""
+    entry = ledger.find(args.name)
+    if not entry or not entry.get("spec"):
+        raise SystemExit("Nothing to repeat: only builds made with `build` or `spec` can be. "
+                         "Try: bridge list")
+    name, boxes = parse_spec(entry["spec"], entry["name"])
+    place_boxes(rcon, args, entry["name"], boxes, entry["spec"])
+
+
+YAWS = {"south": 0, "west": 90, "north": 180, "east": -90}
+
+
+def cmd_go(rcon: Rcon, args) -> None:
+    """Teleport the player to a build from the ledger: a few blocks in front of
+    it, facing it (or on top of it, if it has no known front)."""
+    entry = ledger.find(args.name)
+    if not entry:
+        raise SystemExit("No such build. Try: bridge list")
     player = resolve_player(rcon, args.player)
-    pos, yaw = player_pose(rcon, player)
-    facing, forward = facing_from_yaw(yaw)
-    if args.at:  # an exact spot, with the spec's forward pointing the way given
-        facing = args.facing or facing
-        forward = dict(FACINGS)[facing]
-        origin = tuple(args.at)
+    if not PLAYER_NAME.fullmatch(player):
+        raise RconError(f"'{player}' is not a valid player name")
+    if entry.get("origin"):
+        fx, fz = dict(FACINGS)[entry["facing"]]
+        x, y, z = entry["origin"]
+        spot = f"{x - 4 * fx + 0.5} {y} {z - 4 * fz + 0.5} {YAWS[entry['facing']]} 0"
     else:
-        origin = origin_in_front(pos, forward, args.distance)
-    sent, problems = run_with_status(rcon, name, fill_commands(boxes, origin, forward),
-                                     args.pace, pos, args.say)
-    where = f"at {origin[0]} {origin[1]} {origin[2]}" if args.at else \
-        f"{args.distance} blocks {facing} of {player}"
-    print(f"Built {name} {where} ({sent} fills)")
+        (x1, _, z1), (x2, y2, z2) = entry["lo"], entry["hi"]
+        spot = f"{(x1 + x2) // 2 + 0.5} {y2 + 1} {(z1 + z2) // 2 + 0.5}"
+    print(rcon.command(f"tp {player} {spot}"))
+
+
+def cmd_undo(rcon: Rcon, args) -> None:
+    """Put back what a build replaced (the newest build, or the one named)."""
+    entry = ledger.find(args.name)
+    if not entry:
+        raise SystemExit("Nothing to undo. Try: bridge list")
+    if not entry.get("undo"):
+        raise SystemExit(f"{entry['name']} was too big to keep an undo for. "
+                         "Restore a backup from backups/ instead.")
+    cmds = []
+    for path in reversed(entry["undo"]):  # the last step first
+        cmds += cell_commands(ledger.load_cells(path))
+    try:
+        pos, _ = player_pose(rcon, resolve_player(rcon, args.player))
+    except RconError:
+        sent, problems = send(rcon, cmds, 0)
+    else:
+        sent, problems = run_with_status(rcon, f"Undo {entry['name']}", cmds, 0, pos)
+    ledger.remove(entry["id"])
+    print(f"Undid {entry['name']} (#{entry['id']}): put back {sent} boxes of blocks")
     if problems:
         print(f"{len(problems)} distinct errors, e.g.: {sorted(problems)[0]}")
         sys.exit(1)
@@ -374,15 +544,10 @@ def cmd_spec(rcon: Rcon, args) -> None:
 
 def cmd_demo(rcon: Rcon, args) -> None:
     """A throwaway tower, one layer per command, to watch the status beacon."""
-    player = resolve_player(rcon, args.player)
-    pos, yaw = player_pose(rcon, player)
-    _, forward = facing_from_yaw(yaw)
-    origin = origin_in_front(pos, forward, args.distance)
     layers = [Box(-2, up, 0, 2, up, 4, "white_concrete" if up % 2 else "light_blue_concrete")
               for up in range(12)]
-    run_with_status(rcon, "Demo tower", fill_commands(layers, origin, forward),
-                    args.pace, pos, args.say)
-    print("Demo done. The tower is real: remove it with /fill if you don't want it.")
+    place_boxes(rcon, args, "Demo tower", layers, box_lines(layers))
+    print("The tower is real: remove it with `python3 -m bridge undo`.")
 
 
 def read_commands(path: str) -> list[str]:
@@ -411,7 +576,7 @@ def cmd_run(args) -> None:
             sent, problems = send(rcon, cmds, args.pace)  # nobody to show the beacon to
         else:
             sent, problems = run_with_status(rcon, Path(args.file).stem, cmds, args.pace,
-                                             pos, args.say)
+                                             pos, args.say, record={})
     print(f"Ran {sent} commands from {args.file}")
     if problems:
         print(f"{len(problems)} distinct errors, e.g.: {sorted(problems)[0]}")
@@ -434,15 +599,39 @@ def main() -> None:
     p = sub.add_parser("pose", help="show a player's position and facing")
     p.add_argument("player", nargs="?")
     sub.add_parser("builds", help="list available builds and their parameters")
+    def where(p, distance: int = 5) -> None:
+        """The arguments that say where a build goes (see `placement`)."""
+        p.add_argument("--distance", type=int, default=distance, help="blocks ahead of the player")
+        p.add_argument("--look", action="store_true",
+                       help="build where the player is looking (the empty cell in front of "
+                            "the block under the crosshair) instead of --distance ahead")
+        p.add_argument("--at", nargs=3, type=int, metavar=("X", "Y", "Z"),
+                       help="build at this exact spot (the build's 0 0 0)")
+        p.add_argument("--facing", choices=[name for name, _ in FACINGS],
+                       help="which way the build's forward points (default: where you face)")
+        p.add_argument("--on", metavar="NAME",
+                       help="build in the frame of an earlier build (same 0 0 0 and facing), "
+                            "to add to it: see `bridge list`")
+        p.add_argument("--player")
+        p.add_argument("--say", help="what was asked, shown on the status bar")
+        p.add_argument("--pace", type=float, default=0, metavar="SECONDS",
+                       help="build up layer by layer over this many seconds (for recording)")
+
     p = sub.add_parser("build", help="build a structure in front of a player")
     p.add_argument("name")
     p.add_argument("params", nargs="*", help="key=value overrides")
-    p.add_argument("--distance", type=int, default=5, help="blocks ahead of the player")
-    p.add_argument("--player")
-    p.add_argument("--say", help="what was asked, shown on the status bar")
     p.add_argument("--preview", action="store_true", help="only outline the footprint")
-    p.add_argument("--pace", type=float, default=0, metavar="SECONDS",
-                   help="build up layer by layer over this many seconds (for recording)")
+    where(p)
+    p = sub.add_parser("list", help="what has been built, newest last")
+    p = sub.add_parser("undo", help="put back what a build replaced (default: the newest)")
+    p.add_argument("name", nargs="?", help="a name or #id from `bridge list`")
+    p.add_argument("--player")
+    p = sub.add_parser("go", help="teleport to a build from `bridge list`")
+    p.add_argument("name", nargs="?", help="a name or #id (default: the newest)")
+    p.add_argument("--player")
+    p = sub.add_parser("again", help="build something from `bridge list` once more")
+    p.add_argument("name", nargs="?", help="a name or #id (default: the newest)")
+    where(p)
     p = sub.add_parser("survey", help="read the terrain in front of a player into out/")
     p.add_argument("--distance", type=int, default=10, help="blocks ahead of the player")
     p.add_argument("--width", type=int, default=48)
@@ -454,27 +643,18 @@ def main() -> None:
     p = sub.add_parser("status", help="show what a request is doing (beacon and boss bars)")
     p.add_argument("step", choices=["start", "agent", "at", "done", "fail"],
                    help='start "<request>" | agent <name> "<doing>" (no text removes it) '
-                        "| at X Y Z (move the beacon) | done | fail")
+                        '| at X Y Z (move the beacon) | done ["<the answer, for chat>"] '
+                        '| fail ["<why>"]')
     p.add_argument("text", nargs="*")
     p.add_argument("--player")
     p.add_argument("--at", nargs=3, type=int, metavar=("X", "Y", "Z"),
                    help="start: where the beacon stands (default: where the build turns out to be)")
     p = sub.add_parser("spec", help="build a box spec (lines or JSON) in front of a player")
     p.add_argument("file", help="a spec file, or - to read it from stdin")
-    p.add_argument("--distance", type=int, default=5, help="blocks ahead of the player")
-    p.add_argument("--player")
-    p.add_argument("--pace", type=float, default=0, metavar="SECONDS",
-                   help="build up layer by layer over this many seconds")
-    p.add_argument("--say", help="what was asked, shown on the status bar")
-    p.add_argument("--at", nargs=3, type=int, metavar=("X", "Y", "Z"),
-                   help="build at this exact spot (the spec's 0 0 0) instead of in front of you")
-    p.add_argument("--facing", choices=[name for name, _ in FACINGS],
-                   help="with --at: which way the spec's forward points (default: where you face)")
+    where(p)
     p = sub.add_parser("demo", help="build a small tower to watch the status beacon")
-    p.add_argument("--say", help="what was asked, shown on the status bar")
-    p.add_argument("--distance", type=int, default=8, help="blocks ahead of the player")
-    p.add_argument("--player")
-    p.add_argument("--pace", type=float, default=12, metavar="SECONDS")
+    where(p, distance=8)
+    p.set_defaults(pace=12)
     p = sub.add_parser("export", help="save a box of the world to builds/<name>.nbt")
     p.add_argument("name", type=name_arg)
     p.add_argument("corner1", nargs=3, type=int, metavar=("X1", "Y1", "Z1"))
@@ -497,6 +677,10 @@ def main() -> None:
         for name, fn in BUILDS.items():
             print(f"{name}{inspect.signature(fn)} - {fn.__doc__}")
         return
+    if args.action == "list":
+        for entry in ledger.entries():
+            print(ledger.describe(entry))
+        return
 
     load_env()
     Status.detach = True  # don't hold the command while the result is shown
@@ -509,13 +693,22 @@ def main() -> None:
         with connect() as rcon:
             if args.action == "cmd":
                 mark_changed()  # it may be a command that changes blocks
-                print(rcon.command(args.command))
+                command = args.command.removeprefix("/")
+                if "@me" in command:  # the player who is asking
+                    command = command.replace("@me", resolve_player(rcon, None))
+                print(rcon.command(command))
+            elif args.action == "go":
+                cmd_go(rcon, args)
             elif args.action == "survey":
                 cmd_survey(rcon, args)
             elif args.action == "status":
                 cmd_status(rcon, args)
             elif args.action == "spec":
                 cmd_spec(rcon, args)
+            elif args.action == "again":
+                cmd_again(rcon, args)
+            elif args.action == "undo":
+                cmd_undo(rcon, args)
             elif args.action == "demo":
                 cmd_demo(rcon, args)
             elif args.action == "export":
@@ -524,8 +717,12 @@ def main() -> None:
                 cmd_place(rcon, args)
             elif args.action == "pose":
                 player = resolve_player(rcon, args.player)
-                (x, y, z), yaw = player_pose(rcon, player)
+                (x, y, z), yaw, pitch = player_view(rcon, player)
                 print(f"{player} at {x:.1f} {y:.1f} {z:.1f} facing {facing_from_yaw(yaw)[0]}")
+                target = look_target(rcon, (x, y, z), yaw, pitch)
+                if target:
+                    print("looking at {} {} {} (--look builds from {} {} {})"
+                          .format(*target[0], *target[1]))
             else:
                 cmd_build(rcon, args)
     except RconError as e:

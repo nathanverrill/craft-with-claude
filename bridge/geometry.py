@@ -109,15 +109,85 @@ def _merge(boxes: list[list], axis: int) -> list[list]:
     return out
 
 
-def cell_commands(cells: dict) -> list[str]:
-    """Commands for a {(x, y, z): block} dict in world coordinates, merged
-    into as few /fill boxes as a simple pass finds, bottom layer first."""
+def merged(cells: dict) -> list[list]:
+    """A {(x, y, z): block} dict as [x1, y1, z1, x2, y2, z2, block] boxes: as
+    few as a simple pass finds, bottom layer first."""
     boxes = [[x, y, z, x, y, z, block] for (x, y, z), block in cells.items()]
     for axis in (0, 2, 1):
         boxes = _merge(boxes, axis)
     boxes.sort(key=lambda b: (b[1], b[0], b[2]))
+    return boxes
+
+
+def _round(radius: int):
+    """Offsets (a, b) of a filled circle of this radius round a centre cell."""
+    reach = (radius + 0.5) ** 2
+    return {(a, b) for a in range(-radius, radius + 1) for b in range(-radius, radius + 1)
+            if a * a + b * b <= reach}
+
+
+def shape_boxes(kind: str, nums: list[int], block: str, hollow: bool = False) -> list[Box]:
+    """Boxes for a round or sloped shape, in local (right, up, forward):
+
+    cyl R U F radius height      an upright cylinder standing on R U F
+    sphere R U F radius          a ball centred on R U F
+    dome R U F radius            its upper half, standing on R U F
+    pyramid R1 U F1 R2 F2        a stepped pyramid (a hip roof) over that rectangle
+    line R1 U1 F1 R2 U2 F2       a one-block line between two cells
+
+    `hollow` keeps only the shell: a tube with no caps, a dome or pyramid with
+    no floor."""
+    need = {"cyl": 5, "sphere": 4, "dome": 4, "pyramid": 5, "line": 6}
+    if kind not in need:
+        raise ValueError(f"'{kind}' is not a shape")
+    if len(nums) != need[kind]:
+        raise ValueError(f"{kind} takes {need[kind]} numbers")
+    if kind != "line" and not 0 <= nums[3] <= 64 and kind != "pyramid":
+        raise ValueError(f"{kind} radius must be 0 to 64")
+    if max(abs(v) for v in nums) > 400:
+        raise ValueError(f"{kind} is too big or too far from the build's origin")
+    cells = set()
+    if kind == "cyl":
+        r0, u0, f0, radius, height = nums
+        disc = _round(radius)
+        if hollow:
+            disc = {(a, b) for a, b in disc
+                    if not {(a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)} <= disc}
+        cells = {(r0 + a, u0 + h, f0 + b) for a, b in disc for h in range(height)}
+    elif kind in ("sphere", "dome"):
+        r0, u0, f0, radius = nums
+        reach = (radius + 0.5) ** 2
+        span = range(-radius, radius + 1)
+        ball = {(a, h, b) for a in span for h in span for b in span
+                if a * a + h * h + b * b <= reach}
+        if hollow:
+            ball = {(a, h, b) for a, h, b in ball if not {
+                (a + 1, h, b), (a - 1, h, b), (a, h + 1, b), (a, h - 1, b),
+                (a, h, b + 1), (a, h, b - 1)} <= ball}
+        cells = {(r0 + a, u0 + h, f0 + b) for a, h, b in ball if kind == "sphere" or h >= 0}
+    elif kind == "pyramid":
+        r1, u0, f1, r2, f2 = nums
+        (r1, r2), (f1, f2) = sorted((r1, r2)), sorted((f1, f2))
+        level = 0
+        while r1 <= r2 and f1 <= f2:
+            for r in range(r1, r2 + 1):
+                for f in range(f1, f2 + 1):
+                    if not hollow or r in (r1, r2) or f in (f1, f2):
+                        cells.add((r, u0 + level, f))
+            r1, r2, f1, f2, level = r1 + 1, r2 - 1, f1 + 1, f2 - 1, level + 1
+    else:
+        a, b = nums[:3], nums[3:]
+        steps = max(abs(q - p) for p, q in zip(a, b))
+        cells = {tuple(round(p + (q - p) * i / max(1, steps)) for p, q in zip(a, b))
+                 for i in range(steps + 1)}
+    return [Box(*box) for box in merged({cell: block for cell in cells})]
+
+
+def cell_commands(cells: dict) -> list[str]:
+    """Commands for a {(x, y, z): block} dict in world coordinates, merged
+    into as few /fill boxes as a simple pass finds, bottom layer first."""
     cmds = []
-    for x1, y1, z1, x2, y2, z2, block in boxes:
+    for x1, y1, z1, x2, y2, z2, block in merged(cells):
         if not MIN_Y <= y1 <= y2 <= MAX_Y:
             continue
         if (x1, y1, z1) == (x2, y2, z2):

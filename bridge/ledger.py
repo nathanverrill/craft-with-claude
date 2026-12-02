@@ -1,0 +1,144 @@
+"""Remember what was built where, so it can be named, repeated and undone.
+
+Every build made through the bridge gets an entry in builds/index.json: its
+name, the box it covers, the frame it was built in (origin and facing) and,
+for box specs, the spec itself. Just before the blocks go in, the cells the
+commands are about to change are read from the saved world and kept in
+builds/.undo/, so `bridge undo` can put them back with plain fill/setblock.
+Block entities (chest contents, sign text) are not kept. A build that changes
+more than SNAPSHOT_LIMIT cells is recorded without an undo: use a backup.
+"""
+
+import gzip
+import json
+import re
+import time
+from pathlib import Path
+
+INDEX = Path("builds/index.json")
+UNDO_DIR = Path("builds/.undo")
+SNAPSHOT_LIMIT = 400_000  # cells; above this a build has no undo
+KEEP = 30  # entries; older ones and their snapshots are dropped
+
+
+def slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_") or "build"
+
+
+def command_boxes(cmds: list[str]):
+    """The (lo, hi) box of every fill/setblock in `cmds`."""
+    for cmd in cmds:
+        parts = cmd.split()
+        n = {"fill": 6, "setblock": 3}.get(parts[0] if parts else "")
+        if n:
+            v = [int(p) for p in parts[1:1 + n]]
+            a, b = v[:3], v[-3:]
+            yield tuple(map(min, a, b)), tuple(map(max, a, b))
+
+
+def snapshot(world, cmds: list[str], limit: int = SNAPSHOT_LIMIT):
+    """{(x, y, z): block} for every cell `cmds` may change, or None if that
+    is more than `limit` cells."""
+    cells = {}
+    for (x1, y1, z1), (x2, y2, z2) in command_boxes(cmds):
+        if (x2 - x1 + 1) * (y2 - y1 + 1) * (z2 - z1 + 1) > limit:
+            return None
+        for x in range(x1, x2 + 1):
+            for y in range(y1, y2 + 1):
+                for z in range(z1, z2 + 1):
+                    if (x, y, z) not in cells:
+                        cells[x, y, z] = world.block(x, y, z)
+        if len(cells) > limit:
+            return None
+    return cells
+
+
+def save_cells(path: Path, cells: dict) -> None:
+    palette: dict[str, int] = {}
+    data = [[x, y, z, palette.setdefault(block, len(palette))]
+            for (x, y, z), block in cells.items()]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(gzip.compress(json.dumps(
+        {"palette": list(palette), "cells": data}, separators=(",", ":")).encode()))
+
+
+def load_cells(path: Path) -> dict:
+    saved = json.loads(gzip.decompress(Path(path).read_bytes()))
+    palette = saved["palette"]
+    return {(x, y, z): palette[i] for x, y, z, i in saved["cells"]}
+
+
+def entries(index: Path = INDEX) -> list[dict]:
+    try:
+        return json.loads(index.read_text())
+    except (OSError, ValueError):
+        return []
+
+
+def _write(items: list[dict], index: Path) -> None:
+    for old in items[:-KEEP]:
+        for path in old.get("undo") or []:
+            Path(path).unlink(missing_ok=True)
+    index.parent.mkdir(parents=True, exist_ok=True)
+    tmp = index.with_suffix(".tmp")
+    tmp.write_text(json.dumps(items[-KEEP:], indent=1))
+    tmp.replace(index)
+
+
+def find(name: str | None = None, index: Path = INDEX) -> dict | None:
+    """The newest entry, or the newest whose name matches `name` (a number
+    is an id; otherwise any entry whose name contains the words)."""
+    items = entries(index)
+    if name is None:
+        return items[-1] if items else None
+    want = slug(name)
+    for entry in reversed(items):
+        if str(entry["id"]) == name.lstrip("#") or want in slug(entry["name"]):
+            return entry
+    return None
+
+
+def record(site, cells, *, name: str, say: str | None = None, origin=None, facing=None,
+           spec: str | None = None, into: int | None = None, index: Path = INDEX,
+           undo_dir: Path = UNDO_DIR) -> dict:
+    """Add a build, or with `into` (an entry id) add one more step to it.
+    `cells` is the snapshot taken before the step, or None if there is none."""
+    items = entries(index)
+    entry = next((e for e in items if e["id"] == into), None) if into else None
+    if entry is None:
+        entry = {"id": max((e["id"] for e in items), default=0) + 1, "name": name,
+                 "say": say, "time": int(time.time()), "lo": list(site[0]),
+                 "hi": list(site[1]), "origin": origin and list(origin), "facing": facing,
+                 "spec": spec, "undo": []}
+        items.append(entry)
+    else:
+        entry["lo"] = list(map(min, entry["lo"], site[0]))
+        entry["hi"] = list(map(max, entry["hi"], site[1]))
+    if cells is None:
+        entry["undo"] = None  # one step without a snapshot: the build can't be undone
+    elif entry["undo"] is not None:
+        path = undo_dir / f"{entry['id']}-{len(entry['undo'])}.json.gz"
+        save_cells(path, cells)
+        entry["undo"].append(str(path))
+    _write(items, index)
+    return entry
+
+
+def remove(entry_id: int, index: Path = INDEX) -> None:
+    items = entries(index)
+    for entry in items:
+        if entry["id"] == entry_id:
+            for path in entry.get("undo") or []:
+                Path(path).unlink(missing_ok=True)
+    _write([e for e in items if e["id"] != entry_id], index)
+
+
+def describe(entry: dict, now: float | None = None) -> str:
+    (x1, y1, z1), (x2, y2, z2) = entry["lo"], entry["hi"]
+    age = int((now or time.time()) - entry["time"])
+    ago = f"{age // 3600}h ago" if age >= 3600 else f"{age // 60}m ago"
+    frame = f", origin {' '.join(map(str, entry['origin']))} facing {entry['facing']}" \
+        if entry.get("origin") else ""
+    undo = "" if entry.get("undo") else ", no undo"
+    return (f"#{entry['id']} {entry['name']}: {x2 - x1 + 1}x{y2 - y1 + 1}x{z2 - z1 + 1} "
+            f"from {x1} {y1} {z1} to {x2} {y2} {z2}{frame}, {ago}{undo}")
