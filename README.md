@@ -107,8 +107,8 @@ Everything Claude does shows up in the game, so you never need to look at the te
 
 **A simple request** ("put a round stone tower on that hill"):
 
-1. The moment a prompt about the game arrives, before Claude has thought about it, a yellow boss bar reads **"Claude: <what you said>"** with a second bar under it that keeps changing ("Gallivanting...", "Noodling...", "Percolating...") so you can see it hasn't hung. Two hooks in `.claude/settings.json` do this and tidy up when Claude's turn ends. Prompts about the project itself ("commit that", "update the README") don't show in the game.
-2. A few seconds later the second bar says what Claude is doing ("claude: designing the tower...", with moving dots) and a beacon on a small iron base appears floating over the spot where the build will go. Its beam marks the place from any direction.
+1. The moment a prompt about the game arrives, before Claude has thought about it, a yellow boss bar reads **"Claude: <what you said>"** with a second bar under it that keeps changing ("Gallivanting...", "Noodling...", "Percolating...") so you can see it hasn't hung, and a beacon appears over the spot you're looking at, underground too. Two hooks in `.claude/settings.json` do this and tidy up when Claude's turn ends. Prompts about the project itself ("commit that", "update the README") don't show in the game.
+2. A few seconds later the second bar says what Claude is doing ("claude: designing the tower...", with moving dots) and the beacon, on a small iron base, moves to float over the spot where the build will go. Its beam marks the place from any direction.
 3. When Claude has finished designing, the build rises from the ground up in a few seconds, and the bar counts the blocks as they go in ("Claude: round stone tower · 1,204 blocks placed"). The beacon moves to sit just above the finished build.
 4. The beam and the bar turn **green** and the bar reads "... - done". After about four seconds the beacon and the bar vanish, and only the build is left.
 
