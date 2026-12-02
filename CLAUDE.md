@@ -135,4 +135,4 @@ The order, without stopping to ask unless a rule in `WORLD_CONFIG.md` says to:
 ## Development
 
 - Tests: `cd app && python3 -m pytest` (pure Python, no server needed; needs `pip install pytest`).
-- The bridge is standard library only. Don't add dependencies without a reason.
+- The bridge is standard library only, except the optional live-connection client (mcpq) in `app/.deps`, which it imports only if present. Don't add dependencies without a reason; anything that only helps building here is fine, since Apex gets nothing but the world's blocks.

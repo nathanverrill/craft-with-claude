@@ -62,6 +62,7 @@ skills:
   - zonex-build
   - zonex-surfaces
 model: inherit
+effort: medium
 ---
 ```
 
@@ -71,6 +72,8 @@ model: inherit
   have to find them.
 - `model: inherit` uses the model selected in Claude Code. `world-check`
   is set to `haiku`.
+- `effort` is how much the agent thinks before acting: `low` for
+  designers, architects and `world-check`, `medium` for builders.
 
 A skill's own `description` says when to load it. An agent's skills reach it through `skills:`, by plain name, whether
 the skill is in its own plugin or in `.claude/skills/`.
@@ -95,6 +98,13 @@ flowchart TB
     config["WORLD_CONFIG.md"] --> check
 ```
 
+For most builds the builder loads the designer's skills itself (for
+example `monet-principles`) and takes the look from them, so there is one
+handoff instead of two. A designer agent writes a separate brief only for
+big builds, or reviews when asked. A named artwork ("the Water Lilies
+painting") is reproduced from an image of it, not designed in its maker's
+manner.
+
 Briefs are written in metres, proportions, light and material, so any
 builder can act on them. Builders translate a brief into blocks. Rules
 about this world (ordinary blocks only, must show on Bedrock, protected
@@ -115,9 +125,14 @@ sequenceDiagram
     Claude->>Bridge: status start "Dragon statue" --look --doing "choosing a builder"
     Bridge->>MC: boss bar, beacon over the site
     Claude->>Bridge: survey
-    Claude->>D: purpose and site
-    D-->>Claude: brief
-    Claude->>B: brief, site file, --at X Y Z
+    opt a rough part fits
+        Claude->>Bridge: run the rough build from app/generators/parts
+    end
+    opt big builds only
+        Claude->>D: purpose and site
+        D-->>Claude: brief
+    end
+    Claude->>B: request, designer skill to load, site file, --at X Y Z
     loop each pass
         B->>B: extend app/builds/dragon/dragon.py
         B->>Bridge: run app/out/dragon.txt
@@ -137,13 +152,17 @@ writes a box spec and Claude runs `bridge spec`.
 A builder works in passes (shape, then roofs or water, then openings and
 detail, then planting and interiors) and runs its command file after
 each, so the build grows in the world while the agent is still working.
+Each pass rises layer by layer over a few seconds, and the main bar counts
+the blocks placed.
 Each agent has a boss bar that says what it is doing and, with `--eta`,
 how long is left.
 
 ## What a builder writes
 
 A generator is one Python file in `app/builds/<name>/` (gitignored), shaped
-like `app/generators/example.py`:
+like `app/generators/example.py`. Where they fit, it starts from the tested
+parts in `app/generators/parts/` (terrain grading, ponds with a painted
+floor, willows, arched bridges, lily pads and planting) and refines them:
 
 1. Read the site file from `bridge survey`.
 2. Fill a dict of `(x, y, z) -> block` in world coordinates, with a seeded
