@@ -116,7 +116,7 @@ Everything Claude does shows up in the game, so you never need to look at the te
 
 1. The yellow boss bar with your request appears straight away, and the beacon goes up over the site as soon as Claude knows where the build will be, before any blocks are placed.
 2. Each agent gets its own bar under the main one, in its own colour, saying what it is doing right now: "scar: shaping the land", then "scar: planting trees". A bar disappears when its agent has finished.
-3. The build grows in passes while the agents work, instead of landing at the end: often a rough version within the first minute, then the land or the building's shape, then roofs and water, then windows and detail, then planting and interiors. Each pass rises layer by layer, and the main bar keeps a running count of blocks placed.
+3. The build grows in passes while the agents work, instead of landing at the end: first the land or the building's shape, then roofs and water, then windows and detail, then planting and interiors. Each pass rises layer by layer, and the main bar keeps a running count of blocks placed.
 4. The beacon stays over everything built so far, moving up and across as the build gets taller and wider.
 5. At the end the beam and main bar turn green ("... - done"), then everything except the build is removed.
 

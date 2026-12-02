@@ -14,7 +14,7 @@ Placing a full pond build of 16,056 blocks took **6.37 s over RCON and 0.25 s ov
 | Errors | 0 | 0 | |
 | Sample of 300 cells correct | 300/300 | 300/300 | |
 
-Measured with `app/scripts/bench_placement.py app/out/lilypond.json`. The script uses the full rough pond from `generators.parts.rough`, built in empty sky at y 200 and up. Water is swapped for stained glass and anything that needs support for plain glass, so nothing flows or drops. The area is force-loaded during the test. Raw result: `app/logs/bench-placement-20261202-151651.json`.
+Measured with `app/scripts/bench_placement.py`. On the day, the script used a full pond made by reusable generator parts, built in empty sky at y 200 and up, with water swapped for stained glass and anything that needs support for plain glass, so nothing flowed or dropped. Those parts have since been removed; the script now builds a similar made-up landscape of about 16,000 blocks over 26 kinds. The area is force-loaded during the test. Raw result: `app/logs/bench-placement-20261202-151651.json`.
 
 For scale, the real lily pond build sent 6,338 commands over RCON in 6.26 s, plus 1,216 more for the gravel sweep (`app/logs/events.jsonl`).
 

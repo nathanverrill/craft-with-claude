@@ -570,7 +570,7 @@ def cmd_heard() -> None:
     shown_in_game = False
     try:
         with connect() as rcon:
-            resolve_player(rcon, None, ENV)  # only if someone is there to see it
+            player = resolve_player(rcon, None, ENV)  # only if someone is there to see it
             with locked():
                 status = Status.attach(rcon)
                 if status and status.helpers:
@@ -580,6 +580,14 @@ def cmd_heard() -> None:
                 else:
                     status = Status(rcon, prompt, (0, 0, 0))
                     status.start(place_marker=False)
+                    # The beacon goes up at once, a few blocks in front of the player at head
+                    # height, so they see that something is happening; it moves to the build's
+                    # site once that is known. It only uses empty cells, so in a cave or a
+                    # tunnel it uses the air there (a beacon glows even with no sky above).
+                    pos, yaw = player_pose(rcon, player)
+                    _, forward = facing_from_yaw(yaw)
+                    x, y, z = origin_in_front(pos, forward, 4)
+                    status.move((x, y + 2, z))
                 status.agent("claude", THINKING)
                 status.save()
                 shown_in_game = True

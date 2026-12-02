@@ -31,11 +31,9 @@ brief or technique.
   and lava flow when placed: contain every source, and never let lava
   touch anything flammable.
 - **Leaves.** Place leaves as `persistent=true` so they do not decay.
-- **Stay in the surveyed box.** A build changes nothing outside the
-  area that was surveyed for it, and nothing behind the player.
-- **Do not build over other builds.** If the survey shows blocks that
-  are not natural terrain or trees, stop and ask before covering or
-  clearing them.
+- **Build where asked.** Underground, behind the player, over or into other
+  builds: wherever the request says. Keep to the cube the build was given.
+  Backups and `bridge undo` make mistakes cheap, so don't stop to ask.
 - **Back up first.** Run `app/scripts/backup.sh` before a build that clears,
   reshapes terrain or covers more than about 50 blocks in any direction.
 - **Deploys.** Nothing goes to Apex without the user's explicit go,

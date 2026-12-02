@@ -43,7 +43,6 @@ python3 -m bridge run app/out/build.txt                   # run a generated buil
 python3 -m bridge run app/out/build.txt --pace 60         # same, rising layer by layer over a minute (BRIDGE_GROW=0: all at once)
 python3 -m bridge cube --at 6 70 13 --facing south --size 20 12 20 --name hut   # what a cube holds now, as app/out/hut.grid.json
 python3 -m bridge put app/builds/hut/hut.grid.json --at 6 70 13 --facing south  # place a cube of blocks (.grid.json or .nbt)
-python3 -m generators.parts.rough pond app/out/site.json > app/out/pond.txt  # a rough pond from the reusable parts
 python3 -m bridge mural app/art/water-lilies.jpg --width 128   # reproduce a picture in blocks (--preview-only to check first)
 python3 -m bridge export house 0 60 0 30 90 30        # save a box as app/builds/house.nbt
 python3 -m bridge place house 100 64 100              # place it again
@@ -53,7 +52,7 @@ python3 -m bridge world load v2                       # switch back
 python3 -m bridge world save                          # archive the active world and its build list
 python3 -m bridge report --days 7 --json              # report from app/logs/: requests, time, tokens, builds
 app/scripts/backup.sh                                 # archive the active world to app/backups/
-app/scripts/bench_placement.py app/out/site.json      # time placing one build over RCON and over mcpq
+app/scripts/bench_placement.py                        # time placing one build over RCON and over mcpq
 docker compose --project-directory app down          # stop the server
 (cd app && python3 -m pytest)                         # run the tests (needs: pip install pytest)
 ```
@@ -67,7 +66,7 @@ About 4,500 lines of Python and shell in `app/bridge/`, `app/generators/` and `a
 - `app/patches/`: settings applied when the server starts: `geyser.json` (what Bedrock needs when running in Docker), `bstats.json` (turns off server usage statistics) and `mcpq.json` (lets the bridge reach the live connection from outside the container).
 - `app/bridge/`: RCON client, live placement over mcpq (`live.py`), geometry, parametric builds, the terrain survey (it reads the world's region files), the build status beacon and bars, the list of builds with undo, world versions (`worlds.py`), pictures to blocks (`image.py`), logs and reports (`stats.py`), and structure export/place.
 - `app/tests/`: pure-Python tests, no server needed.
-- `app/generators/`: `example.py`, the template for a build's generator, and `parts/`, reusable pieces (terrain grading, ponds and painted floors, willows, bridges, planting) with `rough.py` for a quick first version.
+- `app/generators/`: `example.py`, a sample generator written as code (builders now write cubes of blocks instead, see `app/bridge/cube.py`).
 - `app/builds/`: your own builds, generators, saved `.nbt` files and each world's build list (gitignored).
 - `app/scripts/`: world backup, Apex deploy and the placement benchmark.
 - `app/logs/`, `app/art/`, `app/.deps/`: logs and reports, pictures to reproduce, and the optional live-connection client (all gitignored).
