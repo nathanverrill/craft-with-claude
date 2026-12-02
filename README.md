@@ -142,6 +142,8 @@ When a request ends, the game also plays a short chime and prints one green line
 | "Undo that"                       | The last build is removed and what was there before comes back                  |
 | "Start a fresh world"             | The server switches to a new world with new terrain; the old one is kept        |
 
+Some phrases skip the thinking and happen the moment you say them: "a bunch of sheep here", "set them on fire", "make them giant", "make one rainbow", "lightning", "turn the spiders into pigs", "make it night", "make it rain", "go faster", "make me tiny", "undo". Say "Phoebe" for a surprise. The list is in `app/bridge/fast.py`.
+
 Every build is remembered by name with what it replaced (ask "what have you built?"), up to the last 30. Undo puts back blocks but not chest contents, and very large builds (over 400,000 changed blocks) have none: use `app/scripts/backup.sh` before those.
 
 To see it without building anything real, ask for "the demo": it raises a small throwaway tower over 12 seconds. To slow a real build down further (for watching or recording), ask for it, or add `--pace SECONDS`.

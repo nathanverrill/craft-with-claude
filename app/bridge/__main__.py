@@ -621,6 +621,20 @@ def cmd_heard() -> None:
         return
     if not prompt or prompt.startswith(("/", "<", "[")):
         return  # a command, or a note from an agent or the system: not a request
+    from . import fast
+    if fast.match(prompt):  # a known phrase: do it now, before the model has read it
+        began = time.time()
+        try:
+            with connect() as rcon:
+                done = fast.run(rcon, resolve_player(rcon, None, ENV), prompt, look_target, player_view)
+        except (RconError, OSError) as e:
+            done = None
+            stats.log_event("fast", prompt=prompt[:500], error=str(e)[:200])
+        if done:
+            stats.log_event("fast", prompt=prompt[:500], done=done, seconds=round(time.time() - began, 2))
+            print("Already done in the game by the fast path (do not do it again): " + "; ".join(done)
+                  + ". Reply in one short sentence that it is done.")
+            return
     if not is_game_request(prompt):
         stats.log_event("heard", prompt=prompt[:500], shown=False, game=False)
         return  # about the project, not the game: nothing to show in it

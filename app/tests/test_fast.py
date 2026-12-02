@@ -1,0 +1,64 @@
+import pytest
+
+from bridge import fast
+
+
+class Server:
+    def __init__(self):
+        self.sent = []
+
+    def command(self, cmd):
+        self.sent.append(cmd)
+        return "Summoned new Lightning Bolt" if "lightning" in cmd else "ok"
+
+
+def view(rcon, player):
+    return (0.5, 64.0, 0.5), 0.0, 30.0
+
+
+def look(rcon, pos, yaw, pitch):
+    return (0, 63, 6), (0, 64, 5)
+
+
+def run(prompt, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    s = Server()
+    done = fast.run(s, "Steve", prompt, look, view)
+    return done, s.sent
+
+
+@pytest.mark.parametrize("prompt", [
+    "Phoebe", "Put a whole bunch of sheep there.", "bunch of pigs here", "Turn those spiders into pigs.",
+    "Set those sheep on fire.", "set them on fire", "Make them giant.", "make the cows tiny", "Make one rainbow",
+    "Lightning", "make it explode", "Make it night.", "make it stormy", "stop time", "Make my player go a lot faster",
+    "jump higher", "night vision", "make me giant", "Make me normal", "take me to the castle",
+    "put another one over there", "Undo that."])
+def test_demo_phrases_are_fast(prompt):
+    assert fast.match(prompt), prompt
+
+
+@pytest.mark.parametrize("prompt", [
+    "make logical commits", "Build Fallingwater on a lake", "put the Water Lilies painting in front of me",
+    "make the beach look like Monet painted it", "bunch of dragons here", "what effort is used?"])
+def test_everything_else_goes_to_the_model(prompt):
+    found = fast.match(prompt)
+    assert not found or found[1][0].startswith("bunch")   # a matched phrase with an unknown mob does nothing
+
+
+def test_phoebe_is_sheep_then_giant_then_rainbow(tmp_path, monkeypatch):
+    done, sent = run("Phoebe!", tmp_path, monkeypatch)
+    assert sum(c.startswith("summon sheep") for c in sent) == fast.BUNCH
+    assert any("attribute @s minecraft:scale base set 5" in c and "type=sheep" in c for c in sent)
+    assert any('CustomName:"jeb_"' in c for c in sent)
+    assert len(done) == 3
+
+
+def test_them_means_what_the_fast_path_last_made(tmp_path, monkeypatch):
+    run("bunch of cows here", tmp_path, monkeypatch)
+    _done, sent = run("set them on fire", tmp_path, monkeypatch)
+    assert "type=cow" in sent[-1] and "Fire:200s" in sent[-1]
+
+
+def test_an_unknown_mob_does_nothing(tmp_path, monkeypatch):
+    done, sent = run("bunch of dragons here", tmp_path, monkeypatch)
+    assert done is None and sent == []
