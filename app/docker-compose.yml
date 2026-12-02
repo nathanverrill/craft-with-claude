@@ -1,6 +1,7 @@
 # Local Paper server with Geyser + Floodgate so Bedrock clients can join.
 # Everything downloaded is pinned to an exact version. To update, change the
 # image digest, PAPER_BUILD and the plugin build numbers together, then test.
+name: craft-with-claude
 services:
   mc:
     image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
@@ -14,9 +15,9 @@ services:
       MODE: creative
       SIMULATION_DISTANCE: 6
       ENABLE_RCON: "true"
-      RCON_PASSWORD: ${RCON_PASSWORD:?set RCON_PASSWORD in .env}
+      RCON_PASSWORD: ${RCON_PASSWORD:?run python3 -m bridge setup first}
       # Bedrock clients are told to connect to this address (see patches/geyser.json).
-      CFG_BEDROCK_ADDRESS: ${BEDROCK_ADDRESS:?set BEDROCK_ADDRESS in .env}
+      CFG_BEDROCK_ADDRESS: ${BEDROCK_ADDRESS:-dev.craftwithclaude.com}
       PATCH_DEFINITIONS: /patches
       PLUGINS: |
         https://download.geysermc.org/v2/projects/geyser/versions/2.12.1/builds/1317/downloads/spigot

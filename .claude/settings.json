@@ -2,13 +2,19 @@
   "permissions": {
     "allow": [
       "Bash(python3 -m bridge:*)",
-      "Bash(scripts/backup.sh)",
-      "Bash(docker compose ps:*)",
-      "Bash(docker compose logs:*)",
+      "Bash(app/scripts/backup.sh)",
+      "Bash(docker compose --project-directory app ps:*)",
+      "Bash(docker compose --project-directory app logs:*)",
       "Bash(python3 -m builds:*)"
     ],
     "ask": [
-      "Bash(scripts/deploy.sh:*)"
+      "Bash(app/scripts/deploy.sh:*)"
+    ],
+    "deny": [
+      "Read(./app/.env)",
+      "Read(./app/deploy.env)",
+      "Read(./app/JOIN.txt)",
+      "Read(./app/server/**)"
     ]
   },
   "fastMode": true,
@@ -19,7 +25,7 @@
           {
             "type": "command",
             "timeout": 10,
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && python3 -m bridge heard >/dev/null 2>&1 || true"
+            "command": "cd \"$CLAUDE_PROJECT_DIR/app\" && python3 -m bridge heard >/dev/null 2>&1 || true"
           }
         ]
       }
@@ -30,10 +36,13 @@
           {
             "type": "command",
             "timeout": 15,
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && python3 -m bridge status end >/dev/null 2>&1 || true"
+            "command": "cd \"$CLAUDE_PROJECT_DIR/app\" && python3 -m bridge status end >/dev/null 2>&1 || true"
           }
         ]
       }
     ]
+  },
+  "env": {
+    "PYTHONPATH": "app"
   }
 }

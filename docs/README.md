@@ -119,8 +119,8 @@ sequenceDiagram
     D-->>Claude: brief
     Claude->>B: brief, site file, --at X Y Z
     loop each pass
-        B->>B: extend builds/dragon/dragon.py
-        B->>Bridge: run out/dragon.txt
+        B->>B: extend app/builds/dragon/dragon.py
+        B->>Bridge: run app/out/dragon.txt
         Bridge->>MC: fill and setblock
         B->>Bridge: status agent pearl "wings"
     end
@@ -142,8 +142,8 @@ how long is left.
 
 ## What a builder writes
 
-A generator is one Python file in `builds/<name>/` (gitignored), shaped
-like `generators/example.py`:
+A generator is one Python file in `app/builds/<name>/` (gitignored), shaped
+like `app/generators/example.py`:
 
 1. Read the site file from `bridge survey`.
 2. Fill a dict of `(x, y, z) -> block` in world coordinates, with a seeded

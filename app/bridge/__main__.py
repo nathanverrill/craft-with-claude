@@ -1,4 +1,7 @@
-"""Craft with Claude bridge CLI. Run from the repo root:
+"""Craft with Claude bridge CLI. Claude Code runs it from the repo root (its
+settings put app/ on PYTHONPATH); from a terminal, run it inside app/.
+Wherever it is started, it works inside app/: server/, builds/, out/ and .env
+are there. A spec or command file is found from where you ran the command.
 
     python3 -m bridge cmd "tp @me 100 80 -40"              # any server command; @me is who asks
     python3 -m bridge pose [player]                        # position, facing, block looked at
@@ -30,7 +33,9 @@ import json
 import math
 import os
 import re
+import secrets
 import shutil
+import socket
 import sys
 import time
 from pathlib import Path
@@ -67,6 +72,8 @@ from .status import (
 from .structure import export_box
 from .survey import front_view, png, summary, survey, top_view
 
+APP = Path(__file__).resolve().parent.parent  # the app folder
+START = Path.cwd()  # where the command was run, for the paths it is given and shown
 REGION_DIR = "server/world/dimensions/minecraft/overworld/region"
 PACK_DIR = "server/world/datapacks/tmp_builds"  # holds the file only while it is placed
 BUILDS_DIR = Path("builds")  # saved builds, gitignored
@@ -87,6 +94,11 @@ def load_env(path: Path = Path(".env")) -> None:
         key, sep, value = line.partition("=")
         if sep and not key.strip().startswith("#"):
             os.environ.setdefault(key.strip(), value.strip())
+
+
+def shown(path) -> str:
+    """A path inside app/ as the caller should type it."""
+    return os.path.relpath(APP / path, START)
 
 
 DIRTY = Path("out/.world-changed")  # touched when the bridge changes the world
@@ -114,9 +126,70 @@ def connect() -> Rcon:
     )
 
 
-def resolve_player(rcon: Rcon, name: str | None) -> str:
+ENV = Path(".env")
+
+
+def set_env(key: str, value: str, path: Path = ENV) -> None:
+    """Set KEY=value in .env, replacing an empty or existing line for KEY."""
+    lines = path.read_text().splitlines() if path.exists() else []
+    for i, line in enumerate(lines):
+        if line.partition("=")[0].strip() == key:
+            lines[i] = f"{key}={value}"
+            break
+    else:
+        lines.append(f"{key}={value}")
+    path.write_text("\n".join(lines) + "\n")
+    path.chmod(0o600)
+
+
+def lan_ip() -> str | None:
+    """This computer's address on the local network, or None if it has none.
+    Choosing a route for a UDP socket sends nothing."""
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+            sock.connect(("192.0.2.1", 9))  # a reserved test address
+            return sock.getsockname()[0]
+    except OSError:
+        return None
+
+
+IPV4 = re.compile(r"\d+\.\d+\.\d+\.\d+")
+
+
+JOIN = Path("JOIN.txt")  # how to join, for the person to open: kept out of command output
+
+
+def cmd_setup(path: Path = ENV, example: Path = Path(".env.example"), ip=lan_ip,
+              join: Path = JOIN) -> None:
+    """Make or refresh .env: a generated RCON password the first time, and
+    this computer's LAN address for Bedrock players (kept current, unless a
+    host name was put there by hand). The password and the address are never
+    printed: how to join is written to JOIN.txt for the person to open."""
+    if not path.exists():
+        path.write_text(example.read_text())
+    text = path.read_text()
+    if not re.search(r"^RCON_PASSWORD=(?!change-me$).+", text, re.MULTILINE):
+        set_env("RCON_PASSWORD", secrets.token_hex(24), path)
+        print("Made app/.env with a new RCON password.")
+    found = re.search(r"^BEDROCK_ADDRESS=(.*)$", text, re.MULTILINE)
+    now, here = (found.group(1).strip() if found else ""), ip()
+    if here and here != now and (not now or IPV4.fullmatch(now)):
+        set_env("BEDROCK_ADDRESS", here, path)
+        print("This computer's network address is set." if not now else
+              "This computer's network address changed: restart the server.")
+        now = here
+    join.write_text(
+        "How to join your world\n\n"
+        "Java Edition, on this computer: add the server dev.craftwithclaude.com\n"
+        + (f"Bedrock (phone, tablet, Windows): add a server with address {now}, port 19132\n"
+           if now else "Bedrock: this computer has no network address yet.\n"))
+    print("How to join is in app/JOIN.txt (open it yourself; it is not shown here).")
+
+
+def resolve_player(rcon: Rcon, name: str | None, remember: Path | None = None) -> str:
     """Explicit name, else the first MC_PLAYER name that is online,
-    else the only player online."""
+    else the only player online. With `remember` (the .env file) and no
+    MC_PLAYER set yet, that only player becomes MC_PLAYER from now on."""
     if name:
         return name
     online = rcon.command("list").partition(":")[2].split(",")
@@ -125,10 +198,13 @@ def resolve_player(rcon: Rcon, name: str | None) -> str:
         if preferred.strip() in online:
             return preferred.strip()
     if len(online) == 1:
+        if remember and not os.environ.get("MC_PLAYER", "").strip() \
+                and PLAYER_NAME.fullmatch(online[0]):
+            set_env("MC_PLAYER", online[0], remember)
         return online[0]
     raise RconError(
         f"Can't tell who 'me' is ({len(online)} players online). "
-        "Set MC_PLAYER in .env or pass a player name."
+        "Set MC_PLAYER in app/.env or pass a player name."
     )
 
 
@@ -342,7 +418,8 @@ def cmd_survey(rcon: Rcon, args) -> None:
     (out / f"{args.name}.front.png").write_bytes(png(front_view(world, site)))
     print(f"Surveyed {args.width}x{args.depth} starting {args.distance} blocks {facing} of "
           f"{player}, origin {origin[0]} {origin[1]} {origin[2]}: {summary(site)}")
-    print(f"Wrote out/{args.name}.json, out/{args.name}.top.png, out/{args.name}.front.png")
+    print("Wrote " + ", ".join(shown(out / f"{args.name}{ext}")
+                               for ext in (".json", ".top.png", ".front.png")))
 
 
 def cmd_export(rcon: Rcon, args) -> None:
@@ -354,7 +431,7 @@ def cmd_export(rcon: Rcon, args) -> None:
     BUILDS_DIR.mkdir(exist_ok=True)
     path = BUILDS_DIR / f"{args.name}.nbt"
     path.write_bytes(export_box(world, lo, hi))
-    print(f"Saved {lo} to {hi} as {path}")
+    print(f"Saved {lo} to {hi} as {shown(path)}")
 
 
 def cmd_place(rcon: Rcon, args) -> None:
@@ -366,7 +443,7 @@ def cmd_place(rcon: Rcon, args) -> None:
     """
     source = BUILDS_DIR / f"{args.name}.nbt"
     if not source.exists():
-        raise SystemExit(f"No saved build at {source}")
+        raise SystemExit(f"No saved build at {shown(source)}")
     pack = Path(os.environ.get("PACK_DIR", PACK_DIR))
     structures = pack / "data" / "minecraft" / "structure"
     structures.mkdir(parents=True, exist_ok=True)
@@ -420,7 +497,7 @@ def cmd_heard() -> None:
         return  # a command, or a note from an agent or the system: not a request
     try:
         with connect() as rcon:
-            resolve_player(rcon, None)  # only if someone is there to see it
+            resolve_player(rcon, None, ENV)  # only if someone is there to see it
             with locked():
                 status = Status.attach(rcon)
                 if status and status.helpers:
@@ -770,6 +847,7 @@ def main() -> None:
     p.add_argument("--at", nargs=3, type=int, metavar=("X", "Y", "Z"), help="start: ... here")
     p.add_argument("--facing", choices=[name for name, _ in FACINGS])
     sub.add_parser("heard", help="(prompt hook) show the request in the game at once")
+    sub.add_parser("setup", help="first run: make .env with a generated RCON password")
     p = sub.add_parser("spec", help="build a box spec (lines or JSON) in front of a player")
     p.add_argument("file", help="a spec file, or - to read it from stdin")
     where(p)
@@ -793,6 +871,9 @@ def main() -> None:
     p.add_argument("--pace", type=float, default=0, metavar="SECONDS",
                    help="build up layer by layer over this many seconds (for recording)")
     args = parser.parse_args()
+    if getattr(args, "file", "-") != "-":
+        args.file = str(Path(args.file).resolve())  # before leaving START
+    os.chdir(APP)
 
     if args.action == "builds":
         for name, fn in BUILDS.items():
@@ -803,6 +884,8 @@ def main() -> None:
             print(ledger.describe(entry))
         return
 
+    if args.action == "setup":
+        return cmd_setup()
     load_env()
     if args.action == "heard":
         return cmd_heard()
