@@ -137,7 +137,7 @@ For more than a simple shape, name who should design and build it:
 
 > "Make Fallingwater 10 blocks in front of me in Grian's build style, with a background designed by Syd Mead."
 
-You don't have to name anyone: for any build that is more than a plain shape, Claude picks the builder whose style fits best. It surveys the ground, hands the job to the agents, and they build in passes so you can watch the build take shape (see "Watching a build"). There are 40 agents plus `world-check`, each with its own skills in `.claude/skills/` and its sourced research in `docs/`. [docs/README.md](docs/README.md) explains how they fit together, with diagrams, and how to add one from a YouTube channel.
+You don't have to name anyone: for any build that is more than a plain shape, Claude picks the builder whose style fits best. It surveys the ground, hands the job to the agents, and they build in passes so you can watch the build take shape (see "Watching a build"). There are 48 agents plus `world-check`, each with its own skills in `.claude/skills/` and its sourced research in `docs/`. [docs/README.md](docs/README.md) explains how they fit together, with diagrams, and how to add one from a YouTube channel.
 
 | Kind | Agents | What they do |
 | --- | --- | --- |
@@ -145,11 +145,13 @@ You don't have to name anyone: for any build that is more than a plain shape, Cl
 | Architects (17) | `wright`, `aalto`, `ando`, `bawa`, `brunelleschi`, `corbusier`, `gaudi`, `gehry`, `hadid`, `kahn`, `kuma`, `mies`, `niemeyer`, `palladio`, `sinan`, `tange`, `wren` | Write the design brief for a building and review the result. |
 | Look designers (8) | `mead`, `mcquarrie`, `carter`, `cole`, `vermette`, `ferrand`, `fraser`, `sipos` | Write the look brief for a place, vehicle or scene: concept art, production design, light, set dressing. |
 | Face and character artists (3) | `raven`, `kimchi`, `trixie` | Drag makeup artists' styles (Raven, Kim Chi, Trixie Mattel). Write the look brief for a face, figure or character, such as a statue. |
+| Painters (4) | `monet`, `banksy`, `lichtenstein`, `mondrian` | Write the look brief for a mural, facade, garden or scene in a painter's manner. |
+| Formula 1 (4) | `rwanda`, `mclaren`, `williams`, `partners` | Write the look brief for the proposed Rwanda circuit and its landscape, a team's car, garage and sponsors, or a display of the organizations Anthropic supports. |
 | `world-check` | | Holds every build to this world's rules in `WORLD_CONFIG.md`. |
 
 Agents use whichever model is selected in Claude Code; the simple, fast jobs (`world-check`, short briefs and small box specs) run on Haiku. The architect and the look designer know nothing about Minecraft; the builders know nothing about this world; `world-check` knows only the world. For small things, like a single vehicle, a builder writes a short box spec (`python3 -m bridge spec file.json --at X Y Z`). For a whole building or landscape, builders write each build as a small seeded Python generator in `builds/<name>/`. `builds/` is gitignored: the repo holds the tools, not the builds. A finished build is saved with `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2` as a vanilla structure file, `builds/<name>.nbt`, and `python3 -m bridge place <name> X Y Z` puts it back. No plugin or mod is needed, and it leaves ordinary blocks.
 
-These agents are studies of each person's published work and methods. They are not affiliated with or endorsed by the people they are named after.
+These agents are studies of published work, methods and facts. They are not affiliated with or endorsed by the people, teams or organizations they are named after. The Formula 1 agents carry 2026 season facts, which change.
 
 ## Dev and production
 
