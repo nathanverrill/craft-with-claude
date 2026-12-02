@@ -349,7 +349,18 @@ If you are a person or organization named here and want something corrected or r
 
 ## Privacy
 
-Claude Code is a cloud service, so what Claude reads and writes in a session goes to Anthropic. This project adds as little to that as it can.
+**Everything runs on your own computer.** The Minecraft server, your world, the bridge and every build stay on your hardware. The one outside connection this project makes is Claude Code talking to Anthropic.
+
+- The bridge only ever connects to the server on the same computer (`127.0.0.1`). It has no other network code.
+- No telemetry, no accounts, no cloud storage. Server usage statistics (bStats) are turned off.
+- Deploying to a host and publishing a release on GitHub are optional and happen only when you ask.
+
+Two things outside this project's control make their own connections, as they do for anyone who runs Minecraft:
+
+- **The first start downloads the server:** the Docker image, Paper, Geyser and Floodgate, at the pinned versions.
+- **Minecraft checks accounts.** Java players are verified by Mojang and Bedrock players by Xbox Live, and Geyser may look up its own address to help Bedrock devices connect.
+
+Claude Code is a cloud service, so what Claude reads and writes in a session goes to Anthropic.
 
 **What is sent to Anthropic (in addition to what you allow Claude Code to send)**
 

@@ -1,0 +1,6 @@
+{
+  "file": "/data/plugins/bStats/config.yml",
+  "ops": [
+    { "$set": { "path": "$.enabled", "value": false, "value-type": "bool" } }
+  ]
+}
