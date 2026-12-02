@@ -1,8 +1,7 @@
 import json
+import time
 
 import pytest
-
-import time
 
 from bridge.status import BAR, Status, marker_over, site_of, standing_markers
 
@@ -169,3 +168,31 @@ def test_standing_beacons_are_known_so_an_undo_never_keeps_one(tmp_path):
         "2": {"cells": [[7, 8, 9]], "until": time.time() - 5}}))  # already taken down
     cells = standing_markers(state, linger)
     assert (10, 65, 10) in cells and (1, 2, 3) in cells and (7, 8, 9) not in cells
+
+
+def test_a_heard_prompt_can_be_renamed_and_dismissed_without_a_word():
+    rcon = FakeRcon()
+    status = status_for(rcon, "make a big statue thing")
+    status.start()
+    status.agent("claude", "thinking")
+    status.rename("Floating statue")
+    assert names(rcon.sent)[-1] == "Claude: Floating statue"
+    status.dismiss()
+    assert f"bossbar remove {BAR}" in rcon.sent and "bossbar remove craft:agent_claude" in rcon.sent
+    assert "fill 10 65 10 10 65 10 air replace beacon" in rcon.sent
+    assert not any(c.startswith(("tellraw", "execute as")) for c in rcon.sent)
+
+
+def test_the_claude_bar_keeps_moving():
+    from bridge.status import VERBS, tick_text
+    shown = [tick_text("thinking", n) for n in range(7)]
+    assert shown[:4] == [VERBS[0] + ".", VERBS[0] + "..", VERBS[0] + "...", VERBS[1] + "."]
+    assert len(set(shown)) == 7  # never the same twice in a row of ticks
+    assert tick_text("designing the arch", 4) == "claude: designing the arch.."
+
+
+def test_a_bar_with_an_estimate_counts_down():
+    from bridge.status import eta_text
+    assert eta_text("sculpting", [0, 600], 120) == ("sculpting (about 8 min left)", 20)
+    assert eta_text("sculpting", [0, 600], 560)[0] == "sculpting (under a minute left)"
+    assert eta_text("sculpting", [0, 600], 700) == ("sculpting (taking longer than expected)", 100)

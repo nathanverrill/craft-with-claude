@@ -15,7 +15,7 @@ Requests often arrive by voice from a phone, so act without asking unless someth
 - `python3 -m bridge list` shows what has been built (name, box, origin and facing), newest last. `python3 -m bridge undo [name]` puts back what the newest (or named) build replaced. `python3 -m bridge again [name]` builds it once more somewhere else. Builds made with `build`, `spec` and `run` are recorded; raw `cmd` commands are not.
 - `python3 -m bridge demo` builds a throwaway tower to watch the status beacon.
 - Every `build`, `spec` and `run` takes `--say "<what was asked>"`. It floats a beacon on an iron base over the middle of the build, a few blocks above its top, so the beam shows where the work is (it only uses empty cells), and a boss bar that names the request (never block counts): yellow working, green done, red failed, then it is removed.
-- For a request with several steps or agents, open the status first and close it last: `python3 -m bridge status start "<what the user asked>" [--at X Y Z]` (the beacon is there to show where the build will be, so give `--at` with the middle of the site, or `status at X Y Z` as soon as the survey tells you; once blocks go in, the beacon moves over them and follows the build as it grows), then `status agent <name> "<what it is doing>"` when you start each agent (`status agent <name>` removes its bar when it finishes), then `status done "<the answer in one sentence>"` (or `status fail "<why>"`), which also goes to chat in the game with a sound. Commands run in between join that request instead of showing their own.
+- **Feedback comes first.** A hook shows every prompt in the game the moment it arrives ("Claude: <the prompt>" with a second bar that keeps changing, "Gallivanting...", "Noodling...", so it never looks hung; once you say what you are doing, that bar shows it with moving dots) and another closes it when your turn ends, so never leave the player waiting in silence after that. For any build, your first command, before you design or write anything, is `python3 -m bridge status start "<the request in a few words>" --doing "<what you are about to do>"` with where it goes (`--look`, `--distance N`, `--on <name>` or `--at X Y Z`). It takes a moment, renames the bar, says what you are doing and floats the beacon over the spot. It prints the `--at X Y Z --facing F` to build with: use exactly that, since the player may move. Give every step that takes more than a few seconds an honest guess of its length with `--eta MINUTES` (on `status start --doing` and on `status agent`): the bar then counts down ("about 4 min left") and says so if it runs over. Rough guides: a look or design brief 1 to 2 minutes, a builder's pass 2 to 4, a whole designed build 8 to 15. Update the line as you go with `status agent claude "<now doing>"`; once blocks go in, the beacon moves over them and follows the build as it grows. With agents, `status agent <name> "<what it is doing>"` when you start each agent (`status agent <name>` removes its bar when it finishes), then `status done "<the answer in one sentence>"` (or `status fail "<why>"`), which also goes to chat in the game with a sound. Commands run in between join that request instead of showing their own.
 - `python3 -m bridge survey --distance N --width W --depth D --name <name>` reads the terrain ahead into `out/<name>.json`, with a top and a front picture.
 - `python3 -m bridge run out/<name>.txt [--dry-run]` runs a generated file of `fill`/`setblock` commands.
 - `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2` saves a box of the world as `builds/<name>.nbt` (a vanilla structure file, gitignored); `python3 -m bridge place <name> X Y Z` puts it back.
@@ -37,7 +37,8 @@ Requests often arrive by voice from a phone, so act without asking unless someth
 - "There", "on that hill", "on top of the house", "where I'm looking": use `--look`.
 - "Add a tower to the castle", "make it taller", "change the roof": run `bridge list`, then send a spec with `--on <name>` so it uses the same frame as the original. "Another one" is `bridge again`. "Undo that", "remove it", "I don't like it" is `bridge undo`.
 - The game tells the player when a build is done or why it failed (a line in chat and a sound), so the reply can stay one sentence.
-- If no parametric build fits and nobody is named, send a box spec yourself in one command (`bridge spec -` with a heredoc): no pose call first, no file, no agents, no survey. That is the default. The server takes the blocks in milliseconds, so the time is all in what you write: keep the spec short (`hollow` for rooms, shapes for anything round or sloped, big boxes before small ones) and don't think it over at length.
+- **Pick the builder yourself.** Every build that is more than a plain shape goes to the builder agent whose style fits it best, even when the user names nobody (the builders table under "Designed builds" says who is for what: `pearl` for a statue or creature, `grian` for a house, `scar` for land, `rage` for a machine, `zonex` for something huge, and so on). Say which you chose. Add an architect's or look designer's brief first when the subject has a look worth directing (a real building, a face or character, a vehicle, a mood), choosing them the same way. Say who is doing what on the status bars, and have the builder build in passes. The aim is a build with style, not just one that can be recognised: silhouette first, depth in every surface (nothing flat), a palette with gradients, and detail that reads from where the player stands.
+- Send a box spec yourself, with no agent, only for plain things where style does not matter (a platform, a wall, a marker, a box to stand in, a quick change to an existing build) or when the user asks for speed: `status start` (see "Feedback comes first"), then one `bridge spec -` with a heredoc and the `--at` it gave you. No pose call, no file, no survey. Keep the spec short (`hollow` for rooms, shapes for anything round or sloped, big boxes before small ones).
 - If no generator fits, either add one to `bridge/builds.py` (reusable, tested shapes) or send `fill`/`setblock` commands directly with `cmd`. Keep each `/fill` under 32768 blocks. For anything designed, see "Designed builds" below.
 - For builds wider than about 50 blocks, run with `--preview` first and confirm the spot.
 - Run `scripts/backup.sh` before destructive edits: large clears, terrain changes, anything over existing builds. `bridge undo` covers ordinary builds (up to 400,000 changed blocks, without chest contents), not these.
@@ -46,29 +47,43 @@ Requests often arrive by voice from a phone, so act without asking unless someth
 
 ## Designed builds
 
-Use this only when the user names a designer or a builder's style, or asks for a real building, a landscape or anything a parametric build can't do. The people are agents in `.claude/agents/`; these six are the only ones installed.
+Use this for every build that is more than a plain shape (see "Pick the builder yourself"), choosing the agents yourself when the user names none. The people are agents in `.claude/agents/`; each agent's own description says in full when to choose it, and its sourced research is in `docs/builders/`, `docs/architects/` or `docs/designers/`. Those listed here are the only ones installed. `docs/README.md` explains how agents, skills and research fit together and how to add an agent.
 
-| Agent | Role | Say it for |
-| --- | --- | --- |
-| `wright` | Architect (Frank Lloyd Wright) | What a building should be: writes the design brief, reviews the result |
-| `mead` | Look designer (Syd Mead) | How a place or its background should look: writes the look brief, reviews |
-| `grian` | Minecraft builder (Grian's style) | Buildings, and tying them into the ground |
-| `scar` | Minecraft builder (Scar's style) | Land, cliffs, water, trees: backgrounds and settings |
-| `zonex` | Minecraft builder (zOnex's style) | Megabases, fortresses, halls, ring cities, sewers and custom biomes planned as one big project |
-| `world-check` | This world's rules | Always last, before reporting |
+**Builders** (Minecraft YouTubers' styles; they write the blocks):
+
+| Agent | Pick it for |
+| --- | --- |
+| `grian` | Houses, streets, villages, bridges, small castles; fixing a build that looks like a box |
+| `pearl` (PearlescentMoon) | Statues, creatures and other organic sculpture; whimsical cottages and fantasy houses |
+| `scar` | Land, cliffs, water, custom trees: backgrounds and settings |
+| `synn0` | Terrain-first landscapes, caves, sightlines and reveals, hidden light |
+| `bdubs` (BdoubleO100) | Weathered, heavily textured, lived-in stone and timber; interiors |
+| `sausage` (Mythical Sausage) | Timber-frame houses, furniture from blocks, hidden lighting |
+| `rizzial` | Practical, exactly dimensioned houses; remodelling a building |
+| `zaypixel` | Small cozy plots: cottages, a Japanese house with its garden |
+| `cortez` (Cortezerino) | Larger Japanese builds: castles, pagodas, shrines, layered roofs |
+| `keralis` | City planning, districts, streetscapes, modern buildings |
+| `rage` (RagePlaysGames) | Factories, machines, industry, vehicles that fly or walk |
+| `zonex` | Megabases, fortresses, halls, ring cities, sewers, custom biomes planned as one project |
+
+**Architects** (write the design brief for a building, and review it): `wright`, `aalto`, `ando`, `bawa`, `brunelleschi`, `corbusier`, `gaudi`, `gehry`, `hadid`, `kahn`, `kuma`, `mies`, `niemeyer`, `palladio`, `sinan`, `tange`, `wren`.
+
+**Look designers** (write the look brief for a place, vehicle, object or scene, and review it): `mead` (Syd Mead), `mcquarrie` (Ralph McQuarrie), `carter` (Rick Carter), `cole` (Dylan Cole), and from Dune `vermette` (production design), `ferrand` (key images), `fraser` (light and atmosphere), `sipos` (set dressing). For a face, figure or character (a statue's face, costume and colour): `raven` (carved light and dark, neutral face, colour on eye and lip: glamour), `kimchi` (Kim Chi: huge round eyes, a few pure brights, anime and fashion: cute and graphic), `trixie` (Trixie Mattel: a painted toy doll, giant eyes, pink, very big blonde hair).
+
+`world-check` holds a build to this world's rules: always last, before reporting.
 
 **Models.** Agents use whatever model is selected in Claude Code (`model: inherit` in their files). Anything simple and fast runs on Haiku: `world-check` is set to it, and when you start an agent for a short brief or a small box spec, pass `model: haiku`. Use the selected model for anything designed at length (a building, a landscape, a long script).
 
-Voice mishears names. "Falling water" is Fallingwater (Wright's house over a waterfall). "Sid Meier", "Sid Mead" and the like are Syd Mead. "Green" or "Grain" is Grian; "Scar" may come as "Star" or "Good Times". "Zone X", "Zonex" or "Z Onex" is zOnex. If the user names someone who is not installed, say so in a sentence and use the closest of these.
+Voice mishears names. "Falling water" is Fallingwater (Wright's house over a waterfall). "Sid Meier", "Sid Mead" and the like are Syd Mead. "Green" or "Grain" is Grian; "Scar" may come as "Star" or "Good Times". "Zone X", "Zonex" or "Z Onex" is zOnex. "Trixie Motel" is Trixie Mattel (`trixie`); "Kimchi" is `kimchi`; "Pearl" or "Pearlescent Moon" is `pearl`; "B dubs" or "BdoubleO" is `bdubs`; "Mythical Sausage" is `sausage`; "Sin" or "Synno" is `synn0`; "Zay Pixel" is `zaypixel`; "Cortez" is `cortez`; "Corbusier", "Gaudi", "Zaha" and other architects go to the agent of that name. If the user names someone who is not installed, say so in a sentence and use the closest of these.
 
 Keep it light for small things (one vehicle, a prop, a single room): the named designer writes a short brief, a builder writes a box spec in one go, and you run `bridge spec --at`. Skip the survey, generators and `world-check` unless the build is big or near existing builds. Use the full order below for buildings, landscapes and anything surveyed.
 
 The order, without stopping to ask unless a rule in `WORLD_CONFIG.md` says to:
 
-1. Survey the spot (`bridge survey`) and look at both pictures.
+1. `status start` with where it goes, then survey the spot (`bridge survey`) and look at both pictures.
 2. Briefs, in parallel: the architect and/or the look designer each get the purpose and a plain description of the site (slope, water, trees, size in metres; a block is a metre). Skip a brief nobody asked for.
 3. Back up now if `WORLD_CONFIG.md` calls for it, so builders can place blocks as they go.
-4. Build in passes, so the build grows in the world while the agents work instead of landing at the end. The builder agent gets the briefs and the site file, and writes `builds/<name>/<name>.py` (gitignored, not part of the repo) like `generators/example.py`, one pass at a time: the overall shape first (ground or massing), then roofs or water, then openings and detail, then planting and interiors (`zonex` has its own passes: layout, frame, fill, edges, gradient, ornament, weathering). After each pass it dry-runs and runs the command file itself (`bridge run`; running its whole file again takes moments and is fine until another builder has built on the same ground, after which it runs only the new pass) and says what it is on with `bridge status agent <name> "<pass>"`. Tell it so in its prompt. For a building with a designed background, `scar` shapes the land first and `grian` builds on it, each with its own generator and its own survey; `grian` can start as soon as `scar`'s first pass has fixed the ground levels.
+4. Build in passes, so the build grows in the world while the agents work instead of landing at the end. The builder agent gets the briefs and the site file, and writes `builds/<name>/<name>.py` (gitignored, not part of the repo) like `generators/example.py`, one pass at a time: the overall shape first (ground or massing), then roofs or water, then openings and detail, then planting and interiors (`zonex` has its own passes: layout, frame, fill, edges, gradient, ornament, weathering). After each pass it dry-runs and runs the command file itself (`bridge run`; running its whole file again takes moments and is fine until another builder has built on the same ground, after which it runs only the new pass) and says what it is on with `bridge status agent <name> "<pass>"`. Tell it so in its prompt. For a building with a designed background, a land builder (`scar` or `synn0`) shapes the land first and a building builder builds on it, each with its own generator and its own survey; the second can start as soon as the first's first pass has fixed the ground levels.
 5. Survey again under a new name and look. Fix what is plainly wrong; a designer review is optional.
 6. `world-check`, then save the finished build with `bridge export` (see `WORLD_CONFIG.md`) and report in one sentence.
 

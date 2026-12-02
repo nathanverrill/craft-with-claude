@@ -4,11 +4,36 @@
       "Bash(python3 -m bridge:*)",
       "Bash(scripts/backup.sh)",
       "Bash(docker compose ps:*)",
-      "Bash(docker compose logs:*)"
+      "Bash(docker compose logs:*)",
+      "Bash(python3 -m builds:*)"
     ],
     "ask": [
       "Bash(scripts/deploy.sh:*)"
     ]
   },
-  "fastMode": true
+  "fastMode": true,
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && python3 -m bridge heard >/dev/null 2>&1 || true"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && python3 -m bridge status end >/dev/null 2>&1 || true"
+          }
+        ]
+      }
+    ]
+  }
 }

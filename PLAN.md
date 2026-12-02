@@ -1,5 +1,7 @@
 # Craft with Claude Plan
 
+This is the plan the project started from, kept for reference. `README.md` describes what was built, which differs in places (Docker instead of start and stop scripts, Java and Bedrock together).
+
 ## Goal
 
 Build Minecraft worlds with Claude Code against a local server. Deploy to Apex MC Hosting when you choose. Give spoken build commands from your phone through Claude Code Remote Control, such as "Build an Eiffel Tower in front of me."

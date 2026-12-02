@@ -93,9 +93,9 @@ Everything Claude does shows up in the game, so you never need to look at the te
 
 **A simple request** ("put a glowing arch in front of me"):
 
-1. The blocks appear at once, a moment after Claude has worked out what to build. The server places a whole build in well under a second.
-2. A boss bar at the top of the screen reads **"Claude: <what you asked>"**.
-3. A beacon on a small iron base floats over the middle of the build, a few blocks above its top. Its beam marks the spot from any direction, so you can find the build even when it is behind you or far away.
+1. The moment your prompt arrives, before Claude has thought about it, a yellow boss bar reads **"Claude: <what you said>"** with a second bar under it that keeps changing ("Gallivanting...", "Noodling...", "Percolating...") so you can see it hasn't hung. Two hooks in `.claude/settings.json` do this and tidy up when Claude's turn ends.
+2. A few seconds later the second bar says what Claude is doing ("claude: designing the arch...", with moving dots) and a beacon on a small iron base appears floating over the spot where the build will go. Its beam marks the place from any direction.
+3. The blocks appear all at once when Claude has finished designing; the server places a whole build in well under a second. The beacon moves to sit just above the finished build.
 4. The beam and the bar turn **green** and the bar reads "... - done". After about four seconds the beacon and the bar vanish, and only the build is left.
 
 **A designed build** with several agents ("make Fallingwater in Grian's style with a background by Syd Mead"):
@@ -137,16 +137,15 @@ For more than a simple shape, name who should design and build it:
 
 > "Make Fallingwater 10 blocks in front of me in Grian's build style, with a background designed by Syd Mead."
 
-Claude surveys the ground in front of you, hands the job to the people you named, and builds what they come up with. The builders place their work in passes as they go, so you can watch the build take shape (see "Watching a build"). Six agents are included, each with its own skills in `.claude/skills/`:
+You don't have to name anyone: for any build that is more than a plain shape, Claude picks the builder whose style fits best. It surveys the ground, hands the job to the agents, and they build in passes so you can watch the build take shape (see "Watching a build"). There are 40 agents plus `world-check`, each with its own skills in `.claude/skills/` and its sourced research in `docs/`. [docs/README.md](docs/README.md) explains how they fit together, with diagrams, and how to add one from a YouTube channel.
 
-| Agent | Role |
-| --- | --- |
-| `wright` | Architect in the manner of Frank Lloyd Wright. Writes the design brief and reviews the result. |
-| `mead` | Look designer in the manner of Syd Mead. Writes the look brief for a place or its background. |
-| `grian` | Minecraft builder in Grian's style: buildings and their surroundings. |
-| `scar` | Minecraft builder in Scar's style: land, cliffs, water and trees. |
-| `zonex` | Minecraft builder in zOnex's style: megabases, ring cities, sewers and custom biomes planned as one big project. Its sourced research is in `docs/builders/zonex.md`. |
-| `world-check` | Holds every build to this world's rules in `WORLD_CONFIG.md`. |
+| Kind | Agents | What they do |
+| --- | --- | --- |
+| Builders (12) | `grian`, `pearl`, `scar`, `synn0`, `bdubs`, `sausage`, `rizzial`, `zaypixel`, `cortez`, `keralis`, `rage`, `zonex` | Minecraft YouTubers' styles. They write the blocks: houses, statues and creatures, landscapes, Japanese builds, cities, factories, megabases. |
+| Architects (17) | `wright`, `aalto`, `ando`, `bawa`, `brunelleschi`, `corbusier`, `gaudi`, `gehry`, `hadid`, `kahn`, `kuma`, `mies`, `niemeyer`, `palladio`, `sinan`, `tange`, `wren` | Write the design brief for a building and review the result. |
+| Look designers (8) | `mead`, `mcquarrie`, `carter`, `cole`, `vermette`, `ferrand`, `fraser`, `sipos` | Write the look brief for a place, vehicle or scene: concept art, production design, light, set dressing. |
+| Face and character artists (3) | `raven`, `kimchi`, `trixie` | Drag makeup artists' styles (Raven, Kim Chi, Trixie Mattel). Write the look brief for a face, figure or character, such as a statue. |
+| `world-check` | | Holds every build to this world's rules in `WORLD_CONFIG.md`. |
 
 Agents use whichever model is selected in Claude Code; the simple, fast jobs (`world-check`, short briefs and small box specs) run on Haiku. The architect and the look designer know nothing about Minecraft; the builders know nothing about this world; `world-check` knows only the world. For small things, like a single vehicle, a builder writes a short box spec (`python3 -m bridge spec file.json --at X Y Z`). For a whole building or landscape, builders write each build as a small seeded Python generator in `builds/<name>/`. `builds/` is gitignored: the repo holds the tools, not the builds. A finished build is saved with `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2` as a vanilla structure file, `builds/<name>.nbt`, and `python3 -m bridge place <name> X Y Z` puts it back. No plugin or mod is needed, and it leaves ordinary blocks.
 
@@ -189,7 +188,6 @@ python3 -m bridge run out/build.txt                   # run a generated build
 python3 -m bridge run out/build.txt --pace 60         # same, rising layer by layer over a minute
 python3 -m bridge export house 0 60 0 30 90 30        # save a box as builds/house.nbt
 python3 -m bridge place house 100 64 100              # place it again
-python3 -m bridge cmd "time set day"                  # any server command
 scripts/backup.sh                                     # archive the world to backups/
 scripts/deploy.sh --dry-run                           # preview an Apex deploy
 docker compose down                                   # stop the server
@@ -198,17 +196,18 @@ python3 -m pytest                                     # run the tests (needs: pi
 
 ## Layout
 
-About 1,500 lines of Python and shell in `bridge/` and `scripts/`, standard library only.
+About 2,300 lines of Python and shell in `bridge/` and `scripts/`, standard library only.
 
 - `docker-compose.yml`: the server. Its data lives in `server/` (gitignored).
 - `patches/geyser.json`: the Geyser settings Bedrock needs when running in Docker.
-- `bridge/`: RCON client, geometry, parametric builds, the terrain survey (it reads the world's region files), the build status beacon and bars, and structure export/place.
+- `bridge/`: RCON client, geometry, parametric builds, the terrain survey (it reads the world's region files), the build status beacon and bars, the list of builds with undo, and structure export/place.
 - `tests/`: pure-Python tests, no server needed.
 - `generators/`: `example.py`, the template for a build's generator.
 - `builds/`: your own builds, generators and saved `.nbt` files (gitignored).
 - `WORLD_CONFIG.md`: this world's rules, applied to every designed build.
 - `scripts/`: world backup and Apex deploy.
-- `CLAUDE.md`, `.claude/`: instructions, permissions, the `/deploy` command, and the designer and builder agents with their skills.
+- `CLAUDE.md`, `.claude/`: instructions, permissions, the two status hooks, the `/deploy` command, and the designer and builder agents with their skills.
+- `docs/`: how the agents and skills work ([docs/README.md](docs/README.md)) and the research behind each agent.
 
 ## Security
 
@@ -216,7 +215,10 @@ About 1,500 lines of Python and shell in `bridge/` and `scripts/`, standard libr
 - **RCON is the admin door, and it only opens on your own computer.** It is bound to `127.0.0.1` and protected by `RCON_PASSWORD`. Never forward that port.
 - **The game ports are open to your local network only.** Nothing is reachable from the internet unless you forward ports on your router. Don't, unless you mean to host publicly.
 - **Accounts are checked.** Java players are verified by Mojang and Bedrock players by Xbox Live.
-- **No third-party Python packages.** The bridge only accepts numbers, block ids and player names as input, and a generated build may contain only plain `fill` and `setblock` commands, so nothing else can be slipped into a server command.
+- **No third-party Python packages.**
+- **The bridge checks what it puts into a server command.** Positions must be whole numbers, blocks must be block ids and player names must be plain names. Text for the boss bars and chat is sent as a JSON string. A generated build file may contain only plain `fill` and `setblock` commands. The exception is `bridge cmd`, which runs any server command it is given with operator rights.
+- **Two commands run without a permission prompt:** `python3 -m bridge` and `python3 -m builds` (the generators Claude writes in `builds/`). Generators are ordinary Python and run with your user's rights. Remove the second line from `.claude/settings.json` to be asked each time.
+- **The status hooks stay local.** They pass the text of each prompt to the bridge, which shows it on a boss bar in your own server.
 - **Deploys are encrypted only.** `scripts/deploy.sh` accepts `APEX_PROTO=sftp` or `ftps` and refuses plain `ftp`. It reads only the `APEX_*` lines of `.env` and never runs the file as shell.
 - **Deploys are never automatic.** Claude Code must ask before running the deploy script.
 - **Downloads are pinned.** The server image, the Paper build and the Geyser/Floodgate plugins are fixed to exact versions in `docker-compose.yml`, so a start never pulls in something new on its own. Update them deliberately, together.
