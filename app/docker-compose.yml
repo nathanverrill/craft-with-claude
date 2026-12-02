@@ -16,6 +16,7 @@ services:
       # The active world's folder in server/ (`bridge world` switches it).
       LEVEL: ${LEVEL:-world}
       SIMULATION_DISTANCE: 6
+      VIEW_DISTANCE: 24 # chunks players can see (default 10); simulation stays 6 to keep the load down
       ENABLE_RCON: "true"
       RCON_PASSWORD: ${RCON_PASSWORD:?run python3 -m bridge setup first}
       # Bedrock clients are told to connect to this address (see patches/geyser.json).
