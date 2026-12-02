@@ -77,6 +77,7 @@ lftp --env-password -u "$APEX_USER" -p "$port" \
   -e "$script quit" "$url_proto://$APEX_HOST" 2>&1 |
   sed -E -e 's#(s?ftp)://[^/ ]*#\1://apex#g' -e "s#file:$PWD/#file:app/#g"
 
+python3 -m bridge log deploy "world=$level" "remote=$remote" "dry_run=${dry:+yes}" >/dev/null 2>&1 || true
 if [[ -n "$dry" ]]; then
   echo "Dry run only ($level as $remote). Nothing was uploaded."
 else
