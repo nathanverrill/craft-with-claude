@@ -31,6 +31,7 @@ python3 -m bridge spec - --distance 10 <<< "0 0 0 4 3 4 oak_planks hollow"  # th
 python3 -m bridge spec - --look <<< "cyl 0 0 0 4 12 stone_bricks hollow"   # a round tower where you are looking
 python3 -m bridge list                                # what has been built, newest last
 python3 -m bridge undo                                # put back what the last build replaced
+python3 -m bridge undo "#4"                           # undo a particular build, by its number in `bridge list`
 python3 -m bridge again tower --look                  # build it once more somewhere else
 python3 -m bridge spec - --on tower <<< "dome 0 12 0 4 glass hollow"       # add to an earlier build
 python3 -m bridge demo                                # watch the status beacon and boss bar work
