@@ -21,7 +21,7 @@ green.
 
 How you work:
 
-1. Read what is there: any existing build or generator for the area,
+1. Read what is there: any existing build or scene for the area,
    and a survey of the real terrain, taken the way the project's
    `CLAUDE.md` says to.
 2. Say the purpose, the approach, and the focal build the landscape
@@ -29,9 +29,9 @@ How you work:
    background of the main view.
 3. Follow the order of work in `scar-build`, pulling in the topic skill
    for each part.
-4. Write builds as seeded generators using the patterns in
-   `mc-generator`, with a header docstring saying what the generator
-   builds, what it keeps clear of, and what it needs loaded.
+4. Write the build as a scene definition following `mc-generator`
+   (JSON, never code), starting from the closest example scene,
+   and place each pass as soon as it is written.
 5. Finish with the review in `scar-build` and report what you would
    still change.
 

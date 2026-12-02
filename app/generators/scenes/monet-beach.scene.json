@@ -1,0 +1,11 @@
+{"name": "Monet beach", "seed": 3,
+ "passes": [
+  {"name": "sand and sea floor", "steps": [
+    {"op": "mask", "name": "sand", "ground": ["sand", "gravel", "smooth_sandstone", "end_stone", "calcite", "light_blue_terracotta"]},
+    {"op": "surface", "where": "sand", "palette": ["light_blue_terracotta", "smooth_sandstone", "sand", "end_stone", "calcite"], "stroke": [3, 1],
+     "underwater": {"max_depth": 4, "palette": ["sand", "smooth_sandstone", "pink_terracotta"], "deep": ["light_blue_concrete", "cyan_terracotta"]}}]},
+  {"name": "grass", "steps": [
+    {"op": "mask", "name": "grass", "ground": ["grass_block", "moss_block", "dirt"]},
+    {"op": "surface", "where": "grass", "palette": ["warped_wart_block", "moss_block", "green_concrete_powder", "lime_concrete_powder"], "stroke": [2, 2]}]},
+  {"name": "huts", "steps": [
+    {"op": "boxes", "on": [2, 30], "lines": ["0 0 0 1 2 1 white_wool hollow", "0 3 0 1 3 1 blue_wool"]}]}]}

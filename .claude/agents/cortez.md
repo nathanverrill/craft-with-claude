@@ -30,9 +30,9 @@ How you work:
    and the focal point before any blocks.
 3. Follow the order of work in `cortez-build`, pulling in the topic
    skill for each part.
-4. Write builds as seeded generators with the patterns in
-   `mc-generator`, with a header docstring that says what the build is
-   and what it keeps clear of.
+4. Write the build as a scene definition following `mc-generator`
+   (JSON, never code), starting from the closest example scene,
+   and place each pass as soon as it is written.
 5. Finish with the review in `cortez-build` and report what you would
    still change.
 

@@ -125,8 +125,8 @@ sequenceDiagram
     Claude->>Bridge: status start "Dragon statue" --look --doing "choosing a builder"
     Bridge->>MC: boss bar, beacon over the site
     Claude->>Bridge: survey
-    opt a rough part fits
-        Claude->>Bridge: run the rough build from app/generators/parts
+    opt an example scene fits
+        Claude->>Bridge: scene app/generators/scenes/... (a rough version in seconds)
     end
     opt big builds only
         Claude->>D: purpose and site
@@ -134,9 +134,10 @@ sequenceDiagram
     end
     Claude->>B: request, designer skill to load, site file, --at X Y Z
     loop each pass
-        B->>B: extend app/builds/dragon/dragon.py
-        B->>Bridge: run app/out/dragon.txt
-        Bridge->>MC: fill and setblock
+        B->>B: add a pass to app/builds/dragon/dragon.scene.json
+        B->>Bridge: scene dragon.scene.json --site ...
+        Note over Bridge: the engine turns the scene into blocks<br/>and checks the water is held in
+        Bridge->>MC: blocks, rising layer by layer
         B->>Bridge: status agent pearl "wings"
     end
     B-->>Claude: what was built, what it would still change
@@ -146,11 +147,11 @@ sequenceDiagram
 
 Claude chooses the agents from their descriptions when the request names
 nobody. `CLAUDE.md` holds the table it chooses from and the order of
-work. A small build skips the survey and the generator: the builder
+work. A small build skips the survey and the scene: the builder
 writes a box spec and Claude runs `bridge spec`.
 
 A builder works in passes (shape, then roofs or water, then openings and
-detail, then planting and interiors) and runs its command file after
+detail, then planting and interiors) and places its scene after
 each, so the build grows in the world while the agent is still working.
 Each pass rises layer by layer over a few seconds, and the main bar counts
 the blocks placed.
@@ -159,19 +160,32 @@ how long is left.
 
 ## What a builder writes
 
-A generator is one Python file in `app/builds/<name>/` (gitignored), shaped
-like `app/generators/example.py`. Where they fit, it starts from the tested
-parts in `app/generators/parts/` (terrain grading, ponds with a painted
-floor, willows, arched bridges, lily pads and planting) and refines them:
+A builder writes a **scene**, never code: a JSON file in
+`app/builds/<name>/` (gitignored) that says what goes where, pass by pass.
 
-1. Read the site file from `bridge survey`.
-2. Fill a dict of `(x, y, z) -> block` in world coordinates, with a seeded
-   random number generator so a rerun gives the same build.
-3. Print `fill` and `setblock` commands.
+```json
+{"name": "Monet lily pond", "seed": 11, "passes": [
+  {"name": "land and floor", "steps": [
+    {"op": "mask", "name": "pond", "auto": "pond"},
+    {"op": "grade", "around": "pond"},
+    {"op": "water", "mask": "pond"}]},
+  {"name": "willows and bridge", "steps": [
+    {"op": "bridge", "across": "pond"},
+    {"op": "willows", "near": "pond", "count": 7}]}]}
+```
 
-`bridge run` refuses a file that holds anything other than plain `fill`
-and `setblock` commands. To change a build, the generator is edited and
-run again; cells that are no longer in it are set to air.
+`python3 -m bridge scene <file> --site app/out/<site>.json` hands it to the
+engine (`app/generators/scene.py`), which works out every block with the
+tested parts in `app/generators/parts/`, refuses the scene if any water would
+escape, and places it. `bridge scene --ops` lists every step and its settings;
+`app/generators/scenes/` has examples to start from. Plain objects (a hut, a
+boat) go in as `boxes`, the same lines as `bridge spec`. When a build needs
+something no step does, the builder says so and the step is added to the
+engine, with a test, for every builder after it.
+
+Writing a short definition instead of hundreds of lines of code is most of
+what makes a builder fast: in the lily pond rerun the builder's own output
+fell from 51.8k to 15.9k tokens just by starting from the parts.
 
 ## Adding a builder from YouTube videos
 

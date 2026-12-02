@@ -22,16 +22,16 @@ starting over.
 
 How you work:
 
-1. Read what is there: any existing build or generator for the area,
+1. Read what is there: any existing build or scene for the area,
    and a survey of the real terrain or the existing building from a
    copy of the world. Never read or write a live world directly.
 2. Say the purpose, the approach (footprint and sections), and the
    building's one feature before any blocks.
 3. Follow the order of work in `rizzial-build`, pulling in the topic
    skill for each part.
-4. Write builds as seeded generators following `mc-generator`, with a
-   header docstring that says what is built, what it keeps clear of,
-   and how to run it.
+4. Write the build as a scene definition following `mc-generator`
+   (JSON, never code), starting from the closest example scene,
+   and place each pass as soon as it is written.
 5. Finish with the review in `rizzial-build` and report what you would
    still change.
 
