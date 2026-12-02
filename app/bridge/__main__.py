@@ -26,6 +26,8 @@ are there. A spec or command file is found from where you ran the command.
     python3 -m bridge export name X1 Y1 Z1 X2 Y2 Z2        # save a box to builds/name.nbt
     python3 -m bridge place name X Y Z                     # place builds/name.nbt there
 
+    python3 -m bridge mural art/water-lilies.jpg --width 128 --distance 20   # an artwork, block for pixel
+
     python3 -m bridge world                                # which world is active, and the others
     python3 -m bridge world new v3                         # switch to a fresh world-v3
     python3 -m bridge world load v2                        # switch back to world-v2
@@ -827,6 +829,44 @@ def cmd_world(args) -> None:
         stats.snapshot_worlds()
 
 
+def mural_boxes(blocks, up: int = 1, back: str | None = None) -> list[Box]:
+    """A picture standing upright at forward 0, facing the player: its left
+    edge to the player's left, its bottom row `up` above the ground, runs of
+    one block merged into one box, and an optional backing at forward 1."""
+    h, w = len(blocks), len(blocks[0])
+    left = -(w // 2)
+    boxes = []
+    for y, row in enumerate(blocks):
+        u = up + h - 1 - y
+        x = 0
+        while x < w:
+            j = x
+            while j + 1 < w and row[j + 1] == row[x]:
+                j += 1
+            boxes.append(Box(left + x, u, 0, left + j, u, 0, row[x]))
+            x = j + 1
+    if back:
+        boxes.insert(0, Box(left, up, 1, left + w - 1, up + h - 1, 1, back))
+    return boxes
+
+
+def cmd_mural(rcon: Rcon, args) -> None:
+    """Reproduce a picture in blocks, one block a pixel, standing in front of
+    the player (or wherever the placement arguments say)."""
+    from . import image
+    rows = image.load(args.image, args.width, args.height)
+    blocks = image.to_blocks(rows, dither=not args.no_dither)
+    name = args.name or Path(args.image).stem.replace("-", " ").replace("_", " ")
+    out = Path("out") / f"{ledger.slug(name)}.mural.png"
+    out.parent.mkdir(exist_ok=True)
+    out.write_bytes(image.preview_png(blocks))
+    print(f"Matched {len(blocks[0])}x{len(blocks)} pixels to blocks; preview in {shown(out)}")
+    if args.preview_only:
+        return
+    boxes = mural_boxes(blocks, args.up, args.back)
+    place_boxes(rcon, args, name, boxes, box_lines(boxes))
+
+
 def cmd_report(args) -> None:
     """Collect the latest session statistics, then write logs/report-<date>.md."""
     stats.collect()
@@ -938,6 +978,16 @@ def main() -> None:
     p.add_argument("name", nargs="?", help="new/load: v3 or world-v3")
     p.add_argument("--as", dest="as_name", metavar="NAME",
                    help="save: the archive's name (default: the active world's)")
+    p = sub.add_parser("mural", help="reproduce a picture in blocks, one block a pixel")
+    p.add_argument("image", help="a picture file (jpg, png, ...)")
+    p.add_argument("--width", type=int, default=96, help="blocks wide (default 96)")
+    p.add_argument("--height", type=int, help="blocks high (default: keep the picture's shape)")
+    p.add_argument("--up", type=int, default=1, help="bottom row this far above the ground")
+    p.add_argument("--back", help="a backing block behind the picture, e.g. smooth_quartz")
+    p.add_argument("--no-dither", action="store_true", help="flat colour areas, fewer commands")
+    p.add_argument("--name", help="the build's name (default: the file's name)")
+    p.add_argument("--preview-only", action="store_true", help="write the preview, build nothing")
+    where(p, distance=20)
     p = sub.add_parser("stats", help="collect Claude Code's session statistics into logs/")
     p.add_argument("step", choices=["collect", "worlds"])
     p = sub.add_parser("report", help="write a report from logs/ (requests, time, tokens, builds)")
@@ -955,6 +1005,8 @@ def main() -> None:
     p.add_argument("--pace", type=float, default=0, metavar="SECONDS",
                    help="build up layer by layer over this many seconds (for recording)")
     args = parser.parse_args()
+    if getattr(args, "image", None):
+        args.image = str(Path(args.image).resolve())
     if getattr(args, "file", "-") != "-":
         args.file = str(Path(args.file).resolve())  # before leaving START
     os.chdir(APP)
@@ -1019,6 +1071,8 @@ def main() -> None:
                 cmd_export(rcon, args)
             elif args.action == "place":
                 cmd_place(rcon, args)
+            elif args.action == "mural":
+                cmd_mural(rcon, args)
             elif args.action == "pose":
                 player = resolve_player(rcon, args.player)
                 (x, y, z), yaw, pitch = player_view(rcon, player)
