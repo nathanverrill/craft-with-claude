@@ -2,7 +2,9 @@ import json
 
 import pytest
 
-from bridge.status import BAR, Status, marker_over, site_of
+import time
+
+from bridge.status import BAR, Status, marker_over, site_of, standing_markers
 
 
 class FakeRcon:
@@ -60,7 +62,8 @@ def test_marker_goes_up_and_comes_down():
     assert "setblock 10 66 10 green_stained_glass" in sent
     assert "fill 10 65 10 10 65 10 air replace beacon" in sent  # taken down again
     assert "fill 10 66 10 10 66 10 air replace green_stained_glass" in sent
-    assert sent[-1] == f"bossbar remove {BAR}"
+    assert sent[-1].startswith("bossbar remove craft:done_")  # the outcome's own bar
+    assert f"bossbar remove {BAR}" in sent
 
 
 def test_beacon_never_replaces_a_block_that_is_there():
@@ -136,3 +139,33 @@ def test_attach_resumes_a_saved_request_and_ignores_a_stale_one(tmp_path):
     assert not again.own
     assert Status.attach(FakeRcon(bar_exists=False), path) is None
     assert not path.exists()
+
+
+def test_finish_says_so_in_chat_with_a_sound():
+    rcon = FakeRcon()
+    with status_for(rcon, "Build a hut"):
+        pass
+    chat = [json.loads(c[len("tellraw @a "):]) for c in rcon.sent if c.startswith("tellraw")]
+    assert chat == [{"text": "Claude: Build a hut - done", "color": "green"}]
+    assert any("playsound minecraft:block.note_block.chime" in c for c in rcon.sent)
+
+
+def test_failure_says_why_in_chat():
+    rcon = FakeRcon()
+    status = status_for(rcon, "Build a hut")
+    status.finish(failed=True, note="Unknown block type 'stoone'")
+    chat = [json.loads(c[len("tellraw @a "):]) for c in rcon.sent if c.startswith("tellraw")]
+    assert chat == [{"text": "Claude: Build a hut - failed: Unknown block type 'stoone'",
+                     "color": "red"}]
+
+
+def test_standing_beacons_are_known_so_an_undo_never_keeps_one(tmp_path):
+    state, linger = tmp_path / "status.json", tmp_path / "markers.json"
+    status = status_for(FakeRcon())
+    status.start()
+    status.save(state)
+    linger.write_text(json.dumps({
+        "1": {"cells": [[1, 2, 3]], "until": time.time() + 5},
+        "2": {"cells": [[7, 8, 9]], "until": time.time() - 5}}))  # already taken down
+    cells = standing_markers(state, linger)
+    assert (10, 65, 10) in cells and (1, 2, 3) in cells and (7, 8, 9) not in cells

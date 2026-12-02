@@ -116,6 +116,19 @@ Everything Claude does shows up in the game, so you never need to look at the te
 
 Chat stays quiet: the bars never show block or command counts, and the server's "[Rcon: ...]" lines are turned off. The beacon only ever takes empty air and removes only its own blocks, so it never damages the world. Claude also answers in one short sentence, such as "Built a glowstone arch 10 blocks south of you."
 
+When a request ends, the game also plays a short chime and prints one green line in chat with the answer ("Claude: Built a stone tower where you were looking"). If it failed, the sound is lower and the line is red and says why.
+
+**Things you can say**
+
+| Say | What happens |
+| --- | --- |
+| "Build a round stone tower there" | It goes where your crosshair is: on the ground, hill or roof you are looking at |
+| "Add a balcony to the tower" | Claude finds the tower in its list of builds and adds to it in place |
+| "Another one, over there" | The same build again, where you are looking |
+| "Undo that" | The last build is removed and what was there before comes back |
+
+Every build is remembered by name with what it replaced (`python3 -m bridge list`), up to the last 30. Undo puts back blocks but not chest contents, and very large builds (over 400,000 changed blocks) have none: use `scripts/backup.sh` before those.
+
 To see it without building anything real, run `python3 -m bridge demo`: it raises a small throwaway tower over 12 seconds. To slow a real build down so it rises layer by layer (for watching or recording), ask for it, or add `--pace SECONDS`.
 
 ## Designed builds
@@ -157,9 +170,16 @@ Only world files are deployed, so anything you build with ends up as ordinary bl
 ```sh
 python3 -m bridge builds                              # list parametric builds
 python3 -m bridge build eiffel height=120 --distance 20
-python3 -m bridge pose                                # where am I?
+python3 -m bridge pose                                # where am I, and what am I looking at?
+python3 -m bridge cmd "time set day"                  # any server command; @me is you
+python3 -m bridge go castle                           # teleport to something you built
 python3 -m bridge spec house.json --distance 10       # build a list of boxes, with a status beacon
 python3 -m bridge spec - --distance 10 <<< "0 0 0 4 3 4 oak_planks hollow"  # the same from stdin, one box per line
+python3 -m bridge spec - --look <<< "cyl 0 0 0 4 12 stone_bricks hollow"   # a round tower where you are looking
+python3 -m bridge list                                # what has been built, newest last
+python3 -m bridge undo                                # put back what the last build replaced
+python3 -m bridge again tower --look                  # build it once more somewhere else
+python3 -m bridge spec - --on tower <<< "dome 0 12 0 4 glass hollow"       # add to an earlier build
 python3 -m bridge demo                                # watch the status beacon and boss bar work
 python3 -m bridge spec car.json --at 90 80 60 --facing north  # same, at an exact spot
 python3 -m bridge status start "Build a castle"       # bar naming the request (beacon goes to the build's site); then:

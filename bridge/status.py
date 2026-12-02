@@ -13,10 +13,13 @@ One command shows its own status. For a request with several steps or agents,
 `bridge status start` opens it, later commands join it (their progress moves
 the main bar), and `bridge status done` closes it. The state lives in
 out/status.json. Beacons and boss bars are vanilla and show on Bedrock
-through Geyser. Commands are never counted on screen: that is noise. Starting a status also
-turns off command feedback in chat (two game rules), so the bars are all anyone sees.
+through Geyser. When a request ends, one line in chat and a short sound say so
+(on failure the line says why). Commands are never counted on screen: that
+is noise. Starting a status also turns off command feedback in chat (two game rules), so the bars are all anyone sees.
 """
 
+import contextlib
+import fcntl
 import json
 import os
 import re
@@ -31,6 +34,42 @@ COORDS = re.compile(r"-?\d+")
 QUIET_RULES = ("send_command_feedback", "log_admin_commands")
 GAP = 3  # blocks between the top of the build and its beacon
 MAX_Y = 319
+LOCK = Path("out/status.lock")
+SOUNDS = {False: ("block.note_block.chime", 1.5), True: ("block.note_block.bass", 0.6)}
+
+
+@contextlib.contextmanager
+def locked(path: Path = LOCK):
+    """One bridge command at a time reads, changes and saves the shared
+    request, so agents working side by side don't lose each other's bars."""
+    path.parent.mkdir(exist_ok=True)
+    with open(path, "w") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        yield
+
+
+LINGER = Path("out/markers.json")  # beacons still standing after their command returned
+
+
+def _lingering(path: Path = LINGER) -> dict:
+    try:
+        saved = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return {}
+    return {k: v for k, v in saved.items() if v["until"] > time.time()}
+
+
+def standing_markers(state: Path = STATE, linger: Path = LINGER) -> set:
+    """Cells that hold a beacon of ours right now. They were air before it
+    (the beacon only takes air), which is what an undo snapshot must record."""
+    cells = {tuple(c) for v in _lingering(linger).values() for c in v["cells"]}
+    try:
+        cells |= {(x, y, z) for x, y, z, _ in json.loads(state.read_text())["placed"]}
+    except (OSError, ValueError, KeyError):
+        pass
+    return cells
+
+
 AGENT = re.compile(r"[a-z0-9_]{1,20}")
 AGENT_COLORS = ["blue", "purple", "pink", "white", "green"]
 
@@ -87,6 +126,8 @@ class Status:
         self.total, self.step, self.failed = 0, 1, False
         self.located = False  # True once the beacon stands at the build's site
         self.site = None  # the box holding everything this request has built so far
+        self.entry = None  # the ledger entry this request's steps are recorded in
+        self.note = ""  # on failure: why, for the line in chat
         self.placed: dict[tuple[int, int, int], str] = {}  # cells we took, and their block
 
     # -- blocks -----------------------------------------------------------
@@ -177,16 +218,36 @@ class Status:
         self.rcon.command(f"bossbar remove craft:agent_{name}")
         self.agents.pop(name, None)
 
-    def finish(self, failed: bool = False) -> None:
+    def finish(self, failed: bool = False, note: str = "") -> None:
+        """Show the outcome: the beam and a bar turn green or red, one line goes
+        to chat with a sound, and a few seconds later all but the chat line is gone.
+        `note` replaces the chat line (the answer in a sentence, or why it failed)."""
         failed = failed or self.failed
+        note = clean(note or self.note, 200)
         self._beam("red_stained_glass" if failed else "green_stained_glass")
         outcome = "failed" if failed else "done"
-        self.rcon.command(f"bossbar set {BAR} name {_name(f'{PREFIX}{self.request} - {outcome}')}")
-        self.rcon.command(f"bossbar set {BAR} color {'red' if failed else 'green'}")
-        self._set_value(BAR, 0 if failed else 100)
+        text = f"{PREFIX}{self.request} - {outcome}"
+        # The outcome gets a bar of its own, so a request that starts while it
+        # is still showing can have the main bar to itself.
+        self.done_bar = f"craft:done_{os.getpid()}"
+        self.rcon.command(f"bossbar remove {BAR}")
+        self._add_bar(self.done_bar, text, "red" if failed else "green", "progress")
+        self._set_value(self.done_bar, 0 if failed else 100)
+        line = f"{text}: {note}" if failed and note else PREFIX + note if note else text
+        self.rcon.command("tellraw @a " + json.dumps(
+            {"text": line, "color": "red" if failed else "green"}))
+        sound, pitch = SOUNDS[failed]
+        self.rcon.command(f"execute as @a at @s run playsound minecraft:{sound} master @s "
+                          f"~ ~ ~ 1 {pitch}")
         if self.detach:
             # The result stays up for a few seconds, but the command that built
             # it should not: a child process waits and takes it down.
+            saved = _lingering()
+            saved[str(os.getpid())] = {"cells": [list(c) for c in self.placed],
+                                       "until": time.time() + SHOW_DONE + 2}
+            LINGER.parent.mkdir(exist_ok=True)
+            LINGER.write_text(json.dumps(saved))
+            mine = str(os.getpid())
             if os.fork():
                 return
             os.setsid()
@@ -196,6 +257,10 @@ class Status:
         try:
             time.sleep(SHOW_DONE)
             self._clear()
+            if self.detach:
+                saved = _lingering()
+                saved.pop(mine, None)
+                LINGER.write_text(json.dumps(saved))
         finally:
             if self.detach:
                 os._exit(0)
@@ -204,7 +269,7 @@ class Status:
         self._remove_marker()
         for name in list(self.agents):
             self.agent_done(name)
-        self.rcon.command(f"bossbar remove {BAR}")
+        self.rcon.command(f"bossbar remove {self.done_bar}")
 
     def __enter__(self):
         if self.own:
@@ -221,7 +286,7 @@ class Status:
         path.parent.mkdir(exist_ok=True)
         path.write_text(json.dumps({
             "request": self.request, "origin": self.origin, "located": self.located,
-            "site": self.site,
+            "site": self.site, "entry": self.entry,
             "placed": [[*cell, block] for cell, block in self.placed.items()],
             "agents": self.agents, "failed": self.failed}))
 
@@ -242,7 +307,7 @@ class Status:
             return None
         status = cls(rcon, data["request"], data["origin"], own=False)
         status.agents, status.failed = data["agents"], data["failed"]
-        status.located = data["located"]
+        status.located, status.entry = data["located"], data.get("entry")
         if data.get("site"):
             status.site = tuple(tuple(corner) for corner in data["site"])
         status.placed = {(x, y, z): block for x, y, z, block in data["placed"]}
