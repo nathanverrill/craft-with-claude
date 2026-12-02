@@ -318,7 +318,7 @@ If you are a person or organization named here and want something corrected or r
 
 Claude Code is a cloud service, so what Claude reads and writes in a session goes to Anthropic. This project adds as little to that as it can.
 
-**What is sent to Anthropic (in addition to what you allow Claude Code sends)**
+**What is sent to Anthropic (in addition to what you allow Claude Code to send)**
 
 - gamertags of players
 - positions in the world
