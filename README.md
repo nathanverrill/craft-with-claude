@@ -35,6 +35,7 @@ sequenceDiagram
     MC-->>Bridge: position + facing
     Note over Bridge: turn the shape to face the player,<br/>split it into /fill commands
     Bridge->>MC: fill ... glowstone (x21)
+    Note over MC: blocks appear, with a beacon over them<br/>and a boss bar naming the request
     Claude-->>You: "Built a glowstone arch 10 blocks south of you."
 ```
 
@@ -88,7 +89,34 @@ The friend account is whichever one signs in with the code; nothing about it is 
 
 ## Watching a build
 
-The moment a request starts, a beacon on an iron base appears at the build's site, just outside it on your side, and a boss bar at the top of the screen reads "Claude: <what you asked>". When several agents work, each gets its own bar ("scar: shaping the land"). The beam is yellow while working, green when done and red if something failed; then the beacon and bars disappear and only the build is left. `python3 -m bridge demo` shows it with a throwaway tower.
+Everything Claude does shows up in the game, so you never need to look at the terminal. It uses only vanilla blocks and boss bars, so Java and Bedrock players see the same thing.
+
+**A simple request** ("put a glowing arch in front of me"):
+
+1. The blocks appear at once, a moment after Claude has worked out what to build. The server places a whole build in well under a second.
+2. A boss bar at the top of the screen reads **"Claude: <what you asked>"**.
+3. A beacon on a small iron base floats over the middle of the build, a few blocks above its top. Its beam marks the spot from any direction, so you can find the build even when it is behind you or far away.
+4. The beam and the bar turn **green** and the bar reads "... - done". After about four seconds the beacon and the bar vanish, and only the build is left.
+
+**A designed build** with several agents ("make Fallingwater in Grian's style with a background by Syd Mead"):
+
+1. The yellow boss bar with your request appears straight away, and the beacon goes up over the site as soon as Claude knows where the build will be, before any blocks are placed.
+2. Each agent gets its own bar under the main one, in its own colour, saying what it is doing right now: "scar: shaping the land", then "scar: planting trees". A bar disappears when its agent has finished.
+3. The build grows in passes while the agents work, instead of landing at the end: first the rough shape of the land or the building, then roofs and water, then windows and detail, then planting and interiors. The main bar fills as each pass goes in.
+4. The beacon stays over everything built so far, moving up and across as the build gets taller and wider.
+5. At the end the beam and main bar turn green ("... - done"), then everything except the build is removed.
+
+| You see | It means |
+| --- | --- |
+| Yellow beam and yellow bar | Claude is working on your request |
+| Extra coloured bars | One per agent, with what it is doing |
+| Blocks appearing in stages | A pass of the build has just been placed |
+| Green beam, bar ends in "done" | Finished; the beacon and bars go in a few seconds |
+| Red beam, bar ends in "failed" | Something went wrong; Claude says what in its reply |
+
+Chat stays quiet: the bars never show block or command counts, and the server's "[Rcon: ...]" lines are turned off. The beacon only ever takes empty air and removes only its own blocks, so it never damages the world. Claude also answers in one short sentence, such as "Built a glowstone arch 10 blocks south of you."
+
+To see it without building anything real, run `python3 -m bridge demo`: it raises a small throwaway tower over 12 seconds. To slow a real build down so it rises layer by layer (for watching or recording), ask for it, or add `--pace SECONDS`.
 
 ## Designed builds
 
@@ -96,7 +124,7 @@ For more than a simple shape, name who should design and build it:
 
 > "Make Fallingwater 10 blocks in front of me in Grian's build style, with a background designed by Syd Mead."
 
-Claude surveys the ground in front of you, hands the job to the people you named, and builds what they come up with. Five agents are included, each with its own skills in `.claude/skills/`:
+Claude surveys the ground in front of you, hands the job to the people you named, and builds what they come up with. The builders place their work in passes as they go, so you can watch the build take shape (see "Watching a build"). Six agents are included, each with its own skills in `.claude/skills/`:
 
 | Agent | Role |
 | --- | --- |
@@ -104,6 +132,7 @@ Claude surveys the ground in front of you, hands the job to the people you named
 | `mead` | Look designer in the manner of Syd Mead. Writes the look brief for a place or its background. |
 | `grian` | Minecraft builder in Grian's style: buildings and their surroundings. |
 | `scar` | Minecraft builder in Scar's style: land, cliffs, water and trees. |
+| `zonex` | Minecraft builder in zOnex's style: megabases, ring cities, sewers and custom biomes planned as one big project. Its sourced research is in `docs/builders/zonex.md`. |
 | `world-check` | Holds every build to this world's rules in `WORLD_CONFIG.md`. |
 
 Agents use whichever model is selected in Claude Code; the simple, fast jobs (`world-check`, short briefs and small box specs) run on Haiku. The architect and the look designer know nothing about Minecraft; the builders know nothing about this world; `world-check` knows only the world. For small things, like a single vehicle, a builder writes a short box spec (`python3 -m bridge spec file.json --at X Y Z`). For a whole building or landscape, builders write each build as a small seeded Python generator in `builds/<name>/`. `builds/` is gitignored: the repo holds the tools, not the builds. A finished build is saved with `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2` as a vanilla structure file, `builds/<name>.nbt`, and `python3 -m bridge place <name> X Y Z` puts it back. No plugin or mod is needed, and it leaves ordinary blocks.
@@ -130,6 +159,7 @@ python3 -m bridge builds                              # list parametric builds
 python3 -m bridge build eiffel height=120 --distance 20
 python3 -m bridge pose                                # where am I?
 python3 -m bridge spec house.json --distance 10       # build a list of boxes, with a status beacon
+python3 -m bridge spec - --distance 10 <<< "0 0 0 4 3 4 oak_planks hollow"  # the same from stdin, one box per line
 python3 -m bridge demo                                # watch the status beacon and boss bar work
 python3 -m bridge spec car.json --at 90 80 60 --facing north  # same, at an exact spot
 python3 -m bridge status start "Build a castle"       # bar naming the request (beacon goes to the build's site); then:

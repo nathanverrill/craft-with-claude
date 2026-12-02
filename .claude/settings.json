@@ -9,5 +9,6 @@
     "ask": [
       "Bash(scripts/deploy.sh:*)"
     ]
-  }
+  },
+  "fastMode": true
 }
