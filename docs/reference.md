@@ -41,6 +41,8 @@ python3 -m bridge survey --distance 10 --name site    # read the terrain ahead i
 python3 -m bridge survey --at 6 85 48 --facing south --width 80 --depth 64 --name site  # or from an exact spot
 python3 -m bridge run app/out/build.txt                   # run a generated build
 python3 -m bridge run app/out/build.txt --pace 60         # same, rising layer by layer over a minute (BRIDGE_GROW=0: all at once)
+python3 -m bridge cube --at 6 70 13 --facing south --size 20 12 20 --name hut   # what a cube holds now, as app/out/hut.grid.json
+python3 -m bridge put app/builds/hut/hut.grid.json --at 6 70 13 --facing south  # place a cube of blocks (.grid.json or .nbt)
 python3 -m generators.parts.rough pond app/out/site.json > app/out/pond.txt  # a rough pond from the reusable parts
 python3 -m bridge mural app/art/water-lilies.jpg --width 128   # reproduce a picture in blocks (--preview-only to check first)
 python3 -m bridge export house 0 60 0 30 90 30        # save a box as app/builds/house.nbt

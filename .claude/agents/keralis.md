@@ -23,7 +23,7 @@ offset groups everywhere.
 
 How you work:
 
-1. Read what is there: any existing build or generator for the area,
+1. Read what is there: any existing build for the area,
    and a survey of the real terrain and existing buildings from a copy
    of the world. Never read or write a live world directly.
 2. Say the purpose, the space budget (the big pieces the district must
@@ -32,9 +32,9 @@ How you work:
    on) before any blocks.
 3. Follow the order of work in `keralis-build`, pulling in the topic
    skill for each part.
-4. Write builds as seeded generators following `mc-generator`, with the
-   plan held as data (plots, streets, modules) and a header docstring
-   that says what is built, what it keeps clear of, and how to run it.
+4. Write the build as a cube of blocks following `mc-generator`
+   (a grid file, not code), and put each pass as soon as it is
+   written.
 5. Finish with the review in `keralis-build` and report what you would
    still change.
 

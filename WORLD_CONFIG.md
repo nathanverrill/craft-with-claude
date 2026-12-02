@@ -45,17 +45,14 @@ brief or technique.
 
 - **Survey:** `python3 -m bridge survey --distance N --width W --depth D --name <name>`
   writes `app/out/<name>.json` and two pictures. Read the pictures.
-- **Generators:** `app/builds/<name>/<name>.py` (the `app/builds/` folder is
-  gitignored: builds are not part of the repo), seeded, standard library
-  only, shaped like `app/generators/example.py`: read the site file, fill a
-  `{(x, y, z): block}` dict, print commands with
-  `bridge.geometry.cell_commands`. Start from the parts in
-  `app/generators/parts/` where they fit (a `Canvas` per site, its
-  `leaks()` check for water). A header docstring says what it builds,
-  what it keeps clear of and what it needs.
-- **Running:** `python3 -m builds.<name>.<name> app/out/<name>.json > app/out/<name>.txt`,
-  then `python3 -m bridge run app/out/<name>.txt`. Only plain `fill` and
-  `setblock` commands with whole-number positions are accepted.
+- **Cubes:** a builder gets its cube (spot, facing, size) and what it holds
+  now (`python3 -m bridge cube`), and writes the blocks it should hold as a
+  grid in `app/builds/<name>/` (the folder is gitignored: builds are not part
+  of the repo), or hands over a structure `.nbt`. The format is described in
+  `app/bridge/cube.py`.
+- **Running:** `python3 -m bridge put <file> --at X Y Z --facing F`. A
+  generated command file (`bridge run`) is still accepted for plain `fill`
+  and `setblock` commands with whole-number positions.
 - **Passes:** a builder runs its generator after every pass (shape, then
   roofs or water, then detail, then planting), not once at the end, so
   the build can be watched as it grows. The backup is taken before the
