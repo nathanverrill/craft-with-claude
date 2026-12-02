@@ -2,7 +2,7 @@
 
 > Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
-*An as-is proof of concept, built for learning. See [the fine print](#the-fine-print) below.*
+_An as-is proof of concept, built for learning. See [the fine print](#the-fine-print) below._
 
 This POC was created with [Claude Code](https://claude.com/claude-code) to build in single and multiplayer Minecraft with... Claude Code.
 
@@ -83,11 +83,11 @@ sequenceDiagram
 
 ## Connecting
 
-| Player                              | How to join                                                            |
-| ----------------------------------- | ---------------------------------------------------------------------- |
-| Java Edition 26.3                   | Add server `dev.craftwithclaude.com` (it points to your own computer)   |
-| Bedrock on phone, tablet or Windows | Add server with the address in `app/JOIN.txt`, port `19132`            |
-| Xbox and other consoles             | Through a friend account, see below                                    |
+| Player                              | How to join                                                           |
+| ----------------------------------- | --------------------------------------------------------------------- |
+| Java Edition 26.3                   | Add server `dev.craftwithclaude.com` (it points to your own computer) |
+| Bedrock on phone, tablet or Windows | Add server with the address in `app/JOIN.txt`, port `19132`           |
+| Xbox and other consoles             | Through a friend account, see below                                   |
 
 Bedrock players appear with a `.` in front of their name.
 
@@ -193,15 +193,15 @@ These agents are studies of published work, methods and facts. They are not affi
 
 ## What is in this folder
 
-| | |
-| --- | --- |
-| `README.md` | This page |
-| `CLAUDE.md` | What Claude reads: how to set up, build and report |
-| `WORLD_CONFIG.md` | The rules of your world, applied to every designed build |
-| `.claude/` | The agents and their skills |
-| `plugins/` | More agents you can add |
-| `docs/` | How the agents work, the research behind each one, and the [command reference](docs/reference.md) |
-| `app/` | Everything that runs: the server and your world, the bridge, your builds, backups |
+|                   |                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------------- |
+| `README.md`       | This page                                                                                         |
+| `CLAUDE.md`       | What Claude reads: how to set up, build and report                                                |
+| `WORLD_CONFIG.md` | The rules of your world, applied to every designed build                                          |
+| `.claude/`        | The agents and their skills                                                                       |
+| `plugins/`        | More agents you can add                                                                           |
+| `docs/`           | How the agents work, the research behind each one, and the [command reference](docs/reference.md) |
+| `app/`            | Everything that runs: the server and your world, the bridge, your builds, backups                 |
 
 You never need to open `app/`. Claude works in it for you.
 
@@ -313,6 +313,24 @@ Every agent is written from publicly available material: videos, interviews, ess
 | `williams`     | Williams (Formula 1 team)                                | [docs/designers/williams.md](docs/designers/williams.md)         | 25 linked sources |
 
 If you are a person or organization named here and want something corrected or removed, open an issue.
+
+## Privacy
+
+Claude Code is a cloud service, so what Claude reads and writes in a session goes to Anthropic. This project adds as little to that as it can.
+
+**What is sent to Anthropic (in addition to what you allow Claude Code sends)**
+
+- gamertags of players
+- positions in the world
+- what Claude Code builds
+
+**What is not sent**
+
+- Nothing that identifies or gives access to your local or production server: no server password, no network address, no hosting address or login.
+- Setup creates the password and finds the address without showing either to Claude. How to join is written to a file you open yourself.
+- Claude Code is denied from reading the settings files and the server's own files, and the deploy script prints no login details.
+
+Anyone who joins your world should know that their gamertag and what they do in the game pass through an AI service. For children, tell a parent.
 
 ## The fine print
 
