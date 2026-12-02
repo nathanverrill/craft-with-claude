@@ -233,7 +233,7 @@ def player_pose(rcon: Rcon, player: str):
 
 
 EYE = 1.62  # eye height of a standing player
-REACH = 128  # blocks a look is followed
+REACH = 320  # blocks a look is followed
 
 
 def look_target(rcon: Rcon, pos, yaw: float, pitch: float, reach: int = REACH):
