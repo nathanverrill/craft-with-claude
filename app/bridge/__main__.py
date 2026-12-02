@@ -376,7 +376,6 @@ def send(rcon: Rcon, cmds: list[str], pace: float,
                                      grow=grow)
         if status:
             status.failed = status.failed or bool(problems)
-            status.count_blocks(sum(1 for b in cells.values() if b not in ("air", "cave_air")))
         stats.log_event("blocks", label=label or (status.request if status else None),
                         transport="mcpq", commands=len(cmds), calls=calls, errors=len(problems),
                         error_examples=sorted(problems)[:3], seconds=round(time.time() - began, 2),
@@ -399,8 +398,6 @@ def send(rcon: Rcon, cmds: list[str], pace: float,
             status.progress(n)
         if pace > 0:
             time.sleep(pace / len(cmds))
-    if status:
-        status.count_blocks(sum(v for k, v in stats.block_cells(cmds).items() if k != "air"))
     stats.log_event("blocks", label=label or (status.request if status else None),
                     transport="rcon", commands=len(cmds), errors=errors,
                     error_examples=sorted(problems)[:3],

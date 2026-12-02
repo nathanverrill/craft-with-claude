@@ -150,8 +150,7 @@ writes a box spec and Claude runs `bridge spec`.
 A builder works in passes (shape, then roofs or water, then openings and
 detail, then planting and interiors) and runs its command file after
 each, so the build grows in the world while the agent is still working.
-Each pass rises layer by layer over a few seconds, and the main bar counts
-the blocks placed.
+Each pass rises layer by layer over a few seconds.
 Each agent has a boss bar that says what it is doing and, with `--eta`,
 how long is left.
 

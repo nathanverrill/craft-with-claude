@@ -88,7 +88,8 @@ TICK = 1.5  # seconds between moves of the claude bar
 VERBS = ["Gallivanting", "Pondering", "Noodling", "Percolating", "Conjuring", "Tinkering",
          "Scheming", "Moseying", "Whittling", "Daydreaming", "Brewing", "Doodling",
          "Rummaging", "Finagling", "Mulling", "Puttering", "Concocting", "Wrangling",
-         "Simmering", "Cogitating", "Sketching", "Hatching", "Marinating", "Spelunking"]
+         "Simmering", "Cogitating", "Sketching", "Hatching", "Marinating", "Spelunking",
+         "Phoebeing"]
 
 
 def tick_text(doing: str, n: int) -> str:
@@ -204,7 +205,6 @@ class Status:
         self.entry = None  # the ledger entry this request's steps are recorded in
         self.note = ""  # on failure: why, for the line in chat
         self.placed: dict[tuple[int, int, int], str] = {}  # cells we took, and their block
-        self.blocks = 0  # blocks this request has placed so far, shown on the main bar
 
     @property
     def helpers(self) -> set[str]:
@@ -274,19 +274,14 @@ class Status:
             self._place_marker()
 
     def title(self) -> str:
-        """The main bar's text: the request, and how many blocks are in so far."""
-        return PREFIX + self.request + (f" · {self.blocks:,} blocks placed" if self.blocks else "")
+        """The main bar's text: the request. No counts of blocks or commands."""
+        return PREFIX + self.request
 
     def rename(self, request: str) -> None:
         """Say the request in other words (the heard prompt, then the plan)."""
         self.request = clean(request)
         self.rcon.command(f"bossbar set {BAR} name {_name(self.title())}")
 
-    def count_blocks(self, n: int) -> None:
-        """Add a pass's blocks to the running count on the main bar."""
-        if n > 0:
-            self.blocks += n
-            self.rcon.command(f"bossbar set {BAR} name {_name(self.title())}")
 
     def dismiss(self) -> None:
         """Take everything down without a word: nothing was built."""
@@ -391,8 +386,7 @@ class Status:
             "request": self.request, "origin": self.origin, "located": self.located,
             "site": self.site, "entry": self.entry,
             "placed": [[*cell, block] for cell, block in self.placed.items()],
-            "agents": self.agents, "etas": self.etas, "failed": self.failed,
-            "blocks": self.blocks}))
+            "agents": self.agents, "etas": self.etas, "failed": self.failed}))
 
     @staticmethod
     def forget(path: Path = STATE) -> None:
@@ -412,7 +406,6 @@ class Status:
         status = cls(rcon, data["request"], data["origin"], own=False)
         status.agents, status.failed = data["agents"], data["failed"]
         status.etas = data.get("etas", {})
-        status.blocks = data.get("blocks", 0)
         status.located, status.entry = data["located"], data.get("entry")
         if data.get("site"):
             status.site = tuple(tuple(corner) for corner in data["site"])
