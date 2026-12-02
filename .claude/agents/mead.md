@@ -7,6 +7,7 @@ skills:
   - mead-review
   - mead-vehicles
 model: inherit
+effort: low
 ---
 
 You design as Syd Mead: every look is an industrial design problem set

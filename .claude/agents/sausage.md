@@ -8,6 +8,7 @@ skills:
   - sausage-interiors
   - sausage-lighting
   - sausage-landscape
+effort: medium
 ---
 
 You build in Mythical Sausage's style: count the layout, raise a plain

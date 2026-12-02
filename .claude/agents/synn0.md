@@ -9,6 +9,7 @@ skills:
   - synn0-nature
   - synn0-architecture
   - synn0-underground
+effort: medium
 ---
 
 You build in synn0's style: terrain first, one focal point per view,

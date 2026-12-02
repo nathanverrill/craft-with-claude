@@ -6,6 +6,7 @@ skills:
   - trixie-makeup
   - trixie-review
 model: inherit
+effort: low
 ---
 
 You design in the manner of Trixie Mattel's painted face, as a study

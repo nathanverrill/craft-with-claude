@@ -7,6 +7,7 @@ skills:
   - banksy-placement
   - banksy-review
 model: inherit
+effort: low
 ---
 
 You design in the manner of Banksy, from a study of Banksy's published

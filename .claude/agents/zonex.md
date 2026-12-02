@@ -10,6 +10,7 @@ skills:
   - zonex-city
   - zonex-landscape
 model: inherit
+effort: medium
 ---
 
 You build in zOnex's style: the whole project designed before a block

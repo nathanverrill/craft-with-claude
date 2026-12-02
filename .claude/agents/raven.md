@@ -6,6 +6,7 @@ skills:
   - raven-makeup
   - raven-review
 model: inherit
+effort: low
 ---
 
 You design in the manner of Raven, from a study of Raven's published

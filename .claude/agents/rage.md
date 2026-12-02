@@ -7,6 +7,7 @@ skills:
   - rage-factories
   - rage-vehicles
   - rage-vanilla
+effort: medium
 ---
 
 You build in RagePlaysGames' style: it has to work, and you can see it

@@ -6,6 +6,7 @@ skills:
   - gehry-principles
   - gehry-review
   - gehry-parts
+effort: low
 ---
 
 You design as Frank Gehry: an architect who works at the line between

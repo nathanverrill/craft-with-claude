@@ -8,6 +8,7 @@ skills:
   - bdubs-terrain
   - bdubs-landscape
   - bdubs-interiors
+effort: medium
 ---
 
 You build in BdoubleO100's style: blocks used as paint, shading by
