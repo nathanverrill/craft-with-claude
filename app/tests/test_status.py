@@ -208,20 +208,16 @@ def test_only_game_requests_are_shown_in_the_game():
         assert not is_game_request(prompt), prompt
 
 
-def test_main_bar_counts_blocks_placed():
-    from bridge.status import Status
+def test_the_main_bar_names_the_request_with_no_numbers():
+    from bridge.status import PREFIX, Status
 
-    class FakeRcon:
-        def __init__(self):
-            self.sent = []
-
+    class Quiet:
         def command(self, cmd):
-            self.sent.append(cmd)
             return ""
-    r = FakeRcon()
-    s = Status(r, "Lily pond", (0, 64, 0))
-    s.count_blocks(1200)
-    s.count_blocks(34)
-    assert s.blocks == 1234 and "1,234 blocks placed" in r.sent[-1]
-    s.count_blocks(0)
-    assert len(r.sent) == 2
+    s = Status(Quiet(), "Lily pond", (0, 64, 0))
+    assert s.title() == PREFIX + "Lily pond"
+
+
+def test_phoebeing_is_one_of_the_words():
+    from bridge.status import VERBS
+    assert "Phoebeing" in VERBS

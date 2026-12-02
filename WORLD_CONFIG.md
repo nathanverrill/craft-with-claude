@@ -56,7 +56,7 @@ brief or technique.
   the build can be watched as it grows. The backup is taken before the
   first pass.
 - **Quiet chat:** the status sets `send_command_feedback` and `log_admin_commands` to false so RCON commands don't print "[Rcon: ...]" lines in chat. They are saved with the world, so they reach Apex on deploy; that is harmless but intended.
-- **Status:** `bridge build`, `spec` and `run` show a beacon floating over the build and a boss bar counting blocks placed while they work, then a line in chat and a sound, and remove the beacon and bar afterwards. The beacon only uses empty cells, so it leaves nothing behind.
+- **Status:** `bridge build`, `spec` and `run` show a beacon floating over the build and a boss bar naming the request while they work, then a line in chat and a sound, and remove the beacon and bar afterwards. The beacon only uses empty cells, so it leaves nothing behind.
 - **Placing:** each pass rises layer by layer (air cleared top down, solids bottom up, then water, then plants), over the live connection when it is there and over RCON otherwise. Either way the result is ordinary blocks.
 - **Undo:** builds made through the bridge are listed by `bridge list` and can be put back with `bridge undo` (blocks only, up to 400,000 changed cells). Each world version has its own list and snapshots, in `app/builds/.worlds/<world>/`, which is gitignored and never deployed.
 - **Saving:** when a build is finished, `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2`

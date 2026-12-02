@@ -71,7 +71,7 @@ sequenceDiagram
     MC-->>Bridge: position + facing
     Note over Bridge: turn the shape to face the player,<br/>group its blocks by type
     Bridge->>MC: one call per block type, layer by layer
-    Note over MC: the tower rises from the ground up, with a beacon<br/>over it and a boss bar counting blocks placed
+    Note over MC: the tower rises from the ground up, with a beacon<br/>over it and a boss bar naming the request
     Claude-->>You: "Built a 120-block Eiffel Tower 20 blocks south of you."
 ```
 
@@ -107,16 +107,16 @@ Everything Claude does shows up in the game, so you never need to look at the te
 
 **A simple request** ("put a round stone tower on that hill"):
 
-1. The moment a prompt about the game arrives, before Claude has thought about it, a yellow boss bar reads **"Claude: <what you said>"** with a second bar under it that keeps changing ("Gallivanting...", "Noodling...", "Percolating...") so you can see it hasn't hung, and a beacon appears over the spot you're looking at, underground too. Two hooks in `.claude/settings.json` do this and tidy up when Claude's turn ends. Prompts about the project itself ("commit that", "update the README") don't show in the game.
+1. The moment a prompt about the game arrives, before Claude has thought about it, a yellow boss bar reads **"Claude: <what you said>"** with a second bar under it that keeps changing ("Gallivanting...", "Noodling...", "Phoebeing...") so you can see it hasn't hung, and a beacon appears over the spot you're looking at, underground too. Two hooks in `.claude/settings.json` do this and tidy up when Claude's turn ends. Prompts about the project itself ("commit that", "update the README") don't show in the game.
 2. A few seconds later the second bar says what Claude is doing ("claude: designing the tower...", with moving dots) and the beacon, on a small iron base, moves to float over the spot where the build will go. Its beam marks the place from any direction.
-3. When Claude has finished designing, the build rises from the ground up in a few seconds, and the bar counts the blocks as they go in ("Claude: round stone tower · 1,204 blocks placed"). The beacon moves to sit just above the finished build.
+3. When Claude has finished designing, the build rises from the ground up in a few seconds. The beacon moves to sit just above the finished build.
 4. The beam and the bar turn **green** and the bar reads "... - done". After about four seconds the beacon and the bar vanish, and only the build is left.
 
 **A designed build** with several agents ("build Fallingwater on a lake that looks like Monet's water lilies"):
 
 1. The yellow boss bar with your request appears straight away, and the beacon goes up over the site as soon as Claude knows where the build will be, before any blocks are placed.
 2. Each agent gets its own bar under the main one, in its own colour, saying what it is doing right now: "scar: shaping the land", then "scar: planting trees". A bar disappears when its agent has finished.
-3. The build grows in passes while the agents work, instead of landing at the end: first the land or the building's shape, then roofs and water, then windows and detail, then planting and interiors. Each pass rises layer by layer, and the main bar keeps a running count of blocks placed.
+3. The build grows in passes while the agents work, instead of landing at the end: first the land or the building's shape, then roofs and water, then windows and detail, then planting and interiors. Each pass rises layer by layer.
 4. The beacon stays over everything built so far, moving up and across as the build gets taller and wider.
 5. At the end the beam and main bar turn green ("... - done"), then everything except the build is removed.
 
@@ -128,7 +128,7 @@ Everything Claude does shows up in the game, so you never need to look at the te
 | Green beam, bar ends in "done" | Finished; the beacon and bars go in a few seconds   |
 | Red beam, bar ends in "failed" | Something went wrong; Claude says what in its reply |
 
-Chat stays quiet: the only number on screen is the count of blocks placed, and the server's "[Rcon: ...]" lines are turned off. The beacon only ever takes empty air and removes only its own blocks, so it never damages the world. If you're standing where a build puts solid blocks, you're lifted up to stand on top of it instead of being built in. Claude also answers in one short sentence, such as "Built a glowstone arch 10 blocks south of you."
+Chat stays quiet: the bars never show block or command counts, and the server's "[Rcon: ...]" lines are turned off. The beacon only ever takes empty air and removes only its own blocks, so it never damages the world. If you're standing where a build puts solid blocks, you're lifted up to stand on top of it instead of being built in. Claude also answers in one short sentence, such as "Built a glowstone arch 10 blocks south of you."
 
 When a request ends, the game also plays a short chime and prints one green line in chat with the answer ("Claude: Built a stone tower where you were looking"). If it failed, the sound is lower and the line is red and says why.
 
