@@ -15,7 +15,8 @@ the main bar), and `bridge status done` closes it. The state lives in
 out/status.json. Beacons and boss bars are vanilla and show on Bedrock
 through Geyser. When a request ends, one line in chat and a short sound say so
 (on failure the line says why). Commands are never counted on screen: that
-is noise. Starting a status also turns off command feedback in chat (two game rules), so the bars are all anyone sees.
+is noise. Starting a status also turns off command feedback in chat (two
+game rules), so the bars and that one line are all anyone sees.
 """
 
 import contextlib
