@@ -1,6 +1,6 @@
 ---
 name: sausage-lighting
-description: Use when lighting any build, room, street, cave or garden in Mythical Sausage's style - hidden light (carpet, leaves, glass in grass, cauldrons), hanging lanterns on hopper mounts, chandeliers, ceiling fans, lamp posts and festival lines.
+description: Use when lighting any build, room, street, cave or garden in Mythical Sausage's style.
 ---
 
 # Lighting

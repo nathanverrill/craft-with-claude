@@ -1,6 +1,6 @@
 ---
 name: rage-vanilla
-description: Use when RagePlaysGames' industrial or vehicle look must be built in a world without the Create mod (vanilla, Fabric without Create, or with Bedrock players through Geyser) - a works, plant, pump house, oil or water rig, smokestack, pipeline, catwalk, machine room, or a parked or wrecked vehicle - from vanilla blocks only, laid out as a working process would run.
+description: Use when RagePlaysGames' industrial or vehicle look must be built in a world without the Create mod (vanilla, Fabric without Create, or with Bedrock players through Geyser).
 ---
 
 # The RagePlaysGames look without Create

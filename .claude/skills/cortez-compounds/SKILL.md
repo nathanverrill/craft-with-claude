@@ -1,6 +1,6 @@
 ---
 name: cortez-compounds
-description: Use when laying out or generating a walled compound, estate or castle base in Cortezerino's style, joining two buildings into one, building a battered stone castle base and the walls over it, or building a shrine or pagoda as a whole structure - footprints marked as foundations, keep-out boxes, wall systems carried across joints, decks round a building, clumped stone mixes, and following the slope.
+description: Use when laying out or generating a walled compound, estate or castle base in Cortezerino's style, joining two buildings into one, building a battered stone castle base and the walls over it, or building a shrine or pagoda as a whole structure.
 ---
 
 # Compounds, castles, shrines and pagodas

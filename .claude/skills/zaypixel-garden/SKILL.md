@@ -1,6 +1,6 @@
 ---
 name: zaypixel-garden
-description: Use when finishing or generating the ground around a small house in Zaypixel's style - paths (forest dirt, paved Japanese, brick, desert), path lamps, flower beds and window boxes, fences, ponds with waterfalls, rock gardens in shallow water, bushes and hedges - and the decorative interior (beams, hung and floor lamps, shelves, rugs, banner furniture).
+description: Use when finishing or generating the ground around a small house in Zaypixel's style.
 ---
 
 # Paths, gardens and interiors

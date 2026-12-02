@@ -1,0 +1,36 @@
+{
+  "name": "craft-with-claude",
+  "owner": {
+    "name": "Craft with Claude"
+  },
+  "metadata": {
+    "description": "Optional architects, designers and Formula 1 agents for Craft with Claude"
+  },
+  "plugins": [
+    {
+      "name": "architects",
+      "source": "./plugins/architects",
+      "description": "Fifteen more architect agents for Craft with Claude, from Brunelleschi and Sinan to Hadid and Kuma. Each writes a design brief for a building and reviews it."
+    },
+    {
+      "name": "film-design",
+      "source": "./plugins/film-design",
+      "description": "Film look designers for Craft with Claude: Rick Carter, Dylan Cole, Patrice Vermette and Greig Fraser. Each writes a look brief for a place, vehicle or scene and reviews it."
+    },
+    {
+      "name": "formula-1",
+      "source": "./plugins/formula-1",
+      "description": "Formula 1 agents for Craft with Claude: McLaren, Williams, the Rwanda circuit, Anthropic's partner organizations, and an accuracy reviewer for 2026 rules."
+    },
+    {
+      "name": "makeup-artists",
+      "source": "./plugins/makeup-artists",
+      "description": "Makeup and character artists for Craft with Claude: Kim Chi. Writes a look brief for a face, figure or costume and reviews it."
+    },
+    {
+      "name": "painters",
+      "source": "./plugins/painters",
+      "description": "Painter look designers for Craft with Claude: Roy Lichtenstein and Piet Mondrian. Each writes a look brief for a mural, facade or composition and reviews it."
+    }
+  ]
+}

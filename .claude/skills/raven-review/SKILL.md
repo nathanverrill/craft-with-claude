@@ -1,6 +1,6 @@
 ---
 name: raven-review
-description: Use when reviewing a made face, figure or character in the manner of the drag artist and makeup artist Raven. An ordered critique following the art-direction-brief review order - is it a transformation with a point of view, does the face read from far away, is the structure carved in strong light and dark, are the joins blended, is the eye the largest dark shape, is colour kept to eye and lip, does the face serve the costume and hair - with what Raven praises, what Raven rejects and corrections stated as outcomes.
+description: Use when reviewing a made face, figure or character in the manner of the drag artist and makeup artist Raven.
 ---
 
 # Reviewing in Raven's manner

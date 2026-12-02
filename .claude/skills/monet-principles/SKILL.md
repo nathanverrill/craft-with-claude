@@ -1,6 +1,6 @@
 ---
 name: monet-principles
-description: Use when directing the look of a place, garden, stretch of water, facade or scene in Claude Monet's manner. His painting as direction in any medium - the light of one stated hour and weather laid over the whole view, the effect before the object, colour broken into separate touches that merge at a distance, shadows in colour and never grey or black, a narrow range of light and dark, soft edges in air, water as a mirror, and the flower garden and water garden at Giverny as a model - with ratios, colours named plainly and sizes in metres.
+description: Use when directing the look of a place, garden, stretch of water, facade or scene in Claude Monet's manner.
 ---
 
 # Directing a look in Monet's manner

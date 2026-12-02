@@ -1,6 +1,6 @@
 ---
 name: synn0-nature
-description: Use when placing or generating trees, bushes, flowers, fields, marsh, overgrowth or any planting in Minecraft, including cave gardens. synn0's custom trees, leaf rule, branch taper, muffled colour and marsh kit.
+description: Use when placing or generating trees, bushes, flowers, fields, marsh, overgrowth or any planting in Minecraft, including cave gardens.
 ---
 
 # Trees and plants

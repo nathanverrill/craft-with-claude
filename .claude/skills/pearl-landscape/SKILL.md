@@ -1,6 +1,6 @@
 ---
 name: pearl-landscape
-description: Use when shaping terrain, paths, gardens or trees around a Minecraft build in PearlescentMoon's style - clearing to a clean canvas, flowing grass slopes with earthy steeps, overhangs and natural bridges, views framed by terrain, coarse-dirt path edges, second grass shades, custom trees with a leaf gradient, palm and spruce assets, and gardens at every door.
+description: Use when shaping terrain, paths, gardens or trees around a Minecraft build in PearlescentMoon's style.
 ---
 
 # Terrain, paths, trees and gardens

@@ -1,6 +1,6 @@
 ---
 name: bdubs-landscape
-description: Use when setting a Minecraft build into its surroundings or laying out how people move and look - custom trees, bushes, hedges, flower beds, gardens, fields, water features, paths, village layout, picture frames and sightlines, or the detail pass that makes bare ground look lush. BdoubleO100's beautification pass, tree rules and world-path composition, with how to express them in generator code.
+description: Use when setting a Minecraft build into its surroundings or laying out how people move and look.
 ---
 
 # Trees, gardens, paths and views

@@ -1,6 +1,6 @@
 ---
 name: banksy-review
-description: Use when reviewing a made mural, wall piece, sign or intervention in the manner of Banksy's published street work. An ordered critique following the art-direction-brief review order - is there one idea with a turn in it, does it read in two seconds from the pavement, does it need this wall and use something already on it, is the figure life size and standing on the real ground, is it black and white with one colour used once, are the words few or none, is the wall left as found - with what the work praises, what it rejects and corrections stated as outcomes.
+description: Use when reviewing a made mural, wall piece, sign or intervention in the manner of Banksy's published street work.
 ---
 
 # Reviewing in Banksy's manner

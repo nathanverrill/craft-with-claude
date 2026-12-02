@@ -1,6 +1,6 @@
 ---
 name: scar-landscaping
-description: Use when landscaping around buildings or across open ground in Scar's style - lawns, ground cover, paths and their edges, rocks, flower beds, hedges, fences, fountains, gardens, prairie, manicured-versus-wild zones, and changes of level. Scar's rules for breathing room, lowered lawns, buried rocks, subtle flowers and layering ground with depth.
+description: Use when landscaping around buildings or across open ground in Scar's style.
 ---
 
 # Landscaping and ground cover

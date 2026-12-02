@@ -1,6 +1,6 @@
 ---
 name: grian-build
-description: Use whenever a house, street, village, bridge or other surface building is designed, generated, improved or reviewed in Grian's style. The Grian method end to end - shape first, then roof, palette, restrained detail, the transition into the ground around it, interiors last - and a review pass. Load the topic skill for the part being built.
+description: Use whenever a house, street, village, bridge or other surface building is designed, generated, improved or reviewed in Grian's style.
 ---
 
 # Building the Grian way

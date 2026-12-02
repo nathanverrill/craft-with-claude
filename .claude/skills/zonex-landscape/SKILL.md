@@ -1,6 +1,6 @@
 ---
 name: zonex-landscape
-description: Use when shaping or generating a custom biome, desert, island, volcano, canyon or the land round a megastructure in zOnex's style - outline and zone plan first, generated terrain thinned and corrected by hand, dunes with crests, rock peaks, canyons for depth, zone-by-zone gradients shaded from a sun direction, pre-designed tree sets, transitions between zones, scattered small assets round one giant hero piece, and structures that blend into the rock.
+description: Use when shaping or generating a custom biome, desert, island, volcano, canyon or the land round a megastructure in zOnex's style.
 ---
 
 # Landscapes

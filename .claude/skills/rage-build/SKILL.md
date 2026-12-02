@@ -1,6 +1,6 @@
 ---
 name: rage-build
-description: Use whenever a working industrial build - a factory, production line, power plant, oil rig, Create village, train line, or a vehicle that moves (plane, airship, mech) - is designed, generated or reviewed in RagePlaysGames' style, or when an industrial or vehicle look must be built from vanilla blocks without the Create mod. The RagePlaysGames method end to end - working first, machines on show, one system at a time, measured - and a review pass. Load the topic skill for the part being built.
+description: Use whenever a factory, machine, power plant, rig, train line or moving vehicle is designed, generated or reviewed in RagePlaysGames' style, with or without the Create mod.
 ---
 
 # Building the RagePlaysGames way

@@ -1,6 +1,6 @@
 ---
 name: mead-principles
-description: Use when directing the look of a place, vehicle or object in Syd Mead's manner. His design language as direction - the story and its social logic first, form that shows its history of use, the future built over the past, the retrofitted city in vertical layers with infrastructure in plain view, vehicles designed as functional machines and characters, reflective surfaces, low warm skies and point light in rain - with sizes in metres and against a human figure.
+description: Use when directing the look of a place, vehicle or object in Syd Mead's manner.
 ---
 
 # Directing a look as Syd Mead

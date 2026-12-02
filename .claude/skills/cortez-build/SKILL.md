@@ -1,6 +1,6 @@
 ---
 name: cortez-build
-description: Use whenever a Japanese-style building, a set of stock houses with variants, a shrine, pagoda, castle compound or a small garden landscape is designed, generated or reviewed in Cortezerino's style. The Cortez method end to end - footprint and front first, hidden filler and hidden light, timber frame over white infill, ring-built roofs, verandas, then the garden or chunk build around it - and a review pass. Load the topic skill for the part being built.
+description: Use whenever a Japanese-style building, a set of stock houses with variants, a shrine, pagoda, castle compound or a small garden landscape is designed, generated or reviewed in Cortezerino's style.
 ---
 
 # Building the Cortez way

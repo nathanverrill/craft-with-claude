@@ -1,6 +1,6 @@
 ---
 name: keralis-modular
-description: Use when a street, city block or terrace is made of repeated buildings - modular corner and middle pieces, courtyard blocks with passages, row houses sharing party walls, copy-mirror-rotate layouts, recoloured repeats. Keralis's Lego-modular method and how to write it as reusable module functions in a generator.
+description: Use when a street, city block or terrace is made of repeated buildings.
 ---
 
 # Modular blocks and row houses

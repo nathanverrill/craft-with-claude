@@ -1,6 +1,6 @@
 ---
 name: sausage-build
-description: Use whenever a survival-friendly house, base, cave base, church, wall, room or decorated space is designed, generated, furnished or reviewed in Mythical Sausage's style. The Mythical Sausage method end to end - counted layout, wireframe, plain walls, roof, texture pass, window and trim kit, interior kit, hidden light, then plants around the base - and a review pass. Load the topic skill for the part being built.
+description: Use whenever a survival-friendly house, base, cave base, church, wall, room or decorated space is designed, generated, furnished or reviewed in Mythical Sausage's style.
 ---
 
 # Building the Mythical Sausage way

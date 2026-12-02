@@ -1,6 +1,6 @@
 ---
 name: wright-principles
-description: Use when directing a design in Frank Lloyd Wright's manner - organic architecture, a building of its site rather than on it, a hearth core with rooms flowing out from it, long low horizontal massing with cantilevered roofs and deep eaves, compression and release, bands of high windows, materials shown as they are, colour from earth and autumn, ornament grown from a module. Direction an architect gives, with ratios and rough dimensions.
+description: Use when directing a design in Frank Lloyd Wright's manner.
 ---
 
 # Wright's design language

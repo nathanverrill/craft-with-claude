@@ -1,6 +1,6 @@
 ---
 name: grian-surroundings
-description: Use when shaping or generating the ground around a build in Grian's style - hand-made hills and cliffs, ponds and waterfalls, blending worked ground into natural terrain, rocks, custom oak/pine/birch trees, paths and streets, bridges, gardens and patios, fitting a build to its biome, and turning a build into a ruin.
+description: Use when shaping or generating the ground around a build in Grian's style.
 ---
 
 # Ground, trees, paths, bridges

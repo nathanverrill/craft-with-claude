@@ -1,0 +1,6 @@
+{
+  "name": "architects",
+  "description": "Fifteen more architect agents for Craft with Claude, from Brunelleschi and Sinan to Hadid and Kuma. Each writes a design brief for a building and reviews it.",
+  "version": "1.0.0",
+  "license": "MIT"
+}

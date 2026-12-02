@@ -1,6 +1,6 @@
 ---
 name: keralis-streetscape
-description: Use when filling streets, squares, courtyards and waterfronts with life - storefronts, street furniture, lamps, crossings, laundry lines, bridges and underpasses, rooftop clutter, fake lived-in windows, construction sites, trees and bushes, piers and working harbours. Keralis's street-life and planting rules and how to place them along streets in a generator.
+description: Use when filling streets, squares, courtyards and waterfronts with life.
 ---
 
 # Streets, squares and the water's edge

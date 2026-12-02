@@ -1,6 +1,6 @@
 ---
 name: cortez-gardens
-description: Use when designing or generating a small landscape or garden in Cortezerino's style - 16x16 chunk builds that tile together, parks with entrances on every side, layered stone-and-gravel paths, still ponds with waterlogged rims, bamboo and sugar cane at set heights, leaf-block bushes and potted tiny trees, stone lanterns, lantern posts, arched bridges, torii gates, benches and pergolas, and cherry trees built in slices.
+description: Use when designing or generating a small landscape or garden in Cortezerino's style.
 ---
 
 # Gardens and chunk builds

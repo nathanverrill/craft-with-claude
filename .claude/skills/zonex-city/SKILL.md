@@ -1,6 +1,6 @@
 ---
 name: zonex-city
-description: Use when laying out or generating a town, ring city, district, street network or sewer in zOnex's style - concentric rings of small plots round one huge centre building, a modular house kit in four footprints re-skinned by theme, eight themed districts, one neutral street tying them together, terraces and retaining walls, lamps in two sizes, landmark plots, and a sewer below that mirrors the districts above.
+description: Use when laying out or generating a town, ring city, district, street network or sewer in zOnex's style.
 ---
 
 # Cities and sewers

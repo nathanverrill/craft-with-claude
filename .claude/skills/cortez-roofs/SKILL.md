@@ -1,6 +1,6 @@
 ---
 name: cortez-roofs
-description: Use when designing or generating a roof in Cortezerino's style - the eave bracket ring of upside-down stairs and slabs, deepslate tile roofs laid as alternating block/slab rings with stair and slab faces, ribbed roof planes, gable ends with bargeboards, ridges with finials, upturned corners, hipped cobblestone roofs, multi-tier pagoda roofs that narrow per tier, and small gate roofs.
+description: Use when designing or generating a roof in Cortezerino's style.
 ---
 
 # Roofs built as rings

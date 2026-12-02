@@ -1,6 +1,6 @@
 ---
 name: synn0-architecture
-description: Use when building or generating structures in Minecraft - houses, towers, stalls, docks, harbors, bridges, roofs, walls, windows, paths, interiors, functional builds. synn0's palettes, wood gradients, banner framing, trim, harbor kit and interior tricks.
+description: Use when building or generating structures in Minecraft.
 ---
 
 # Architecture, paths and interiors

@@ -1,6 +1,6 @@
 ---
 name: zonex-megastructure
-description: Use when planning or generating a megabase, fortress, citadel, arena building, tower group, hub ring or bridge in zOnex's style - the wireframe-first method, frame-and-panel walls, thick clean outlines, corner towers that flare, bevelled roof lines, four-fold symmetry, level entrances, arched bridges with crumbling pillars, and round plans cut from square sites.
+description: Use when planning or generating a megabase, fortress, citadel, arena building, tower group, hub ring or bridge in zOnex's style.
 ---
 
 # Megastructures

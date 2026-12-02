@@ -1,6 +1,6 @@
 ---
 name: rizzial-details
-description: Use when adding the outside detail to a house or small building in Rizzial's style - windows, shutters, sills, doors, garage doors, porches and railings, balconies, steps and ladders, leaf bushes, flower beds, farm plots and fences, paths, driveways, lamp posts and wells.
+description: Use when adding the outside detail to a house or small building in Rizzial's style.
 ---
 
 # Openings, porches and plants

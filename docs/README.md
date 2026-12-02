@@ -5,17 +5,24 @@ passes between them, and how to add one.
 
 ## What there is
 
-| Kind | Count | Agent files | Research | What they produce |
+| Kind | Always loaded | In a plugin | Research | What they produce |
 | --- | --- | --- | --- | --- |
-| Builders | 12 | `.claude/agents/<name>.md` | `docs/builders/` | Blocks: a box spec or a Python generator |
-| Architects | 17 | same | `docs/architects/` | A design brief for a building, and a review |
-| Look designers | 8 | same | `docs/designers/` | A look brief for a place, vehicle or scene, and a review |
-| Face and character artists | 3 | same | `docs/designers/` | A look brief for a face, figure or costume, and a review |
-| Painters | 4 | same | `docs/designers/` | A look brief for a mural, facade, garden or scene, and a review |
-| Formula 1 | 4 | same | `docs/designers/` | A look brief for the Rwanda circuit, a team's look and sponsors, or a display of sponsored organizations |
-| `world-check` | 1 | same | `WORLD_CONFIG.md` | A check of the build against this world's rules |
+| Builders | 12 | | `docs/builders/` | Blocks: a box spec or a Python generator |
+| Architects | 2 | 15 (`architects`) | `docs/architects/` | A design brief for a building, and a review |
+| Look designers | 2 | 4 (`film-design`) | `docs/designers/` | A look brief for a place, vehicle or scene, and a review |
+| Face and character artists | 2 | 1 (`makeup-artists`) | `docs/designers/` | A look brief for a face, figure or costume, and a review |
+| Painters | 2 | 2 (`painters`) | `docs/designers/` | A look brief for a mural, facade, garden or scene, and a review |
+| Formula 1 | | 5 (`formula-1`) | `docs/designers/` | A look brief for the Rwanda circuit, a team's look and sponsors, or a display of sponsored organizations |
+| `world-check` | 1 | | `WORLD_CONFIG.md` | A check of the build against this world's rules |
 
-There are 165 skills in `.claude/skills/`. Each agent has two to six of
+Always-loaded agents are in `.claude/agents/` with their skills in
+`.claude/skills/` (85 skills). Each plugin is a folder,
+`plugins/<plugin>/`, with its own `agents/` and `skills/` (79 skills
+across the five) and a manifest in `.claude-plugin/plugin.json`;
+`.claude-plugin/marketplace.json` at the repo root lists them. A plugin's
+agents load only for someone who has installed it, and are named
+`<plugin>:<agent>`. Put a new agent in a plugin unless it belongs in
+everyone's default set. Each agent has two to six of
 its own, named `<agent>-<topic>`, and three skills are shared:
 
 | Shared skill | Used by | Holds |
@@ -65,9 +72,8 @@ model: inherit
 - `model: inherit` uses the model selected in Claude Code. `world-check`
   is set to `haiku`.
 
-A skill's own `description` says when to load it. With 165 skills, the
-list Claude Code shows the main session is cut to names for most of them,
-so an agent's skills reach it through `skills:`, not through that list.
+A skill's own `description` says when to load it. An agent's skills reach it through `skills:`, by plain name, whether
+the skill is in its own plugin or in `.claude/skills/`.
 
 ## Who knows what
 
@@ -244,7 +250,8 @@ The files are the same; the sources and the output differ.
   read" and nothing is taken from it.
 - **A subject can be a thing as well as a person.** `mclaren`,
   `williams`, `rwanda` and `partners` are studies of a team, a proposed
-  circuit and a set of organizations. They carry the season or date
+  circuit and a set of organizations, and `f1` is a study of the FIA's
+  2026 regulations. They carry the season or date
   their facts are for, because sponsors, liveries and plans change.
 - **Skills** are `<name>-principles` (how to direct a design),
   `<name>-review` (an ordered checklist, what the person praises and

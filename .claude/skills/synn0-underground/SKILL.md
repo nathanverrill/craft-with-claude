@@ -1,6 +1,6 @@
 ---
 name: synn0-underground
-description: Use when building or generating anything underground in Minecraft - caverns, mining halls, tunnels, pump rooms, vaults, hidden entrances, ways down and up, and how they are lit. synn0's cave shaping, hidden light, sunlight shafts, glowing glass walls and entrances.
+description: Use when building or generating anything underground in Minecraft.
 ---
 
 # Underground

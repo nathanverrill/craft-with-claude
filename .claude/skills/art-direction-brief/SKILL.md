@@ -1,6 +1,6 @@
 ---
 name: art-direction-brief
-description: Use when a concept artist, production designer, set decorator or cinematographer agent directs the look of a place, vehicle or object, or reviews work someone else has made. The two documents they hand over - the look brief (what it should look and feel like at first sight and up close) and the look review - in terms of story, silhouette, scale, shape language, value, colour, light, surface and set dressing, written so any maker in any medium can act on them.
+description: Use when a concept artist, production designer, set decorator or cinematographer agent directs the look of a place, vehicle or object, or reviews work someone else has made.
 ---
 
 # The look brief and the look review

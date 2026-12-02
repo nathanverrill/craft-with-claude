@@ -1,6 +1,6 @@
 ---
 name: synn0-build
-description: Use when building, generating, terraforming, decorating or reviewing in Minecraft in synn0's style (a district, a house, a cave, a tree, a path, a set piece). The synn0 method end to end - purpose first, composition, terrain, structure, nature, detail, then a review pass. Load the topic skills it names for the part being built.
+description: Use when building, generating, terraforming, decorating or reviewing in Minecraft in synn0's style (a district, a house, a cave, a tree, a path, a set piece).
 ---
 
 # Building the synn0 way

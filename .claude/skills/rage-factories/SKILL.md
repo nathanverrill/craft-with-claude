@@ -1,6 +1,6 @@
 ---
 name: rage-factories
-description: Use when designing, building or reviewing a working Create mod factory, production chain, power plant, Create village, oil rig or train line in RagePlaysGames' style - cobblestone generators, crushing-wheel fields, bulk washing and blasting, pressing, steam and water power, burner refuelling, measured throughput, factory buildings that show their machines, smokestacks, and pollution venting. Needs Create in the world; for a vanilla world use rage-vanilla.
+description: Use when designing, building or reviewing a working Create mod factory, production chain, power plant, Create village, oil rig or train line in RagePlaysGames' style.
 ---
 
 # Factories and production lines

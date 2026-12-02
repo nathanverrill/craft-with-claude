@@ -1,6 +1,6 @@
 ---
 name: sausage-landscape
-description: Use when placing or generating custom trees, ground dressing around a build, or a cave or underground base in Mythical Sausage's style - the base-branches-tips-connect tree method with per-species droop, matching ground cover, and the rough-curve-colour-beam method for natural caves.
+description: Use when placing or generating custom trees, ground dressing around a build, or a cave or underground base in Mythical Sausage's style.
 ---
 
 # Trees, ground and caves

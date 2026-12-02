@@ -1,6 +1,6 @@
 ---
 name: bdubs-texture
-description: Use when texturing, weathering or detailing the outside of a Minecraft structure - stone and brick walls, timber and Tudor facades, roofs, chimneys, windows, grime, drip streaks, repairs, colour accents - or when a wall reads as a flat gray blob. BdoubleO100's blocks-as-paint method, with how to express it in generator code.
+description: Use when texturing, weathering or detailing the outside of a Minecraft structure.
 ---
 
 # Texture and weathering

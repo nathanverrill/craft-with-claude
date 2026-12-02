@@ -1,6 +1,6 @@
 ---
 name: synn0-composition
-description: Use when laying out or reviewing a Minecraft build's sightlines, framing, reveals and approach - placing a focal landmark, sequencing a walk or descent, checking a silhouette, or doing the final review pass on any build. Spatial cinematography after synn0.
+description: Use when laying out or reviewing a Minecraft build's sightlines, framing, reveals and approach.
 ---
 
 # Composition and cinematography

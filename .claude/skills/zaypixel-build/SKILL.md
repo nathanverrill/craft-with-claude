@@ -1,6 +1,6 @@
 ---
 name: zaypixel-build
-description: Use whenever a small house, cottage, Japanese house or other cozy single-plot build is designed, generated or reviewed in Zaypixel's style. The Zaypixel method end to end - material list, coloured plan, log frame, stepped gables, roof edges first, one accent colour, then garden, path, lamps and a decorative interior - and a review pass. Load the topic skill for the part being built.
+description: Use whenever a small house, cottage, Japanese house or other cozy single-plot build is designed, generated or reviewed in Zaypixel's style.
 ---
 
 # Building the Zaypixel way

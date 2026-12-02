@@ -1,6 +1,6 @@
 ---
 name: rizzial-build
-description: Use whenever a house, cottage, farmhouse, stable, shop, small civic building or village-scale street is built, generated, remodelled or reviewed in Rizzial's style. The Rizzial method end to end - a dimensioned footprint, frame, walls, roof, openings, porch, plants, interior - and the topic skills that hold the detail for each part.
+description: Use whenever a house, cottage, farmhouse, stable, shop, small civic building or village-scale street is built, generated, remodelled or reviewed in Rizzial's style.
 ---
 
 # Building the Rizzial way

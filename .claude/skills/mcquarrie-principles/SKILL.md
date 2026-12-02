@@ -1,6 +1,6 @@
 ---
 name: mcquarrie-principles
-description: Use when directing the look of a place, vehicle or object in Ralph McQuarrie's manner. His design language as direction - a story moment staged so a stranger understands it at once, big simple shapes, tiny figures for scale, layered haze, soft warm light and a limited palette per place, machines that look built and serviced, elegance where the story asks for it - with sizes against a human figure.
+description: Use when directing the look of a place, vehicle or object in Ralph McQuarrie's manner.
 ---
 
 # Directing a look as Ralph McQuarrie

@@ -1,6 +1,6 @@
 ---
 name: synn0-terrain
-description: Use when terraforming or texturing ground in Minecraft - cliffs, rock faces, boulders, shorelines, pond and canal edges, sea and lagoon floors, stone blotches, cave walls. synn0's terrain and rock techniques with exact block palettes.
+description: Use when terraforming or texturing ground in Minecraft.
 ---
 
 # Terrain and rock

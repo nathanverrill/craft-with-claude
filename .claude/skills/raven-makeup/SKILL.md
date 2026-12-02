@@ -1,6 +1,6 @@
 ---
 name: raven-makeup
-description: Use when directing the look of a face, figure or character in the manner of the drag artist and makeup artist Raven - a statue's face, a portrait, a costumed figure and its colour. The look as direction in any medium - structure carved in extreme light and dark and blended where they meet, a neutral face with colour kept to eye and lip, the eye area as the largest dark shape, lifted diagonals, features drawn a little bigger than life, a face planned from the costume, and a read that holds from far away and close up.
+description: Use when directing the look of a face, figure or character in the manner of the drag artist and makeup artist Raven.
 ---
 
 # Directing a face or figure in Raven's manner

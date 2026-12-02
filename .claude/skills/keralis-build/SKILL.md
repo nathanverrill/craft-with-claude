@@ -1,6 +1,6 @@
 ---
 name: keralis-build
-description: Use whenever a town, city district, street, block of houses, row houses, apartment block, office tower, harbour front or modern house is planned, generated or reviewed in Keralis's style. The Keralis method end to end - plan the city and its spaces first, mark plots, raise facades, build modular units, fill the street with life, plant, then review from a distance - and the topic skills that hold the detail for each part.
+description: Use whenever a town, city district, street, block of houses, row houses, apartment block, office tower, harbour front or modern house is planned, generated or reviewed in Keralis's style.
 ---
 
 # Building the Keralis way

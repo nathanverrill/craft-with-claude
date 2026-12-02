@@ -1,6 +1,6 @@
 ---
 name: bdubs-build
-description: Use whenever a Minecraft build is designed, generated, textured, landscaped or reviewed in BdoubleO100's style - weathered, heavily textured, lived-in buildings set into worked terrain, with gardens and interiors that show what each place is for. BdoubleO100's order of work end to end, plus the table of his topic skills. Load the topic skill for the part being built.
+description: Use whenever a Minecraft build is designed, generated, textured, landscaped or reviewed in BdoubleO100's style.
 ---
 
 # Building the BdoubleO100 way
