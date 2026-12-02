@@ -24,4 +24,5 @@ for item in index.json .undo; do
   [[ -e $ledger/$item ]] && extra+=(-C "$PWD/$ledger" "$item")
 done
 tar -czf "$out" --exclude session.lock -C server "$level" "${extra[@]+"${extra[@]}"}"
+python3 -m bridge log backup "file=app/$out" "bytes=$(wc -c < "$out" | tr -d ' ')" >/dev/null 2>&1 || true
 echo "Backed up $level to app/$out"

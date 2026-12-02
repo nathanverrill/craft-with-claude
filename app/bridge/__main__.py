@@ -45,7 +45,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import ledger, worlds
+from . import ledger, stats, worlds
 from .builds import BUILDS
 from .geometry import (
     FACINGS,
@@ -301,7 +301,8 @@ def parse_params(pairs: list[str]) -> dict:
 
 
 def send(rcon: Rcon, cmds: list[str], pace: float,
-         status: Status | None = None) -> tuple[int, set[str]]:
+         status: Status | None = None, label: str | None = None,
+         **log) -> tuple[int, set[str]]:
     """Run commands and return (how many were sent, distinct error replies).
     With `pace`, the build goes up layer by layer over that many seconds.
     With `status`, the beacon's boss bar follows along."""
@@ -310,17 +311,24 @@ def send(rcon: Rcon, cmds: list[str], pace: float,
     if status:
         status.begin(len(cmds))
     problems = set()
+    errors = 0
+    began = time.time()
     mark_changed()
     for n, cmd in enumerate(cmds, 1):
         reply = rcon.command(cmd)
         if not reply.startswith(OK_REPLIES):
             problems.add(reply)
+            errors += 1
             if status:
                 status.failed = True
         if status:
             status.progress(n)
         if pace > 0:
             time.sleep(pace / len(cmds))
+    stats.log_event("blocks", label=label or (status.request if status else None),
+                    commands=len(cmds), errors=errors, error_examples=sorted(problems)[:3],
+                    seconds=round(time.time() - began, 2), pace=pace,
+                    cells=stats.block_cells(cmds), **log)
     return len(cmds), problems
 
 
@@ -359,14 +367,15 @@ def run_with_status(rcon: Rcon, title: str, cmds: list[str], pace: float, pos,
                 open_request.entry = remember(open_request.entry, open_request.request)
             if site:
                 open_request.cover(site)
-            result = send(rcon, cmds, pace, open_request)
+            result = send(rcon, cmds, pace, open_request, label=title, say=say,
+                          request=open_request.request, entry=open_request.entry, site=site)
             open_request.save()  # keeps a failure and the beacon's cells for `status done`
             return result
     remember()
     origin = marker_over(site) if site else tuple(math.floor(v) for v in pos)
     with Status(rcon, say or title, origin) as status:
         status.located = True
-        sent, problems = send(rcon, cmds, pace, status)
+        sent, problems = send(rcon, cmds, pace, status, label=title, say=say, site=site)
         if problems:
             status.note = min(problems)
         return sent, problems
@@ -420,6 +429,8 @@ def cmd_survey(rcon: Rcon, args) -> None:
     (out / f"{args.name}.json").write_text(json.dumps(site, separators=(",", ":")))
     (out / f"{args.name}.top.png").write_bytes(png(top_view(world, site)))
     (out / f"{args.name}.front.png").write_bytes(png(front_view(world, site)))
+    stats.log_event("survey", name=args.name, width=args.width, depth=args.depth,
+                    distance=args.distance, origin=origin, facing=facing, summary=summary(site))
     print(f"Surveyed {args.width}x{args.depth} starting {args.distance} blocks {facing} of "
           f"{player}, origin {origin[0]} {origin[1]} {origin[2]}: {summary(site)}")
     print("Wrote " + ", ".join(shown(out / f"{args.name}{ext}")
@@ -435,6 +446,7 @@ def cmd_export(rcon: Rcon, args) -> None:
     BUILDS_DIR.mkdir(exist_ok=True)
     path = BUILDS_DIR / f"{args.name}.nbt"
     path.write_bytes(export_box(world, lo, hi))
+    stats.log_event("export", name=args.name, lo=lo, hi=hi, bytes=path.stat().st_size)
     print(f"Saved {lo} to {hi} as {shown(path)}")
 
 
@@ -459,7 +471,9 @@ def cmd_place(rcon: Rcon, args) -> None:
     try:
         rcon.command("reload")
         time.sleep(3)  # the reload runs in the background
-        print(rcon.command(f"place template minecraft:{args.name} {x} {y} {z}"))
+        reply = rcon.command(f"place template minecraft:{args.name} {x} {y} {z}")
+        stats.log_event("place", name=args.name, at=(x, y, z), reply=reply)
+        print(reply)
     finally:
         shutil.rmtree(pack)
         rcon.command("reload")
@@ -499,6 +513,7 @@ def cmd_heard() -> None:
         return
     if not prompt or prompt.startswith(("/", "<", "[")):
         return  # a command, or a note from an agent or the system: not a request
+    shown_in_game = False
     try:
         with connect() as rcon:
             resolve_player(rcon, None, ENV)  # only if someone is there to see it
@@ -513,13 +528,18 @@ def cmd_heard() -> None:
                     status.start(place_marker=False)
                 status.agent("claude", THINKING)
                 status.save()
+                shown_in_game = True
         start_ticker()
     except (RconError, OSError):
         pass
+    finally:
+        stats.log_event("heard", prompt=prompt[:500], shown=shown_in_game)
 
 
 def cmd_status(rcon: Rcon, args) -> None:
     """Open, update and close the on-screen status of a request with many steps."""
+    stats.log_event("status", step=args.step, text=" ".join(args.text) or None,
+                    doing=args.doing, eta=args.eta)
     if args.step == "start":
         text = " ".join(args.text)
         with locked():
@@ -724,9 +744,11 @@ def cmd_undo(rcon: Rcon, args) -> None:
     try:
         pos, _ = player_pose(rcon, resolve_player(rcon, args.player))
     except RconError:
-        sent, problems = send(rcon, cmds, 0)
+        sent, problems = send(rcon, cmds, 0, label=f"Undo {entry['name']}")
     else:
         sent, problems = run_with_status(rcon, f"Undo {entry['name']}", cmds, 0, pos)
+    stats.log_event("undo", name=entry["name"], entry=entry["id"], ok=not problems,
+                    errors=len(problems))
     if problems:  # keep the entry and its snapshot so the undo can be run again
         print(f"Undo of {entry['name']} (#{entry['id']}) did not finish: "
               f"{len(problems)} distinct errors, e.g.: {min(problems)}. "
@@ -768,7 +790,8 @@ def cmd_run(args) -> None:
         try:
             pos, _ = player_pose(rcon, resolve_player(rcon, args.player))
         except RconError:
-            sent, problems = send(rcon, cmds, args.pace)  # nobody to show the beacon to
+            sent, problems = send(rcon, cmds, args.pace,  # nobody to show the beacon to
+                                  label=Path(args.file).stem, file=shown(args.file))
         else:
             sent, problems = run_with_status(rcon, Path(args.file).stem, cmds, args.pace,
                                              pos, args.say, record={})
@@ -791,11 +814,31 @@ def cmd_world(args) -> None:
             out = worlds.save(args.as_name and worlds.world_name(args.as_name), flush)
         except RconError as e:
             sys.exit(f"Error: {e} (the server must be running to save the world first)")
+        stats.log_event("world", step="save", name=worlds.level(), file=shown(out),
+                        bytes=out.stat().st_size)
+        stats.snapshot_worlds()
         print(f"Archived {worlds.level()} and its build list as {shown(out)}")
     else:
         if not args.name:
             raise SystemExit(f"Which world? e.g. bridge world {args.step} v3")
+        before = worlds.level()
         print(worlds.switch(worlds.world_name(args.name), set_env, new=args.step == "new"))
+        stats.log_event("world", step=args.step, name=worlds.level(), previous=before)
+        stats.snapshot_worlds()
+
+
+def cmd_report(args) -> None:
+    """Collect the latest session statistics, then write logs/report-<date>.md."""
+    stats.collect()
+    since = (time.mktime(time.strptime(args.since, "%Y-%m-%d")) if args.since
+             else time.time() - args.days * 86400)
+    text, data = stats.report(since)
+    out = stats.LOGS / f"report-{time.strftime('%Y%m%d-%H%M')}.md"
+    out.write_text(text)
+    print(f"Wrote {shown(out)}")
+    if args.json:
+        out.with_suffix(".json").write_text(json.dumps(data, indent=1, default=str))
+        print(f"Wrote {shown(out.with_suffix('.json'))}")
 
 
 def name_arg(value: str) -> str:
@@ -895,6 +938,15 @@ def main() -> None:
     p.add_argument("name", nargs="?", help="new/load: v3 or world-v3")
     p.add_argument("--as", dest="as_name", metavar="NAME",
                    help="save: the archive's name (default: the active world's)")
+    p = sub.add_parser("stats", help="collect Claude Code's session statistics into logs/")
+    p.add_argument("step", choices=["collect", "worlds"])
+    p = sub.add_parser("report", help="write a report from logs/ (requests, time, tokens, builds)")
+    p.add_argument("--days", type=float, default=7, help="how far back (default 7)")
+    p.add_argument("--since", help="from this date (YYYY-MM-DD) instead of --days")
+    p.add_argument("--json", action="store_true", help="also write the data as JSON")
+    p = sub.add_parser("log", help="(scripts) add an event to logs/events.jsonl")
+    p.add_argument("kind")
+    p.add_argument("fields", nargs="*", help="key=value")
     p = sub.add_parser("run", help="run a generated file of fill/setblock commands")
     p.add_argument("file")
     p.add_argument("--dry-run", action="store_true", help="check the file, send nothing")
@@ -920,6 +972,17 @@ def main() -> None:
         return
     if args.action == "world":
         return cmd_world(args)
+    if args.action == "log":
+        return stats.log_event(args.kind, **dict(f.partition("=")[::2] for f in args.fields))
+    if args.action == "stats":
+        if args.step == "collect":
+            print(f"{stats.collect()} turns stored in {shown(stats.TURNS)}")
+        else:
+            for snap in stats.snapshot_worlds():
+                print(json.dumps(snap))
+        return
+    if args.action == "report":
+        return cmd_report(args)
     if args.action == "heard":
         return cmd_heard()
     Status.detach = True  # don't hold the command while the result is shown
@@ -935,7 +998,9 @@ def main() -> None:
                 command = args.command.removeprefix("/")
                 if "@me" in command:  # the player who is asking
                     command = command.replace("@me", resolve_player(rcon, None))
-                print(rcon.command(command))
+                reply = rcon.command(command)
+                stats.log_event("cmd", command=command[:500], reply=reply[:300])
+                print(reply)
             elif args.action == "go":
                 cmd_go(rcon, args)
             elif args.action == "survey":
