@@ -11,16 +11,18 @@ passes between them, and how to add one.
 | Architects | 17 | same | `docs/architects/` | A design brief for a building, and a review |
 | Look designers | 8 | same | `docs/designers/` | A look brief for a place, vehicle or scene, and a review |
 | Face and character artists | 3 | same | `docs/designers/` | A look brief for a face, figure or costume, and a review |
+| Painters | 4 | same | `docs/designers/` | A look brief for a mural, facade, garden or scene, and a review |
+| Formula 1 | 4 | same | `docs/designers/` | A look brief for the Rwanda circuit, a team's look and sponsors, or a display of sponsored organizations |
 | `world-check` | 1 | same | `WORLD_CONFIG.md` | A check of the build against this world's rules |
 
-There are 141 skills in `.claude/skills/`. Each agent has two to six of
+There are 165 skills in `.claude/skills/`. Each agent has two to six of
 its own, named `<agent>-<topic>`, and three skills are shared:
 
 | Shared skill | Used by | Holds |
 | --- | --- | --- |
 | `mc-generator` | every builder | How to write a build as a seeded Python generator, and the checks to run on its output |
 | `architect-brief` | every architect | The form of a design brief and of a review |
-| `art-direction-brief` | every look designer and character artist | The form of a look brief and of a review |
+| `art-direction-brief` | every look designer, character artist and painter | The form of a look brief and of a review |
 
 ## The three files behind an agent
 
@@ -63,7 +65,7 @@ model: inherit
 - `model: inherit` uses the model selected in Claude Code. `world-check`
   is set to `haiku`.
 
-A skill's own `description` says when to load it. With 141 skills, the
+A skill's own `description` says when to load it. With 165 skills, the
 list Claude Code shows the main session is cut to names for most of them,
 so an agent's skills reach it through `skills:`, not through that list.
 
@@ -232,9 +234,18 @@ Things learned from the twelve builders here:
 
 The files are the same; the sources and the output differ.
 
-- **Sources** are written: interviews, lectures, essays, prize
+- **Sources** are mostly written: interviews, lectures, essays, prize
   citations, the published work itself. List them with links at the end
   of the research file and key each item to one.
+- **Videos count when their words were read.** For the four painters,
+  museum talks, conservation studies, art-history lectures and technique
+  demonstrations were read from their captions and listed in a "Videos
+  read" table. A video that could not be read is listed as "found, not
+  read" and nothing is taken from it.
+- **A subject can be a thing as well as a person.** `mclaren`,
+  `williams`, `rwanda` and `partners` are studies of a team, a proposed
+  circuit and a set of organizations. They carry the season or date
+  their facts are for, because sponsors, liveries and plans change.
 - **Skills** are `<name>-principles` (how to direct a design),
   `<name>-review` (an ordered checklist, what the person praises and
   rejects, corrections stated as outcomes) and usually one topic skill
@@ -246,9 +257,23 @@ The files are the same; the sources and the output differ.
 - **The description** says which subjects the agent is for and which
   agent to choose instead for the neighbouring ones.
 
+## When not to make an agent
+
+An agent built on thin information gives confident wrong direction. Do
+not make one when:
+
+- The subject is known from a single mention or a list article.
+- A builder has few narrated videos, so the method would be guessed.
+- The sizes, colours or layout the agent exists to give cannot be
+  sourced and would all be working values.
+
+Where an agent is kept despite gaps, its research file says what is not
+sourced and its skills label each working value. `rwanda` is an
+example: the headline figures are published, the full layout is not.
+
 ## Naming real people
 
-These agents are studies of published work and methods. They do not
+These agents are studies of published work and methods. The same holds for teams, companies and organizations. They do not
 speak as the person, and they are not affiliated with or endorsed by
 anyone they are named after. A research file about a living person says
 so near the top. Keep it that way in anything added.
