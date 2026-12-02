@@ -310,19 +310,21 @@ def send(rcon: Rcon, cmds: list[str], pace: float,
     With `status`, the beacon's boss bar follows along."""
     began = time.time()
     mark_changed()
-    cells = live.cells_of(cmds) if pace <= 0 and cmds else None
+    cells = live.cells_of(cmds) if cmds else None
     conn = live.Live.connect() if cells else None
     if conn:  # every position of one block type in one call, instead of a command each
-        todo = live.groups(cells)
+        grow = pace if pace > 0 else live.grow_seconds(cells)  # rises layer by layer
         if status:
-            status.begin(len(todo))
-        calls, problems = conn.place(cells, (lambda i, n: status.progress(i)) if status else None)
-        if problems and status:
-            status.failed = True
+            status.begin(len(live.steps(cells)))
+        calls, problems = conn.place(cells, (lambda i, n: status.progress(i)) if status else None,
+                                     grow=grow)
+        if status:
+            status.failed = status.failed or bool(problems)
+            status.count_blocks(sum(1 for b in cells.values() if b not in ("air", "cave_air")))
         stats.log_event("blocks", label=label or (status.request if status else None),
                         transport="mcpq", commands=len(cmds), calls=calls, errors=len(problems),
                         error_examples=sorted(problems)[:3], seconds=round(time.time() - began, 2),
-                        pace=pace, cells=stats.block_cells(cmds), **log)
+                        pace=pace, grow=grow, cells=stats.block_cells(cmds), **log)
         return len(cmds), problems
     if pace > 0:
         cmds = by_layer(cmds)
@@ -341,6 +343,8 @@ def send(rcon: Rcon, cmds: list[str], pace: float,
             status.progress(n)
         if pace > 0:
             time.sleep(pace / len(cmds))
+    if status:
+        status.count_blocks(sum(v for k, v in stats.block_cells(cmds).items() if k != "air"))
     stats.log_event("blocks", label=label or (status.request if status else None),
                     transport="rcon", commands=len(cmds), errors=errors,
                     error_examples=sorted(problems)[:3],

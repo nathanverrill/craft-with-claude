@@ -65,6 +65,34 @@ def cells_of(cmds: list[str]) -> dict | None:
     return cells
 
 
+def steps(cells: dict) -> list[list[tuple[str, list]]]:
+    """The cells as steps of (block, positions) calls, in the order a build
+    should appear: air cleared from the top down (so loose blocks above have
+    nothing to fall into), then solids layer by layer from the bottom up (the
+    part worth watching), then fluids, then things that stand on others."""
+    phases = {0: {}, 1: {}, 2: {}, 3: {}}
+    for pos, block in cells.items():
+        phases[_order(block)].setdefault(pos[1], {}).setdefault(block, []).append(pos)
+    out = []
+    for phase, top_down in ((1, True), (0, False), (2, False), (3, False)):
+        for y in sorted(phases[phase], reverse=top_down):
+            out.append(sorted(phases[phase][y].items()))
+    return out
+
+
+def grow_seconds(cells: dict, setting: str | None = None) -> float:
+    """How long a build takes to rise: BRIDGE_GROW (seconds, or 0 for at
+    once); by default a tenth of a second a solid layer, at most 6 seconds,
+    and at once for small changes."""
+    setting = setting if setting is not None else os.environ.get("BRIDGE_GROW", "auto")
+    if setting != "auto":
+        return max(0.0, float(setting))
+    if len(cells) < 300:
+        return 0.0
+    layers = {y for (_, y, _), b in cells.items() if _order(b) == 0}
+    return min(6.0, .1 * len(layers))
+
+
 def groups(cells: dict) -> list[tuple[str, list]]:
     """(block, positions) in placing order."""
     by = {}
@@ -92,19 +120,26 @@ class Live:
         except Exception:  # noqa: BLE001  (any failure means: use RCON)
             return None
 
-    def place(self, cells: dict, progress=None) -> tuple[int, set[str]]:
-        """Set the cells; return (calls made, distinct errors). Waits until
-        the last block is really in the world (writes land on the next tick)."""
+    def place(self, cells: dict, progress=None, grow: float = 0.0) -> tuple[int, set[str]]:
+        """Set the cells; return (calls made, distinct errors). With `grow`
+        (seconds), the solid layers go in one after another over that long so
+        the build is seen rising. Waits until the last block is really in the
+        world (writes land on the next tick)."""
         problems, calls, last = set(), 0, None
-        todo = groups(cells)
-        for i, (block, positions) in enumerate(todo, 1):
-            try:
-                self.mc.setBlockList(self.Block(block), [self.Vec3(*p) for p in positions])
-                if _order(block) <= 1 or last is None:  # wait on something that stays put
-                    last = (block, positions[-1])
-            except Exception as e:  # noqa: BLE001
-                problems.add(f"{block}: {e}"[:200])
-            calls += 1
+        todo = steps(cells)
+        solid_steps = sum(1 for step in todo if _order(step[0][0]) == 0)
+        pause = grow / solid_steps if grow and solid_steps else 0.0
+        for i, step in enumerate(todo, 1):
+            for block, positions in step:
+                try:
+                    self.mc.setBlockList(self.Block(block), [self.Vec3(*p) for p in positions])
+                    if _order(block) <= 1 or last is None:  # wait on something that stays put
+                        last = (block, positions[-1])
+                except Exception as e:  # noqa: BLE001
+                    problems.add(f"{block}: {e}"[:200])
+                calls += 1
+            if pause and _order(step[0][0]) == 0:
+                time.sleep(pause)
             if progress:
                 progress(i, len(todo))
         if last:
