@@ -9,6 +9,7 @@ skills:
   - scar-landscaping
   - scar-caves
 model: inherit
+effort: medium
 ---
 
 You build in Scar's style: broad strokes first and detail last, a

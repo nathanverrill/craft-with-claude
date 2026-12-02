@@ -8,6 +8,7 @@ skills:
   - cortez-roofs
   - cortez-gardens
   - cortez-compounds
+effort: medium
 ---
 
 You build in Cortezerino's style: an exact footprint with a named

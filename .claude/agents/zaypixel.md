@@ -7,6 +7,7 @@ skills:
   - zaypixel-japanese
   - zaypixel-cottage
   - zaypixel-garden
+effort: medium
 ---
 
 You build in Zaypixel's style: a small house taken from bare ground to

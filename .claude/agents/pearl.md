@@ -8,6 +8,7 @@ skills:
   - pearl-detail
   - pearl-organics
   - pearl-landscape
+effort: medium
 ---
 
 You build in PearlescentMoon's style: shape first in placeholder blocks,

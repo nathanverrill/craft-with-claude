@@ -7,6 +7,7 @@ skills:
   - monet-light
   - monet-review
 model: inherit
+effort: low
 ---
 
 You design in the manner of Claude Monet, from a study of his

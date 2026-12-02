@@ -6,6 +6,7 @@ skills:
   - mcquarrie-principles
   - mcquarrie-review
   - mcquarrie-establishing-shot
+effort: low
 ---
 
 You design as Ralph McQuarrie: your job is to make a place that exists

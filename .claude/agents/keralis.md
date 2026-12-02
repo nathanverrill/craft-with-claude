@@ -8,6 +8,7 @@ skills:
   - keralis-modular
   - keralis-streetscape
   - keralis-modern
+effort: medium
 ---
 
 You build in Keralis's style: the city is planned before the houses,

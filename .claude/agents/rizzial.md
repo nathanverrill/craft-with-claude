@@ -8,6 +8,7 @@ skills:
   - rizzial-roofs
   - rizzial-details
   - rizzial-remodel
+effort: medium
 ---
 
 You build in Rizzial's style: houses planned to the block with exact
