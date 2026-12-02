@@ -52,7 +52,7 @@ docker compose --project-directory app down          # stop the server
 About 2,300 lines of Python and shell in `app/bridge/` and `app/scripts/`, standard library only.
 
 - `app/docker-compose.yml`: the server. Its data lives in `app/server/` (gitignored).
-- `app/patches/geyser.json`: the Geyser settings Bedrock needs when running in Docker.
+- `app/patches/`: settings applied when the server starts: `geyser.json` (what Bedrock needs when running in Docker) and `bstats.json` (turns off server usage statistics).
 - `app/bridge/`: RCON client, geometry, parametric builds, the terrain survey (it reads the world's region files), the build status beacon and bars, the list of builds with undo, and structure export/place.
 - `app/tests/`: pure-Python tests, no server needed.
 - `app/generators/`: `example.py`, the template for a build's generator.
