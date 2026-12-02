@@ -206,3 +206,22 @@ def test_only_game_requests_are_shown_in_the_game():
     for prompt in ("make logical commits", "merge and push, then do the watch builds grow feature",
                    "update the README", "write a report on the last week", "what effort is used?"):
         assert not is_game_request(prompt), prompt
+
+
+def test_main_bar_counts_blocks_placed():
+    from bridge.status import Status
+
+    class FakeRcon:
+        def __init__(self):
+            self.sent = []
+
+        def command(self, cmd):
+            self.sent.append(cmd)
+            return ""
+    r = FakeRcon()
+    s = Status(r, "Lily pond", (0, 64, 0))
+    s.count_blocks(1200)
+    s.count_blocks(34)
+    assert s.blocks == 1234 and "1,234 blocks placed" in r.sent[-1]
+    s.count_blocks(0)
+    assert len(r.sent) == 2

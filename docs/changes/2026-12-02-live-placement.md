@@ -69,7 +69,7 @@ The four minutes that looked like "reading the site" during the pond build were 
 
 ## Recommended next steps
 
-1. **Make builds visible as they grow.** With placement this fast, a generator can run every pass, or even parts of a pass, as soon as it is written. Have builders send each pass the moment it exists (already in `CLAUDE.md`), and show a short "placed N blocks" line on the status bar for each pass.
+1. **Done (same day): builds grow in view.** Passes now rise layer by layer over up to 6 seconds, and the status bar counts blocks placed. The original step was: **Make builds visible as they grow.** With placement this fast, a generator can run every pass, or even parts of a pass, as soon as it is written. Have builders send each pass the moment it exists (already in `CLAUDE.md`), and show a short "placed N blocks" line on the status bar for each pass.
 2. **Move undo snapshots and spot checks to mcpq where they are small.** A snapshot of a few thousand cells could be read live instead of flushing the world to disk first. Above a few thousand cells, the file reader is faster.
 3. **A local copy of the world for agents.** Keep surveyed areas in memory as numpy arrays on top of the bridge's own reader. Update them from what the bridge itself places (it knows every cell) and from a fresh read after a flush. That gives agents fast height and block queries without re-surveying.
 4. **Player edits as they happen.** Try CoreProtect, which records every block players place or break, Bedrock players included, with a database the bridge can query. Or write a small plugin that streams place and break events. Then the local copy also follows what people build by hand.

@@ -24,3 +24,18 @@ def test_groups_go_solids_air_fluids_then_attached():
 def test_no_connection_when_switched_off(monkeypatch):
     monkeypatch.setenv("BRIDGE_LIVE", "0")
     assert live.Live.connect() is None
+
+
+def test_steps_clear_top_down_then_build_bottom_up_then_water_then_plants():
+    cells = {(0, 5, 0): "air", (0, 9, 0): "air", (0, 1, 0): "stone", (0, 3, 0): "dirt",
+             (1, 2, 0): "water", (1, 4, 0): "lily_pad"}
+    order = [(block, positions[0][1]) for step in live.steps(cells) for block, positions in step]
+    assert order == [("air", 9), ("air", 5), ("stone", 1), ("dirt", 3), ("water", 2), ("lily_pad", 4)]
+
+
+def test_growing_takes_a_tenth_of_a_second_a_layer_up_to_six():
+    tall = {(x, y, 0): "stone" for x in range(20) for y in range(40)}
+    assert live.grow_seconds(tall) == 4.0
+    assert live.grow_seconds({(x, y, 0): "stone" for x in range(10) for y in range(100)}) == 6.0
+    assert live.grow_seconds({(0, 0, 0): "stone"}) == 0.0          # small changes go in at once
+    assert live.grow_seconds(tall, "0") == 0.0 and live.grow_seconds(tall, "2.5") == 2.5
