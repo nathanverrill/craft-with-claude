@@ -7,6 +7,7 @@
     python3 -m bridge survey --distance 10 --width 48 --depth 48 [--name site]
     python3 -m bridge run out/build.txt [--dry-run] [--pace 60]
     python3 -m bridge spec out/house.json --distance 10    # a list of boxes, see spec_boxes
+    python3 -m bridge spec - --distance 10 <<< "0 0 0 4 3 4 stone hollow"  # ... from stdin
     python3 -m bridge spec car.json --at X Y Z --facing north  # ... at an exact spot
     python3 -m bridge demo [--distance 8] [--pace 12]      # watch the status beacon work
     python3 -m bridge status start "<what was asked>" [--at X Y Z]  # beacon + bar, multi-step
@@ -29,12 +30,12 @@ from pathlib import Path
 
 from .builds import BUILDS
 from .geometry import (
-    FACINGS, Box, by_layer, check_command, facing_from_yaw, fill_commands, footprint,
+    FACINGS, FILL_LIMIT, Box, by_layer, check_command, facing_from_yaw, fill_commands, footprint,
     origin_in_front,
 )
 from .rcon import Rcon, RconError
 from .region import World
-from .status import Status, marker_near, site_of
+from .status import Status, marker_over, site_of
 from .structure import export_box
 from .survey import front_view, png, summary, survey, top_view
 
@@ -155,17 +156,17 @@ def send(rcon: Rcon, cmds: list[str], pace: float,
 
 def run_with_status(rcon: Rcon, title: str, cmds: list[str], pace: float, pos,
                     say: str | None = None) -> tuple[int, set[str]]:
-    """Send `cmds` with a beacon at the build's own site (just outside it, on
-    the player's side) and boss bars naming what was asked."""
+    """Send `cmds` with a beacon over the middle of the build's own site and
+    boss bars naming what was asked."""
     site = site_of(cmds)
     open_request = Status.attach(rcon)  # `bridge status start` already showed the ask
     if open_request:
-        if site and not open_request.located:
-            open_request.move(marker_near(site, pos))
+        if site:
+            open_request.cover(site)
         result = send(rcon, cmds, pace, open_request)
         open_request.save()  # keeps a failure and the beacon's cells for `status done`
         return result
-    origin = marker_near(site, pos) if site else tuple(math.floor(v) for v in pos)
+    origin = marker_over(site) if site else tuple(math.floor(v) for v in pos)
     with Status(rcon, say or title, origin) as status:
         status.located = True
         return send(rcon, cmds, pace, status)
@@ -284,21 +285,66 @@ def cmd_status(rcon: Rcon, args) -> None:
         Status.forget()
 
 
+FILL_MODE = re.compile(r"hollow|outline|keep|destroy|replace [a-z0-9_:]+(\[[a-z0-9_=,]+\])?")
+
+
+def spec_box(lo, hi, block: str, mode: str = "") -> Box:
+    block = block.removeprefix("minecraft:")
+    if len(lo) != 3 or len(hi) != 3 or not all(type(v) is int for v in [*lo, *hi]):
+        raise ValueError("from/to must be three whole numbers")
+    if not BLOCK_ID.fullmatch(block):
+        raise ValueError(f"'{block}' is not a block id")
+    if mode:
+        if not FILL_MODE.fullmatch(mode):
+            raise ValueError(f"'{mode}' is not hollow, outline, keep, destroy or replace <block>")
+        if max(abs(a - b) for a, b in zip(lo, hi)) >= FILL_LIMIT:
+            raise ValueError(f"a box with '{mode}' must be at most {FILL_LIMIT} blocks a side")
+        block = f"{block} {mode}"
+    return Box(*lo, *hi, block)
+
+
 def spec_boxes(path: str) -> tuple[str, list[Box]]:
-    """Read a box spec: {"name": "...", "boxes": [{"from": [r, u, f], "to": [r, u, f],
-    "m": "stone"}]}. Positions are whole numbers in the player's frame (right, up,
-    forward from the build origin); `m` is a block id with optional [states]."""
+    """Read a box spec from a file, or from stdin when `path` is "-".
+
+    Positions are whole numbers in the player's frame (right, up, forward from
+    the build origin). Two forms:
+
+    Lines, the short one: `r1 u1 f1 r2 u2 f2 block [mode]`, one box per line,
+    where mode is hollow, outline, keep, destroy or `replace <block>`. A first
+    line starting with # is the name.
+
+    JSON: {"name": "...", "boxes": [{"from": [r, u, f], "to": [r, u, f],
+    "m": "stone", "mode": "hollow"}]}.
+    """
     try:
-        spec = json.loads(Path(path).read_text())
-        name = str(spec.get("name", Path(path).stem))
+        text = sys.stdin.read() if path == "-" else Path(path).read_text()
+        name = "build" if path == "-" else Path(path).stem
         boxes = []
-        for b in spec["boxes"]:
-            lo, hi, block = b["from"], b["to"], b["m"].removeprefix("minecraft:")
-            if len(lo) != 3 or len(hi) != 3 or not all(isinstance(v, int) for v in lo + hi):
-                raise ValueError("from/to must be three whole numbers")
-            if not BLOCK_ID.fullmatch(block):
-                raise ValueError(f"'{block}' is not a block id")
-            boxes.append(Box(*lo, *hi, block))
+        if text.lstrip().startswith("{"):
+            spec = json.loads(text)
+            name = str(spec.get("name", name))
+            for b in spec["boxes"]:
+                boxes.append(spec_box(b["from"], b["to"], b["m"], b.get("mode", "")))
+        else:
+            for n, line in enumerate(text.splitlines(), 1):
+                line = line.strip()
+                if line.startswith("#"):
+                    if not boxes and n == 1:
+                        name = line.lstrip("# ") or name
+                    continue
+                if not line:
+                    continue
+                parts = line.split(None, 7)
+                try:
+                    if len(parts) < 7:
+                        raise ValueError("expected: r1 u1 f1 r2 u2 f2 block [mode]")
+                    nums = [int(v) for v in parts[:6]]
+                    boxes.append(spec_box(nums[:3], nums[3:], parts[6],
+                                          " ".join(parts[7:]).strip()))
+                except ValueError as e:
+                    raise ValueError(f"line {n}: {e}") from e
+        if not boxes:
+            raise ValueError("no boxes")
     except (OSError, ValueError, KeyError, TypeError) as e:
         raise SystemExit(f"{path}: {e}") from e
     return name, boxes
@@ -413,8 +459,8 @@ def main() -> None:
     p.add_argument("--player")
     p.add_argument("--at", nargs=3, type=int, metavar=("X", "Y", "Z"),
                    help="start: where the beacon stands (default: where the build turns out to be)")
-    p = sub.add_parser("spec", help="build a box spec (JSON) in front of a player")
-    p.add_argument("file")
+    p = sub.add_parser("spec", help="build a box spec (lines or JSON) in front of a player")
+    p.add_argument("file", help="a spec file, or - to read it from stdin")
     p.add_argument("--distance", type=int, default=5, help="blocks ahead of the player")
     p.add_argument("--player")
     p.add_argument("--pace", type=float, default=0, metavar="SECONDS",
@@ -453,6 +499,7 @@ def main() -> None:
         return
 
     load_env()
+    Status.detach = True  # don't hold the command while the result is shown
     if args.action == "run":
         try:
             return cmd_run(args)

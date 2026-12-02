@@ -6,8 +6,9 @@ agents work, each gets its own bar saying what it is doing. The beam is
 stained glass: yellow while working, green when done, red on failure. All of
 it is removed afterwards, so the world keeps only the build.
 
-The beacon stands at the build's own site, just outside it on the player's
-side, and only takes cells that are empty, so it never overwrites anything.
+The beacon floats over the middle of the build, a few blocks above its top,
+so its beam marks where the work is from any side. It only takes cells that
+are empty, so it never overwrites anything, and follows the build as it grows.
 One command shows its own status. For a request with several steps or agents,
 `bridge status start` opens it, later commands join it (their progress moves
 the main bar), and `bridge status done` closes it. The state lives in
@@ -17,6 +18,7 @@ turns off command feedback in chat (two game rules), so the bars are all anyone 
 """
 
 import json
+import os
 import re
 import time
 from pathlib import Path
@@ -27,7 +29,8 @@ SHOW_DONE = 4  # seconds the finished state stays up
 PREFIX = "Claude: "  # every request bar starts with who is doing it
 COORDS = re.compile(r"-?\d+")
 QUIET_RULES = ("send_command_feedback", "log_admin_commands")
-GAP = 3  # blocks between the build and its beacon
+GAP = 3  # blocks between the top of the build and its beacon
+MAX_Y = 319
 AGENT = re.compile(r"[a-z0-9_]{1,20}")
 AGENT_COLORS = ["blue", "purple", "pink", "white", "green"]
 
@@ -52,15 +55,19 @@ def site_of(cmds: list[str]):
     return tuple(map(min, *points)), tuple(map(max, *points))
 
 
-def marker_near(site, player) -> tuple[int, int, int]:
-    """Where the beacon base is centred: GAP blocks outside the build, on the
-    side the player is on, at the build's lowest level."""
-    (x1, y1, z1), (x2, _, z2) = site
-    cx, cz = (x1 + x2) // 2, (z1 + z2) // 2
-    dx, dz = player[0] - cx, player[2] - cz
-    if abs(dx) >= abs(dz):
-        return (x2 + GAP if dx >= 0 else x1 - GAP), y1, cz
-    return cx, y1, (z2 + GAP if dz >= 0 else z1 - GAP)
+def marker_over(site) -> tuple[int, int, int]:
+    """Where the beacon base is centred: over the middle of the build, GAP
+    blocks above its top, so the beam marks the site itself from any side and
+    nothing built there blocks it."""
+    (x1, _, z1), (x2, y2, z2) = site
+    return (x1 + x2) // 2, min(y2 + GAP, MAX_Y - 2), (z1 + z2) // 2
+
+
+def union(a, b):
+    """The box that holds both sites (either may be None)."""
+    if not a or not b:
+        return a or b
+    return tuple(map(min, a[0], b[0])), tuple(map(max, a[1], b[1]))
 
 
 def _name(text: str) -> str:
@@ -71,12 +78,15 @@ class Status:
     """A request's beacon and bars. Use as a context manager for one command,
     or start()/finish() by hand (see `bridge status`)."""
 
+    detach = False  # the CLI sets this: finish() returns at once, a child tidies up
+
     def __init__(self, rcon, request: str, origin, own: bool = True):
         self.rcon, self.request = rcon, clean(request)
         self.origin, self.own = tuple(origin), own  # origin: centre of the iron base
         self.agents: dict[str, str] = {}
         self.total, self.step, self.failed = 0, 1, False
         self.located = False  # True once the beacon stands at the build's site
+        self.site = None  # the box holding everything this request has built so far
         self.placed: dict[tuple[int, int, int], str] = {}  # cells we took, and their block
 
     # -- blocks -----------------------------------------------------------
@@ -95,8 +105,9 @@ class Status:
                 self.placed[x, y, z] = block
 
     def _remove_marker(self) -> None:
-        for x, y, z in self.placed:
-            self.rcon.command(f"setblock {x} {y} {z} air")
+        for (x, y, z), block in self.placed.items():
+            # Only what we put there: a later build may have used the cell since.
+            self.rcon.command(f"fill {x} {y} {z} {x} {y} {z} air replace {block}")
         self.placed.clear()
 
     def move(self, origin) -> None:
@@ -105,10 +116,19 @@ class Status:
         self.origin, self.located = tuple(origin), True
         self._place_marker()
 
+    def cover(self, site) -> None:
+        """Keep the beacon over everything built so far: as later steps build
+        wider or higher, it moves to stay centred above them."""
+        self.site = union(self.site, site)
+        over = marker_over(self.site)
+        if over != self.origin or not self.placed:
+            self.move(over)
+
     def _beam(self, glass: str) -> None:
         x, y, z = self.origin
         if (x, y + 2, z) in self.placed:
             self.rcon.command(f"setblock {x} {y + 2} {z} {glass}")
+            self.placed[x, y + 2, z] = glass
 
     # -- bars -------------------------------------------------------------
     def _add_bar(self, bar: str, text: str, color: str, style: str) -> None:
@@ -164,7 +184,23 @@ class Status:
         self.rcon.command(f"bossbar set {BAR} name {_name(f'{PREFIX}{self.request} - {outcome}')}")
         self.rcon.command(f"bossbar set {BAR} color {'red' if failed else 'green'}")
         self._set_value(BAR, 0 if failed else 100)
-        time.sleep(SHOW_DONE)
+        if self.detach:
+            # The result stays up for a few seconds, but the command that built
+            # it should not: a child process waits and takes it down.
+            if os.fork():
+                return
+            os.setsid()
+            null = os.open(os.devnull, os.O_RDWR)
+            for fd in (0, 1, 2):
+                os.dup2(null, fd)
+        try:
+            time.sleep(SHOW_DONE)
+            self._clear()
+        finally:
+            if self.detach:
+                os._exit(0)
+
+    def _clear(self) -> None:
         self._remove_marker()
         for name in list(self.agents):
             self.agent_done(name)
@@ -185,6 +221,7 @@ class Status:
         path.parent.mkdir(exist_ok=True)
         path.write_text(json.dumps({
             "request": self.request, "origin": self.origin, "located": self.located,
+            "site": self.site,
             "placed": [[*cell, block] for cell, block in self.placed.items()],
             "agents": self.agents, "failed": self.failed}))
 
@@ -206,5 +243,7 @@ class Status:
         status = cls(rcon, data["request"], data["origin"], own=False)
         status.agents, status.failed = data["agents"], data["failed"]
         status.located = data["located"]
+        if data.get("site"):
+            status.site = tuple(tuple(corner) for corner in data["site"])
         status.placed = {(x, y, z): block for x, y, z, block in data["placed"]}
         return status

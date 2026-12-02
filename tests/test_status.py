@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from bridge.status import BAR, Status, marker_near, site_of
+from bridge.status import BAR, Status, marker_over, site_of
 
 
 class FakeRcon:
@@ -58,7 +58,8 @@ def test_marker_goes_up_and_comes_down():
     assert "setblock 10 65 10 beacon" in sent
     assert "setblock 10 66 10 yellow_stained_glass" in sent
     assert "setblock 10 66 10 green_stained_glass" in sent
-    assert "setblock 10 65 10 air" in sent  # taken down again
+    assert "fill 10 65 10 10 65 10 air replace beacon" in sent  # taken down again
+    assert "fill 10 66 10 10 66 10 air replace green_stained_glass" in sent
     assert sent[-1] == f"bossbar remove {BAR}"
 
 
@@ -70,11 +71,20 @@ def test_beacon_never_replaces_a_block_that_is_there():
     assert not any(c.startswith("setblock 10 64 10") for c in rcon.sent)
 
 
-def test_beacon_stands_outside_the_build_on_the_players_side():
-    site = ((100, 70, 50), (120, 90, 60))
-    assert marker_near(site, (60, 66, 55)) == (97, 70, 55)    # player to the west
-    assert marker_near(site, (200, 66, 55)) == (123, 70, 55)  # to the east
-    assert marker_near(site, (110, 66, 0)) == (110, 70, 47)   # to the north
+def test_beacon_floats_over_the_middle_of_the_build():
+    assert marker_over(((100, 70, 50), (120, 90, 60))) == (110, 93, 55)
+    assert marker_over(((0, 70, 0), (4, 319, 4))) == (2, 317, 2)  # stays inside the world
+
+
+def test_beacon_follows_the_build_as_it_grows():
+    rcon = FakeRcon()
+    status = status_for(rcon)
+    status.cover(((0, 64, 0), (10, 70, 10)))
+    assert status.origin == (5, 73, 5) and "setblock 5 74 5 beacon" in rcon.sent
+    status.cover(((0, 64, 0), (10, 80, 30)))  # a later pass builds higher and further
+    assert status.origin == (5, 83, 15)
+    assert "fill 5 74 5 5 74 5 air replace beacon" in rcon.sent
+    assert "setblock 5 84 15 beacon" in rcon.sent
 
 
 def test_site_of_reads_every_fill_and_setblock():
