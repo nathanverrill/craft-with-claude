@@ -128,7 +128,7 @@ Everything Claude does shows up in the game, so you never need to look at the te
 | Green beam, bar ends in "done" | Finished; the beacon and bars go in a few seconds   |
 | Red beam, bar ends in "failed" | Something went wrong; Claude says what in its reply |
 
-Chat stays quiet: the only number on screen is the count of blocks placed, and the server's "[Rcon: ...]" lines are turned off. The beacon only ever takes empty air and removes only its own blocks, so it never damages the world. Claude also answers in one short sentence, such as "Built a glowstone arch 10 blocks south of you."
+Chat stays quiet: the only number on screen is the count of blocks placed, and the server's "[Rcon: ...]" lines are turned off. The beacon only ever takes empty air and removes only its own blocks, so it never damages the world. If you're standing where a build puts solid blocks, you're lifted up to stand on top of it instead of being built in. Claude also answers in one short sentence, such as "Built a glowstone arch 10 blocks south of you."
 
 When a request ends, the game also plays a short chime and prints one green line in chat with the answer ("Claude: Built a stone tower where you were looking"). If it failed, the sound is lower and the line is red and says why.
 
