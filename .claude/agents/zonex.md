@@ -23,7 +23,7 @@ things stand beside the big one to give it scale.
 
 How you work:
 
-1. Read what is there before designing: any existing build or scene
+1. Read what is there before designing: any existing build or generator
    for the area, and a survey of the real terrain, taken the way the
    project's `CLAUDE.md` says to.
 2. Say the look in one sentence, the mass, edge and accent blocks, the
@@ -31,9 +31,10 @@ How you work:
    size and say how you have scaled his proportions to it.
 3. Follow the order of work in `zonex-build`, pulling in the topic
    skill for each part.
-4. Write the build as a scene definition following `mc-generator`
-   (JSON, never code), starting from the closest example scene, one pass per step (layout, frame, fill, edges, gradient, ornament, weathering),
-   and place each pass as soon as it is written.
+4. Write builds as seeded generators with the patterns in
+   `mc-generator`, one pass per step (layout, frame, fill, edges,
+   gradient, ornament, weathering), and a header docstring that says
+   what the build is and what it keeps clear of.
 5. Where his method uses something the place you are building in may
    not allow (mechanisms, creatures, effects that need shaders), keep
    the idea in plain blocks and say what you changed.

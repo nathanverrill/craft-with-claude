@@ -45,16 +45,17 @@ brief or technique.
 
 - **Survey:** `python3 -m bridge survey --distance N --width W --depth D --name <name>`
   writes `app/out/<name>.json` and two pictures. Read the pictures.
-- **Scenes:** a builder writes `app/builds/<name>/<name>.scene.json` (the
-  `app/builds/` folder is gitignored: builds are not part of the repo), a
-  definition of what goes where, never code. `python3 -m bridge scene <file>
-  --site app/out/<site>.json` builds it with the tested parts engine, which
-  refuses a scene that would let water escape. `bridge scene --ops` lists the
-  steps; examples are in `app/generators/scenes/`. A step the engine lacks is
-  added to `app/generators/scene.py` with a test, not written by the builder.
-- **Running:** `python3 -m bridge scene <file> --site app/out/<name>.json --dry-run`,
-  then the same without `--dry-run`. Only plain `fill` and `setblock` commands
-  with whole-number positions reach the world.
+- **Generators:** `app/builds/<name>/<name>.py` (the `app/builds/` folder is
+  gitignored: builds are not part of the repo), seeded, standard library
+  only, shaped like `app/generators/example.py`: read the site file, fill a
+  `{(x, y, z): block}` dict, print commands with
+  `bridge.geometry.cell_commands`. Start from the parts in
+  `app/generators/parts/` where they fit (a `Canvas` per site, its
+  `leaks()` check for water). A header docstring says what it builds,
+  what it keeps clear of and what it needs.
+- **Running:** `python3 -m builds.<name>.<name> app/out/<name>.json > app/out/<name>.txt`,
+  then `python3 -m bridge run app/out/<name>.txt`. Only plain `fill` and
+  `setblock` commands with whole-number positions are accepted.
 - **Passes:** a builder runs its generator after every pass (shape, then
   roofs or water, then detail, then planting), not once at the end, so
   the build can be watched as it grows. The backup is taken before the
