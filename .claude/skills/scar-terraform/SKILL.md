@@ -1,6 +1,6 @@
 ---
 name: scar-terraform
-description: Use when building or reshaping large landforms in Scar's style - custom mountains, cliff faces, peaks, volcanoes, cliffs wrapped around a plaza, waterfalls, riverbanks, lagoon and sea floors - or when shading terrain for contrast. Scar's top-down shaping, natural-line rules, histogram value shading, atmospheric perspective and wet-to-dry bank gradients, with block palettes.
+description: Use when building or reshaping large landforms in Scar's style.
 ---
 
 # Mountains, cliffs and water edges

@@ -1,6 +1,6 @@
 ---
 name: zaypixel-cottage
-description: Use when building or generating a cozy cottage, cabin or small two-storey house in Zaypixel's style - log frame with a beam at a set height, stone plinth, pale or stripped-log walls, stepped gables, stepped roofs with moss creeping from the ridge, brick chimneys, arched window heads, shutters, window boxes and flower gable windows.
+description: Use when building or generating a cozy cottage, cabin or small two-storey house in Zaypixel's style.
 ---
 
 # Cottages and cabins

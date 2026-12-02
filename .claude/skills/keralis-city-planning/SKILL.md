@@ -1,6 +1,6 @@
 ---
 name: keralis-city-planning
-description: Use when laying out a town, city district, suburb, hillside village or harbour quarter before building it - street grids and hierarchies, plot marking, height and density gradients, districts by function, skyline structures, terraced slopes, and keeping views open. Keralis's city-planning method, and how to express a plan as data in a generator.
+description: Use when laying out a town, city district, suburb, hillside village or harbour quarter before building it.
 ---
 
 # City planning

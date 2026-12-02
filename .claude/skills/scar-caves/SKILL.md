@@ -1,6 +1,6 @@
 ---
 name: scar-caves
-description: Use when carving or decorating an underground room, cave, cavern, throne room or tunnel in Scar's style - turning a box room into a natural cave, detailing ceilings, stalactites and stalagmites, building a crystal cave, or a dark tunnel. Scar's push-and-pull carving, ceiling-first depth, erosion detail and stained-glass crystals.
+description: Use when carving or decorating an underground room, cave, cavern, throne room or tunnel in Scar's style.
 ---
 
 # Caves and underground rooms

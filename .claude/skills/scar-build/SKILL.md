@@ -1,6 +1,6 @@
 ---
 name: scar-build
-description: Use when terraforming or landscaping in Scar's (Goodtimeswithscar) style - building a custom mountain, cliff or biome, grounding a placed building in its landscape, planting custom trees, or carving a decorated cave - or when reviewing such work. Scar's order of work end to end, from storyboard and outline through broad shaping, value shading, water edges, trees and ground cover to detail, plus a review pass. Load the topic skill it names for the part being built.
+description: Use when terraforming or landscaping in Scar's (Goodtimeswithscar) style.
 ---
 
 # Building the Scar way

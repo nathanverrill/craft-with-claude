@@ -1,0 +1,6 @@
+{
+  "name": "makeup-artists",
+  "description": "Makeup and character artists for Craft with Claude: Kim Chi. Writes a look brief for a face, figure or costume and reviews it.",
+  "version": "1.0.0",
+  "license": "MIT"
+}

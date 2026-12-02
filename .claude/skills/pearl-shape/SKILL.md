@@ -1,6 +1,6 @@
 ---
 name: pearl-shape
-description: Use when massing or blocking out a Minecraft structure in PearlescentMoon's style, or when transforming existing or vanilla-looking houses - placeholder blockouts by role, diagonal wings, height variation, balanced asymmetry, mixing cylinders, domes and boxes, roof shapes, and keeping a building's silhouette while restyling it.
+description: Use when massing or blocking out a Minecraft structure in PearlescentMoon's style, or when transforming existing or vanilla-looking houses.
 ---
 
 # Shape, massing and roofs

@@ -1,6 +1,6 @@
 ---
 name: grian-palette
-description: Use when choosing or generating a build's blocks in Grian's style - block gradients across walls and towers, colour by value and texture rather than block name, a block per part so parts separate, two-tone walls, and the palettes and setting props that define a style (modern, suburban, rustic, Japanese, castle, skyscraper, desert, Tudor).
+description: Use when choosing or generating a build's blocks in Grian's style.
 ---
 
 # Gradients, palette and style

@@ -1,0 +1,6 @@
+{
+  "name": "film-design",
+  "description": "Film look designers for Craft with Claude: Rick Carter, Dylan Cole, Patrice Vermette and Greig Fraser. Each writes a look brief for a place, vehicle or scene and reviews it.",
+  "version": "1.0.0",
+  "license": "MIT"
+}

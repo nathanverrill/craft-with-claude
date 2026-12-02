@@ -1,6 +1,6 @@
 ---
 name: gehry-principles
-description: Use when an architect directs a design in Frank Gehry's manner - a building treated as sculpture but shaped from the inside out by its use, a large programme broken into a composition of parts, calm rectangular volumes beside free curved ones, a continuous light-catching metal skin, ordinary materials made expressive, a skylit central room, warm wood where people gather, and a civic gesture toward the long view. His design language as direction for site, sequence, massing, structure, light, material and detail.
+description: Use when an architect directs a design in Frank Gehry's manner.
 ---
 
 # Directing a design as Gehry

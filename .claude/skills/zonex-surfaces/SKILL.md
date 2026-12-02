@@ -1,6 +1,6 @@
 ---
 name: zonex-surfaces
-description: Use when choosing blocks for, texturing or generating any large surface in zOnex's style - the mass/edge/accent palette, parallel edge lines that step between colours, banded weighted gradients, panels with a glowing centre, cracked walls lit from behind, shading baked in by light direction, ores as texture, relief ornament, and weathering. Also for fixing a wall that reads as a flat or uniform dark mass.
+description: Use when choosing blocks for, texturing or generating any large surface in zOnex's style.
 ---
 
 # Palettes and large surfaces

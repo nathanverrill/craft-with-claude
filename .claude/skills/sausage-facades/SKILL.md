@@ -1,6 +1,6 @@
 ---
 name: sausage-facades
-description: Use when building or generating the outside of a building or a defensive wall in Mythical Sausage's style - counted timber-frame houses, stone churches, mine entrances, cliff houses, palisades and village walls, step-pattern roofs, recessed windows with surrounds, shutters, flower boxes and eave trim.
+description: Use when building or generating the outside of a building or a defensive wall in Mythical Sausage's style.
 ---
 
 # Facades, walls, roofs and windows

@@ -1,6 +1,6 @@
 ---
 name: rizzial-houses
-description: Use when laying out and raising the body of a house or small building in Rizzial's style - footprints and dimensions, log frame posts, wall infill, stone bases and raised foundations, stepped massing of several sections, round and stilted footprints, and Rizzial's material palettes.
+description: Use when laying out and raising the body of a house or small building in Rizzial's style.
 ---
 
 # Footprints, frames and walls

@@ -1,6 +1,6 @@
 ---
 name: bdubs-interiors
-description: Use when laying out or decorating the inside of a Minecraft building - room division, double walls, ceilings, windows from inside, stairs between floors, storage, furniture, large halls - or when deciding how a workshop, farm or industrial building shows what it does. BdoubleO100's interior method and his form-over-function rule, with how to express them in generator code.
+description: Use when laying out or decorating the inside of a Minecraft building.
 ---
 
 # Interiors and form over function

@@ -1,6 +1,6 @@
 ---
 name: gehry-parts
-description: Use when a design in Frank Gehry's manner must break a large programme into a composition of parts - a village of single-room buildings round a public space, calm rectangular volumes set against free sculpted ones, an old building wrapped or pierced by new work, or a collage of contrasting materials - and when judging whether such a composition holds together. Gehry's system of parts, contrast and collage.
+description: Use when a design in Frank Gehry's manner must break a large programme into a composition of parts.
 ---
 
 # Parts and collage as Gehry

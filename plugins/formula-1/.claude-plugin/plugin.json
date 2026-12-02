@@ -1,0 +1,6 @@
+{
+  "name": "formula-1",
+  "description": "Formula 1 agents for Craft with Claude: McLaren, Williams, the Rwanda circuit, Anthropic's partner organizations, and an accuracy reviewer for 2026 rules.",
+  "version": "1.0.0",
+  "license": "MIT"
+}

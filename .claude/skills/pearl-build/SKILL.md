@@ -1,6 +1,6 @@
 ---
 name: pearl-build
-description: Use when building, generating, transforming, decorating or reviewing in Minecraft in PearlescentMoon's style - organic, whimsical builds with mixed shapes, diagonals, custom trees, statues and lush gardens, or a makeover of existing houses. Pearl's order of work end to end - research, placeholder blockout, base coat, detail, terrain and setting, then knowing when to stop. Load the topic skills it names for the part being built.
+description: Use when building, generating, transforming, decorating or reviewing in Minecraft in PearlescentMoon's style.
 ---
 
 # Building the Pearl way

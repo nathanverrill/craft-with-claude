@@ -1,6 +1,6 @@
 ---
 name: rage-vehicles
-description: Use when designing, building or reviewing a vehicle or large moving contraption in RagePlaysGames' style - a working plane, airship, hot air balloon, walking mech or giant ship built with Create and its physics addons (Create Aeronautics/Simulated, Valkyrien Skies family, Create Propulsion, Create Connected, Create Big Cannons) - covering reference and scale, copycat hulls, physics assembly, mass and balance, lift, self-levelling, thrust, mech gait, landing gear, turrets and controls. Needs those mods; for a parked or static vehicle in a vanilla world use rage-vanilla.
+description: Use when designing, building or reviewing a vehicle or large moving contraption in RagePlaysGames' style.
 ---
 
 # Vehicles and moving contraptions

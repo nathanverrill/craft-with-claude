@@ -1,6 +1,6 @@
 ---
 name: wright-usonian
-description: Use when a house or small building is directed in Frank Lloyd Wright's manner and needs his plan system - the unit grid (rectangles, squares, triangles, hexagons), the Prairie house's cruciform plan around a hearth, and the Usonian house's L or T plan with a masonry core, workspace kitchen, flat stepped roofs, clerestories and carport. Proportions and rough dimensions in metres.
+description: Use when a house or small building is directed in Frank Lloyd Wright's manner and needs his plan system.
 ---
 
 # The Prairie house and the Usonian house

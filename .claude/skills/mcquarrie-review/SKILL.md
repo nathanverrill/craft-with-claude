@@ -1,6 +1,6 @@
 ---
 name: mcquarrie-review
-description: Use when reviewing a made place, vehicle or object in Ralph McQuarrie's manner. An ordered critique following the art-direction-brief review order - does it tell one story moment, do the big shapes read, does the small figure give the scale, does the haze step back, is the light soft and the palette single, does the machine look built and used - with what he praises, what he rejects and corrections stated as outcomes.
+description: Use when reviewing a made place, vehicle or object in Ralph McQuarrie's manner.
 ---
 
 # Reviewing as Ralph McQuarrie

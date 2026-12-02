@@ -1,6 +1,6 @@
 ---
 name: monet-review
-description: Use when reviewing a made place, garden, stretch of water, facade or scene in Claude Monet's manner. An ordered critique following the art-direction-brief review order - does the view hold one hour and weather, does it read from its standpoint as a few soft masses in one light, is colour broken into touches that merge at a distance, are the shadows coloured, is the range of light and dark narrow, does the water mirror, is the garden loose and layered - with what he valued, what he rejected and corrections stated as outcomes.
+description: Use when reviewing a made place, garden, stretch of water, facade or scene in Claude Monet's manner.
 ---
 
 # Reviewing in Monet's manner

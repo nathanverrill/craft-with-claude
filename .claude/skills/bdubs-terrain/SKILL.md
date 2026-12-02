@@ -1,6 +1,6 @@
 ---
 name: bdubs-terrain
-description: Use when shaping or texturing large terrain in Minecraft - custom mountains, cliffs, rock faces, cave walls, boulders, mountain tops, a way up to a high place, or a rope bridge across a gap. BdoubleO100's wireframe-first method, rock palettes, blob texturing and scale rules, with how to express them in generator code.
+description: Use when shaping or texturing large terrain in Minecraft.
 ---
 
 # Mountains, cliffs and rope bridges

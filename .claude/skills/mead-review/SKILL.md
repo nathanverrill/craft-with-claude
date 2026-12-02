@@ -1,6 +1,6 @@
 ---
 name: mead-review
-description: Use when reviewing a made place, vehicle or object in Syd Mead's manner. An ordered critique following the art-direction-brief review order - does it obey the logic of its story and society, does every form show its use, is the new built over the old, are vertical layers and services legible, does the vehicle hold its silhouette, do surfaces reflect and does light come from designed sources - with what he praises, what he rejects and corrections stated as outcomes.
+description: Use when reviewing a made place, vehicle or object in Syd Mead's manner.
 ---
 
 # Reviewing as Syd Mead

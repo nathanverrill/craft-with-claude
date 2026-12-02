@@ -1,6 +1,6 @@
 ---
 name: banksy-principles
-description: Use when directing a mural, wall piece, sign or intervention on an existing place in the manner of Banksy's published street work. The look as direction in any medium - one idea per piece stated as a reversal, a stencil figure in black and white with a single colour on the thing that matters, figures at the size of a passer-by, an image completed by something already on the site (a pipe, a crack, a corner, a sign, a window), few or no words, and a piece that can be read in two seconds from the pavement - with sizes in metres against a 1.8 m figure.
+description: Use when directing a mural, wall piece, sign or intervention on an existing place in the manner of Banksy's published street work.
 ---
 
 # Directing a wall piece in Banksy's manner

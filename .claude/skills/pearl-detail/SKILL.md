@@ -1,6 +1,6 @@
 ---
 name: pearl-detail
-description: Use when choosing a palette, texturing walls and roofs, or adding trim and props to a Minecraft build in PearlescentMoon's style - gradients of similar shades, colour groups, repeating a colour so it is not trapped, separating elements by block, lectern railings, trapdoor and stair trim, roof spikes, campfire chimneys, see-through decks, and the rule for when a detail is done.
+description: Use when choosing a palette, texturing walls and roofs, or adding trim and props to a Minecraft build in PearlescentMoon's style.
 ---
 
 # Palette, texture and detail

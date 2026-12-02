@@ -1,6 +1,6 @@
 ---
 name: zonex-build
-description: Use whenever a large build is designed, generated or reviewed in zOnex's style - megabases, fortresses, towers and bridges, halls, ring cities, sewers, custom biomes and islands built as one planned project. zOnex's method end to end - one sentence for the look, three blocks with fixed roles, layout and wireframe before walls, broad shape before detail, strict symmetry, gradients and weathering last - and a review pass. Load the topic skill for the part being built.
+description: Use whenever a large build is designed, generated or reviewed in zOnex's style.
 ---
 
 # Building in zOnex's style

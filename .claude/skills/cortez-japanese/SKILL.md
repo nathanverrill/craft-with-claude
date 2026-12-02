@@ -1,6 +1,6 @@
 ---
 name: cortez-japanese
-description: Use when building or generating the body of a Japanese-style house or hall in Cortezerino's style - the pad and light-ring footing, patterned and half-slab floors, stripped dark oak frame over white concrete infill, trapdoor shoji and lattice windows, verandas with fence and trapdoor rails, hanging and hidden lanterns, low interiors - and when one stock house must become a street of variants.
+description: Use when building or generating the body of a Japanese-style house or hall in Cortezerino's style.
 ---
 
 # Japanese house kit

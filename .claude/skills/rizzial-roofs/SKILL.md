@@ -1,6 +1,6 @@
 ---
 name: rizzial-roofs
-description: Use when building or generating roofs in Rizzial's style - stair gables, hip roofs, shallow slab roofs, round-house slab rings, two-material frame-and-fill roofs, trims with upside-down stairs under the eave, overhangs, dormers, ridge caps, flat desert roofs, chimneys and flagpoles.
+description: Use when building or generating roofs in Rizzial's style.
 ---
 
 # Roofs

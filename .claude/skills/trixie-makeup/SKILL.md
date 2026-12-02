@@ -1,6 +1,6 @@
 ---
 name: trixie-makeup
-description: Use when directing the look of a face, figure, statue, mascot or character in Trixie Mattel's manner. Her painted face as direction for any medium - a manufactured toy rather than a person, 1960s doll painting pushed past drag, the eye as the largest feature with a high drawn crease and a white field beneath it, giant lashes, hard visible contour with highlight doing the modelling, a round bright pink cheek, an overdrawn pink mouth, very big blonde hair, pink doll clothes - with proportions as ratios of the face and a test for how it reads from the back of the room.
+description: Use when directing the look of a face, figure, statue, mascot or character in Trixie Mattel's manner.
 ---
 
 # Directing a face or figure as Trixie Mattel

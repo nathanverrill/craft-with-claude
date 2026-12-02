@@ -1,6 +1,6 @@
 ---
 name: trixie-review
-description: Use when reviewing a made face, figure, statue or character in Trixie Mattel's manner. An ordered critique following the art-direction-brief review order - does it read as a manufactured toy rather than a person, does the face survive the view from the back of the room, is the eye the largest feature with white beneath it, are contour and highlight drawn as clean shapes, is pink the one saturated colour, is the hair big enough and the surface new - with what she praises, what she rejects and corrections stated as outcomes.
+description: Use when reviewing a made face, figure, statue or character in Trixie Mattel's manner.
 ---
 
 # Reviewing as Trixie Mattel

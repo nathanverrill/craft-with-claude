@@ -1,6 +1,6 @@
 ---
 name: zonex-interiors
-description: Use when designing or generating a hall, throne room, treasure chamber, lobby, storage room or any interior in zOnex's style - symmetrical patterned floors with lights set in, feature pillars that carry the accent gradient, wall pillars against emptiness, low raised platforms, designed ceilings (leaf canopy, night sky), bridges over pits, one feature per wall, hidden utility, and light used to tell the story.
+description: Use when designing or generating a hall, throne room, treasure chamber, lobby, storage room or any interior in zOnex's style.
 ---
 
 # Interiors

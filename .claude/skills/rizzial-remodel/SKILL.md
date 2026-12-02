@@ -1,6 +1,6 @@
 ---
 name: rizzial-remodel
-description: Use when upgrading an existing plain or default building rather than starting fresh (village houses, shops, a church, a library, a smithy, desert houses), or when fitting out an interior in Rizzial's style - stripping, adding columns and beams, deepening roofs, recessing walls, raised ceilings, shelves, counters, pews, stalls and lofts.
+description: Use when upgrading an existing plain or default building rather than starting fresh (village houses, shops, a church, a library, a smithy, desert houses), or when fitting out an interior in Rizzial's style.
 ---
 
 # Remodels and interiors

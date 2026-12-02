@@ -1,6 +1,6 @@
 ---
 name: mc-generator
-description: Use whenever a Minecraft build is written as code - a Python generator that emits setblock/fill commands for terrain, structures, trees, caves or decoration. Patterns that carry a builder's visual method into code (seeded RNG, survey first, gradients by value, smooth noise, restraint constants) and the checks to run on the output.
+description: Use whenever a Minecraft build is written as code.
 ---
 
 # Writing builds as generators

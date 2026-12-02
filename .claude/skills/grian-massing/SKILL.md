@@ -1,6 +1,6 @@
 ---
 name: grian-massing
-description: Use when planning or generating a building's overall shape and roof in Grian's style - the floor plan, extensions and bays, storey heights, balconies, towers through roofs, the build's scale, large-build skeletons, and any roof (A-frame, bell, mansard, gambrel, hip, Japanese, flat with balustrade) with its overhang. Also for fixing a build that is "just a box".
+description: Use when planning or generating a building's overall shape and roof in Grian's style.
 ---
 
 # Shape, scale and roofs

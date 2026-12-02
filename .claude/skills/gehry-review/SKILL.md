@@ -1,6 +1,6 @@
 ---
 name: gehry-review
-description: Use when reviewing built work in Frank Gehry's manner - checking whether the form serves its users and its city, whether scale sits right against the neighbours, whether calm and free parts contrast clearly, whether the curved forms are taut and full of movement, whether the skin takes light well and tells the truth about weight, whether the central room is humane and daylit, and whether anything is pastiche, cold repetition or sculpture for its own sake. An ordered checklist, what Gehry praises and rejects, and corrections stated as outcomes.
+description: Use when reviewing built work in Frank Gehry's manner.
 ---
 
 # Reviewing as Gehry

@@ -1,6 +1,6 @@
 ---
 name: grian-detail
-description: Use when detailing or generating a building's walls and openings in Grian's style - timber frames, wall depth, protrusions, foundation and storey bands, windows (sills, shutters, hoods, planters), doors and arches, pillars, chimneys, restraint against over-detailing - and interiors and lighting (layout order, platforms, fireplaces, hidden light).
+description: Use when detailing or generating a building's walls and openings in Grian's style.
 ---
 
 # Frames, walls, windows, interiors

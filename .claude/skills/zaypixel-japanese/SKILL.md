@@ -1,6 +1,6 @@
 ---
 name: zaypixel-japanese
-description: Use when building or generating a Japanese-style house, veranda, gate or torii in Zaypixel's style - white plaster walls between red or dark pillars, raised floors and verandas, shoji screens from banners or trapdoors, banner lattice panels, deepslate-tile or dark-prismarine roofs with kicked-up eaves and rafter tails, round windows, and the red gate and lamp kit.
+description: Use when building or generating a Japanese-style house, veranda, gate or torii in Zaypixel's style.
 ---
 
 # Japanese houses, gates and torii

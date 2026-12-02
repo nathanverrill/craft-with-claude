@@ -1,6 +1,6 @@
 ---
 name: scar-trees
-description: Use when designing, generating or reviewing custom trees in Scar's style - giant redwoods, leaning wind-blown oaks, pines with roots, stylised fantasy trees, or trees with no leaf blocks (spring, dead, cherry, autumn, snow) - and when scaling trees next to a building for forced perspective. Scar's dirt method, trunk-first order, one-side lighting and leafless foliage palettes.
+description: Use when designing, generating or reviewing custom trees in Scar's style.
 ---
 
 # Custom trees

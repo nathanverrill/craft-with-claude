@@ -137,19 +137,37 @@ For more than a simple shape, name who should design and build it:
 
 > "Make Fallingwater 10 blocks in front of me in Grian's build style, with a background designed by Syd Mead."
 
-You don't have to name anyone: for any build that is more than a plain shape, Claude picks the builder whose style fits best. It surveys the ground, hands the job to the agents, and they build in passes so you can watch the build take shape (see "Watching a build"). There are 48 agents plus `world-check`, each with its own skills in `.claude/skills/` and its sourced research in `docs/`. [docs/README.md](docs/README.md) explains how they fit together, with diagrams, and how to add one from a YouTube channel.
+You don't have to name anyone: for any build that is more than a plain shape, Claude picks the builder whose style fits best. It surveys the ground, hands the job to the agents, and they build in passes so you can watch the build take shape (see "Watching a build"). There are 49 agents plus `world-check`, each with its own skills in `.claude/skills/` and its sourced research in `docs/`. [docs/README.md](docs/README.md) explains how they fit together, with diagrams, and how to add one from a YouTube channel.
 
 | Kind | Agents | What they do |
 | --- | --- | --- |
 | Builders (12) | `grian`, `pearl`, `scar`, `synn0`, `bdubs`, `sausage`, `rizzial`, `zaypixel`, `cortez`, `keralis`, `rage`, `zonex` | Minecraft YouTubers' styles. They write the blocks: houses, statues and creatures, landscapes, Japanese builds, cities, factories, megabases. |
-| Architects (17) | `wright`, `aalto`, `ando`, `bawa`, `brunelleschi`, `corbusier`, `gaudi`, `gehry`, `hadid`, `kahn`, `kuma`, `mies`, `niemeyer`, `palladio`, `sinan`, `tange`, `wren` | Write the design brief for a building and review the result. |
-| Look designers (8) | `mead`, `mcquarrie`, `carter`, `cole`, `vermette`, `ferrand`, `fraser`, `sipos` | Write the look brief for a place, vehicle or scene: concept art, production design, light, set dressing. |
-| Face and character artists (3) | `raven`, `kimchi`, `trixie` | Drag makeup artists' styles (Raven, Kim Chi, Trixie Mattel). Write the look brief for a face, figure or character, such as a statue. |
-| Painters (4) | `monet`, `banksy`, `lichtenstein`, `mondrian` | Write the look brief for a mural, facade, garden or scene in a painter's manner. |
-| Formula 1 (4) | `rwanda`, `mclaren`, `williams`, `partners` | Write the look brief for the proposed Rwanda circuit and its landscape, a team's car, garage and sponsors, or a display of the organizations Anthropic supports. |
+| Architects (2) | `wright`, `gehry` | Write the design brief for a building and review the result. |
+| Look designers (2) | `mead`, `mcquarrie` | Write the look brief for a place, vehicle or scene. |
+| Face and character artists (2) | `raven`, `trixie` | Drag makeup artists' styles (Raven, Trixie Mattel). Write the look brief for a face, figure or character, such as a statue. |
+| Painters (2) | `monet`, `banksy` | Write the look brief for a mural, facade, garden or scene in a painter's manner. |
 | `world-check` | | Holds every build to this world's rules in `WORLD_CONFIG.md`. |
 
 Agents use whichever model is selected in Claude Code; the simple, fast jobs (`world-check`, short briefs and small box specs) run on Haiku. The architect and the look designer know nothing about Minecraft; the builders know nothing about this world; `world-check` knows only the world. For small things, like a single vehicle, a builder writes a short box spec (`python3 -m bridge spec file.json --at X Y Z`). For a whole building or landscape, builders write each build as a small seeded Python generator in `builds/<name>/`. `builds/` is gitignored: the repo holds the tools, not the builds. A finished build is saved with `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2` as a vanilla structure file, `builds/<name>.nbt`, and `python3 -m bridge place <name> X Y Z` puts it back. No plugin or mod is needed, and it leaves ordinary blocks.
+
+### More agents, as plugins
+
+The 21 agents above are always loaded. Another 27 are optional, so they cost nothing until you want them. Add this repo as a plugin source once, then install any of the five:
+
+```
+/plugin marketplace add nathanverrill/craft-with-claude
+/plugin install architects@craft-with-claude
+```
+
+| Plugin | Agents |
+| --- | --- |
+| `architects` (15) | `aalto`, `ando`, `bawa`, `brunelleschi`, `corbusier`, `gaudi`, `hadid`, `kahn`, `kuma`, `mies`, `niemeyer`, `palladio`, `sinan`, `tange`, `wren` |
+| `film-design` (4) | `carter`, `cole`, `vermette`, `fraser`: production design, invented worlds, light |
+| `makeup-artists` (1) | `kimchi` (Kim Chi) |
+| `painters` (2) | `lichtenstein`, `mondrian` |
+| `formula-1` (5) | `f1` checks a scene against the 2026 rules; `rwanda`, `mclaren`, `williams` and `partners` write the look brief for the proposed Rwanda circuit, a team's car, garage and sponsors, or a display of the organizations Anthropic supports |
+
+Inside the repo you can use `/plugin marketplace add ./` to install from your own copy. A plugin's agents are named with the plugin in front, such as `architects:hadid`; asking for "Zaha Hadid" by name still works.
 
 These agents are studies of published work, methods and facts. They are not affiliated with or endorsed by the people, teams or organizations they are named after. The Formula 1 agents carry 2026 season facts, which change.
 

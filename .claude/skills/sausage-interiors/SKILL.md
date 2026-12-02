@@ -1,6 +1,6 @@
 ---
 name: sausage-interiors
-description: Use when furnishing, decorating or generating the inside of any room in Mythical Sausage's style - seats, couches, tables, beds, shelves, kitchens, bathrooms, libraries, workshops, wallpaper on double-thick walls, room dividers, rugs, indoor and hanging planters. Furniture made from blocks used against their purpose.
+description: Use when furnishing, decorating or generating the inside of any room in Mythical Sausage's style.
 ---
 
 # Interiors and furniture

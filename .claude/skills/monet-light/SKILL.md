@@ -1,6 +1,6 @@
 ---
 name: monet-light
-description: Use when a look brief or review in Claude Monet's manner turns on light - choosing the hour, season and weather of a view, the colour of the light and of the shadows at each, fog, mist and snow, the series method of one motif under many effects, and reflections on still water. Colours named plainly, with working ratios and sizes in metres.
+description: Use when a look brief or review in Claude Monet's manner turns on light.
 ---
 
 # Light, weather and the series in Monet's manner

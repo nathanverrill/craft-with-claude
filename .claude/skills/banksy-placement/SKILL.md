@@ -1,6 +1,6 @@
 ---
 name: banksy-placement
-description: Use when choosing where a mural, wall piece, sign or intervention goes and how it uses its site, in the manner of Banksy's published street work - picking the wall for who walks past and what the building is, finding the existing thing the image will complete (a crack, a pipe, a corner, a window, a sign, a camera, a tree, a slope, street furniture), setting the figure's size and height against passers-by, checking sightlines and the approach, and reading what the surroundings add to the meaning.
+description: Use when choosing where a mural, wall piece, sign or intervention goes and how it uses its site, in the manner of Banksy's published street work.
 ---
 
 # Placing a piece in Banksy's manner

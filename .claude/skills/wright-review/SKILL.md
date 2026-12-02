@@ -1,6 +1,6 @@
 ---
 name: wright-review
-description: Use when reviewing built work in Frank Lloyd Wright's manner - checking whether a building is of its site, whether the plan turns around a hearth and flows, whether the massing is long, low and horizontal with deep thin roof planes, whether the entrance compresses before a bright room, whether materials are true and colours from the earth, and whether ornament grows from the structure. An ordered checklist, what Wright praises and rejects, and corrections stated as outcomes.
+description: Use when reviewing built work in Frank Lloyd Wright's manner.
 ---
 
 # Reviewing as Wright

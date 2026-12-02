@@ -1,6 +1,6 @@
 ---
 name: mcquarrie-establishing-shot
-description: Use when directing or judging the wide first view of a place in Ralph McQuarrie's manner - the establishing painting that sells a setting to someone who has not read the story. Horizon height, layers of distance, the figure on the path, the main silhouette against sky or haze, light direction and the one event, with working proportions.
+description: Use when directing or judging the wide first view of a place in Ralph McQuarrie's manner.
 ---
 
 # The establishing view, as Ralph McQuarrie

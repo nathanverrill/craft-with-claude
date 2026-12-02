@@ -1,6 +1,6 @@
 ---
 name: keralis-modern
-description: Use when building or generating modern houses, villas, row houses, apartment blocks, office towers or skyscrapers. Keralis's counted box-then-shape method, storey heights, thick ceilings, cores and lift shafts, facade rhythm, overhangs, fins, pools and his modern palettes, plus how to express the shaping steps in a generator.
+description: Use when building or generating modern houses, villas, row houses, apartment blocks, office towers or skyscrapers.
 ---
 
 # Modern houses, apartments and towers

@@ -1,6 +1,6 @@
 ---
 name: architect-brief
-description: Use when an architect agent directs a design or reviews built work. The two documents an architect hands over - the design brief (what a place should be and look like) and the review (how built work measures against the brief and the architect's principles) - in terms of site, massing, proportion, light, material, sequence and detail, written so any builder in any medium can act on them.
+description: Use when an architect agent directs a design or reviews built work.
 ---
 
 # The brief and the review

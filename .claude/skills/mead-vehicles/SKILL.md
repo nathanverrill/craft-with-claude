@@ -1,6 +1,6 @@
 ---
 name: mead-vehicles
-description: Use when directing or judging a vehicle, craft or machine in Syd Mead's manner, or when retrofitting an existing form. His method - state the function, solve it as an industrial designer, keep one recognisable silhouette, treat the machine as a character, then overlay equipment until it looks used - and how the vehicle is shown in a scenario with people and setting.
+description: Use when directing or judging a vehicle, craft or machine in Syd Mead's manner, or when retrofitting an existing form.
 ---
 
 # Vehicles and retrofitting, as Syd Mead
