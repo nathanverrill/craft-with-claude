@@ -1,10 +1,24 @@
 # Craft with Claude
 
-> **Disclaimer:** This is an independent open source project. It is not associated with, endorsed by or supported by Anthropic, Microsoft or Mojang. Claude is a trademark of Anthropic; Minecraft is a trademark of Mojang and Microsoft.
+> **Disclaimer:** This is an independent open source project built for educational purposes. It is not associated with, endorsed by or supported by Anthropic, Microsoft or Mojang. Claude is a trademark of Anthropic; Minecraft is a trademark of Mojang and Microsoft.
 
 Run Minecraft locally and build worlds with [Claude Code](https://claude.com/claude-code).
 
 Join the world in your Minecraft client, then tell Claude what you want in plain English: "build a stone castle on that hill", "put a glowing arch in front of me". Claude places the blocks while you watch. Java and Bedrock players (phones, tablets, consoles) can all join the same world.
+
+The designer and builder agents are studies of real people's published work. Each one is written from publicly available sources, and every source is cited: see [Sources and citations](#sources-and-citations).
+
+## How to use this in education
+
+- **Architecture and design history.** Ask for a building in a named architect's manner, then read the design brief the agent wrote and compare it with the real building. Each agent's sourced research is in `docs/`.
+- **Writing clear instructions.** Students describe a build in plain English, see what comes out, and revise. Vague requests give vague builds, which makes the value of precise language visible.
+- **Geometry and measurement.** One block is one metre. Have students plan a build with coordinates, dimensions and volumes, then check their numbers against the result.
+- **How AI agents work.** The agents and skills are short text files in `.claude/agents/` and `.claude/skills/`. Students can read one, change a rule, and see the build change. `docs/README.md` explains how they fit together.
+- **Research and sourcing.** Add a new agent for an architect, artist or builder: gather sources, record what the person said or showed, and mark what is inferred. `docs/README.md` has the method.
+- **Programming.** The bridge is plain Python with no dependencies and 100 tests. Students can add a new shape to `bridge/builds.py` and test it without a server.
+- **Group projects.** Several students can join one world from Java, console or phone and build a shared site, each directing a different part.
+
+For classroom use, check your school's policies on AI tools and on student accounts first: players need their own Minecraft accounts, and whoever runs Claude Code needs a Claude account.
 
 ## How it works
 
@@ -244,6 +258,74 @@ About 2,300 lines of Python and shell in `bridge/` and `scripts/`, standard libr
 - **Deploys are encrypted only.** `scripts/deploy.sh` accepts `APEX_PROTO=sftp` or `ftps` and refuses plain `ftp`. It reads only the `APEX_*` lines of `.env` and never runs the file as shell.
 - **Deploys are never automatic.** Claude Code must ask before running the deploy script.
 - **Downloads are pinned.** The server image, the Paper build and the Geyser/Floodgate plugins are fixed to exact versions in `docker-compose.yml`, so a start never pulls in something new on its own. Update them deliberately, together.
+
+## Sources and citations
+
+Every agent is written from publicly available material: videos, interviews, essays, books, official sites and published regulations. Each agent has a research file that records what the person said or showed, with citations, and marks where something is inferred rather than stated. The skills are distilled from those files, so any rule an agent follows can be traced back to its source and corrected.
+
+**Builders**
+
+| Agent | Studied from | Research and citations | Sources |
+| --- | --- | --- | --- |
+| `bdubs` | BdoubleO100 | [docs/builders/bdubs.md](docs/builders/bdubs.md) | YouTube videos, cited by video id and minute |
+| `cortez` | Cortezerino | [docs/builders/cortez.md](docs/builders/cortez.md) | YouTube videos, cited by video id and minute |
+| `grian` | Grian | [docs/builders/grian.md](docs/builders/grian.md) | YouTube videos, cited by video id and minute |
+| `keralis` | Keralis | [docs/builders/keralis.md](docs/builders/keralis.md) | YouTube videos, cited by video id and minute |
+| `pearl` | PearlescentMoon | [docs/builders/pearl.md](docs/builders/pearl.md) | YouTube videos, cited by video id and minute |
+| `rage` | RagePlaysGames | [docs/builders/rage.md](docs/builders/rage.md) | YouTube videos, cited by video id and minute |
+| `rizzial` | Rizzial | [docs/builders/rizzial.md](docs/builders/rizzial.md) | YouTube videos, cited by video id and minute |
+| `sausage` | Mythical Sausage | [docs/builders/sausage.md](docs/builders/sausage.md) | YouTube videos, cited by video id and minute |
+| `scar` | Scar (Goodtimeswithscar) | [docs/builders/scar.md](docs/builders/scar.md) | YouTube videos, cited by video id and minute |
+| `synn0` | synn0 | [docs/builders/synn0.md](docs/builders/synn0.md) | YouTube videos, cited by video id and minute |
+| `zaypixel` | Zaypixel | [docs/builders/zaypixel.md](docs/builders/zaypixel.md) | YouTube videos, cited by video id and minute |
+| `zonex` | zOnex EN | [docs/builders/zonex.md](docs/builders/zonex.md) | YouTube videos, cited by video id and minute |
+
+**Architects**
+
+| Agent | Studied from | Research and citations | Sources |
+| --- | --- | --- | --- |
+| `aalto` | Alvar Aalto | [docs/architects/aalto.md](docs/architects/aalto.md) | 9 linked sources |
+| `ando` | Tadao Ando | [docs/architects/ando.md](docs/architects/ando.md) | 7 linked sources |
+| `bawa` | Geoffrey Bawa | [docs/architects/bawa.md](docs/architects/bawa.md) | 13 linked sources |
+| `brunelleschi` | Filippo Brunelleschi | [docs/architects/brunelleschi.md](docs/architects/brunelleschi.md) | 10 linked sources |
+| `corbusier` | Le Corbusier | [docs/architects/corbusier.md](docs/architects/corbusier.md) | 9 linked sources |
+| `gaudi` | Antoni Gaudí | [docs/architects/gaudi.md](docs/architects/gaudi.md) | 10 linked sources |
+| `gehry` | Frank Gehry | [docs/architects/gehry.md](docs/architects/gehry.md) | 9 linked sources |
+| `hadid` | Zaha Hadid | [docs/architects/hadid.md](docs/architects/hadid.md) | 11 linked sources |
+| `kahn` | Louis Kahn | [docs/architects/kahn.md](docs/architects/kahn.md) | 7 linked sources |
+| `kuma` | Kengo Kuma | [docs/architects/kuma.md](docs/architects/kuma.md) | 16 linked sources |
+| `mies` | Ludwig Mies van der Rohe | [docs/architects/mies.md](docs/architects/mies.md) | 8 linked sources |
+| `niemeyer` | Oscar Niemeyer | [docs/architects/niemeyer.md](docs/architects/niemeyer.md) | 9 linked sources |
+| `palladio` | Andrea Palladio | [docs/architects/palladio.md](docs/architects/palladio.md) | 9 linked sources |
+| `sinan` | Mimar Sinan | [docs/architects/sinan.md](docs/architects/sinan.md) | 14 linked sources |
+| `tange` | Kenzo Tange | [docs/architects/tange.md](docs/architects/tange.md) | 11 linked sources |
+| `wren` | Christopher Wren | [docs/architects/wren.md](docs/architects/wren.md) | 13 linked sources |
+| `wright` | Frank Lloyd Wright | [docs/architects/wright.md](docs/architects/wright.md) | 7 linked sources |
+
+**Look designers, artists and Formula 1**
+
+| Agent | Studied from | Research and citations | Sources |
+| --- | --- | --- | --- |
+| `banksy` | Banksy | [docs/designers/banksy.md](docs/designers/banksy.md) | 47 linked sources |
+| `carter` | Rick Carter | [docs/designers/carter.md](docs/designers/carter.md) | 14 linked sources |
+| `cole` | Dylan Cole | [docs/designers/cole.md](docs/designers/cole.md) | 15 linked sources |
+| `f1` | Formula 1 | [docs/designers/f1.md](docs/designers/f1.md) | 28 linked sources |
+| `fraser` | Greig Fraser | [docs/designers/fraser.md](docs/designers/fraser.md) | 12 linked sources |
+| `kimchi` | Kim Chi | [docs/designers/kimchi.md](docs/designers/kimchi.md) | 16 linked sources |
+| `lichtenstein` | Roy Lichtenstein | [docs/designers/lichtenstein.md](docs/designers/lichtenstein.md) | 43 linked sources |
+| `mclaren` | McLaren Formula 1 team | [docs/designers/mclaren.md](docs/designers/mclaren.md) | 20 linked sources |
+| `mcquarrie` | Ralph McQuarrie | [docs/designers/mcquarrie.md](docs/designers/mcquarrie.md) | 11 linked sources |
+| `mead` | Syd Mead | [docs/designers/mead.md](docs/designers/mead.md) | 14 linked sources |
+| `mondrian` | Piet Mondrian | [docs/designers/mondrian.md](docs/designers/mondrian.md) | 41 linked sources |
+| `monet` | Claude Monet | [docs/designers/monet.md](docs/designers/monet.md) | 43 linked sources |
+| `partners` | Organizations Anthropic sponsors, funds or partners with | [docs/designers/partners.md](docs/designers/partners.md) | 34 linked sources |
+| `raven` | Raven | [docs/designers/raven.md](docs/designers/raven.md) | 19 linked sources |
+| `rwanda` | The Rwanda circuit (African Grand Prix, Bugesera) | [docs/designers/rwanda.md](docs/designers/rwanda.md) | 70 linked sources |
+| `trixie` | Trixie Mattel | [docs/designers/trixie.md](docs/designers/trixie.md) | 20 linked sources |
+| `vermette` | Patrice Vermette | [docs/designers/vermette.md](docs/designers/vermette.md) | 10 linked sources |
+| `williams` | Williams (Formula 1 team) | [docs/designers/williams.md](docs/designers/williams.md) | 25 linked sources |
+
+If you are a person or organization named here and want something corrected or removed, open an issue.
 
 ## License
 
