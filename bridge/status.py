@@ -1,8 +1,8 @@
 """Show what a request is doing in the world: a beacon and boss bars.
 
-When a request arrives, a beacon on an iron base appears near the player and
-a boss bar names what was asked ("Put a giant red thing on the house"). While
-agents work, each gets its own bar saying what it is doing. The beam is
+When a request arrives, a boss bar names what was asked ("Put a giant red
+thing on the house") and a beacon on an iron base marks where it will be built.
+While agents work, each gets its own bar saying what it is doing. The beam is
 stained glass: yellow while working, green when done, red on failure. All of
 it is removed afterwards, so the world keeps only the build.
 
@@ -49,6 +49,18 @@ def locked(path: Path = LOCK):
         yield
 
 
+def in_background() -> bool:
+    """Fork. Returns False in the caller and True in a child cut loose from
+    the terminal, which must end with os._exit."""
+    if os.fork():
+        return False
+    os.setsid()
+    null = os.open(os.devnull, os.O_RDWR)
+    for fd in (0, 1, 2):
+        os.dup2(null, fd)
+    return True
+
+
 LINGER = Path("out/markers.json")  # beacons still standing after their command returned
 
 
@@ -69,6 +81,67 @@ def standing_markers(state: Path = STATE, linger: Path = LINGER) -> set:
     except (OSError, ValueError, KeyError):
         pass
     return cells
+
+
+THINKING = "thinking"  # what the claude bar says until Claude says otherwise
+TICK = 1.5  # seconds between moves of the claude bar
+VERBS = ["Gallivanting", "Pondering", "Noodling", "Percolating", "Conjuring", "Tinkering",
+         "Scheming", "Moseying", "Whittling", "Daydreaming", "Brewing", "Doodling",
+         "Rummaging", "Finagling", "Mulling", "Puttering", "Concocting", "Wrangling",
+         "Simmering", "Cogitating", "Sketching", "Hatching", "Marinating", "Spelunking"]
+
+
+def tick_text(doing: str, n: int) -> str:
+    """The claude bar at tick `n`: it keeps moving so nobody thinks it hung.
+    While only thinking, a new verb every few ticks; otherwise what Claude is
+    doing. Either way the dots grow and start over."""
+    words = VERBS[n // 3 % len(VERBS)] if doing == THINKING else f"claude: {doing}"
+    return words + "." * (n % 3 + 1)
+
+
+def eta_text(doing: str, eta, now: float) -> tuple[str, int]:
+    """What an agent's bar says and how full it is, given its estimate
+    [started, expected end]: "about 4 min left", then "taking longer"."""
+    began, due = eta
+    left = due - now
+    if left > 90:
+        words = f"about {round(left / 60)} min left"
+    elif left > 0:
+        words = "under a minute left" if left < 45 else "about a minute left"
+    else:
+        words = "taking longer than expected"
+    done = (now - began) / max(1.0, due - began)
+    return f"{doing} ({words})", max(2, min(100, int(done * 100)))
+
+
+def run_ticker(rcon, state: Path = STATE, limit: float = 3600) -> None:
+    """Keep the bars alive until the request closes (or `limit` seconds): the
+    claude bar keeps moving, bars with an estimate count down, and anyone who
+    joined since the bars were made gets to see them too."""
+    n, end = 0, time.time() + limit
+    while time.time() < end:
+        try:
+            saved = json.loads(state.read_text())
+            agents, etas = saved["agents"], saved.get("etas", {})
+        except (OSError, ValueError, KeyError):
+            return  # the request is closed
+        for name, doing in agents.items():
+            bar = f"craft:agent_{name}"
+            if name in etas:
+                text, value = eta_text(doing, etas[name], time.time())
+                text = f"{name}: {text}" + "." * (n % 3 + 1)
+            elif name == "claude":
+                text, value = tick_text(doing, n), (n % 8 + 1) * 100 // 8
+            else:
+                text, value = f"{name}: {doing}" + "." * (n % 3 + 1), 100
+            rcon.command(f"bossbar set {bar} name {_name(text)}")
+            rcon.command(f"bossbar set {bar} value {value}")
+            if n % 4 == 0:
+                rcon.command(f"bossbar set {bar} players @a")
+        if n % 4 == 0:  # a bar only shows to those online when it was last given players
+            rcon.command(f"bossbar set {BAR} players @a")
+        n += 1
+        time.sleep(TICK)
 
 
 AGENT = re.compile(r"[a-z0-9_]{1,20}")
@@ -124,12 +197,18 @@ class Status:
         self.rcon, self.request = rcon, clean(request)
         self.origin, self.own = tuple(origin), own  # origin: centre of the iron base
         self.agents: dict[str, str] = {}
+        self.etas: dict[str, list[float]] = {}  # agent -> [started, expected end]
         self.total, self.step, self.failed = 0, 1, False
         self.located = False  # True once the beacon stands at the build's site
         self.site = None  # the box holding everything this request has built so far
         self.entry = None  # the ledger entry this request's steps are recorded in
         self.note = ""  # on failure: why, for the line in chat
         self.placed: dict[tuple[int, int, int], str] = {}  # cells we took, and their block
+
+    @property
+    def helpers(self) -> set[str]:
+        """The agents at work other than Claude itself."""
+        return set(self.agents) - {"claude"}
 
     # -- blocks -----------------------------------------------------------
     def _marker(self) -> dict[tuple[int, int, int], str]:
@@ -193,6 +272,16 @@ class Status:
         if place_marker:  # else wait until the build's site is known
             self._place_marker()
 
+    def rename(self, request: str) -> None:
+        """Say the request in other words (the heard prompt, then the plan)."""
+        self.request = clean(request)
+        self.rcon.command(f"bossbar set {BAR} name {_name(PREFIX + self.request)}")
+
+    def dismiss(self) -> None:
+        """Take everything down without a word: nothing was built."""
+        self.done_bar = BAR
+        self._clear()
+
     def begin(self, total: int) -> None:
         """Called once a command knows how many steps it has."""
         self.total, self.step = total, max(1, total // 50)  # about 50 bar moves
@@ -201,8 +290,9 @@ class Status:
         if done % self.step == 0 or done == self.total:
             self._set_value(BAR, done * 100 // max(1, self.total))
 
-    def agent(self, name: str, doing: str) -> None:
-        """Give an agent its own bar, or change what it says."""
+    def agent(self, name: str, doing: str, minutes: float | None = None) -> None:
+        """Give an agent its own bar, or change what it says. With `minutes`
+        (a guess at how long this step takes) the bar counts down."""
         if not AGENT.fullmatch(name):
             raise ValueError("agent names are lowercase letters, digits and _")
         bar = f"craft:agent_{name}"
@@ -214,10 +304,15 @@ class Status:
             self._add_bar(bar, text, color, "progress")
             self._set_value(bar, 100)
         self.agents[name] = doing
+        if minutes:
+            self.etas[name] = [time.time(), time.time() + minutes * 60]
+        else:
+            self.etas.pop(name, None)
 
     def agent_done(self, name: str) -> None:
         self.rcon.command(f"bossbar remove craft:agent_{name}")
         self.agents.pop(name, None)
+        self.etas.pop(name, None)
 
     def finish(self, failed: bool = False, note: str = "") -> None:
         """Show the outcome: the beam and a bar turn green or red, one line goes
@@ -240,21 +335,17 @@ class Status:
         sound, pitch = SOUNDS[failed]
         self.rcon.command(f"execute as @a at @s run playsound minecraft:{sound} master @s "
                           f"~ ~ ~ 1 {pitch}")
+        mine = str(os.getpid())
         if self.detach:
             # The result stays up for a few seconds, but the command that built
             # it should not: a child process waits and takes it down.
             saved = _lingering()
-            saved[str(os.getpid())] = {"cells": [list(c) for c in self.placed],
-                                       "until": time.time() + SHOW_DONE + 2}
+            saved[mine] = {"cells": [list(c) for c in self.placed],
+                           "until": time.time() + SHOW_DONE + 2}
             LINGER.parent.mkdir(exist_ok=True)
             LINGER.write_text(json.dumps(saved))
-            mine = str(os.getpid())
-            if os.fork():
+            if not in_background():
                 return
-            os.setsid()
-            null = os.open(os.devnull, os.O_RDWR)
-            for fd in (0, 1, 2):
-                os.dup2(null, fd)
         try:
             time.sleep(SHOW_DONE)
             self._clear()
@@ -289,7 +380,7 @@ class Status:
             "request": self.request, "origin": self.origin, "located": self.located,
             "site": self.site, "entry": self.entry,
             "placed": [[*cell, block] for cell, block in self.placed.items()],
-            "agents": self.agents, "failed": self.failed}))
+            "agents": self.agents, "etas": self.etas, "failed": self.failed}))
 
     @staticmethod
     def forget(path: Path = STATE) -> None:
@@ -308,6 +399,7 @@ class Status:
             return None
         status = cls(rcon, data["request"], data["origin"], own=False)
         status.agents, status.failed = data["agents"], data["failed"]
+        status.etas = data.get("etas", {})
         status.located, status.entry = data["located"], data.get("entry")
         if data.get("site"):
             status.site = tuple(tuple(corner) for corner in data["site"])

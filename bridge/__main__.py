@@ -1,26 +1,27 @@
 """Craft with Claude bridge CLI. Run from the repo root:
 
-    python3 -m bridge cmd "time set day"
-    python3 -m bridge cmd "tp @me 100 80 -40"              # @me is the player who is asking
+    python3 -m bridge cmd "tp @me 100 80 -40"              # any server command; @me is who asks
+    python3 -m bridge pose [player]                        # position, facing, block looked at
     python3 -m bridge go castle                            # teleport to a build from the list
-    python3 -m bridge pose [player]
-    python3 -m bridge builds
+
+    python3 -m bridge builds                               # the parametric builds
     python3 -m bridge build eiffel --distance 20 height=120 [--preview]
-    python3 -m bridge survey --distance 10 --width 48 --depth 48 [--name site]
-    python3 -m bridge run out/build.txt [--dry-run] [--pace 60]
-    python3 -m bridge spec out/house.json --distance 10    # a list of boxes, see spec_boxes
-    python3 -m bridge spec - --distance 10 <<< "0 0 0 4 3 4 stone hollow"  # ... from stdin
-    python3 -m bridge spec car.json --at X Y Z --facing north  # ... at an exact spot
+    python3 -m bridge spec - --look <<< "cyl 0 0 0 4 12 stone hollow"  # boxes and shapes, see parse_spec
+    python3 -m bridge spec car.json --at X Y Z --facing north
+    python3 -m bridge run out/build.txt [--dry-run] [--pace 60]        # a generated command file
     python3 -m bridge demo [--distance 8] [--pace 12]      # watch the status beacon work
-    python3 -m bridge status start "<what was asked>" [--at X Y Z]  # beacon + bar, multi-step
-    python3 -m bridge status agent scar "shaping the land" # a bar for what one agent is doing
-    python3 -m bridge status done
-    python3 -m bridge spec - --look <<< "cyl 0 0 0 4 12 stone hollow"  # ... where you are looking
+
     python3 -m bridge list                                 # what has been built, newest last
     python3 -m bridge undo [name]                          # put back what a build replaced
     python3 -m bridge again [name] --look                  # build it once more somewhere else
-    python3 -m bridge export name X1 Y1 Z1 X2 Y2 Z2    # save a box to builds/name.nbt
-    python3 -m bridge place name X Y Z                  # place builds/name.nbt there
+
+    python3 -m bridge status start "<what was asked>" --look --doing "designing it" --eta 2
+    python3 -m bridge status agent scar "shaping the land" # a bar for what one agent is doing
+    python3 -m bridge status done "<the answer in a sentence>"
+
+    python3 -m bridge survey --distance 10 --width 48 --depth 48 [--name site]
+    python3 -m bridge export name X1 Y1 Z1 X2 Y2 Z2        # save a box to builds/name.nbt
+    python3 -m bridge place name X Y Z                     # place builds/name.nbt there
 """
 
 import argparse
@@ -37,12 +38,32 @@ from pathlib import Path
 from . import ledger
 from .builds import BUILDS
 from .geometry import (
-    FACINGS, FILL_LIMIT, MAX_Y, MIN_Y, Box, by_layer, cell_commands, check_command,
-    facing_from_yaw, fill_commands, footprint, origin_in_front, shape_boxes,
+    FACINGS,
+    FILL_LIMIT,
+    MAX_Y,
+    MIN_Y,
+    Box,
+    by_layer,
+    cell_commands,
+    check_command,
+    facing_from_yaw,
+    fill_commands,
+    footprint,
+    origin_in_front,
+    shape_boxes,
 )
 from .rcon import Rcon, RconError
 from .region import World
-from .status import Status, locked, marker_over, site_of, standing_markers
+from .status import (
+    THINKING,
+    Status,
+    in_background,
+    locked,
+    marker_over,
+    run_ticker,
+    site_of,
+    standing_markers,
+)
 from .structure import export_box
 from .survey import front_view, png, summary, survey, top_view
 
@@ -244,17 +265,18 @@ def run_with_status(rcon: Rcon, title: str, cmds: list[str], pace: float, pos,
     build is entered in the ledger with what it replaced, so it can be undone."""
     site = site_of(cmds)
 
-    def remember(into=None):
+    def remember(into=None, name=None):
         if record is None or not site:
             return None
-        return ledger.record(site, take_snapshot(rcon, cmds), name=title, say=say,
+        return ledger.record(site, take_snapshot(rcon, cmds), name=name or title, say=say,
                              into=into, **record)["id"]
 
     with locked():
         open_request = Status.attach(rcon)  # `bridge status start` already showed the ask
         if open_request:
             if record is not None and site:  # every step of a request is one build
-                open_request.entry = remember(open_request.entry)
+                # named after the request, not after whichever file ran first
+                open_request.entry = remember(open_request.entry, open_request.request)
             if site:
                 open_request.cover(site)
             result = send(rcon, cmds, pace, open_request)
@@ -266,7 +288,7 @@ def run_with_status(rcon: Rcon, title: str, cmds: list[str], pace: float, pos,
         status.located = True
         sent, problems = send(rcon, cmds, pace, status)
         if problems:
-            status.note = sorted(problems)[0]
+            status.note = min(problems)
         return sent, problems
 
 
@@ -292,14 +314,14 @@ def cmd_build(rcon: Rcon, args) -> None:
 def place_boxes(rcon: Rcon, args, name: str, boxes: list[Box], spec: str,
                 what: str = "Built") -> None:
     """Build local boxes where the placement arguments say, and report."""
-    player, pos, origin, facing, forward, where = placement(rcon, args)
+    _, pos, origin, facing, forward, where = placement(rcon, args)
     sent, problems = run_with_status(
         rcon, name, fill_commands(boxes, origin, forward), args.pace, pos, args.say,
         record={"origin": origin, "facing": facing, "spec": spec})
     frame = "" if args.at else f", origin {origin[0]} {origin[1]} {origin[2]}"
     print(f"{what} {name} {where}{frame}, facing {facing} ({sent} fills)")
     if problems:
-        print(f"{len(problems)} distinct errors, e.g.: {sorted(problems)[0]}")
+        print(f"{len(problems)} distinct errors, e.g.: {min(problems)}")
         sys.exit(1)
 
 
@@ -362,19 +384,98 @@ def cmd_place(rcon: Rcon, args) -> None:
         rcon.command("reload")
 
 
+SITE_LIFT = 8  # blocks above the spot where a build is about to go
+TICKER = Path("out/ticker.pid")
+
+
+def start_ticker() -> None:
+    """Start the background process that keeps the claude bar moving, unless
+    one is already running. It ends by itself when the request closes."""
+    try:
+        os.kill(int(TICKER.read_text()), 0)
+        return  # still alive
+    except (OSError, ValueError):
+        pass
+    sys.stdout.flush()
+    if not in_background():
+        return
+    try:
+        TICKER.write_text(str(os.getpid()))
+        with connect() as rcon:
+            run_ticker(rcon)
+    finally:
+        TICKER.unlink(missing_ok=True)
+        os._exit(0)
+
+
+def cmd_heard() -> None:
+    """Called by the prompt hook the moment a request arrives: show it in the
+    game at once, before any thinking. Reads the hook's JSON from stdin, says
+    nothing, and never fails (no server or nobody online is fine)."""
+    try:
+        prompt = " ".join(str(json.load(sys.stdin).get("prompt", "")).split())
+    except ValueError:
+        return
+    if not prompt or prompt.startswith(("/", "<", "[")):
+        return  # a command, or a note from an agent or the system: not a request
+    try:
+        with connect() as rcon:
+            resolve_player(rcon, None)  # only if someone is there to see it
+            with locked():
+                status = Status.attach(rcon)
+                if status and status.helpers:
+                    return  # a build is under way: its bars stay as they are
+                if status:
+                    status.rename(prompt)
+                else:
+                    status = Status(rcon, prompt, (0, 0, 0))
+                    status.start(place_marker=False)
+                status.agent("claude", THINKING)
+                status.save()
+        start_ticker()
+    except (RconError, OSError):
+        pass
+
+
 def cmd_status(rcon: Rcon, args) -> None:
     """Open, update and close the on-screen status of a request with many steps."""
     if args.step == "start":
-        if not args.text:
-            raise SystemExit('status start needs what was asked: status start "<the request>"')
-        player = resolve_player(rcon, args.player)
-        pos, _ = player_pose(rcon, player)
+        text = " ".join(args.text)
         with locked():
-            status = Status(rcon, " ".join(args.text),
-                            args.at or tuple(math.floor(v) for v in pos))
-            status.located = bool(args.at)  # else the first command moves it to its site
-            status.start(place_marker=bool(args.at))
+            status = Status.attach(rcon)  # the prompt hook may have opened it already
+            busy = status and status.helpers
+            if busy:  # another session's build is showing: join it, don't take it over
+                print(f"A build is already under way ({status.request}); its bars stay.")
+            elif status and text:
+                status.rename(text)
+            elif not status:
+                if not text:
+                    raise SystemExit('status start needs what was asked: '
+                                     'status start "<the request>"')
+                status = Status(rcon, text, (0, 0, 0))
+                status.start(place_marker=False)
+            if args.doing and not busy:
+                status.agent("claude", args.doing, args.eta)
+            if args.on or args.at or args.look or args.distance is not None:
+                _, _, origin, facing, _, where = placement(rcon, args)
+                # Over the spot, before anything is built: this is where it will be.
+                status.move((origin[0], min(origin[1] + SITE_LIFT, MAX_Y - 2), origin[2]))
+                print("Beacon is up {}. Build there with: --at {} {} {} --facing {}"
+                      .format(where, *origin, facing))
             status.save()
+        if "claude" in status.agents:
+            start_ticker()
+        return
+    if args.step == "end":  # the turn is over: close whatever is still open
+        with locked():
+            status = Status.attach(rcon)
+            if status and status.helpers:
+                return  # agents are still at work in the background: not over yet
+            Status.forget()
+        if status and (status.site or status.failed):
+            status.finish()
+        elif status:
+            status.dismiss()
         return
     with locked():
         status = Status.attach(rcon)
@@ -388,8 +489,18 @@ def cmd_status(rcon: Rcon, args) -> None:
             if not doing:
                 status.agent_done(name)
             else:
-                status.agent(name, " ".join(doing))
+                status.agent(name, " ".join(doing), args.eta)
             status.save()
+            start_ticker()
+        elif status.helpers and not args.force:
+            # Agents are still at work (perhaps another session's): only say it.
+            note = " ".join(args.text)
+            if note:
+                rcon.command("tellraw @a " + json.dumps({"text": "Claude: " + note,
+                             "color": "red" if args.step == "fail" else "green"}))
+            print("Not closed: still working: " + ", ".join(sorted(status.agents))
+                  + ". Remove each with `status agent <name>` first, or use --force.")
+            return
         else:
             Status.forget()
     if args.step in ("done", "fail"):  # the text, if any, is the line for chat
@@ -492,7 +603,7 @@ def cmd_again(rcon: Rcon, args) -> None:
     if not entry or not entry.get("spec"):
         raise SystemExit("Nothing to repeat: only builds made with `build` or `spec` can be. "
                          "Try: bridge list")
-    name, boxes = parse_spec(entry["spec"], entry["name"])
+    _, boxes = parse_spec(entry["spec"], entry["name"])
     place_boxes(rcon, args, entry["name"], boxes, entry["spec"])
 
 
@@ -538,7 +649,7 @@ def cmd_undo(rcon: Rcon, args) -> None:
     ledger.remove(entry["id"])
     print(f"Undid {entry['name']} (#{entry['id']}): put back {sent} boxes of blocks")
     if problems:
-        print(f"{len(problems)} distinct errors, e.g.: {sorted(problems)[0]}")
+        print(f"{len(problems)} distinct errors, e.g.: {min(problems)}")
         sys.exit(1)
 
 
@@ -571,7 +682,7 @@ def cmd_run(args) -> None:
         return
     with connect() as rcon:
         try:
-            pos, yaw = player_pose(rcon, resolve_player(rcon, args.player))
+            pos, _ = player_pose(rcon, resolve_player(rcon, args.player))
         except RconError:
             sent, problems = send(rcon, cmds, args.pace)  # nobody to show the beacon to
         else:
@@ -579,7 +690,7 @@ def cmd_run(args) -> None:
                                              pos, args.say, record={})
     print(f"Ran {sent} commands from {args.file}")
     if problems:
-        print(f"{len(problems)} distinct errors, e.g.: {sorted(problems)[0]}")
+        print(f"{len(problems)} distinct errors, e.g.: {min(problems)}")
         sys.exit(1)
 
 
@@ -599,6 +710,7 @@ def main() -> None:
     p = sub.add_parser("pose", help="show a player's position and facing")
     p.add_argument("player", nargs="?")
     sub.add_parser("builds", help="list available builds and their parameters")
+
     def where(p, distance: int = 5) -> None:
         """The arguments that say where a build goes (see `placement`)."""
         p.add_argument("--distance", type=int, default=distance, help="blocks ahead of the player")
@@ -622,7 +734,7 @@ def main() -> None:
     p.add_argument("params", nargs="*", help="key=value overrides")
     p.add_argument("--preview", action="store_true", help="only outline the footprint")
     where(p)
-    p = sub.add_parser("list", help="what has been built, newest last")
+    sub.add_parser("list", help="what has been built, newest last")
     p = sub.add_parser("undo", help="put back what a build replaced (default: the newest)")
     p.add_argument("name", nargs="?", help="a name or #id from `bridge list`")
     p.add_argument("--player")
@@ -641,14 +753,23 @@ def main() -> None:
     p.add_argument("--flush", action="store_true",
                    help="save the world first even if the bridge changed nothing")
     p = sub.add_parser("status", help="show what a request is doing (beacon and boss bars)")
-    p.add_argument("step", choices=["start", "agent", "at", "done", "fail"],
+    p.add_argument("step", choices=["start", "agent", "at", "done", "fail", "end"],
                    help='start "<request>" | agent <name> "<doing>" (no text removes it) '
                         '| at X Y Z (move the beacon) | done ["<the answer, for chat>"] '
                         '| fail ["<why>"]')
     p.add_argument("text", nargs="*")
     p.add_argument("--player")
-    p.add_argument("--at", nargs=3, type=int, metavar=("X", "Y", "Z"),
-                   help="start: where the beacon stands (default: where the build turns out to be)")
+    p.add_argument("--force", action="store_true",
+                   help="done/fail: close even though agents are still listed")
+    p.add_argument("--doing", help="start: what Claude itself is doing, on a bar of its own")
+    p.add_argument("--eta", type=float, metavar="MINUTES",
+                   help="start/agent: a guess at how long this step takes; the bar counts down")
+    p.add_argument("--distance", type=int, help="start: put the beacon this far ahead")
+    p.add_argument("--look", action="store_true", help="start: ... where the player looks")
+    p.add_argument("--on", metavar="NAME", help="start: ... at an earlier build")
+    p.add_argument("--at", nargs=3, type=int, metavar=("X", "Y", "Z"), help="start: ... here")
+    p.add_argument("--facing", choices=[name for name, _ in FACINGS])
+    sub.add_parser("heard", help="(prompt hook) show the request in the game at once")
     p = sub.add_parser("spec", help="build a box spec (lines or JSON) in front of a player")
     p.add_argument("file", help="a spec file, or - to read it from stdin")
     where(p)
@@ -683,6 +804,8 @@ def main() -> None:
         return
 
     load_env()
+    if args.action == "heard":
+        return cmd_heard()
     Status.detach = True  # don't hold the command while the result is shown
     if args.action == "run":
         try:

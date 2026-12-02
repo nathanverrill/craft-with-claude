@@ -4,7 +4,12 @@ import pytest
 
 from bridge.builds import BUILDS
 from bridge.geometry import (
-    Box, facing_from_yaw, fill_commands, footprint, origin_in_front, to_world,
+    Box,
+    facing_from_yaw,
+    fill_commands,
+    footprint,
+    origin_in_front,
+    to_world,
 )
 
 
