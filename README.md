@@ -1,5 +1,7 @@
 # Craft with Claude
 
+> **Disclaimer:** This is an independent open source project. It is not associated with, endorsed by or supported by Anthropic, Microsoft or Mojang. Claude is a trademark of Anthropic; Minecraft is a trademark of Mojang and Microsoft.
+
 Run Minecraft locally and build worlds with [Claude Code](https://claude.com/claude-code).
 
 Join the world in your Minecraft client, then tell Claude what you want in plain English: "build a stone castle on that hill", "put a glowing arch in front of me". Claude places the blocks while you watch. Java and Bedrock players (phones, tablets, consoles) can all join the same world.
