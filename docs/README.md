@@ -125,9 +125,6 @@ sequenceDiagram
     Claude->>Bridge: status start "Dragon statue" --look --doing "choosing a builder"
     Bridge->>MC: boss bar, beacon over the site
     Claude->>Bridge: survey
-    opt a rough part fits
-        Claude->>Bridge: run the rough build from app/generators/parts
-    end
     opt big builds only
         Claude->>D: purpose and site
         D-->>Claude: brief

@@ -1,17 +1,18 @@
 """Time placing the same build over RCON and over the live connection (mcpq).
 
-The build is the full pond from generators.parts.rough on a surveyed site,
-lifted into empty sky (y 200 and up) so nothing on the ground is touched,
-with water and things that need support swapped for glass (so nothing flows
-or drops). The area is force-loaded while the test runs. Each method places
-the build, is checked against a sample of cells, then clears it again.
+The build is a made-up but varied one, like a real landscape build: rolling
+ground in several soils, a painted floor, leaves and scattered plants, about
+16,000 blocks over 26 kinds, lifted into empty sky (y 200 and up) so nothing
+on the ground is touched. The area is force-loaded while the test runs. Each
+method places the build, is checked against a sample of cells, then clears it.
 
-    python3 scripts/bench_placement.py out/lilypond.json   (from app/)
+    python3 scripts/bench_placement.py   (from app/)
 
 Writes logs/bench-placement-<time>.json and prints a summary.
 """
 
 import json
+import math
 import random
 import sys
 import time
@@ -22,20 +23,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from bridge import live
 from bridge.__main__ import OK_REPLIES, connect, load_env
 from bridge.geometry import cell_commands
-from generators.parts import rough
 
 load_env()
-site = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else "out/lilypond.json").read_text())
-canvas, _ = rough.pond(site, full=True)
+rng = random.Random(7)
+KINDS = ["grass_block", "moss_block", "dirt", "coarse_dirt", "sand", "smooth_sandstone", "gravel", "stone",
+         "andesite", "light_blue_concrete", "white_concrete", "pink_wool", "purple_concrete", "cyan_concrete",
+         "green_terracotta", "lime_terracotta", "oak_leaves[persistent=true]", "birch_leaves[persistent=true]",
+         "dark_oak_log", "oak_planks", "glass", "light_blue_stained_glass", "white_wool", "yellow_wool",
+         "mossy_cobblestone", "calcite"]
 cells = {}
-lift = 200 - min(y for _, y, _ in canvas.cells())
-for (x, y, z), b in canvas.cells().items():
-    if b == "air":
-        continue  # the sky is air already
-    name = b.split("[")[0]
-    if name in live.FLUIDS or live._order(b) == 3:
-        b = "light_blue_stained_glass" if name in live.FLUIDS else "glass"
-    cells[x, y + lift, z] = b
+for x in range(-40, 40):
+    for z in range(13, 77):
+        h = 3 + round(2 * math.sin(x * .2) + 2 * math.cos(z * .17))
+        for y in range(h):
+            cells[x, 200 + y, z] = KINDS[(x // 3 + z // 2 + y * 5 + rng.randrange(3)) % len(KINDS)]
 xs, zs = [p[0] for p in cells], [p[2] for p in cells]
 build_cmds = cell_commands(cells)
 clear_cmds = cell_commands({p: "air" for p in cells})
