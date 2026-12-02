@@ -308,6 +308,11 @@ def send(rcon: Rcon, cmds: list[str], pace: float,
     """Run commands and return (how many were sent, distinct error replies).
     With `pace`, the build goes up layer by layer over that many seconds.
     With `status`, the beacon's boss bar follows along."""
+    head = live.plain_prefix(cmds)
+    if 0 < head < len(cmds) and live.Live.connect():  # plain part live, the rest by RCON
+        sent1, problems1 = send(rcon, cmds[:head], pace, status, label, **log)
+        sent2, problems2 = send(rcon, cmds[head:], 0, status, label, **log)
+        return sent1 + sent2, problems1 | problems2
     began = time.time()
     mark_changed()
     cells = live.cells_of(cmds) if cmds else None
@@ -437,10 +442,16 @@ def place_boxes(rcon: Rcon, args, name: str, boxes: list[Box], spec: str,
 
 def cmd_survey(rcon: Rcon, args) -> None:
     """Write out/<name>.json plus top and front views of the area ahead."""
-    player = resolve_player(rcon, args.player)
-    pos, yaw = player_pose(rcon, player)
-    facing, forward = facing_from_yaw(yaw)
-    origin = origin_in_front(pos, forward, args.distance)
+    if args.at:  # an exact spot, e.g. the --at that `status start` printed
+        player = f"{args.at[0]} {args.at[1]} {args.at[2]}"
+        facing = args.facing or "south"
+        forward = dict(FACINGS)[facing]
+        origin = tuple(args.at)
+    else:
+        player = resolve_player(rcon, args.player)
+        pos, yaw = player_pose(rcon, player)
+        facing, forward = facing_from_yaw(yaw)
+        origin = origin_in_front(pos, forward, args.distance)
     flush_if_changed(rcon, args.flush)  # the survey reads the save on disk
     world = World(os.environ.get("WORLD_REGION_DIR") or worlds.region_dir())
     site = survey(world, origin, forward, args.width, args.depth)
@@ -977,6 +988,9 @@ def main() -> None:
     p.add_argument("--depth", type=int, default=48)
     p.add_argument("--player")
     p.add_argument("--name", default="site", help="file name stem in out/")
+    p.add_argument("--at", nargs=3, type=int, metavar=("X", "Y", "Z"),
+                   help="survey from this exact spot instead of in front of the player")
+    p.add_argument("--facing", choices=[name for name, _ in FACINGS], help="with --at (default south)")
     p.add_argument("--flush", action="store_true",
                    help="save the world first even if the bridge changed nothing")
     p = sub.add_parser("status", help="show what a request is doing (beacon and boss bars)")
