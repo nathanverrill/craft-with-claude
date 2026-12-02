@@ -5,8 +5,8 @@ description: Deploy the local world to Apex MC Hosting (dry run first, then conf
 Every deploy is a numbered release: the world goes to Apex as its own folder, and the same number is tagged and released on GitHub.
 
 1. Work out the version: the next number after the highest `v<number>` tag (`git tag --list 'v*'`), starting at `v1`. The world folder on Apex is `world-v<number>`.
-2. Run `scripts/deploy.sh --dry-run --as world-v<number>` and summarize what would be uploaded or deleted.
-3. Say that the upload goes to a new folder, so the live world keeps running and the Apex server does not need to be stopped. Ask for explicit confirmation. Only after a clear yes, run `scripts/deploy.sh --as world-v<number>`.
+2. Run `app/scripts/deploy.sh --dry-run --as world-v<number>` and summarize what would be uploaded or deleted.
+3. Say that the upload goes to a new folder, so the live world keeps running and the Apex server does not need to be stopped. Ask for explicit confirmation. Only after a clear yes, run `app/scripts/deploy.sh --as world-v<number>`.
 4. If the upload succeeded, cut the release. If `git status` shows uncommitted changes, say so first: the tag marks the last commit, not the working tree.
    - `git tag -a v<number> -m "World release v<number>"` and `git push origin v<number>`.
    - `gh release create v<number> --title "v<number>" --notes "<notes>"`. The notes give the world folder name (`world-v<number>`), the date, the Minecraft version, and the builds in the world (`python3 -m bridge list`), each in a line.

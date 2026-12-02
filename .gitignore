@@ -8,6 +8,8 @@ venv/
 
 # Secrets and local config
 .env
+deploy.env
+JOIN.txt
 
 # Craft with Claude
 server/

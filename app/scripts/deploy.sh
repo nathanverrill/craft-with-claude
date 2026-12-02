@@ -14,17 +14,19 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# Read only the APEX_* lines of .env. Never `source` it: that would run it as shell.
-if [[ -f .env ]]; then
+# The Apex login is in deploy.env; .env has only the APEX_GAMERTAG label.
+# Read only the APEX_* lines. Never `source` a file: that would run it as shell.
+for file in deploy.env .env; do
+  [[ -f $file ]] || continue
   while IFS='=' read -r key value; do
     [[ $key == APEX_* ]] || continue
     value="${value%\"}"; value="${value#\"}"; value="${value%\'}"; value="${value#\'}"
-    # Like the bridge: a real environment variable beats .env.
+    # A real environment variable wins, then deploy.env, then .env.
     [[ -n ${!key:-} ]] || export "$key=$value"
-  done < .env
-fi
+  done < "$file"
+done
 
-: "${APEX_HOST:?set APEX_HOST in .env}" "${APEX_USER:?set APEX_USER in .env}" "${APEX_PASS:?set APEX_PASS in .env}"
+: "${APEX_HOST:?set APEX_HOST in app/deploy.env}" "${APEX_USER:?set APEX_USER in app/deploy.env}" "${APEX_PASS:?set APEX_PASS in app/deploy.env}"
 command -v lftp >/dev/null || { echo "lftp not found: brew install lftp" >&2; exit 1; }
 
 proto="${APEX_PROTO:-sftp}"
@@ -77,17 +79,19 @@ done
 
 # The password goes in through the environment, not the command line.
 export LFTP_PASSWORD="$APEX_PASS"
+# lftp prints each transfer with the login and host in it: leave those out.
 lftp --env-password -u "$APEX_USER" -p "$port" \
-  -e "$script quit" "$url_proto://$APEX_HOST"
+  -e "$script quit" "$url_proto://$APEX_HOST" 2>&1 |
+  sed -E -e 's#(s?ftp)://[^/ ]*#\1://apex#g' -e "s#file:$PWD/#file:app/#g"
 
 if [[ -n "$dry" ]]; then
   echo "Dry run only. Nothing was uploaded."
 else
-  echo "Deployed: ${remotes[*]}. Remote backup saved in $backup/"
+  echo "Deployed: ${remotes[*]}. Remote backup saved in app/$backup/"
   [[ -z $as ]] || echo "To load it, set the World field in the Apex panel to: $as"
 fi
 if [[ -n ${APEX_GAMERTAG:-} ]]; then
   echo "Production Xbox friend account: $APEX_GAMERTAG (console players add it as a friend to join)."
 else
-  echo "APEX_GAMERTAG is not set in .env: console players will not know which Xbox account to add."
+  echo "APEX_GAMERTAG is not set in app/.env: console players will not know which Xbox account to add."
 fi

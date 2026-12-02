@@ -3,6 +3,32 @@
 You build in a live Minecraft world (Paper 26.3, Java + Bedrock via Geyser) over RCON.
 Requests often arrive by voice from a phone, so act without asking unless something is destructive.
 
+## Layout
+
+The repo root holds only what a person reads: `README.md`, this file, `WORLD_CONFIG.md`, `docs/` and `plugins/`. Everything that runs is in `app/`: the bridge, the server and its world (`app/server/`), saved builds and generators (`app/builds/`), surveys and command files (`app/out/`), backups, scripts, tests and two settings files: `app/.env` (what you work with: the player name, the generated RCON password, the LAN address) and `app/deploy.env` (the Apex login, read only by the deploy script; never open it). Run commands from the repo root. `python3 -m bridge` and `python3 -m builds.<name>.<name>` work from there because `.claude/settings.json` puts `app/` on `PYTHONPATH`. A file you pass to the bridge is found from where you run the command, so write `app/out/<name>.txt`.
+
+## Setting up
+
+When the user asks what to do, how to start, or to set things up ("what do I need to do?", "set me up", "start the server"), do it for them and explain each step in a sentence. Don't hand them commands to type.
+
+1. Check Docker is running (`docker info`). If it is not installed or not running, say so and stop: that is the one thing they must do themselves.
+2. Run `python3 -m bridge setup`. It makes `app/.env` with a generated RCON password and this computer's LAN address for Bedrock players; every other setting has a default. It prints neither. Run it again whenever the server is started: it updates the address if the computer's has changed, and says so.
+3. Start the server: `docker compose --project-directory app up -d`. The first start downloads the server and takes a minute or two; watch `docker compose --project-directory app logs` until it says it is done.
+4. First time only: `docker compose --project-directory app restart`, which applies the Bedrock settings to Geyser's new config.
+5. Check the bridge: `python3 -m bridge cmd list`.
+6. Tell them how to join: Java on this computer adds the server `dev.craftwithclaude.com`; for Bedrock (phone, tablet, console) the address is in `app/JOIN.txt`, which they open themselves (offer to run `open app/JOIN.txt`, which shows it to them and not to you). Nobody has to say who they are: the first player to join alone becomes "me" (`MC_PLAYER` in `app/.env`). Suggest a first thing to say, such as "build a small stone tower in front of me".
+
+To stop: `docker compose --project-directory app down`. Starting the server accepts the Minecraft EULA; say so the first time.
+
+## What stays on this computer
+
+Passwords, logins and network addresses must not enter the conversation, because the conversation leaves this computer.
+
+- Never read, print, search or copy `app/.env`, `app/deploy.env`, `app/JOIN.txt` or anything under `app/server/` (the server's own files hold the password, the address and sign-in tokens). The settings deny reading them; do not work around that with shell commands such as `cat`, `grep`, `head` or `sed`.
+- Never run a command that prints those values: `docker compose config`, `docker inspect`, `env`, `printenv`, `ipconfig`, `ifconfig`.
+- The bridge and the scripts read these files themselves and print none of it. To change a setting, edit one line by name without displaying the file.
+- If a value does appear in output, say so plainly to the user. Do not repeat it.
+
 ## Tools (run from the repo root)
 
 - `python3 -m bridge cmd "<command>"` runs any server command. `@me` in it becomes the player who is asking (`cmd "tp @me 100 80 -40"`, `cmd "give @me elytra"`). Commands run from the server, not the player, so `~` is not the player's position: use real coordinates, or `execute at @me run ...`.
@@ -16,12 +42,12 @@ Requests often arrive by voice from a phone, so act without asking unless someth
 - `python3 -m bridge demo` builds a throwaway tower to watch the status beacon.
 - Every `build`, `spec` and `run` takes `--say "<what was asked>"`. It floats a beacon on an iron base over the middle of the build, a few blocks above its top, so the beam shows where the work is (it only uses empty cells), and a boss bar that names the request (never block counts): yellow working, green done, red failed, then it is removed.
 - **Feedback comes first.** A hook shows every prompt in the game the moment it arrives ("Claude: <the prompt>" with a second bar that keeps changing, "Gallivanting...", "Noodling...", so it never looks hung; once you say what you are doing, that bar shows it with moving dots) and another closes it when your turn ends, so never leave the player waiting in silence after that. For any build, your first command, before you design or write anything, is `python3 -m bridge status start "<the request in a few words>" --doing "<what you are about to do>"` with where it goes (`--look`, `--distance N`, `--on <name>` or `--at X Y Z`). It takes a moment, renames the bar, says what you are doing and floats the beacon over the spot. It prints the `--at X Y Z --facing F` to build with: use exactly that, since the player may move. Give every step that takes more than a few seconds an honest guess of its length with `--eta MINUTES` (on `status start --doing` and on `status agent`): the bar then counts down ("about 4 min left") and says so if it runs over. Rough guides: a look or design brief 1 to 2 minutes, a builder's pass 2 to 4, a whole designed build 8 to 15. Update the line as you go with `status agent claude "<now doing>"`; once blocks go in, the beacon moves over them and follows the build as it grows. With agents, `status agent <name> "<what it is doing>"` when you start each agent (`status agent <name>` removes its bar when it finishes), then `status done "<the answer in one sentence>"` (or `status fail "<why>"`), which also goes to chat in the game with a sound. Commands run in between join that request instead of showing their own.
-- `python3 -m bridge survey --distance N --width W --depth D --name <name>` reads the terrain ahead into `out/<name>.json`, with a top and a front picture.
-- `python3 -m bridge run out/<name>.txt [--dry-run]` runs a generated file of `fill`/`setblock` commands.
-- `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2` saves a box of the world as `builds/<name>.nbt` (a vanilla structure file, gitignored); `python3 -m bridge place <name> X Y Z` puts it back.
+- `python3 -m bridge survey --distance N --width W --depth D --name <name>` reads the terrain ahead into `app/out/<name>.json`, with a top and a front picture.
+- `python3 -m bridge run app/out/<name>.txt [--dry-run]` runs a generated file of `fill`/`setblock` commands.
+- `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2` saves a box of the world as `app/builds/<name>.nbt` (a vanilla structure file, gitignored); `python3 -m bridge place <name> X Y Z` puts it back.
 - `--pace SECONDS` on `build`, `spec` or `run` raises the build layer by layer over that long instead of at once. Use it only when the user wants to watch or record a build.
-- `scripts/backup.sh` archives the world to `backups/`.
-- `docker compose up -d` / `docker compose down` start and stop the server.
+- `app/scripts/backup.sh` archives the world to `app/backups/`.
+- `docker compose --project-directory app up -d` / `docker compose --project-directory app down` start and stop the server.
 
 ## Scope
 
@@ -31,7 +57,7 @@ Requests often arrive by voice from a phone, so act without asking unless someth
 
 ## Rules
 
-- "Me" is the first `MC_PLAYER` name (from `.env`) that is online, else the only player online. Bedrock names start with `.`.
+- "Me" is the first `MC_PLAYER` name (from `app/.env`) that is online, else the only player online. If `MC_PLAYER` is empty, the first player found online alone is written there. Bedrock names start with `.`.
 - For anything relative ("in front of me", "to my left"), `build` and `spec` read the pose themselves; call `pose` only when you need the numbers.
 - Anything that is not a build (teleport, time, weather, game mode, giving items, mobs, game rules) is one `cmd` call and a one-sentence reply: no pose, no status, no survey. "Take me to the castle" is `bridge go castle`; "take me there" is `pose`, then `tp @me` to the block it reports. If you are not sure of a command's syntax in 26.3, run it and read the server's reply.
 - "There", "on that hill", "on top of the house", "where I'm looking": use `--look`.
@@ -41,9 +67,9 @@ Requests often arrive by voice from a phone, so act without asking unless someth
 - Send a box spec yourself, with no agent, only for plain things where style does not matter (a platform, a wall, a marker, a box to stand in, a quick change to an existing build) or when the user asks for speed: `status start` (see "Feedback comes first"), then one `bridge spec -` with a heredoc and the `--at` it gave you. No pose call, no file, no survey. Keep the spec short (`hollow` for rooms, shapes for anything round or sloped, big boxes before small ones).
 - If no generator fits, either add one to `bridge/builds.py` (reusable, tested shapes) or send `fill`/`setblock` commands directly with `cmd`. Keep each `/fill` under 32768 blocks. For anything designed, see "Designed builds" below.
 - For builds wider than about 50 blocks, run with `--preview` first and confirm the spot.
-- Run `scripts/backup.sh` before destructive edits: large clears, terrain changes, anything over existing builds. `bridge undo` covers ordinary builds (up to 400,000 changed blocks, without chest contents), not these.
+- Run `app/scripts/backup.sh` before destructive edits: large clears, terrain changes, anything over existing builds. `bridge undo` covers ordinary builds (up to 400,000 changed blocks, without chest contents), not these.
 - Never deploy unless explicitly asked. Deploys go through `/deploy`: each one uploads the world to Apex as a new folder (`world-v1`, `world-v2`, ...) and cuts a GitHub release with the same number. Never attach world files to a release.
-- "Who do I friend on Xbox?": this dev server is `DEV_GAMERTAG` in `.env`, production (Apex) is `APEX_GAMERTAG`. Say which server each is for.
+- "Who do I friend on Xbox?": this dev server is `DEV_GAMERTAG` in `app/.env`, production (Apex) is `APEX_GAMERTAG`. Say which server each is for.
 - Reply in one short sentence, e.g. "Built a 120-block Eiffel Tower 20 blocks north of you."
 
 ## Designed builds
@@ -94,11 +120,11 @@ The order, without stopping to ask unless a rule in `WORLD_CONFIG.md` says to:
 1. `status start` with where it goes, then survey the spot (`bridge survey`) and look at both pictures.
 2. Briefs, in parallel: the architect and/or the look designer each get the purpose and a plain description of the site (slope, water, trees, size in metres; a block is a metre). Skip a brief nobody asked for.
 3. Back up now if `WORLD_CONFIG.md` calls for it, so builders can place blocks as they go.
-4. Build in passes, so the build grows in the world while the agents work instead of landing at the end. The builder agent gets the briefs and the site file, and writes `builds/<name>/<name>.py` (gitignored, not part of the repo) like `generators/example.py`, one pass at a time: the overall shape first (ground or massing), then roofs or water, then openings and detail, then planting and interiors (`zonex` has its own passes: layout, frame, fill, edges, gradient, ornament, weathering). After each pass it dry-runs and runs the command file itself (`bridge run`; running its whole file again takes moments and is fine until another builder has built on the same ground, after which it runs only the new pass) and says what it is on with `bridge status agent <name> "<pass>"`. Tell it so in its prompt. For a building with a designed background, a land builder (`scar` or `synn0`) shapes the land first and a building builder builds on it, each with its own generator and its own survey; the second can start as soon as the first's first pass has fixed the ground levels.
+4. Build in passes, so the build grows in the world while the agents work instead of landing at the end. The builder agent gets the briefs and the site file, and writes `app/builds/<name>/<name>.py` (gitignored, not part of the repo) like `app/generators/example.py`, one pass at a time: the overall shape first (ground or massing), then roofs or water, then openings and detail, then planting and interiors (`zonex` has its own passes: layout, frame, fill, edges, gradient, ornament, weathering). After each pass it dry-runs and runs the command file itself (`bridge run`; running its whole file again takes moments and is fine until another builder has built on the same ground, after which it runs only the new pass) and says what it is on with `bridge status agent <name> "<pass>"`. Tell it so in its prompt. For a building with a designed background, a land builder (`scar` or `synn0`) shapes the land first and a building builder builds on it, each with its own generator and its own survey; the second can start as soon as the first's first pass has fixed the ground levels.
 5. Survey again under a new name and look. Fix what is plainly wrong; a designer review is optional.
 6. `world-check`, then save the finished build with `bridge export` (see `WORLD_CONFIG.md`) and report in one sentence.
 
 ## Development
 
-- Tests: `python3 -m pytest` (pure Python, no server needed; needs `pip install pytest`).
+- Tests: `cd app && python3 -m pytest` (pure Python, no server needed; needs `pip install pytest`).
 - The bridge is standard library only. Don't add dependencies without a reason.

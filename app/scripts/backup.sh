@@ -13,4 +13,4 @@ python3 -m bridge cmd "save-all flush" >/dev/null
 mkdir -p backups
 out="backups/world-$(date +%Y%m%d-%H%M%S).tar.gz"
 tar -czf "$out" -C server "${worlds[@]}"
-echo "Backed up to $out"
+echo "Backed up to app/$out"

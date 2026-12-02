@@ -1,6 +1,8 @@
 # Craft with Claude
 
-> **Disclaimer:** This is an independent open source project built for educational purposes. It is not associated with, endorsed by or supported by Anthropic, Microsoft or Mojang. Claude is a trademark of Anthropic; Minecraft is a trademark of Mojang and Microsoft.
+> Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
+
+*An as-is proof of concept, built for learning. See [the fine print](#the-fine-print) below.*
 
 This POC was created with [Claude Code](https://claude.com/claude-code) to build in single and multiplayer Minecraft with... Claude Code.
 
@@ -14,16 +16,17 @@ Runs locally in Docker (included in this repo), and deploy to Apex if you would 
 
 Intended to run locally for security purposes. Then the "vanilla" world is deployed to Apex / similar host which Claude Code does not have access to by default.
 
-## Startup
+## Start
 
-You have Claude Code and Minecraft locally, grab your local IP
+You need three things: [Claude Code](https://claude.com/claude-code), [Docker](https://www.docker.com/products/docker-desktop/) running, and Minecraft (Java or Bedrock).
 
-```sh
-cp .env.example .env        # set RCON_PASSWORD (any long random string) and BEDROCK_ADDRESS (your LAN IP)
-docker compose up -d        # Paper 26.3 + Geyser + Floodgate; the first start takes a minute or two
-python3 -m bridge cmd list  # check the bridge can talk to the server
-docker compose restart      # first time only: applies the Bedrock settings to Geyser's new config
-```
+Open Claude Code in this folder and say:
+
+> What do I need to do?
+
+Claude checks your computer, sets up and starts the Minecraft server, and tells you how to join. There is nothing to configure by hand. After that, you talk and it builds. To do it by voice from your phone, run `/remote-control` in Claude Code and connect from the Claude app.
+
+Starting the server accepts the [Minecraft EULA](https://aka.ms/MinecraftEULA). This has only been tested on a Mac (Apple silicon, Docker Desktop). To set it up by hand, see [docs/reference.md](docs/reference.md).
 
 Now you can:
 
@@ -38,7 +41,7 @@ The designer and builder agents are studies of real people's published work. Eac
 - **Geometry and measurement.** One block is one metre. Have students plan a build with coordinates, dimensions and volumes, then check their numbers against the result.
 - **How AI agents work.** The agents and skills are short text files in `.claude/agents/` and `.claude/skills/`. Students can read one, change a rule, and see the build change. `docs/README.md` explains how they fit together.
 - **Research and sourcing.** Add a new agent for an architect, artist or builder: gather sources, record what the person said or showed, and mark what is inferred. `docs/README.md` has the method.
-- **Programming.** The bridge is plain Python with no dependencies and 100 tests. Students can add a new shape to `bridge/builds.py` and test it without a server.
+- **Programming.** The bridge is plain Python with no dependencies and 100 tests. Students can add a new shape to `app/bridge/builds.py` and test it without a server.
 - **Group projects.** Several students can join one world from Java, console or phone and build a shared site, each directing a different part.
 
 For classroom use, check your school's policies on AI tools and on student accounts first: players need their own Minecraft accounts, and whoever runs Claude Code needs a Claude account.
@@ -78,55 +81,31 @@ sequenceDiagram
     Claude-->>You: "Built a glowstone arch 10 blocks south of you."
 ```
 
-## Getting started
-
-What this assumes:
-
-- You have [Claude Code](https://claude.com/claude-code) installed and signed in. It is what does the building.
-- You have [Docker](https://www.docker.com/products/docker-desktop/) installed and running. The Minecraft server runs inside it.
-- You have Python 3.10 or newer.
-- You own Minecraft (Java or Bedrock) to join the world.
-
-- Optionally to deploy to Apex you'll specify the username, password and ftps address in .env.
-
-**This has only been tested on a Mac** (Apple silicon, Docker Desktop). It should work on Linux and Windows, but nobody has tried.
-
-```sh
-cp .env.example .env        # set RCON_PASSWORD (any long random string) and BEDROCK_ADDRESS (your LAN IP)
-docker compose up -d        # Paper 26.3 + Geyser + Floodgate; the first start takes a minute or two
-python3 -m bridge cmd list  # check the bridge can talk to the server
-docker compose restart      # first time only: applies the Bedrock settings to Geyser's new config
-```
-
-Starting the server accepts the [Minecraft EULA](https://aka.ms/MinecraftEULA).
-
-Then open Claude Code in this folder and ask for something. To do it by voice from your phone, run `/remote-control` in Claude Code and connect from the Claude app.
-
 ## Connecting
 
 | Player                              | How to join                                                            |
 | ----------------------------------- | ---------------------------------------------------------------------- |
-| Java Edition 26.3                   | Add server `localhost` (add `:JAVA_PORT` if you changed it from 25565) |
-| Bedrock on phone, tablet or Windows | Add server with your computer's LAN IP, port `19132`                   |
+| Java Edition 26.3                   | Add server `dev.craftwithclaude.com` (it points to your own computer)   |
+| Bedrock on phone, tablet or Windows | Add server with the address in `app/JOIN.txt`, port `19132`            |
 | Xbox and other consoles             | Through a friend account, see below                                    |
 
 Bedrock players appear with a `.` in front of their name.
 
 **iPhone/iPad:** if joining fails with error code "Terracotta", turn on **Settings → Privacy & Security → Local Network → Minecraft**.
 
-**If your computer's LAN IP changes**, update `BEDROCK_ADDRESS` in `.env` and run `docker compose up -d` again. Reserving the IP in your router avoids this.
+**If your computer's address changes**, ask Claude to restart the server: it finds the new address and updates `app/JOIN.txt`. Reserving the address in your router avoids this.
 
 ### Consoles (optional)
 
 Consoles can't type in a server address. [MCXboxBroadcast](https://github.com/MCXboxBroadcast/Broadcaster) works around this: a spare Microsoft account shows the server as a joinable game to its Xbox friends.
 
 1. Create a spare Microsoft account (adult birth date) and give it an Xbox profile at xbox.com.
-2. Download `MCXboxBroadcastExtension.jar` (release 165 is the one tested) from the project's releases into `server/plugins/Geyser-Spigot/extensions/`, then `docker compose restart`.
-3. Run `docker compose logs mc | grep -i "sign in"`, open the link it shows, enter the code and sign in **as the spare account**.
-4. In `server/plugins/Geyser-Spigot/extensions/mcxboxbroadcast/config.yml` set `remote-address` to your LAN IP and `remote-port` to `19132`, then restart again.
+2. Download `MCXboxBroadcastExtension.jar` (release 165 is the one tested) from the project's releases into `app/server/plugins/Geyser-Spigot/extensions/`, then ask Claude to restart the server.
+3. Ask Claude for the sign-in link from the server log, open the link it shows, enter the code and sign in **as the spare account**.
+4. In `app/server/plugins/Geyser-Spigot/extensions/mcxboxbroadcast/config.yml` set `remote-address` to your LAN IP and `remote-port` to `19132`, then restart again.
 5. On the console, add the spare account as a friend and join its game from the Friends tab.
 
-The friend account is whichever one signs in with the code; nothing about it is stored in this repo. Production needs its own spare account, signed in once on the production server in the same way: one account can only show one server. Put the two names in `.env` as `DEV_GAMERTAG` and `APEX_GAMERTAG` so Claude and the deploy script can tell players which to add. To switch accounts, delete `server/plugins/Geyser-Spigot/extensions/mcxboxbroadcast/cache.json` and restart to get a new code.
+The friend account is whichever one signs in with the code; nothing about it is stored in this repo. Production needs its own spare account, signed in once on the production server in the same way: one account can only show one server. Put the two names in `app/.env` as `DEV_GAMERTAG` and `APEX_GAMERTAG` so Claude and the deploy script can tell players which to add. To switch accounts, delete `app/server/plugins/Geyser-Spigot/extensions/mcxboxbroadcast/cache.json` and restart to get a new code.
 
 ## Watching a build
 
@@ -168,9 +147,9 @@ When a request ends, the game also plays a short chime and prints one green line
 | "Another one, over there"         | The same build again, where you are looking                                     |
 | "Undo that"                       | The last build is removed and what was there before comes back                  |
 
-Every build is remembered by name with what it replaced (`python3 -m bridge list`), up to the last 30. Undo puts back blocks but not chest contents, and very large builds (over 400,000 changed blocks) have none: use `scripts/backup.sh` before those.
+Every build is remembered by name with what it replaced (ask "what have you built?"), up to the last 30. Undo puts back blocks but not chest contents, and very large builds (over 400,000 changed blocks) have none: use `app/scripts/backup.sh` before those.
 
-To see it without building anything real, run `python3 -m bridge demo`: it raises a small throwaway tower over 12 seconds. To slow a real build down so it rises layer by layer (for watching or recording), ask for it, or add `--pace SECONDS`.
+To see it without building anything real, ask for "the demo": it raises a small throwaway tower over 12 seconds. To slow a real build down so it rises layer by layer (for watching or recording), ask for it, or add `--pace SECONDS`.
 
 ## Designed builds
 
@@ -189,7 +168,7 @@ You don't have to name anyone: for any build that is more than a plain shape, Cl
 | Painters (2)                   | `monet`, `banksy`                                                                                                  | Write the look brief for a mural, facade, garden or scene in a painter's manner.                                                              |
 | `world-check`                  |                                                                                                                    | Holds every build to this world's rules in `WORLD_CONFIG.md`.                                                                                 |
 
-Agents use whichever model is selected in Claude Code; the simple, fast jobs (`world-check`, short briefs and small box specs) run on Haiku. The architect and the look designer know nothing about Minecraft; the builders know nothing about this world; `world-check` knows only the world. For small things, like a single vehicle, a builder writes a short box spec (`python3 -m bridge spec file.json --at X Y Z`). For a whole building or landscape, builders write each build as a small seeded Python generator in `builds/<name>/`. `builds/` is gitignored: the repo holds the tools, not the builds. A finished build is saved with `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2` as a vanilla structure file, `builds/<name>.nbt`, and `python3 -m bridge place <name> X Y Z` puts it back. No plugin or mod is needed, and it leaves ordinary blocks.
+Agents use whichever model is selected in Claude Code; the simple, fast jobs (`world-check`, short briefs and small box specs) run on Haiku. The architect and the look designer know nothing about Minecraft; the builders know nothing about this world; `world-check` knows only the world. For small things, like a single vehicle, a builder writes a short box spec (`python3 -m bridge spec file.json --at X Y Z`). For a whole building or landscape, builders write each build as a small seeded Python generator in `app/builds/<name>/`. `app/builds/` is gitignored: the repo holds the tools, not the builds. A finished build is saved with `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2` as a vanilla structure file, `app/builds/<name>.nbt`, and `python3 -m bridge place <name> X Y Z` puts it back. No plugin or mod is needed, and it leaves ordinary blocks.
 
 ### More agents, as plugins
 
@@ -212,7 +191,40 @@ Inside the repo you can use `/plugin marketplace add ./` to install from your ow
 
 These agents are studies of published work, methods and facts. They are not affiliated with or endorsed by the people, teams or organizations they are named after. The Formula 1 agents carry 2026 season facts, which change.
 
-## Dev and production
+## What is in this folder
+
+| | |
+| --- | --- |
+| `README.md` | This page |
+| `CLAUDE.md` | What Claude reads: how to set up, build and report |
+| `WORLD_CONFIG.md` | The rules of your world, applied to every designed build |
+| `.claude/` | The agents and their skills |
+| `plugins/` | More agents you can add |
+| `docs/` | How the agents work, the research behind each one, and the [command reference](docs/reference.md) |
+| `app/` | Everything that runs: the server and your world, the bridge, your builds, backups |
+
+You never need to open `app/`. Claude works in it for you.
+
+## Security
+
+- **Passwords and addresses stay on your computer.** Setup generates the server password and finds your network address without showing either to Claude, so they never enter the conversation. How to join is written to `app/JOIN.txt` for you to open. Claude Code is denied from reading `app/.env`, `app/deploy.env`, `app/JOIN.txt` and the server's files, and the deploy script leaves the Apex login out of what it prints.
+- **No secrets in the repo.** The generated server password lives in `app/.env` and the Apex login in `app/deploy.env`; world data, plugin keys and sign-in tokens live in `app/server/`. All are gitignored.
+- **RCON is the admin door, and it only opens on your own computer.** It is bound to `127.0.0.1` and protected by `RCON_PASSWORD`. Never forward that port.
+- **The game ports are open to your local network only.** Nothing is reachable from the internet unless you forward ports on your router. Don't, unless you mean to host publicly.
+- **Accounts are checked.** Java players are verified by Mojang and Bedrock players by Xbox Live.
+- **No third-party Python packages.**
+- **The bridge checks what it puts into a server command.** Positions must be whole numbers, blocks must be block ids and player names must be plain names. Text for the boss bars and chat is sent as a JSON string. A generated build file may contain only plain `fill` and `setblock` commands. The exception is `bridge cmd`, which runs any server command it is given with operator rights.
+- **Two commands run without a permission prompt:** `python3 -m bridge` and `python3 -m builds` (the generators Claude writes in `app/builds/`). Generators are ordinary Python and run with your user's rights. Remove the second line from `.claude/settings.json` to be asked each time.
+- **The status hooks stay local.** They pass the text of each prompt to the bridge, which shows it on a boss bar in your own server.
+- **Deploys are encrypted only.** `app/scripts/deploy.sh` accepts `APEX_PROTO=sftp` or `ftps` and refuses plain `ftp`. It reads only the `APEX_*` lines of `app/deploy.env` and never runs the file as shell.
+- **Deploys are never automatic.** Claude Code must ask before running the deploy script.
+- **Downloads are pinned.** The server image, the Paper build and the Geyser/Floodgate plugins are fixed to exact versions in `app/docker-compose.yml`, so a start never pulls in something new on its own. Update them deliberately, together.
+
+## Deploying to Apex (optional)
+
+Everything above runs on your own computer. Deploying is only for putting a finished world on a hosted server for others to join.
+
+What it needs: `lftp` (`brew install lftp`), an Apex plan that offers SFTP or FTPS, and the Apex login in `app/deploy.env` (copy `app/deploy.env.example` and fill it in from the "FTP File Access" page of the Apex panel). It is the only thing you bring from somewhere else, and only the deploy script reads it.
 
 ```mermaid
 flowchart LR
@@ -223,69 +235,16 @@ flowchart LR
     apex --> players["Java and Bedrock players"]
 ```
 
-Only world files are deployed, so anything you build with ends up as ordinary blocks. `/deploy` in Claude Code shows what would change and asks before uploading; the script also downloads a backup of the remote world first, and ends by naming the Xbox account console players add to join production (`APEX_GAMERTAG` in `.env`). The broadcast sign-in is not deployed, so dev and production keep their own accounts.
+Only world files are deployed, so anything you build with ends up as ordinary blocks. `/deploy` in Claude Code shows what would change and asks before uploading; the script also downloads a backup of the remote world first, and ends by naming the Xbox account console players add to join production (`APEX_GAMERTAG` in `app/.env`). The broadcast sign-in is not deployed, so dev and production keep their own accounts.
 
 Each deploy is a numbered release. The world is uploaded to Apex as its own folder (`world-v1`, `world-v2`, ...), so the live world keeps running, and the same number is tagged and released on GitHub with a list of what the world holds. To make a release live, put its folder name in the World field of the Apex panel and restart; to roll back, put the previous name there. World files are never attached to a GitHub release.
 
-## Commands
-
 ```sh
-python3 -m bridge builds                              # list parametric builds
-python3 -m bridge build eiffel height=120 --distance 20
-python3 -m bridge pose                                # where am I, and what am I looking at?
-python3 -m bridge cmd "time set day"                  # any server command; @me is you
-python3 -m bridge go castle                           # teleport to something you built
-python3 -m bridge spec house.json --distance 10       # build a list of boxes, with a status beacon
-python3 -m bridge spec - --distance 10 <<< "0 0 0 4 3 4 oak_planks hollow"  # the same from stdin, one box per line
-python3 -m bridge spec - --look <<< "cyl 0 0 0 4 12 stone_bricks hollow"   # a round tower where you are looking
-python3 -m bridge list                                # what has been built, newest last
-python3 -m bridge undo                                # put back what the last build replaced
-python3 -m bridge again tower --look                  # build it once more somewhere else
-python3 -m bridge spec - --on tower <<< "dome 0 12 0 4 glass hollow"       # add to an earlier build
-python3 -m bridge demo                                # watch the status beacon and boss bar work
-python3 -m bridge spec car.json --at 90 80 60 --facing north  # same, at an exact spot
-python3 -m bridge status start "Build a castle"       # bar naming the request (beacon goes to the build's site); then:
-python3 -m bridge status agent scar "shaping the land"  # one bar per agent; `status done` ends it
-python3 -m bridge survey --distance 10 --name site    # read the terrain ahead into out/
-python3 -m bridge run out/build.txt                   # run a generated build
-python3 -m bridge run out/build.txt --pace 60         # same, rising layer by layer over a minute
-python3 -m bridge export house 0 60 0 30 90 30        # save a box as builds/house.nbt
-python3 -m bridge place house 100 64 100              # place it again
-scripts/backup.sh                                     # archive the world to backups/
-scripts/deploy.sh --dry-run                           # preview an Apex deploy
-scripts/deploy.sh --as runway-v1                      # upload as a separate world; load it from the Apex panel's World field
-docker compose down                                   # stop the server
-python3 -m pytest                                     # run the tests (needs: pip install pytest)
+app/scripts/deploy.sh --dry-run --as world-v1   # list what would be uploaded, upload nothing
+app/scripts/deploy.sh --as world-v1             # upload as its own world folder
 ```
 
-## Layout
-
-About 2,300 lines of Python and shell in `bridge/` and `scripts/`, standard library only.
-
-- `docker-compose.yml`: the server. Its data lives in `server/` (gitignored).
-- `patches/geyser.json`: the Geyser settings Bedrock needs when running in Docker.
-- `bridge/`: RCON client, geometry, parametric builds, the terrain survey (it reads the world's region files), the build status beacon and bars, the list of builds with undo, and structure export/place.
-- `tests/`: pure-Python tests, no server needed.
-- `generators/`: `example.py`, the template for a build's generator.
-- `builds/`: your own builds, generators and saved `.nbt` files (gitignored).
-- `WORLD_CONFIG.md`: this world's rules, applied to every designed build.
-- `scripts/`: world backup and Apex deploy.
-- `CLAUDE.md`, `.claude/`: instructions, permissions, the two status hooks, the `/deploy` command, and the designer and builder agents with their skills.
-- `docs/`: how the agents and skills work ([docs/README.md](docs/README.md)) and the research behind each agent.
-
-## Security
-
-- **No secrets in the repo.** Passwords and host details live in `.env`; world data, plugin keys and sign-in tokens live in `server/`. Both are gitignored.
-- **RCON is the admin door, and it only opens on your own computer.** It is bound to `127.0.0.1` and protected by `RCON_PASSWORD`. Never forward that port.
-- **The game ports are open to your local network only.** Nothing is reachable from the internet unless you forward ports on your router. Don't, unless you mean to host publicly.
-- **Accounts are checked.** Java players are verified by Mojang and Bedrock players by Xbox Live.
-- **No third-party Python packages.**
-- **The bridge checks what it puts into a server command.** Positions must be whole numbers, blocks must be block ids and player names must be plain names. Text for the boss bars and chat is sent as a JSON string. A generated build file may contain only plain `fill` and `setblock` commands. The exception is `bridge cmd`, which runs any server command it is given with operator rights.
-- **Two commands run without a permission prompt:** `python3 -m bridge` and `python3 -m builds` (the generators Claude writes in `builds/`). Generators are ordinary Python and run with your user's rights. Remove the second line from `.claude/settings.json` to be asked each time.
-- **The status hooks stay local.** They pass the text of each prompt to the bridge, which shows it on a boss bar in your own server.
-- **Deploys are encrypted only.** `scripts/deploy.sh` accepts `APEX_PROTO=sftp` or `ftps` and refuses plain `ftp`. It reads only the `APEX_*` lines of `.env` and never runs the file as shell.
-- **Deploys are never automatic.** Claude Code must ask before running the deploy script.
-- **Downloads are pinned.** The server image, the Paper build and the Geyser/Floodgate plugins are fixed to exact versions in `docker-compose.yml`, so a start never pulls in something new on its own. Update them deliberately, together.
+`/deploy` in Claude Code runs these for you, picks the next version number and cuts the GitHub release.
 
 ## Sources and citations
 
@@ -354,6 +313,13 @@ Every agent is written from publicly available material: videos, interviews, ess
 | `williams`     | Williams (Formula 1 team)                                | [docs/designers/williams.md](docs/designers/williams.md)         | 25 linked sources |
 
 If you are a person or organization named here and want something corrected or removed, open an issue.
+
+## The fine print
+
+- **Independent project.** This is an independent open source project built for educational purposes. It is not associated with, endorsed by or supported by Anthropic, Microsoft or Mojang. Claude is a trademark of Anthropic; Minecraft is a trademark of Mojang and Microsoft.
+- **Provided as is.** This is a proof of concept. There is no warranty and no support.
+- **Your responsibility.** You are responsible for how you use Claude Code, Minecraft and your own computer, including what Claude Code is allowed to run, your accounts, your network and anything you deploy.
+- **No liability.** Neither the author nor the code in this repository is accountable in any way for what happens when you use it. The [license](LICENSE) has the full terms.
 
 ## License
 

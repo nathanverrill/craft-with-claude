@@ -5,8 +5,8 @@ the surveyed area, with a gap in the middle to walk through.
 Keeps clear of: water, and anything above the wall.
 Needs: a survey (python3 -m bridge survey --name example).
 
-    python3 -m generators.example out/example.json > out/example.txt
-    python3 -m bridge run out/example.txt
+    python3 -m generators.example app/out/example.json > app/out/example.txt
+    python3 -m bridge run app/out/example.txt
 
 Copy this file to start a new build. Keep the shape: read the site,
 fill a {(x, y, z): block} dict in world coordinates, print commands.
