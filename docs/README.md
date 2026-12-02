@@ -164,18 +164,14 @@ It writes back the blocks the cube should hold, as a grid:
 
 ```json
 {"name": "Stone hut", "size": [5, 4, 5],
- "layers": [["CoCoCoCoCo", "CoOpOpOpCo", "CoOpOpOpCo", "CoOpOpOpCo", "CoCoCoCoCo"],
-            ["CoCoCoCoCo", "Co......Co", "Co......Co", "Co......Co", "CoCo..CoCo"]]}
+ "palette": {".": "air", "#": "cobblestone", "o": "oak_planks"},
+ "layers": [["#####", "#ooo#", "#ooo#", "#ooo#", "#####"],
+            ["#####", "#...#", "#...#", "#...#", "##.##"]]}
 ```
 
-Every block is a two-character code from one central list,
-`app/bridge/blocks.json`, the same in every file: `Co` cobblestone, `Op` oak
-planks, `..` air, `~~` water. It is made from the server's own list of
-blocks (2,323 codes for 26.3, including the stair, slab and log settings that
-change a block's shape) and a code never changes. Each builder's palette
-skill lists the codes its style uses. Layers go from the bottom up, rows
-from the player's side away, and each row from the player's left to their
-right. Two spaces leave a cell as it is, so a grid holds only what changes. A structure `.nbt` file works too.
+Layers go from the bottom up, rows from the player's side away, and each
+row from the player's left to their right. A space leaves a cell as it is,
+so a grid holds only what changes. A structure `.nbt` file works too.
 `python3 -m bridge put <file> --at X Y Z --facing F` places it, rising layer
 by layer, and records it for `bridge undo`. Nothing checks the design: what
 the grid says is what is built.
