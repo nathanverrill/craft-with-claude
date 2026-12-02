@@ -73,3 +73,28 @@ an orange to pink. A build uses six to ten blocks from a family at most.
   dividing evenly, so one band can hug the base.
 - One palette dict per part (`walls`, `frame`, `roof`, `overhang`,
   `trim`) and assert no two adjacent parts share a block.
+
+## Grian's palette as block codes
+
+Codes are the central ones in `app/bridge/blocks.json` (two characters,
+the same in every grid; `python3 -m bridge blocks <words>` finds any other
+block). Groups come from his videos above; the gray family is ordered
+from vanilla's own shades, not read off his cheat sheet, which is only
+shown on screen.
+
+| Use | Blocks, dark to light where it matters |
+| --- | --- |
+| Stone house gradient (his worked example, bottom to top) | `Mb` moss block, `cT` green concrete powder, `TD` mossy cobblestone, `St` stone, `Gh` glow lichen on top |
+| Rustic: oak, spruce, cobblestone, logs on every corner and floor line | `Co` cobblestone, `Op` oak planks, `Sp` spruce planks, `Ol` oak log (`AA` along x, `AB` along z), `Sl` spruce log (`AC` x, `AD` z), `YZ` stripped spruce log |
+| Texture mixes: similar colours mixed in | `Sa` sand into `Sn` sandstone, `An` andesite or `Gr` gravel into `St` stone |
+| Grays, the biggest family | `Bc` black concrete, `X4` polished blackstone, `De` deepslate, `SD` cobbled deepslate, `HY` gray concrete, `Sb` stone bricks, `An` andesite, `St` stone, `Xj` light gray concrete, `QV` polished diorite, `Wc` white concrete |
+| Modern: white structure, wood support, one colour splash | `Wc` white concrete, `Sq` smooth quartz, `Op` oak planks, `Sp` spruce planks, `Gp` glass pane |
+| Mock Tudor: dark frame over light infill | `Dl` dark oak log (`AG` x, `AH` z), `Do` dark oak planks, `Ww` white wool |
+| Desert: horizontal detail | `Sn` sandstone, `Qw` smooth sandstone, `HN` cut sandstone, `Sa` sand, `K9` sandstone slab, `Ql` sandstone stairs |
+| Windows and detail | `Gp` glass pane, `Ir` iron bars, `O2` cobblestone wall, `N9` spruce trapdoor, `Oo` oak trapdoor, `Ky` oak fence gate, `Fz` spruce fence, `Oa` oak slab (`AO` top half), `Uo` cobblestone stairs, `Ho` hopper as a beam, `Er` end rod, `Fe` fern |
+| Spruce stairs by facing (world directions) | `JE` north, `JF` east, `JG` south, `JH` west; upside down: `JI` north, `JJ` east, `JK` south, `JL` west |
+
+A build uses six to ten blocks from a row at most. Facings are world
+directions (north, east, south, west), not the grid's left and right.
+Blocks whose facing has no code (trapdoors, fence gates, doors) can be
+written with their settings in the grid's own `"extra"`.

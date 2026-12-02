@@ -941,7 +941,8 @@ def cmd_cube(rcon: Rcon, args) -> None:
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(grid, indent=1))
     print(f"Wrote {shown(out)}: {args.size[0]}x{args.size[1]}x{args.size[2]} from {at[0]} {at[1]} {at[2]} "
-          f"facing {args.facing}, {len(grid['palette'])} kinds of block")
+          f"facing {args.facing}, {len(set(cells.values()))} kinds of block"
+          + (f", {len(grid['extra'])} without a central code" if grid.get("extra") else ""))
 
 
 def cmd_put(rcon: Rcon, args) -> None:
@@ -1163,6 +1164,8 @@ def main() -> None:
     p.add_argument("--name", help="the build's name (default: the file's name)")
     p.add_argument("--preview-only", action="store_true", help="write the preview, build nothing")
     where(p, distance=20)
+    p = sub.add_parser("blocks", help="find block codes: bridge blocks oak stairs south")
+    p.add_argument("words", nargs="*", help="words in the block's name (none: every code)")
     p = sub.add_parser("cube", help="write what a cube holds now as a grid, to edit and put back")
     p.add_argument("--at", nargs=3, type=int, required=True, metavar=("X", "Y", "Z"),
                    help="the cube's near edge, middle, bottom")
@@ -1234,6 +1237,12 @@ def main() -> None:
         return
     if args.action == "report":
         return cmd_report(args)
+    if args.action == "blocks":
+        from . import cube
+        for code, block in cube.codes().items():
+            if all(w.lower() in block for w in args.words):
+                print(f"{code}  {block}")
+        return
     if args.action == "heard":
         return cmd_heard()
     Status.detach = True  # don't hold the command while the result is shown

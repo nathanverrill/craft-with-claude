@@ -16,22 +16,25 @@ names and the exact commands.
 
 ```json
 {"name": "Stone hut", "size": [5, 4, 5],
- "palette": {".": "air", "#": "cobblestone", "o": "oak_planks", "^": "oak_stairs[facing=south]"},
- "layers": [["#####", "#ooo#", "#ooo#", "#ooo#", "#####"],
-            ["#####", "#...#", "#...#", "#...#", "##.##"]]}
+ "layers": [["CoCoCoCoCo", "CoOpOpOpCo", "CoOpOpOpCo", "CoOpOpOpCo", "CoCoCoCoCo"],
+            ["CoCoCoCoCo", "Co......Co", "Co......Co", "Co......Co", "CoCo..CoCo"]]}
 ```
 
+- Every block is a two-character code from the project's central list,
+  the same in every grid: `St` stone, `Sa` sand, `Co` cobblestone, `Op` oak
+  planks, `..` air, `~~` water. Your palette skill lists the codes for your
+  style; `python3 -m bridge blocks <words>` finds any other
+  (`bridge blocks spruce stairs south`). A block with settings no code has
+  goes in the grid's own `"extra": {"!a": "oak_trapdoor[facing=east,half=top]"}`.
 - `size` is [width, height, depth]. `layers` go bottom up; each layer is rows
-  from the near edge (where the player stands) away; each row is cells from
-  the player's left to their right. The middle of each row is straight
-  ahead of the cube's spot.
-- A space leaves that cell as it is, so write only what changes; a short row
-  or layer leaves the rest alone. `.` is air: it clears.
+  from the near edge (where the player stands) away; each row is codes from
+  the player's left to their right. The middle code of each row is straight
+  ahead of the cube's spot. Facings in block settings are world directions.
+- Two spaces leave that cell as it is, so write only what changes; a short
+  row or layer leaves the rest alone. `..` is air: it clears.
 - Start from the current cube's grid: the ground, water, trees or the build
-  to change are already in it. To repaint something, change its blocks and
+  to change are already in it. To repaint something, change its codes and
   leave its shape.
-- One character per block, up to about 90 kinds. Write block states in the
-  palette (facing, half, axis, `persistent=true` on leaves).
 
 ## Patterns
 
@@ -43,7 +46,7 @@ names and the exact commands.
   mixing of unrelated blocks reads as speckle.
 - **Light from one side.** Lighter where the sun falls, darker in recesses.
 - **Restraint.** A few statement pieces; keep the quiet parts quiet.
-- **Small cubes.** A grid is one character a block: split a big build into
+- **Small cubes.** A grid is two characters a block: split a big build into
   several cubes rather than one huge file.
 
 ## Checks
