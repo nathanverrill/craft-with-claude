@@ -30,21 +30,15 @@ Starting the server accepts the [Minecraft EULA](https://aka.ms/MinecraftEULA). 
 
 Now you can:
 
-Join the world in your Minecraft client, then tell Claude what you want in plain English: "build a stone castle on that hill", "put a glowing arch in front of me". Claude places the blocks while you watch. Java and Bedrock players (phones, Xbox, tablets, consoles) can all join the same world.
+Join the world in your Minecraft client and say what you want:
+
+> "Build Fallingwater on a lake that looks like Monet's water lilies. Have Trixie Mattel decorate the inside, and hang paintings by famous artists on the walls."
+
+Then watch it happen. Frank Lloyd Wright's agent writes the brief for the house. Monet's directs the water, the lilies and the light. A builder who works in a Minecraft YouTuber's style raises it block by block in front of you. Trixie Mattel's does the interior, in pink, and the painters fill the walls. Each one has its own bar on your screen saying what it is doing.
+
+It does small things just as happily: "put a round stone tower on that hill", "make it night", "undo that". Java and Bedrock players (phones, Xbox, tablets, consoles) can all join the same world.
 
 The designer and builder agents are studies of real people's published work. Each one is written from publicly available sources, and every source is cited: see [Sources and citations](#sources-and-citations).
-
-## How to use this in education
-
-- **Architecture and design history.** Ask for a building in a named architect's manner, then read the design brief the agent wrote and compare it with the real building. Each agent's sourced research is in `docs/`.
-- **Writing clear instructions.** Students describe a build in plain English, see what comes out, and revise. Vague requests give vague builds, which makes the value of precise language visible.
-- **Geometry and measurement.** One block is one metre. Have students plan a build with coordinates, dimensions and volumes, then check their numbers against the result.
-- **How AI agents work.** The agents and skills are short text files in `.claude/agents/` and `.claude/skills/`. Students can read one, change a rule, and see the build change. `docs/README.md` explains how they fit together.
-- **Research and sourcing.** Add a new agent for an architect, artist or builder: gather sources, record what the person said or showed, and mark what is inferred. `docs/README.md` has the method.
-- **Programming.** The bridge is plain Python with no dependencies and 100 tests. Students can add a new shape to `app/bridge/builds.py` and test it without a server.
-- **Group projects.** Several students can join one world from Java, console or phone and build a shared site, each directing a different part.
-
-For classroom use, check your school's policies on AI tools and on student accounts first: players need their own Minecraft accounts, and whoever runs Claude Code needs a Claude account.
 
 ## How it works
 
@@ -71,14 +65,14 @@ sequenceDiagram
     participant Claude as Claude Code
     participant Bridge as bridge
     participant MC as Minecraft server
-    You->>Claude: "Put a big glowing arch in front of me"
-    Claude->>Bridge: build arch --distance 10
+    You->>Claude: "Build an Eiffel Tower in front of me"
+    Claude->>Bridge: build eiffel --distance 20
     Bridge->>MC: where is the player, which way are they facing?
     MC-->>Bridge: position + facing
     Note over Bridge: turn the shape to face the player,<br/>split it into /fill commands
-    Bridge->>MC: fill ... glowstone (x21)
+    Bridge->>MC: fill ... iron_block (many times)
     Note over MC: blocks appear, with a beacon over them<br/>and a boss bar naming the request
-    Claude-->>You: "Built a glowstone arch 10 blocks south of you."
+    Claude-->>You: "Built a 120-block Eiffel Tower 20 blocks south of you."
 ```
 
 ## Connecting
@@ -111,14 +105,14 @@ The friend account is whichever one signs in with the code; nothing about it is 
 
 Everything Claude does shows up in the game, so you never need to look at the terminal. It uses only vanilla blocks and boss bars, so Java and Bedrock players see the same thing.
 
-**A simple request** ("put a glowing arch in front of me"):
+**A simple request** ("put a round stone tower on that hill"):
 
 1. The moment your prompt arrives, before Claude has thought about it, a yellow boss bar reads **"Claude: <what you said>"** with a second bar under it that keeps changing ("Gallivanting...", "Noodling...", "Percolating...") so you can see it hasn't hung. Two hooks in `.claude/settings.json` do this and tidy up when Claude's turn ends.
-2. A few seconds later the second bar says what Claude is doing ("claude: designing the arch...", with moving dots) and a beacon on a small iron base appears floating over the spot where the build will go. Its beam marks the place from any direction.
+2. A few seconds later the second bar says what Claude is doing ("claude: designing the tower...", with moving dots) and a beacon on a small iron base appears floating over the spot where the build will go. Its beam marks the place from any direction.
 3. The blocks appear all at once when Claude has finished designing; the server places a whole build in well under a second. The beacon moves to sit just above the finished build.
 4. The beam and the bar turn **green** and the bar reads "... - done". After about four seconds the beacon and the bar vanish, and only the build is left.
 
-**A designed build** with several agents ("make Fallingwater in Grian's style with a background by Syd Mead"):
+**A designed build** with several agents ("build Fallingwater on a lake that looks like Monet's water lilies"):
 
 1. The yellow boss bar with your request appears straight away, and the beacon goes up over the site as soon as Claude knows where the build will be, before any blocks are placed.
 2. Each agent gets its own bar under the main one, in its own colour, saying what it is doing right now: "scar: shaping the land", then "scar: planting trees". A bar disappears when its agent has finished.
@@ -153,9 +147,9 @@ To see it without building anything real, ask for "the demo": it raises a small 
 
 ## Designed builds
 
-For more than a simple shape, name who should design and build it:
+For more than a simple shape, name who should design and build it, in any combination:
 
-> "Make Fallingwater 10 blocks in front of me in Grian's build style, with a background designed by Syd Mead."
+> "Build Fallingwater on a lake that looks like Monet's water lilies. Have Trixie Mattel decorate the inside, and hang paintings by famous artists on the walls."
 
 You don't have to name anyone: for any build that is more than a plain shape, Claude picks the builder whose style fits best. It surveys the ground, hands the job to the agents, and they build in passes so you can watch the build take shape (see "Watching a build"). There are 49 agents plus `world-check`, each with its own skills in `.claude/skills/` and its sourced research in `docs/`. [docs/README.md](docs/README.md) explains how they fit together, with diagrams, and how to add one from a YouTube channel.
 
@@ -190,6 +184,45 @@ The 21 agents above are always loaded. Another 27 are optional, so they cost not
 Inside the repo you can use `/plugin marketplace add ./` to install from your own copy. A plugin's agents are named with the plugin in front, such as `architects:hadid`; asking for "Zaha Hadid" by name still works.
 
 These agents are studies of published work, methods and facts. They are not affiliated with or endorsed by the people, teams or organizations they are named after. The Formula 1 agents carry 2026 season facts, which change.
+
+## What you pick up along the way
+
+Nobody has to come here to learn anything. It is a game, and the point is to build something ridiculous with your friends. But a lot rubs off:
+
+- **How AI agents work.** The agents and skills are short text files in `.claude/agents/` and `.claude/skills/`. Read one, change a rule, and watch the build change. [docs/README.md](docs/README.md) explains how they fit together.
+- **Making an agent from real life.** Pick a builder, an architect or an artist, gather what they have said and shown in public, write down each technique with its source, and mark what is only inferred. Then ask for a build and see whether it looks like their work. [docs/README.md](docs/README.md) has the method, including when the sources are too thin to bother.
+- **Connecting Claude Code to other tools and systems.** This is Claude Code wired to a game server, with a small Python bridge, hooks that react to each prompt, permission rules, files Claude is not allowed to read, a deploy to a hosting company and versioned releases on GitHub. Each piece is small enough to read in a sitting.
+- **Writing clear instructions.** Describe a build, see what comes out, and revise. Vague requests give vague builds.
+- **Architecture, art and design history.** Ask for a building in a named architect's manner or a wall in a painter's, read the brief the agent wrote, and compare it with the real thing. Each agent's sourced research is in `docs/`.
+- **Geometry and measurement.** One block is one metre. Plan a build with coordinates, dimensions and volumes, then check the numbers against the result.
+- **Programming.** The bridge is plain Python with no dependencies and about 100 tests. Add a new shape to `app/bridge/builds.py` and test it without a server.
+- **A way into computing.** It starts with a game people already play and a sentence said out loud. From there the path is short: read an agent, edit a skill, change some Python, run the tests, open a pull request.
+- **Working together.** Several people can join one world from a computer, a console or a phone and build a shared site, each directing a different part.
+
+### Things worth arguing about: AI and who owns a style
+
+Every agent here is named after a real person, team or project and written from their published work. That is a good place to start a discussion:
+
+- Is a style something a person can own? Is studying it different from copying a particular work?
+- Does it matter whether the person is living, or agreed to it? What do you owe them: a citation, a disclaimer, payment, nothing?
+- These agents cite every source, say they do not speak for anyone, and are told to direct original work and not to copy existing pieces. Is that enough?
+- A team's colours and its sponsors' names are trademarks. Is building them in a private world different from publishing the result?
+- When an AI builds in someone's manner, who made the thing: the person who asked, the model, the people it was trained on, or the person whose manner it is?
+
+### For classrooms and programmes
+
+Anthropic supports several education programmes. This project is not part of any of them and is not endorsed by them or by Anthropic, but it fits the same aims:
+
+| Programme | What it does | How this project could be used |
+| --- | --- | --- |
+| [CodePath](https://www.anthropic.com/news/anthropic-codepath-partnership) | Puts Claude and Claude Code at the centre of computer science courses for more than 20,000 students at community colleges, state schools and historically Black colleges, including an open-source capstone | A small, readable open-source codebase to contribute to with Claude Code: add a shape, a test, an agent or a skill, and send a pull request |
+| [Teach For All](https://www.anthropic.com/news/anthropic-teach-for-all) | AI training for educators in 63 countries, including an AI fluency series | A classroom activity for AI fluency: students give instructions, see what an AI does with them, read the instructions the agents themselves follow, and discuss the limits |
+| [Claude Corps](https://www.codepath.org/news/introducing-claude-corps) | Fellows spend a year helping non-profits use AI | A worked example of fitting Claude Code to an existing system with guard rails, for a library, a club or an after-school programme |
+| [Gates Foundation partnership](https://www.anthropic.com/news/gates-foundation-partnership) | Grants, Claude credits and technical support for health, education and economic mobility | Runs on one ordinary computer, and players join from a phone or a console they already have |
+
+The details of each programme, with sources, are in [docs/designers/partners.md](docs/designers/partners.md).
+
+Before using it with students, check your school's policies on AI tools and on student accounts: players need their own Minecraft accounts, and whoever runs Claude Code needs a Claude account. See [Privacy](#privacy) for what passes through an AI service.
 
 ## What is in this folder
 
