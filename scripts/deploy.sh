@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
 # Upload the local world to Apex MC Hosting, encrypted only.
-#   scripts/deploy.sh --dry-run   list what would change, upload nothing
-#   scripts/deploy.sh             back up the remote world, then upload
-# Stop the Apex server from its panel before a real deploy.
+#   scripts/deploy.sh --dry-run        list what would change, upload nothing
+#   scripts/deploy.sh                  back up the remote world, then upload
+#   scripts/deploy.sh --as runway-v1   upload as a separate world folder of that
+#                                      name; the live world is left alone
+# Stop the Apex server from its panel before a real deploy, unless --as names
+# a world the server is not running. To load a named world, put its name in
+# the "World" field of the Apex panel and restart.
 #
 # APEX_PROTO must be sftp or ftps (explicit TLS, certificate checked).
 # Plain ftp is refused: the password and the world would cross the network
@@ -32,8 +36,17 @@ case "$proto" in
   *) echo "APEX_PROTO='$proto' refused: use sftp or ftps. Plain ftp is not encrypted." >&2; exit 1 ;;
 esac
 
-dry=""
-[[ "${1:-}" == "--dry-run" ]] && dry="--dry-run"
+dry="" as=""
+while (( $# )); do
+  case "$1" in
+    --dry-run) dry="--dry-run" ;;
+    --as) as="${2:-}"; shift
+          # The name goes into the lftp script and becomes a folder on Apex.
+          [[ $as =~ ^[A-Za-z0-9_-]+$ ]] || { echo "--as needs a name of letters, digits, - and _" >&2; exit 1; } ;;
+    *) echo "Unknown option: $1" >&2; exit 1 ;;
+  esac
+  shift
+done
 
 worlds=()
 for dir in server/world*/; do
@@ -49,13 +62,17 @@ python3 -m bridge cmd "save-all flush" >/dev/null
 backup="backups/apex-$(date +%Y%m%d-%H%M%S)"
 
 script="set cmd:fail-exit yes; set net:max-retries 2; $tls"
+remotes=()
 for w in "${worlds[@]}"; do
+  # With --as, local "world" goes to the named folder (and "world_x" to "name_x").
+  remote="${as:+$as${w#world}}"; remote="${remote:-$w}"
+  remotes+=("$remote")
   if [[ -z "$dry" ]]; then
     mkdir -p "$backup"
-    # The remote world may not exist yet on a fresh server; that's fine.
-    script+=" set cmd:fail-exit no; mirror $w $backup/$w; set cmd:fail-exit yes;"
+    # The remote world may not exist yet; that's fine.
+    script+=" set cmd:fail-exit no; mirror $remote $backup/$remote; set cmd:fail-exit yes;"
   fi
-  script+=" mirror -R --delete --exclude session.lock $dry server/$w $w;"
+  script+=" mirror -R --delete --exclude session.lock $dry server/$w $remote;"
 done
 
 # The password goes in through the environment, not the command line.
@@ -66,5 +83,11 @@ lftp --env-password -u "$APEX_USER" -p "$port" \
 if [[ -n "$dry" ]]; then
   echo "Dry run only. Nothing was uploaded."
 else
-  echo "Deployed: ${worlds[*]}. Remote backup saved in $backup/"
+  echo "Deployed: ${remotes[*]}. Remote backup saved in $backup/"
+  [[ -z $as ]] || echo "To load it, set the World field in the Apex panel to: $as"
+fi
+if [[ -n ${APEX_GAMERTAG:-} ]]; then
+  echo "Production Xbox friend account: $APEX_GAMERTAG (console players add it as a friend to join)."
+else
+  echo "APEX_GAMERTAG is not set in .env: console players will not know which Xbox account to add."
 fi

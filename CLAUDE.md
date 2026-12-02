@@ -42,7 +42,8 @@ Requests often arrive by voice from a phone, so act without asking unless someth
 - If no generator fits, either add one to `bridge/builds.py` (reusable, tested shapes) or send `fill`/`setblock` commands directly with `cmd`. Keep each `/fill` under 32768 blocks. For anything designed, see "Designed builds" below.
 - For builds wider than about 50 blocks, run with `--preview` first and confirm the spot.
 - Run `scripts/backup.sh` before destructive edits: large clears, terrain changes, anything over existing builds. `bridge undo` covers ordinary builds (up to 400,000 changed blocks, without chest contents), not these.
-- Never deploy unless explicitly asked. Deploys go through `/deploy`.
+- Never deploy unless explicitly asked. Deploys go through `/deploy`: each one uploads the world to Apex as a new folder (`world-v1`, `world-v2`, ...) and cuts a GitHub release with the same number. Never attach world files to a release.
+- "Who do I friend on Xbox?": this dev server is `DEV_GAMERTAG` in `.env`, production (Apex) is `APEX_GAMERTAG`. Say which server each is for.
 - Reply in one short sentence, e.g. "Built a 120-block Eiffel Tower 20 blocks north of you."
 
 ## Designed builds
