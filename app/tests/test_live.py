@@ -39,3 +39,8 @@ def test_growing_takes_a_tenth_of_a_second_a_layer_up_to_six():
     assert live.grow_seconds({(x, y, 0): "stone" for x in range(10) for y in range(100)}) == 6.0
     assert live.grow_seconds({(0, 0, 0): "stone"}) == 0.0          # small changes go in at once
     assert live.grow_seconds(tall, "0") == 0.0 and live.grow_seconds(tall, "2.5") == 2.5
+
+
+def test_plain_commands_before_a_sweep_can_go_live():
+    cmds = ["fill 0 0 0 1 1 1 stone", "setblock 2 2 2 water", "fill 0 3 0 9 9 9 air replace gravel"]
+    assert live.plain_prefix(cmds) == 2 and live.plain_prefix(cmds[2:]) == 0

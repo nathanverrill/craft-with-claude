@@ -41,6 +41,21 @@ def _order(block: str) -> int:
     return 1 if name in ("air", "cave_air") else 0
 
 
+def is_plain(cmd: str) -> bool:
+    """A fill or setblock with no mode: something the live connection can place."""
+    p = cmd.split()
+    return bool(p) and ((p[0] == "fill" and len(p) == 8) or (p[0] == "setblock" and len(p) == 5))
+
+
+def plain_prefix(cmds: list[str]) -> int:
+    """How many commands at the start are plain (the rest, such as a final
+    `replace gravel` sweep, go by RCON after them)."""
+    n = 0
+    while n < len(cmds) and is_plain(cmds[n]):
+        n += 1
+    return n
+
+
 def cells_of(cmds: list[str]) -> dict | None:
     """{(x, y, z): block} after the commands run in order, or None if any
     command has a mode, is not fill/setblock, or the batch is too large."""
