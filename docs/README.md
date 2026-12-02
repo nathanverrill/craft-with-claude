@@ -134,9 +134,10 @@ sequenceDiagram
     end
     Claude->>B: request, designer skill to load, site file, --at X Y Z
     loop each pass
-        B->>B: extend app/builds/dragon/dragon.py
-        B->>Bridge: run app/out/dragon.txt
-        Bridge->>MC: fill and setblock
+        B->>Bridge: cube (what the cube holds now)
+        B->>B: write app/builds/dragon/wings.grid.json
+        B->>Bridge: put wings.grid.json --at X Y Z --facing F
+        Bridge->>MC: blocks, rising layer by layer
         B->>Bridge: status agent pearl "wings"
     end
     B-->>Claude: what was built, what it would still change
@@ -159,19 +160,24 @@ how long is left.
 
 ## What a builder writes
 
-A generator is one Python file in `app/builds/<name>/` (gitignored), shaped
-like `app/generators/example.py`. Where they fit, it starts from the tested
-parts in `app/generators/parts/` (terrain grading, ponds with a painted
-floor, willows, arched bridges, lily pads and planting) and refines them:
+A build is a cube of blocks. The builder gets the brief, its cube (where it
+is, which way it faces, how big) and what the cube holds now, from
+`python3 -m bridge cube`: the land, an earlier build, a statue to repaint.
+It writes back the blocks the cube should hold, as a grid:
 
-1. Read the site file from `bridge survey`.
-2. Fill a dict of `(x, y, z) -> block` in world coordinates, with a seeded
-   random number generator so a rerun gives the same build.
-3. Print `fill` and `setblock` commands.
+```json
+{"name": "Stone hut", "size": [5, 4, 5],
+ "palette": {".": "air", "#": "cobblestone", "o": "oak_planks"},
+ "layers": [["#####", "#ooo#", "#ooo#", "#ooo#", "#####"],
+            ["#####", "#...#", "#...#", "#...#", "##.##"]]}
+```
 
-`bridge run` refuses a file that holds anything other than plain `fill`
-and `setblock` commands. To change a build, the generator is edited and
-run again; cells that are no longer in it are set to air.
+Layers go from the bottom up, rows from the player's side away, and each
+row from the player's left to their right. A space leaves a cell as it is,
+so a grid holds only what changes. A structure `.nbt` file works too.
+`python3 -m bridge put <file> --at X Y Z --facing F` places it, rising layer
+by layer, and records it for `bridge undo`. Nothing checks the design: what
+the grid says is what is built.
 
 ## Adding a builder from YouTube videos
 

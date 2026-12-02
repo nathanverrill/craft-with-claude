@@ -1,49 +1,53 @@
 ---
 name: mc-generator
-description: Use whenever a Minecraft build is written as code.
+description: Use whenever a Minecraft build is written down for the world.
 ---
 
-# Writing builds as generators
+# Writing a build as a cube of blocks
 
-Follow the project's own conventions (its `CLAUDE.md`) for where
-generators live, how the terrain is surveyed and how the output reaches
-the world.
+You get a brief and a cube: where it is, its size and what it holds now (a
+grid from `bridge cube`: the land, an earlier build, a statue to repaint).
+Decide what blocks the cube should hold and write them as a grid file,
+usually by editing the one you were given. `bridge put` places it.
+Follow the project's conventions (its `CLAUDE.md`, or your prompt) for file
+names and the exact commands.
+
+## The grid
+
+```json
+{"name": "Stone hut", "size": [5, 4, 5],
+ "palette": {".": "air", "#": "cobblestone", "o": "oak_planks", "^": "oak_stairs[facing=south]"},
+ "layers": [["#####", "#ooo#", "#ooo#", "#ooo#", "#####"],
+            ["#####", "#...#", "#...#", "#...#", "##.##"]]}
+```
+
+- `size` is [width, height, depth]. `layers` go bottom up; each layer is rows
+  from the near edge (where the player stands) away; each row is cells from
+  the player's left to their right. The middle of each row is straight
+  ahead of the cube's spot.
+- A space leaves that cell as it is, so write only what changes; a short row
+  or layer leaves the rest alone. `.` is air: it clears.
+- Start from the current cube's grid: the ground, water, trees or the build
+  to change are already in it. To repaint something, change its blocks and
+  leave its shape.
+- One character per block, up to about 90 kinds. Write block states in the
+  palette (facing, half, axis, `persistent=true` on leaves).
 
 ## Patterns
 
-- **Seed every RNG** (`random.Random(<n>)`) so a rerun is identical and a
-  review can compare runs.
-- **Survey first.** Read real floor, ceiling and surface heights with
-  the project's survey tool into a site file and build to the terrain,
-  not over it. Keep explicit keep-out boxes for routes, stairs, water
-  channels and anything that must stay reachable.
-- **Gradients as ordered lists.** A palette is a list dark to light;
-  pick the index from a value (height, distance to an edge, exposure to
-  a light source) plus smooth noise, never `random.choice` over the whole
-  list. Uniform random mixing reads as speckle ("block vomit").
-- **Smooth noise, not white noise.** Sums of low-frequency sines or
-  value noise give splotches; threshold a field for blotches.
-- **Light from above.** Lighter blocks where sun or a light shaft falls,
-  darker in recesses and under overhangs.
-- **Leaf rule.** When placing canopy leaves, reject a cell whose six
-  face-neighbours already hold a leaf, allowing diagonal contact; loosen
-  by a stated fraction if the canopy reads too thin.
-- **Restraint as numbers.** Cap counts (statement trees per field,
-  boulders, props, specks) in named constants so a review can turn them.
-- **Cells, then commands.** Build a dict of `(x, y, z) -> block` first,
-  then emit. Emit in order: solids, carved air, fluids, then decoration
-  bottom-up (wood, leaves, ground plants) and hanging decoration
-  top-down, so nothing needs support it does not yet have.
-- **Runs into fills.** Merge consecutive identical cells along one axis
-  into `fill` commands; keep each command inside the loaded chunks.
-- **Block states explicit.** Write facing, half, axis and waterlogged
-  states; defaults rarely match what was intended.
+- **Shape first.** Put the rough massing as the first grid, then a grid per
+  pass (roofs or water, openings and detail, planting), each put as soon as
+  it is written.
+- **Gradients as ordered palettes.** Pick neighbouring blocks dark to light
+  and change them with height, light and distance to an edge; uniform
+  mixing of unrelated blocks reads as speckle.
+- **Light from one side.** Lighter where the sun falls, darker in recesses.
+- **Restraint.** A few statement pieces; keep the quiet parts quiet.
+- **Small cubes.** A grid is one character a block: split a big build into
+  several cubes rather than one huge file.
 
-## Checks on the output
+## Checks
 
-- Render the output (top-down and side sections) and look at it.
-- Assert the invariants the design depends on (an opening sits over its
-  pool, a stair reaches the floor, a path never meets a wall).
-- Count commands and cells changed; diff against the survey to confirm
-  nothing outside the build box moved.
-- Run the project's route and reachability checks if it has them.
+- Read your grid back as the player would see it: the bottom layer on the
+  ground, the near row in front.
+- After putting it, survey or look again and fix what is plainly wrong.

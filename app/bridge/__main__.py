@@ -61,6 +61,7 @@ from .geometry import (
     facing_from_yaw,
     fill_commands,
     footprint,
+    local_to_world,
     origin_in_front,
     shape_boxes,
 )
@@ -854,6 +855,51 @@ def cmd_run(args) -> None:
         sys.exit(1)
 
 
+def cmd_cube(rcon: Rcon, args) -> None:
+    """Write what a cube holds now as a grid a builder can edit and `put` back."""
+    from . import cube
+    forward = dict(FACINGS)[args.facing]
+    flush_if_changed(rcon, args.flush)  # reads the save on disk
+    world = World(os.environ.get("WORLD_REGION_DIR") or worlds.region_dir())
+    at = list(args.at)
+    cells = cube.from_world(world, at, forward, args.size)
+    grid = cube.to_grid(args.size, cells, name=args.name, origin=at, facing=args.facing)
+    out = Path("out") / f"{ledger.slug(args.name)}.grid.json"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps(grid, indent=1))
+    print(f"Wrote {shown(out)}: {args.size[0]}x{args.size[1]}x{args.size[2]} from {at[0]} {at[1]} {at[2]} "
+          f"facing {args.facing}, {len(grid['palette'])} kinds of block")
+
+
+def cmd_put(rcon: Rcon, args) -> None:
+    """Place a cube of blocks (a builder's .grid.json, or a structure .nbt)
+    at --at/--facing, or at the origin and facing the grid names."""
+    from . import cube
+    try:
+        header, size, cells = cube.load(args.file)
+    except (OSError, ValueError, KeyError) as e:
+        raise SystemExit(f"{args.file}: {e}") from e
+    at = args.at or header.get("origin")
+    facing = args.facing or header.get("facing") or "south"
+    if not at:
+        raise SystemExit("Where? Give --at X Y Z --facing F (the spot `bridge status start` printed)")
+    forward = dict(FACINGS)[facing]
+    name = args.name or header.get("name") or Path(args.file).stem
+    world = {local_to_world(at, forward, r, u, f): b for (r, u, f), b in cells.items()}
+    cmds = cell_commands(world)
+    try:
+        pos, _ = player_pose(rcon, resolve_player(rcon, args.player))
+    except RconError:
+        pos = at
+    sent, problems = run_with_status(rcon, name, cmds, args.pace, pos, args.say,
+                                     record={"origin": list(at), "facing": facing})
+    print(f"Put {name} ({size[0]}x{size[1]}x{size[2]}, {len(cells)} blocks) at "
+          f"{at[0]} {at[1]} {at[2]} facing {facing}: {sent} commands")
+    if problems:
+        print(f"{len(problems)} distinct errors, e.g.: {min(problems)}")
+        sys.exit(1)
+
+
 def cmd_world(args) -> None:
     """Show, switch or archive world versions (see worlds.py)."""
     if args.step == "list":
@@ -1044,6 +1090,24 @@ def main() -> None:
     p.add_argument("--name", help="the build's name (default: the file's name)")
     p.add_argument("--preview-only", action="store_true", help="write the preview, build nothing")
     where(p, distance=20)
+    p = sub.add_parser("cube", help="write what a cube holds now as a grid, to edit and put back")
+    p.add_argument("--at", nargs=3, type=int, required=True, metavar=("X", "Y", "Z"),
+                   help="the cube's near edge, middle, bottom")
+    p.add_argument("--facing", choices=[name for name, _ in FACINGS], default="south")
+    p.add_argument("--size", nargs=3, type=int, required=True, metavar=("W", "H", "D"))
+    p.add_argument("--name", default="site", help="file name: app/out/<name>.grid.json")
+    p.add_argument("--flush", action="store_true",
+                   help="save the world first even if the bridge changed nothing")
+    p = sub.add_parser("put", help="place a cube of blocks: a builder's .grid.json or a .nbt")
+    p.add_argument("file", help="app/builds/<name>/<name>.grid.json, or a structure .nbt")
+    p.add_argument("--at", nargs=3, type=int, metavar=("X", "Y", "Z"),
+                   help="the cube's near edge, middle, bottom (default: the grid's own origin)")
+    p.add_argument("--facing", choices=[name for name, _ in FACINGS])
+    p.add_argument("--name", help="the build's name (default: the file's)")
+    p.add_argument("--player")
+    p.add_argument("--say", help="what was asked, shown on the status bar")
+    p.add_argument("--pace", type=float, default=0, metavar="SECONDS",
+                   help="how long it takes to rise (default: a few seconds)")
     p = sub.add_parser("stats", help="collect Claude Code's session statistics into logs/")
     p.add_argument("step", choices=["collect", "worlds"])
     p = sub.add_parser("report", help="write a report from logs/ (requests, time, tokens, builds)")
@@ -1135,6 +1199,10 @@ def main() -> None:
                 cmd_place(rcon, args)
             elif args.action == "mural":
                 cmd_mural(rcon, args)
+            elif args.action == "put":
+                cmd_put(rcon, args)
+            elif args.action == "cube":
+                cmd_cube(rcon, args)
             elif args.action == "pose":
                 player = resolve_player(rcon, args.player)
                 (x, y, z), yaw, pitch = player_view(rcon, player)

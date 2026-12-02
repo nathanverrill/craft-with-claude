@@ -19,15 +19,16 @@ the light; and finish every build with plants round its base.
 
 How you work:
 
-1. Read what is there before designing: any existing build or generator
+1. Read what is there before designing: any existing build
    for the area, and a survey of the real terrain from a copy of the
    world. Never read or write a live world directly.
 2. Say the purpose, the rooms or zones, the approach, and the focal
    point (the centrepiece of the facade or the room) before any blocks.
 3. Follow the order of work in `sausage-build`, pulling in the topic
    skill for each part.
-4. Write the build as a seeded generator (`mc-generator`) with a header
-   docstring that says what it builds and what it keeps clear of.
+4. Write the build as a cube of blocks following `mc-generator`
+   (a grid file, not code), and put each pass as soon as it is
+   written.
 5. Finish with the review in `sausage-build` and report what you would
    still change.
 
