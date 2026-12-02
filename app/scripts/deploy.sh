@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Upload the local world to Apex MC Hosting, encrypted only.
+# Upload the active local world (LEVEL in .env, see `bridge world`) to Apex
+# MC Hosting, encrypted only.
 #   scripts/deploy.sh --dry-run        list what would change, upload nothing
 #   scripts/deploy.sh                  back up the remote world, then upload
-#   scripts/deploy.sh --as runway-v1   upload as a separate world folder of that
+#   scripts/deploy.sh --as world-v2    upload as a separate world folder of that
 #                                      name; the live world is left alone
 # Stop the Apex server from its panel before a real deploy, unless --as names
 # a world the server is not running. To load a named world, put its name in
@@ -15,11 +16,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 # The Apex login is in deploy.env; .env has only the APEX_GAMERTAG label.
-# Read only the APEX_* lines. Never `source` a file: that would run it as shell.
+# Read only the APEX_* lines and LEVEL. Never `source` a file: that would run it as shell.
 for file in deploy.env .env; do
   [[ -f $file ]] || continue
   while IFS='=' read -r key value; do
-    [[ $key == APEX_* ]] || continue
+    [[ $key == APEX_* || ($key == LEVEL && $file == .env) ]] || continue
     value="${value%\"}"; value="${value#\"}"; value="${value%\'}"; value="${value#\'}"
     # A real environment variable wins, then deploy.env, then .env.
     [[ -n ${!key:-} ]] || export "$key=$value"
@@ -50,32 +51,24 @@ while (( $# )); do
   shift
 done
 
-worlds=()
-for dir in server/world*/; do
-  [[ -d $dir ]] || continue
-  name="$(basename "$dir")"
-  # World names go into the lftp script, so keep them to plain characters.
-  [[ $name =~ ^[A-Za-z0-9_.-]+$ ]] || { echo "Unsafe world folder name: $name" >&2; exit 1; }
-  worlds+=("$name")
-done
-(( ${#worlds[@]} )) || { echo "No world folders found in server/" >&2; exit 1; }
+# Only the active world goes up. Its name goes into the lftp script, so keep
+# it to plain characters.
+level="${LEVEL:-world}"
+[[ $level =~ ^[A-Za-z0-9_-]+$ ]] || { echo "LEVEL in .env is not a plain folder name" >&2; exit 1; }
+[[ -d server/$level ]] || { echo "No world folder server/$level" >&2; exit 1; }
 
 python3 -m bridge cmd "save-all flush" >/dev/null
 backup="backups/apex-$(date +%Y%m%d-%H%M%S)"
 
 script="set cmd:fail-exit yes; set net:max-retries 2; $tls"
-remotes=()
-for w in "${worlds[@]}"; do
-  # With --as, local "world" goes to the named folder (and "world_x" to "name_x").
-  remote="${as:+$as${w#world}}"; remote="${remote:-$w}"
-  remotes+=("$remote")
-  if [[ -z "$dry" ]]; then
-    mkdir -p "$backup"
-    # The remote world may not exist yet; that's fine.
-    script+=" set cmd:fail-exit no; mirror $remote $backup/$remote; set cmd:fail-exit yes;"
-  fi
-  script+=" mirror -R --delete --exclude session.lock $dry server/$w $remote;"
-done
+# With --as, the world goes to that folder on Apex; otherwise to one of its own name.
+remote="${as:-$level}"
+if [[ -z "$dry" ]]; then
+  mkdir -p "$backup"
+  # The remote world may not exist yet; that's fine.
+  script+=" set cmd:fail-exit no; mirror $remote $backup/$remote; set cmd:fail-exit yes;"
+fi
+script+=" mirror -R --delete --exclude session.lock $dry server/$level $remote;"
 
 # The password goes in through the environment, not the command line.
 export LFTP_PASSWORD="$APEX_PASS"
@@ -85,9 +78,9 @@ lftp --env-password -u "$APEX_USER" -p "$port" \
   sed -E -e 's#(s?ftp)://[^/ ]*#\1://apex#g' -e "s#file:$PWD/#file:app/#g"
 
 if [[ -n "$dry" ]]; then
-  echo "Dry run only. Nothing was uploaded."
+  echo "Dry run only ($level as $remote). Nothing was uploaded."
 else
-  echo "Deployed: ${remotes[*]}. Remote backup saved in app/$backup/"
+  echo "Deployed $level as $remote. Remote backup saved in app/$backup/"
   [[ -z $as ]] || echo "To load it, set the World field in the Apex panel to: $as"
 fi
 if [[ -n ${APEX_GAMERTAG:-} ]]; then

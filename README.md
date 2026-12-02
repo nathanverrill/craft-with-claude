@@ -262,7 +262,7 @@ What it needs: `lftp` (`brew install lftp`), an Apex plan that offers SFTP or FT
 ```mermaid
 flowchart LR
     subgraph dev["Your computer (dev)"]
-        build["Build with Claude<br/>and any build tools you like"] --> world["World files<br/>server/world*"]
+        build["Build with Claude<br/>and any build tools you like"] --> world["World files<br/>server/world-v*"]
     end
     world -->|"/deploy<br/>dry run, confirm, upload"| apex["Apex MC Hosting (production)<br/>Paper + Geyser + Floodgate"]
     apex --> players["Java and Bedrock players"]
@@ -270,11 +270,11 @@ flowchart LR
 
 Only world files are deployed, so anything you build with ends up as ordinary blocks. `/deploy` in Claude Code shows what would change and asks before uploading; the script also downloads a backup of the remote world first, and ends by naming the Xbox account console players add to join production (`APEX_GAMERTAG` in `app/.env`). The broadcast sign-in is not deployed, so dev and production keep their own accounts.
 
-Each deploy is a numbered release. The world is uploaded to Apex as its own folder (`world-v1`, `world-v2`, ...), so the live world keeps running, and the same number is tagged and released on GitHub with a list of what the world holds. To make a release live, put its folder name in the World field of the Apex panel and restart; to roll back, put the previous name there. World files are never attached to a GitHub release.
+Each deploy is a numbered release. Locally, every version is its own world folder (`world-v1`, `world-v2`, ...) with its own build list; say "start a fresh world" after a release and the server switches to the next one, with new terrain, while the old ones stay there to load again (`python3 -m bridge world`). The active world is uploaded to Apex as a folder of the same name, so the live world keeps running, and the same number is tagged and released on GitHub with a list of what the world holds. To make a release live, put its folder name in the World field of the Apex panel and restart; to roll back, put the previous name there. World files are never attached to a GitHub release.
 
 ```sh
-app/scripts/deploy.sh --dry-run --as world-v1   # list what would be uploaded, upload nothing
-app/scripts/deploy.sh --as world-v1             # upload as its own world folder
+app/scripts/deploy.sh --dry-run --as world-v2   # list what would be uploaded, upload nothing
+app/scripts/deploy.sh --as world-v2             # upload the active world as its own folder
 ```
 
 `/deploy` in Claude Code runs these for you, picks the next version number and cuts the GitHub release.

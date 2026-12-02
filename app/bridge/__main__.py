@@ -25,6 +25,11 @@ are there. A spec or command file is found from where you ran the command.
     python3 -m bridge survey --distance 10 --width 48 --depth 48 [--name site]
     python3 -m bridge export name X1 Y1 Z1 X2 Y2 Z2        # save a box to builds/name.nbt
     python3 -m bridge place name X Y Z                     # place builds/name.nbt there
+
+    python3 -m bridge world                                # which world is active, and the others
+    python3 -m bridge world new v3                         # switch to a fresh world-v3
+    python3 -m bridge world load v2                        # switch back to world-v2
+    python3 -m bridge world save [--as world-v2]           # archive the active world to backups/
 """
 
 import argparse
@@ -40,7 +45,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import ledger
+from . import ledger, worlds
 from .builds import BUILDS
 from .geometry import (
     FACINGS,
@@ -74,8 +79,7 @@ from .survey import front_view, png, summary, survey, top_view
 
 APP = Path(__file__).resolve().parent.parent  # the app folder
 START = Path.cwd()  # where the command was run, for the paths it is given and shown
-REGION_DIR = "server/world/dimensions/minecraft/overworld/region"
-PACK_DIR = "server/world/datapacks/tmp_builds"  # holds the file only while it is placed
+# The active world's folders (see worlds.py); the pack holds a file only while it is placed.
 BUILDS_DIR = Path("builds")  # saved builds, gitignored
 OK_REPLIES = ("Successfully filled", "No blocks were filled", "Changed the block",
               "Could not set the block")
@@ -323,7 +327,7 @@ def send(rcon: Rcon, cmds: list[str], pace: float,
 def take_snapshot(rcon: Rcon, cmds: list[str]):
     """What the cells `cmds` will change hold now, read from the saved world.
     None if there are too many, or the world's files are not on this machine."""
-    region = Path(os.environ.get("WORLD_REGION_DIR", REGION_DIR))
+    region = Path(os.environ.get("WORLD_REGION_DIR") or worlds.region_dir())
     if not region.is_dir():
         return None
     rcon.command("save-all flush")  # always: hand-made changes must be in it too
@@ -408,7 +412,7 @@ def cmd_survey(rcon: Rcon, args) -> None:
     facing, forward = facing_from_yaw(yaw)
     origin = origin_in_front(pos, forward, args.distance)
     flush_if_changed(rcon, args.flush)  # the survey reads the save on disk
-    world = World(os.environ.get("WORLD_REGION_DIR", REGION_DIR))
+    world = World(os.environ.get("WORLD_REGION_DIR") or worlds.region_dir())
     site = survey(world, origin, forward, args.width, args.depth)
     site.update(player=player, facing=facing, distance=args.distance)
     out = Path("out")
@@ -425,7 +429,7 @@ def cmd_survey(rcon: Rcon, args) -> None:
 def cmd_export(rcon: Rcon, args) -> None:
     """Save a box of the world to builds/<name>.nbt."""
     flush_if_changed(rcon, args.flush)  # export reads the save on disk
-    world = World(os.environ.get("WORLD_REGION_DIR", REGION_DIR))
+    world = World(os.environ.get("WORLD_REGION_DIR") or worlds.region_dir())
     lo = tuple(map(min, args.corner1, args.corner2))
     hi = tuple(map(max, args.corner1, args.corner2))
     BUILDS_DIR.mkdir(exist_ok=True)
@@ -444,7 +448,7 @@ def cmd_place(rcon: Rcon, args) -> None:
     source = BUILDS_DIR / f"{args.name}.nbt"
     if not source.exists():
         raise SystemExit(f"No saved build at {shown(source)}")
-    pack = Path(os.environ.get("PACK_DIR", PACK_DIR))
+    pack = Path(os.environ.get("PACK_DIR") or worlds.pack_dir())
     structures = pack / "data" / "minecraft" / "structure"
     structures.mkdir(parents=True, exist_ok=True)
     (pack / "pack.mcmeta").write_text(
@@ -716,18 +720,21 @@ def cmd_undo(rcon: Rcon, args) -> None:
                          "Restore a backup from backups/ instead.")
     cmds = []
     for path in reversed(entry["undo"]):  # the last step first
-        cmds += cell_commands(ledger.load_cells(path))
+        cmds += cell_commands(ledger.load_cells(ledger.undo_path(path)))
     try:
         pos, _ = player_pose(rcon, resolve_player(rcon, args.player))
     except RconError:
         sent, problems = send(rcon, cmds, 0)
     else:
         sent, problems = run_with_status(rcon, f"Undo {entry['name']}", cmds, 0, pos)
+    if problems:  # keep the entry and its snapshot so the undo can be run again
+        print(f"Undo of {entry['name']} (#{entry['id']}) did not finish: "
+              f"{len(problems)} distinct errors, e.g.: {min(problems)}. "
+              "It is still in the list; run the undo again once that is fixed "
+              "(\"not loaded\" means no player is near it).")
+        sys.exit(1)
     ledger.remove(entry["id"])
     print(f"Undid {entry['name']} (#{entry['id']}): put back {sent} boxes of blocks")
-    if problems:
-        print(f"{len(problems)} distinct errors, e.g.: {min(problems)}")
-        sys.exit(1)
 
 
 def cmd_demo(rcon: Rcon, args) -> None:
@@ -769,6 +776,26 @@ def cmd_run(args) -> None:
     if problems:
         print(f"{len(problems)} distinct errors, e.g.: {min(problems)}")
         sys.exit(1)
+
+
+def cmd_world(args) -> None:
+    """Show, switch or archive world versions (see worlds.py)."""
+    if args.step == "list":
+        print(worlds.describe())
+    elif args.step == "save":
+        def flush():
+            with connect() as rcon:
+                rcon.command("save-all flush")
+                DIRTY.unlink(missing_ok=True)
+        try:
+            out = worlds.save(args.as_name and worlds.world_name(args.as_name), flush)
+        except RconError as e:
+            sys.exit(f"Error: {e} (the server must be running to save the world first)")
+        print(f"Archived {worlds.level()} and its build list as {shown(out)}")
+    else:
+        if not args.name:
+            raise SystemExit(f"Which world? e.g. bridge world {args.step} v3")
+        print(worlds.switch(worlds.world_name(args.name), set_env, new=args.step == "new"))
 
 
 def name_arg(value: str) -> str:
@@ -863,6 +890,11 @@ def main() -> None:
     p = sub.add_parser("place", help="place builds/<name>.nbt with its low corner at X Y Z")
     p.add_argument("name", type=name_arg)
     p.add_argument("position", nargs=3, type=int, metavar=("X", "Y", "Z"))
+    p = sub.add_parser("world", help="world versions: list, new <name>, load <name>, save")
+    p.add_argument("step", nargs="?", default="list", choices=["list", "new", "load", "save"])
+    p.add_argument("name", nargs="?", help="new/load: v3 or world-v3")
+    p.add_argument("--as", dest="as_name", metavar="NAME",
+                   help="save: the archive's name (default: the active world's)")
     p = sub.add_parser("run", help="run a generated file of fill/setblock commands")
     p.add_argument("file")
     p.add_argument("--dry-run", action="store_true", help="check the file, send nothing")
@@ -879,14 +911,15 @@ def main() -> None:
         for name, fn in BUILDS.items():
             print(f"{name}{inspect.signature(fn)} - {fn.__doc__}")
         return
+    if args.action == "setup":
+        return cmd_setup()
+    load_env()
     if args.action == "list":
         for entry in ledger.entries():
             print(ledger.describe(entry))
         return
-
-    if args.action == "setup":
-        return cmd_setup()
-    load_env()
+    if args.action == "world":
+        return cmd_world(args)
     if args.action == "heard":
         return cmd_heard()
     Status.detach = True  # don't hold the command while the result is shown

@@ -1,10 +1,11 @@
 """Remember what was built where, so it can be named, repeated and undone.
 
-Every build made through the bridge gets an entry in builds/index.json: its
+Every build made through the bridge gets an entry in its world's build list
+(builds/.worlds/<level>/index.json, see worlds.py): its
 name, the box it covers, the frame it was built in (origin and facing) and,
 for box specs, the spec itself. Just before the blocks go in, the cells the
 commands are about to change are read from the saved world and kept in
-builds/.undo/, so `bridge undo` can put them back with plain fill/setblock.
+.undo/ beside the list, so `bridge undo` can put them back with plain fill/setblock.
 Block entities (chest contents, sign text) are not kept. A build that changes
 more than SNAPSHOT_LIMIT cells is recorded without an undo: use a backup.
 """
@@ -15,10 +16,27 @@ import re
 import time
 from pathlib import Path
 
-INDEX = Path("builds/index.json")
-UNDO_DIR = Path("builds/.undo")
+from . import worlds
+
 SNAPSHOT_LIMIT = 400_000  # cells; above this a build has no undo
 KEEP = 30  # entries; older ones and their snapshots are dropped
+
+
+def default_index() -> Path:
+    return worlds.ledger_dir() / "index.json"
+
+
+def default_undo_dir() -> Path:
+    return worlds.ledger_dir() / ".undo"
+
+
+def undo_path(stored: str, index: Path | None = None) -> Path:
+    """An entry's undo file. New entries keep a bare file name, found in the
+    .undo folder beside their list, so a world's list can move with it; older
+    entries kept a path from app/."""
+    if "/" in stored:
+        return Path(stored)
+    return (index or default_index()).parent / ".undo" / stored
 
 
 def slug(name: str) -> str:
@@ -68,7 +86,8 @@ def load_cells(path: Path) -> dict:
     return {(x, y, z): palette[i] for x, y, z, i in saved["cells"]}
 
 
-def entries(index: Path = INDEX) -> list[dict]:
+def entries(index: Path | None = None) -> list[dict]:
+    index = index or default_index()
     try:
         return json.loads(index.read_text())
     except (OSError, ValueError):
@@ -78,14 +97,14 @@ def entries(index: Path = INDEX) -> list[dict]:
 def _write(items: list[dict], index: Path) -> None:
     for old in items[:-KEEP]:
         for path in old.get("undo") or []:
-            Path(path).unlink(missing_ok=True)
+            undo_path(path, index).unlink(missing_ok=True)
     index.parent.mkdir(parents=True, exist_ok=True)
     tmp = index.with_suffix(".tmp")
     tmp.write_text(json.dumps(items[-KEEP:], indent=1))
     tmp.replace(index)
 
 
-def find(name: str | None = None, index: Path = INDEX) -> dict | None:
+def find(name: str | None = None, index: Path | None = None) -> dict | None:
     """The newest entry, or the newest whose name matches `name` (a number
     is an id; otherwise any entry whose name contains the words)."""
     items = entries(index)
@@ -99,10 +118,12 @@ def find(name: str | None = None, index: Path = INDEX) -> dict | None:
 
 
 def record(site, cells, *, name: str, say: str | None = None, origin=None, facing=None,
-           spec: str | None = None, into: int | None = None, index: Path = INDEX,
-           undo_dir: Path = UNDO_DIR) -> dict:
+           spec: str | None = None, into: int | None = None, index: Path | None = None,
+           undo_dir: Path | None = None) -> dict:
     """Add a build, or with `into` (an entry id) add one more step to it.
     `cells` is the snapshot taken before the step, or None if there is none."""
+    index = index or default_index()
+    undo_dir = undo_dir or index.parent / ".undo"
     items = entries(index)
     entry = next((e for e in items if e["id"] == into), None) if into else None
     if entry is None:
@@ -119,17 +140,18 @@ def record(site, cells, *, name: str, say: str | None = None, origin=None, facin
     elif entry["undo"] is not None:
         path = undo_dir / f"{entry['id']}-{len(entry['undo'])}.json.gz"
         save_cells(path, cells)
-        entry["undo"].append(str(path))
+        entry["undo"].append(str(path) if undo_dir != index.parent / ".undo" else path.name)
     _write(items, index)
     return entry
 
 
-def remove(entry_id: int, index: Path = INDEX) -> None:
+def remove(entry_id: int, index: Path | None = None) -> None:
+    index = index or default_index()
     items = entries(index)
     for entry in items:
         if entry["id"] == entry_id:
             for path in entry.get("undo") or []:
-                Path(path).unlink(missing_ok=True)
+                undo_path(path, index).unlink(missing_ok=True)
     _write([e for e in items if e["id"] != entry_id], index)
 
 

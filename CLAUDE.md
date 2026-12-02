@@ -46,7 +46,8 @@ Passwords, logins and network addresses must not enter the conversation, because
 - `python3 -m bridge run app/out/<name>.txt [--dry-run]` runs a generated file of `fill`/`setblock` commands.
 - `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2` saves a box of the world as `app/builds/<name>.nbt` (a vanilla structure file, gitignored); `python3 -m bridge place <name> X Y Z` puts it back.
 - `--pace SECONDS` on `build`, `spec` or `run` raises the build layer by layer over that long instead of at once. Use it only when the user wants to watch or record a build.
-- `app/scripts/backup.sh` archives the world to `app/backups/`.
+- `app/scripts/backup.sh` archives the active world, with its build list, to `app/backups/`.
+- **World versions.** Each version is its own folder in `app/server/` (`world-v1`, `world-v2`, ...); `LEVEL` in `app/.env` names the one the server loads, and each world has its own `bridge list` and `undo`. `python3 -m bridge world` shows the active world, the others and the archives; `world new v3` switches to a fresh one (new terrain, empty build list) and `world load v2` switches back, each by restarting the server, which disconnects anyone playing; `world save` archives the active world as `app/backups/<name>.tar.gz`. Nothing is deleted or moved by any of them. "Start a fresh world", "reset the world" or "new world" is `world new` with the next number.
 - `docker compose --project-directory app up -d` / `docker compose --project-directory app down` start and stop the server.
 
 ## Scope
@@ -68,7 +69,7 @@ Passwords, logins and network addresses must not enter the conversation, because
 - If no generator fits, either add one to `bridge/builds.py` (reusable, tested shapes) or send `fill`/`setblock` commands directly with `cmd`. Keep each `/fill` under 32768 blocks. For anything designed, see "Designed builds" below.
 - For builds wider than about 50 blocks, run with `--preview` first and confirm the spot.
 - Run `app/scripts/backup.sh` before destructive edits: large clears, terrain changes, anything over existing builds. `bridge undo` covers ordinary builds (up to 400,000 changed blocks, without chest contents), not these.
-- Never deploy unless explicitly asked. Deploys go through `/deploy`: each one uploads the world to Apex as a new folder (`world-v1`, `world-v2`, ...) and cuts a GitHub release with the same number. Never attach world files to a release.
+- Never deploy unless explicitly asked. Deploys go through `/deploy`: each one uploads the active world to Apex as a folder of the same name (`world-v2`), archives it locally and cuts a GitHub release with the same number. Never attach world files to a release.
 - "Who do I friend on Xbox?": this dev server is `DEV_GAMERTAG` in `app/.env`, production (Apex) is `APEX_GAMERTAG`. Say which server each is for.
 - Reply in one short sentence, e.g. "Built a 120-block Eiffel Tower 20 blocks north of you."
 
