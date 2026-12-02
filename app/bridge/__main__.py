@@ -513,6 +513,16 @@ def cmd_place(rcon: Rcon, args) -> None:
 
 
 SITE_LIFT = 8  # blocks above the spot where a build is about to go
+
+
+def marker_spot(rcon: Rcon, cell) -> tuple[int, int, int]:
+    """Where the beacon floats over `cell`: SITE_LIFT blocks up in the open,
+    lower under a cave roof or ceiling so it still fits in the air there."""
+    x, y, z = cell
+    for k in range(1, SITE_LIFT + 3):
+        if not rcon.command(f"execute if block {x} {y + k} {z} #minecraft:replaceable").startswith("Test passed"):
+            return x, y + max(0, k - 3), z  # room for the base, the beacon and its glass
+    return x, min(y + SITE_LIFT, MAX_Y - 2), z
 TICKER = Path("out/ticker.pid")
 
 
@@ -580,14 +590,19 @@ def cmd_heard() -> None:
                 else:
                     status = Status(rcon, prompt, (0, 0, 0))
                     status.start(place_marker=False)
-                    # The beacon goes up at once, a few blocks in front of the player at head
-                    # height, so they see that something is happening; it moves to the build's
-                    # site once that is known. It only uses empty cells, so in a cave or a
-                    # tunnel it uses the air there (a beacon glows even with no sky above).
-                    pos, yaw = player_pose(rcon, player)
-                    _, forward = facing_from_yaw(yaw)
-                    x, y, z = origin_in_front(pos, forward, 4)
-                    status.move((x, y + 2, z))
+                    # The beacon goes up at once over the spot under the player's crosshair
+                    # (or in front of them if they look at the sky), so they see that
+                    # something is happening; it moves to the build's site once that is
+                    # known. It only uses empty cells and keeps under a cave roof, so it
+                    # works underground too (a beacon glows even with no sky above).
+                    pos, yaw, pitch = player_view(rcon, player)
+                    target = look_target(rcon, pos, yaw, pitch)
+                    if target:
+                        status.move(marker_spot(rcon, target[1]))
+                    else:
+                        _, forward = facing_from_yaw(yaw)
+                        x, y, z = origin_in_front(pos, forward, 4)
+                        status.move((x, y + 2, z))
                 status.agent("claude", THINKING)
                 status.save()
                 shown_in_game = True
@@ -622,7 +637,7 @@ def cmd_status(rcon: Rcon, args) -> None:
             if args.on or args.at or args.look or args.distance is not None:
                 _, _, origin, facing, _, where = placement(rcon, args)
                 # Over the spot, before anything is built: this is where it will be.
-                status.move((origin[0], min(origin[1] + SITE_LIFT, MAX_Y - 2), origin[2]))
+                status.move(marker_spot(rcon, origin))
                 print("Beacon is up {}. Build there with: --at {} {} {} --facing {}"
                       .format(where, *origin, facing))
             status.save()
