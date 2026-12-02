@@ -952,11 +952,16 @@ def cmd_put(rcon: Rcon, args) -> None:
         header, size, cells = cube.load(args.file)
     except (OSError, ValueError, KeyError) as e:
         raise SystemExit(f"{args.file}: {e}") from e
-    at = args.at or header.get("origin")
-    facing = args.facing or header.get("facing") or "south"
-    if not at:
-        raise SystemExit("Where? Give --at X Y Z --facing F (the spot `bridge status start` printed)")
-    forward = dict(FACINGS)[facing]
+    if args.at or args.look or args.on or args.distance is not None or not header.get("origin"):
+        if args.distance is None:
+            args.distance = 10
+        _, _, at, facing, forward, _ = placement(rcon, args)  # --look: where the crosshair is
+        if args.at and not args.facing and header.get("facing"):
+            facing = header["facing"]
+            forward = dict(FACINGS)[facing]
+    else:  # the grid's own spot
+        at, facing = header["origin"], header.get("facing", "south")
+        forward = dict(FACINGS)[facing]
     name = args.name or header.get("name") or Path(args.file).stem
     world = {local_to_world(at, forward, r, u, f): b for (r, u, f), b in cells.items()}
     cmds = cell_commands(world)
@@ -968,6 +973,14 @@ def cmd_put(rcon: Rcon, args) -> None:
                                      record={"origin": list(at), "facing": facing})
     print(f"Put {name} ({size[0]}x{size[1]}x{size[2]}, {len(cells)} blocks) at "
           f"{at[0]} {at[1]} {at[2]} facing {facing}: {sent} commands")
+    if Path(args.file).suffix != ".nbt":  # keep it as a standard structure file, to put again anywhere
+        from .structure import structure_bytes
+        palette: dict[str, int] = {}
+        blocks = [(r + size[0] // 2, u, f, palette.setdefault(b, len(palette))) for (r, u, f), b in cells.items()]
+        BUILDS_DIR.mkdir(exist_ok=True)
+        saved = BUILDS_DIR / f"{ledger.slug(name)}.nbt"
+        saved.write_bytes(structure_bytes(size, list(palette), blocks))
+        print(f"Saved as {shown(saved)}: `bridge put {shown(saved)} --look` puts another one where you look")
     if problems:
         print(f"{len(problems)} distinct errors, e.g.: {min(problems)}")
         sys.exit(1)
@@ -1173,14 +1186,8 @@ def main() -> None:
                    help="save the world first even if the bridge changed nothing")
     p = sub.add_parser("put", help="place a cube of blocks: a builder's .grid.json or a .nbt")
     p.add_argument("file", help="app/builds/<name>/<name>.grid.json, or a structure .nbt")
-    p.add_argument("--at", nargs=3, type=int, metavar=("X", "Y", "Z"),
-                   help="the cube's near edge, middle, bottom (default: the grid's own origin)")
-    p.add_argument("--facing", choices=[name for name, _ in FACINGS])
     p.add_argument("--name", help="the build's name (default: the file's)")
-    p.add_argument("--player")
-    p.add_argument("--say", help="what was asked, shown on the status bar")
-    p.add_argument("--pace", type=float, default=0, metavar="SECONDS",
-                   help="how long it takes to rise (default: a few seconds)")
+    where(p, distance=None)  # default: the grid's own origin; --look, --at, --distance or --on to move it
     p = sub.add_parser("stats", help="collect Claude Code's session statistics into logs/")
     p.add_argument("step", choices=["collect", "worlds"])
     p = sub.add_parser("report", help="write a report from logs/ (requests, time, tokens, builds)")
