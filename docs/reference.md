@@ -41,8 +41,7 @@ python3 -m bridge survey --distance 10 --name site    # read the terrain ahead i
 python3 -m bridge survey --at 6 85 48 --facing south --width 80 --depth 64 --name site  # or from an exact spot
 python3 -m bridge run app/out/build.txt                   # run a generated build
 python3 -m bridge run app/out/build.txt --pace 60         # same, rising layer by layer over a minute (BRIDGE_GROW=0: all at once)
-python3 -m bridge scene app/generators/scenes/monet-pond.scene.json --site app/out/site.json  # build a scene definition
-python3 -m bridge scene --ops                         # every step a scene can use, with its settings
+python3 -m generators.parts.rough pond app/out/site.json > app/out/pond.txt  # a rough pond from the reusable parts
 python3 -m bridge mural app/art/water-lilies.jpg --width 128   # reproduce a picture in blocks (--preview-only to check first)
 python3 -m bridge export house 0 60 0 30 90 30        # save a box as app/builds/house.nbt
 python3 -m bridge place house 100 64 100              # place it again
@@ -66,7 +65,7 @@ About 4,500 lines of Python and shell in `app/bridge/`, `app/generators/` and `a
 - `app/patches/`: settings applied when the server starts: `geyser.json` (what Bedrock needs when running in Docker), `bstats.json` (turns off server usage statistics) and `mcpq.json` (lets the bridge reach the live connection from outside the container).
 - `app/bridge/`: RCON client, live placement over mcpq (`live.py`), geometry, parametric builds, the terrain survey (it reads the world's region files), the build status beacon and bars, the list of builds with undo, world versions (`worlds.py`), pictures to blocks (`image.py`), logs and reports (`stats.py`), and structure export/place.
 - `app/tests/`: pure-Python tests, no server needed.
-- `app/generators/`: `scene.py`, the engine that turns a builder's scene definition into blocks; `scenes/`, example scenes; `parts/`, the tested pieces it uses (terrain grading, ponds and painted floors, willows, bridges, planting); `example.py`, the old template for a generator written as code.
+- `app/generators/`: `example.py`, the template for a build's generator, and `parts/`, reusable pieces (terrain grading, ponds and painted floors, willows, bridges, planting) with `rough.py` for a quick first version.
 - `app/builds/`: your own builds, generators, saved `.nbt` files and each world's build list (gitignored).
 - `app/scripts/`: world backup, Apex deploy and the placement benchmark.
 - `app/logs/`, `app/art/`, `app/.deps/`: logs and reports, pictures to reproduce, and the optional live-connection client (all gitignored).

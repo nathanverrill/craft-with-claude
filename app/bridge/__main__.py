@@ -854,51 +854,6 @@ def cmd_run(args) -> None:
         sys.exit(1)
 
 
-def cmd_scene(args) -> None:
-    """Turn a scene definition (JSON a builder wrote) into blocks: the engine
-    in generators/scene.py works out every block from the parts, checks the
-    water is held in, and the result is placed like `bridge run`."""
-    from generators import scene as engine
-    if args.ops:
-        for op, about in engine.OPS.items():
-            print(f"{op}: {about}\n")
-        return
-    if not args.file:
-        raise SystemExit("Which scene? bridge scene app/builds/<name>/<name>.scene.json --site app/out/<site>.json")
-    try:
-        scene = json.loads(Path(args.file).read_text())
-        site_path = args.site or scene.get("site")
-        if not site_path:
-            raise SystemExit("Which site? Add --site app/out/<site>.json (a `bridge survey` file)")
-        site = json.loads(Path(site_path if Path(site_path).is_absolute() else START / site_path).read_text())
-        cmds = engine.render(scene, site, args.upto)
-    except (OSError, ValueError) as e:  # SceneError is a ValueError, with a readable message
-        raise SystemExit(f"{args.file}: {e}") from e
-    name = scene.get("name") or Path(args.file).stem
-    out = Path("out") / f"{ledger.slug(name)}.txt"
-    out.parent.mkdir(exist_ok=True)
-    out.write_text("\n".join(cmds) + "\n")
-    print(f"{name}: {len(cmds)} commands from {len(scene['passes'])} passes "
-          f"(up to pass {args.upto or len(scene['passes'])}) in {shown(out)}")
-    if args.dry_run:
-        read_commands(str(out))  # the same check `bridge run` makes
-        print("Checked, nothing sent")
-        return
-    origin, forward = site["origin"], tuple(site["forward"])
-    facing = next(n for n, v in FACINGS if v == forward)
-    with connect() as rcon:
-        try:
-            pos, _ = player_pose(rcon, resolve_player(rcon, args.player))
-        except RconError:
-            pos = origin
-        sent, problems = run_with_status(rcon, name, cmds, args.pace, pos, args.say,
-                                         record={"origin": origin, "facing": facing})
-    print(f"Built {name}: {sent} commands")
-    if problems:
-        print(f"{len(problems)} distinct errors, e.g.: {min(problems)}")
-        sys.exit(1)
-
-
 def cmd_world(args) -> None:
     """Show, switch or archive world versions (see worlds.py)."""
     if args.step == "list":
@@ -1089,16 +1044,6 @@ def main() -> None:
     p.add_argument("--name", help="the build's name (default: the file's name)")
     p.add_argument("--preview-only", action="store_true", help="write the preview, build nothing")
     where(p, distance=20)
-    p = sub.add_parser("scene", help="build a scene definition (JSON) with the parts engine")
-    p.add_argument("file", nargs="?", help="app/builds/<name>/<name>.scene.json")
-    p.add_argument("--site", help="the survey file it is built on (default: the scene's own \"site\")")
-    p.add_argument("--upto", type=int, help="only the passes up to this one")
-    p.add_argument("--ops", action="store_true", help="list every step a scene can use, with its settings")
-    p.add_argument("--dry-run", action="store_true", help="check it, send nothing")
-    p.add_argument("--player")
-    p.add_argument("--say", help="what was asked, shown on the status bar")
-    p.add_argument("--pace", type=float, default=0, metavar="SECONDS",
-                   help="how long each pass takes to rise (default: a few seconds)")
     p = sub.add_parser("stats", help="collect Claude Code's session statistics into logs/")
     p.add_argument("step", choices=["collect", "worlds"])
     p = sub.add_parser("report", help="write a report from logs/ (requests, time, tokens, builds)")
@@ -1118,7 +1063,7 @@ def main() -> None:
     args = parser.parse_args()
     if getattr(args, "image", None):
         args.image = str(Path(args.image).resolve())
-    if getattr(args, "file", "-") not in ("-", None):
+    if getattr(args, "file", "-") != "-":
         args.file = str(Path(args.file).resolve())  # before leaving START
     os.chdir(APP)
 
@@ -1152,11 +1097,6 @@ def main() -> None:
         return
     if args.action == "report":
         return cmd_report(args)
-    if args.action == "scene":
-        try:
-            return cmd_scene(args)
-        except RconError as e:
-            sys.exit(f"Error: {e}")
     if args.action == "heard":
         return cmd_heard()
     Status.detach = True  # don't hold the command while the result is shown

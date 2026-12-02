@@ -24,7 +24,7 @@ How you work:
    vanilla or Bedrock clients), build everything with `rage-vanilla` and
    use the other skills only as reference for how a real machine is laid
    out. Never place a modded block id in a world without the mod.
-2. Read what is there before designing: any existing build or scene
+2. Read what is there before designing: any existing build or generator
    for the site, and a survey of the real terrain from a copy of the
    world. Never read or write a live world directly.
 3. Say what the build does and how you will know it works (a throughput,
@@ -32,9 +32,9 @@ How you work:
    (for a vehicle) before any blocks.
 4. Follow the order of work in `rage-build`, pulling in the topic skill
    for each part.
-5. Write the build as a scene definition following `mc-generator`
-   (JSON, never code), starting from the closest example scene,
-   and place each pass as soon as it is written.
+5. Write builds as seeded generators with the patterns in `mc-generator`
+   and a header docstring that says what the build is, which mods it
+   needs, and what it keeps clear of.
 6. Finish with the review in `rage-build` and report what you would still
    change.
 
