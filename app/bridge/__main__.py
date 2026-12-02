@@ -520,6 +520,24 @@ def start_ticker() -> None:
         os._exit(0)
 
 
+# Prompts about the project, not the game: these are not shown in the game.
+DEV_WORDS = re.compile(
+    r"\b(commit|commits|push|merge|branch|pull request|pr|git|tests?|pytest|lint|code|refactor|"
+    r"readme|docs?|documentation|claude\.md|memory|artifact|report|reports|stats|tokens?|"
+    r"benchmark|logs?|python|script|plugin|install|docker|config|settings|hooks?|feature|"
+    r"function|bug|error|agents?|effort|model|deploy|release|repo|repository)\b", re.IGNORECASE)
+# ...unless they also say where in the game something should happen
+GAME_PLACES = re.compile(
+    r"in front of me|where i'?m looking|next to me|behind me|around me|on top of|take me|"
+    r"teleport|\btp\b|give me|my left|my right|over there", re.IGNORECASE)
+
+
+def is_game_request(prompt: str) -> bool:
+    """Whether a prompt is for the game (shown on the status bar at once) or
+    about the project (commits, docs, reports: not shown)."""
+    return bool(GAME_PLACES.search(prompt)) or not DEV_WORDS.search(prompt)
+
+
 def cmd_heard() -> None:
     """Called by the prompt hook the moment a request arrives: show it in the
     game at once, before any thinking. Reads the hook's JSON from stdin, says
@@ -530,6 +548,9 @@ def cmd_heard() -> None:
         return
     if not prompt or prompt.startswith(("/", "<", "[")):
         return  # a command, or a note from an agent or the system: not a request
+    if not is_game_request(prompt):
+        stats.log_event("heard", prompt=prompt[:500], shown=False, game=False)
+        return  # about the project, not the game: nothing to show in it
     shown_in_game = False
     try:
         with connect() as rcon:
