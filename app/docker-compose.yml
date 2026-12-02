@@ -13,6 +13,8 @@ services:
       MEMORY: 4G
       USE_AIKAR_FLAGS: "true"
       MODE: creative
+      # The active world's folder in server/ (`bridge world` switches it).
+      LEVEL: ${LEVEL:-world}
       SIMULATION_DISTANCE: 6
       ENABLE_RCON: "true"
       RCON_PASSWORD: ${RCON_PASSWORD:?run python3 -m bridge setup first}
