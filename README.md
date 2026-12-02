@@ -36,7 +36,7 @@ Join the world in your Minecraft client and say what you want:
 
 Then watch it happen. Frank Lloyd Wright's agent writes the brief for the house. Monet's directs the water, the lilies and the light. A builder who works in a Minecraft YouTuber's style raises it block by block in front of you. Trixie Mattel's does the interior, in pink, and the painters fill the walls. Each one has its own bar on your screen saying what it is doing.
 
-It does small things just as happily: "put a round stone tower on that hill", "make it night", "undo that". Java and Bedrock players (phones, Xbox, tablets, consoles) can all join the same world.
+It does small things just as happily: "put a round stone tower on that hill", "make it night", "undo that". Name an artwork, such as "put the Water Lilies painting in front of me", and you get that painting, in blocks; say "make it look like Monet" and you get his style instead. Java and Bedrock players (phones, Xbox, tablets, consoles) can all join the same world.
 
 The designer and builder agents are studies of real people's published work. Each one is written from publicly available sources, and every source is cited: see [Sources and citations](#sources-and-citations).
 
@@ -45,7 +45,7 @@ The designer and builder agents are studies of real people's published work. Eac
 ```mermaid
 flowchart LR
     you["You<br/>(typing, or voice from your phone)"] --> claude["Claude Code"]
-    claude -->|"python3 -m bridge"| bridge["bridge<br/>(RCON, localhost only)"]
+    claude -->|"python3 -m bridge"| bridge["bridge<br/>(RCON and a live connection,<br/>localhost only)"]
     bridge --> server
 
     subgraph docker["Docker on your computer"]
@@ -69,9 +69,9 @@ sequenceDiagram
     Claude->>Bridge: build eiffel --distance 20
     Bridge->>MC: where is the player, which way are they facing?
     MC-->>Bridge: position + facing
-    Note over Bridge: turn the shape to face the player,<br/>split it into /fill commands
-    Bridge->>MC: fill ... iron_block (many times)
-    Note over MC: blocks appear, with a beacon over them<br/>and a boss bar naming the request
+    Note over Bridge: turn the shape to face the player,<br/>group its blocks by type
+    Bridge->>MC: one call per block type, layer by layer
+    Note over MC: the tower rises from the ground up, with a beacon<br/>over it and a boss bar counting blocks placed
     Claude-->>You: "Built a 120-block Eiffel Tower 20 blocks south of you."
 ```
 
@@ -107,16 +107,16 @@ Everything Claude does shows up in the game, so you never need to look at the te
 
 **A simple request** ("put a round stone tower on that hill"):
 
-1. The moment your prompt arrives, before Claude has thought about it, a yellow boss bar reads **"Claude: <what you said>"** with a second bar under it that keeps changing ("Gallivanting...", "Noodling...", "Percolating...") so you can see it hasn't hung. Two hooks in `.claude/settings.json` do this and tidy up when Claude's turn ends.
+1. The moment a prompt about the game arrives, before Claude has thought about it, a yellow boss bar reads **"Claude: <what you said>"** with a second bar under it that keeps changing ("Gallivanting...", "Noodling...", "Percolating...") so you can see it hasn't hung. Two hooks in `.claude/settings.json` do this and tidy up when Claude's turn ends. Prompts about the project itself ("commit that", "update the README") don't show in the game.
 2. A few seconds later the second bar says what Claude is doing ("claude: designing the tower...", with moving dots) and a beacon on a small iron base appears floating over the spot where the build will go. Its beam marks the place from any direction.
-3. The blocks appear all at once when Claude has finished designing; the server places a whole build in well under a second. The beacon moves to sit just above the finished build.
+3. When Claude has finished designing, the build rises from the ground up in a few seconds, and the bar counts the blocks as they go in ("Claude: round stone tower · 1,204 blocks placed"). The beacon moves to sit just above the finished build.
 4. The beam and the bar turn **green** and the bar reads "... - done". After about four seconds the beacon and the bar vanish, and only the build is left.
 
 **A designed build** with several agents ("build Fallingwater on a lake that looks like Monet's water lilies"):
 
 1. The yellow boss bar with your request appears straight away, and the beacon goes up over the site as soon as Claude knows where the build will be, before any blocks are placed.
 2. Each agent gets its own bar under the main one, in its own colour, saying what it is doing right now: "scar: shaping the land", then "scar: planting trees". A bar disappears when its agent has finished.
-3. The build grows in passes while the agents work, instead of landing at the end: first the rough shape of the land or the building, then roofs and water, then windows and detail, then planting and interiors. The main bar fills as each pass goes in.
+3. The build grows in passes while the agents work, instead of landing at the end: often a rough version within the first minute, then the land or the building's shape, then roofs and water, then windows and detail, then planting and interiors. Each pass rises layer by layer, and the main bar keeps a running count of blocks placed.
 4. The beacon stays over everything built so far, moving up and across as the build gets taller and wider.
 5. At the end the beam and main bar turn green ("... - done"), then everything except the build is removed.
 
@@ -128,7 +128,7 @@ Everything Claude does shows up in the game, so you never need to look at the te
 | Green beam, bar ends in "done" | Finished; the beacon and bars go in a few seconds   |
 | Red beam, bar ends in "failed" | Something went wrong; Claude says what in its reply |
 
-Chat stays quiet: the bars never show block or command counts, and the server's "[Rcon: ...]" lines are turned off. The beacon only ever takes empty air and removes only its own blocks, so it never damages the world. Claude also answers in one short sentence, such as "Built a glowstone arch 10 blocks south of you."
+Chat stays quiet: the only number on screen is the count of blocks placed, and the server's "[Rcon: ...]" lines are turned off. The beacon only ever takes empty air and removes only its own blocks, so it never damages the world. Claude also answers in one short sentence, such as "Built a glowstone arch 10 blocks south of you."
 
 When a request ends, the game also plays a short chime and prints one green line in chat with the answer ("Claude: Built a stone tower where you were looking"). If it failed, the sound is lower and the line is red and says why.
 
@@ -140,10 +140,11 @@ When a request ends, the game also plays a short chime and prints one green line
 | "Add a balcony to the tower"      | Claude finds the tower in its list of builds and adds to it in place            |
 | "Another one, over there"         | The same build again, where you are looking                                     |
 | "Undo that"                       | The last build is removed and what was there before comes back                  |
+| "Start a fresh world"             | The server switches to a new world with new terrain; the old one is kept        |
 
 Every build is remembered by name with what it replaced (ask "what have you built?"), up to the last 30. Undo puts back blocks but not chest contents, and very large builds (over 400,000 changed blocks) have none: use `app/scripts/backup.sh` before those.
 
-To see it without building anything real, ask for "the demo": it raises a small throwaway tower over 12 seconds. To slow a real build down so it rises layer by layer (for watching or recording), ask for it, or add `--pace SECONDS`.
+To see it without building anything real, ask for "the demo": it raises a small throwaway tower over 12 seconds. To slow a real build down further (for watching or recording), ask for it, or add `--pace SECONDS`.
 
 ## Designed builds
 
@@ -162,7 +163,7 @@ You don't have to name anyone: for any build that is more than a plain shape, Cl
 | Painters (2)                   | `monet`, `banksy`                                                                                                  | Write the look brief for a mural, facade, garden or scene in a painter's manner.                                                              |
 | `world-check`                  |                                                                                                                    | Holds every build to this world's rules in `WORLD_CONFIG.md`.                                                                                 |
 
-Agents use whichever model is selected in Claude Code; the simple, fast jobs (`world-check`, short briefs and small box specs) run on Haiku. The architect and the look designer know nothing about Minecraft; the builders know nothing about this world; `world-check` knows only the world. For small things, like a single vehicle, a builder writes a short box spec (`python3 -m bridge spec file.json --at X Y Z`). For a whole building or landscape, builders write each build as a small seeded Python generator in `app/builds/<name>/`. `app/builds/` is gitignored: the repo holds the tools, not the builds. A finished build is saved with `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2` as a vanilla structure file, `app/builds/<name>.nbt`, and `python3 -m bridge place <name> X Y Z` puts it back. No plugin or mod is needed, and it leaves ordinary blocks.
+Agents use whichever model is selected in Claude Code; the simple, fast jobs (`world-check`, short briefs and small box specs) run on Haiku, and each agent's file sets how much it thinks before acting (`effort:`). For most builds there is one handoff: the builder loads the designer's style rules itself, so a Monet pond goes straight to `scar` with Monet's rules in hand. Builders start from tested parts in `app/generators/parts/` (graded banks, ponds, willows, bridges, lily pads) and refine them, instead of writing everything new. The architect and the look designer know nothing about Minecraft; the builders know nothing about this world; `world-check` knows only the world. For small things, like a single vehicle, a builder writes a short box spec (`python3 -m bridge spec file.json --at X Y Z`). For a whole building or landscape, builders write each build as a small seeded Python generator in `app/builds/<name>/`. `app/builds/` is gitignored: the repo holds the tools, not the builds. A finished build is saved with `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2` as a vanilla structure file, `app/builds/<name>.nbt`, and `python3 -m bridge place <name> X Y Z` puts it back. No plugin or mod is needed, and it leaves ordinary blocks.
 
 ### More agents, as plugins
 
@@ -195,7 +196,7 @@ Nobody has to come here to learn anything. It is a game, and the point is to bui
 - **Writing clear instructions.** Describe a build, see what comes out, and revise. Vague requests give vague builds.
 - **Architecture, art and design history.** Ask for a building in a named architect's manner or a wall in a painter's, read the brief the agent wrote, and compare it with the real thing. Each agent's sourced research is in `docs/`.
 - **Geometry and measurement.** One block is one metre. Plan a build with coordinates, dimensions and volumes, then check the numbers against the result.
-- **Programming.** The bridge is plain Python with no dependencies and about 100 tests. Add a new shape to `app/bridge/builds.py` and test it without a server.
+- **Programming.** The bridge is plain Python on the standard library, with about 130 tests. Add a new shape to `app/bridge/builds.py` and test it without a server.
 - **A way into computing.** It starts with a game people already play and a sentence said out loud. From there the path is short: read an agent, edit a skill, change some Python, run the tests, open a pull request.
 - **Working together.** Several people can join one world from a computer, a console or a phone and build a shared site, each directing a different part.
 
@@ -245,13 +246,14 @@ You never need to open `app/`. Claude works in it for you.
 - **RCON is the admin door, and it only opens on your own computer.** It is bound to `127.0.0.1` and protected by `RCON_PASSWORD`. Never forward that port.
 - **The game ports are open to your local network only.** Nothing is reachable from the internet unless you forward ports on your router. Don't, unless you mean to host publicly.
 - **Accounts are checked.** Java players are verified by Mojang and Bedrock players by Xbox Live.
-- **No third-party Python packages.**
+- **The bridge uses only Python's standard library.** The one optional extra is the client for the live connection (below), installed into `app/.deps` only when you ask for it.
+- **The live connection only opens on your own computer.** The `mcpq` plugin places blocks about 25 times faster than RCON. It has no password, so it is bound to `127.0.0.1`. Never forward that port. It runs only on your computer: Apex gets the world's blocks and nothing else.
 - **The bridge checks what it puts into a server command.** Positions must be whole numbers, blocks must be block ids and player names must be plain names. Text for the boss bars and chat is sent as a JSON string. A generated build file may contain only plain `fill` and `setblock` commands. The exception is `bridge cmd`, which runs any server command it is given with operator rights.
 - **Two commands run without a permission prompt:** `python3 -m bridge` and `python3 -m builds` (the generators Claude writes in `app/builds/`). Generators are ordinary Python and run with your user's rights. Remove the second line from `.claude/settings.json` to be asked each time.
 - **The status hooks stay local.** They pass the text of each prompt to the bridge, which shows it on a boss bar in your own server.
 - **Deploys are encrypted only.** `app/scripts/deploy.sh` accepts `APEX_PROTO=sftp` or `ftps` and refuses plain `ftp`. It reads only the `APEX_*` lines of `app/deploy.env` and never runs the file as shell.
 - **Deploys are never automatic.** Claude Code must ask before running the deploy script.
-- **Downloads are pinned.** The server image, the Paper build and the Geyser/Floodgate plugins are fixed to exact versions in `app/docker-compose.yml`, so a start never pulls in something new on its own. Update them deliberately, together.
+- **Downloads are pinned.** The server image, the Paper build and the Geyser, Floodgate and mcpq plugins are fixed to exact versions in `app/docker-compose.yml`, so a start never pulls in something new on its own. Update them deliberately, together.
 
 ## Deploying to Apex (optional)
 
@@ -354,10 +356,11 @@ If you are a person or organization named here and want something corrected or r
 - The bridge only ever connects to the server on the same computer (`127.0.0.1`). It has no other network code.
 - No telemetry, no accounts, no cloud storage. Server usage statistics (bStats) are turned off.
 - Deploying to a host and publishing a release on GitHub are optional and happen only when you ask.
+- Logs stay local. `app/logs/` records what was asked, how long it took, tokens used and what was built, for your own reports (`python3 -m bridge report`). It is gitignored and never leaves your computer.
 
 Two things outside this project's control make their own connections, as they do for anyone who runs Minecraft:
 
-- **The first start downloads the server:** the Docker image, Paper, Geyser and Floodgate, at the pinned versions.
+- **The first start downloads the server:** the Docker image, Paper, Geyser, Floodgate and mcpq, at the pinned versions. Installing the live connection's client (`python3 -m bridge setup --live`) downloads it from PyPI.
 - **Minecraft checks accounts.** Java players are verified by Mojang and Bedrock players by Xbox Live, and Geyser may look up its own address to help Bedrock devices connect.
 
 Claude Code is a cloud service, so what Claude reads and writes in a session goes to Anthropic.

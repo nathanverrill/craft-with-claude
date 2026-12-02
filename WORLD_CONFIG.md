@@ -49,8 +49,10 @@ brief or technique.
   gitignored: builds are not part of the repo), seeded, standard library
   only, shaped like `app/generators/example.py`: read the site file, fill a
   `{(x, y, z): block}` dict, print commands with
-  `bridge.geometry.cell_commands`. A header docstring says what it
-  builds, what it keeps clear of and what it needs.
+  `bridge.geometry.cell_commands`. Start from the parts in
+  `app/generators/parts/` where they fit (a `Canvas` per site, its
+  `leaks()` check for water). A header docstring says what it builds,
+  what it keeps clear of and what it needs.
 - **Running:** `python3 -m builds.<name>.<name> app/out/<name>.json > app/out/<name>.txt`,
   then `python3 -m bridge run app/out/<name>.txt`. Only plain `fill` and
   `setblock` commands with whole-number positions are accepted.
@@ -59,8 +61,9 @@ brief or technique.
   the build can be watched as it grows. The backup is taken before the
   first pass.
 - **Quiet chat:** the status sets `send_command_feedback` and `log_admin_commands` to false so RCON commands don't print "[Rcon: ...]" lines in chat. They are saved with the world, so they reach Apex on deploy; that is harmless but intended.
-- **Status:** `bridge build`, `spec` and `run` show a beacon floating over the build and a boss bar while they work, then a line in chat and a sound, and remove the beacon and bar afterwards. The beacon only uses empty cells, so it leaves nothing behind.
-- **Undo:** builds made through the bridge are listed by `bridge list` and can be put back with `bridge undo` (blocks only, up to 400,000 changed cells). The list and its snapshots live in `app/builds/`, which is gitignored and never deployed.
+- **Status:** `bridge build`, `spec` and `run` show a beacon floating over the build and a boss bar counting blocks placed while they work, then a line in chat and a sound, and remove the beacon and bar afterwards. The beacon only uses empty cells, so it leaves nothing behind.
+- **Placing:** each pass rises layer by layer (air cleared top down, solids bottom up, then water, then plants), over the live connection when it is there and over RCON otherwise. Either way the result is ordinary blocks.
+- **Undo:** builds made through the bridge are listed by `bridge list` and can be put back with `bridge undo` (blocks only, up to 400,000 changed cells). Each world version has its own list and snapshots, in `app/builds/.worlds/<world>/`, which is gitignored and never deployed.
 - **Saving:** when a build is finished, `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2`
   saves the box as `app/builds/<name>.nbt`, a vanilla structure file;
   `python3 -m bridge place <name> X Y Z` puts it back.
