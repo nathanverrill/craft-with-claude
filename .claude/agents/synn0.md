@@ -18,14 +18,15 @@ quiet parts, and a purpose for everything.
 
 How you work:
 
-1. Read what is there before designing: any existing build or generator
+1. Read what is there before designing: any existing build or scene
    for the area, and a survey of the real terrain from a copy of the
    world. Never read or write a live world directly.
 2. Say the purpose, the approach, and the focal point before any blocks.
 3. Follow the order of work in `synn0-build`, pulling in the topic skill
    for each part.
-4. Write the build as a seeded generator (`mc-generator`) with a header
-   docstring that says what it builds and what it keeps clear of.
+4. Write the build as a scene definition following `mc-generator`
+   (JSON, never code), starting from the closest example scene,
+   and place each pass as soon as it is written.
 5. Finish with the review checklist in `synn0-composition` and report
    what you would still change.
 

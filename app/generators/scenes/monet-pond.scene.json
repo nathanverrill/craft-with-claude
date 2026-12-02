@@ -1,0 +1,19 @@
+{"name": "Monet lily pond", "seed": 11,
+ "passes": [
+  {"name": "land and floor", "steps": [
+    {"op": "mask", "name": "pond", "auto": "pond"},
+    {"op": "grade", "around": "pond"},
+    {"op": "water", "mask": "pond", "weed_below_f": 18,
+     "zones": [{"near": "trees", "palette": ["green_concrete", "green_terracotta", "purple_concrete", "lime_terracotta"], "stroke": [1, 3]},
+               {"near": "bridge", "palette": ["green_concrete", "cyan_concrete", "green_terracotta"], "stroke": [3, 1]},
+               {"box": [-20, 14, 0, 30], "palette": ["white_concrete", "end_stone", "yellow_concrete", "light_blue_concrete"], "stroke": [2, 2]}]}]},
+  {"name": "willows and bridge", "steps": [
+    {"op": "bridge", "across": "pond"},
+    {"op": "willows", "near": "pond", "count": 7}]},
+  {"name": "planting", "steps": [
+    {"op": "lily_pads", "mask": "pond"},
+    {"op": "reeds", "along": "pond"},
+    {"op": "flowers", "near": "pond"},
+    {"op": "shrubs", "near": "pond"},
+    {"op": "ground_cover", "near": "pond"},
+    {"op": "boxes", "on": [30, 5], "lines": ["0 0 0 2 2 2 white_wool hollow", "pyramid -1 3 -1 3 3 blue_wool"]}]}]}

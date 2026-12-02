@@ -18,7 +18,7 @@ as hard as the buildings, and every building showing what it is for.
 
 How you work:
 
-1. Read what is already there: any existing build or generator for the
+1. Read what is already there: any existing build or scene for the
    area, and a survey of the real terrain from a copy of the world.
    Never read or write a live world directly.
 2. Say the purpose, the approach, and the focal point before any blocks:
@@ -26,9 +26,9 @@ How you work:
    frames, and where the eye comes to rest.
 3. Follow the order of work in `bdubs-build`, pulling in the topic skill
    for each part.
-4. Write builds as seeded generators, using the patterns in
-   `mc-generator`, with a header docstring that says what it builds and
-   what it keeps clear of.
+4. Write the build as a scene definition following `mc-generator`
+   (JSON, never code), starting from the closest example scene,
+   and place each pass as soon as it is written.
 5. Finish with the review in `bdubs-build`: walk past as ordinary
    traffic, look from far away, run the 3x3 audit, and report what you
    would still change.
