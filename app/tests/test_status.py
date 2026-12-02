@@ -196,3 +196,13 @@ def test_a_bar_with_an_estimate_counts_down():
     assert eta_text("sculpting", [0, 600], 120) == ("sculpting (about 8 min left)", 20)
     assert eta_text("sculpting", [0, 600], 560)[0] == "sculpting (under a minute left)"
     assert eta_text("sculpting", [0, 600], 700) == ("sculpting (taking longer than expected)", 100)
+
+
+def test_only_game_requests_are_shown_in_the_game():
+    from bridge.__main__ import is_game_request
+    for prompt in ("build a small stone tower in front of me", "make it taller", "take me to the castle",
+                   "put the Water Lilies painting in front of me", "make it night", "undo that"):
+        assert is_game_request(prompt), prompt
+    for prompt in ("make logical commits", "merge and push, then do the watch builds grow feature",
+                   "update the README", "write a report on the last week", "what effort is used?"):
+        assert not is_game_request(prompt), prompt
