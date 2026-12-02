@@ -38,6 +38,7 @@ python3 -m bridge spec car.json --at 90 80 60 --facing north  # same, at an exac
 python3 -m bridge status start "Build a castle"       # bar naming the request (beacon goes to the build's site); then:
 python3 -m bridge status agent scar "shaping the land"  # one bar per agent; `status done` ends it
 python3 -m bridge survey --distance 10 --name site    # read the terrain ahead into app/out/
+python3 -m bridge survey --at 6 85 48 --facing south --width 80 --depth 64 --name site  # or from an exact spot
 python3 -m bridge run app/out/build.txt                   # run a generated build
 python3 -m bridge run app/out/build.txt --pace 60         # same, rising layer by layer over a minute (BRIDGE_GROW=0: all at once)
 python3 -m generators.parts.rough pond app/out/site.json > app/out/pond.txt  # a rough pond from the reusable parts
