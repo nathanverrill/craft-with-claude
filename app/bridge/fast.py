@@ -289,7 +289,7 @@ RULES = [
     (r"blow (?:them|(?:the |those |these |all the )?([a-z ]+?)) up", lambda c, m: blow_up(c, m[1] or "them")),
     (r"blow up (?:them|(?:the |those |these |all the )?([a-z ]+))", lambda c, m: blow_up(c, m[1] or "them")),
     (r"(?:make it )?explode", lambda c, m: explode(c)),
-    (r"make it (night|day|noon|midnight)", lambda c, m: (c.cmd(f"time set {m[1]}"), c.done.append(f"set time to {m[1]}"))),
+    (r"(?:make it )?(night|day|noon|midnight)(?: ?time)?", lambda c, m: (c.cmd(f"time set {m[1]}"), c.done.append(f"set time to {m[1]}"))),
     (r"make it (rain|rainy|storm|stormy|thunder|clear|sunny)",
      lambda c, m: (c.cmd("weather " + {"rain": "rain", "rainy": "rain", "storm": "thunder", "stormy": "thunder",
                                         "thunder": "thunder", "clear": "clear", "sunny": "clear"}[m[1]]),
