@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Start Claude Code on a local model served by Ollama, for this project only.
+# Start Claude Code on a local model (Ollama, llama.cpp's llama-server or LM Studio), for this project only.
 #
-#   app/scripts/claude-local.sh                  # interactive, on qwen3:8b
+#   app/scripts/claude-local.sh                  # interactive, on gpt-oss:20b in Ollama
+#   LOCAL_SERVER=llamacpp LOCAL_MODEL=gpt-oss-20b app/scripts/claude-local.sh   # on llama-server
+#   LOCAL_SERVER=lmstudio LOCAL_MODEL=openai/gpt-oss-20b app/scripts/claude-local.sh  # on LM Studio
 #   LOCAL_MODEL=gemma3:12b app/scripts/claude-local.sh
 #   app/scripts/claude-local.sh -p "say hi"      # any claude arguments pass through
 #
@@ -23,7 +25,21 @@
 # Not supported by Anthropic: see docs/changes/2026-12-03-local-models.md.
 set -euo pipefail
 
-BASE="${LOCAL_MODEL:-qwen3:8b}"
+SERVER="${LOCAL_SERVER:-ollama}"   # ollama, llamacpp (llama-server) or lmstudio (lms server)
+BASE="${LOCAL_MODEL:-gpt-oss:20b}"
+
+if [ "$SERVER" != ollama ]; then
+  # llama-server and LM Studio serve Anthropic's /v1/messages themselves; the model is
+  # whatever the server has loaded (its alias), with the window it was started with.
+  case "$SERVER" in
+    llamacpp) HOST="${LOCAL_URL:-http://127.0.0.1:8080}" ;;
+    lmstudio) HOST="${LOCAL_URL:-http://127.0.0.1:1234}" ;;
+    *) echo "LOCAL_SERVER must be ollama, llamacpp or lmstudio." >&2; exit 1 ;;
+  esac
+  curl -s -m 3 "$HOST/v1/models" >/dev/null || { echo "Nothing answers at $HOST: start the $SERVER server first." >&2; exit 1; }
+  NAME="$BASE"
+  CTX="${LOCAL_CTX:-32768}"
+else
 HOST="${OLLAMA_HOST_URL:-http://localhost:11434}"
 NAME="craft-$(printf '%s' "$BASE" | tr ':./' '---')"
 
@@ -53,14 +69,15 @@ if ! grep -q "num_ctx *$CTX" <<<"$(ollama show "$NAME" 2>/dev/null || true)"; th
   ollama create "$NAME" -f "$tmp" >/dev/null
   rm -f "$tmp"
 fi
+fi
 
 export ANTHROPIC_BASE_URL="$HOST"
-export ANTHROPIC_AUTH_TOKEN=ollama
+export ANTHROPIC_AUTH_TOKEN=local
 export ANTHROPIC_API_KEY=""
 export ANTHROPIC_MODEL="$NAME"
 export ANTHROPIC_DEFAULT_OPUS_MODEL="$NAME"
 export ANTHROPIC_DEFAULT_SONNET_MODEL="$NAME"
-export ANTHROPIC_DEFAULT_HAIKU_MODEL="$NAME"
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="${LOCAL_SMALL_MODEL:-$NAME}"  # Claude Code's small background calls
 export ANTHROPIC_DEFAULT_FABLE_MODEL="$NAME"
 export CLAUDE_CODE_SUBAGENT_MODEL="$NAME"
 export CLAUDE_CODE_MAX_CONTEXT_TOKENS="$CTX"
@@ -71,6 +88,13 @@ export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
 export CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT=1
 # A short instructions file instead of CLAUDE.md, which is too long for a small model to read quickly.
 export CLAUDE_CODE_DISABLE_CLAUDE_MDS=1
+# A request the fast path has done (a slash command, a known phrase, a saved build by name) is
+# stopped by the prompt hook, so the model never spends time on it.
+export CRAFT_FAST_BLOCK=1
+# How much of a designer's skills `bridge brief` packs in: what the window leaves after Claude
+# Code's own prompt (about 15k tokens) and room for the grid the model writes, from 600 to 2500.
+BRIEF=$(( CTX - 26000 )); (( BRIEF > 2500 )) && BRIEF=2500; (( BRIEF < 600 )) && BRIEF=600
+export CRAFT_BRIEF_TOKENS="$BRIEF"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 
 # Only the tools a game request needs, so the prompt fits a small window (LOCAL_TOOLS=default for all).

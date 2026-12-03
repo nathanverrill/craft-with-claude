@@ -19,16 +19,23 @@ Do nothing more. Do not run any command. Reply in one sentence.
 - **Undo the newest build:** `python3 -m bridge undo`
 - **Undo any other build:** run `list` first, then undo by its number, e.g. `python3 -m bridge undo "#4"`.
 
-## Saved builds: use these for "another", "put a ... there", "again"
+## Saved builds: use these for "put the ... there", "another", "again"
 
-Every finished build is saved as `app/builds/<name>.nbt`.
+Every finished build is saved in `app/builds/`. To place one, ask the bridge which it is, then run the one command it prints:
 
-1. List them: `ls app/builds/*.nbt`
-2. Put one where the player is looking: `python3 -m bridge put app/builds/<name>.nbt --look --say "<what was asked>"`
+```
+python3 -m bridge saved "<what the player asked for>"
+```
 
-Example: "Put another fallen RuPaul statue where I'm looking" is `python3 -m bridge put app/builds/fallen_rupaul.nbt --look --say "another fallen RuPaul"`.
+Example: for "Put Bob the Drag Queen there", run `python3 -m bridge saved "Bob the Drag Queen"`. It prints `python3 -m bridge put app/builds/bob_the_drag_queen_pass1.nbt ... --look --say "bob_the_drag_queen"`: run that exactly. It places every pass of the build where the player is looking.
 
-Use `--distance 20` instead of `--look` for "in front of me".
+`python3 -m bridge saved` with no words lists every saved build. For "in front of me", use `--distance 20` in place of `--look`.
+
+## A build in someone's style ("Frank Lloyd Wright style", "like Monet", "as Gaudi would")
+
+1. Get their principles, packed to fit you: `python3 -m bridge brief <their name>`. It also shows the grid format.
+2. Write a small grid in that format, following those principles, to `app/builds/<name>/<name>.grid.json` (a short name, lowercase with underscores). Use the Write tool.
+3. Put it where the player looks: `python3 -m bridge put app/builds/<name>/<name>.grid.json --look --say "<what was asked>"`.
 
 ## A plain new shape
 
