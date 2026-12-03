@@ -6,17 +6,7 @@
 
 This POC was created with [Claude Code](https://claude.com/claude-code) to build in single and multiplayer Minecraft with... Claude Code.
 
-It uses sub-agents, skills and tools based on real architects, builders, artists, set designers. You can easily add new agents and skills based on YouTube transcripts and any other information you add. Just say 'add agent for [PAINTER NAME] and let Claude do the work.
-
-Notably this can be used by voice while on Xbox which is badass (IMHO).
-
-You can run multiple agent builds simultaneously, and interact with everything in real-time.
-
-Runs locally in Docker (included in this repo), and deploy to Apex if you would like.
-
-Intended to run locally for security purposes. Then the "vanilla" world is deployed to Apex / similar host which Claude Code does not have access to by default.
-
-## Start
+## Setting up
 
 You need three things: [Claude Code](https://claude.com/claude-code), [Docker](https://www.docker.com/products/docker-desktop/) running, and Minecraft (Java or Bedrock).
 
@@ -24,9 +14,11 @@ Open Claude Code in this folder and say:
 
 > What do I need to do?
 
-Claude checks your computer, sets up and starts the Minecraft server, and tells you how to join. There is nothing to configure by hand. After that, you talk and it builds. To do it by voice from your phone, run `/remote-control` in Claude Code and connect from the Claude app.
+That's it.
 
-Starting the server accepts the [Minecraft EULA](https://aka.ms/MinecraftEULA). This has only been tested on a Mac (Apple silicon, Docker Desktop). To set it up by hand, see [docs/reference.md](docs/reference.md).
+Claude checks your computer, sets up and starts a local Minecraft server, and tells you how to join. There is nothing to configure by hand.
+
+## Once it starts...
 
 Now you can:
 
@@ -61,6 +53,16 @@ Then watch it happen. Frank Lloyd Wright's agent writes the brief for the house.
 It does small things just as happily: "put a round stone tower on that hill", "make it night", "undo that". Name an artwork and you get that painting, in blocks; say "make it look like Monet" and you get his style instead. Java and Bedrock players (phones, Xbox, tablets, consoles) can all join the same world.
 
 The designer and builder agents are studies of real people's published work. Each one is written from publicly available sources, and every source is cited: see [Sources and citations](#sources-and-citations).
+
+It uses sub-agents, skills and tools based on real architects, builders, artists, set designers. You can easily add new agents and skills based on YouTube transcripts and any other information you add. Just say 'add agent for [PAINTER NAME] and let Claude do the work.
+
+Notably this can be used by voice while on Xbox which is badass (IMHO).
+
+You can run multiple agent builds simultaneously, and interact with everything in real-time.
+
+Runs locally in Docker (included in this repo), and deploy to Apex if you would like.
+
+Intended to run locally for security purposes. Then the "vanilla" world is deployed to Apex / similar host which Claude Code does not have access to by default.
 
 ## How it works
 
