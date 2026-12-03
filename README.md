@@ -1,10 +1,12 @@
 # Craft with Claude
 
-![Fallingwater at dusk over its falls, with Claude's status bar and beacon showing a new request in the game](docs/images/header.jpg)
+![Two requests in the game, side by side: a Frank Lloyd Wright bungalow at dusk beside Fallingwater, and giant sheep set on fire on the beach, each with Claude's status bar showing the request](docs/images/bungalow-and-sheep.jpg)
 
 > Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
-Build in Minecraft, alone or with friends, by talking to [Claude Code](https://claude.com/claude-code).
+A POC for using Claude Code to build in Minecraft, live.
+
+(including voice w/ remote-control in the app, which is pretty badass when on xbox, imho)
 
 ## Setting up
 
@@ -45,7 +47,7 @@ Then watch. Frank Lloyd Wright's agent plans the house, Monet's directs the wate
 Small things work too: "put a round stone tower on that hill", "make it night", "undo that". Name a painting and you get that painting; say "make it look like Monet" and you get his style.
 
 - Java and Bedrock players (phones, tablets, Xbox, consoles) share one world.
-- Works by voice, even while playing on Xbox.
+- Works by voice when using the Claude app.
 - Several builds can run at once, live.
 - Agents are based on real architects, builders, artists and designers, written from public sources with every source cited ([Sources and citations](#sources-and-citations)). Say "add an agent for [name]" to make a new one.
 - Runs locally in Docker. Optionally deploy the finished, plain world to a host like Apex, which Claude Code can't reach.
@@ -107,13 +109,13 @@ Chat stays quiet. The beacon only uses empty air, so it never damages anything. 
 
 **Things you can say**
 
-| Say                               | What happens                                                         |
-| --------------------------------- | -------------------------------------------------------------------- |
-| "Build a round stone tower there" | It goes where you're looking: ground, hill or roof                   |
-| "Add a balcony to the tower"      | Claude finds the tower and adds to it                                |
-| "Another one, over there"         | The same build again, where you're looking                           |
-| "Undo that"                       | The last build is removed and what was there comes back              |
-| "Start a fresh world"             | A new world with new terrain; the old one is kept                    |
+| Say                               | What happens                                            |
+| --------------------------------- | ------------------------------------------------------- |
+| "Build a round stone tower there" | It goes where you're looking: ground, hill or roof      |
+| "Add a balcony to the tower"      | Claude finds the tower and adds to it                   |
+| "Another one, over there"         | The same build again, where you're looking              |
+| "Undo that"                       | The last build is removed and what was there comes back |
+| "Start a fresh world"             | A new world with new terrain; the old one is kept       |
 
 Some phrases happen instantly, with no thinking: "a bunch of sheep here", "set them on fire", "make them giant", "make one rainbow", "lightning", "turn the spiders into pigs", "make it night", "make it rain", "go faster", "make me tiny", "undo". The list is in `app/bridge/fast.py`.
 
@@ -129,15 +131,15 @@ For anything more than a simple shape, name who should design and build it, in a
 
 Or name no one: Claude picks the builder whose style fits best. There are 50 agents plus two reviewers, `anatomy` and `world-check`. Their skills are in `.claude/skills/` and their research in `docs/`. [docs/README.md](docs/README.md) explains how they fit together and how to add one.
 
-| Kind                           | Agents                                                                                                             | What they do                                                                                   |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| Kind                           | Agents                                                                                                             | What they do                                                                                  |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
 | Builders (12)                  | `grian`, `pearl`, `scar`, `synn0`, `bdubs`, `sausage`, `rizzial`, `zaypixel`, `cortez`, `keralis`, `rage`, `zonex` | Minecraft YouTubers' styles. They place the blocks: houses, statues, land, cities, factories. |
-| Architects (2)                 | `wright`, `gehry`                                                                                                  | Plan a building and review it.                                                                 |
-| Look designers (2)             | `mead`, `mcquarrie`                                                                                                | Plan the look of a place, vehicle or scene.                                                    |
-| Face and character artists (2) | `raven`, `trixie`                                                                                                  | Drag makeup styles. Plan a face, figure or statue.                                             |
-| Painters (2)                   | `monet`, `banksy`                                                                                                  | Plan a mural, facade, garden or scene in a painter's manner.                                   |
-| `anatomy`                      |                                                                                                                    | Checks a figure's proportions, pose, balance and left/right. Fixes come as numbers.            |
-| `world-check`                  |                                                                                                                    | Checks every build against the world's rules in `WORLD_CONFIG.md`.                             |
+| Architects (2)                 | `wright`, `gehry`                                                                                                  | Plan a building and review it.                                                                |
+| Look designers (2)             | `mead`, `mcquarrie`                                                                                                | Plan the look of a place, vehicle or scene.                                                   |
+| Face and character artists (2) | `raven`, `trixie`                                                                                                  | Drag makeup styles. Plan a face, figure or statue.                                            |
+| Painters (2)                   | `monet`, `banksy`                                                                                                  | Plan a mural, facade, garden or scene in a painter's manner.                                  |
+| `anatomy`                      |                                                                                                                    | Checks a figure's proportions, pose, balance and left/right. Fixes come as numbers.           |
+| `world-check`                  |                                                                                                                    | Checks every build against the world's rules in `WORLD_CONFIG.md`.                            |
 
 How it fits together, briefly:
 
@@ -156,13 +158,13 @@ How it fits together, briefly:
 /plugin install architects@craft-with-claude
 ```
 
-| Plugin               | Agents                                                                                                                                          |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Plugin               | Agents                                                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `architects` (15)    | `aalto`, `ando`, `bawa`, `brunelleschi`, `corbusier`, `gaudi`, `hadid`, `kahn`, `kuma`, `mies`, `niemeyer`, `palladio`, `sinan`, `tange`, `wren` |
-| `film-design` (4)    | `carter`, `cole`, `vermette`, `fraser`: production design, invented worlds, light                                                               |
-| `makeup-artists` (1) | `kimchi` (Kim Chi)                                                                                                                              |
-| `painters` (3)       | `dali`, `lichtenstein`, `mondrian`                                                                                                              |
-| `formula-1` (5)      | `f1` checks the 2026 rules; `rwanda`, `mclaren`, `williams` and `partners` style the Rwanda circuit, team looks and partner displays            |
+| `film-design` (4)    | `carter`, `cole`, `vermette`, `fraser`: production design, invented worlds, light                                                                |
+| `makeup-artists` (1) | `kimchi` (Kim Chi)                                                                                                                               |
+| `painters` (3)       | `dali`, `lichtenstein`, `mondrian`                                                                                                               |
+| `formula-1` (5)      | `f1` checks the 2026 rules; `rwanda`, `mclaren`, `williams` and `partners` style the Rwanda circuit, team looks and partner displays             |
 
 From your own copy, use `/plugin marketplace add ./`. Plugin agents carry the plugin's name (`architects:hadid`), but asking for "Zaha Hadid" still works.
 
@@ -231,12 +233,12 @@ Every agent is named after a real person, team or project:
 
 Anthropic supports several education programmes. This project isn't part of them or endorsed by them, but fits their aims:
 
-| Programme                                                                                   | What it does                                                                     | How this could be used                                                             |
-| ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| [CodePath](https://www.anthropic.com/news/anthropic-codepath-partnership)                   | Claude and Claude Code in computer science courses for 20,000+ students          | A small open-source codebase to contribute to: a shape, a test, an agent           |
-| [Teach For All](https://www.anthropic.com/news/anthropic-teach-for-all)                     | AI training for educators in 63 countries                                        | A class activity: give instructions, see the result, read the agents' own rules    |
-| [Claude Corps](https://www.codepath.org/news/introducing-claude-corps)                      | Fellows spend a year helping non-profits use AI                                  | An example of fitting Claude Code to a system with guard rails                     |
-| [Gates Foundation partnership](https://www.anthropic.com/news/gates-foundation-partnership) | Grants, credits and support for health, education and economic mobility         | Runs on one ordinary computer; players join from devices they already have         |
+| Programme                                                                                   | What it does                                                            | How this could be used                                                          |
+| ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [CodePath](https://www.anthropic.com/news/anthropic-codepath-partnership)                   | Claude and Claude Code in computer science courses for 20,000+ students | A small open-source codebase to contribute to: a shape, a test, an agent        |
+| [Teach For All](https://www.anthropic.com/news/anthropic-teach-for-all)                     | AI training for educators in 63 countries                               | A class activity: give instructions, see the result, read the agents' own rules |
+| [Claude Corps](https://www.codepath.org/news/introducing-claude-corps)                      | Fellows spend a year helping non-profits use AI                         | An example of fitting Claude Code to a system with guard rails                  |
+| [Gates Foundation partnership](https://www.anthropic.com/news/gates-foundation-partnership) | Grants, credits and support for health, education and economic mobility | Runs on one ordinary computer; players join from devices they already have      |
 
 Details and sources: [docs/designers/partners.md](docs/designers/partners.md).
 
