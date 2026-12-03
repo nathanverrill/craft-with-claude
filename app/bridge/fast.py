@@ -8,7 +8,7 @@ a second. The model is then told it is done and only confirms it.
 the mobs the fast path last made or touched, else the mobs around that spot.
 
 Phrases (after lower-casing and dropping punctuation and "please"):
-    phoebe                                  a bunch of sheep there, 5 times their size, one rainbow
+    phoebe                                  sheep one by one, one rainbow, 2x, 5x, then they blow up
     (put a) (whole) bunch of <mobs> (here|there)
     turn (the|those) <mobs> into <mobs>
     set (them|those <mobs>) on fire
@@ -139,7 +139,7 @@ def fire(ctx: Ctx, word):
 
 def scale(ctx: Ctx, word, size: str):
     sel, what = ctx.target(word)
-    value = {"giant": 5, "huge": 5, "big": 3, "tiny": 0.3, "small": 0.5, "normal": 1}[size]
+    value = {"giant": 5, "huge": 5, "big": 2, "tiny": 0.3, "small": 0.5, "normal": 1}[size]
     ctx.cmd(f"execute as {sel} run attribute @s minecraft:scale base set {value}")
     ctx.done.append(f"made {what} {size} (scale {value})")
 
@@ -195,14 +195,46 @@ def another(ctx: Ctx):
 
 
 # Chains: steps run one after another, each followed by a chime that rises,
-# with a short pause, so the player sees and hears every step land. They run
-# in the background, so the hook still answers at once.
-CHAINS = {
-    "phoebe": [lambda c: bunch(c, "sheep"), lambda c: scale(c, "them", "giant"), lambda c: rainbow(c)],
-}
-PAUSE = 0.9  # seconds between steps
+# with a pause before each, so the player sees and hears every step land.
+# They run in the background, so the hook still answers at once.
 CHIME = "minecraft:block.note_block.bell"
-PITCHES = [1.0, 1.26, 1.5, 2.0]  # a rising arpeggio, one note a step
+PITCHES = [1.0, 1.19, 1.41, 1.68, 2.0]  # a rising scale, one note a step
+POP = "minecraft:entity.chicken.egg"
+ONE_BY_ONE = 0.18  # seconds between sheep
+
+
+def sheep_one_by_one(ctx: Ctx, n: int = BUNCH):
+    """The sheep appear one at a time, each with a soft pop."""
+    x, y, z = ctx.spot
+    r = random.Random()
+    for i in range(n):
+        ctx.cmd(f"summon sheep {x + r.randint(-4, 4)} {y} {z + r.randint(-4, 4)}")
+        ctx.cmd(f"execute at {ctx.player} run playsound {POP} master {ctx.player} ~ ~ ~ 0.8 {0.8 + i * 0.05:.2f}")
+        time.sleep(ONE_BY_ONE)
+    ctx.remember("sheep")
+    ctx.done.append(f"{n} sheep at {x} {y} {z}, one by one")
+
+
+def blow_up(ctx: Ctx, word="them"):
+    """Each one goes off in an explosion of particles and sound and is gone;
+    the ground is left as it was (real TNT would crater the land)."""
+    sel, what = ctx.target(word)
+    ctx.cmd(f"execute as {sel} at @s run particle minecraft:explosion_emitter ~ ~1 ~")
+    ctx.cmd(f"execute at {ctx.player} run playsound minecraft:entity.generic.explode master {ctx.player} ~ ~ ~ 1 0.8")
+    ctx.cmd(f"execute as {sel} at @s run tp @s ~ -200 ~")
+    ctx.done.append(f"blew up {what}")
+
+
+# Each step: (seconds to wait before it, what it does). A chime follows every step.
+CHAINS = {
+    "phoebe": [
+        (0.0, sheep_one_by_one),
+        (0.8, lambda c: rainbow(c)),
+        (1.8, lambda c: scale(c, "them", "big")),     # twice the size
+        (1.8, lambda c: scale(c, "them", "giant")),   # five times
+        (1.0, blow_up),
+    ],
+}
 
 
 def chime(ctx: Ctx, step: int):
@@ -211,12 +243,11 @@ def chime(ctx: Ctx, step: int):
 
 
 def run_chain(rcon, player: str, name: str, spot, look_target=None, player_view=None) -> list[str]:
-    """Every step of a chain, a chime after each, a pause between them."""
+    """Every step of a chain, after its pause, with a chime after each."""
     ctx = Ctx(rcon, player, look_target, player_view)
     ctx._spot = tuple(spot)
-    for i, step in enumerate(CHAINS[name]):
-        if i:
-            time.sleep(PAUSE)
+    for i, (pause, step) in enumerate(CHAINS[name]):
+        time.sleep(pause)
         step(ctx)
         chime(ctx, i)
     return ctx.done
@@ -227,8 +258,8 @@ def start_chain(ctx: Ctx, name: str):
     subprocess.Popen([sys.executable, "-m", "bridge", "chain", name, str(x), str(y), str(z), ctx.player],
                      cwd=os.getcwd(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                      start_new_session=True)
-    ctx.done.append(f"started the {name} chain at {x} {y} {z}: a bunch of sheep, then giant, then one rainbow, "
-                    "each with a chime")
+    ctx.done.append(f"started the {name} chain at {x} {y} {z}: sheep one by one, one rainbow, twice the size, "
+                    "five times the size, then they blow up, each step with a chime")
 
 
 RULES = [
