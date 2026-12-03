@@ -2,6 +2,8 @@
 
 > Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
+© 2026 Nathan Verrill · [MIT License](LICENSE) · [github.com/nathanverrill/craft-with-claude](https://github.com/nathanverrill/craft-with-claude)
+
 _An as-is proof of concept, built for learning. See [the fine print](#the-fine-print) below._
 
 This POC was created with [Claude Code](https://claude.com/claude-code) to build in single and multiplayer Minecraft with... Claude Code.
@@ -30,13 +32,19 @@ Starting the server accepts the [Minecraft EULA](https://aka.ms/MinecraftEULA). 
 
 Now you can:
 
-Join the world in your Minecraft client and say what you want. Start with something that happens the moment you say it:
+Join the world in your Minecraft client, point somewhere and say (or type) what you want in Claude Code / Claude App.
 
 > "Sheep."
 
+That's easy, have more fun:
+
 > "Make them giant."
 
+Then...
+
 > "Set them on fire."
+
+Then...
 
 > "Blow them up."
 
@@ -48,7 +56,7 @@ It picks the best-known Water Lilies, finds a public-domain picture of it and la
 
 Then the big one:
 
-> "Build Fallingwater on a lake that looks like Monet's water lilies. Have Trixie Mattel decorate the inside, and hang paintings by famous artists on the walls."
+> "Build Fallingwater on a river that looks like Monet painted it. Have Trixie Mattel decorate the inside, and hang paintings by famous artists on the walls. Put a fenced farm around it with rainbow sheep."
 
 Then watch it happen. Frank Lloyd Wright's agent writes the brief for the house. Monet's directs the water, the lilies and the light. A builder who works in a Minecraft YouTuber's style raises it block by block in front of you. Trixie Mattel's does the interior, in pink, and the painters fill the walls. Each one has its own bar on your screen saying what it is doing.
 
@@ -232,12 +240,12 @@ Every agent here is named after a real person, team or project and written from 
 
 Anthropic supports several education programmes. This project is not part of any of them and is not endorsed by them or by Anthropic, but it fits the same aims:
 
-| Programme | What it does | How this project could be used |
-| --- | --- | --- |
-| [CodePath](https://www.anthropic.com/news/anthropic-codepath-partnership) | Puts Claude and Claude Code at the centre of computer science courses for more than 20,000 students at community colleges, state schools and historically Black colleges, including an open-source capstone | A small, readable open-source codebase to contribute to with Claude Code: add a shape, a test, an agent or a skill, and send a pull request |
-| [Teach For All](https://www.anthropic.com/news/anthropic-teach-for-all) | AI training for educators in 63 countries, including an AI fluency series | A classroom activity for AI fluency: students give instructions, see what an AI does with them, read the instructions the agents themselves follow, and discuss the limits |
-| [Claude Corps](https://www.codepath.org/news/introducing-claude-corps) | Fellows spend a year helping non-profits use AI | A worked example of fitting Claude Code to an existing system with guard rails, for a library, a club or an after-school programme |
-| [Gates Foundation partnership](https://www.anthropic.com/news/gates-foundation-partnership) | Grants, Claude credits and technical support for health, education and economic mobility | Runs on one ordinary computer, and players join from a phone or a console they already have |
+| Programme                                                                                   | What it does                                                                                                                                                                                                | How this project could be used                                                                                                                                             |
+| ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [CodePath](https://www.anthropic.com/news/anthropic-codepath-partnership)                   | Puts Claude and Claude Code at the centre of computer science courses for more than 20,000 students at community colleges, state schools and historically Black colleges, including an open-source capstone | A small, readable open-source codebase to contribute to with Claude Code: add a shape, a test, an agent or a skill, and send a pull request                                |
+| [Teach For All](https://www.anthropic.com/news/anthropic-teach-for-all)                     | AI training for educators in 63 countries, including an AI fluency series                                                                                                                                   | A classroom activity for AI fluency: students give instructions, see what an AI does with them, read the instructions the agents themselves follow, and discuss the limits |
+| [Claude Corps](https://www.codepath.org/news/introducing-claude-corps)                      | Fellows spend a year helping non-profits use AI                                                                                                                                                             | A worked example of fitting Claude Code to an existing system with guard rails, for a library, a club or an after-school programme                                         |
+| [Gates Foundation partnership](https://www.anthropic.com/news/gates-foundation-partnership) | Grants, Claude credits and technical support for health, education and economic mobility                                                                                                                    | Runs on one ordinary computer, and players join from a phone or a console they already have                                                                                |
 
 The details of each programme, with sources, are in [docs/designers/partners.md](docs/designers/partners.md).
 
