@@ -453,6 +453,31 @@ def achievement(s: dict) -> str:
             f"{', then '.join(z)}. Why it matters: ")
 
 
+PAUSE = 600  # seconds between activity that still count as working time
+
+
+def working_seconds(turns: list[dict], pause: float = PAUSE) -> tuple[float, float]:
+    """(working, busy): time with a prompt or an agent running, counting pauses
+    of up to `pause` seconds as working; and the time Claude itself was busy."""
+    iv = []
+    for t in turns:
+        iv.append((t["start"], t["end"]))
+        iv += [(a["start"], a["end"]) for a in t["agents"] if a.get("start") and a.get("end")]
+    if not iv:
+        return 0.0, 0.0
+    iv.sort()
+
+    def union(gap):
+        total, (cs, ce) = 0.0, iv[0]
+        for s, e in iv[1:]:
+            if s <= ce + gap:
+                ce = max(ce, e)
+            else:
+                total, cs, ce = total + ce - cs, s, e
+        return total + ce - cs
+    return union(pause), union(0)
+
+
 def report(since: float, until: float | None = None) -> tuple[str, dict]:
     until = until or time.time()
     turns = [t for t in read(TURNS) if since <= t["start"] <= until]
@@ -477,6 +502,8 @@ def report(since: float, until: float | None = None) -> tuple[str, dict]:
             "worlds": snaps, "git": git,
             "totals": {"requests": len(reqs),
                        "active_seconds": sum(s["seconds"] for s in reqs),
+                       "working_hours": round(working_seconds(turns)[0] / 3600, 1),
+                       "claude_busy_hours": round(working_seconds(turns)[1] / 3600, 1),
                        "median_request_seconds": med([s["seconds"] for s in reqs]),
                        "median_feedback_seconds": med([s["feedback_seconds"] for s in reqs
                                                        if s["feedback_seconds"] is not None]),
@@ -493,8 +520,9 @@ def report(since: float, until: float | None = None) -> tuple[str, dict]:
     T = data["totals"]
     lines = [f"# Craft with Claude report, {data['since']} to {data['until']}", "",
              "## Totals", "",
-             (f"- Requests: {T['requests']}, active time {_dur(T['active_seconds'])}, "
-             f"median {_dur(T['median_request_seconds'])} per request"),
+             (f"- {T['working_hours']} working hours (time with a prompt or an agent running, pauses "
+              f"of up to {PAUSE // 60} minutes counted); Claude busy for {T['claude_busy_hours']} of them"),
+             f"- Requests: {T['requests']}, median {_dur(T['median_request_seconds'])} per request",
              f"- In-game feedback: median {T['median_feedback_seconds'] if T['median_feedback_seconds'] is not None else 'n/a '}s after a prompt (logged from 2026-12-02)",
              (f"- Tokens: {_k(total_in)} in ({round(100 * T['cache_read_share'])}% read from cache), "
              f"{_k(tok['output'])} out ({_k(tok['thinking'])} of it thinking)")]
