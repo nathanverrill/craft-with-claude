@@ -2,7 +2,7 @@
 
 Craft with Claude · © 2026 Nathan Verrill · github.com/nathanverrill/craft-with-claude · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
-Branch `llama`. Claude Code can run on a model served by Ollama on this computer, so a request never leaves it. Anthropic does not support this ("doesn't support routing Claude Code to non-Claude models through any gateway"), so anything that breaks is ours.
+Branch `llama`. **Claude Code is still the harness**: the same tools, hooks, bridge, fast path, saved builds and logs, with only the model swapped. Claude Code can run on a model served by Ollama on this computer, so a request never leaves it. Anthropic does not support this ("doesn't support routing Claude Code to non-Claude models through any gateway"), so anything that breaks is ours.
 
 ## How to run it
 
@@ -18,6 +18,7 @@ The script:
 - **Endpoint.** It points Claude Code at Ollama's Anthropic-compatible endpoint (`/v1/messages`), which streams and handles tool calls.
 - **Models.** Every model alias and every subagent runs on that model.
 - **Fitting the window.** It states the real window (`CLAUDE_CODE_MAX_CONTEXT_TOKENS`) and turns off thinking and beta fields. It uses the short system prompt and keeps only Bash, Read, Edit and Write, with no MCP tools.
+- **Short instructions.** It reads `app/LOCAL.md`, a one-page version, instead of `CLAUDE.md` (`CLAUDE_CODE_DISABLE_CLAUDE_MDS=1`, `--append-system-prompt-file`). It also leaves the per-machine parts out of the system prompt, so the model server can reuse its reading of it from one request to the next (`--exclude-dynamic-system-prompt-sections`).
 - **Traffic.** It stops update checks and telemetry (`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`).
 
 Everything is set in that one process's environment. A normal `claude` keeps using Anthropic, and the hooks (fast path, beacon, status, logs) work the same on both, because they don't use a model.
@@ -45,7 +46,18 @@ Setup: an Apple M1 Pro with 32 GB, `qwen3:8b` (Q4_K_M, 40,960-token window) agai
 - **Anything deterministic is as fast as ever.** The fast path, saved `.nbt` builds and bridge commands run the same on either model. So does live placement: 3,377 blocks in about 10 s.
 - **Judgement is what a small local model lacks.** It followed an exact instruction, but it missed what a request implied (a saved build) and ignored the note that the fast path had already done the job.
 
-## Achievements
+## With the short instructions
+
+With `app/LOCAL.md` in place of `CLAUDE.md`, every local request worked:
+
+- **Diamond sword:** 1 min 26 s.
+- **"Put another fallen RuPaul statue where I'm looking":** blocks after 48 s. This had failed before.
+- **"make it day":** reply after 33 s, with the command no longer sent twice.
+- **"put another one there":** 3,377 blocks after 5.7 s.
+
+The first request carried about 14,600 tokens, against 26,000 with `CLAUDE.md`. The full table is in `docs/achievements.md`.
+
+## Achievements (first runs, before the short instructions)
 
 - **Achieved:** Claude Code running entirely on this computer, with no request leaving it.
   - **Measured by:** a diamond sword in the player's hand after 1 min 59 s, and a 3,377-block saved statue placed after 2 min 6 s, both on `qwen3:8b` through Ollama.
@@ -63,5 +75,4 @@ Setup: an Apple M1 Pro with 32 GB, `qwen3:8b` (Q4_K_M, 40,960-token window) agai
 ## Next steps
 
 - **A faster or bigger model.** A model better at tool use (Ollama's examples include qwen3.5 and gemma4) or a bigger one would close part of the judgement gap. It needs a download, and nothing has been downloaded yet.
-- **A short `CLAUDE.md` for local sessions:** just the bridge commands and the "another one" rule. It would roughly halve the reading time and make the saved-build case obvious.
 - **A mixed setup.** Claude would run the session and a local model the small jobs, through a gateway such as LiteLLM. That is not set up yet.

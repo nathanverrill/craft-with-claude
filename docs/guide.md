@@ -2,7 +2,7 @@
 
 ![Build by voice while you play: run /remote-control, talk from your phone and watch Claude build live. The idea, how it works, what you can say, cross-platform joining, security and the optional deploy](images/craftwithclaude.jpg)
 
-> Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
+> Craft with Claude · © 2026 Nathan Verrill · [github.com/nathanverrill/craft-with-claude](https://github.com/nathanverrill/craft-with-claude) · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
 [Back to the README](../README.md)
 
@@ -210,6 +210,22 @@ sequenceDiagram
     Claude-->>You: "Built a 120-block Eiffel Tower 20 blocks south of you."
 ```
 
+## Running on a local model, with no internet for Claude
+
+Claude Code can run on an open model on your own computer instead of Claude. **Claude Code is still the harness**: the same agents' tools, hooks, bridge, instant phrases, saved builds and logs. Only the model changes. During a local run, the Claude Code process connected to nothing but the model server on the same computer.
+
+```sh
+ollama pull qwen3:8b             # once, the only download
+app/scripts/claude-local.sh      # Claude Code on the local model
+```
+
+- **What stays instant:** "make it day", "put another one there" and the other quick phrases are done before any model runs, so they're as fast as with Claude.
+- **What works, slowly:** plain commands and saved builds ("give me a diamond sword", "put the fallen RuPaul there") take one to two minutes on an 8-billion-parameter model on a laptop. Most of that is the model reading its instructions.
+- **What needs Claude:** designed builds (houses, statues, landscapes) and requests that need judgement. A small local model misses what a request implies.
+- **Players still sign in online.** Minecraft checks Java and Bedrock accounts with Mojang and Xbox Live when someone joins, so a fully offline game would also need the server's offline mode, which this project doesn't set up.
+
+Not supported by Anthropic. Measurements and setup: [docs/changes/2026-12-03-local-models.md](changes/2026-12-03-local-models.md) and [docs/achievements.md](achievements.md).
+
 ## What you pick up along the way
 
 It's a game first. But a lot rubs off:
@@ -388,7 +404,7 @@ Two things outside this project connect on their own, as for anyone running Mine
 - **The first start downloads the server** (Docker image, Paper, Geyser, Floodgate, mcpq) at pinned versions. The optional live-connection client comes from PyPI.
 - **Minecraft checks accounts** with Mojang and Xbox Live.
 
-Claude Code is a cloud service, so what Claude reads and writes goes to Anthropic.
+Claude Code is a cloud service, so what Claude reads and writes goes to Anthropic. The exception is a session on a local model (see [Running on a local model](#running-on-a-local-model-with-no-internet-for-claude)): then what the model reads and writes stays on your computer.
 
 **Sent to Anthropic** (besides what you let Claude Code send)
 

@@ -18,6 +18,8 @@
 #   may refuse, stops update checks and telemetry, uses the short system prompt and drops
 #   MCP tools and every tool but Bash, Read, Edit and Write, to leave room in a small window.
 #
+# Instead of CLAUDE.md it reads app/LOCAL.md, a short version: keep the two in step.
+#
 # Not supported by Anthropic: see docs/changes/2026-12-03-local-models.md.
 set -euo pipefail
 
@@ -67,6 +69,10 @@ export MAX_THINKING_TOKENS=0
 export CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1
 export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
 export CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT=1
+# A short instructions file instead of CLAUDE.md, which is too long for a small model to read quickly.
+export CLAUDE_CODE_DISABLE_CLAUDE_MDS=1
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 
 # Only the tools a game request needs, so the prompt fits a small window (LOCAL_TOOLS=default for all).
-exec claude --model "$NAME" --tools "${LOCAL_TOOLS:-Bash,Read,Edit,Write}" --disallowedTools "mcp__*" "$@"
+exec claude --model "$NAME" --append-system-prompt-file "$ROOT/app/LOCAL.md" \
+  --exclude-dynamic-system-prompt-sections --tools "${LOCAL_TOOLS:-Bash,Read,Edit,Write}" --disallowedTools "mcp__*" "$@"

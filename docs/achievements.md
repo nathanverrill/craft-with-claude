@@ -9,13 +9,21 @@ Every figure here comes from the project's own logs in `app/logs/` (gitignored, 
 | `events.jsonl` (1,473 events) | every prompt heard, command, block batch, undo and fast phrase |
 | `turns.jsonl` (512 turns) | each Claude Code turn, with its time, tokens and model |
 | `worlds.jsonl` (40 snapshots) | the worlds' sizes and blocks placed |
-| `local-model.jsonl` (7 runs) | the local-model comparison runs |
+| `local-model.jsonl` (11 runs) | the local-model comparison runs |
 
 Time is given as working hours.
 
-## Headline: it runs on this computer alone
+## Headline: Claude Code runs on this computer alone
 
-With `app/scripts/claude-local.sh`, Claude Code runs on a model served by Ollama on this computer, and nothing in the loop needs the internet:
+**Claude Code is still the harness.** With `app/scripts/claude-local.sh`, the same Claude Code setup runs on an open model served by Ollama on this computer. These all stay exactly the same as with Claude:
+
+- tools and hooks
+- the bridge
+- instant phrases
+- saved builds
+- logs
+
+Only the model changes, and nothing in the loop needs the internet:
 
 | Part | Where it runs |
 |---|---|
@@ -24,37 +32,50 @@ With `app/scripts/claude-local.sh`, Claude Code runs on a model served by Ollama
 | Bridge | RCON and a live connection, both local |
 | Players | Java on this computer, Bedrock over the home network |
 
-- **Achieved:** Claude Code playing in Minecraft with no internet connection.
-  - **Measured by:** during a 2-minute local run, every one of the 120 per-second samples of the Claude Code process's network connections showed exactly one: Ollama on this computer (`[::1]:11434`). There were none to Anthropic or anywhere else (`lsof`, 2026-12-03). On the same setup, a diamond sword reached the player's hand after 1 min 59 s and a 3,377-block statue was placed from a saved build after 2 min 6 s.
-  - **By doing:** a launcher that points Claude Code at Ollama's Anthropic-compatible endpoint. It runs every agent on the local model, states the model's real context window, trims the prompt to fit, and turns off update checks and telemetry.
-  - **Why it matters:** it works in a classroom, on a plane or on a locked-down network. A player's words never leave the computer, and there is no per-request cost.
-  - **Caveats:**
-    - These samples cover only the Claude Code process.
-    - It has not been tried with Wi-Fi switched off.
-    - The first download of the model and the server needs the internet, once.
-    - Anthropic doesn't support Claude Code on non-Claude models.
-- **Achieved:** the instant layer is the same speed on a local model.
+This is a point for Anthropic in the open-model and local-model conversation. Claude Code is the agent harness, whichever model runs behind it.
+
+- **Achieved:** Claude Code playing in Minecraft with no internet connection for the model.
+  - **Measured by:** every one of the 120 per-second samples of the Claude Code process's connections during a local run showed exactly one connection: Ollama on this computer (`[::1]:11434`). There were none to Anthropic or anywhere else (`lsof`, 2026-12-03). On that setup:
+    - a diamond sword reached the player in 86 s;
+    - "Put another fallen RuPaul statue where I'm looking" placed 3,377 blocks in 48 s;
+    - both ran on `qwen3:8b` on an M1 Pro laptop.
+  - **By doing:** a launcher that points Claude Code at Ollama's Anthropic-compatible endpoint, with every agent on the local model. It states the model's real window, turns off update checks and telemetry, and uses a short instructions file.
+  - **Why it matters:** it works in a classroom, on a plane or on a locked-down network. Players' words never leave the computer, there is no per-request cost, and it is still Claude Code.
+- **Achieved:** a short instructions file made the local model faster and right.
   - **Measured by:**
-    - "make it day" done in 0.08 s on the local model (0.03 s on Claude).
-    - "put another one there" put a 3,377-block saved statue in the world within 10 s, while the local model was still reading its prompt.
-  - **By doing:** fast phrases, saved `.nbt` builds and live placement all run outside the model, in hooks and the bridge.
+    - The prompt fell from about 26,000 to 14,600 tokens.
+    - The sword went from 119 s to 86 s.
+    - "make it day" replies went from 2 min 12 s to 33 s, and the command is no longer sent twice.
+    - The RuPaul request went from a failure after 6.5 min to blocks in 48 s.
+  - **By doing:** `app/LOCAL.md`, a one-page version of `CLAUDE.md` with the bridge commands and the saved-build rule. Local sessions read it instead of the full file.
+  - **Why it matters:** a small model is held back mostly by how much it has to read. Short, exact instructions make it usable.
+- **Achieved:** the instant layer is as fast on a local model.
+  - **Measured by:** "make it day" done in 0.04 s, and "put another one there" put a 3,377-block saved statue in the world in 5.7 s, while the model was still reading.
+  - **By doing:** fast phrases, saved `.nbt` builds and live placement all run in the hooks and the bridge, outside the model.
   - **Why it matters:** whatever model is chosen, the moments players notice most stay instant.
-- **Achieved:** an honest local-versus-Claude comparison on the same requests.
-  - **Measured by:** Claude Opus 5.5 handed over the sword in 2.5 s against the local model's 119 s, about 48 times faster. Claude placed "another fallen RuPaul statue" in 21.6 s. The local model failed that request after 6.5 min: it didn't know saved builds exist and sent an empty spec three times.
-  - **By doing:** `app/scripts/bench_local.py`. It runs the same prompts through both setups and logs the timings, the tokens and what reached the game.
-  - **Why it matters:** the choice rests on numbers. A small local model handles fixed commands and saved builds offline. Designed builds need Claude.
+- **Achieved:** a measured local-versus-Claude comparison.
+  - **Measured by:** Claude Opus 5.5 was still much faster: 2.5 s for the sword, about 34 times faster, and 21.6 s for the statue.
+  - **By doing:** `app/scripts/bench_local.py`. It runs the same prompts through both setups and logs the timings, the tokens and what reached the game in `app/logs/local-model.jsonl`.
+  - **Why it matters:** the choice rests on numbers. A small local model handles commands and saved builds offline. Designed builds still need Claude.
+- **Caveats:**
+  - **Sign-ins:** Minecraft checks Java and Bedrock sign-ins with Mojang and Xbox Live when a player joins. A fully offline game would also need the server's offline mode, which isn't set up.
+  - **Downloads:** the model and the server need the internet once, to download.
+  - **Not tested with Wi-Fi off:** the proof so far is the process's connections.
+  - **Not supported by Anthropic:** Anthropic doesn't support Claude Code on non-Claude models.
 
 ## Local model runs (Apple M1 Pro, 32 GB; qwen3:8b, 40,960-token window)
 
-| Request | Local qwen3 8B | Claude Opus 5.5 |
-|---|---|---|
-| "make it day" | game changed in 0.08 s (fast phrase); reply after 2 min 12 s; the command was sent twice | 0.03 s; reply after 4.8 s |
-| "put another one there" | 3,377 blocks in 10 s; reply after 1 min 51 s | the same hook |
-| "Give me a diamond sword." | 1 min 59 s | 2.5 s |
-| "Put the saved build app/builds/fallen_rupaul.nbt where I'm looking." | 2 min 6 s | not run |
-| "Put another fallen RuPaul statue where I'm looking." | failed after 6.5 min | 21.6 s |
+Times run from the prompt to the change in the game. The whole turn is in brackets.
 
-Nearly all of the local wait is the model reading its prompt (13k to 26k tokens, at about 220 tokens a second) before it writes a word. See `docs/changes/2026-12-03-local-models.md`.
+| Request | Local, full `CLAUDE.md` | Local, `app/LOCAL.md` | Claude Opus 5.5 |
+|---|---|---|---|
+| "make it day" | 0.08 s (2 min 12 s; command sent twice) | 0.04 s (33 s) | 0.03 s (4.8 s) |
+| "put another one there" | 3,377 blocks in 10 s (1 min 51 s) | 3,377 blocks in 5.7 s (38 s) | the same phrase, no model |
+| "Give me a diamond sword." | 1 min 59 s (2 min 15 s) | 1 min 26 s (1 min 39 s) | 2.5 s (7.1 s) |
+| "Put another fallen RuPaul statue where I'm looking." | failed after 6.5 min | 48 s (1 min 10 s) | 21.6 s (26.5 s) |
+| "Put the saved build app/builds/fallen_rupaul.nbt where I'm looking." | 2 min 6 s (2 min 44 s) | not run | not run |
+
+Nearly all of the local wait is the model reading its prompt before it writes a word. See `docs/changes/2026-12-03-local-models.md`.
 
 ## The project so far
 
