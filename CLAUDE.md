@@ -75,6 +75,7 @@ Passwords, logins and network addresses must not enter the conversation, because
 - Run `app/scripts/backup.sh` before destructive edits: large clears, terrain changes, anything over existing builds. `bridge undo` covers ordinary builds (up to 400,000 changed blocks, without chest contents), not these.
 - Never deploy unless explicitly asked. Deploys go through `/deploy`: each one uploads the active world to Apex as a folder of the same name (`world-v2`), archives it locally and cuts a GitHub release with the same number. Never attach world files to a release.
 - "Who do I friend on Xbox?": this dev server is `DEV_GAMERTAG` in `app/.env`, production (Apex) is `APEX_GAMERTAG`. Say which server each is for.
+- Every page, report or document made about this project carries the same line at the top, always visible: "Craft with Claude · © 2026 Nathan Verrill · github.com/nathanverrill/craft-with-claude · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang."
 - Reply in one short sentence, e.g. "Built a 120-block Eiffel Tower 20 blocks north of you."
 
 ## Designed builds
