@@ -217,7 +217,7 @@ def parse_session(path: Path) -> list[dict]:
                     continue
         if cur is None:
             continue
-        if t is not None:
+        if t is not None and row.get("type") in ("assistant", "user"):  # not bookkeeping written later
             cur["_times"].append(t)
         if row.get("type") == "assistant":
             if cur["first_reply_seconds"] is None and t is not None:
