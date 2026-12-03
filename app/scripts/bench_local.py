@@ -46,12 +46,17 @@ def game_effects(events: list[dict]) -> dict:
             "kinds": sorted({e.get("kind") for e in events})}
 
 
-def run(runner: str, prompt: str, max_turns: int) -> dict:
+def run(runner: str, prompt: str, max_turns: int, limit: float = 600) -> dict:
     offset = stats.EVENTS.stat().st_size if stats.EVENTS.exists() else 0
+    started = time.time()  # wall clock, to compare with the event log's timestamps
     start = time.monotonic()
-    proc = subprocess.run(
-        RUNNERS[runner] + ["-p", prompt, "--output-format", "json", "--max-turns", str(max_turns)],
-        cwd=ROOT, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    try:
+        proc = subprocess.run(
+            RUNNERS[runner] + ["-p", prompt, "--output-format", "json", "--max-turns", str(max_turns)],
+            cwd=ROOT, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=limit)
+    except subprocess.TimeoutExpired as e:  # given up: counts as a failure, with what it said so far
+        proc = subprocess.CompletedProcess(e.cmd, -1, (e.stdout or b"").decode() if isinstance(e.stdout, bytes)
+                                           else (e.stdout or ""), f"gave up after {limit:.0f} s")
     wall = time.monotonic() - start
     raw = proc.stdout
     try:
@@ -61,7 +66,7 @@ def run(runner: str, prompt: str, max_turns: int) -> dict:
     models = list((res.get("modelUsage") or {}).keys())
     usage = res.get("usage") or {}
     row = {
-        "ts": stats.now_iso(), "runner": runner, "models": models, "prompt": prompt,
+        "ts": stats.now_iso(), "started": started, "runner": runner, "models": models, "prompt": prompt,
         "wall_s": round(wall, 1), "ttft_s": round((res.get("ttft_ms") or 0) / 1000, 1),
         "model_turns": res.get("num_turns"), "error": res.get("is_error"),
         "input_tokens": (usage.get("input_tokens") or 0) + (usage.get("cache_read_input_tokens") or 0),

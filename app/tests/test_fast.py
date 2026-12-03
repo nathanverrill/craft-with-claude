@@ -99,3 +99,37 @@ def test_explode_blows_up_them_when_there_are_some(tmp_path, monkeypatch):
     _done, sent = run("explode.", tmp_path, monkeypatch)
     assert any("explosion_emitter" in c and "type=sheep" in c for c in sent)
     assert not any(c.startswith("summon tnt") for c in sent)
+
+
+def test_slash_runs_the_command_as_said():
+    class Rcon:
+        sent = []
+
+        def command(self, c):
+            self.sent.append(c)
+            return "ok"
+
+    for said, sent in [("slash give me a diamond sword", "give steve diamond_sword"),
+                       ("Slash time set day.", "time set day"),
+                       ("slash give me diamond_sword 3", "give steve diamond_sword 3"),
+                       ("slash summon pig", "execute at steve run summon pig"),
+                       ("slash tp me 100 80 -40", "tp steve 100 80 -40")]:
+        rule, m = fast.match(said)
+        ctx = fast.Ctx(Rcon(), "steve", None, None)
+        rule(ctx, m)
+        assert Rcon.sent[-1] == sent
+
+
+def test_saved_build_phrases_are_fast_only_for_a_whole_match():
+    assert fast.match("Put the hearth house there.")[1][1] == "hearth house"
+    assert fast.match("Put another RuPaul over there.")[1][1] == "rupaul"
+    assert fast.match("Make a little stone platform right there.") is None
+
+
+def test_blocked_prompts_are_told_to_the_model_later(tmp_path, monkeypatch):
+    monkeypatch.setattr(fast, "UNTOLD", tmp_path / "untold.json")
+    fast.remember_untold("sheep", ["summoned 12 sheep"])
+    fast.remember_untold("Put the hearth house there.", ["putting hearth_house (4 files)"])
+    assert fast.take_untold() == ['"sheep": summoned 12 sheep',
+                                  '"Put the hearth house there.": putting hearth_house (4 files)']
+    assert fast.take_untold() == []

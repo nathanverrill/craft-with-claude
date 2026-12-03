@@ -636,9 +636,16 @@ def cmd_heard() -> None:
             stats.log_event("fast", prompt=prompt[:500], error=str(e)[:200])
         if done:
             stats.log_event("fast", prompt=prompt[:500], done=done, seconds=round(time.time() - began, 2))
+            if os.environ.get("CRAFT_FAST_BLOCK"):  # done: no model needed, so none is asked
+                fast.remember_untold(prompt, done)  # told to the model with its next prompt
+                print(json.dumps({"decision": "block", "reason": "Done in the game: " + "; ".join(done) + "."}))
+                return
             print("Already done in the game by the fast path (do not do it again): " + "; ".join(done)
                   + ". Reply in one short sentence that it is done.")
             return
+    if untold := fast.take_untold():  # what the fast path did while the model was not asked
+        print("Since your last turn, the fast path did these in the game, without you (they are "
+              "in `bridge list` and can be undone): " + " | ".join(untold))
     if not is_game_request(prompt):
         stats.log_event("heard", prompt=prompt[:500], shown=False, game=False)
         return  # about the project, not the game: nothing to show in it
@@ -965,10 +972,19 @@ def cmd_cube(rcon: Rcon, args) -> None:
           f"facing {args.facing}, {len(grid['palette'])} kinds of block")
 
 
-def cmd_put(rcon: Rcon, args) -> None:
+def cmd_put(rcon: Rcon, args) -> tuple:
     """Place a cube of blocks (a builder's .grid.json, or a structure .nbt)
     at --at/--facing, or at the origin and facing the grid names."""
     from . import cube
+    files = args.files
+    if len(files) > 1:  # a build saved in passes: every file at the first one's spot, in order
+        first = argparse.Namespace(**{**vars(args), "files": files[:1]})
+        at, facing = cmd_put(rcon, first)
+        for f in files[1:]:
+            cmd_put(rcon, argparse.Namespace(**{**vars(args), "files": [f], "at": list(at), "facing": facing,
+                                                "look": False, "on": None, "distance": None}))
+        return at, facing
+    args.file = files[0]
     try:
         header, size, cells = cube.load(args.file)
     except (OSError, ValueError, KeyError) as e:
@@ -1005,6 +1021,34 @@ def cmd_put(rcon: Rcon, args) -> None:
     if problems:
         print(f"{len(problems)} distinct errors, e.g.: {min(problems)}")
         sys.exit(1)
+    return at, facing
+
+
+def cmd_saved(args) -> None:
+    """The saved build a request names, as one put command; with no words, every saved build."""
+    from . import saved
+    found = saved.groups(saved.scan(BUILDS_DIR))
+    if not args.request:
+        for g in found:
+            print(f"{g['name']}: {len(g['files'])} file{'s' if len(g['files']) > 1 else ''}")
+        return
+    g = saved.find(" ".join(args.request), found)
+    if not g:
+        raise SystemExit("No saved build matches that. `python3 -m bridge saved` lists them all.")
+    paths = " ".join(f"app/builds/{n}.nbt" for n in g["files"])
+    parts = f" ({len(g['files'])} passes, in the order they were made)" if len(g["files"]) > 1 else ""
+    print(f"{g['name']}{parts}. Put it where the player looks with:\n"
+          f"python3 -m bridge put {paths} --look --say \"{g['name']}\"")
+
+
+def cmd_brief(args) -> None:
+    """A designer's principles from their skills, packed by priority into a token budget."""
+    from . import brief
+    budget = args.tokens or int(os.environ.get("CRAFT_BRIEF_TOKENS", "2500"))
+    text, info = brief.pack(" ".join(args.person), budget)
+    print(text)
+    print(f"\n(packed from {', '.join(info['skills'])}: {info['rules_kept']} of {info['rules_total']} rules, "
+          f"about {info['tokens']} of {info['budget']} tokens)")
 
 
 def cmd_world(args) -> None:
@@ -1211,8 +1255,15 @@ def main() -> None:
     p.add_argument("--flush", action="store_true",
                    help="save the world first even if the bridge changed nothing")
     p = sub.add_parser("put", help="place a cube of blocks: a builder's .grid.json or a .nbt")
-    p.add_argument("file", help="app/builds/<name>/<name>.grid.json, or a structure .nbt")
+    p.add_argument("files", nargs="+", metavar="file",
+                   help="app/builds/<name>/<name>.grid.json, or a structure .nbt; several (a build's passes) "
+                        "all go at the first one's spot, in order")
     p.add_argument("--name", help="the build's name (default: the file's)")
+    p = sub.add_parser("brief", help="a designer's principles, packed to fit a model's window")
+    p.add_argument("person", nargs="+", help='e.g. "Frank Lloyd Wright" or monet')
+    p.add_argument("--tokens", type=int, help="the budget (default CRAFT_BRIEF_TOKENS, else 2500)")
+    p = sub.add_parser("saved", help="find a saved build by what was asked for, as one put command")
+    p.add_argument("request", nargs="*", help='e.g. "Bob the Drag Queen"; none lists every saved build')
     where(p, distance=None)  # default: the grid's own origin; --look, --at, --distance or --on to move it
     p = sub.add_parser("stats", help="collect Claude Code's session statistics into logs/")
     p.add_argument("step", choices=["collect", "worlds"])
@@ -1267,6 +1318,10 @@ def main() -> None:
         return
     if args.action == "world":
         return cmd_world(args)
+    if args.action == "saved":
+        return cmd_saved(args)
+    if args.action == "brief":
+        return cmd_brief(args)
     if args.action == "log":
         return stats.log_event(args.kind, **dict(f.partition("=")[::2] for f in args.fields))
     if args.action == "stats":
