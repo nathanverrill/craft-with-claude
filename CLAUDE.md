@@ -9,7 +9,9 @@ The repo root holds only what a person reads: `README.md`, this file, `WORLD_CON
 
 ## Setting up
 
-When the user asks what to do, how to start, or to set things up ("what do I need to do?", "set me up", "start the server"), do it for them and explain each step in a sentence. Don't hand them commands to type.
+**"Let's rock" starts everything.** When the user says "let's rock" (or "lets rock", "let's play", "play", "start", "start the server"), run `python3 -m bridge play` and nothing else first: it checks Docker, runs setup, starts the server if it is not already up, waits for it, does the first-run restart, and says how to join; run again when all is up, it only says so. Relay what it prints in a sentence or two, mention the EULA the first time, and offer `open app/JOIN.txt` for Bedrock. If it says Docker is not running, say that is the one thing they must do themselves.
+
+When the user asks what to do, how to start, or to set things up ("what do I need to do?", "set me up"), do the same, and explain each step in a sentence. Don't hand them commands to type. The steps `bridge play` runs, for when one needs doing by hand:
 
 1. Check Docker is running (`docker info`). If it is not installed or not running, say so and stop: that is the one thing they must do themselves.
 2. Run `python3 -m bridge setup`. It makes `app/.env` with a generated RCON password and this computer's LAN address for Bedrock players; every other setting has a default. It prints neither. Run it again whenever the server is started: it updates the address if the computer's has changed, and says so.
