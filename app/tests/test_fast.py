@@ -64,14 +64,19 @@ def test_an_unknown_mob_does_nothing(tmp_path, monkeypatch):
     assert done is None and sent == []
 
 
-def test_a_chain_chimes_after_every_step_and_pauses_between(tmp_path, monkeypatch):
+def test_a_chain_chimes_after_every_step(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr(fast, "PAUSE", 0)
+    monkeypatch.setattr(fast.time, "sleep", lambda s: None)
     s = Server()
     done = fast.run_chain(s, "Steve", "phoebe", (0, 64, 5))
-    chimes = [i for i, c in enumerate(s.sent) if "playsound" in c]
-    assert len(done) == 3 and len(chimes) == 3
-    assert "summon sheep" in s.sent[chimes[0] - 1] and "scale" in s.sent[chimes[1] - 1]
-    assert "jeb_" in s.sent[chimes[2] - 1]
-    pitches = [float(s.sent[i].split()[-1]) for i in chimes]
+    bells = [i for i, c in enumerate(s.sent) if fast.CHIME in c]
+    assert len(done) == len(fast.CHAINS["phoebe"]) == len(bells) == 5
+    assert sum(c.startswith("summon sheep") for c in s.sent) == fast.BUNCH
+    order = ["summon sheep", "jeb_", "base set 2", "base set 5", "explosion_emitter"]
+    last = -1
+    for word in order:
+        at = next(i for i, c in enumerate(s.sent) if word in c)
+        assert at > last, word
+        last = at
+    pitches = [float(s.sent[i].split()[-1]) for i in bells]
     assert pitches == sorted(pitches)
