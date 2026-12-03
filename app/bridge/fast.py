@@ -16,6 +16,7 @@ Phrases (after lower-casing and dropping punctuation and "please"):
     make one rainbow
     lightning
     make it explode | explode
+    blow (them|those <mobs>) up | blow up (them|those <mobs>)
     make it night|day|noon|midnight
     make it rain|storm|clear|sunny
     stop time | start time
@@ -274,6 +275,8 @@ RULES = [
      lambda c, m: scale(c, m[1], m[2])),
     (r"make (?:one|a|a sheep|one sheep) rainbow", lambda c, m: rainbow(c)),
     (r"lightning(?: strike)?", lambda c, m: lightning(c)),
+    (r"blow (?:them|(?:the |those |these |all the )?([a-z ]+?)) up", lambda c, m: blow_up(c, m[1] or "them")),
+    (r"blow up (?:them|(?:the |those |these |all the )?([a-z ]+))", lambda c, m: blow_up(c, m[1] or "them")),
     (r"(?:make it )?explode", lambda c, m: explode(c)),
     (r"make it (night|day|noon|midnight)", lambda c, m: (c.cmd(f"time set {m[1]}"), c.done.append(f"set time to {m[1]}"))),
     (r"make it (rain|rainy|storm|stormy|thunder|clear|sunny)",
