@@ -221,3 +221,43 @@ def test_the_main_bar_names_the_request_with_no_numbers():
 def test_phoebeing_is_one_of_the_words():
     from bridge.status import VERBS
     assert "Phoebeing" in VERBS
+
+
+def test_a_new_request_takes_the_title_while_earlier_agents_keep_working():
+    rcon = FakeRcon()
+    status = status_for(rcon, "Bob statue")
+    status.agent("pearl_bob", "sculpting")
+    status.take_over("George statue")
+    status.agent("pearl_george", "sculpting")
+    assert status.request == "George statue"
+    status.agent_done("pearl_george")  # George is done, Bob is still going
+    assert status.request == "Bob statue"
+
+
+def test_the_title_stays_while_its_own_agent_works():
+    rcon = FakeRcon()
+    status = status_for(rcon, "Bob statue")
+    status.agent("pearl_bob", "sculpting")
+    status.take_over("George statue")
+    status.agent("pearl_george", "sculpting")
+    status.agent_done("pearl_bob")  # Bob is done; the bar still names George
+    assert status.request == "George statue"
+
+
+def test_closing_a_request_names_one_still_under_way():
+    rcon = FakeRcon()
+    status = status_for(rcon, "Bob statue")
+    status.agent("pearl_bob", "sculpting")
+    status.take_over("make it night")
+    status.settle(closing=True)
+    assert status.request == "Bob statue"
+
+
+def test_owners_survive_save_and_attach(tmp_path):
+    path = tmp_path / "status.json"
+    status = status_for(FakeRcon(), "Bob statue")
+    status.agent("pearl_bob", "sculpting")
+    status.take_over("George statue")
+    status.save(path)
+    again = Status.attach(FakeRcon(), path)
+    assert again.owners["pearl_bob"] == "Bob statue"

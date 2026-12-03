@@ -11,13 +11,14 @@ passes between them, and how to add one.
 | Architects | 2 | 15 (`architects`) | `docs/architects/` | A design brief for a building, and a review |
 | Look designers | 2 | 4 (`film-design`) | `docs/designers/` | A look brief for a place, vehicle or scene, and a review |
 | Face and character artists | 2 | 1 (`makeup-artists`) | `docs/designers/` | A look brief for a face, figure or costume, and a review |
-| Painters | 2 | 2 (`painters`) | `docs/designers/` | A look brief for a mural, facade, garden or scene, and a review |
+| Painters | 2 | 3 (`painters`) | `docs/designers/` | A look brief for a mural, facade, garden or scene, and a review |
 | Formula 1 | | 5 (`formula-1`) | `docs/designers/` | A look brief for the Rwanda circuit, a team's look and sponsors, or a display of sponsored organizations |
+| `anatomy` | 1 | | `docs/designers/` | A check of a figure's proportions, pose, balance and joints, or a short pose spec |
 | `world-check` | 1 | | `WORLD_CONFIG.md` | A check of the build against this world's rules |
 
 Always-loaded agents are in `.claude/agents/` with their skills in
-`.claude/skills/` (85 skills). Each plugin is a folder,
-`plugins/<plugin>/`, with its own `agents/` and `skills/` (79 skills
+`.claude/skills/` (88 skills). Each plugin is a folder,
+`plugins/<plugin>/`, with its own `agents/` and `skills/` (82 skills
 across the five) and a manifest in `.claude-plugin/plugin.json`;
 `.claude-plugin/marketplace.json` at the repo root lists them. A plugin's
 agents load only for someone who has installed it, and are named
@@ -73,7 +74,7 @@ effort: medium
 - `model: inherit` uses the model selected in Claude Code. `world-check`
   is set to `haiku`.
 - `effort` is how much the agent thinks before acting: `low` for
-  designers, architects and `world-check`, `medium` for builders.
+  designers, architects, `anatomy` and `world-check`, `medium` for builders.
 
 A skill's own `description` says when to load it. An agent's skills reach it through `skills:`, by plain name, whether
 the skill is in its own plugin or in `.claude/skills/`.
@@ -264,7 +265,7 @@ The files are the same; the sources and the output differ.
 - **Sources** are mostly written: interviews, lectures, essays, prize
   citations, the published work itself. List them with links at the end
   of the research file and key each item to one.
-- **Videos count when their words were read.** For the four painters,
+- **Videos count when their words were read.** For Monet, Banksy, Lichtenstein and Mondrian,
   museum talks, conservation studies, art-history lectures and technique
   demonstrations were read from their captions and listed in a "Videos
   read" table. A video that could not be read is listed as "found, not
@@ -274,6 +275,11 @@ The files are the same; the sources and the output differ.
   circuit and a set of organizations, and `f1` is a study of the FIA's
   2026 regulations. They carry the season or date
   their facts are for, because sponsors, liveries and plans change.
+- **A subject can be a body of knowledge.** `anatomy` is a study of
+  figure-drawing canons, classical statuary, clinical joint ranges and a
+  public body-measurement survey. It checks and specifies a figure's
+  body and leaves its look to others, so its skills are
+  `anatomy-proportions`, `anatomy-pose` and `anatomy-review`.
 - **Skills** are `<name>-principles` (how to direct a design),
   `<name>-review` (an ordered checklist, what the person praises and
   rejects, corrections stated as outcomes) and usually one topic skill
