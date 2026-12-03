@@ -1,6 +1,6 @@
 {
   "name": "painters",
-  "description": "Painter look designers for Craft with Claude: Roy Lichtenstein and Piet Mondrian. Each writes a look brief for a mural, facade or composition and reviews it.",
+  "description": "Painter look designers for Craft with Claude: Salvador Dalí, Roy Lichtenstein and Piet Mondrian. Each writes a look brief for a mural, facade, sculpture, garden or scene and reviews it.",
   "version": "1.0.0",
   "license": "MIT"
 }

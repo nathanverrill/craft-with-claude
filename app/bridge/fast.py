@@ -59,7 +59,14 @@ BUNCH = 12
 def norm(text: str) -> str:
     t = re.sub(r"[^a-z0-9' ]+", " ", text.lower()).replace("'", "")
     t = re.sub(r"\b(please|claude|hey|ok|okay|can you|could you)\b", " ", t)
-    return " ".join(t.split())
+    t = " ".join(t.split())
+    # "ok, now set them on fire", "alright then, make them huge now"
+    lead = r"(?:now|and|then|so|alright|all right|right|next|go ahead and|lets|let s|well)"
+    while (s := re.sub(rf"^{lead} ", "", t)) != t:
+        t = s
+    while (s := re.sub(r" (?:now|then|too|as well|right now)$", "", t)) != t:
+        t = s
+    return t
 
 
 def mob(word: str | None) -> str | None:
@@ -289,6 +296,7 @@ RULES = [
      lambda c, m: scale(c, m[1], m[2])),
     (r"make (?:one|a|a sheep|one sheep) rainbow", lambda c, m: rainbow(c)),
     (r"lightning(?: strike)?", lambda c, m: lightning(c)),
+    (r"make (?!it )(?:them|(?:the |those |these |all the )?([a-z ]+?)) (?:blow up|explode)", lambda c, m: blow_up(c, m[1] or "them")),
     (r"blow (?:them|(?:the |those |these |all the )?([a-z ]+?)) up", lambda c, m: blow_up(c, m[1] or "them")),
     (r"blow up (?:them|(?:the |those |these |all the )?([a-z ]+))", lambda c, m: blow_up(c, m[1] or "them")),
     (r"(?:make it )?explode|boom", lambda c, m: blow_up(c, "them") if c.recent() else explode(c)),

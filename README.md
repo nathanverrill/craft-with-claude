@@ -4,6 +4,8 @@
 
 © 2026 Nathan Verrill · [MIT License](LICENSE) · [github.com/nathanverrill/craft-with-claude](https://github.com/nathanverrill/craft-with-claude)
 
+![Fallingwater at dusk over its falls, with Claude's status bar and beacon showing a new request in the game](docs/images/header.jpg)
+
 _An as-is proof of concept, built for learning. See [the fine print](#the-fine-print) below._
 
 This POC was created with [Claude Code](https://claude.com/claude-code) to build in single and multiplayer Minecraft with... Claude Code.
@@ -178,7 +180,7 @@ For more than a simple shape, name who should design and build it, in any combin
 
 > "Build Fallingwater on a lake that looks like Monet's water lilies. Have Trixie Mattel decorate the inside, and hang paintings by famous artists on the walls."
 
-You don't have to name anyone: for any build that is more than a plain shape, Claude picks the builder whose style fits best. It surveys the ground, hands the job to the agents, and they build in passes so you can watch the build take shape (see "Watching a build"). There are 49 agents plus `world-check`, each with its own skills in `.claude/skills/` and its sourced research in `docs/`. [docs/README.md](docs/README.md) explains how they fit together, with diagrams, and how to add one from a YouTube channel.
+You don't have to name anyone: for any build that is more than a plain shape, Claude picks the builder whose style fits best. It surveys the ground, hands the job to the agents, and they build in passes so you can watch the build take shape (see "Watching a build"). There are 50 agents plus two reviewers, `anatomy` and `world-check`, each with its own skills in `.claude/skills/` and its sourced research in `docs/`. [docs/README.md](docs/README.md) explains how they fit together, with diagrams, and how to add one from a YouTube channel.
 
 | Kind                           | Agents                                                                                                             | What they do                                                                                                                                  |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -187,13 +189,14 @@ You don't have to name anyone: for any build that is more than a plain shape, Cl
 | Look designers (2)             | `mead`, `mcquarrie`                                                                                                | Write the look brief for a place, vehicle or scene.                                                                                           |
 | Face and character artists (2) | `raven`, `trixie`                                                                                                  | Drag makeup artists' styles (Raven, Trixie Mattel). Write the look brief for a face, figure or character, such as a statue.                   |
 | Painters (2)                   | `monet`, `banksy`                                                                                                  | Write the look brief for a mural, facade, garden or scene in a painter's manner.                                                              |
+| `anatomy`                      |                                                                                                                    | Checks a statue or figure of a person: proportions, pose, balance, joint angles, left and right. Fixes come as numbers.                       |
 | `world-check`                  |                                                                                                                    | Holds every build to this world's rules in `WORLD_CONFIG.md`.                                                                                 |
 
 Agents use whichever model is selected in Claude Code; the simple, fast jobs (`world-check`, short briefs and small box specs) run on Haiku, and each agent's file sets how much it thinks before acting (`effort:`). For most builds there is one handoff: the builder loads the designer's style rules itself, so a Monet pond goes straight to `scar` with Monet's rules in hand. A build is a cube of blocks: the builder gets its cube and what's in it now, writes the blocks it should hold, and the bridge puts them in the world. The architect and the look designer know nothing about Minecraft; the builders know nothing about this world; `world-check` knows only the world. For small things, like a single vehicle, a builder writes a short box spec (`python3 -m bridge spec file.json --at X Y Z`). For a whole building or landscape, builders write each cube of blocks as a grid file in `app/builds/<name>/`, placed with `python3 -m bridge put`. `app/builds/` is gitignored: the repo holds the tools, not the builds. A finished build is saved with `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2` as a vanilla structure file, `app/builds/<name>.nbt`, and `python3 -m bridge place <name> X Y Z` puts it back. No plugin or mod is needed, and it leaves ordinary blocks.
 
 ### More agents, as plugins
 
-The 21 agents above are always loaded. Another 27 are optional, so they cost nothing until you want them. Add this repo as a plugin source once, then install any of the five:
+The 22 agents above are always loaded. Another 28 are optional, so they cost nothing until you want them. Add this repo as a plugin source once, then install any of the five:
 
 ```
 /plugin marketplace add nathanverrill/craft-with-claude
@@ -205,7 +208,7 @@ The 21 agents above are always loaded. Another 27 are optional, so they cost not
 | `architects` (15)    | `aalto`, `ando`, `bawa`, `brunelleschi`, `corbusier`, `gaudi`, `hadid`, `kahn`, `kuma`, `mies`, `niemeyer`, `palladio`, `sinan`, `tange`, `wren`                                                                                         |
 | `film-design` (4)    | `carter`, `cole`, `vermette`, `fraser`: production design, invented worlds, light                                                                                                                                                        |
 | `makeup-artists` (1) | `kimchi` (Kim Chi)                                                                                                                                                                                                                       |
-| `painters` (2)       | `lichtenstein`, `mondrian`                                                                                                                                                                                                               |
+| `painters` (3)       | `dali`, `lichtenstein`, `mondrian`                                                                                                                                                                                                       |
 | `formula-1` (5)      | `f1` checks a scene against the 2026 rules; `rwanda`, `mclaren`, `williams` and `partners` write the look brief for the proposed Rwanda circuit, a team's car, garage and sponsors, or a display of the organizations Anthropic supports |
 
 Inside the repo you can use `/plugin marketplace add ./` to install from your own copy. A plugin's agents are named with the plugin in front, such as `architects:hadid`; asking for "Zaha Hadid" by name still works.
@@ -354,9 +357,11 @@ Every agent is written from publicly available material: videos, interviews, ess
 
 | Agent          | Studied from                                             | Research and citations                                           | Sources           |
 | -------------- | -------------------------------------------------------- | ---------------------------------------------------------------- | ----------------- |
+| `anatomy`      | Human anatomy: figure-drawing canons, classical statuary, joint ranges | [docs/designers/anatomy.md](docs/designers/anatomy.md) | 21 linked sources |
 | `banksy`       | Banksy                                                   | [docs/designers/banksy.md](docs/designers/banksy.md)             | 47 linked sources |
 | `carter`       | Rick Carter                                              | [docs/designers/carter.md](docs/designers/carter.md)             | 14 linked sources |
 | `cole`         | Dylan Cole                                               | [docs/designers/cole.md](docs/designers/cole.md)                 | 15 linked sources |
+| `dali`         | Salvador Dalí                                            | [docs/designers/dali.md](docs/designers/dali.md)                 | 28 linked sources |
 | `f1`           | Formula 1                                                | [docs/designers/f1.md](docs/designers/f1.md)                     | 28 linked sources |
 | `fraser`       | Greig Fraser                                             | [docs/designers/fraser.md](docs/designers/fraser.md)             | 12 linked sources |
 | `kimchi`       | Kim Chi                                                  | [docs/designers/kimchi.md](docs/designers/kimchi.md)             | 16 linked sources |
