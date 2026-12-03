@@ -18,7 +18,7 @@ Phrases (after lower-casing and dropping punctuation and "please"):
     make (them|those <mobs>) giant|tiny|normal
     make one rainbow
     lightning
-    make it explode | explode
+    make it explode | explode | boom        blows up "them" if there are some, else TNT there
     blow (them|those <mobs>) up | blow up (them|those <mobs>)
     make it night|day|noon|midnight
     make it rain|storm|clear|sunny
@@ -99,6 +99,10 @@ class Ctx:
                 self._spot = (math.floor(pos[0] - 5 * math.sin(yr)), math.floor(pos[1]),
                               math.floor(pos[2] + 5 * math.cos(yr)))
         return self._spot
+
+    def recent(self) -> bool:
+        """Whether the fast path made or touched mobs in the last half hour ("them")."""
+        return bool(self.memory) and time.time() - self.memory.get("t", 0) < 1800
 
     def remember(self, kind: str):
         self.memory = {"mob": kind, "spot": list(self.spot), "t": time.time()}
@@ -271,7 +275,6 @@ def start_chain(ctx: Ctx, name: str):
 
 RULES = [
     (r"phoebe", lambda c, m: start_chain(c, "phoebe")),
-    (r"([a-z]+)", lambda c, m: bunch(c, mob(m[1])) if mob(m[1]) else None),  # just the mob's name
     (r"(?:add )?(?:some )?more(?: of them)?(?: (?:here|there|over there))?|add (?:some )?more",
      lambda c, m: bunch(c, c.memory.get("mob", "sheep"))),
     (r"(?:add|spawn|summon|more) ([a-z ]+?)(?: (?:here|there|over there|right there))?",
@@ -288,7 +291,7 @@ RULES = [
     (r"lightning(?: strike)?", lambda c, m: lightning(c)),
     (r"blow (?:them|(?:the |those |these |all the )?([a-z ]+?)) up", lambda c, m: blow_up(c, m[1] or "them")),
     (r"blow up (?:them|(?:the |those |these |all the )?([a-z ]+))", lambda c, m: blow_up(c, m[1] or "them")),
-    (r"(?:make it )?explode", lambda c, m: explode(c)),
+    (r"(?:make it )?explode|boom", lambda c, m: blow_up(c, "them") if c.recent() else explode(c)),
     (r"(?:make it )?(night|day|noon|midnight)(?: ?time)?", lambda c, m: (c.cmd(f"time set {m[1]}"), c.done.append(f"set time to {m[1]}"))),
     (r"make it (rain|rainy|storm|stormy|thunder|clear|sunny)",
      lambda c, m: (c.cmd("weather " + {"rain": "rain", "rainy": "rain", "storm": "thunder", "stormy": "thunder",
@@ -308,6 +311,8 @@ RULES = [
 def match(prompt: str):
     """(rule, match) for a fast phrase, or None."""
     text = norm(prompt)
+    if mob(text) and " " not in text:  # just a mob's name: a bunch of them
+        return (lambda c, m: bunch(c, mob(m[0]))), re.fullmatch(r"([a-z]+)", text)
     for pattern, action in RULES:
         m = re.fullmatch(pattern, text)
         if m:
