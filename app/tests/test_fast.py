@@ -86,3 +86,16 @@ def test_add_more_means_more_of_the_last_mob(tmp_path, monkeypatch):
     run("bunch of spiders here", tmp_path, monkeypatch)
     _done, sent = run("Add more.", tmp_path, monkeypatch)
     assert sum(c.startswith("summon spider") for c in sent) == fast.BUNCH
+
+
+def test_one_word_phrases_are_not_taken_for_mob_names():
+    for word in ("explode", "lightning", "undo", "night", "phoebe"):
+        found = fast.match(word)
+        assert found and "bunch" not in repr(found[0].__code__.co_names), word
+
+
+def test_explode_blows_up_them_when_there_are_some(tmp_path, monkeypatch):
+    run("bunch of sheep here", tmp_path, monkeypatch)
+    _done, sent = run("explode.", tmp_path, monkeypatch)
+    assert any("explosion_emitter" in c and "type=sheep" in c for c in sent)
+    assert not any(c.startswith("summon tnt") for c in sent)
