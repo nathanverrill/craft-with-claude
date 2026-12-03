@@ -615,18 +615,22 @@ def cmd_heard() -> None:
     """Called by the prompt hook the moment a request arrives: show it in the
     game at once, before any thinking. Reads the hook's JSON from stdin, says
     nothing, and never fails (no server or nobody online is fine)."""
+    from . import cadence
+    arrived = time.time()  # the clock every result of this request is shown on
     try:
         prompt = " ".join(str(json.load(sys.stdin).get("prompt", "")).split())
     except ValueError:
         return
     if not prompt or prompt.startswith(("/", "<", "[")):
         return  # a command, or a note from an agent or the system: not a request
+    cadence.mark_arrival(arrived)
     from . import fast
     if fast.match(prompt):  # a known phrase: do it now, before the model has read it
         began = time.time()
         try:
             with connect() as rcon:
-                done = fast.run(rcon, resolve_player(rcon, None, ENV), prompt, look_target, player_view)
+                done = fast.run(rcon, resolve_player(rcon, None, ENV), prompt, look_target, player_view,
+                                t0=arrived)
         except (RconError, OSError) as e:
             done = None
             stats.log_event("fast", prompt=prompt[:500], error=str(e)[:200])

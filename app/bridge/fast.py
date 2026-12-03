@@ -80,8 +80,9 @@ def mob(word: str | None) -> str | None:
 
 
 class Ctx:
-    def __init__(self, rcon, player: str, look_target, player_view):
+    def __init__(self, rcon, player: str, look_target, player_view, t0: float | None = None):
         self.rcon, self.player = rcon, player
+        self.t0, self._held = t0, False  # arrival time: the first command waits for the beat
         self._look, self._view = look_target, player_view
         self._spot = None
         self.done: list[str] = []
@@ -91,6 +92,10 @@ class Ctx:
             self.memory = {}
 
     def cmd(self, c: str) -> str:
+        if not self._held:  # everything before this was only looking: show it on the beat
+            self._held = True
+            from . import cadence
+            cadence.hold(self.t0)
         return self.rcon.command(c)
 
     @property
@@ -328,11 +333,12 @@ def match(prompt: str):
     return None
 
 
-def run(rcon, player: str, prompt: str, look_target, player_view) -> list[str] | None:
+def run(rcon, player: str, prompt: str, look_target, player_view,
+        t0: float | None = None) -> list[str] | None:
     """Do the fast phrase in `prompt`, if it is one. Returns what was done."""
     found = match(prompt)
     if not found:
         return None
-    ctx = Ctx(rcon, player, look_target, player_view)
+    ctx = Ctx(rcon, player, look_target, player_view, t0)
     found[0](ctx, found[1])
     return ctx.done or None
