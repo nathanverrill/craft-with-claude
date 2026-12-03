@@ -1164,6 +1164,7 @@ def main() -> None:
     p.add_argument("name")
     p.add_argument("spot", nargs=3, type=int)
     p.add_argument("player")
+    sub.add_parser("play", help="start everything that isn't running and say how to join (\"let's rock\")")
     p = sub.add_parser("setup", help="first run: make .env with a generated RCON password")
     p.add_argument("--live", action="store_true",
                    help="also install the live-connection client (mcpq) into app/.deps")
@@ -1236,6 +1237,17 @@ def main() -> None:
         for name, fn in BUILDS.items():
             print(f"{name}{inspect.signature(fn)} - {fn.__doc__}")
         return
+    if args.action == "play":
+        from bridge import play
+
+        def alive() -> bool:
+            load_env()
+            try:
+                connect().command("list")
+                return True
+            except Exception:
+                return False
+        sys.exit(play.play(cmd_setup, alive))
     if args.action == "setup":
         cmd_setup()
         if args.live:  # downloads the mcpq client from PyPI: only when asked
