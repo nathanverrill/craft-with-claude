@@ -198,6 +198,7 @@ class Status:
         self.rcon, self.request = rcon, clean(request)
         self.origin, self.own = tuple(origin), own  # origin: centre of the iron base
         self.agents: dict[str, str] = {}
+        self.owners: dict[str, str] = {}  # agent -> the request it is working on
         self.etas: dict[str, list[float]] = {}  # agent -> [started, expected end]
         self.total, self.step, self.failed = 0, 1, False
         self.located = False  # True once the beacon stands at the build's site
@@ -310,6 +311,10 @@ class Status:
             self._add_bar(bar, text, color, "progress")
             self._set_value(bar, 100)
         self.agents[name] = doing
+        if name == "claude":
+            self.owners[name] = self.request  # Claude always speaks for the newest
+        else:
+            self.owners.setdefault(name, self.request)
         if minutes:
             self.etas[name] = [time.time(), time.time() + minutes * 60]
         else:
@@ -319,6 +324,24 @@ class Status:
         self.rcon.command(f"bossbar remove craft:agent_{name}")
         self.agents.pop(name, None)
         self.etas.pop(name, None)
+        self.owners.pop(name, None)
+        self.settle()
+
+    def settle(self, closing: bool = False) -> None:
+        """The bar names a request; once nobody works on it (or it was just
+        closed with `closing`), name the newest one still under way."""
+        working = [self.owners.get(a, self.request) for a in self.helpers]
+        if closing:
+            working = [w for w in working if w != self.request]
+        if working and (closing or self.request not in working):
+            self.rename(working[-1])
+
+    def take_over(self, request: str) -> None:
+        """A new request while agents of earlier ones still work: the bar names
+        the newest; each earlier agent keeps its own bar and its own request."""
+        for name in self.agents:
+            self.owners.setdefault(name, self.request)
+        self.rename(request)
 
     def finish(self, failed: bool = False, note: str = "") -> None:
         """Show the outcome: the beam and a bar turn green or red, one line goes
@@ -386,7 +409,8 @@ class Status:
             "request": self.request, "origin": self.origin, "located": self.located,
             "site": self.site, "entry": self.entry,
             "placed": [[*cell, block] for cell, block in self.placed.items()],
-            "agents": self.agents, "etas": self.etas, "failed": self.failed}))
+            "agents": self.agents, "etas": self.etas, "owners": self.owners,
+            "failed": self.failed}))
 
     @staticmethod
     def forget(path: Path = STATE) -> None:
@@ -406,6 +430,7 @@ class Status:
         status = cls(rcon, data["request"], data["origin"], own=False)
         status.agents, status.failed = data["agents"], data["failed"]
         status.etas = data.get("etas", {})
+        status.owners = data.get("owners", {})
         status.located, status.entry = data["located"], data.get("entry")
         if data.get("site"):
             status.site = tuple(tuple(corner) for corner in data["site"])

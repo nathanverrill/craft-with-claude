@@ -683,8 +683,10 @@ def cmd_status(rcon: Rcon, args) -> None:
         with locked():
             status = Status.attach(rcon)  # the prompt hook may have opened it already
             busy = status and status.helpers
-            if busy:  # another session's build is showing: join it, don't take it over
-                print(f"A build is already under way ({status.request}); its bars stay.")
+            if busy and text:  # earlier work still under way: its bars stay, the title moves on
+                print(f"Still under way: {status.request} ({', '.join(sorted(status.helpers))}); "
+                      "the bar now names this request.")
+                status.take_over(text)
             elif status and text:
                 status.rename(text)
             elif not status:
@@ -693,7 +695,7 @@ def cmd_status(rcon: Rcon, args) -> None:
                                      'status start "<the request>"')
                 status = Status(rcon, text, (0, 0, 0))
                 status.start(place_marker=False)
-            if args.doing and not busy:
+            if args.doing:
                 status.agent("claude", args.doing, args.eta)
             if args.on or args.at or args.look or args.distance is not None:
                 _, _, origin, facing, _, where = placement(rcon, args)
@@ -737,6 +739,10 @@ def cmd_status(rcon: Rcon, args) -> None:
             if note:
                 rcon.command("tellraw @a " + json.dumps({"text": "Claude: " + note,
                              "color": "red" if args.step == "fail" else "green"}))
+            if not any(status.owners.get(a) == status.request for a in status.helpers):
+                status.agent_done("claude") if "claude" in status.agents else None
+                status.settle(closing=True)  # this request is over: name one still going
+                status.save()
             print("Not closed: still working: " + ", ".join(sorted(status.agents))
                   + ". Remove each with `status agent <name>` first, or use --force.")
             return
