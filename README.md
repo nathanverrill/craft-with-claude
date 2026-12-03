@@ -21,9 +21,11 @@ Then say:
 
 > Let's rock
 
-That's it. Claude checks your computer, starts a local Minecraft server (if it isn't already running) and tells you how to join.
+That's it.
 
 See **[the full guide](docs/guide.md)**.
+
+p.s. It really is awesome.
 
 ## License
 
