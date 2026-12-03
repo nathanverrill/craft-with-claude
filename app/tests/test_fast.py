@@ -28,7 +28,7 @@ def run(prompt, tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("prompt", [
-    "Phoebe", "Put a whole bunch of sheep there.", "bunch of pigs here", "Add spiders.", "more sheep", "Add more.", "more", "Turn those spiders into pigs.",
+    "Phoebe", "Put a whole bunch of sheep there.", "bunch of pigs here", "Add spiders.", "more sheep", "Add more.", "more", "Add sheet.", "Turn those spiders into pigs.",
     "Set those sheep on fire.", "set them on fire", "Make them giant.", "make the cows tiny", "Make one rainbow",
     "Lightning", "make it explode", "blow up those spiders", "blow them up", "Make it night.", "make it stormy", "stop time", "Make my player go a lot faster",
     "jump higher", "night vision", "make me giant", "Make me normal", "take me to the castle",

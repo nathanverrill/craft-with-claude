@@ -47,7 +47,10 @@ MOBS = {"sheep", "pig", "cow", "chicken", "horse", "donkey", "mule", "goat", "ll
         "stray", "drowned", "phantom", "pillager", "iron_golem", "snow_golem", "allay", "bat", "strider"}
 PLURALS = {"wolves": "wolf", "foxes": "fox", "geese": "chicken", "mice": "rabbit", "bunnies": "rabbit",
            "chickens": "chicken", "polar bears": "polar_bear", "iron golems": "iron_golem",
-           "snow golems": "snow_golem", "cave spiders": "cave_spider", "glow squids": "glow_squid"}
+           "snow golems": "snow_golem", "cave spiders": "cave_spider", "glow squids": "glow_squid",
+           # what voice typing makes of them
+           "sheet": "sheep", "sheets": "sheep", "ship": "sheep", "sheeps": "sheep", "pigeons": "chicken",
+           "pics": "pig", "cals": "cow", "cows": "cow", "spider's": "spider", "creepers": "creeper"}
 MEMORY = Path("out/fast.json")
 BUNCH = 12
 
@@ -270,7 +273,7 @@ RULES = [
     (r"(?:add )?(?:some )?more(?: of them)?(?: (?:here|there|over there))?|add (?:some )?more",
      lambda c, m: bunch(c, c.memory.get("mob", "sheep"))),
     (r"(?:add|spawn|summon|more) ([a-z ]+?)(?: (?:here|there|over there|right there))?",
-     lambda c, m: bunch(c, mob(m[1])) if mob(m[1]) and m[1].endswith(("s", "sheep")) else None),
+     lambda c, m: bunch(c, mob(m[1])) if mob(m[1]) and (m[1].endswith("s") or m[1] in PLURALS or m[1] == "sheep") else None),
     (r"(?:put |make |spawn |summon )?(?:a )?(?:whole )?bunch of ([a-z ]+?)(?: (?:here|there|over there|right there|where im looking(?: right now)?))?",
      lambda c, m: bunch(c, mob(m[1])) if mob(m[1]) else None),
     (r"turn (?:the |those |these |all the |all )?([a-z ]+?) into (?:a |an )?([a-z ]+)",
