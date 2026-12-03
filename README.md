@@ -6,7 +6,7 @@
 
 A POC for using Claude Code to build in Minecraft, live.
 
-(including voice w/ remote-control in the app, which is pretty badass when on xbox, imho)
+I wanted to do builds in Minecraft by voice, while playing on Xbox Minecraft at the same time, and have the ability to make new agents, improve things etc, all by talking to the Claude app on my phone. And it worked :)
 
 ## Setting up
 
@@ -18,7 +18,7 @@ Open Claude Code in this folder and say:
 
 That's it. Claude checks your computer, starts a local Minecraft server and tells you how to join.
 
-![Craft with Claude at a glance: what it does, how to start, how it works, what you can say, the status beacon, the agents, joining from any platform, security and the optional deploy](docs/images/craftwithclaude.jpg)
+![Build by voice while you play: run /remote-control, talk from your phone and watch Claude build live. The idea, how it works, what you can say, cross-platform joining, security and the optional deploy](docs/images/craftwithclaude.jpg)
 
 ## Once it starts...
 
