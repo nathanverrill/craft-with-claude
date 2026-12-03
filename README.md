@@ -30,13 +30,29 @@ Starting the server accepts the [Minecraft EULA](https://aka.ms/MinecraftEULA). 
 
 Now you can:
 
-Join the world in your Minecraft client and say what you want:
+Join the world in your Minecraft client and say what you want. Start with something that happens the moment you say it:
+
+> "Sheep."
+
+> "Make them giant."
+
+> "Set them on fire."
+
+> "Blow them up."
+
+Then ask for something it has to make:
+
+> "Make a giant Water Lilies painting right there."
+
+It picks the best-known Water Lilies, finds a public-domain picture of it and lays it out in blocks where your crosshair is, as big as the world's height allows.
+
+Then the big one:
 
 > "Build Fallingwater on a lake that looks like Monet's water lilies. Have Trixie Mattel decorate the inside, and hang paintings by famous artists on the walls."
 
 Then watch it happen. Frank Lloyd Wright's agent writes the brief for the house. Monet's directs the water, the lilies and the light. A builder who works in a Minecraft YouTuber's style raises it block by block in front of you. Trixie Mattel's does the interior, in pink, and the painters fill the walls. Each one has its own bar on your screen saying what it is doing.
 
-It does small things just as happily: "put a round stone tower on that hill", "make it night", "undo that". Name an artwork, such as "put the Water Lilies painting in front of me", and you get that painting, in blocks; say "make it look like Monet" and you get his style instead. Java and Bedrock players (phones, Xbox, tablets, consoles) can all join the same world.
+It does small things just as happily: "put a round stone tower on that hill", "make it night", "undo that". Name an artwork and you get that painting, in blocks; say "make it look like Monet" and you get his style instead. Java and Bedrock players (phones, Xbox, tablets, consoles) can all join the same world.
 
 The designer and builder agents are studies of real people's published work. Each one is written from publicly available sources, and every source is cited: see [Sources and citations](#sources-and-citations).
 
