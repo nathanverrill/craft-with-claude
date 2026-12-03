@@ -45,6 +45,7 @@ import shutil
 import socket
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 from . import ledger, live, stats, worlds
@@ -660,6 +661,8 @@ def cmd_heard() -> None:
                 if status:
                     status.rename(prompt)
                 else:
+                    from .status import clear_alerts
+                    clear_alerts(rcon)  # an earlier failure's "!" goes when a new request comes
                     status = Status(rcon, prompt, (0, 0, 0))
                     status.start(place_marker=False)
                     # The beacon goes up at once over the spot under the player's crosshair
@@ -683,6 +686,58 @@ def cmd_heard() -> None:
         pass
     finally:
         stats.log_event("heard", prompt=prompt[:500], shown=shown_in_game)
+
+
+def cadence_arrival() -> float | None:
+    from . import cadence
+    return cadence.arrival()
+
+
+LOOKING = ("list", "tps", "data get", "bossbar", "title", "tellraw", "execute as", "forceload query")
+
+
+def changed_in_game_since(t0: float | None) -> bool:
+    """Whether anything reached the game after t0: a command that changes it, placed blocks,
+    or a fast phrase done (looking, the status bar and messages do not count)."""
+    if t0 is None:
+        return True  # no clock to judge by: do not call it a failure
+    try:
+        lines = stats.EVENTS.read_text().splitlines()[-400:]
+    except OSError:
+        return True
+    for line in reversed(lines):
+        try:
+            e = json.loads(line)
+            t = datetime.fromisoformat(e["ts"].replace("Z", "+00:00")).timestamp()
+        except (ValueError, KeyError):
+            continue
+        if t < t0:
+            break
+        if e.get("kind") == "blocks" or (e.get("kind") == "fast" and e.get("done")):
+            return True
+        if e.get("kind") == "cmd" and not str(e.get("command", "")).startswith(LOOKING):
+            return True
+    return False
+
+
+def last_reply() -> str:
+    """The model's last words this turn, from the Stop hook's input (its transcript)."""
+    try:
+        if sys.stdin.isatty():
+            return ""
+        hook = json.load(sys.stdin)
+        text = hook.get("last_assistant_message") or ""
+        if not text and hook.get("transcript_path"):
+            for line in reversed(Path(hook["transcript_path"]).read_text().splitlines()[-50:]):
+                row = json.loads(line)
+                if row.get("type") == "assistant":
+                    parts = [c.get("text", "") for c in row["message"].get("content", []) if c.get("type") == "text"]
+                    if any(p.strip() for p in parts):
+                        text = " ".join(parts)
+                        break
+        return " ".join(str(text).split())[:160]
+    except (ValueError, OSError, KeyError, AttributeError):
+        return ""
 
 
 def cmd_status(rcon: Rcon, args) -> None:
@@ -726,12 +781,23 @@ def cmd_status(rcon: Rcon, args) -> None:
             Status.forget()
         if status and (status.site or status.failed):
             status.finish()
+        elif status and not changed_in_game_since(cadence_arrival()):
+            # A request for the game ended with nothing done in it: that is a failure the
+            # model did not report. Say so, with the model's own last words as the reason.
+            status.finish(failed=True, note=last_reply() or "nothing was done in the game")
         elif status:
             status.dismiss()
         return
     with locked():
         status = Status.attach(rcon)
         if not status:
+            if args.step == "fail":  # nothing open, but a failure is still shown
+                from .status import alert
+                note = " ".join(args.text)
+                alert(rcon, note)
+                rcon.command("tellraw @a " + json.dumps({"text": "! Claude: " + (note or "it failed"),
+                                                         "color": "red"}))
+                return
             raise SystemExit("No status is showing. Open one with: status start \"<the request>\"")
         if args.step == "at":
             status.move(tuple(int(v) for v in args.text[:3]))
@@ -1259,12 +1325,12 @@ def main() -> None:
                    help="app/builds/<name>/<name>.grid.json, or a structure .nbt; several (a build's passes) "
                         "all go at the first one's spot, in order")
     p.add_argument("--name", help="the build's name (default: the file's)")
+    where(p, distance=None)  # default: the grid's own origin; --look, --at, --distance or --on to move it
     p = sub.add_parser("brief", help="a designer's principles, packed to fit a model's window")
     p.add_argument("person", nargs="+", help='e.g. "Frank Lloyd Wright" or monet')
     p.add_argument("--tokens", type=int, help="the budget (default CRAFT_BRIEF_TOKENS, else 2500)")
     p = sub.add_parser("saved", help="find a saved build by what was asked for, as one put command")
     p.add_argument("request", nargs="*", help='e.g. "Bob the Drag Queen"; none lists every saved build')
-    where(p, distance=None)  # default: the grid's own origin; --look, --at, --distance or --on to move it
     p = sub.add_parser("stats", help="collect Claude Code's session statistics into logs/")
     p.add_argument("step", choices=["collect", "worlds"])
     p = sub.add_parser("report", help="write a report from logs/ (requests, time, tokens, builds)")
@@ -1286,6 +1352,8 @@ def main() -> None:
         args.image = str(Path(args.image).resolve())
     if getattr(args, "file", "-") != "-":
         args.file = str(Path(args.file).resolve())  # before leaving START
+    if getattr(args, "files", None):
+        args.files = [str(Path(f).resolve()) for f in args.files]
     os.chdir(APP)
 
     if args.action == "builds":

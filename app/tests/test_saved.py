@@ -54,3 +54,14 @@ def test_giant_means_the_x3_copy():
 
 def test_nothing_matches():
     assert pick("Put the Eiffel Tower there.") is None
+
+
+def test_put_takes_where_options_and_several_files():
+    """`bridge put` must keep --look, --at and --distance (the fast path and the models use them)."""
+    import subprocess
+    import sys
+    from pathlib import Path
+    out = subprocess.run([sys.executable, "-m", "bridge", "put", "--help"], capture_output=True, text=True,
+                         cwd=Path(__file__).resolve().parents[1]).stdout
+    for opt in ("--look", "--at", "--distance", "file [file ...]"):
+        assert opt in out

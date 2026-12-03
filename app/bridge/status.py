@@ -149,6 +149,33 @@ AGENT = re.compile(r"[a-z0-9_]{1,20}")
 AGENT_COLORS = ["blue", "purple", "pink", "white", "green"]
 
 
+FAIL_TAG = "craft_fail"
+SHOW_FAILED = 15  # seconds a failure stays up, so it is noticed
+
+
+def _floating(text: dict) -> str:
+    return ("armor_stand ~ ~ ~ {Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b,"
+            f"CustomNameVisible:1b,Tags:[\"{FAIL_TAG}\"],CustomName:{json.dumps(text)}}}")
+
+
+def alert(rcon, note: str = "", where=None) -> None:
+    """A failure in the world: a red "!" floating over the red beacon, with the reason just
+    under it (name tags, which Java and Bedrock both show). With no beacon, it floats a few
+    blocks in front of each player instead."""
+    note = clean(note or "it did not work", 90)
+    lines = [({"text": "!", "color": "red", "bold": True}, 0.45), ({"text": note, "color": "red"}, 0.0)]
+    for text, up in lines:
+        if where:
+            x, y, z = where
+            rcon.command(f"execute positioned {x + 0.5} {y + up} {z + 0.5} run summon " + _floating(text))
+        else:
+            rcon.command(f"execute as @a at @s positioned ^ ^{1.2 + up} ^4 run summon " + _floating(text))
+
+
+def clear_alerts(rcon) -> None:
+    rcon.command(f"kill @e[type=armor_stand,tag={FAIL_TAG}]")
+
+
 def clean(text: str, limit: int = 70) -> str:
     """One short line, safe to put in a boss bar."""
     return " ".join(text.split())[:limit]
@@ -361,6 +388,10 @@ class Status:
         self._add_bar(self.done_bar, text, "red" if failed else "green", "progress")
         self._set_value(self.done_bar, 0 if failed else 100)
         line = f"{text}: {note}" if failed and note else PREFIX + note if note else text
+        if failed:
+            line = "! " + line
+            x, y, z = self.origin
+            alert(self.rcon, note, (x, y + 3, z))  # just above the red glass of the beam
         self.rcon.command("tellraw @a " + json.dumps(
             {"text": line, "color": "red" if failed else "green"}))
         sound, pitch = SOUNDS[failed]
@@ -372,14 +403,16 @@ class Status:
             # it should not: a child process waits and takes it down.
             saved = _lingering()
             saved[mine] = {"cells": [list(c) for c in self.placed],
-                           "until": time.time() + SHOW_DONE + 2}
+                           "until": time.time() + (SHOW_FAILED if failed else SHOW_DONE) + 2}
             LINGER.parent.mkdir(exist_ok=True)
             LINGER.write_text(json.dumps(saved))
             if not in_background():
                 return
         try:
-            time.sleep(SHOW_DONE)
+            time.sleep(SHOW_FAILED if failed else SHOW_DONE)
             self._clear()
+            if failed:
+                clear_alerts(self.rcon)
             if self.detach:
                 saved = _lingering()
                 saved.pop(mine, None)
