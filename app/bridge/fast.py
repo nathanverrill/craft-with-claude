@@ -11,6 +11,7 @@ Phrases (after lower-casing and dropping punctuation and "please"):
     phoebe                                  sheep one by one, one rainbow, 2x, 5x, then they blow up
     (put a) (whole) bunch of <mobs> (here|there)
     add|spawn|more <mobs> (here|there)
+    add more | more                         more of the mob it last made
     turn (the|those) <mobs> into <mobs>
     set (them|those <mobs>) on fire
     make (them|those <mobs>) giant|tiny|normal
@@ -266,6 +267,8 @@ def start_chain(ctx: Ctx, name: str):
 
 RULES = [
     (r"phoebe", lambda c, m: start_chain(c, "phoebe")),
+    (r"(?:add )?(?:some )?more(?: of them)?(?: (?:here|there|over there))?|add (?:some )?more",
+     lambda c, m: bunch(c, c.memory.get("mob", "sheep"))),
     (r"(?:add|spawn|summon|more) ([a-z ]+?)(?: (?:here|there|over there|right there))?",
      lambda c, m: bunch(c, mob(m[1])) if mob(m[1]) and m[1].endswith(("s", "sheep")) else None),
     (r"(?:put |make |spawn |summon )?(?:a )?(?:whole )?bunch of ([a-z ]+?)(?: (?:here|there|over there|right there|where im looking(?: right now)?))?",
