@@ -34,8 +34,9 @@ Example: for "Put Bob the Drag Queen there", run `python3 -m bridge saved "Bob t
 ## A build in someone's style ("Frank Lloyd Wright style", "like Monet", "as Gaudi would")
 
 1. Get their principles, packed to fit you: `python3 -m bridge brief <their name>`. It also shows the grid format.
-2. Write a small grid in that format, following those principles, to `app/builds/<name>/<name>.grid.json` (a short name, lowercase with underscores). Use the Write tool.
+2. Write a small grid in that format, following those principles, to `app/builds/<name>/<name>.grid.json` (a short name, lowercase with underscores). Use the Write tool: it makes the folder itself.
 3. Put it where the player looks: `python3 -m bridge put app/builds/<name>/<name>.grid.json --look --say "<what was asked>"`.
+4. Have it checked: use the Agent tool with the `world-check` agent, saying in one line what you built, where (the `at X Y Z facing F` that `put` printed) and the grid file. Then reply in one sentence with what it found.
 
 ## A plain new shape
 
@@ -50,9 +51,11 @@ EOF
 
 Each line is `right1 up1 forward1 right2 up2 forward2 block`, and the first line `# name` names the build.
 
-Anything designed (a house, a statue, a landscape) is beyond this local setup. Say so in one sentence and suggest the player asks Claude.
+Anything else designed (a house, a statue, a garden): write a small grid the same way (step 2 above, without a brief) and put it.
 
 ## Rules
+
+- Read only what a step needs. `bridge brief` already shows the grid format: don't open other files in `app/out/` or `app/builds/` to learn it.
 
 - Never read `app/.env`, `app/deploy.env`, `app/JOIN.txt` or anything in `app/server/`.
 - Use real block ids (`stone_bricks`, `oak_planks`, `glass`).

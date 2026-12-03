@@ -71,6 +71,7 @@ def run(runner: str, prompt: str, max_turns: int, limit: float = 600) -> dict:
         "model_turns": res.get("num_turns"), "error": res.get("is_error"),
         "input_tokens": (usage.get("input_tokens") or 0) + (usage.get("cache_read_input_tokens") or 0),
         "output_tokens": usage.get("output_tokens"), "reply": res.get("result"),
+        "subagents": res.get("subagent_stats"),
         "game": game_effects(events_since(offset) if stats.EVENTS.exists() else []),
     }
     with OUT.open("a") as fh:

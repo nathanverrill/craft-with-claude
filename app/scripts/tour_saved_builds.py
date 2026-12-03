@@ -86,6 +86,10 @@ TIERS = [
     ("Build a little Frank Lloyd Wright style pavilion right there.", "grid"),
 ]
 
+# The agent tier: a design from a real person's packed skills, built, then checked by the
+# world-check agent (model: haiku, so it runs on whatever haiku is mapped to).
+AGENT = [("Build a little Frank Lloyd Wright style pavilion right there.", "grid")]
+
 # Quick tests for comparing models, one of each kind of request a player makes:
 # a plain game command, a saved build by name, a build saved in passes, and a new plain shape.
 QUICK = [
@@ -155,8 +159,8 @@ def judge(check, events: list[dict], labels: list[str], placed: int) -> tuple[bo
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("runner", choices=bench_local.RUNNERS)
-    ap.add_argument("--plan", choices=["builds", "quick", "gate", "tiers"], default="builds")
-    ap.add_argument("--limit", type=float, default=600, help="seconds before a request is given up")
+    ap.add_argument("--plan", choices=["builds", "quick", "gate", "tiers", "agent"], default="builds")
+    ap.add_argument("--limit", type=float, default=300, help="seconds before a request is given up")
     ap.add_argument("--model", help="the local model: an Ollama tag, or the name the llamacpp/lmstudio server uses")
     ap.add_argument("--server", choices=["ollama", "llamacpp", "lmstudio"], default="ollama",
                     help="what serves the local model (the server must already have it loaded unless ollama)")
@@ -175,7 +179,9 @@ def main() -> None:
     if args.small:
         os.environ["LOCAL_SMALL_MODEL"] = args.small
     os.environ.setdefault("LOCAL_CTX", "32768")  # the same window for every model
-    plan = {"quick": QUICK, "gate": GATE, "tiers": TIERS}.get(args.plan, PLAN)
+    plan = {"quick": QUICK, "gate": GATE, "tiers": TIERS, "agent": AGENT}.get(args.plan, PLAN)
+    if args.plan == "agent":
+        os.environ.setdefault("LOCAL_TOOLS", "Bash,Read,Edit,Write,Agent")  # it hands the check to an agent
     model = os.environ.get("LOCAL_MODEL", "qwen3:8b") if args.runner == "local" else "claude"
     warm = only_this_model(model) if args.runner == "local" else None
     bridge("cmd", f'tellraw @a {{"text":"Test ({model}): you will be moved to a new spot before each request.",'
@@ -214,8 +220,11 @@ def main() -> None:
             "placing_s": round(sum(e.get("seconds", 0) for e in puts), 1),
             "turn_s": row["wall_s"], "ttft_s": row["ttft_s"], "model_turns": row["model_turns"],
             "error": row["error"], "input_tokens": row["input_tokens"], "output_tokens": row["output_tokens"],
-            "reply": row["reply"], "system": mon.summary(),
+            "reply": row["reply"], "system": mon.summary(), "subagents": row.get("subagents"),
         }
+        if not passed:  # show it in the game: a red "!" with what went wrong
+            why = (row["reply"] or "nothing reached the game").splitlines()[0][:90]
+            bridge("status", "fail", f"{prompt[:40]}: {why}")
         with OUT.open("a") as fh:
             fh.write(json.dumps(result) + "\n")
         stats.log_event("saved_build_tour", **{k: result[k] for k in

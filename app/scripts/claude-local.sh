@@ -79,7 +79,7 @@ export ANTHROPIC_DEFAULT_OPUS_MODEL="$NAME"
 export ANTHROPIC_DEFAULT_SONNET_MODEL="$NAME"
 export ANTHROPIC_DEFAULT_HAIKU_MODEL="${LOCAL_SMALL_MODEL:-$NAME}"  # Claude Code's small background calls
 export ANTHROPIC_DEFAULT_FABLE_MODEL="$NAME"
-export CLAUDE_CODE_SUBAGENT_MODEL="$NAME"
+# Subagents use the model their own file names (model: haiku -> the small model), else this one.
 export CLAUDE_CODE_MAX_CONTEXT_TOKENS="$CTX"
 export CLAUDE_CODE_MAX_OUTPUT_TOKENS="${LOCAL_MAX_OUTPUT:-8192}"
 export MAX_THINKING_TOKENS=0
@@ -97,6 +97,8 @@ BRIEF=$(( CTX - 26000 )); (( BRIEF > 2500 )) && BRIEF=2500; (( BRIEF < 600 )) &&
 export CRAFT_BRIEF_TOKENS="$BRIEF"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 
+# Builds are written to app/builds/ without asking (a one-shot run cannot ask).
 # Only the tools a game request needs, so the prompt fits a small window (LOCAL_TOOLS=default for all).
 exec claude --model "$NAME" --append-system-prompt-file "$ROOT/app/LOCAL.md" \
-  --exclude-dynamic-system-prompt-sections --tools "${LOCAL_TOOLS:-Bash,Read,Edit,Write}" --disallowedTools "mcp__*" "$@"
+  --exclude-dynamic-system-prompt-sections \
+  --allowedTools "Write(./app/builds/**)" "Edit(./app/builds/**)" "Bash(mkdir -p app/builds/*)" --tools "${LOCAL_TOOLS:-Bash,Read,Edit,Write}" --disallowedTools "mcp__*" "$@"
