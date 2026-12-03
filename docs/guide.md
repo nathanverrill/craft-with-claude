@@ -10,11 +10,18 @@
 
 You need [Claude Code](https://claude.com/claude-code), [Docker](https://www.docker.com/products/docker-desktop/) running, and Minecraft (Java or Bedrock).
 
-Clone the repo, start Claude Code, and enter:
+```sh
+git clone https://github.com/nathanverrill/craft-with-claude
+cd craft-with-claude && claude
+```
+
+Then say:
 
 > Let's rock
 
-That's it. Claude checks your computer, starts a local Minecraft server and tells you how to join.
+That's it.
+
+Claude checks your computer, starts a local Minecraft server and tells you how to join.
 
 (this has only been tested on Apple Silicon, but is deliberately lightweight so hopefully will work as easily on others)
 
