@@ -1,12 +1,8 @@
 # Craft with Claude
 
-> Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
-
-© 2026 Nathan Verrill · [MIT License](LICENSE) · [github.com/nathanverrill/craft-with-claude](https://github.com/nathanverrill/craft-with-claude)
-
 ![Fallingwater at dusk over its falls, with Claude's status bar and beacon showing a new request in the game](docs/images/header.jpg)
 
-_An as-is proof of concept, built for learning. See [the fine print](#the-fine-print) below._
+> Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
 This POC was created with [Claude Code](https://claude.com/claude-code) to build in single and multiplayer Minecraft with... Claude Code.
 
@@ -355,28 +351,28 @@ Every agent is written from publicly available material: videos, interviews, ess
 
 **Look designers, artists and Formula 1**
 
-| Agent          | Studied from                                             | Research and citations                                           | Sources           |
-| -------------- | -------------------------------------------------------- | ---------------------------------------------------------------- | ----------------- |
-| `anatomy`      | Human anatomy: figure-drawing canons, classical statuary, joint ranges | [docs/designers/anatomy.md](docs/designers/anatomy.md) | 21 linked sources |
-| `banksy`       | Banksy                                                   | [docs/designers/banksy.md](docs/designers/banksy.md)             | 47 linked sources |
-| `carter`       | Rick Carter                                              | [docs/designers/carter.md](docs/designers/carter.md)             | 14 linked sources |
-| `cole`         | Dylan Cole                                               | [docs/designers/cole.md](docs/designers/cole.md)                 | 15 linked sources |
-| `dali`         | Salvador Dalí                                            | [docs/designers/dali.md](docs/designers/dali.md)                 | 28 linked sources |
-| `f1`           | Formula 1                                                | [docs/designers/f1.md](docs/designers/f1.md)                     | 28 linked sources |
-| `fraser`       | Greig Fraser                                             | [docs/designers/fraser.md](docs/designers/fraser.md)             | 12 linked sources |
-| `kimchi`       | Kim Chi                                                  | [docs/designers/kimchi.md](docs/designers/kimchi.md)             | 16 linked sources |
-| `lichtenstein` | Roy Lichtenstein                                         | [docs/designers/lichtenstein.md](docs/designers/lichtenstein.md) | 43 linked sources |
-| `mclaren`      | McLaren Formula 1 team                                   | [docs/designers/mclaren.md](docs/designers/mclaren.md)           | 20 linked sources |
-| `mcquarrie`    | Ralph McQuarrie                                          | [docs/designers/mcquarrie.md](docs/designers/mcquarrie.md)       | 11 linked sources |
-| `mead`         | Syd Mead                                                 | [docs/designers/mead.md](docs/designers/mead.md)                 | 14 linked sources |
-| `mondrian`     | Piet Mondrian                                            | [docs/designers/mondrian.md](docs/designers/mondrian.md)         | 41 linked sources |
-| `monet`        | Claude Monet                                             | [docs/designers/monet.md](docs/designers/monet.md)               | 43 linked sources |
-| `partners`     | Organizations Anthropic sponsors, funds or partners with | [docs/designers/partners.md](docs/designers/partners.md)         | 34 linked sources |
-| `raven`        | Raven                                                    | [docs/designers/raven.md](docs/designers/raven.md)               | 19 linked sources |
-| `rwanda`       | The Rwanda circuit (African Grand Prix, Bugesera)        | [docs/designers/rwanda.md](docs/designers/rwanda.md)             | 70 linked sources |
-| `trixie`       | Trixie Mattel                                            | [docs/designers/trixie.md](docs/designers/trixie.md)             | 20 linked sources |
-| `vermette`     | Patrice Vermette                                         | [docs/designers/vermette.md](docs/designers/vermette.md)         | 10 linked sources |
-| `williams`     | Williams (Formula 1 team)                                | [docs/designers/williams.md](docs/designers/williams.md)         | 25 linked sources |
+| Agent          | Studied from                                                           | Research and citations                                           | Sources           |
+| -------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------- | ----------------- |
+| `anatomy`      | Human anatomy: figure-drawing canons, classical statuary, joint ranges | [docs/designers/anatomy.md](docs/designers/anatomy.md)           | 21 linked sources |
+| `banksy`       | Banksy                                                                 | [docs/designers/banksy.md](docs/designers/banksy.md)             | 47 linked sources |
+| `carter`       | Rick Carter                                                            | [docs/designers/carter.md](docs/designers/carter.md)             | 14 linked sources |
+| `cole`         | Dylan Cole                                                             | [docs/designers/cole.md](docs/designers/cole.md)                 | 15 linked sources |
+| `dali`         | Salvador Dalí                                                          | [docs/designers/dali.md](docs/designers/dali.md)                 | 28 linked sources |
+| `f1`           | Formula 1                                                              | [docs/designers/f1.md](docs/designers/f1.md)                     | 28 linked sources |
+| `fraser`       | Greig Fraser                                                           | [docs/designers/fraser.md](docs/designers/fraser.md)             | 12 linked sources |
+| `kimchi`       | Kim Chi                                                                | [docs/designers/kimchi.md](docs/designers/kimchi.md)             | 16 linked sources |
+| `lichtenstein` | Roy Lichtenstein                                                       | [docs/designers/lichtenstein.md](docs/designers/lichtenstein.md) | 43 linked sources |
+| `mclaren`      | McLaren Formula 1 team                                                 | [docs/designers/mclaren.md](docs/designers/mclaren.md)           | 20 linked sources |
+| `mcquarrie`    | Ralph McQuarrie                                                        | [docs/designers/mcquarrie.md](docs/designers/mcquarrie.md)       | 11 linked sources |
+| `mead`         | Syd Mead                                                               | [docs/designers/mead.md](docs/designers/mead.md)                 | 14 linked sources |
+| `mondrian`     | Piet Mondrian                                                          | [docs/designers/mondrian.md](docs/designers/mondrian.md)         | 41 linked sources |
+| `monet`        | Claude Monet                                                           | [docs/designers/monet.md](docs/designers/monet.md)               | 43 linked sources |
+| `partners`     | Organizations Anthropic sponsors, funds or partners with               | [docs/designers/partners.md](docs/designers/partners.md)         | 34 linked sources |
+| `raven`        | Raven                                                                  | [docs/designers/raven.md](docs/designers/raven.md)               | 19 linked sources |
+| `rwanda`       | The Rwanda circuit (African Grand Prix, Bugesera)                      | [docs/designers/rwanda.md](docs/designers/rwanda.md)             | 70 linked sources |
+| `trixie`       | Trixie Mattel                                                          | [docs/designers/trixie.md](docs/designers/trixie.md)             | 20 linked sources |
+| `vermette`     | Patrice Vermette                                                       | [docs/designers/vermette.md](docs/designers/vermette.md)         | 10 linked sources |
+| `williams`     | Williams (Formula 1 team)                                              | [docs/designers/williams.md](docs/designers/williams.md)         | 25 linked sources |
 
 If you are a person or organization named here and want something corrected or removed, open an issue.
 
@@ -420,3 +416,5 @@ Anyone who joins your world should know that their gamertag and what they do in 
 ## License
 
 [MIT](LICENSE). Use it however you like; keep the copyright notice so the credit stays with it.
+
+© 2026 Nathan Verrill · [MIT License](LICENSE) · [github.com/nathanverrill/craft-with-claude](https://github.com/nathanverrill/craft-with-claude)
