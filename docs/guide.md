@@ -57,6 +57,15 @@ Small things work too: "put a round stone tower on that hill", "make it night", 
 - Agents are based on real architects, builders, artists and designers, written from public sources with every source cited ([Sources and citations](#sources-and-citations)). Say "add an agent for [name]" to make a new one.
 - Runs locally in Docker. Optionally deploy the finished, plain world to a host like Apex, which Claude Code can't reach.
 
+## Talking from your phone, even offline
+
+The Claude app needs the internet, but the phone page doesn't. Say "start the phone page", then open `app/PHONE.txt` on the computer and open the address in it once on your phone (same Wi-Fi). After that, tap the box, use the keyboard's microphone, and send.
+
+- Known phrases ("sheep", "set them on fire", "make it night") happen at once, with no AI involved.
+- Anything else goes to Claude Code on the computer, and the answer appears on the page.
+- It works with the phone in airplane mode and Wi-Fi on, as long as the keyboard's dictation works offline (on iPhone, newer models with the language downloaded; on Android, Gboard with its offline speech pack).
+- Keep the address private: anyone on your Wi-Fi with it can send requests. It can't run raw server commands.
+
 ## Connecting
 
 | Player                              | How to join                                                           |

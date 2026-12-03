@@ -1165,6 +1165,8 @@ def main() -> None:
     p.add_argument("spot", nargs=3, type=int)
     p.add_argument("player")
     sub.add_parser("play", help="start everything that isn't running and say how to join (\"let's rock\")")
+    p = sub.add_parser("web", help="a page on the home Wi-Fi for speaking requests from a phone")
+    p.add_argument("--port", type=int, default=8765)
     p = sub.add_parser("setup", help="first run: make .env with a generated RCON password")
     p.add_argument("--live", action="store_true",
                    help="also install the live-connection client (mcpq) into app/.deps")
@@ -1257,6 +1259,25 @@ def main() -> None:
             print("Installed the live-connection client into app/.deps.")
         return
     load_env()
+    if args.action == "web":
+        from . import fast, web
+        token = web.pairing(lambda: os.environ.get("WEB_TOKEN", ""),
+                            lambda t: set_env("WEB_TOKEN", t), lan_ip(), args.port)
+
+        def run_fast(text: str):
+            with connect() as rcon:
+                done = fast.run(rcon, resolve_player(rcon, None, ENV), text, look_target, player_view)
+            stats.log_event("fast", prompt=text[:500], done=done, via="web")
+            return done
+
+        def claude(text: str) -> str:
+            stats.log_event("web", prompt=text[:500])
+            return web.ask_claude(text, APP.parent)
+
+        replies = web.Replies()
+        web.serve(token, lambda text: web.handle(text, fast.match, run_fast, claude, replies),
+                  replies, args.port)
+        return
     if args.action == "list":
         for entry in ledger.entries():
             print(ledger.describe(entry))
