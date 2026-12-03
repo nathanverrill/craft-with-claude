@@ -349,6 +349,8 @@ class Status:
         `note` replaces the chat line (the answer in a sentence, or why it failed)."""
         failed = failed or self.failed
         note = clean(note or self.note, 200)
+        from . import cadence
+        cadence.hold(cadence.arrival())  # the outcome lands on the request's beat
         self._beam("red_stained_glass" if failed else "green_stained_glass")
         outcome = "failed" if failed else "done"
         text = f"{PREFIX}{self.request} - {outcome}"
