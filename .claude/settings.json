@@ -15,6 +15,7 @@
       "Read(./app/deploy.env)",
       "Read(./app/JOIN.txt)",
       "Read(./app/PHONE.txt)",
+      "Read(./app/PHONE.png)",
       "Read(./app/server/**)"
     ]
   },
