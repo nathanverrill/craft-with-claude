@@ -26,10 +26,6 @@ def default_index() -> Path:
     return worlds.ledger_dir() / "index.json"
 
 
-def default_undo_dir() -> Path:
-    return worlds.ledger_dir() / ".undo"
-
-
 def undo_path(stored: str, index: Path | None = None) -> Path:
     """An entry's undo file. New entries keep a bare file name, found in the
     .undo folder beside their list, so a world's list can move with it; older
