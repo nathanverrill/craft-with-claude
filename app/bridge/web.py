@@ -205,17 +205,24 @@ async function sendText(text){text=text.trim();if(!text)return;$('err').textCont
 $('f').addEventListener('submit',e=>{e.preventDefault();sendText($('t').value)});
 // Hold to talk: record while held, send when let go.
 let ctx,stream,src,proc,chunks=[],began=0,rec=false;
-// The microphone is opened on the first press and kept open, so later presses record at once.
+// The microphone stays open between presses. If the phone has taken it away (keyboard dictation,
+// a call, the screen locking), it is opened again.
+async function openMic(){
+ if(stream)stream.getTracks().forEach(t=>t.stop());if(ctx)ctx.close().catch(()=>{});
+ ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+ stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
+ src=ctx.createMediaStreamSource(stream);proc=ctx.createScriptProcessor(4096,1,1);
+ proc.onaudioprocess=ev=>{if(rec)chunks.push(new Float32Array(ev.inputBuffer.getChannelData(0)))};
+ src.connect(proc);proc.connect(ctx.destination)}
+const live=()=>ctx&&ctx.state==='running'&&stream&&stream.getAudioTracks().some(t=>t.readyState==='live'&&!t.muted);
 async function down(e){if(!micOK||rec)return;e.preventDefault();rec=true;began=Date.now();chunks=[];
+ try{e.target.setPointerCapture(e.pointerId)}catch(x){}
  $('talk').classList.add('on');$('talk').textContent='Listening…';$('heard').textContent='';$('err').textContent='';
- try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
-  if(!stream){stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
-   src=ctx.createMediaStreamSource(stream);proc=ctx.createScriptProcessor(4096,1,1);
-   proc.onaudioprocess=ev=>{if(rec)chunks.push(new Float32Array(ev.inputBuffer.getChannelData(0)))};
-   src.connect(proc);proc.connect(ctx.destination)}}
+ try{if(ctx&&ctx.state!=='running')await ctx.resume().catch(()=>{});if(!live())await openMic()}
  catch(err){rec=false;reset();$('err').textContent='The microphone is blocked: allow it for this page.'}}
 async function up(e){if(!rec)return;e.preventDefault();rec=false;
- if(Date.now()-began<400||!chunks.length){reset();$('err').textContent='Hold the button down while you talk.';return}
+ if(Date.now()-began<400){reset();$('err').textContent='Hold the button down while you talk.';return}
+ if(!chunks.length){reset();stream=null;$('err').textContent='No sound reached the page. Try again.';return}
  $('talk').textContent='Sending…';$('talk').disabled=true;
  try{const j=await post('/listen',wav(chunks,ctx.sampleRate),'audio/wav');
   $('heard').textContent=j.heard?'“'+j.heard+'”':'';if(!j.ok)$('err').textContent=j.error||'Not sent.'}
@@ -229,7 +236,7 @@ function wav(parts,rate){let len=0;for(const p of parts)len+=p.length;const data
  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
  v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
  new Int16Array(buf,44).set(pcm);return new Blob([buf],{type:'audio/wav'})}
-const t=$('talk');t.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(ev=>t.addEventListener(ev,up));
+const t=$('talk');t.addEventListener('pointerdown',down);['pointerup','pointercancel'].forEach(ev=>t.addEventListener(ev,up));
 t.addEventListener('contextmenu',e=>e.preventDefault());
 async function poll(){if(!tok)return;try{const r=await fetch('/replies',{headers:{'X-Token':tok}});if(!r.ok)return;const items=await r.json();
  $('list').innerHTML=items.slice().reverse().map(i=>`<li><span class="state ${esc(i.state)}">${esc(i.state)}</span><div class="said">${esc(i.text)}${i.player?` <span class="note">(${esc(i.player)})</span>`:''}</div>${i.answer?`<div class="ans">${esc(i.answer)}</div>`:''}</li>`).join('')}catch(e){}}
