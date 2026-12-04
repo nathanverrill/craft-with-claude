@@ -59,7 +59,7 @@ Small things work too: "put a round stone tower on that hill", "make it night", 
 
 ## Talking from your phone, even offline
 
-The Claude app needs the internet, but the phone page doesn't. Say "start the phone page", then open `app/PHONE.txt` on the computer and open the address in it once on your phone (same Wi-Fi). After that, tap the box, use the keyboard's microphone, and send.
+The Claude app needs the internet, but the phone page doesn't. Say "start the phone page", then open `app/PHONE.txt` on the computer and open the address in it once on your phone (same Wi-Fi). The page asks for your gamertag once and keeps it on the phone; everything you say is done for that player, who must be in the game. After that, tap the box, use the keyboard's microphone, and send.
 
 - Known phrases ("sheep", "set them on fire", "make it night") happen at once, with no AI involved.
 - Anything else goes to Claude Code on the computer, and the answer appears on the page.
