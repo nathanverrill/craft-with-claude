@@ -95,11 +95,18 @@ class Replies:
             pass
 
 
+def claude_env(player: str) -> dict:
+    """The environment for a phone request: "me" is this player, and Claude Code uses its own
+    sign-in, not an ANTHROPIC_API_KEY that happens to be in the shell this page was started from."""
+    env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
+    return {**env, "MC_PLAYER": player}
+
+
 def ask_claude(text: str, player: str, root: Path, run=subprocess.run) -> str:
     """One headless Claude Code run in the project, with its rules and hooks, for this player."""
     try:
         out = run(["claude", "-p", text], cwd=root, capture_output=True, text=True, timeout=3600,
-                  env={**os.environ, "MC_PLAYER": player})  # "me" in this request is this player
+                  env=claude_env(player))
     except FileNotFoundError:
         return "Claude Code isn't installed on this computer."
     except subprocess.TimeoutExpired:

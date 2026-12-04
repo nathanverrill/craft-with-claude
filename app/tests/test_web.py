@@ -129,3 +129,9 @@ def test_certificates_are_made_once_for_this_address(tmp_path):
     text = subprocess.run(["openssl", "x509", "-in", str(cert), "-noout", "-text"], capture_output=True, text=True).stdout
     assert "IP Address:192.0.2.5" in text
     assert web.ensure_certs("192.0.2.9", tmp_path)[1].read_bytes() != first  # new address: remade
+
+
+def test_claude_env_uses_the_sign_in(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "x")
+    env = web.claude_env("spicy_farkel")
+    assert "ANTHROPIC_API_KEY" not in env and env["MC_PLAYER"] == "spicy_farkel"
