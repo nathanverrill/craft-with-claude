@@ -200,7 +200,7 @@ RAG_SOURCES = {  # where the library's embeddings come from
     "openrouter": {"EMBED_BASE_URL": "https://openrouter.ai/api/v1",
                    "EMBED_MODEL_NEMOTRON": "nvidia/nemotron-3-embed-1b:free", "EMBED_MODEL_E5": "intfloat/e5-base-v2"},
 }
-LIBRARY_MCP = "http://127.0.0.1:8765/mcp"
+LIBRARY_MCP = "http://127.0.0.1:8766/mcp"
 
 
 def cmd_rag(source: str, path: Path = ENV) -> None:

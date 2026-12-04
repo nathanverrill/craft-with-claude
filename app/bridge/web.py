@@ -30,6 +30,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 PORT = 8765
+SLASH = re.compile(r"^\s*(?:forward )?slash\b", re.IGNORECASE)
 PHONE = Path("PHONE.txt")  # the page's address with the code, for the person to open
 REPLIES = Path("out/web-replies.json")
 MAX_TEXT = 500
@@ -98,7 +99,7 @@ def handle(text: str, fast_match, fast_run, claude, replies: Replies,
     text = clean_text(text)
     if not text:
         return {"ok": False, "error": "Say something first."}
-    if fast_match(text):
+    if fast_match(text) and not SLASH.match(text):  # raw server commands only at the computer
         try:
             done = fast_run(text)
         except Exception as e:  # no server, nobody online: say so on the page
