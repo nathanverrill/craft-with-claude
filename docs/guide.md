@@ -59,12 +59,14 @@ Small things work too: "put a round stone tower on that hill", "make it night", 
 
 ## Talking from your phone, even offline
 
-The Claude app needs the internet, but the phone page doesn't. Say "start the phone page", then open `app/PHONE.txt` on the computer and open the address in it once on your phone (same Wi-Fi). The page asks for your gamertag once and keeps it on the phone; everything you say is done for that player, who must be in the game. After that, tap the box, use the keyboard's microphone, and send.
+The Claude app needs the internet, but the phone page doesn't. Say "start the phone page", then open `app/PHONE.txt` on the computer and open the address in it once on your phone (same Wi-Fi).
 
-- Known phrases ("sheep", "set them on fire", "make it night") happen at once, with no AI involved.
-- Anything else goes to Claude Code on the computer, and the answer appears on the page.
-- It works with the phone in airplane mode and Wi-Fi on, as long as the keyboard's dictation works offline (on iPhone, newer models with the language downloaded; on Android, Gboard with its offline speech pack).
+- The page asks for your gamertag once; everything you say is done for that player, who must be in the game.
+- Hold the big button, speak, and let go. The words are turned into text on the computer (whisper.cpp), so it works with the phone in airplane mode and Wi-Fi on. Or type in the box below it.
+- The first time, the phone warns that the connection isn't private: continue. To use the microphone, tap "Set up the microphone" and trust the computer's certificate once.
+- Known phrases ("sheep", "set them on fire", "make it night") happen at once, with no AI involved. Anything else goes to Claude Code on the computer, and the answer appears on the page.
 - Keep the address private: anyone on your Wi-Fi with it can send requests. It can't run raw server commands.
+- Hold-to-talk needs `brew install whisper-cpp` and its small English model in `~/models/craft/ggml-base.en.bin`.
 
 ## Connecting
 

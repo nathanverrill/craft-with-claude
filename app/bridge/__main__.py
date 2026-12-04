@@ -1477,9 +1477,26 @@ def main() -> None:
             stats.log_event("web", prompt=text[:500], player=player)
             return web.ask_claude(text, player, APP.parent)
 
+        # Speech to text on this computer: whisper.cpp's server, with its model loaded once.
+        import shutil
+        import subprocess
+        model = Path(os.environ.get("WHISPER_MODEL", "~/models/craft/ggml-base.en.bin")).expanduser()
+        whisper = None
+        if shutil.which("whisper-server") and model.exists():
+            whisper = subprocess.Popen(["whisper-server", "-m", str(model), "--host", "127.0.0.1", "--port", "8178"],
+                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        else:
+            print("Hold-to-talk needs whisper.cpp (brew install whisper-cpp) and its model at "
+                  f"{model}; typing works without it.")
+        ip = lan_ip()
+        certs = web.ensure_certs(ip) if ip else None
         replies = web.Replies()
-        web.serve(token, lambda text, player: web.handle(text, player, fast.match, run_fast, claude, replies,
-                                                         online=online), replies, args.port)
+        try:
+            web.serve(token, lambda text, player: web.handle(text, player, fast.match, run_fast, claude, replies,
+                                                             online=online), replies, args.port, certs=certs)
+        finally:
+            if whisper:
+                whisper.terminate()
         return
     if args.action == "list":
         for entry in ledger.entries():

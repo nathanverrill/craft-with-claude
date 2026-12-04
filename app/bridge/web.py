@@ -1,7 +1,11 @@
 """`bridge web`: a page on the home network for speaking requests from a phone.
 
 The phone can be in airplane mode on the home Wi-Fi: it only talks to this
-computer. Open the page, tap the box, use the keyboard's microphone, send.
+computer. Hold the big button, speak, let go: the audio is turned into text on
+this computer (whisper.cpp) and sent. The text box below is for typing instead.
+
+The microphone needs HTTPS, so the page uses a certificate made on this
+computer; the phone trusts it once (the steps are in app/PHONE.txt).
 
 - A known phrase ("sheep", "set them on fire", "make it night") runs at once
   through the fast path: no model, no internet needed for the request.
@@ -27,7 +31,9 @@ import re
 import secrets
 import subprocess
 import threading
+import ssl
 import time
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -39,6 +45,9 @@ PHONE = Path("PHONE.txt")  # the page's address with the code, for the person to
 REPLIES = Path("out/web-replies.json")
 MAX_TEXT = 500
 KEEP = 30  # replies kept for the page
+CERTS = Path("out/web")  # the certificate authority and certificate made on this computer
+WHISPER = "http://127.0.0.1:8178/inference"  # whisper.cpp's server, started by `bridge web`
+MAX_AUDIO = 8 * 1024 * 1024
 
 
 def clean_text(text: str) -> str:
@@ -129,76 +138,158 @@ def handle(text: str, player: str, fast_match, fast_run, claude, replies: Replie
     return {"ok": True, "id": rid, "fast": False}
 
 
-PAGE = """<!DOCTYPE html>
+PAGE = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Craft with Claude</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15171a);--ink:light-dark(#15171a,#ece9e4);--mute:light-dark(#5d6168,#a3a7ad);--card:light-dark(#fff,#1e2125);--grass:#4f9a33;--rule:light-dark(#ddd8cf,#2c3035)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15171a);--ink:light-dark(#15171a,#ece9e4);--mute:light-dark(#5d6168,#a3a7ad);--card:light-dark(#fff,#1e2125);--grass:#4f9a33;--red:#c0392b;--rule:light-dark(#ddd8cf,#2c3035)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif;padding:16px;max-width:640px;margin-inline:auto}
-h1{font-size:22px;margin:4px 0 12px}
-.note{font-size:13px;color:var(--mute);margin:0 0 14px}
-form{display:flex;gap:8px;position:sticky;top:0;background:var(--bg);padding:6px 0 12px}
-textarea{flex:1;font:18px/1.35 inherit;min-height:64px;padding:12px;border-radius:12px;border:2px solid var(--rule);background:var(--card);color:var(--ink);resize:vertical}
-textarea:focus,input:focus{outline:none;border-color:var(--grass)}
-input{flex:1;font:18px inherit;padding:12px;border-radius:12px;border:2px solid var(--rule);background:var(--card);color:var(--ink)}
-#who a{color:var(--grass)}
-button{min-width:84px;font:600 18px inherit;border:0;border-radius:12px;background:var(--grass);color:#fff}
-button:disabled{opacity:.5}
+body{margin:0 auto;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif;padding:14px;max-width:640px}
+h1{font-size:20px;margin:2px 0 6px}
+.note{font-size:14px;color:var(--mute);margin:0 0 10px}
+#who a,.note a{color:var(--grass)}
+#talk{display:block;width:min(78vw,340px);aspect-ratio:1;margin:14px auto 10px;border-radius:50%;border:0;background:var(--grass);color:#fff;
+ font:700 26px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#talk.on{background:var(--red);transform:scale(1.04)}
+#talk:disabled{opacity:.5}
+#heard{text-align:center;min-height:24px;font-weight:600;margin-bottom:8px}
+form{display:flex;gap:8px;margin:6px 0 12px}
+input{flex:1;font:17px system-ui,sans-serif;padding:11px;border-radius:12px;border:2px solid var(--rule);background:var(--card);color:var(--ink)}
+input:focus{outline:none;border-color:var(--grass)}
+form button{min-width:72px;font:600 17px system-ui,sans-serif;border:0;border-radius:12px;background:var(--grass);color:#fff}
 ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 li{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px}
 .said{font-weight:600}.ans{color:var(--mute);margin-top:4px;white-space:pre-wrap}
-.state{font-size:13px;float:right;color:var(--mute)}.state.done{color:var(--grass)}.state.failed{color:#c0392b}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.chips button{min-width:0;font:15px inherit;padding:8px 12px;background:var(--card);color:var(--ink);border:1px solid var(--rule)}
-#err{color:#c0392b;min-height:20px;font-size:15px}
+.state{font-size:13px;float:right;color:var(--mute)}.state.done{color:var(--grass)}.state.failed{color:var(--red)}
+#err{color:var(--red);min-height:20px;font-size:15px;text-align:center}
 </style></head><body>
 <h1>Craft with Claude</h1>
-<p class="note">Tap the box, then the keyboard's microphone, and say what to build. Works with the phone in airplane mode on the home Wi-Fi.</p>
 <p class="note" id="who"></p>
 <form id="g" hidden><input id="p" placeholder="Your gamertag" autocomplete="nickname" autocapitalize="off" spellcheck="false"><button>Save</button></form>
-<form id="f"><textarea id="t" placeholder="Put a bunch of sheep there" autofocus enterkeyhint="send"></textarea><button id="b">Send</button></form>
-<div class="chips" id="chips"></div>
+<button id="talk" type="button">Hold to talk</button>
+<div id="heard"></div>
 <div id="err"></div>
+<form id="f"><input id="t" placeholder="Or type here" enterkeyhint="send"><button>Send</button></form>
 <ul id="list"></ul>
 <script>
 {
-const q=new URLSearchParams(location.search);let tok=q.get('t');
-try{if(tok)localStorage.setItem('cwc-token',tok);else tok=localStorage.getItem('cwc-token')}catch(e){}
-if(tok&&q.get('t'))history.replaceState(null,'',location.pathname);
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const q=new URLSearchParams(location.search);let tok=q.get('t'),player='';
+try{if(tok)localStorage.setItem('cwc-token',tok);else tok=localStorage.getItem('cwc-token');player=localStorage.getItem('cwc-player')||''}catch(e){}
+if(q.get('t'))history.replaceState(null,'',location.pathname);
 if(!tok)$('err').textContent='Open the address in app/PHONE.txt once on this phone to pair it.';
-let player='';try{player=localStorage.getItem('cwc-player')||''}catch(e){}
-function who(){$('g').hidden=!!player;$('f').hidden=!player;
+function who(){$('g').hidden=!!player;$('talk').hidden=$('f').hidden=!player;
  $('who').innerHTML=player?`Playing as <b>${esc(player)}</b> · <a href="#" id="chg">change</a>`:'Who are you in the game? Enter your gamertag.';
  if(player)$('chg').onclick=e=>{e.preventDefault();$('p').value=player;player='';who()}}
 $('g').addEventListener('submit',e=>{e.preventDefault();player=$('p').value.trim();try{localStorage.setItem('cwc-player',player)}catch(e){}who()});
 who();
-['Sheep','Make them giant','Set them on fire','Lightning','Make it night','Make it day','Undo'].forEach(p=>{const c=document.createElement('button');c.type='button';c.textContent=p;c.onclick=()=>send(p);$('chips').append(c)});
-async function send(text){text=text.trim();if(!text)return;$('b').disabled=true;$('err').textContent='';
- try{const r=await fetch('/say',{method:'POST',headers:{'Content-Type':'application/json','X-Token':tok||''},body:JSON.stringify({text,player})});
-  const j=await r.json();if(!j.ok)$('err').textContent=j.error||'Not sent.';else $('t').value='';}
- catch(e){$('err').textContent='Can\\'t reach the computer. Is it on the same Wi-Fi?'}
- $('b').disabled=false;poll()}
-$('f').addEventListener('submit',e=>{e.preventDefault();send($('t').value)});
-$('t').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('t').value)}});
+const micOK=window.isSecureContext&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia;
+if(!micOK){$('talk').textContent='Set up the microphone';$('talk').onclick=()=>{location.href='/setup'}}
+async function post(path,body,type){
+ const r=await fetch(path,{method:'POST',headers:{'Content-Type':type,'X-Token':tok||'','X-Player':player},body});
+ return r.json()}
+async function sendText(text){text=text.trim();if(!text)return;$('err').textContent='';
+ try{const j=await post('/say',JSON.stringify({text,player}),'application/json');if(!j.ok)$('err').textContent=j.error||'Not sent.';else $('t').value=''}
+ catch(e){$('err').textContent="Can't reach the computer. Is it on the same Wi-Fi?"}
+ poll()}
+$('f').addEventListener('submit',e=>{e.preventDefault();sendText($('t').value)});
+// Hold to talk: record while held, send when let go.
+let ctx,stream,src,proc,chunks=[],began=0,rec=false;
+async function down(e){if(!micOK||rec)return;e.preventDefault();rec=true;began=Date.now();chunks=[];
+ $('talk').classList.add('on');$('talk').textContent='Listening…';$('heard').textContent='';$('err').textContent='';
+ try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+  stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
+  src=ctx.createMediaStreamSource(stream);proc=ctx.createScriptProcessor(4096,1,1);
+  proc.onaudioprocess=ev=>{if(rec)chunks.push(new Float32Array(ev.inputBuffer.getChannelData(0)))};
+  src.connect(proc);proc.connect(ctx.destination)}
+ catch(err){rec=false;reset();$('err').textContent='The microphone is blocked: allow it for this page.'}}
+async function up(e){if(!rec)return;e.preventDefault();rec=false;
+ try{proc.disconnect();src.disconnect()}catch(x){}
+ if(stream)stream.getTracks().forEach(t=>t.stop());
+ if(Date.now()-began<400){reset();return}
+ $('talk').textContent='Sending…';$('talk').disabled=true;
+ try{const j=await post('/listen',wav(chunks,ctx.sampleRate),'audio/wav');
+  $('heard').textContent=j.heard?'“'+j.heard+'”':'';if(!j.ok)$('err').textContent=j.error||'Not sent.'}
+ catch(x){$('err').textContent="Can't reach the computer. Is it on the same Wi-Fi?"}
+ reset();poll()}
+function reset(){$('talk').classList.remove('on');$('talk').disabled=false;$('talk').textContent='Hold to talk'}
+function wav(parts,rate){let len=0;for(const p of parts)len+=p.length;const data=new Float32Array(len);let o=0;for(const p of parts){data.set(p,o);o+=p.length}
+ const step=rate/16000,n=Math.floor(len/step),pcm=new Int16Array(n);
+ for(let i=0;i<n;i++){const s=Math.max(-1,Math.min(1,data[Math.floor(i*step)]));pcm[i]=s<0?s*32768:s*32767}
+ const buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(p,s)=>{for(let i=0;i<s.length;i++)v.setUint8(p+i,s.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+ v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ new Int16Array(buf,44).set(pcm);return new Blob([buf],{type:'audio/wav'})}
+const t=$('talk');t.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(ev=>t.addEventListener(ev,up));
+t.addEventListener('contextmenu',e=>e.preventDefault());
 async function poll(){if(!tok)return;try{const r=await fetch('/replies',{headers:{'X-Token':tok}});if(!r.ok)return;const items=await r.json();
  $('list').innerHTML=items.slice().reverse().map(i=>`<li><span class="state ${esc(i.state)}">${esc(i.state)}</span><div class="said">${esc(i.text)}${i.player?` <span class="note">(${esc(i.player)})</span>`:''}</div>${i.answer?`<div class="ans">${esc(i.answer)}</div>`:''}</li>`).join('')}catch(e){}}
 poll();setInterval(poll,2000);
 }
 </script></body></html>"""
 
+SETUP = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up the microphone</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:600px;margin:0 auto;padding:16px}a{color:#4f9a33}li{margin:8px 0}</style></head><body>
+<h1>Set up the microphone</h1>
+<p>Phones only let a page use the microphone over a trusted secure connection. Trust this computer once:</p>
+<ol>
+<li><a href="/ca.pem">Download this computer's certificate</a>.</li>
+<li><b>iPhone:</b> Settings &gt; General &gt; VPN &amp; Device Management: install "Craft with Claude". Then Settings &gt; General &gt; About &gt; Certificate Trust Settings: turn it on.</li>
+<li><b>Android:</b> Settings &gt; Security &gt; Encryption &amp; credentials &gt; Install a certificate &gt; CA certificate: choose the file.</li>
+<li>Open the page again from app/PHONE.txt. Hold the button and allow the microphone.</li>
+</ol>
+<p>Typing in the box works without any of this.</p>
+</body></html>"""
 
-def make_handler(token: str, route, replies: Replies):
+
+def ensure_certs(ip: str, folder: Path = CERTS, run=subprocess.run) -> tuple[Path, Path, Path]:
+    """A certificate authority made on this computer, which the phone trusts once, and a
+    certificate for this computer's address signed by it (made again if the address changes).
+    Returns (authority, certificate, key)."""
+    folder.mkdir(parents=True, exist_ok=True)
+    ca, ca_key, cert, key = folder / "ca.pem", folder / "ca.key", folder / "cert.pem", folder / "cert.key"
+    if not ca.exists():
+        run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "3650", "-keyout", str(ca_key),
+             "-out", str(ca), "-subj", "/CN=Craft with Claude (this computer)",
+             "-addext", "basicConstraints=critical,CA:TRUE", "-addext", "keyUsage=critical,keyCertSign,cRLSign"],
+            check=True, capture_output=True)
+    stamp = folder / "cert.ip"
+    if not cert.exists() or not stamp.exists() or stamp.read_text() != ip:
+        ext = folder / "cert.ext"
+        ext.write_text(f"subjectAltName=IP:{ip},DNS:localhost\nextendedKeyUsage=serverAuth\nbasicConstraints=CA:FALSE\n")
+        run(["openssl", "req", "-newkey", "rsa:2048", "-nodes", "-keyout", str(key), "-out", str(folder / "cert.csr"),
+             "-subj", f"/CN={ip}"], check=True, capture_output=True)
+        run(["openssl", "x509", "-req", "-in", str(folder / "cert.csr"), "-CA", str(ca), "-CAkey", str(ca_key),
+             "-CAcreateserial", "-days", "825", "-out", str(cert), "-extfile", str(ext)], check=True, capture_output=True)
+        stamp.write_text(ip)
+    for f in (ca_key, key):
+        f.chmod(0o600)
+    return ca, cert, key
+
+
+def transcribe(wav: bytes, url: str = WHISPER) -> str:
+    """Speech to text with whisper.cpp's server on this computer."""
+    b = secrets.token_hex(8)
+    body = (f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="a.wav"\r\n'
+            f"Content-Type: audio/wav\r\n\r\n").encode() + wav + (
+            f'\r\n--{b}\r\nContent-Disposition: form-data; name="response_format"\r\n\r\njson\r\n--{b}--\r\n').encode()
+    req = urllib.request.Request(url, data=body, headers={"Content-Type": f"multipart/form-data; boundary={b}"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return clean_text(json.load(r).get("text", ""))
+
+
+def make_handler(token: str, route, replies: Replies, listen=transcribe, ca: Path | None = None):
     class Handler(BaseHTTPRequestHandler):
-        def log_message(self, *a):  # quiet: requests are logged by the bridge
+        def log_message(self, *a):  # requests are logged by the bridge
             pass
 
         def _send(self, code: int, body, kind="application/json"):
-            data = body.encode() if isinstance(body, str) else json.dumps(body).encode()
+            data = body if isinstance(body, bytes) else body.encode() if isinstance(body, str) else json.dumps(body).encode()
             self.send_response(code)
-            self.send_header("Content-Type", kind + "; charset=utf-8")
+            self.send_header("Content-Type", kind + ("" if kind.startswith("application/x-x509") else "; charset=utf-8"))
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
@@ -211,6 +302,10 @@ def make_handler(token: str, route, replies: Replies):
             path = urlparse(self.path).path
             if path == "/":
                 return self._send(200, PAGE, "text/html")
+            if path == "/setup":
+                return self._send(200, SETUP, "text/html")
+            if path == "/ca.pem" and ca and ca.exists():  # the public certificate only
+                return self._send(200, ca.read_bytes(), "application/x-x509-ca-cert")
             if path == "/replies":
                 if not token_ok(self._token(), token):
                     return self._send(403, {"ok": False, "error": "Not paired."})
@@ -218,15 +313,25 @@ def make_handler(token: str, route, replies: Replies):
             self._send(404, {"ok": False})
 
         def do_POST(self):
-            if urlparse(self.path).path != "/say":
+            path = urlparse(self.path).path
+            if path not in ("/say", "/listen"):
                 return self._send(404, {"ok": False})
             if not token_ok(self._token(), token):
                 return self._send(403, {"ok": False, "error": "Not paired: open the address in app/PHONE.txt."})
             size = int(self.headers.get("Content-Length") or 0)
-            if size > 4096:
+            if size > (MAX_AUDIO if path == "/listen" else 4096):
                 return self._send(413, {"ok": False, "error": "Too long."})
+            raw = self.rfile.read(size)
+            if path == "/listen":
+                try:
+                    heard = listen(raw)
+                except OSError:
+                    return self._send(200, {"ok": False, "error": "Speech-to-text isn't running on the computer."})
+                if not heard:
+                    return self._send(200, {"ok": False, "error": "Didn't catch that. Try again."})
+                return self._send(200, {**route(heard, self.headers.get("X-Player", "")), "heard": heard})
             try:
-                body = json.loads(self.rfile.read(size) or b"{}")
+                body = json.loads(raw or b"{}")
             except ValueError:
                 return self._send(400, {"ok": False, "error": "Bad request."})
             self._send(200, route(body.get("text", ""), body.get("player", "")))
@@ -243,14 +348,22 @@ def pairing(get_token, set_token, ip: str | None, port: int, phone: Path = PHONE
     phone.write_text(
         "Speak requests from your phone\n\n"
         "1. Put the phone on the same Wi-Fi as this computer (airplane mode is fine with Wi-Fi on).\n"
-        f"2. Open this address once, which pairs the phone:\n   http://{host}:{port}/?t={token}\n"
-        f"3. After that, http://{host}:{port}/ works on its own. Add it to the home screen.\n\n"
+        f"2. Open this address once, which pairs the phone:\n   https://{host}:{port}/?t={token}\n"
+        "   The first time, the phone warns that the connection is not private: continue.\n"
+        "3. For hold-to-talk, trust this computer once: on the page, tap \"Set up the microphone\".\n"
+        f"4. After that, https://{host}:{port}/ works on its own. Add it to the home screen.\n\n"
         "Keep the address private: anyone with it on your Wi-Fi can send requests.\n")
     return token
 
 
-def serve(token: str, route, replies: Replies, port: int = PORT, host: str = "0.0.0.0") -> None:
-    server = ThreadingHTTPServer((host, port), make_handler(token, route, replies))
+def serve(token: str, route, replies: Replies, port: int = PORT, host: str = "0.0.0.0",
+          certs: tuple[Path, Path, Path] | None = None, listen=transcribe) -> None:
+    ca = certs[0] if certs else None
+    server = ThreadingHTTPServer((host, port), make_handler(token, route, replies, listen, ca))
+    if certs:
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context.load_cert_chain(str(certs[1]), str(certs[2]))
+        server.socket = context.wrap_socket(server.socket, server_side=True)
     print(f"The phone page is running on port {port}. Its address is in app/PHONE.txt "
           "(open it yourself; it is not shown here). Stop it with Ctrl-C.")
     try:
