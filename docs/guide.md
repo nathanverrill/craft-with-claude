@@ -94,6 +94,20 @@ The Claude app needs the internet, but the phone page doesn't. Say "start the ph
 
 Tested on 4 December 2026: all 7 checks passed, and 10 of 13 Spanish requests spoken from a phone in airplane mode worked, including "otra" placing a saved 1,122-block tower in under a second. The Minecraft server runs outside the sandbox: players already signed in keep playing, but new sign-ins need Mojang or Xbox Live.
 
+## Game commands that act outside the game
+
+Minecraft's commands can stand for actions in the real world. Every command the bridge sends is checked against `app/actions.json`: a rule names a command pattern and an action, and when the server accepts a matching command, the action runs on the computer.
+
+| Command in the game | On the Mac |
+| --- | --- |
+| `time set night` | dark mode on |
+| `time set day` | dark mode off |
+| `weather rain` | a rain sound |
+| `summon lightning_bolt` | a thunder sound |
+| `summon sheep` | the Mac says "sheep" |
+
+So "noche", νύχτα or לילה said on the phone, even offline, turns the world to night and the computer dark. Rules can only name the actions written into `app/bridge/actions.py`, never run a command of their own, and a burst of the same command (twelve sheep) runs its action once. Each one is logged in `app/logs/events.jsonl` as `outside`. The first time, macOS asks permission for the terminal to control System Events. Delete `app/actions.json` to turn it off.
+
 ## Connecting
 
 | Player                              | How to join                                                           |

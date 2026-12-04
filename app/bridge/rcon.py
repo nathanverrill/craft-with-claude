@@ -37,10 +37,15 @@ class Rcon:
         while True:
             body = self._recv_body()
             parts.append(body)
-            if len(body.encode()) < MAX_PIECE:
-                return "".join(parts)
-            if not self._more_coming():
-                return "".join(parts)
+            if len(body.encode()) < MAX_PIECE or not self._more_coming():
+                break
+        reply = "".join(parts)
+        try:  # a command may also act outside the game (app/actions.json); that never breaks it
+            from . import actions
+            actions.after(cmd, reply)
+        except Exception:
+            pass
+        return reply
 
     def close(self) -> None:
         self.sock.close()

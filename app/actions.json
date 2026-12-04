@@ -1,0 +1,7 @@
+[
+  {"when": "^time set (night|midnight)$", "do": "dark_mode_on"},
+  {"when": "^time set (day|noon)$", "do": "dark_mode_off"},
+  {"when": "^weather (rain|thunder)", "do": "rain"},
+  {"when": "summon (minecraft:)?lightning_bolt", "do": "thunder"},
+  {"when": "summon (minecraft:)?sheep", "do": "say", "text": "sheep"}
+]
