@@ -166,4 +166,23 @@ def test_other_spanish_goes_to_claude_as_said(tmp_path):
     web.handle("construye una casa", "steve", lambda t: False, None, lambda t, p: asked.append(t) or "ok",
                web.Replies(tmp_path / "r.json"), background=lambda f: f(),
                spoken={"text": "construye una casa", "language": "spanish", "english": "build a house"})
-    assert asked == ["[Spanish] construye una casa"]
+    assert asked == ["(Spanish) construye una casa"]
+
+
+def test_spanish_only_turns_back_english_speech(tmp_path):
+    ran = []
+    out = web.handle("make it night", "steve", lambda t: True, lambda t, p: ran.append(t) or ["night"], None,
+                     web.Replies(tmp_path / "r.json"), spoken={"text": "make it night", "language": "english"},
+                     only="spanish")
+    assert not out["ok"] and "Spanish only" in out["error"] and ran == []
+
+
+def test_spanish_only_still_runs_spanish_phrases_and_sends_typing_to_claude(tmp_path):
+    ran, asked = [], []
+    replies = web.Replies(tmp_path / "r.json")
+    web.handle("que se haga de noche", "steve", lambda t: t == "night", lambda t, p: ran.append(t) or ["night"],
+               None, replies, spoken={"text": "que se haga de noche", "language": "spanish", "english": "night"},
+               only="spanish")
+    web.handle("make it night", "steve", lambda t: True, lambda t, p: ran.append(t), lambda t, p: asked.append(t),
+               replies, background=lambda f: f(), only="spanish")
+    assert ran == ["night"] and asked == ["make it night"]
