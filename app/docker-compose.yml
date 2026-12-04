@@ -39,3 +39,27 @@ services:
       - ./server:/data
       - ./patches:/patches:ro
     restart: unless-stopped
+
+  # The library: every agent's research, skills and instructions, searchable by words and meaning
+  # (SQLite, two embedding models), served to Claude Code over MCP on this computer only.
+  # The markdown stays the source of truth; it is mounted read-only and re-indexed when it changes.
+  library:
+    profiles: ["rag"] # only with RAG on: `python3 -m bridge setup --rag local|openrouter`
+    build: ./library
+    environment:
+      # Any OpenAI-compatible embeddings endpoint: llama-server on this computer by default,
+      # or OpenRouter (EMBED_BASE_URL=https://openrouter.ai/api/v1, EMBED_API_KEY, and
+      # EMBED_MODEL_NEMOTRON=nvidia/nemotron-3-embed-1b:free, EMBED_MODEL_E5=intfloat/e5-base-v2).
+      EMBED_BASE_URL: ${EMBED_BASE_URL:-http://host.docker.internal:8080/v1}
+      EMBED_API_KEY: ${EMBED_API_KEY:-}
+      EMBED_MODEL_NEMOTRON: ${EMBED_MODEL_NEMOTRON:-nemotron-3-embed-1b}
+      EMBED_MODEL_E5: ${EMBED_MODEL_E5:-e5-base-v2}
+    ports:
+      - "127.0.0.1:${LIBRARY_PORT:-8765}:8765" # MCP, local only
+    volumes:
+      - ../docs:/corpus/docs:ro
+      - ../.claude/agents:/corpus/.claude/agents:ro   # only the agents and skills, not settings
+      - ../.claude/skills:/corpus/.claude/skills:ro
+      - ../plugins:/corpus/plugins:ro
+      - ./library/data:/data
+    restart: unless-stopped

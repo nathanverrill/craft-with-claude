@@ -1,12 +1,10 @@
-"""Saved builds by the name a person would say.
+"""Find a saved build from what a person calls it.
 
-Every put grid is kept as app/builds/<name>.nbt, and a build made in passes leaves one file
-per pass (bob_the_drag_queen_pass1 ... pass4, bottas_god_p1_0 ... p6_2). `groups` puts those
-together: files whose names start with the same word and whose footprints (width and depth)
-match are one build, in the order they were made. `find` picks the group a request means, so
-"Put Bob the Drag Queen there" becomes one `bridge put` of every pass, deterministically,
-without a model having to work out the file names. Files that only clear space (all air,
-named clear, cleared or removed) are left out: putting one digs a hole.
+Every placed grid is saved as app/builds/<name>.nbt; a build made in passes has one file per
+pass. Files whose names start with the same word and whose width and depth match are one
+build, in the order they were made. `find` picks the build a request names, so "Put Bob the
+Drag Queen there" becomes one `bridge put` of every pass. Files that only clear space (named
+clear, cleared or removed) are left out.
 """
 import re
 from pathlib import Path

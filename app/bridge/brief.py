@@ -1,18 +1,13 @@
-"""A designer's principles, packed to fit a model's window.
+"""A designer's skills, packed into a token budget for a small model.
 
-The agents' knowledge lives in skills (`.claude/skills/<person>-principles/SKILL.md` and
-friends), written for a model with room to read them whole. A small local model has a small
-window and reads slowly, so `pack` takes the same text and fits it to a token budget by
-priority, never by cutting the end off:
+`pack` keeps, in order, until the budget is used:
+1. the task and the grid format;
+2. the paragraph before the skill's first section;
+3. the first rule of every section, then the second of every section, and so on;
+4. the next skill (such as `wright-usonian`), only if the first fitted whole.
 
-1. the task and the grid format, always;
-2. the designer's own test for every decision (the paragraph before the first section);
-3. the first rule of every section, then the second of every section, and so on, so a tight
-   budget still covers site, massing, light and materials instead of only the first section;
-4. the next skill (a method such as `wright-usonian`) only when the first is in whole.
-
-Review skills (for judging work afterwards) and lines that only point to other files are left
-out. Tokens are estimated at four characters each.
+Review skills and lines that only point to other files are left out. A token is counted as
+four characters.
 """
 import re
 from pathlib import Path
