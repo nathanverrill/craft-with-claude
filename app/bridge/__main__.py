@@ -1454,19 +1454,32 @@ def main() -> None:
         token = web.pairing(lambda: os.environ.get("WEB_TOKEN", ""),
                             lambda t: set_env("WEB_TOKEN", t), lan_ip(), args.port)
 
-        def run_fast(text: str):
+        def online(name: str):
+            """The player as the game knows them (a Bedrock name may be typed without its "."), or None."""
+            try:
+                with connect() as rcon:
+                    players = [p.strip() for p in rcon.command("list").partition(":")[2].split(",")]
+            except (RconError, OSError):
+                return None
+            for candidate in (name, "." + name):
+                for p in players:
+                    if p.lower() == candidate.lower():
+                        return p
+            return None
+
+        def run_fast(text: str, player: str):
             with connect() as rcon:
-                done = fast.run(rcon, resolve_player(rcon, None, ENV), text, look_target, player_view)
-            stats.log_event("fast", prompt=text[:500], done=done, via="web")
+                done = fast.run(rcon, player, text, look_target, player_view)
+            stats.log_event("fast", prompt=text[:500], done=done, via="web", player=player)
             return done
 
-        def claude(text: str) -> str:
-            stats.log_event("web", prompt=text[:500])
-            return web.ask_claude(text, APP.parent)
+        def claude(text: str, player: str) -> str:
+            stats.log_event("web", prompt=text[:500], player=player)
+            return web.ask_claude(text, player, APP.parent)
 
         replies = web.Replies()
-        web.serve(token, lambda text: web.handle(text, fast.match, run_fast, claude, replies),
-                  replies, args.port)
+        web.serve(token, lambda text, player: web.handle(text, player, fast.match, run_fast, claude, replies,
+                                                         online=online), replies, args.port)
         return
     if args.action == "list":
         for entry in ledger.entries():

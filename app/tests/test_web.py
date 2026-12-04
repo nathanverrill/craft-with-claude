@@ -18,14 +18,14 @@ def test_token_must_match_exactly():
 
 def test_known_phrases_run_now_without_claude(tmp_path):
     replies, asked = web.Replies(tmp_path / "r.json"), []
-    out = web.handle("sheep", lambda t: True, lambda t: ["summoned 12 sheep"], asked.append, replies)
+    out = web.handle("sheep", "steve", lambda t: True, lambda t, p: ["summoned 12 sheep"], asked.append, replies)
     assert out["ok"] and out["fast"] and not asked
     assert replies.items[-1]["state"] == "done" and "sheep" in replies.items[-1]["answer"]
 
 
 def test_everything_else_goes_to_claude(tmp_path):
     replies = web.Replies(tmp_path / "r.json")
-    out = web.handle("build a castle", lambda t: False, None, lambda t: "Built a castle.", replies,
+    out = web.handle("build a castle", "steve", lambda t: False, None, lambda t, p: "Built a castle.", replies,
                      background=lambda f: f())
     assert out["ok"] and not out["fast"]
     assert replies.items[-1]["state"] == "done" and replies.items[-1]["answer"] == "Built a castle."
@@ -34,9 +34,9 @@ def test_everything_else_goes_to_claude(tmp_path):
 def test_no_game_is_reported_not_raised(tmp_path):
     replies = web.Replies(tmp_path / "r.json")
 
-    def boom(t):
+    def boom(t, p):
         raise OSError("connection refused")
-    out = web.handle("sheep", lambda t: True, boom, None, replies)
+    out = web.handle("sheep", "steve", lambda t: True, boom, None, replies)
     assert not out["ok"] and replies.items[-1]["state"] == "failed"
 
 
@@ -50,7 +50,7 @@ def test_pairing_makes_a_code_once_and_writes_the_address(tmp_path):
 
 def test_the_server_refuses_without_the_code_and_routes_with_it(tmp_path):
     replies = web.Replies(tmp_path / "r.json")
-    route = lambda text: web.handle(text, lambda t: True, lambda t: ["ok"], None, replies)
+    route = lambda text, player: web.handle(text, player, lambda t: True, lambda t, p: ["ok"], None, replies)
     srv = ThreadingHTTPServer(("127.0.0.1", 0), web.make_handler("secret", route, replies))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{srv.server_port}"
@@ -58,7 +58,7 @@ def test_the_server_refuses_without_the_code_and_routes_with_it(tmp_path):
         assert b"Craft with Claude" in urllib.request.urlopen(base + "/").read()
 
         def say(token):
-            req = urllib.request.Request(base + "/say", data=json.dumps({"text": "sheep"}).encode(),
+            req = urllib.request.Request(base + "/say", data=json.dumps({"text": "sheep", "player": "steve"}).encode(),
                                          headers={"Content-Type": "application/json", "X-Token": token})
             try:
                 return urllib.request.urlopen(req).status
@@ -73,6 +73,30 @@ def test_the_server_refuses_without_the_code_and_routes_with_it(tmp_path):
 def test_slash_commands_are_not_run_from_the_phone(tmp_path):
     ran, asked = [], []
     replies = web.Replies(tmp_path / "r.json")
-    web.handle("slash op somebody", lambda t: True, lambda t: ran.append(t) or ["done"],
-               lambda t: asked.append(t) or "ok", replies, background=lambda f: f())
+    web.handle("slash op somebody", "steve", lambda t: True, lambda t, p: ran.append(t) or ["done"],
+               lambda t, p: asked.append(t) or "ok", replies, background=lambda f: f())
     assert ran == [] and asked == ["slash op somebody"]  # not run as a command; Claude decides
+
+
+
+def test_each_request_is_for_the_gamertag_given(tmp_path):
+    replies, did = web.Replies(tmp_path / "r.json"), []
+    out = web.handle("sheep", "prettyPRVLG8260", lambda t: True, lambda t, p: did.append(p) or ["ok"], None,
+                     replies, online=lambda name: "." + name)  # a Bedrock player typed without the "."
+    assert out["ok"] and did == [".prettyPRVLG8260"] and replies.items[-1]["player"] == ".prettyPRVLG8260"
+
+
+def test_no_gamertag_or_offline_player_runs_nothing(tmp_path):
+    replies, did = web.Replies(tmp_path / "r.json"), []
+    run = lambda t, p: did.append(p) or ["ok"]
+    assert "gamertag" in web.handle("sheep", "", lambda t: True, run, None, replies)["error"]
+    assert not web.handle("sheep", "bad name!", lambda t: True, run, None, replies)["ok"]
+    out = web.handle("sheep", "steve", lambda t: True, run, None, replies, online=lambda name: None)
+    assert "isn't in the game" in out["error"] and did == [] and not replies.items
+
+
+def test_claude_runs_as_the_player(tmp_path):
+    seen = {}
+    web.ask_claude("build a hut", "steve", tmp_path,
+                   run=lambda *a, **k: seen.update(k) or type("R", (), {"stdout": "Built.", "stderr": ""})())
+    assert seen["env"]["MC_PLAYER"] == "steve"
