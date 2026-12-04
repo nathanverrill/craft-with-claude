@@ -1,0 +1,8 @@
+(version 1)
+; Everything is allowed except opening network connections to anything but this
+; computer. Used by prove_offline.sh: the phone page, whisper.cpp and the bridge
+; run inside it, so any attempt to reach the internet is refused and shows up.
+(allow default)
+(deny network-outbound)
+(allow network-outbound (remote ip "localhost:*"))
+(allow network-outbound (remote unix-socket))

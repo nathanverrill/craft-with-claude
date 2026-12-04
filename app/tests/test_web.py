@@ -82,9 +82,9 @@ def test_slash_commands_are_not_run_from_the_phone(tmp_path):
 
 def test_each_request_is_for_the_gamertag_given(tmp_path):
     replies, did = web.Replies(tmp_path / "r.json"), []
-    out = web.handle("sheep", "prettyPRVLG8260", lambda t: True, lambda t, p: did.append(p) or ["ok"], None,
+    out = web.handle("sheep", "Alex", lambda t: True, lambda t, p: did.append(p) or ["ok"], None,
                      replies, online=lambda name: "." + name)  # a Bedrock player typed without the "."
-    assert out["ok"] and did == [".prettyPRVLG8260"] and replies.items[-1]["player"] == ".prettyPRVLG8260"
+    assert out["ok"] and did == [".Alex"] and replies.items[-1]["player"] == ".Alex"
 
 
 def test_no_gamertag_or_offline_player_runs_nothing(tmp_path):
@@ -148,8 +148,8 @@ def test_certificates_are_made_once_for_this_address(tmp_path):
 
 def test_claude_env_uses_the_sign_in(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "x")
-    env = web.claude_env("spicy_farkel")
-    assert "ANTHROPIC_API_KEY" not in env and env["MC_PLAYER"] == "spicy_farkel"
+    env = web.claude_env("Steve")
+    assert "ANTHROPIC_API_KEY" not in env and env["MC_PLAYER"] == "Steve"
 
 
 def test_a_quick_phrase_in_spanish_runs_from_whispers_english(tmp_path):
@@ -186,3 +186,21 @@ def test_spanish_only_still_runs_spanish_phrases_and_sends_typing_to_claude(tmp_
     web.handle("make it night", "steve", lambda t: True, lambda t, p: ran.append(t), lambda t, p: asked.append(t),
                replies, background=lambda f: f(), only="spanish")
     assert ran == ["night"] and asked == ["make it night"]
+
+
+def test_with_no_internet_claude_is_not_queued(tmp_path):
+    ran = []
+    out = web.ask_claude("haz un castillo", "steve", tmp_path, run=lambda *a, **k: ran.append(a),
+                         reachable=lambda: False)
+    assert not ran and "internet" in out and "haz un castillo" in out
+
+
+def test_rough_spanish_still_finds_the_quick_phrase():
+    assert web.spanish_quick("Ovea fuego.") == "set them on fire"
+    assert web.spanish_quick("Mas ovejas.") == "sheep"
+    assert web.spanish_quick("Quatro ovejas.") == "sheep"
+    assert web.spanish_quick("Hazlas gigantes") == "make them giant"
+    assert web.spanish_quick("¡Qué se hagan de noche!") == "night"
+    assert web.spanish_quick("Pon otra ahí") == "put another one there"
+    assert web.spanish_quick("¡Ultra!") == "put another one there"
+    assert web.spanish_quick("Construye una torre de piedra") == ""

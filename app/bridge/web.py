@@ -103,8 +103,23 @@ def claude_env(player: str) -> dict:
     return {**env, "MC_PLAYER": player}
 
 
-def ask_claude(text: str, player: str, root: Path, run=subprocess.run) -> str:
+def claude_reachable(host: str = "api.anthropic.com", timeout: float = 1.5) -> bool:
+    """Whether Claude can be reached now. With no internet this fails at once (no DNS, or
+    the connection refused), so the page answers straight away instead of queueing a
+    request that would only fail minutes later."""
+    import socket
+    try:
+        socket.create_connection((host, 443), timeout=timeout).close()
+        return True
+    except OSError:
+        return False
+
+
+def ask_claude(text: str, player: str, root: Path, run=subprocess.run, reachable=claude_reachable) -> str:
     """One headless Claude Code run in the project, with its rules and hooks, for this player."""
+    if not reachable():
+        return ("Not a quick phrase, and Claude needs the internet, which isn't there. "
+                "Try again (it heard: \"" + text[:120] + "\"), or say it in English.")
     try:
         out = run(["claude", "-p", text], cwd=root, capture_output=True, text=True, timeout=3600,
                   env=claude_env(player))
@@ -114,6 +129,41 @@ def ask_claude(text: str, player: str, root: Path, run=subprocess.run) -> str:
         return "That took over an hour and was stopped."
     answer = (out.stdout or "").strip() or (out.stderr or "").strip()
     return answer[-1500:] or "Done."
+
+
+# Spanish words that pick a quick phrase when whisper's English misses, tried in this order
+# (actions before animals, so "ovejas gigantes" makes them giant). Near-misses count:
+# "ovea" is "oveja", "fego" is "fuego".
+SPANISH = [
+    (("deshacer", "deshaz"), "undo"),
+    (("otra", "otro", "copia", "ultra", "utra"), "put another one there"),  # "otra" is often heard as "ultra"
+    (("explotar", "explota", "exploten", "explosion", "revienta"), "blow them up"),
+    (("fuego", "quemar", "quema", "prende", "prendeles", "incendia"), "set them on fire"),
+    (("gigante", "gigantes", "grandes", "enormes"), "make them giant"),
+    (("pequenas", "pequenos", "chiquitas", "chiquitos", "diminutas"), "make them tiny"),
+    (("noche",), "night"),
+    (("dia",), "day"),
+    (("llueva", "lluvia", "llover"), "make it rain"),
+    (("rayo", "relampago", "trueno"), "lightning"),
+    (("oveja", "ovejas"), "sheep"),
+    (("cerdo", "cerdos", "chancho", "chanchos"), "pigs"),
+    (("vaca", "vacas"), "cows"),
+    (("arana", "aranas"), "spiders"),
+    (("gallina", "gallinas", "pollo", "pollos"), "chickens"),
+]
+
+
+def spanish_quick(text: str) -> str:
+    """The quick phrase a rough Spanish transcript most likely means, or ''."""
+    import difflib
+    import unicodedata
+    plain = "".join(c for c in unicodedata.normalize("NFD", text.lower()) if unicodedata.category(c) != "Mn")
+    words = re.findall(r"[a-z]+", plain)
+    for keys, phrase in SPANISH:
+        for w in words:
+            if len(w) >= 3 and (w in keys or difflib.get_close_matches(w, keys, n=1, cutoff=0.8)):
+                return phrase
+    return ""
 
 
 def handle(text: str, player: str, fast_match, fast_run, claude, replies: Replies,
@@ -139,6 +189,9 @@ def handle(text: str, player: str, fast_match, fast_run, claude, replies: Replie
     phrase = (spoken or {}).get("english", "") if language != "English" else text
     if only and not spoken:
         phrase = ""  # typed: Claude judges the language
+    if not (phrase and fast_match(phrase)) and not only:
+        # whisper's English missed, or it took the Spanish for another language: try the words
+        phrase = spanish_quick(text) or phrase
     if phrase and fast_match(phrase) and not SLASH.match(phrase):  # raw server commands only at the computer
         try:
             done = fast_run(phrase, player)
@@ -310,7 +363,7 @@ def whisper(wav: bytes, url: str = WHISPER, translate: bool = False) -> dict:
     field = lambda name, value: f'\r\n--{b}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}'
     body = (f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="a.wav"\r\n'
             f"Content-Type: audio/wav\r\n\r\n").encode() + wav + (
-            field("response_format", "verbose_json") + field("language", "auto")
+            field("response_format", "verbose_json") + field("language", os.environ.get("CRAFT_SPEECH_LANGUAGE", "auto") or "auto")
             + field("translate", "true" if translate else "false") + f"\r\n--{b}--\r\n").encode()
     req = urllib.request.Request(url, data=body, headers={"Content-Type": f"multipart/form-data; boundary={b}"})
     with urllib.request.urlopen(req, timeout=60) as r:

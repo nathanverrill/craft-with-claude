@@ -143,7 +143,7 @@ def main() -> None:
     ap.add_argument("--server", choices=["ollama", "llamacpp", "lmstudio"], default="llamacpp")
     ap.add_argument("--model", default="gpt-oss-20b", help="the local model's name at its server")
     ap.add_argument("--small", help="a small model for Claude Code's haiku calls")
-    ap.add_argument("--player", default="spicy_farkel")
+    ap.add_argument("--player", default="Steve")
     ap.add_argument("--repeat", type=int, default=1)
     ap.add_argument("--limit", type=float, default=300, help="seconds before a request is given up")
     ap.add_argument("--x", type=int, default=4000)

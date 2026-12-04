@@ -83,7 +83,6 @@ from .survey import front_view, png, summary, survey, top_view
 
 APP = Path(__file__).resolve().parent.parent  # the app folder
 START = Path.cwd()  # where the command was run, for the paths it is given and shown
-# The active world's folders (see worlds.py); the pack holds a file only while it is placed.
 BUILDS_DIR = Path("builds")  # saved builds, gitignored
 OK_REPLIES = ("Successfully filled", "No blocks were filled", "Changed the block",
               "Could not set the block")
@@ -152,7 +151,10 @@ def set_env(key: str, value: str, path: Path = ENV) -> None:
 
 def lan_ip() -> str | None:
     """This computer's address on the local network, or None if it has none.
-    Choosing a route for a UDP socket sends nothing."""
+    Choosing a route for a UDP socket sends nothing. BRIDGE_LAN_IP overrides
+    it (the offline proof sets it, since its sandbox refuses even that)."""
+    if os.environ.get("BRIDGE_LAN_IP"):
+        return os.environ["BRIDGE_LAN_IP"]
     try:
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
             sock.connect(("192.0.2.1", 9))  # a reserved test address
@@ -734,11 +736,8 @@ def cmd_heard() -> None:
                     clear_alerts(rcon)  # an earlier failure's "!" goes when a new request comes
                     status = Status(rcon, prompt, (0, 0, 0))
                     status.start(place_marker=False)
-                    # The beacon goes up at once over the spot under the player's crosshair
-                    # (or in front of them if they look at the sky), so they see that
-                    # something is happening; it moves to the build's site once that is
-                    # known. It only uses empty cells and keeps under a cave roof, so it
-                    # works underground too (a beacon glows even with no sky above).
+                    # Up at once over the crosshair (or ahead, at the sky) so the player sees
+                    # something is happening; it moves to the build's site once that is known.
                     pos, yaw, pitch = player_view(rcon, player)
                     target = look_target(rcon, pos, yaw, pitch)
                     if target:
@@ -755,11 +754,6 @@ def cmd_heard() -> None:
         pass
     finally:
         stats.log_event("heard", prompt=prompt[:500], shown=shown_in_game)
-
-
-def cadence_arrival() -> float | None:
-    from . import cadence
-    return cadence.arrival()
 
 
 LOOKING = ("list", "tps", "data get", "bossbar", "title", "tellraw", "execute as", "forceload query")
@@ -843,6 +837,7 @@ def cmd_status(rcon: Rcon, args) -> None:
             start_ticker()
         return
     if args.step == "end":  # the turn is over: close whatever is still open
+        from . import cadence
         with locked():
             status = Status.attach(rcon)
             if status and status.helpers:
@@ -850,7 +845,7 @@ def cmd_status(rcon: Rcon, args) -> None:
             Status.forget()
         if status and (status.site or status.failed):
             status.finish()
-        elif status and not changed_in_game_since(cadence_arrival()):
+        elif status and not changed_in_game_since(cadence.arrival()):
             # A request for the game ended with nothing done in it: that is a failure the
             # model did not report. Say so, with the model's own last words as the reason.
             status.finish(failed=True, note=last_reply() or "nothing was done in the game")
@@ -886,7 +881,8 @@ def cmd_status(rcon: Rcon, args) -> None:
                 rcon.command("tellraw @a " + json.dumps({"text": "Claude: " + note,
                              "color": "red" if args.step == "fail" else "green"}))
             if not any(status.owners.get(a) == status.request for a in status.helpers):
-                status.agent_done("claude") if "claude" in status.agents else None
+                if "claude" in status.agents:
+                    status.agent_done("claude")
                 status.settle(closing=True)  # this request is over: name one still going
                 status.save()
             print("Not closed: still working: " + ", ".join(sorted(status.agents))
