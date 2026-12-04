@@ -258,14 +258,18 @@ def embeddings_answer(model: str, url: str = "http://127.0.0.1:8080/v1/embedding
         return False
 
 
+def online_players(rcon: Rcon) -> list[str]:
+    """Names from the server's `list` reply: "There are 2 of a max of 20 players online: a, b"."""
+    return [p.strip() for p in rcon.command("list").partition(":")[2].split(",") if p.strip()]
+
+
 def resolve_player(rcon: Rcon, name: str | None, remember: Path | None = None) -> str:
     """Explicit name, else the first MC_PLAYER name that is online,
     else the only player online. With `remember` (the .env file) and no
     MC_PLAYER set yet, that only player becomes MC_PLAYER from now on."""
     if name:
         return name
-    online = rcon.command("list").partition(":")[2].split(",")
-    online = [p.strip() for p in online if p.strip()]
+    online = online_players(rcon)
     for preferred in os.environ.get("MC_PLAYER", "").split(","):
         if preferred.strip() in online:
             return preferred.strip()
@@ -369,14 +373,14 @@ def parse_params(pairs: list[str]) -> dict:
 
 
 SOFT_BLOCKS = ("air", "cave_air", "water", "short_grass", "tall_grass", "fern", "seagrass", "sugar_cane",
-               "lily_pad", "vine", "snow", "carpet", "flower", "tulip", "orchid", "allium", "daisy", "bluet",
-               "poppy", "dandelion", "cornflower", "petals", "torch", "rail", "button", "pressure_plate")
+               "lily_pad", "vine", "vines", "snow", "carpet", "sunflower", "tulip", "orchid", "allium", "daisy",
+               "bluet", "poppy", "dandelion", "cornflower", "petals", "torch", "rail", "button", "pressure_plate")
 
 
 def stands_in(block: str) -> bool:
     """Whether a player can stand inside this block without being stuck."""
     name = block.split("[")[0].removeprefix("minecraft:")
-    return any(name == s or name.endswith("_" + s) or s in name for s in SOFT_BLOCKS)
+    return any(name == s or name.endswith("_" + s) for s in SOFT_BLOCKS)
 
 
 def push_up(rcon: Rcon, cmds: list[str], cells: dict | None = None) -> list[str]:
@@ -386,7 +390,7 @@ def push_up(rcon: Rcon, cmds: list[str], cells: dict | None = None) -> list[str]
     if not site:
         return []
     (x1, y1, z1), (x2, y2, z2) = site
-    online = [p.strip() for p in rcon.command("list").partition(":")[2].split(",") if p.strip()]
+    online = online_players(rcon)
     moved = []
     for name in online:
         if not PLAYER_NAME.fullmatch(name):
@@ -615,8 +619,11 @@ def cmd_place(rcon: Rcon, args) -> None:
     mark_changed()
     try:
         rcon.command("reload")
-        time.sleep(3)  # the reload runs in the background
-        reply = rcon.command(f"place template minecraft:{args.name} {x} {y} {z}")
+        for _ in range(20):  # the reload finishes in the background: try until the template is there
+            reply = rcon.command(f"place template minecraft:{args.name} {x} {y} {z}")
+            if "not found" not in reply.lower() and "unknown" not in reply.lower():
+                break
+            time.sleep(0.5)
         stats.log_event("place", name=args.name, at=(x, y, z), reply=reply)
         print(reply)
     finally:
@@ -1467,7 +1474,7 @@ def main() -> None:
             """The player as the game knows them (a Bedrock name may be typed without its "."), or None."""
             try:
                 with connect() as rcon:
-                    players = [p.strip() for p in rcon.command("list").partition(":")[2].split(",")]
+                    players = online_players(rcon)
             except (RconError, OSError):
                 return None
             for candidate in (name, "." + name):
