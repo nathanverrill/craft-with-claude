@@ -1480,7 +1480,7 @@ def main() -> None:
         # Speech to text on this computer: whisper.cpp's server, with its model loaded once.
         import shutil
         import subprocess
-        model = Path(os.environ.get("WHISPER_MODEL", "~/models/craft/ggml-base.en.bin")).expanduser()
+        model = Path(os.environ.get("WHISPER_MODEL", "~/models/craft/ggml-small.bin")).expanduser()
         whisper = None
         if shutil.which("whisper-server") and model.exists():
             whisper = subprocess.Popen(["whisper-server", "-m", str(model), "--host", "127.0.0.1", "--port", "8178"],
@@ -1492,8 +1492,13 @@ def main() -> None:
         certs = web.ensure_certs(ip) if ip else None
         replies = web.Replies()
         try:
-            web.serve(token, lambda text, player: web.handle(text, player, fast.match, run_fast, claude, replies,
-                                                             online=online), replies, args.port, certs=certs)
+            def tell(player: str, line: str) -> None:
+                with connect() as rcon:
+                    rcon.command("tellraw " + player + " " + json.dumps({"text": line, "color": "gray"}))
+
+            web.serve(token, lambda text, player, spoken: web.handle(
+                text, player, fast.match, run_fast, claude, replies, online=online, spoken=spoken, tell=tell),
+                replies, args.port, certs=certs)
         finally:
             if whisper:
                 whisper.terminate()

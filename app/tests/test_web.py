@@ -51,7 +51,7 @@ def test_pairing_makes_a_code_once_and_writes_the_address(tmp_path):
 
 def test_the_server_refuses_without_the_code_and_routes_with_it(tmp_path):
     replies = web.Replies(tmp_path / "r.json")
-    route = lambda text, player: web.handle(text, player, lambda t: True, lambda t, p: ["ok"], None, replies)
+    route = lambda text, player, spoken: web.handle(text, player, lambda t: True, lambda t, p: ["ok"], None, replies)
     srv = ThreadingHTTPServer(("127.0.0.1", 0), web.make_handler("secret", route, replies))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{srv.server_port}"
@@ -106,9 +106,9 @@ def test_claude_runs_as_the_player(tmp_path):
 
 def test_hold_to_talk_turns_audio_into_a_request(tmp_path):
     replies, got = web.Replies(tmp_path / "r.json"), []
-    route = lambda text, player: got.append((text, player)) or {"ok": True}
+    route = lambda text, player, spoken: got.append((text, player)) or {"ok": True}
     srv = ThreadingHTTPServer(("127.0.0.1", 0), web.make_handler(
-        "secret", route, replies, listen=lambda wav: "make it night" if wav == b"RIFF..." else ""))
+        "secret", route, replies, listen=lambda wav: {"text": "make it night" if wav == b"RIFF..." else "", "language": "english"}))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
         req = urllib.request.Request(f"http://127.0.0.1:{srv.server_port}/listen", data=b"RIFF...", headers={
@@ -123,7 +123,7 @@ def test_unreadable_audio_is_not_called_a_missing_server(tmp_path):
     def listen(wav):
         raise urllib.error.HTTPError("http://whisper", 400, "Bad Request", {}, None)
     srv = ThreadingHTTPServer(("127.0.0.1", 0), web.make_handler(
-        "secret", lambda t, p: {"ok": True}, web.Replies(tmp_path / "r.json"), listen=listen))
+        "secret", lambda t, p, s: {"ok": True}, web.Replies(tmp_path / "r.json"), listen=listen))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
         req = urllib.request.Request(f"http://127.0.0.1:{srv.server_port}/listen", data=b"RIFF", headers={
@@ -150,3 +150,20 @@ def test_claude_env_uses_the_sign_in(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "x")
     env = web.claude_env("spicy_farkel")
     assert "ANTHROPIC_API_KEY" not in env and env["MC_PLAYER"] == "spicy_farkel"
+
+
+def test_a_quick_phrase_in_spanish_runs_from_whispers_english(tmp_path):
+    replies, ran, told = web.Replies(tmp_path / "r.json"), [], []
+    out = web.handle("ovejas", "steve", lambda t: t == "sheep", lambda t, p: ran.append(t) or ["3 sheep"], None,
+                     replies, spoken={"text": "ovejas", "language": "spanish", "english": "sheep"},
+                     tell=lambda p, line: told.append(line))
+    assert out["fast"] and ran == ["sheep"] and told == ["Translated from Spanish: sheep"]
+    assert replies.items[-1]["answer"].startswith("Translated from Spanish: sheep.")
+
+
+def test_other_spanish_goes_to_claude_as_said(tmp_path):
+    asked = []
+    web.handle("construye una casa", "steve", lambda t: False, None, lambda t, p: asked.append(t) or "ok",
+               web.Replies(tmp_path / "r.json"), background=lambda f: f(),
+               spoken={"text": "construye una casa", "language": "spanish", "english": "build a house"})
+    assert asked == ["[Spanish] construye una casa"]
