@@ -41,7 +41,7 @@ Then ask for something it has to make:
 
 > "Make a giant Water Lilies painting right there."
 
-It finds a public-domain image of the painting and lays it out in blocks where you're looking.
+With your go, it fetches a public-domain image of the painting and lays it out in blocks where you're looking.
 
 Then the big one:
 
@@ -71,32 +71,36 @@ The Claude app needs the internet, but the phone page doesn't. Say "start the ph
 
 - **Learning a language?** Say "Spanish only" (or run `python3 -m bridge setup --language spanish`; any language works, `off` turns it off). Then only requests in Spanish are done. Anything else gets back how to say it in Spanish, and each answer comes in Spanish with the English in brackets and a kind correction if something was off. Say "turn off Spanish mode" to go back.
 - **Speaking one language?** Set it, and whisper stops guessing: `CRAFT_SPEECH_LANGUAGE=es` before `python3 -m bridge web` (any two-letter code; unset means guess). Guessing, whisper heard "ovejas" as "Overhouse" and "Au revoir"; set to Spanish, it heard it right.
-- Spanish, Greek and Hebrew words work as quick phrases even when whisper's English misses, and near-misses count ("¡Higante!" still means *gigantes*). Accents are ignored, and Hebrew's joined "the" and "and" are stripped, so הכבשים still means כבשים (sheep). Greek: πρόβατα, γίγαντες, φωτιά, νύχτα, άλλο. Hebrew: כבשים, ענקים, אש, לילה, עוד. The Spanish list:
-
-  | Say | Does |
-  | --- | --- |
-  | ovejas, cerdos, vacas, arañas, gallinas | that animal |
-  | gigantes, pequeñas | make them giant or tiny |
-  | fuego | set them on fire |
-  | explotar | blow them up |
-  | noche, día, lluvia | night, day, rain |
-  | rayo | lightning |
-  | deshacer | undo |
-  | otra | put the newest saved build where you're looking |
-
 - With no internet, a request that isn't a quick phrase is answered at once with what was heard, instead of waiting on Claude.
 - Keep the address and the QR code private: anyone on your Wi-Fi with them can send requests. It can't run raw server commands.
-- Hold-to-talk needs `brew install whisper-cpp` and its multilingual model in `~/models/craft/ggml-small.bin` (`curl -L -o ~/models/craft/ggml-small.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin`). The QR code needs `brew install qrencode`.
+- Hold-to-talk needs `brew install whisper-cpp` and its multilingual model in `~/models/craft/ggml-small.bin` (`WHISPER_MODEL` points elsewhere) (`curl -L -o ~/models/craft/ggml-small.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin`). The QR code needs `brew install qrencode`.
+
+### Quick phrases in Spanish, Greek and Hebrew
+
+Whisper's English translation is rough, so the phone page also matches the words themselves. Spanish, Greek and Hebrew words run quick phrases even when the English misses, and near-misses count ("¡Higante!" still means *gigantes*). Accents and Hebrew vowel marks are ignored, and Hebrew's joined prefixes ("the", "and", "to", "in") are stripped, so הכבשים still means כבשים (sheep).
+
+| Does | Spanish | Greek | Hebrew |
+| --- | --- | --- | --- |
+| sheep, pigs, cows, spiders, chickens | ovejas, cerdos, vacas, arañas, gallinas | πρόβατα, γουρούνια, αγελάδες, αράχνες, κότες | כבשים, חזירים, פרות, עכבישים, תרנגולות |
+| make them giant or tiny | gigantes, pequeñas | γίγαντες, μικρά | ענקים, קטנים |
+| set them on fire | fuego | φωτιά | אש |
+| blow them up | explotar | έκρηξη | פיצוץ |
+| night, day, rain | noche, día, lluvia | νύχτα, μέρα, βροχή | לילה, יום, גשם |
+| lightning | rayo | κεραυνός | ברק |
+| undo | deshacer | αναίρεση | בטל |
+| put another one there | otra | άλλο | עוד |
+
+The full lists are `WORDS` in `app/bridge/web.py`.
 
 ### Proving it works offline
 
-`app/scripts/prove_offline.sh` runs the phone page, whisper.cpp and the bridge inside a macOS sandbox that refuses every network connection except to this computer (`app/scripts/offline.sb`). It checks the internet really is refused, then sends a typed "sheep" and a spoken Spanish "haz que sea de noche" through the page, checks both happened in the game, and lists every connection the page held. The report goes to `app/logs/offline-proof-<date>.md`. Add `--keep` to leave the page running offline for a test from your phone, and `--language=el` or `--language=he` to speak Greek or Hebrew instead of Spanish (macOS's Melina and Carmit voices).
+`app/scripts/prove_offline.sh` runs the phone page, whisper.cpp and the bridge inside a macOS sandbox that refuses every network connection except to this computer (`app/scripts/offline.sb`). It checks the internet really is refused, then sends a typed "sheep" and a spoken request for night in Spanish through the page, checks both happened in the game, and lists every connection the page held. The report goes to `app/logs/offline-proof-<date>.md`. Add `--keep` to leave the page running offline for a test from your phone, and `--language=el` or `--language=he` to speak Greek or Hebrew instead of Spanish (macOS's Melina and Carmit voices).
 
 Tested on 4 December 2026: all 7 checks passed, and 10 of 13 Spanish requests spoken from a phone in airplane mode worked, including "otra" placing a saved 1,122-block tower in under a second. The Minecraft server runs outside the sandbox: players already signed in keep playing, but new sign-ins need Mojang or Xbox Live.
 
 ## Game commands that act outside the game
 
-Minecraft's commands can stand for actions in the real world. Every command the bridge sends is checked against `app/actions.json`: a rule names a command pattern and an action, and when the server accepts a matching command, the action runs on the computer.
+Minecraft's commands can stand for actions in the real world. Every command the bridge sends over RCON is checked against `app/actions.json`: a rule names a command pattern and an action, and when the server accepts a matching command, the action runs on the computer.
 
 | Command in the game | On the Mac |
 | --- | --- |
@@ -106,7 +110,7 @@ Minecraft's commands can stand for actions in the real world. Every command the 
 | `summon lightning_bolt` | a thunder sound |
 | `summon sheep` | the Mac says "sheep" |
 
-So "noche", νύχτα or לילה said on the phone, even offline, turns the world to night and the computer dark. Rules can only name the actions written into `app/bridge/actions.py`, never run a command of their own, and a burst of the same command (twelve sheep) runs its action once. Each one is logged in `app/logs/events.jsonl` as `outside`. The first time, macOS asks permission for the terminal to control System Events. Delete `app/actions.json` to turn it off.
+So "noche", νύχτα or לילה said on the phone, even offline, turns the world to night and the computer dark. Rules can only name the actions written into `app/bridge/actions.py`, never run a command of their own, and a burst of the same command (twelve sheep) runs its action once. Each one is logged in `app/logs/events.jsonl` as `outside`. The first time, macOS asks permission for the terminal to control System Events. The actions are for macOS; on other systems nothing happens. Delete `app/actions.json` to turn it off.
 
 ## Connecting
 
@@ -161,6 +165,8 @@ Everything shows up in the game, using only vanilla blocks and boss bars, so Jav
 | Green beam, bar ends in "done" | Finished; the beacon and bars go in a few seconds   |
 | Red beam, bar ends in "failed" | Something went wrong; Claude says what in its reply |
 
+Answers land on whole seconds after you speak: a quick phrase ready in 0.3 s shows at 1 s, one ready in 4.6 s at 5 s, which feels steadier than a jumpy instant. Past 10 s nothing is held. `BRIDGE_CADENCE=0` turns this off (`app/bridge/cadence.py`).
+
 Chat stays quiet. The beacon only uses empty air, so it never damages anything. If you're standing where a build goes, you're lifted on top of it. When a request ends, a chime plays and one line in chat gives the answer (red if it failed).
 
 **Things you can say**
@@ -185,7 +191,7 @@ For anything more than a simple shape, name who should design and build it, in a
 
 > "Build Fallingwater on a lake that looks like Monet's water lilies. Have Trixie Mattel decorate the inside, and hang paintings by famous artists on the walls."
 
-Or name no one: Claude picks the builder whose style fits best. There are 50 agents plus two reviewers, `anatomy` and `world-check`. Their skills are in `.claude/skills/` and their research in `docs/`. [docs/README.md](README.md) explains how they fit together and how to add one.
+Or name no one: Claude picks the builder whose style fits best. There are 50 agents, two of them reviewers (`anatomy` and `world-check`). Their skills are in `.claude/skills/` and their research in `docs/`. [docs/README.md](README.md) explains how they fit together and how to add one.
 
 | Kind                           | Agents                                                                                                             | What they do                                                                                  |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
@@ -266,12 +272,15 @@ sequenceDiagram
 Claude Code can run on an open model on your own computer instead of Claude. The tools, hooks, bridge, instant phrases, saved builds and logs stay the same; only the model changes. During a local run, the Claude Code process connected to nothing but the model server on the same computer.
 
 ```sh
-ollama pull qwen3:8b             # once, the only download
+brew install llama.cpp
+app/scripts/local-models.sh &    # serves OpenAI gpt-oss 20B on 127.0.0.1:8080 (downloads once)
 app/scripts/claude-local.sh      # Claude Code on the local model
 ```
 
+Ollama or LM Studio work too: `LOCAL_SERVER=ollama LOCAL_MODEL=qwen3:8b app/scripts/claude-local.sh`.
+
 - "make it day", "put another one there" and the other quick phrases are done before any model runs, so they are as fast as with Claude.
-- Plain commands and saved builds ("give me a diamond sword", "put the fallen RuPaul there") take one to two minutes on an 8-billion-parameter model on a laptop, mostly spent reading the instructions.
+- Plain commands and saved builds ("give me a diamond sword", "put the fallen RuPaul there") took one to two minutes on an 8-billion-parameter model (Qwen3 8B) on a laptop, mostly spent reading the instructions.
 - Designed builds (houses, statues, landscapes) and requests that need judgement still need Claude. A small local model misses what a request implies.
 - Players still sign in online: Minecraft checks Java and Bedrock accounts with Mojang and Xbox Live when someone joins. A fully offline game would also need the server's offline mode, which this project doesn't set up.
 
@@ -287,7 +296,7 @@ It's a game first. But a lot rubs off:
 - **Writing clear instructions.** Vague requests give vague builds.
 - **Architecture, art and design history.** Compare an agent's brief with the real thing.
 - **Geometry and measurement.** One block is one metre.
-- **Programming.** The bridge is plain standard-library Python with 190 tests. Add a shape to `app/bridge/builds.py` and test it without a server.
+- **Programming.** The bridge is plain standard-library Python with 256 tests. Add a shape to `app/bridge/builds.py` and test it without a server.
 - **A way into computing.** From a sentence said out loud to reading an agent, editing a skill, and opening a pull request.
 - **Working together.** Several people, on any device, can build one site.
 
@@ -322,7 +331,7 @@ Before using it with students, check your school's AI and account policies: play
 
 |                   |                                                                                              |
 | ----------------- | -------------------------------------------------------------------------------------------- |
-| `README.md`       | This page                                                                                    |
+| `README.md`       | The short start page                                                                         |
 | `CLAUDE.md`       | What Claude reads: how to set up, build and report                                           |
 | `WORLD_CONFIG.md` | The rules of your world, applied to every designed build                                     |
 | `.claude/`        | The agents and their skills                                                                  |
@@ -342,7 +351,7 @@ You never need to open `app/`.
 - **The bridge uses only Python's standard library**, plus an optional client for the live connection.
 - **The live connection only opens on your computer.** It's 25× faster than RCON but has no password, so it's bound to `127.0.0.1`. It never goes to Apex.
 - **The bridge checks what it sends**: whole-number positions, real block ids, plain names. `bridge cmd` is the exception: it runs any command as operator.
-- **Two commands skip the permission prompt:** `python3 -m bridge` and `python3 -m builds`. Remove the second from `.claude/settings.json` to be asked each time.
+- **A few commands skip the permission prompt:** `python3 -m bridge`, `python3 -m builds`, the backup script, and reading the server's status and logs. Edit `.claude/settings.json` to be asked each time. Deploys always ask.
 - **The status hooks stay local**, showing your prompt only in your own server.
 - **Deploys are encrypted** (SFTP or FTPS only) and **never automatic**.
 - **Downloads are pinned** to exact versions in `app/docker-compose.yml`.
@@ -445,7 +454,7 @@ If you're named here and want something corrected or removed, open an issue.
 
 ## Privacy
 
-**Everything runs on your computer.** The only outside connection this project makes is Claude Code talking to Anthropic.
+**Everything runs on your computer.** The only outside connection this project makes is Claude Code talking to Anthropic (and OpenRouter, only if you turn on the optional library search with it).
 
 - The bridge only connects to the local server (`127.0.0.1`).
 - No telemetry, accounts or cloud storage. bStats is off.

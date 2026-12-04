@@ -1,5 +1,7 @@
 # Agents and skills
 
+> Craft with Claude · © 2026 Nathan Verrill · [github.com/nathanverrill/craft-with-claude](https://github.com/nathanverrill/craft-with-claude) · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
+
 How the designers and builders in this repo are put together, how a build
 passes between them, and how to add one.
 
@@ -7,7 +9,7 @@ passes between them, and how to add one.
 
 | Kind | Always loaded | In a plugin | Research | What they produce |
 | --- | --- | --- | --- | --- |
-| Builders | 12 | | `docs/builders/` | Blocks: a box spec or a Python generator |
+| Builders | 12 | | `docs/builders/` | Blocks: a grid of the build's cube, or a box spec |
 | Architects | 2 | 15 (`architects`) | `docs/architects/` | A design brief for a building, and a review |
 | Look designers | 2 | 4 (`film-design`) | `docs/designers/` | A look brief for a place, vehicle or scene, and a review |
 | Face and character artists | 2 | 1 (`makeup-artists`) | `docs/designers/` | A look brief for a face, figure or costume, and a review |
@@ -28,7 +30,7 @@ its own, named `<agent>-<topic>`, and three skills are shared:
 
 | Shared skill | Used by | Holds |
 | --- | --- | --- |
-| `mc-generator` | every builder | How to write a build as a seeded Python generator, and the checks to run on its output |
+| `mc-generator` | every builder | How to write a build as a cube of blocks (a grid file) for `bridge put`, and the checks to run on it |
 | `architect-brief` | every architect | The form of a design brief and of a review |
 | `art-direction-brief` | every look designer, character artist and painter | The form of a look brief and of a review |
 
@@ -71,10 +73,11 @@ effort: medium
   the agent is for and when another agent is the better choice.
 - `skills` are loaded in full when the agent starts. The agent does not
   have to find them.
-- `model: inherit` uses the model selected in Claude Code. `world-check`
-  is set to `haiku`.
+- `model: inherit` uses the model selected in Claude Code, as does an
+  agent with no `model:` line. `world-check` is set to `haiku`.
 - `effort` is how much the agent thinks before acting: `low` for
   designers, architects, `anatomy` and `world-check`, `medium` for builders.
+  Plugin agents have no `effort:` line and use the session's.
 
 A skill's own `description` says when to load it. An agent's skills reach it through `skills:`, by plain name, whether
 the skill is in its own plugin or in `.claude/skills/`.
@@ -95,7 +98,7 @@ flowchart TB
     end
     architect -->|design brief| builder
     look -->|look brief| builder
-    builder -->|generator and command file| check
+    builder -->|grids of blocks| check
     config["WORLD_CONFIG.md"] --> check
 ```
 
@@ -145,11 +148,11 @@ sequenceDiagram
 
 Claude chooses the agents from their descriptions when the request names
 nobody. `CLAUDE.md` holds the table it chooses from and the order of
-work. A small build skips the survey and the generator: the builder
-writes a box spec and Claude runs `bridge spec`.
+work. A small build skips the survey: one builder builds it in one pass,
+or, for a plain shape, Claude sends a box spec itself with `bridge spec`.
 
 A builder works in passes (shape, then roofs or water, then openings and
-detail, then planting and interiors) and runs its command file after
+detail, then planting and interiors) and puts its grid after
 each, so the build grows in the world while the agent is still working.
 Each pass rises layer by layer over a few seconds.
 Each agent has a boss bar that says what it is doing and, with `--eta`,
@@ -185,7 +188,7 @@ flowchart LR
     captions --> notes["4. Write the research<br/>docs/builders/name.md"]
     notes --> split["5. Split into skills<br/>one per part of the work"]
     split --> agentfile["6. Write the agent file"]
-    agentfile --> register["7. List it in CLAUDE.md<br/>and README.md"]
+    agentfile --> register["7. List it in CLAUDE.md<br/>and docs/guide.md"]
     register --> test["8. Build something small<br/>and compare"]
     test -->|fix the skill| split
 ```
@@ -226,8 +229,8 @@ flowchart LR
    - State rules as things to do, with block names and sizes.
    - Creators rarely say dimensions. Where a skill gives a size the
      source does not, say it is a working size.
-   - Say how the technique is written in generator code (a gradient as
-     an ordered list, a count kept in a named constant).
+   - Say how the technique is written as blocks (a gradient as an
+     ordered list of blocks, a count kept the same across passes).
    - Give the `description` the situations that should load the skill.
 6. **Write the agent file.** Frontmatter as shown above, with
    `mc-generator` first in `skills`. The body: the style in one
@@ -236,7 +239,7 @@ flowchart LR
    shaders).
 7. **List it.** Add a row to the builders table in `CLAUDE.md`, the ways
    voice dictation mishears the name, and the agent's name in
-   `README.md`. Start a new Claude Code session: agents are read at
+   `docs/guide.md` (the agents table and "Sources and citations"). Start a new Claude Code session: agents are read at
    startup.
 8. **Test it.** Ask for something small in that style and compare it
    with the videos. When the result is wrong, correct the skill, not the

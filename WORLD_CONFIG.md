@@ -1,5 +1,7 @@
 # World config
 
+> Craft with Claude · © 2026 Nathan Verrill · github.com/nathanverrill/craft-with-claude · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
+
 The designer and builder agents in `.claude/agents/` know their craft and
 nothing about this world. This file holds the world. The `world-check`
 agent holds every designed build to it, and its rules win over any
@@ -51,24 +53,25 @@ brief or technique.
 - **Running:** `python3 -m bridge put <file> --at X Y Z --facing F`. A
   generated command file (`bridge run`) is still accepted for plain `fill`
   and `setblock` commands with whole-number positions.
-- **Passes:** a builder runs its generator after every pass (shape, then
+- **Passes:** a builder puts its grid after every pass (shape, then
   roofs or water, then detail, then planting), not once at the end, so
   the build can be watched as it grows. The backup is taken before the
   first pass.
 - **Quiet chat:** the status sets `send_command_feedback` and `log_admin_commands` to false so RCON commands don't print "[Rcon: ...]" lines in chat. They are saved with the world, so they reach Apex on deploy; that is harmless but intended.
-- **Status:** `bridge build`, `spec` and `run` show a beacon floating over the build and a boss bar naming the request while they work, then a line in chat and a sound, and remove the beacon and bar afterwards. The beacon only uses empty cells, so it leaves nothing behind.
+- **Status:** `bridge build`, `spec`, `run` and `put` show a beacon floating over the build and a boss bar naming the request while they work, then a line in chat and a sound, and remove the beacon and bar afterwards. The beacon only uses empty cells, so it leaves nothing behind.
 - **Placing:** each pass rises layer by layer (air cleared top down, solids bottom up, then water, then plants), over the live connection when it is there and over RCON otherwise. Either way the result is ordinary blocks.
 - **Undo:** builds made through the bridge are listed by `bridge list` and can be put back with `bridge undo` (blocks only, up to 400,000 changed cells). Each world version has its own list and snapshots, in `app/builds/.worlds/<world>/`, which is gitignored and never deployed.
 - **Saving:** when a build is finished, `python3 -m bridge export <name> X1 Y1 Z1 X2 Y2 Z2`
   saves the box as `app/builds/<name>.nbt`, a vanilla structure file;
   `python3 -m bridge place <name> X Y Z` puts it back.
-- **Order within a build:** solids, then carved air, then fluids, then
-  decoration, each as its own `cell_commands` call, so nothing is
-  placed before what supports it.
+- **Order within a build:** the bridge places each pass in a safe order
+  itself (air, then solids, then fluids, then things that stand on
+  others), so nothing is placed before what supports it. A command file
+  written with `cell_commands` keeps the same order.
 
 ## Checks
 
-1. `python3 -m bridge run app/out/<name>.txt --dry-run` accepts every command.
+1. For a command file, `python3 -m bridge run app/out/<name>.txt --dry-run` accepts every command.
 2. `cd app && python3 -m pytest` passes if a generator or the bridge changed.
 3. After the build, survey the same box again under a new name and look
    at the top and front pictures against the brief.
