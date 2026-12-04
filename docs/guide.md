@@ -66,9 +66,33 @@ The Claude app needs the internet, but the phone page doesn't. Say "start the ph
 - The first time, the phone warns that the connection isn't private: continue. If the button can't reach the microphone, tap "Set up the microphone" and trust the computer's certificate once, or use the keyboard's microphone.
 - Known phrases ("sheep", "set them on fire", "make it night") happen at once, with no AI involved. Anything else goes to Claude Code on the computer, and the answer appears on the page.
 - Speak in any language. Claude gets your words as you said them and shows "Translating Spanish to English" on the bar. A quick phrase ("que se haga de noche") runs at once and is marked "Translated from Spanish: night".
+
+  ![A weathered stone tower BdoubleO built from the Spanish request "Construye una torre de piedra", with Claude's chat note in the game saying so](images/spanish-tower.jpg)
+
 - **Learning a language?** Say "Spanish only" (or run `python3 -m bridge setup --language spanish`; any language works, `off` turns it off). Then only requests in Spanish are done. Anything else gets back how to say it in Spanish, and each answer comes in Spanish with the English in brackets and a kind correction if something was off. Say "turn off Spanish mode" to go back.
+- **Speaking one language?** Set it, and whisper stops guessing: `CRAFT_SPEECH_LANGUAGE=es` before `python3 -m bridge web` (any two-letter code; unset means guess). Guessing, whisper heard "ovejas" as "Overhouse" and "Au revoir"; set to Spanish, it heard it right.
+- Spanish words work as quick phrases even when whisper's English misses, and near-misses count ("¡Higante!" still means *gigantes*):
+
+  | Say | Does |
+  | --- | --- |
+  | ovejas, cerdos, vacas, arañas, gallinas | that animal |
+  | gigantes, pequeñas | make them giant or tiny |
+  | fuego | set them on fire |
+  | explotar | blow them up |
+  | noche, día, lluvia | night, day, rain |
+  | rayo | lightning |
+  | deshacer | undo |
+  | otra | put the newest saved build where you're looking |
+
+- With no internet, a request that isn't a quick phrase is answered at once with what was heard, instead of waiting on Claude.
 - Keep the address and the QR code private: anyone on your Wi-Fi with them can send requests. It can't run raw server commands.
 - Hold-to-talk needs `brew install whisper-cpp` and its multilingual model in `~/models/craft/ggml-small.bin` (`curl -L -o ~/models/craft/ggml-small.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin`). The QR code needs `brew install qrencode`.
+
+### Proving it works offline
+
+`app/scripts/prove_offline.sh` runs the phone page, whisper.cpp and the bridge inside a macOS sandbox that refuses every network connection except to this computer (`app/scripts/offline.sb`). It checks the internet really is refused, then sends a typed "sheep" and a spoken Spanish "haz que sea de noche" through the page, checks both happened in the game, and lists every connection the page held. The report goes to `app/logs/offline-proof-<date>.md`. Add `--keep` to leave the page running offline for a test from your phone.
+
+Tested on 4 December 2026: all 7 checks passed, and 10 of 13 Spanish requests spoken from a phone in airplane mode worked, including "otra" placing a saved 1,122-block tower in under a second. The Minecraft server runs outside the sandbox: players already signed in keep playing, but new sign-ins need Mojang or Xbox Live.
 
 ## Connecting
 
