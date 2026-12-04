@@ -29,6 +29,7 @@ import json
 import os
 import re
 import secrets
+import shutil
 import subprocess
 import threading
 import ssl
@@ -353,6 +354,9 @@ def pairing(get_token, set_token, ip: str | None, port: int, phone: Path = PHONE
         "3. For hold-to-talk, trust this computer once: on the page, tap \"Set up the microphone\".\n"
         f"4. After that, https://{host}:{port}/ works on its own. Add it to the home screen.\n\n"
         "Keep the address private: anyone with it on your Wi-Fi can send requests.\n")
+    if ip and shutil.which("qrencode"):  # the same address as a QR code to scan: app/PHONE.png
+        subprocess.run(["qrencode", "-s", "12", "-m", "2", "-o", str(phone.with_suffix(".png")),
+                        f"https://{host}:{port}/?t={token}"], check=False)
     return token
 
 

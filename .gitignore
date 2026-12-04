@@ -12,6 +12,7 @@ venv/
 deploy.env
 JOIN.txt
 PHONE.txt
+PHONE.png
 
 # Craft with Claude
 server/
