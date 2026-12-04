@@ -1,0 +1,103 @@
+# Runbook
+
+> Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
+
+How to run, check and fix Craft with Claude on one computer. Commands run from the repo root unless noted. Most of these can also be asked of Claude in plain words ("let's rock", "stop everything", "back up the world").
+
+## Start and stop
+
+| Task | Command |
+| --- | --- |
+| Start everything that isn't running | Say "let's rock", or `python3 -m bridge play` |
+| Stop the Minecraft server | `docker compose --project-directory app down` |
+| Start the phone page | Say "start the phone page", or `cd app && python3 -m bridge web` |
+| Stop the phone page and whisper | `pkill -f 'bridge web'; pkill -f whisper-server` |
+| Restart the server (address changed, settings changed) | `docker compose --project-directory app restart` |
+
+`bridge play` is safe to run twice: it starts only what is down. Docker must be installed and running first; nothing else can do that step.
+
+## Health check
+
+1. `docker compose --project-directory app ps`: the server says "Up".
+2. `python3 -m bridge cmd list`: the server answers and lists who is online.
+3. `cd app && PYTHONPATH=. uvx pytest -q tests`: all tests pass, no server needed.
+4. Phone page: `lsof -nP -iTCP:8765 -sTCP:LISTEN` shows it listening; whisper is on 8178.
+5. Offline: `app/scripts/prove_offline.sh` (a player must be in the game). The report is in `app/logs/offline-proof-<date>-<language>.md`.
+
+## Ports
+
+| Port | What | Reachable from |
+| --- | --- | --- |
+| 25565 | Minecraft Java | home network |
+| 19132 (UDP) | Minecraft Bedrock | home network |
+| 25575 | RCON, the admin door | this computer only |
+| 1789 | live connection for fast block placing | this computer only |
+| 8765 | phone page (HTTPS) | home network, pairing code needed |
+| 8178 | whisper.cpp | this computer only |
+| 8766 | library search | this computer only |
+| 8080 | local model server, when used | this computer only |
+
+Never forward RCON or the live connection on the router.
+
+## Backups and worlds
+
+| Task | Command |
+| --- | --- |
+| Back up the active world | `app/scripts/backup.sh` (to `app/backups/`) |
+| List worlds and archives | `python3 -m bridge world` |
+| Start a fresh world | `python3 -m bridge world new v<next>`; restarts the server |
+| Go back to a world | `python3 -m bridge world load v<n>` |
+| Undo the newest build | `python3 -m bridge undo` |
+| Undo another build | `python3 -m bridge list`, then `python3 -m bridge undo "#<number>"` |
+
+Back up before large clears, terrain changes or anything over existing builds. Undo covers ordinary builds, up to 400,000 changed blocks and without chest contents.
+
+## Deploy to Apex
+
+Only when asked. Run `/deploy` in Claude Code: it works out the version from the active world, shows a dry run, asks before uploading, uploads the world as its own folder, archives it and cuts the GitHub release. To make it live, set the World field in the Apex panel to the folder name and restart. To roll back, set the previous name.
+
+If the upload fails with "530 Authentication failed", the Apex login in `app/deploy.env` is wrong or changed: update it from the Apex panel's FTP page.
+
+## Troubleshooting
+
+| Symptom | Likely cause | Fix |
+| --- | --- | --- |
+| "Cannot reach the server" | Server is down | `python3 -m bridge play` |
+| "RCON password rejected" | `.env` changed after start | `docker compose --project-directory app restart` |
+| Bedrock can't join | The computer's address changed | Say "let's rock" (setup updates the address), then restart |
+| iPhone fails with "Terracotta" | Local network access off | Settings → Privacy & Security → Local Network → Minecraft |
+| The status bar keeps naming an old request | Agents of an earlier request still listed | `python3 -m bridge status done --force` |
+| Phone page: requests look stuck | Not a quick phrase, and no internet for Claude | The page answers at once since the fix; say it as a quick phrase or in English |
+| Phone page: a language is misheard | whisper guessing the language | Start it with `CRAFT_SPEECH_LANGUAGE=es` (or `el`, `he`) |
+| Phone page: microphone won't open | Certificate not trusted on the phone | Tap "Set up the microphone" and trust the certificate once |
+| Night doesn't turn the Mac dark | macOS permission, or no rules file | Allow the terminal to control System Events; check `app/actions.json` exists |
+| A build left blocks behind | A sketch or an interrupted builder | `python3 -m bridge list`, then undo by number |
+
+## Logs and reports
+
+- `app/logs/events.jsonl`: every request heard, status step, batch of blocks, quick phrase, outside action, undo and deploy.
+- `app/logs/turns.jsonl`: each Claude Code turn, with time, tokens and agents.
+- `python3 -m bridge report --since <YYYY-MM-DD>` writes a report to `app/logs/`.
+
+Logs stay on this computer and are never committed.
+
+## Secrets
+
+The secrets are the RCON password and the phone page's pairing code (`app/.env`), the Apex login (`app/deploy.env`), the network address (`app/JOIN.txt`, `app/PHONE.txt`, `app/PHONE.png`) and the server's own files (`app/server/`). All are gitignored, and Claude Code is denied reading them.
+
+If one is exposed:
+
+1. **RCON password:** in `app/.env`, empty the value after `RCON_PASSWORD=`, run `python3 -m bridge setup` (it makes a new one, without showing it), then restart the server.
+2. **Pairing code:** in `app/.env`, empty the value after `WEB_TOKEN=`, restart the phone page, and pair each phone again from the new `app/PHONE.png`.
+3. **Apex login:** change the password in the Apex panel, then update `app/deploy.env`.
+
+Edit these lines without displaying the file.
+
+## Turning features off
+
+| Feature | Off |
+| --- | --- |
+| Game commands acting outside the game | Delete `app/actions.json` |
+| Whole-second reply timing | `BRIDGE_CADENCE=0` |
+| Language-only mode | `python3 -m bridge setup --language off` |
+| Phone page | Stop it (above) |

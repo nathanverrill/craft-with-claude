@@ -25,7 +25,7 @@ Then say:
 
 That's it.
 
-See **[the full guide](docs/guide.md)**.
+See **[the full guide](docs/guide.md)**, and the **[runbook](docs/runbook.md)** for running, checking and fixing it.
 
 p.s. It really is awesome.
 

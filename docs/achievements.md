@@ -9,17 +9,17 @@ Every figure here comes from the project's own logs in `app/logs/` (gitignored, 
 | `events.jsonl` (1,473 events) | every prompt heard, command, block batch, undo and fast phrase |
 | `turns.jsonl` (512 turns) | each Claude Code turn, with its time, tokens and model |
 | `worlds.jsonl` (40 snapshots) | the worlds' sizes and blocks placed |
-| `local-model.jsonl` (11 runs) | the local-model comparison runs |
+| `local-model.jsonl` (11 runs) | the first local-model comparison runs (later runs go to `model-tests.jsonl`) |
 
 Time is given as working hours.
 
 ## Claude Code on this computer alone
 
-With `app/scripts/claude-local.sh`, Claude Code runs on an open model served by Ollama on this computer. The tools, hooks, bridge, instant phrases, saved builds and logs stay the same; only the model changes. Nothing in the loop needs the internet:
+With `app/scripts/claude-local.sh`, Claude Code runs on an open model served on this computer (Ollama in the runs below; llama.cpp is now the default). The tools, hooks, bridge, instant phrases, saved builds and logs stay the same; only the model changes. Nothing in the loop needs the internet:
 
 | Part | Where it runs |
 |---|---|
-| Model | Ollama, local |
+| Model | Ollama or llama.cpp, local |
 | Minecraft server | Docker, local |
 | Bridge | RCON and a live connection, both local |
 | Players | Java on this computer, Bedrock over the home network |
@@ -45,7 +45,7 @@ With `app/scripts/claude-local.sh`, Claude Code runs on an open model served by 
   - **Why it matters:** whatever model is chosen, the moments players notice most stay instant.
 - **Achieved:** a measured local-versus-Claude comparison.
   - **Measured by:** Claude Opus 5.5 was still much faster: 2.5 s for the sword, about 34 times faster, and 21.6 s for the statue.
-  - **By doing:** `app/scripts/model_tests.py`. It runs the same prompts through both setups and logs the timings, the tokens and what reached the game in `app/logs/local-model.jsonl`.
+  - **By doing:** `app/scripts/model_tests.py`. It runs the same prompts through both setups and logs the timings, the tokens and what reached the game (then in `app/logs/local-model.jsonl`, now in `app/logs/model-tests.jsonl`).
   - **Why it matters:** the choice rests on numbers. A small local model handles commands and saved builds offline. Designed builds still need Claude.
 
 Limits:
@@ -73,14 +73,14 @@ The phone page lets someone in the game make requests from their phone, on the h
 Why it matters: anyone can ask for a build in their own language, standing in the game, from a phone with no data plan, and a known phrase still lands in about a second.
 
 - Two passes for another language: 1.2–1.5 s, against well under a second in English.
-- Whisper's translation is rough ("haz que llueva" came out "I ask you"), so it only triggers instant phrases it matches exactly; the rest goes to Claude, which understands Spanish well.
+- Whisper's translation is rough ("haz que llueva" came out "I ask you"). The page now also matches Spanish, Greek and Hebrew words directly, near-misses included; anything else goes to Claude, which understands those languages well.
 - Tested with a synthetic Spanish voice; single words came through worst, so full sentences work best.
 - The multilingual model takes about 0.6 GB while the page runs.
 - Hold-to-talk still needs checking on more phones; the phone's keyboard microphone in the text box works on any of them.
 
 ## The project so far
 
-These figures are from the last full report, over 13.5 working hours. Claude was busy for 7.5 of them.
+These figures are from the last full report, over 13.5 working hours. Claude was busy for 7.5 of them. Agents, skills, tests and lines of code are counted as of 4 December 2026.
 
 | | |
 |---|---|
@@ -88,11 +88,11 @@ These figures are from the last full report, over 13.5 working hours. Claude was
 | Tokens read | about 466 million, 98.1% of them from cache |
 | Tokens written | 2.6 million, 874k of them thinking |
 | Blocks placed | about 375,000 since logging began (an upper bound) |
-| Agents | 48: 21 built in, 27 in five plugins |
-| Skills | 164 |
+| Agents | 50: 22 built in, 28 in five plugins |
+| Skills | 170 |
 | Research | 47 files, about 133,000 words, 644 linked sources and 181 cited YouTube videos |
-| Bridge | 4,188 lines of Python, standard library only |
-| Tests | 180, all passing, none needing a server |
+| Bridge | 5,672 lines of Python, standard library only |
+| Tests | 256, all passing, none needing a server |
 
 - **Achieved:** the first block of a designed build appears 6.3 times sooner.
   - **Measured by:** time to first block fell from 7 min 33 s to 1 min 12 s on the same Water Lilies request.
