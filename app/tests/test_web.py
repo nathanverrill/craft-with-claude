@@ -45,7 +45,7 @@ def test_pairing_makes_a_code_once_and_writes_the_address(tmp_path):
     phone = tmp_path / "PHONE.txt"
     t1 = web.pairing(lambda: store.get("t"), lambda t: store.update(t=t), "192.0.2.5", 8765, phone)
     t2 = web.pairing(lambda: store.get("t"), lambda t: store.update(t=t), "192.0.2.5", 8765, phone)
-    assert t1 == t2 and f"http://192.0.2.5:8765/?t={t1}" in phone.read_text()
+    assert t1 == t2 and f"https://192.0.2.5:8765/?t={t1}" in phone.read_text()
 
 
 def test_the_server_refuses_without_the_code_and_routes_with_it(tmp_path):
@@ -100,3 +100,32 @@ def test_claude_runs_as_the_player(tmp_path):
     web.ask_claude("build a hut", "steve", tmp_path,
                    run=lambda *a, **k: seen.update(k) or type("R", (), {"stdout": "Built.", "stderr": ""})())
     assert seen["env"]["MC_PLAYER"] == "steve"
+
+
+
+def test_hold_to_talk_turns_audio_into_a_request(tmp_path):
+    replies, got = web.Replies(tmp_path / "r.json"), []
+    route = lambda text, player: got.append((text, player)) or {"ok": True}
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), web.make_handler(
+        "secret", route, replies, listen=lambda wav: "make it night" if wav == b"RIFF..." else ""))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        req = urllib.request.Request(f"http://127.0.0.1:{srv.server_port}/listen", data=b"RIFF...", headers={
+            "Content-Type": "audio/wav", "X-Token": "secret", "X-Player": "steve"})
+        answer = json.load(urllib.request.urlopen(req))
+        assert answer == {"ok": True, "heard": "make it night"} and got == [("make it night", "steve")]
+    finally:
+        srv.shutdown()
+
+
+def test_certificates_are_made_once_for_this_address(tmp_path):
+    import shutil
+    import subprocess
+    if not shutil.which("openssl"):
+        return
+    ca, cert, key = web.ensure_certs("192.0.2.5", tmp_path)
+    first = cert.read_bytes()
+    assert web.ensure_certs("192.0.2.5", tmp_path)[1].read_bytes() == first  # same address: kept
+    text = subprocess.run(["openssl", "x509", "-in", str(cert), "-noout", "-text"], capture_output=True, text=True).stdout
+    assert "IP Address:192.0.2.5" in text
+    assert web.ensure_certs("192.0.2.9", tmp_path)[1].read_bytes() != first  # new address: remade
