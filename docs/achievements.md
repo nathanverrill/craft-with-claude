@@ -63,7 +63,7 @@ The phone page lets someone in the game make requests from their phone, on the h
 
 | Achieved | Measured by | By doing |
 |---|---|---|
-| Requests from a phone with no internet, for a named player | requests sent from an iPhone and done in the game for that gamertag | a small HTTPS page served by the bridge, asking for the gamertag once |
+| Requests from a phone with no internet, for a named player | requests sent from a phone and done in the game for that gamertag | a small HTTPS page served by the bridge, asking for the gamertag once |
 | Pairing by scanning a code | `app/PHONE.png`, opened on the computer and scanned | `qrencode` writing the address as a QR code that stays on the computer; Claude never sees the address |
 | Speech to text on the computer | 0.12–0.18 s a request in English (base model), 0.45 s in Spanish (small model) | whisper.cpp's server, started by `bridge web` |
 | Requests in other languages | a typed Spanish request done in the game; a spoken "que se haga de noche" turned into "night" and run at once | Whisper's multilingual model detects the language, and gives an English version that is tried against the instant phrases; anything else goes to Claude as said, marked with its language |
