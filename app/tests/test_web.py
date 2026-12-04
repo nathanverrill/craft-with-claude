@@ -1,5 +1,6 @@
 import json
 import threading
+import urllib.error
 import urllib.request
 from http.server import ThreadingHTTPServer
 
@@ -114,6 +115,20 @@ def test_hold_to_talk_turns_audio_into_a_request(tmp_path):
             "Content-Type": "audio/wav", "X-Token": "secret", "X-Player": "steve"})
         answer = json.load(urllib.request.urlopen(req))
         assert answer == {"ok": True, "heard": "make it night"} and got == [("make it night", "steve")]
+    finally:
+        srv.shutdown()
+
+
+def test_unreadable_audio_is_not_called_a_missing_server(tmp_path):
+    def listen(wav):
+        raise urllib.error.HTTPError("http://whisper", 400, "Bad Request", {}, None)
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), web.make_handler(
+        "secret", lambda t, p: {"ok": True}, web.Replies(tmp_path / "r.json"), listen=listen))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        req = urllib.request.Request(f"http://127.0.0.1:{srv.server_port}/listen", data=b"RIFF", headers={
+            "Content-Type": "audio/wav", "X-Token": "secret"})
+        assert "Hold the button" in json.load(urllib.request.urlopen(req))["error"]
     finally:
         srv.shutdown()
 

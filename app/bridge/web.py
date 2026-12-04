@@ -34,6 +34,7 @@ import subprocess
 import threading
 import ssl
 import time
+import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -204,18 +205,17 @@ async function sendText(text){text=text.trim();if(!text)return;$('err').textCont
 $('f').addEventListener('submit',e=>{e.preventDefault();sendText($('t').value)});
 // Hold to talk: record while held, send when let go.
 let ctx,stream,src,proc,chunks=[],began=0,rec=false;
+// The microphone is opened on the first press and kept open, so later presses record at once.
 async function down(e){if(!micOK||rec)return;e.preventDefault();rec=true;began=Date.now();chunks=[];
  $('talk').classList.add('on');$('talk').textContent='Listening…';$('heard').textContent='';$('err').textContent='';
  try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
-  stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
-  src=ctx.createMediaStreamSource(stream);proc=ctx.createScriptProcessor(4096,1,1);
-  proc.onaudioprocess=ev=>{if(rec)chunks.push(new Float32Array(ev.inputBuffer.getChannelData(0)))};
-  src.connect(proc);proc.connect(ctx.destination)}
+  if(!stream){stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
+   src=ctx.createMediaStreamSource(stream);proc=ctx.createScriptProcessor(4096,1,1);
+   proc.onaudioprocess=ev=>{if(rec)chunks.push(new Float32Array(ev.inputBuffer.getChannelData(0)))};
+   src.connect(proc);proc.connect(ctx.destination)}}
  catch(err){rec=false;reset();$('err').textContent='The microphone is blocked: allow it for this page.'}}
 async function up(e){if(!rec)return;e.preventDefault();rec=false;
- try{proc.disconnect();src.disconnect()}catch(x){}
- if(stream)stream.getTracks().forEach(t=>t.stop());
- if(Date.now()-began<400){reset();return}
+ if(Date.now()-began<400||!chunks.length){reset();$('err').textContent='Hold the button down while you talk.';return}
  $('talk').textContent='Sending…';$('talk').disabled=true;
  try{const j=await post('/listen',wav(chunks,ctx.sampleRate),'audio/wav');
   $('heard').textContent=j.heard?'“'+j.heard+'”':'';if(!j.ok)$('err').textContent=j.error||'Not sent.'}
@@ -333,6 +333,8 @@ def make_handler(token: str, route, replies: Replies, listen=transcribe, ca: Pat
             if path == "/listen":
                 try:
                     heard = listen(raw)
+                except urllib.error.HTTPError:  # whisper could not read the recording
+                    return self._send(200, {"ok": False, "error": "Didn't catch that. Hold the button down while you talk."})
                 except OSError:
                     return self._send(200, {"ok": False, "error": "Speech-to-text isn't running on the computer."})
                 if not heard:
