@@ -196,11 +196,33 @@ def test_with_no_internet_claude_is_not_queued(tmp_path):
 
 
 def test_rough_spanish_still_finds_the_quick_phrase():
-    assert web.spanish_quick("Ovea fuego.") == "set them on fire"
-    assert web.spanish_quick("Mas ovejas.") == "sheep"
-    assert web.spanish_quick("Quatro ovejas.") == "sheep"
-    assert web.spanish_quick("Hazlas gigantes") == "make them giant"
-    assert web.spanish_quick("¡Qué se hagan de noche!") == "night"
-    assert web.spanish_quick("Pon otra ahí") == "put another one there"
-    assert web.spanish_quick("¡Ultra!") == "put another one there"
-    assert web.spanish_quick("Construye una torre de piedra") == ""
+    assert web.word_quick("Ovea fuego.") == "set them on fire"
+    assert web.word_quick("Mas ovejas.") == "sheep"
+    assert web.word_quick("Quatro ovejas.") == "sheep"
+    assert web.word_quick("Hazlas gigantes") == "make them giant"
+    assert web.word_quick("¡Qué se hagan de noche!") == "night"
+    assert web.word_quick("Pon otra ahí") == "put another one there"
+    assert web.word_quick("¡Ultra!") == "put another one there"
+    assert web.word_quick("Construye una torre de piedra") == ""
+
+
+def test_greek_words_find_quick_phrases():
+    assert web.word_quick("Φέρε πρόβατα", "greek") == "sheep"
+    assert web.word_quick("Κάνε τα γίγαντες") == "make them giant"
+    assert web.word_quick("Κάψ' τα, φωτιά!") == "set them on fire"
+    assert web.word_quick("Νύχτα") == "night"
+    assert web.word_quick("Βάλε άλλο ένα εκεί") == "put another one there"
+
+
+def test_hebrew_words_find_quick_phrases_through_joined_prefixes():
+    assert web.word_quick("תביא כבשים", "hebrew") == "sheep"
+    assert web.word_quick("הכבשים") == "sheep"  # "the sheep": ה joined to the word
+    assert web.word_quick("אש") == "set them on fire"
+    assert web.word_quick("תעשה שיהיה לילה") == "night"
+    assert web.word_quick("ובלילה", "he") == "night"  # "and at night": two prefixes
+
+
+def test_a_plain_request_in_any_of_these_languages_is_not_a_quick_phrase():
+    assert web.word_quick("Construye una torre de piedra") == ""
+    assert web.word_quick("Χτίσε ένα σπίτι") == ""
+    assert web.word_quick("תבנה בית") == ""
