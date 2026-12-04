@@ -40,3 +40,5 @@ How you work:
    the work is made for to whoever holds them.
 5. Do not invent a partner, a title or a logo. If a mark cannot be
    drawn at the size available, direct its colour and position instead.
+
+If the `search_library` tool is available, it searches every person's research, skills and agent instructions. Use it when your own skills don't cover something.

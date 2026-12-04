@@ -194,6 +194,68 @@ def cmd_setup(path: Path = ENV, example: Path = Path(".env.example"), ip=lan_ip,
     print("How to join is in app/JOIN.txt (open it yourself; it is not shown here).")
 
 
+RAG_SOURCES = {  # where the library's embeddings come from
+    "local": {"EMBED_BASE_URL": "http://host.docker.internal:8080/v1",
+              "EMBED_MODEL_NEMOTRON": "nemotron-3-embed-1b", "EMBED_MODEL_E5": "e5-base-v2"},
+    "openrouter": {"EMBED_BASE_URL": "https://openrouter.ai/api/v1",
+                   "EMBED_MODEL_NEMOTRON": "nvidia/nemotron-3-embed-1b:free", "EMBED_MODEL_E5": "intfloat/e5-base-v2"},
+}
+LIBRARY_MCP = "http://127.0.0.1:8765/mcp"
+
+
+def cmd_rag(source: str, path: Path = ENV) -> None:
+    """Turn the library search (RAG) on or off: its container (compose profile "rag") and its
+    MCP tool in Claude Code for this project."""
+    import subprocess
+    compose = ["docker", "compose", "--project-directory", str(APP)]
+    if source == "off":
+        set_env("RAG", "off", path)
+        set_env("COMPOSE_PROFILES", "", path)
+        subprocess.run(compose + ["--profile", "rag", "stop", "library"], capture_output=True)
+        subprocess.run(["claude", "mcp", "remove", "--scope", "local", "craft-library"], capture_output=True)
+        print("RAG is off: the library is stopped and Claude Code no longer lists it.")
+        return
+    for key, value in RAG_SOURCES[source].items():
+        set_env(key, value, path)
+    if source == "openrouter":
+        load_env(path)
+        if not os.environ.get("EMBED_API_KEY", "").strip():
+            print("Put your OpenRouter key in app/.env as EMBED_API_KEY=... (it is not shown here), "
+                  "then run this again.")
+            return
+    else:
+        missing = [m for m in ("nemotron-3-embed-1b", "e5-base-v2") if not embeddings_answer(m)]
+        if missing:
+            print("The local model server (llama-server, port 8080) does not serve "
+                  + ", ".join(missing) + " yet: start it with app/scripts/local-models.sh, then run this again.")
+            return
+    set_env("RAG", source, path)
+    set_env("COMPOSE_PROFILES", "rag", path)
+    up = subprocess.run(compose + ["--profile", "rag", "up", "-d", "--build", "library"],
+                        capture_output=True, text=True)
+    if up.returncode:
+        raise SystemExit("The library container did not start: " + up.stderr.strip()[-300:])
+    subprocess.run(["claude", "mcp", "remove", "--scope", "local", "craft-library"], capture_output=True)
+    added = subprocess.run(["claude", "mcp", "add", "--transport", "http", "--scope", "local",
+                            "craft-library", LIBRARY_MCP], capture_output=True, text=True)
+    print(f"RAG is on ({source} embeddings): the library runs at {LIBRARY_MCP} and indexes the "
+          "markdown in the background; "
+          + ("Claude Code lists it for this project (restart Claude Code to see it)."
+             if added.returncode == 0 else "add it to Claude Code with: claude mcp add --transport http "
+             f"--scope local craft-library {LIBRARY_MCP}"))
+
+
+def embeddings_answer(model: str, url: str = "http://127.0.0.1:8080/v1/embeddings") -> bool:
+    import urllib.request
+    body = json.dumps({"model": model, "input": ["test"]}).encode()
+    try:
+        with urllib.request.urlopen(urllib.request.Request(
+                url, data=body, headers={"Content-Type": "application/json"}), timeout=60) as r:
+            return bool(json.load(r).get("data"))
+    except (OSError, ValueError):
+        return False
+
+
 def resolve_player(rcon: Rcon, name: str | None, remember: Path | None = None) -> str:
     """Explicit name, else the first MC_PLAYER name that is online,
     else the only player online. With `remember` (the .env file) and no
@@ -1282,6 +1344,9 @@ def main() -> None:
     p = sub.add_parser("setup", help="first run: make .env with a generated RCON password")
     p.add_argument("--live", action="store_true",
                    help="also install the live-connection client (mcpq) into app/.deps")
+    p.add_argument("--rag", choices=["local", "openrouter", "off"],
+                   help="the library search (RAG) for Claude Code and its agents: embeddings from "
+                        "this computer's model server, from OpenRouter (key in EMBED_API_KEY), or off")
     p = sub.add_parser("spec", help="build a box spec (lines or JSON) in front of a player")
     p.add_argument("file", help="a spec file, or - to read it from stdin")
     where(p)
@@ -1378,6 +1443,8 @@ def main() -> None:
             subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", ".deps",
                             "mcpq==2.0.2"], check=True)
             print("Installed the live-connection client into app/.deps.")
+        if args.rag:
+            cmd_rag(args.rag)
         return
     load_env()
     if args.action == "list":
