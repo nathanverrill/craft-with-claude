@@ -36,7 +36,7 @@ APP = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(APP))
 os.chdir(APP)
 
-from bridge.__main__ import connect, load_env  # noqa: E402
+from bridge.__main__ import connect, load_env, online_players  # noqa: E402
 
 load_env()
 TOKEN = os.environ.get("WEB_TOKEN", "")
@@ -85,7 +85,8 @@ def daytime() -> int:
 
 
 def player() -> str:
-    online = [p.strip() for p in rcon("list").partition(":")[2].split(",") if p.strip()]
+    with connect() as r:
+        online = online_players(r)
     for name in os.environ.get("MC_PLAYER", "").split(","):
         if name.strip() in online:
             return name.strip()
