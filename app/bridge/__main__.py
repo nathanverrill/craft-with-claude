@@ -642,6 +642,8 @@ def marker_spot(rcon: Rcon, cell) -> tuple[int, int, int]:
         if not rcon.command(f"execute if block {x} {y + k} {z} #minecraft:replaceable").startswith("Test passed"):
             return x, y + max(0, k - 3), z  # room for the base, the beacon and its glass
     return x, min(y + SITE_LIFT, MAX_Y - 2), z
+
+
 TICKER = Path("out/ticker.pid")
 
 
@@ -1140,6 +1142,9 @@ def cmd_put(rcon: Rcon, args) -> tuple:
     name = args.name or header.get("name") or Path(args.file).stem
     world = {local_to_world(at, forward, r, u, f): b for (r, u, f), b in cells.items()}
     cmds = cell_commands(world)
+    for cmd in cmds:  # a palette entry must be a block id, never NBT or more command
+        if problem := check_command(cmd):
+            raise SystemExit(f"{args.file}: {problem}: {cmd[:80]}")
     try:
         pos, _ = player_pose(rcon, resolve_player(rcon, args.player))
     except RconError:

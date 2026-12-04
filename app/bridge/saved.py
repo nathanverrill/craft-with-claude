@@ -6,6 +6,7 @@ build, in the order they were made. `find` picks the build a request names, so "
 Drag Queen there" becomes one `bridge put` of every pass. Files that only clear space (named
 clear, cleared or removed) are left out.
 """
+import json
 import re
 from pathlib import Path
 
@@ -74,7 +75,6 @@ def find(request: str, found: list[dict], exact: bool = False) -> dict | None:
 def scan(folder: Path) -> dict[str, tuple[tuple[int, int, int], float]]:
     """name -> (size, mtime) for every .nbt in the folder. Sizes are cached in
     <folder>/.sizes.json by file and mtime, since reading a big structure takes seconds."""
-    import json
     from .cube import read_nbt
     cache_file = folder / ".sizes.json"
     try:

@@ -139,7 +139,8 @@ def main() -> int:
     keep = "--keep" in sys.argv
     code = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--language=")), "es")
     name, voice, phrases = LANGUAGES[code]
-    globals()["LANGUAGE"] = code
+    global LANGUAGE
+    LANGUAGE = code
     started = datetime.now()
     blocked, detail = internet_blocked()
     if not check("No internet from inside the sandbox (control)", blocked, detail):
