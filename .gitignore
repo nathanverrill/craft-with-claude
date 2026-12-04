@@ -21,3 +21,6 @@ logs/
 out/
 builds/
 art/
+
+# The library index (rebuilt from the markdown)
+app/library/data/

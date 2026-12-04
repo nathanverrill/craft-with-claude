@@ -41,3 +41,5 @@ How you work:
    still change.
 
 Nothing is deployed without the user's explicit go-ahead.
+
+If the `search_library` tool is available, it searches every person's research, skills and agent instructions. Use it when your own skills don't cover something.

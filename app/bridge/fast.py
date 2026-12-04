@@ -80,8 +80,9 @@ def mob(word: str | None) -> str | None:
 
 
 class Ctx:
-    def __init__(self, rcon, player: str, look_target, player_view):
+    def __init__(self, rcon, player: str, look_target, player_view, t0: float | None = None):
         self.rcon, self.player = rcon, player
+        self.t0, self._held = t0, False  # arrival time: the first command waits for the beat
         self._look, self._view = look_target, player_view
         self._spot = None
         self.done: list[str] = []
@@ -91,6 +92,10 @@ class Ctx:
             self.memory = {}
 
     def cmd(self, c: str) -> str:
+        if not self._held:  # everything before this was only looking: show it on the beat
+            self._held = True
+            from . import cadence
+            cadence.hold(self.t0)
         return self.rcon.command(c)
 
     @property
@@ -196,6 +201,61 @@ def me_size(ctx: Ctx, size: str):
     if size == "normal":
         ctx.cmd(f"effect clear {ctx.player}")
     ctx.done.append(f"made {ctx.player} {size} (scale {value})")
+
+
+UNTOLD = Path("out/fast-untold.json")
+
+
+def remember_untold(prompt: str, done: list[str]) -> None:
+    """Keep what a blocked prompt did, to tell the model with the next prompt it does see."""
+    try:
+        items = json.loads(UNTOLD.read_text())
+    except (OSError, ValueError):
+        items = []
+    items = (items + [f'"{prompt}": ' + "; ".join(done)])[-20:]
+    try:
+        UNTOLD.parent.mkdir(exist_ok=True)
+        UNTOLD.write_text(json.dumps(items))
+    except OSError:
+        pass
+
+
+def take_untold() -> list[str]:
+    try:
+        items = json.loads(UNTOLD.read_text())
+        UNTOLD.unlink()
+        return items
+    except (OSError, ValueError):
+        return []
+
+
+def saved_build(ctx: Ctx, name: str):
+    """A saved build named in the request, every pass of it, where the player looks. Only when
+    every word of the name matches one build; otherwise nothing is done and the model decides."""
+    from . import saved
+    g = saved.find(name, saved.groups(saved.scan(Path("builds"))), exact=True)
+    if g:
+        detached(ctx, ["put", *(f"builds/{n}.nbt" for n in g["files"]), "--look", "--say", name],
+                 f"putting {g['name']} ({len(g['files'])} file{'s' if len(g['files']) > 1 else ''}) "
+                 "where the player looks")
+
+
+VOICE_ITEMS = re.compile(r"^(give|clear) (\S+) (?:an? |some )?(.+?)(?: (\d+))?$")
+
+
+def slash(rcon, player: str, text: str) -> list[str]:
+    """ "slash <command>": a Minecraft command, run as said. "me" is the player; a spoken item
+    ("give me a diamond sword 3") becomes its id (give <player> diamond_sword 3)."""
+    c = re.sub(r"\s+", " ", text.strip().rstrip(".!")).strip()
+    c = re.sub(r"(?<![\w@])@?me\b", player, c, flags=re.IGNORECASE)
+    c = c[0].lower() + c[1:] if c else c
+    m = VOICE_ITEMS.match(c)
+    if m and " " in m[3] and not re.search(r"[:\[{]", m[3]):
+        c = f"{m[1]} {m[2]} {m[3].lower().replace(' ', '_')}" + (f" {m[4]}" if m[4] else "")
+    if re.match(r"(summon|setblock|fill|particle|playsound|place) ", c):  # ~ means where the player is
+        c = f"execute at {player} run {c}"
+    reply = rcon.command(c)
+    return [f"ran /{c}: {reply or 'done'}"]
 
 
 def detached(ctx: Ctx, args: list[str], what: str):
@@ -312,12 +372,19 @@ RULES = [
     (r"(?:give me )?night vision", lambda c, m: me(c, "night_vision", 0)),
     (r"take me to (?:the )?([a-z0-9 ]+)", lambda c, m: detached(c, ["go", m[1]], f"taking the player to {m[1]}")),
     (r"put another one (?:over )?there", lambda c, m: another(c)),
+    (r"(?:put|place|drop|add|build)(?: down)? (?:a |an |the |another |one more |a copy of )?(.+?) "
+     r"(?:over there|right there|there|here|where im looking(?: right now)?)", lambda c, m: saved_build(c, m[1])),
     (r"undo(?: that)?", lambda c, m: detached(c, ["undo"], "undoing the newest build")),
 ]
 
 
+SLASH = re.compile(r"^\s*(?:slash|forward slash)[\s,:]+(.+)$", re.IGNORECASE | re.DOTALL)
+
+
 def match(prompt: str):
     """(rule, match) for a fast phrase, or None."""
+    if s := SLASH.match(prompt):  # "slash time set day": the command itself, as said
+        return (lambda c, m: c.done.extend(slash(c.rcon, c.player, m[1]))), s
     text = norm(prompt)
     if mob(text) and " " not in text:  # just a mob's name: a bunch of them
         return (lambda c, m: bunch(c, mob(m[0]))), re.fullmatch(r"([a-z]+)", text)
@@ -328,11 +395,12 @@ def match(prompt: str):
     return None
 
 
-def run(rcon, player: str, prompt: str, look_target, player_view) -> list[str] | None:
+def run(rcon, player: str, prompt: str, look_target, player_view,
+        t0: float | None = None) -> list[str] | None:
     """Do the fast phrase in `prompt`, if it is one. Returns what was done."""
     found = match(prompt)
     if not found:
         return None
-    ctx = Ctx(rcon, player, look_target, player_view)
+    ctx = Ctx(rcon, player, look_target, player_view, t0)
     found[0](ctx, found[1])
     return ctx.done or None

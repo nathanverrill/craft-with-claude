@@ -45,6 +45,7 @@ import shutil
 import socket
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 from . import ledger, live, stats, worlds
@@ -191,6 +192,68 @@ def cmd_setup(path: Path = ENV, example: Path = Path(".env.example"), ip=lan_ip,
         + (f"Bedrock (phone, tablet, Windows): add a server with address {now}, port 19132\n"
            if now else "Bedrock: this computer has no network address yet.\n"))
     print("How to join is in app/JOIN.txt (open it yourself; it is not shown here).")
+
+
+RAG_SOURCES = {  # where the library's embeddings come from
+    "local": {"EMBED_BASE_URL": "http://host.docker.internal:8080/v1",
+              "EMBED_MODEL_NEMOTRON": "nemotron-3-embed-1b", "EMBED_MODEL_E5": "e5-base-v2"},
+    "openrouter": {"EMBED_BASE_URL": "https://openrouter.ai/api/v1",
+                   "EMBED_MODEL_NEMOTRON": "nvidia/nemotron-3-embed-1b:free", "EMBED_MODEL_E5": "intfloat/e5-base-v2"},
+}
+LIBRARY_MCP = "http://127.0.0.1:8765/mcp"
+
+
+def cmd_rag(source: str, path: Path = ENV) -> None:
+    """Turn the library search (RAG) on or off: its container (compose profile "rag") and its
+    MCP tool in Claude Code for this project."""
+    import subprocess
+    compose = ["docker", "compose", "--project-directory", str(APP)]
+    if source == "off":
+        set_env("RAG", "off", path)
+        set_env("COMPOSE_PROFILES", "", path)
+        subprocess.run(compose + ["--profile", "rag", "stop", "library"], capture_output=True)
+        subprocess.run(["claude", "mcp", "remove", "--scope", "local", "craft-library"], capture_output=True)
+        print("RAG is off: the library is stopped and Claude Code no longer lists it.")
+        return
+    for key, value in RAG_SOURCES[source].items():
+        set_env(key, value, path)
+    if source == "openrouter":
+        load_env(path)
+        if not os.environ.get("EMBED_API_KEY", "").strip():
+            print("Put your OpenRouter key in app/.env as EMBED_API_KEY=... (it is not shown here), "
+                  "then run this again.")
+            return
+    else:
+        missing = [m for m in ("nemotron-3-embed-1b", "e5-base-v2") if not embeddings_answer(m)]
+        if missing:
+            print("The local model server (llama-server, port 8080) does not serve "
+                  + ", ".join(missing) + " yet: start it with app/scripts/local-models.sh, then run this again.")
+            return
+    set_env("RAG", source, path)
+    set_env("COMPOSE_PROFILES", "rag", path)
+    up = subprocess.run(compose + ["--profile", "rag", "up", "-d", "--build", "library"],
+                        capture_output=True, text=True)
+    if up.returncode:
+        raise SystemExit("The library container did not start: " + up.stderr.strip()[-300:])
+    subprocess.run(["claude", "mcp", "remove", "--scope", "local", "craft-library"], capture_output=True)
+    added = subprocess.run(["claude", "mcp", "add", "--transport", "http", "--scope", "local",
+                            "craft-library", LIBRARY_MCP], capture_output=True, text=True)
+    print(f"RAG is on ({source} embeddings): the library runs at {LIBRARY_MCP} and indexes the "
+          "markdown in the background; "
+          + ("Claude Code lists it for this project (restart Claude Code to see it)."
+             if added.returncode == 0 else "add it to Claude Code with: claude mcp add --transport http "
+             f"--scope local craft-library {LIBRARY_MCP}"))
+
+
+def embeddings_answer(model: str, url: str = "http://127.0.0.1:8080/v1/embeddings") -> bool:
+    import urllib.request
+    body = json.dumps({"model": model, "input": ["test"]}).encode()
+    try:
+        with urllib.request.urlopen(urllib.request.Request(
+                url, data=body, headers={"Content-Type": "application/json"}), timeout=60) as r:
+            return bool(json.load(r).get("data"))
+    except (OSError, ValueError):
+        return False
 
 
 def resolve_player(rcon: Rcon, name: str | None, remember: Path | None = None) -> str:
@@ -615,26 +678,37 @@ def cmd_heard() -> None:
     """Called by the prompt hook the moment a request arrives: show it in the
     game at once, before any thinking. Reads the hook's JSON from stdin, says
     nothing, and never fails (no server or nobody online is fine)."""
+    from . import cadence
+    arrived = time.time()  # the clock every result of this request is shown on
     try:
         prompt = " ".join(str(json.load(sys.stdin).get("prompt", "")).split())
     except ValueError:
         return
     if not prompt or prompt.startswith(("/", "<", "[")):
         return  # a command, or a note from an agent or the system: not a request
+    cadence.mark_arrival(arrived)
     from . import fast
     if fast.match(prompt):  # a known phrase: do it now, before the model has read it
         began = time.time()
         try:
             with connect() as rcon:
-                done = fast.run(rcon, resolve_player(rcon, None, ENV), prompt, look_target, player_view)
+                done = fast.run(rcon, resolve_player(rcon, None, ENV), prompt, look_target, player_view,
+                                t0=arrived)
         except (RconError, OSError) as e:
             done = None
             stats.log_event("fast", prompt=prompt[:500], error=str(e)[:200])
         if done:
             stats.log_event("fast", prompt=prompt[:500], done=done, seconds=round(time.time() - began, 2))
+            if os.environ.get("CRAFT_FAST_BLOCK"):  # done: no model needed, so none is asked
+                fast.remember_untold(prompt, done)  # told to the model with its next prompt
+                print(json.dumps({"decision": "block", "reason": "Done in the game: " + "; ".join(done) + "."}))
+                return
             print("Already done in the game by the fast path (do not do it again): " + "; ".join(done)
                   + ". Reply in one short sentence that it is done.")
             return
+    if untold := fast.take_untold():  # what the fast path did while the model was not asked
+        print("Since your last turn, the fast path did these in the game, without you (they are "
+              "in `bridge list` and can be undone): " + " | ".join(untold))
     if not is_game_request(prompt):
         stats.log_event("heard", prompt=prompt[:500], shown=False, game=False)
         return  # about the project, not the game: nothing to show in it
@@ -649,6 +723,8 @@ def cmd_heard() -> None:
                 if status:
                     status.rename(prompt)
                 else:
+                    from .status import clear_alerts
+                    clear_alerts(rcon)  # an earlier failure's "!" goes when a new request comes
                     status = Status(rcon, prompt, (0, 0, 0))
                     status.start(place_marker=False)
                     # The beacon goes up at once over the spot under the player's crosshair
@@ -672,6 +748,58 @@ def cmd_heard() -> None:
         pass
     finally:
         stats.log_event("heard", prompt=prompt[:500], shown=shown_in_game)
+
+
+def cadence_arrival() -> float | None:
+    from . import cadence
+    return cadence.arrival()
+
+
+LOOKING = ("list", "tps", "data get", "bossbar", "title", "tellraw", "execute as", "forceload query")
+
+
+def changed_in_game_since(t0: float | None) -> bool:
+    """Whether anything reached the game after t0: a command that changes it, placed blocks,
+    or a fast phrase done (looking, the status bar and messages do not count)."""
+    if t0 is None:
+        return True  # no clock to judge by: do not call it a failure
+    try:
+        lines = stats.EVENTS.read_text().splitlines()[-400:]
+    except OSError:
+        return True
+    for line in reversed(lines):
+        try:
+            e = json.loads(line)
+            t = datetime.fromisoformat(e["ts"].replace("Z", "+00:00")).timestamp()
+        except (ValueError, KeyError):
+            continue
+        if t < t0:
+            break
+        if e.get("kind") == "blocks" or (e.get("kind") == "fast" and e.get("done")):
+            return True
+        if e.get("kind") == "cmd" and not str(e.get("command", "")).startswith(LOOKING):
+            return True
+    return False
+
+
+def last_reply() -> str:
+    """The model's last words this turn, from the Stop hook's input (its transcript)."""
+    try:
+        if sys.stdin.isatty():
+            return ""
+        hook = json.load(sys.stdin)
+        text = hook.get("last_assistant_message") or ""
+        if not text and hook.get("transcript_path"):
+            for line in reversed(Path(hook["transcript_path"]).read_text().splitlines()[-50:]):
+                row = json.loads(line)
+                if row.get("type") == "assistant":
+                    parts = [c.get("text", "") for c in row["message"].get("content", []) if c.get("type") == "text"]
+                    if any(p.strip() for p in parts):
+                        text = " ".join(parts)
+                        break
+        return " ".join(str(text).split())[:160]
+    except (ValueError, OSError, KeyError, AttributeError):
+        return ""
 
 
 def cmd_status(rcon: Rcon, args) -> None:
@@ -715,12 +843,23 @@ def cmd_status(rcon: Rcon, args) -> None:
             Status.forget()
         if status and (status.site or status.failed):
             status.finish()
+        elif status and not changed_in_game_since(cadence_arrival()):
+            # A request for the game ended with nothing done in it: that is a failure the
+            # model did not report. Say so, with the model's own last words as the reason.
+            status.finish(failed=True, note=last_reply() or "nothing was done in the game")
         elif status:
             status.dismiss()
         return
     with locked():
         status = Status.attach(rcon)
         if not status:
+            if args.step == "fail":  # nothing open, but a failure is still shown
+                from .status import alert
+                note = " ".join(args.text)
+                alert(rcon, note)
+                rcon.command("tellraw @a " + json.dumps({"text": "! Claude: " + (note or "it failed"),
+                                                         "color": "red"}))
+                return
             raise SystemExit("No status is showing. Open one with: status start \"<the request>\"")
         if args.step == "at":
             status.move(tuple(int(v) for v in args.text[:3]))
@@ -961,10 +1100,19 @@ def cmd_cube(rcon: Rcon, args) -> None:
           f"facing {args.facing}, {len(grid['palette'])} kinds of block")
 
 
-def cmd_put(rcon: Rcon, args) -> None:
+def cmd_put(rcon: Rcon, args) -> tuple:
     """Place a cube of blocks (a builder's .grid.json, or a structure .nbt)
     at --at/--facing, or at the origin and facing the grid names."""
     from . import cube
+    files = args.files
+    if len(files) > 1:  # a build saved in passes: every file at the first one's spot, in order
+        first = argparse.Namespace(**{**vars(args), "files": files[:1]})
+        at, facing = cmd_put(rcon, first)
+        for f in files[1:]:
+            cmd_put(rcon, argparse.Namespace(**{**vars(args), "files": [f], "at": list(at), "facing": facing,
+                                                "look": False, "on": None, "distance": None}))
+        return at, facing
+    args.file = files[0]
     try:
         header, size, cells = cube.load(args.file)
     except (OSError, ValueError, KeyError) as e:
@@ -1001,6 +1149,34 @@ def cmd_put(rcon: Rcon, args) -> None:
     if problems:
         print(f"{len(problems)} distinct errors, e.g.: {min(problems)}")
         sys.exit(1)
+    return at, facing
+
+
+def cmd_saved(args) -> None:
+    """The saved build a request names, as one put command; with no words, every saved build."""
+    from . import saved
+    found = saved.groups(saved.scan(BUILDS_DIR))
+    if not args.request:
+        for g in found:
+            print(f"{g['name']}: {len(g['files'])} file{'s' if len(g['files']) > 1 else ''}")
+        return
+    g = saved.find(" ".join(args.request), found)
+    if not g:
+        raise SystemExit("No saved build matches that. `python3 -m bridge saved` lists them all.")
+    paths = " ".join(f"app/builds/{n}.nbt" for n in g["files"])
+    parts = f" ({len(g['files'])} passes, in the order they were made)" if len(g["files"]) > 1 else ""
+    print(f"{g['name']}{parts}. Put it where the player looks with:\n"
+          f"python3 -m bridge put {paths} --look --say \"{g['name']}\"")
+
+
+def cmd_brief(args) -> None:
+    """A designer's principles from their skills, packed by priority into a token budget."""
+    from . import brief
+    budget = args.tokens or int(os.environ.get("CRAFT_BRIEF_TOKENS", "2500"))
+    text, info = brief.pack(" ".join(args.person), budget)
+    print(text)
+    print(f"\n(packed from {', '.join(info['skills'])}: {info['rules_kept']} of {info['rules_total']} rules, "
+          f"about {info['tokens']} of {info['budget']} tokens)")
 
 
 def cmd_world(args) -> None:
@@ -1168,6 +1344,9 @@ def main() -> None:
     p = sub.add_parser("setup", help="first run: make .env with a generated RCON password")
     p.add_argument("--live", action="store_true",
                    help="also install the live-connection client (mcpq) into app/.deps")
+    p.add_argument("--rag", choices=["local", "openrouter", "off"],
+                   help="the library search (RAG) for Claude Code and its agents: embeddings from "
+                        "this computer's model server, from OpenRouter (key in EMBED_API_KEY), or off")
     p = sub.add_parser("spec", help="build a box spec (lines or JSON) in front of a player")
     p.add_argument("file", help="a spec file, or - to read it from stdin")
     where(p)
@@ -1207,9 +1386,16 @@ def main() -> None:
     p.add_argument("--flush", action="store_true",
                    help="save the world first even if the bridge changed nothing")
     p = sub.add_parser("put", help="place a cube of blocks: a builder's .grid.json or a .nbt")
-    p.add_argument("file", help="app/builds/<name>/<name>.grid.json, or a structure .nbt")
+    p.add_argument("files", nargs="+", metavar="file",
+                   help="app/builds/<name>/<name>.grid.json, or a structure .nbt; several (a build's passes) "
+                        "all go at the first one's spot, in order")
     p.add_argument("--name", help="the build's name (default: the file's)")
     where(p, distance=None)  # default: the grid's own origin; --look, --at, --distance or --on to move it
+    p = sub.add_parser("brief", help="a designer's principles, packed to fit a model's window")
+    p.add_argument("person", nargs="+", help='e.g. "Frank Lloyd Wright" or monet')
+    p.add_argument("--tokens", type=int, help="the budget (default CRAFT_BRIEF_TOKENS, else 2500)")
+    p = sub.add_parser("saved", help="find a saved build by what was asked for, as one put command")
+    p.add_argument("request", nargs="*", help='e.g. "Bob the Drag Queen"; none lists every saved build')
     p = sub.add_parser("stats", help="collect Claude Code's session statistics into logs/")
     p.add_argument("step", choices=["collect", "worlds"])
     p = sub.add_parser("report", help="write a report from logs/ (requests, time, tokens, builds)")
@@ -1231,6 +1417,8 @@ def main() -> None:
         args.image = str(Path(args.image).resolve())
     if getattr(args, "file", "-") != "-":
         args.file = str(Path(args.file).resolve())  # before leaving START
+    if getattr(args, "files", None):
+        args.files = [str(Path(f).resolve()) for f in args.files]
     os.chdir(APP)
 
     if args.action == "builds":
@@ -1255,6 +1443,8 @@ def main() -> None:
             subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", ".deps",
                             "mcpq==2.0.2"], check=True)
             print("Installed the live-connection client into app/.deps.")
+        if args.rag:
+            cmd_rag(args.rag)
         return
     load_env()
     if args.action == "list":
@@ -1263,6 +1453,10 @@ def main() -> None:
         return
     if args.action == "world":
         return cmd_world(args)
+    if args.action == "saved":
+        return cmd_saved(args)
+    if args.action == "brief":
+        return cmd_brief(args)
     if args.action == "log":
         return stats.log_event(args.kind, **dict(f.partition("=")[::2] for f in args.fields))
     if args.action == "stats":
