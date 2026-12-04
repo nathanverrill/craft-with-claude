@@ -1,4 +1,4 @@
-"""The library's search over MCP, at http://127.0.0.1:8765/mcp (see app/docker-compose.yml).
+"""The library's search over MCP, at http://127.0.0.1:8766/mcp on this computer (see app/docker-compose.yml).
 It re-indexes changed markdown on start and every minute."""
 import threading
 import time

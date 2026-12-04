@@ -43,7 +43,7 @@ BRIEF=$(( CTX - 26000 )); (( BRIEF > 2500 )) && BRIEF=2500; (( BRIEF < 600 )) &&
 export CRAFT_BRIEF_TOKENS="$BRIEF"
 
 # MCP: only the library, when it is running.
-LIBRARY="http://127.0.0.1:${LIBRARY_PORT:-8765}/mcp"
+LIBRARY="http://127.0.0.1:${LIBRARY_PORT:-8766}/mcp"
 if curl -s -m 1 -o /dev/null "$LIBRARY"; then
   MCP=(--strict-mcp-config --mcp-config "{\"mcpServers\":{\"craft-library\":{\"type\":\"http\",\"url\":\"$LIBRARY\"}}}")
 else

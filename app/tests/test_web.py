@@ -68,3 +68,11 @@ def test_the_server_refuses_without_the_code_and_routes_with_it(tmp_path):
         assert say("secret") == 200 and replies.items[-1]["text"] == "sheep"
     finally:
         srv.shutdown()
+
+
+def test_slash_commands_are_not_run_from_the_phone(tmp_path):
+    ran, asked = [], []
+    replies = web.Replies(tmp_path / "r.json")
+    web.handle("slash op somebody", lambda t: True, lambda t: ran.append(t) or ["done"],
+               lambda t: asked.append(t) or "ok", replies, background=lambda f: f())
+    assert ran == [] and asked == ["slash op somebody"]  # not run as a command; Claude decides

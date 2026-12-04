@@ -55,7 +55,7 @@ services:
       EMBED_MODEL_NEMOTRON: ${EMBED_MODEL_NEMOTRON:-nemotron-3-embed-1b}
       EMBED_MODEL_E5: ${EMBED_MODEL_E5:-e5-base-v2}
     ports:
-      - "127.0.0.1:${LIBRARY_PORT:-8765}:8765" # MCP, local only
+      - "127.0.0.1:${LIBRARY_PORT:-8766}:8765" # MCP, local only (the phone page uses 8765)
     volumes:
       - ../docs:/corpus/docs:ro
       - ../.claude/agents:/corpus/.claude/agents:ro   # only the agents and skills, not settings
