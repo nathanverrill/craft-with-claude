@@ -131,38 +131,90 @@ def ask_claude(text: str, player: str, root: Path, run=subprocess.run, reachable
     return answer[-1500:] or "Done."
 
 
-# Spanish words that pick a quick phrase when whisper's English misses, tried in this order
-# (actions before animals, so "ovejas gigantes" makes them giant). Near-misses count:
-# "ovea" is "oveja", "fego" is "fuego".
-SPANISH = [
-    (("deshacer", "deshaz"), "undo"),
-    (("otra", "otro", "copia", "ultra", "utra"), "put another one there"),  # "otra" is often heard as "ultra"
-    (("explotar", "explota", "exploten", "explosion", "revienta"), "blow them up"),
-    (("fuego", "quemar", "quema", "prende", "prendeles", "incendia"), "set them on fire"),
-    (("gigante", "gigantes", "grandes", "enormes"), "make them giant"),
-    (("pequenas", "pequenos", "chiquitas", "chiquitos", "diminutas"), "make them tiny"),
-    (("noche",), "night"),
-    (("dia",), "day"),
-    (("llueva", "lluvia", "llover"), "make it rain"),
-    (("rayo", "relampago", "trueno"), "lightning"),
-    (("oveja", "ovejas"), "sheep"),
-    (("cerdo", "cerdos", "chancho", "chanchos"), "pigs"),
-    (("vaca", "vacas"), "cows"),
-    (("arana", "aranas"), "spiders"),
-    (("gallina", "gallinas", "pollo", "pollos"), "chickens"),
-]
+# Words that pick a quick phrase when whisper's English misses, per language, tried in
+# this order (actions before animals, so "ovejas gigantes" makes them giant). Accents,
+# Hebrew vowel marks and Greek final sigma are ignored, and near-misses of four letters
+# or more count: "ovea" is "oveja", "fego" is "fuego".
+WORDS = {
+    "es": [
+        (("deshacer", "deshaz"), "undo"),
+        (("otra", "otro", "copia", "ultra", "utra"), "put another one there"),  # "otra" is often heard as "ultra"
+        (("explotar", "explota", "exploten", "explosion", "revienta"), "blow them up"),
+        (("fuego", "quemar", "quema", "prende", "prendeles", "incendia"), "set them on fire"),
+        (("gigante", "gigantes", "grandes", "enormes"), "make them giant"),
+        (("pequenas", "pequenos", "chiquitas", "chiquitos", "diminutas"), "make them tiny"),
+        (("noche",), "night"),
+        (("dia",), "day"),
+        (("llueva", "lluvia", "llover"), "make it rain"),
+        (("rayo", "relampago", "trueno"), "lightning"),
+        (("oveja", "ovejas"), "sheep"),
+        (("cerdo", "cerdos", "chancho", "chanchos"), "pigs"),
+        (("vaca", "vacas"), "cows"),
+        (("arana", "aranas"), "spiders"),
+        (("gallina", "gallinas", "pollo", "pollos"), "chickens"),
+    ],
+    "el": [
+        (("αναιρεση", "ακυρωση", "ακυρο"), "undo"),
+        (("αλλο", "αλλη", "αντιγραφο"), "put another one there"),
+        (("εκρηξη", "ανατιναξε", "ανατιναξη", "σκασε"), "blow them up"),
+        (("φωτια", "καψε", "καψτα", "καψου"), "set them on fire"),
+        (("γιγαντες", "γιγαντια", "γιγαντιο", "τεραστια", "τεραστιο"), "make them giant"),
+        (("μικρα", "μικροσκοπικα", "μικροι"), "make them tiny"),
+        (("νυχτα",), "night"),
+        (("μερα", "ημερα"), "day"),
+        (("βροχη", "βρεξε"), "make it rain"),
+        (("κεραυνος", "κεραυνο", "αστραπη"), "lightning"),
+        (("προβατα", "προβατο"), "sheep"),
+        (("γουρουνια", "γουρουνι"), "pigs"),
+        (("αγελαδες", "αγελαδα"), "cows"),
+        (("αραχνες", "αραχνη"), "spiders"),
+        (("κοτες", "κοτα"), "chickens"),
+    ],
+    "he": [
+        (("בטל", "ביטול", "תבטל"), "undo"),
+        (("עוד", "אחר", "אחרת"), "put another one there"),
+        (("פיצוץ", "פוצץ", "תפוצץ", "תפוצצו"), "blow them up"),
+        (("אש", "שרוף", "תשרוף", "שריפה"), "set them on fire"),
+        (("ענק", "ענקים", "ענקיים", "ענקיות"), "make them giant"),
+        (("קטנים", "קטנות", "קטנטנים"), "make them tiny"),
+        (("לילה",), "night"),
+        (("יום",), "day"),
+        (("גשם",), "make it rain"),
+        (("ברק", "ברקים"), "lightning"),
+        (("כבש", "כבשים", "כבשה"), "sheep"),
+        (("חזיר", "חזירים"), "pigs"),
+        (("פרה", "פרות"), "cows"),
+        (("עכביש", "עכבישים"), "spiders"),
+        (("תרנגולת", "תרנגולות"), "chickens"),
+    ],
+}
+HEBREW_PREFIXES = "הולבשכמ"  # "the", "and", "to", "in"... written joined to the next word
 
 
-def spanish_quick(text: str) -> str:
-    """The quick phrase a rough Spanish transcript most likely means, or ''."""
-    import difflib
+def plain(text: str) -> str:
     import unicodedata
-    plain = "".join(c for c in unicodedata.normalize("NFD", text.lower()) if unicodedata.category(c) != "Mn")
-    words = re.findall(r"[a-z]+", plain)
-    for keys, phrase in SPANISH:
-        for w in words:
-            if len(w) >= 3 and (w in keys or difflib.get_close_matches(w, keys, n=1, cutoff=0.8)):
-                return phrase
+    text = "".join(c for c in unicodedata.normalize("NFD", text.lower()) if unicodedata.category(c) != "Mn")
+    return text.replace("ς", "σ")
+
+
+def word_quick(text: str, language: str = "") -> str:
+    """The quick phrase a rough transcript most likely means, or ''. The given
+    language's words are tried first, then every other language's."""
+    import difflib
+    words = re.findall(r"\w+", plain(text))
+    language = {"spanish": "es", "greek": "el", "hebrew": "he"}.get(language.lower(), language.lower())
+    order = [language] if language in WORDS else []
+    order += [code for code in WORDS if code not in order]
+    for code in order:
+        for keys, phrase in WORDS[code]:
+            keys = [plain(k) for k in keys]
+            for w in words:
+                forms = [w] + ([w[1:], w[2:]] if code == "he" and w[:1] in HEBREW_PREFIXES else [])
+                for f in forms:
+                    if len(f) >= 2 and f in keys:
+                        return phrase
+                    if len(f) >= 4 and difflib.get_close_matches(f, keys, n=1, cutoff=0.8):
+                        return phrase
     return ""
 
 
@@ -191,7 +243,7 @@ def handle(text: str, player: str, fast_match, fast_run, claude, replies: Replie
         phrase = ""  # typed: Claude judges the language
     if not (phrase and fast_match(phrase)) and not only:
         # whisper's English missed, or it took the Spanish for another language: try the words
-        phrase = spanish_quick(text) or phrase
+        phrase = word_quick(text, (spoken or {}).get("language", "")) or phrase
     if phrase and fast_match(phrase) and not SLASH.match(phrase):  # raw server commands only at the computer
         try:
             done = fast_run(phrase, player)
@@ -246,7 +298,7 @@ li{background:var(--card);border:1px solid var(--rule);border-radius:12px;paddin
 <button id="talk" type="button">Hold to talk</button>
 <div id="heard"></div>
 <div id="err"></div>
-<form id="f"><input id="t" placeholder="Or type here" enterkeyhint="send"><button>Send</button></form>
+<form id="f"><input id="t" dir="auto" placeholder="Or type here" enterkeyhint="send"><button>Send</button></form>
 <ul id="list"></ul>
 <script>
 {
@@ -311,7 +363,7 @@ function wav(parts,rate){let len=0;for(const p of parts)len+=p.length;const data
 const t=$('talk');t.addEventListener('pointerdown',down);['pointerup','pointercancel'].forEach(ev=>t.addEventListener(ev,up));
 t.addEventListener('contextmenu',e=>e.preventDefault());
 async function poll(){if(!tok)return;try{const r=await fetch('/replies',{headers:{'X-Token':tok}});if(!r.ok)return;const items=await r.json();
- $('list').innerHTML=items.slice().reverse().map(i=>`<li><span class="state ${esc(i.state)}">${esc(i.state)}</span><div class="said">${esc(i.text)}${i.player?` <span class="note">(${esc(i.player)})</span>`:''}</div>${i.answer?`<div class="ans">${esc(i.answer)}</div>`:''}</li>`).join('')}catch(e){}}
+ $('list').innerHTML=items.slice().reverse().map(i=>`<li><span class="state ${esc(i.state)}">${esc(i.state)}</span><div class="said" dir="auto">${esc(i.text)}${i.player?` <span class="note">(${esc(i.player)})</span>`:''}</div>${i.answer?`<div class="ans" dir="auto">${esc(i.answer)}</div>`:''}</li>`).join('')}catch(e){}}
 poll();setInterval(poll,2000);
 }
 </script></body></html>"""

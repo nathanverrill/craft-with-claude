@@ -71,7 +71,7 @@ The Claude app needs the internet, but the phone page doesn't. Say "start the ph
 
 - **Learning a language?** Say "Spanish only" (or run `python3 -m bridge setup --language spanish`; any language works, `off` turns it off). Then only requests in Spanish are done. Anything else gets back how to say it in Spanish, and each answer comes in Spanish with the English in brackets and a kind correction if something was off. Say "turn off Spanish mode" to go back.
 - **Speaking one language?** Set it, and whisper stops guessing: `CRAFT_SPEECH_LANGUAGE=es` before `python3 -m bridge web` (any two-letter code; unset means guess). Guessing, whisper heard "ovejas" as "Overhouse" and "Au revoir"; set to Spanish, it heard it right.
-- Spanish words work as quick phrases even when whisper's English misses, and near-misses count ("¡Higante!" still means *gigantes*):
+- Spanish, Greek and Hebrew words work as quick phrases even when whisper's English misses, and near-misses count ("¡Higante!" still means *gigantes*). Accents are ignored, and Hebrew's joined "the" and "and" are stripped, so הכבשים still means כבשים (sheep). Greek: πρόβατα, γίγαντες, φωτιά, νύχτα, άλλο. Hebrew: כבשים, ענקים, אש, לילה, עוד. The Spanish list:
 
   | Say | Does |
   | --- | --- |
@@ -90,7 +90,7 @@ The Claude app needs the internet, but the phone page doesn't. Say "start the ph
 
 ### Proving it works offline
 
-`app/scripts/prove_offline.sh` runs the phone page, whisper.cpp and the bridge inside a macOS sandbox that refuses every network connection except to this computer (`app/scripts/offline.sb`). It checks the internet really is refused, then sends a typed "sheep" and a spoken Spanish "haz que sea de noche" through the page, checks both happened in the game, and lists every connection the page held. The report goes to `app/logs/offline-proof-<date>.md`. Add `--keep` to leave the page running offline for a test from your phone.
+`app/scripts/prove_offline.sh` runs the phone page, whisper.cpp and the bridge inside a macOS sandbox that refuses every network connection except to this computer (`app/scripts/offline.sb`). It checks the internet really is refused, then sends a typed "sheep" and a spoken Spanish "haz que sea de noche" through the page, checks both happened in the game, and lists every connection the page held. The report goes to `app/logs/offline-proof-<date>.md`. Add `--keep` to leave the page running offline for a test from your phone, and `--language=el` or `--language=he` to speak Greek or Hebrew instead of Spanish (macOS's Melina and Carmit voices).
 
 Tested on 4 December 2026: all 7 checks passed, and 10 of 13 Spanish requests spoken from a phone in airplane mode worked, including "otra" placing a saved 1,122-block tower in under a second. The Minecraft server runs outside the sandbox: players already signed in keep playing, but new sign-ins need Mojang or Xbox Live.
 

@@ -6,8 +6,9 @@ network connection except to this computer.
 2. The game answers over RCON on this computer.
 3. `bridge web` (the phone page) and whisper.cpp start inside the sandbox.
 4. A typed "sheep" through the page: 12 more sheep in the world.
-5. A spoken Spanish "que se haga de noche" (made with macOS's own voice) through
-   the page's microphone route: whisper hears it, and the game turns to night.
+5. A spoken request for night (made with macOS's own voice, in Spanish by default
+   or the language given with --language=es|el|he) through the page's microphone
+   route: whisper hears it, and the game turns to night.
 6. Every network connection the page and whisper hold goes to this computer
    or the home network, never further.
 
@@ -43,6 +44,7 @@ TOKEN = os.environ.get("WEB_TOKEN", "")
 BASE = "https://127.0.0.1:8765"
 UNVERIFIED = ssl._create_unverified_context()  # the page's own certificate, on this computer
 checks: list[dict] = []
+LANGUAGE = "es"
 
 
 def check(name: str, ok: bool, detail: str = "", seconds: float | None = None) -> bool:
@@ -125,8 +127,19 @@ def connections(pids: list[int]) -> list[str]:
     return [" ".join(line.split()[-2:]) for line in out]
 
 
+# Per language: a macOS voice, and phrases for night tried in turn (full sentences first).
+LANGUAGES = {
+    "es": ("Spanish", "Eddy (Spanish (Mexico))", ("que se haga de noche", "haz que sea de noche", "pon la noche")),
+    "el": ("Greek", "Melina", ("κάνε να είναι νύχτα", "νύχτα")),
+    "he": ("Hebrew", "Carmit", ("תעשה שיהיה לילה", "לילה")),
+}
+
+
 def main() -> int:
     keep = "--keep" in sys.argv
+    code = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--language=")), "es")
+    name, voice, phrases = LANGUAGES[code]
+    globals()["LANGUAGE"] = code
     started = datetime.now()
     blocked, detail = internet_blocked()
     if not check("No internet from inside the sandbox (control)", blocked, detail):
@@ -140,6 +153,7 @@ def main() -> int:
     check("Pairing code present in app/.env", bool(TOKEN), "read here, not printed")
 
     page = subprocess.Popen([sys.executable, "-m", "bridge", "web"], cwd=APP,
+                            env={**os.environ, "CRAFT_SPEECH_LANGUAGE": code},
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
     up = wait_port(8765) and wait_port(8178, 90)
     check("Phone page and whisper.cpp started inside the sandbox", up, "ports 8765 and 8178")
@@ -158,14 +172,14 @@ def main() -> int:
           f"sheep {before} -> {after}; reply {reply.get('fast') and 'fast path' or reply}",
           round(time.time() - t, 2))
 
-    # A synthetic Spanish voice, so the test needs no person; each phrase is tried in
-    # turn and every attempt is reported, failures included.
+    # A synthetic voice, so the test needs no person; each phrase is tried in turn
+    # and every attempt is reported, failures included.
     attempts, night = [], 0
-    for phrase in ("que se haga de noche", "haz que sea de noche", "pon la noche"):
+    for phrase in phrases:
         rcon("time set day")
         with tempfile.TemporaryDirectory() as tmp:
-            aiff, wav = Path(tmp, "es.aiff"), Path(tmp, "es.wav")
-            subprocess.run(["say", "-v", "Eddy (Spanish (Mexico))", "-o", str(aiff), phrase], check=True)
+            aiff, wav = Path(tmp, "said.aiff"), Path(tmp, "said.wav")
+            subprocess.run(["say", "-v", voice, "-o", str(aiff), phrase], check=True)
             subprocess.run(["afconvert", "-f", "WAVE", "-d", "LEI16@16000", "-c", "1", str(aiff), str(wav)],
                            check=True)
             t = time.time()
@@ -176,7 +190,7 @@ def main() -> int:
                         f"{'fast path' if reply.get('fast') else 'not a quick phrase'}, daytime {night}")
         if 12000 <= night <= 23500:
             break
-    check("Spoken Spanish turns the game to night", 12000 <= night <= 23500, "; ".join(attempts),
+    check(f"Spoken {name} turns the game to night", 12000 <= night <= 23500, "; ".join(attempts),
           round(time.time() - t, 2))
 
     held = connections([page.pid] + [int(p) for p in subprocess.run(
@@ -196,7 +210,7 @@ def main() -> int:
 
 def report(started: datetime, void: bool = False) -> int:
     ok = not void and checks and all(c["ok"] for c in checks)
-    stamp = started.strftime("%Y%m%d-%H%M")
+    stamp = started.strftime("%Y%m%d-%H%M") + f"-{LANGUAGE}"
     logs = APP / "logs"
     logs.mkdir(exist_ok=True)
     data = {"when": started.isoformat(timespec="seconds"), "passed": bool(ok), "void": void,
