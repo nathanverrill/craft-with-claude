@@ -688,7 +688,14 @@ def cmd_heard() -> None:
         return  # a command, or a note from an agent or the system: not a request
     cadence.mark_arrival(arrived)
     from . import fast
-    if fast.match(prompt):  # a known phrase: do it now, before the model has read it
+    only = os.environ.get("CRAFT_LANGUAGE", "").lower()
+    if only and is_game_request(prompt):  # learning a language: the model judges each game request
+        name = only.capitalize()
+        print(f"{name}-only mode, for learning {name}. Do a request only if it is in {name}. If it is not, "
+              f"do nothing in the game: reply with how to say it in {name}. After doing a {name} request, "
+              f"reply in {name} with the English in brackets, and if the {name} had a mistake, give the "
+              "right way to say it, kindly.")
+    elif not only and fast.match(prompt):  # a known phrase: do it now, before the model has read it
         began = time.time()
         try:
             with connect() as rcon:
@@ -1349,6 +1356,8 @@ def main() -> None:
     p.add_argument("--rag", choices=["local", "openrouter", "off"],
                    help="the library search (RAG) for Claude Code and its agents: embeddings from "
                         "this computer's model server, from OpenRouter (key in EMBED_API_KEY), or off")
+    p.add_argument("--language", metavar="LANGUAGE",
+                   help="only requests in this language are done, for learning it (spanish, french...), or off")
     p = sub.add_parser("spec", help="build a box spec (lines or JSON) in front of a player")
     p.add_argument("file", help="a spec file, or - to read it from stdin")
     where(p)
@@ -1447,6 +1456,10 @@ def main() -> None:
             print("Installed the live-connection client into app/.deps.")
         if args.rag:
             cmd_rag(args.rag)
+        if args.language:
+            only = "" if args.language.lower() == "off" else args.language.lower()
+            set_env("CRAFT_LANGUAGE", only)
+            print(f"Only requests in {only.capitalize()} are done now." if only else "Requests in any language are done.")
         return
     load_env()
     if args.action == "web":
@@ -1496,8 +1509,10 @@ def main() -> None:
                 with connect() as rcon:
                     rcon.command("tellraw " + player + " " + json.dumps({"text": line, "color": "gray"}))
 
+            only = os.environ.get("CRAFT_LANGUAGE", "").lower()
             web.serve(token, lambda text, player, spoken: web.handle(
-                text, player, fast.match, run_fast, claude, replies, online=online, spoken=spoken, tell=tell),
+                text, player, fast.match, run_fast, claude, replies, online=online, spoken=spoken, tell=tell,
+                only=only),
                 replies, args.port, certs=certs)
         finally:
             if whisper:

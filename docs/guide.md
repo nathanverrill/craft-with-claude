@@ -66,6 +66,7 @@ The Claude app needs the internet, but the phone page doesn't. Say "start the ph
 - The first time, the phone warns that the connection isn't private: continue. If the button can't reach the microphone, tap "Set up the microphone" and trust the computer's certificate once, or use the keyboard's microphone.
 - Known phrases ("sheep", "set them on fire", "make it night") happen at once, with no AI involved. Anything else goes to Claude Code on the computer, and the answer appears on the page.
 - Speak in any language. Claude gets your words as you said them and shows "Translating Spanish to English" on the bar. A quick phrase ("que se haga de noche") runs at once and is marked "Translated from Spanish: night".
+- **Learning a language?** Say "Spanish only" (or run `python3 -m bridge setup --language spanish`; any language works, `off` turns it off). Then only requests in Spanish are done. Anything else gets back how to say it in Spanish, and each answer comes in Spanish with the English in brackets and a kind correction if something was off. Say "turn off Spanish mode" to go back.
 - Keep the address and the QR code private: anyone on your Wi-Fi with them can send requests. It can't run raw server commands.
 - Hold-to-talk needs `brew install whisper-cpp` and its multilingual model in `~/models/craft/ggml-small.bin` (`curl -L -o ~/models/craft/ggml-small.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin`). The QR code needs `brew install qrencode`.
 
@@ -272,6 +273,8 @@ Anthropic supports several education programmes. This project isn't part of them
 | [Teach For All](https://www.anthropic.com/news/anthropic-teach-for-all)                     | AI training for educators in 63 countries                               | A class activity: give instructions, see the result, read the agents' own rules |
 | [Claude Corps](https://www.codepath.org/news/introducing-claude-corps)                      | Fellows spend a year helping non-profits use AI                         | An example of fitting Claude Code to a system with guard rails                  |
 | [Gates Foundation partnership](https://www.anthropic.com/news/gates-foundation-partnership) | Grants, credits and support for health, education and economic mobility | Runs on one ordinary computer; players join from devices they already have      |
+
+A language class can use it too: with a language-only mode on, the world only answers in the language being learned (see [Talking from your phone](#talking-from-your-phone-even-offline)). Asking for sheep, rain or a stone tower in Spanish, and seeing it happen, gives a reason to get the words right.
 
 Details and sources: [docs/designers/partners.md](designers/partners.md).
 

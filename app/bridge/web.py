@@ -117,12 +117,13 @@ def ask_claude(text: str, player: str, root: Path, run=subprocess.run) -> str:
 
 
 def handle(text: str, player: str, fast_match, fast_run, claude, replies: Replies,
-           online=lambda name: name, spoken: dict | None = None, tell=lambda player, line: None,
+           online=lambda name: name, spoken: dict | None = None, tell=lambda player, line: None, only: str = "",
            background=lambda f: threading.Thread(target=f, daemon=True).start()) -> dict:
     """Route one request for a player: a known phrase runs now, anything else goes to Claude.
     `online` returns the player's name as the game knows it, or None if they aren't in the game.
     `spoken` is what whisper heard: for another language, its English is tried as a known phrase,
-    and Claude gets the words as said, marked with the language."""
+    and Claude gets the words as said, marked with the language. With `only` set (a language being
+    learned), speech in another language is turned back, and typed requests go to Claude to judge."""
     text, player = clean_text(text), clean_text(player).strip()
     if not PLAYER.fullmatch(player):
         return {"ok": False, "error": "Enter your gamertag first."}
@@ -133,7 +134,11 @@ def handle(text: str, player: str, fast_match, fast_run, claude, replies: Replie
         return {"ok": False, "error": f"{player} isn't in the game right now."}
     player = name
     language = ((spoken or {}).get("language") or "english").capitalize()
+    if only and spoken and language.lower() != only:
+        return {"ok": False, "error": f"{only.capitalize()} only: say it in {only.capitalize()}."}
     phrase = (spoken or {}).get("english", "") if language != "English" else text
+    if only and not spoken:
+        phrase = ""  # typed: Claude judges the language
     if phrase and fast_match(phrase) and not SLASH.match(phrase):  # raw server commands only at the computer
         try:
             done = fast_run(phrase, player)
@@ -148,7 +153,7 @@ def handle(text: str, player: str, fast_match, fast_run, claude, replies: Replie
             rid = replies.add(text, "done", note, player)
             return {"ok": True, "id": rid, "fast": True}
     rid = replies.add(text, "working", "", player)
-    prompt = text if language == "English" else f"[{language}] {text}"
+    prompt = text if language == "English" else f"({language}) {text}"
 
     def go():
         replies.update(rid, "done", claude(prompt, player))
