@@ -109,8 +109,8 @@ def test_each_agent_gets_a_bar_that_says_what_it_does():
     status.agent("scar", "shaping the gorge")
     status.agent("grian", "building the house")
     status.agent("scar", "planting trees")
-    assert names(rcon.sent) == ["scar: shaping the gorge", "grian: building the house",
-                                "scar: planting trees"]
+    assert names(rcon.sent) == ["Scar: shaping the gorge", "Grian: building the house",
+                                "Scar: planting trees"]
     status.agent_done("scar")
     assert "bossbar remove craft:agent_scar" in rcon.sent
     status.finish()
@@ -187,11 +187,12 @@ def test_a_heard_prompt_can_be_renamed_and_dismissed_without_a_word():
 
 
 def test_the_claude_bar_keeps_moving():
-    from bridge.status import VERBS, tick_text
+    from bridge.status import HARNESS, VERBS, tick_text
     shown = [tick_text("thinking", n) for n in range(7)]
-    assert shown[:4] == [VERBS[0] + ".", VERBS[0] + "..", VERBS[0] + "...", VERBS[1] + "."]
+    pre = HARNESS + ": "
+    assert shown[:4] == [pre + VERBS[0] + ".", pre + VERBS[0] + "..", pre + VERBS[0] + "...", pre + VERBS[1] + "."]
     assert len(set(shown)) == 7  # never the same twice in a row of ticks
-    assert tick_text("designing the arch", 4) == "claude: designing the arch.."
+    assert tick_text("designing the arch", 4) == HARNESS + ": designing the arch.."
 
 
 def test_a_bar_with_an_estimate_counts_down():

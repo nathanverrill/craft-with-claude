@@ -27,10 +27,32 @@ import re
 import time
 from pathlib import Path
 
+from . import harness
+
 BAR = "craft:build"
 STATE = Path("out/status.json")
 SHOW_DONE = 4  # seconds the finished state stays up
-PREFIX = "Claude: "  # every request bar starts with who is doing it
+HARNESS = harness.name()  # Claude Code, OpenCode, ... discovered, never assumed
+PREFIX = f"{HARNESS}: "  # every request bar starts with who is doing it
+MAIN = "claude"  # the id of the harness's own bar; its label is the harness name
+AGENT_NAMES = {
+    "grian": "Grian", "pearl": "PearlescentMoon", "scar": "Scar", "synn0": "synn0",
+    "bdubs": "BdoubleO100", "sausage": "Mythical Sausage", "rizzial": "Rizzial",
+    "zaypixel": "Zaypixel", "cortez": "Cortezerino", "keralis": "Keralis",
+    "rage": "RagePlaysGames", "zonex": "zOnex",
+    "wright": "Frank Lloyd Wright", "gehry": "Frank Gehry",
+    "mead": "Syd Mead", "mcquarrie": "Ralph McQuarrie",
+    "raven": "Raven", "trixie": "Trixie Mattel", "monet": "Claude Monet",
+    "banksy": "Banksy", "anatomy": "Anatomy",
+}
+
+
+def agent_label(name: str) -> str:
+    """How an agent is named on its bar: the harness for its own bar, a real
+    name when we know one, else the id."""
+    if name == MAIN:
+        return HARNESS
+    return AGENT_NAMES.get(name, name)
 COORDS = re.compile(r"-?\d+")
 QUIET_RULES = ("send_command_feedback", "log_admin_commands")
 GAP = 3  # blocks between the top of the build and its beacon
@@ -93,11 +115,11 @@ VERBS = ["Gallivanting", "Pondering", "Noodling", "Percolating", "Conjuring", "T
 
 
 def tick_text(doing: str, n: int) -> str:
-    """The claude bar at tick `n`: it keeps moving so nobody thinks it hung.
-    While only thinking, a new verb every few ticks; otherwise what Claude is
-    doing. Either way the dots grow and start over."""
-    words = VERBS[n // 3 % len(VERBS)] if doing == THINKING else f"claude: {doing}"
-    return words + "." * (n % 3 + 1)
+    """The harness bar at tick `n`: it keeps moving so nobody thinks it hung.
+    While only thinking, a new verb every few ticks; otherwise what the harness
+    is doing. Either way the dots grow and start over."""
+    verb = VERBS[n // 3 % len(VERBS)] if doing == THINKING else doing
+    return f"{HARNESS}: {verb}" + "." * (n % 3 + 1)
 
 
 def eta_text(doing: str, eta, now: float) -> tuple[str, int]:
@@ -130,11 +152,11 @@ def run_ticker(rcon, state: Path = STATE, limit: float = 3600) -> None:
             bar = f"craft:agent_{name}"
             if name in etas:
                 text, value = eta_text(doing, etas[name], time.time())
-                text = f"{name}: {text}" + "." * (n % 3 + 1)
-            elif name == "claude":
+                text = f"{agent_label(name)}: {text}" + "." * (n % 3 + 1)
+            elif name == MAIN:
                 text, value = tick_text(doing, n), (n % 8 + 1) * 100 // 8
             else:
-                text, value = f"{name}: {doing}" + "." * (n % 3 + 1), 100
+                text, value = f"{agent_label(name)}: {doing}" + "." * (n % 3 + 1), 100
             rcon.command(f"bossbar set {bar} name {_name(text)}")
             rcon.command(f"bossbar set {bar} value {value}")
             if n % 4 == 0:
@@ -330,7 +352,7 @@ class Status:
         if not AGENT.fullmatch(name):
             raise ValueError("agent names are lowercase letters, digits and _")
         bar = f"craft:agent_{name}"
-        text = f"{name}: {doing}"
+        text = f"{agent_label(name)}: {doing}"
         if name in self.agents:
             self.rcon.command(f"bossbar set {bar} name {_name(text)}")
         else:

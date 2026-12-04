@@ -69,6 +69,7 @@ from .geometry import (
 from .rcon import Rcon, RconError
 from .region import World
 from .status import (
+    HARNESS,
     THINKING,
     Status,
     in_background,
@@ -698,13 +699,14 @@ def cmd_heard() -> None:
     cadence.mark_arrival(arrived)
     from . import fast
     only = os.environ.get("CRAFT_LANGUAGE", "").lower()
+    bar_only = bool(os.environ.get("CRAFT_BAR_ONLY"))
     if only and is_game_request(prompt):  # learning a language: the model judges each game request
         name = only.capitalize()
         print(f"{name}-only mode, for learning {name}. Do a request only if it is in {name}. If it is not, "
               f"do nothing in the game: reply with how to say it in {name}. After doing a {name} request, "
               f"reply in {name} with the English in brackets, and if the {name} had a mistake, give the "
               "right way to say it, kindly.")
-    elif not only and fast.match(prompt):  # a known phrase: do it now, before the model has read it
+    elif not only and not bar_only and fast.match(prompt):  # a known phrase: do it now, before the model has read it
         began = time.time()
         try:
             with connect() as rcon:
@@ -722,7 +724,7 @@ def cmd_heard() -> None:
             print("Already done in the game by the fast path (do not do it again): " + "; ".join(done)
                   + ". Reply in one short sentence that it is done.")
             return
-    if untold := fast.take_untold():  # what the fast path did while the model was not asked
+    if not bar_only and (untold := fast.take_untold()):  # what the fast path did while the model was not asked
         print("Since your last turn, the fast path did these in the game, without you (they are "
               "in `bridge list` and can be undone): " + " | ".join(untold))
     if not is_game_request(prompt):
@@ -866,7 +868,7 @@ def cmd_status(rcon: Rcon, args) -> None:
                 from .status import alert
                 note = " ".join(args.text)
                 alert(rcon, note)
-                rcon.command("tellraw @a " + json.dumps({"text": "! Claude: " + (note or "it failed"),
+                rcon.command("tellraw @a " + json.dumps({"text": f"! {HARNESS}: " + (note or "it failed"),
                                                          "color": "red"}))
                 return
             raise SystemExit("No status is showing. Open one with: status start \"<the request>\"")
@@ -885,7 +887,7 @@ def cmd_status(rcon: Rcon, args) -> None:
             # Agents are still at work (perhaps another session's): only say it.
             note = " ".join(args.text)
             if note:
-                rcon.command("tellraw @a " + json.dumps({"text": "Claude: " + note,
+                rcon.command("tellraw @a " + json.dumps({"text": HARNESS + ": " + note,
                              "color": "red" if args.step == "fail" else "green"}))
             if not any(status.owners.get(a) == status.request for a in status.helpers):
                 if "claude" in status.agents:

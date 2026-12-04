@@ -1,4 +1,10 @@
+import os
+
 import pytest
+
+# Pin the harness name before bridge.status reads it at import, so the
+# expected bar labels are stable wherever the tests run.
+os.environ.setdefault("CRAFT_HARNESS", "Claude")
 
 
 @pytest.fixture(autouse=True)
