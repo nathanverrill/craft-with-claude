@@ -28,19 +28,18 @@ class Rcon:
     def command(self, cmd: str) -> str:
         """Run a command and return its full reply.
 
-        The server splits a reply longer than 4096 bytes into pieces and never
-        says how many. A piece shorter than that is the last; after a full
-        one, wait briefly in case another follows.
+        The server splits long replies into pieces and never says how many: a
+        short piece is the last; after a full one, wait briefly for another.
         """
         self._send(COMMAND, cmd)
         parts = []
         while True:
-            body = self._recv_body()
+            body = self._recv()[1]
             parts.append(body)
             if len(body.encode()) < MAX_PIECE or not self._more_coming():
                 break
         reply = "".join(parts)
-        try:  # a command may also act outside the game (app/actions.json); that never breaks it
+        try:  # app/actions.json; a failing action must never break the command
             from . import actions
             actions.after(cmd, reply)
         except Exception:
@@ -60,11 +59,7 @@ class Rcon:
         payload = struct.pack("<ii", 0, kind) + body.encode() + b"\x00\x00"
         self.sock.sendall(struct.pack("<i", len(payload)) + payload)
 
-    def _recv_body(self) -> str:
-        return self._recv()[1]
-
     def _more_coming(self) -> bool:
-        """True if another piece arrives within the grace period."""
         previous = self.sock.gettimeout()
         self.sock.settimeout(GRACE)
         try:

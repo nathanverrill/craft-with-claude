@@ -1,22 +1,15 @@
 """Show what a request is doing in the world: a beacon and boss bars.
 
-When a request arrives, a boss bar names what was asked ("Put a giant red
-thing on the house") and a beacon on an iron base marks where it will be built.
-While agents work, each gets its own bar saying what it is doing. The beam is
-stained glass: yellow while working, green when done, red on failure. All of
-it is removed afterwards, so the world keeps only the build.
+A boss bar names the request, and each agent at work gets a bar of its own. A
+beacon on an iron base floats a few blocks over the middle of the build, in
+empty cells only, and follows it as it grows; its glass is yellow while
+working, green when done, red on failure. When the request ends, one line in
+chat and a sound say so, and everything else is removed. Beacons and boss bars
+are vanilla, so they show on Bedrock through Geyser.
 
-The beacon floats over the middle of the build, a few blocks above its top,
-so its beam marks where the work is from any side. It only takes cells that
-are empty, so it never overwrites anything, and follows the build as it grows.
-One command shows its own status. For a request with several steps or agents,
-`bridge status start` opens it, later commands join it (their progress moves
-the main bar), and `bridge status done` closes it. The state lives in
-out/status.json. Beacons and boss bars are vanilla and show on Bedrock
-through Geyser. When a request ends, one line in chat and a short sound say so
-(on failure the line says why). Commands are never counted on screen: that
-is noise. Starting a status also turns off command feedback in chat (two
-game rules), so the bars and that one line are all anyone sees.
+`bridge status start` opens a request, later commands join it through
+out/status.json, and `bridge status done` closes it. Commands are never
+counted on screen.
 """
 
 import contextlib
@@ -309,7 +302,6 @@ class Status:
         """Say the request in other words (the heard prompt, then the plan)."""
         self.request = clean(request)
         self.rcon.command(f"bossbar set {BAR} name {_name(self.title())}")
-
 
     def dismiss(self) -> None:
         """Take everything down without a word: nothing was built."""

@@ -1,39 +1,31 @@
 """`bridge web`: a page on the home network for speaking requests from a phone.
 
-The phone can be in airplane mode on the home Wi-Fi: it only talks to this
-computer. Hold the big button, speak, let go: the audio is turned into text on
-this computer (whisper.cpp) and sent. The text box below is for typing instead.
+Hold the button and speak: the audio is turned into text on this computer
+(whisper.cpp). A known phrase runs at once through the fast path, with no
+internet; anything else is one headless Claude Code run (`claude -p`).
 
-The microphone needs HTTPS, so the page uses a certificate made on this
-computer; the phone trusts it once (the steps are in app/PHONE.txt).
-
-- A known phrase ("sheep", "set them on fire", "make it night") runs at once
-  through the fast path: no model, no internet needed for the request.
-- Anything else goes to Claude Code on this computer, one headless run per
-  request (`claude -p`), and its answer comes back to the page.
-
-The page asks for the player's gamertag once and keeps it on the phone; every request
-is done for that player, who must be in the game.
-
-The page needs a pairing code. It is made once, kept in app/.env as WEB_TOKEN,
-and the page's address with the code is written to app/PHONE.txt for the person
-to open (never printed). Without the code nothing is run. The page can only do
-what a spoken request can: fast phrases and requests to Claude, never raw
-server commands. It listens on the home network only, like the game ports.
+The microphone needs HTTPS, so the page uses a certificate authority made on
+this computer, which the phone trusts once. Every request needs the pairing
+code (WEB_TOKEN in app/.env; the address with it is written to app/PHONE.txt,
+never printed) and a gamertag of a player in the game. The page can send fast
+phrases and requests to Claude, never raw server commands.
 """
 
 from __future__ import annotations
 
+import difflib
 import hmac
 import json
 import os
 import re
 import secrets
 import shutil
+import socket
+import ssl
 import subprocess
 import threading
-import ssl
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -104,10 +96,7 @@ def claude_env(player: str) -> dict:
 
 
 def claude_reachable(host: str = "api.anthropic.com", timeout: float = 1.5) -> bool:
-    """Whether Claude can be reached now. With no internet this fails at once (no DNS, or
-    the connection refused), so the page answers straight away instead of queueing a
-    request that would only fail minutes later."""
-    import socket
+    """With no internet this fails at once, so the page answers now instead of queueing."""
     try:
         socket.create_connection((host, 443), timeout=timeout).close()
         return True
@@ -116,12 +105,13 @@ def claude_reachable(host: str = "api.anthropic.com", timeout: float = 1.5) -> b
 
 
 def ask_claude(text: str, player: str, root: Path, run=subprocess.run, reachable=claude_reachable) -> str:
-    """One headless Claude Code run in the project, with its rules and hooks, for this player."""
+    """One headless Claude Code run in the project for this player. The prompt goes in on
+    stdin, so text such as "update" or "--help" is never read as a command or an option."""
     if not reachable():
         return ("Not a quick phrase, and Claude needs the internet, which isn't there. "
                 "Try again (it heard: \"" + text[:120] + "\"), or say it in English.")
     try:
-        out = run(["claude", "-p", text], cwd=root, capture_output=True, text=True, timeout=3600,
+        out = run(["claude", "-p"], input=text, cwd=root, capture_output=True, text=True, timeout=3600,
                   env=claude_env(player))
     except FileNotFoundError:
         return "Claude Code isn't installed on this computer."
@@ -192,7 +182,6 @@ HEBREW_PREFIXES = "הולבשכמ"  # "the", "and", "to", "in"... written joined
 
 
 def plain(text: str) -> str:
-    import unicodedata
     text = "".join(c for c in unicodedata.normalize("NFD", text.lower()) if unicodedata.category(c) != "Mn")
     return text.replace("ς", "σ")
 
@@ -200,7 +189,6 @@ def plain(text: str) -> str:
 def word_quick(text: str, language: str = "") -> str:
     """The quick phrase a rough transcript most likely means, or ''. The given
     language's words are tried first, then every other language's."""
-    import difflib
     words = re.findall(r"\w+", plain(text))
     language = {"spanish": "es", "greek": "el", "hebrew": "he"}.get(language.lower(), language.lower())
     order = [language] if language in WORDS else []
@@ -385,9 +373,8 @@ SETUP = """<!DOCTYPE html>
 
 
 def ensure_certs(ip: str, folder: Path = CERTS, run=subprocess.run) -> tuple[Path, Path, Path]:
-    """A certificate authority made on this computer, which the phone trusts once, and a
-    certificate for this computer's address signed by it (made again if the address changes).
-    Returns (authority, certificate, key)."""
+    """A local certificate authority, which the phone trusts once, and a certificate for this
+    computer's address signed by it, remade when the address changes. Returns (ca, cert, key)."""
     folder.mkdir(parents=True, exist_ok=True)
     ca, ca_key, cert, key = folder / "ca.pem", folder / "ca.key", folder / "cert.pem", folder / "cert.key"
     if not ca.exists():
@@ -468,7 +455,12 @@ def make_handler(token: str, route, replies: Replies, listen=transcribe, ca: Pat
                 return self._send(404, {"ok": False})
             if not token_ok(self._token(), token):
                 return self._send(403, {"ok": False, "error": "Not paired: open the address in app/PHONE.txt."})
-            size = int(self.headers.get("Content-Length") or 0)
+            try:
+                size = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                size = -1
+            if size < 0:
+                return self._send(400, {"ok": False, "error": "Bad request."})
             if size > (MAX_AUDIO if path == "/listen" else 4096):
                 return self._send(413, {"ok": False, "error": "Too long."})
             raw = self.rfile.read(size)
@@ -486,8 +478,10 @@ def make_handler(token: str, route, replies: Replies, listen=transcribe, ca: Pat
             try:
                 body = json.loads(raw or b"{}")
             except ValueError:
+                body = None
+            if not isinstance(body, dict):
                 return self._send(400, {"ok": False, "error": "Bad request."})
-            self._send(200, route(body.get("text", ""), body.get("player", ""), None))
+            self._send(200, route(str(body.get("text", "")), str(body.get("player", "")), None))
     return Handler
 
 
@@ -498,6 +492,8 @@ def pairing(get_token, set_token, ip: str | None, port: int, phone: Path = PHONE
         token = secrets.token_urlsafe(18)
         set_token(token)
     host = ip or "<this computer's address>"
+    phone.touch(mode=0o600)
+    phone.chmod(0o600)  # it holds the pairing code
     phone.write_text(
         "Speak requests from your phone\n\n"
         "1. Put the phone on the same Wi-Fi as this computer (airplane mode is fine with Wi-Fi on).\n"
@@ -506,7 +502,7 @@ def pairing(get_token, set_token, ip: str | None, port: int, phone: Path = PHONE
         "3. For hold-to-talk, trust this computer once: on the page, tap \"Set up the microphone\".\n"
         f"4. After that, https://{host}:{port}/ works on its own. Add it to the home screen.\n\n"
         "Keep the address private: anyone with it on your Wi-Fi can send requests.\n")
-    if ip and shutil.which("qrencode"):  # the same address as a QR code to scan: app/PHONE.png
+    if ip and shutil.which("qrencode"):  # app/PHONE.png
         subprocess.run(["qrencode", "-s", "12", "-m", "2", "-o", str(phone.with_suffix(".png")),
                         f"https://{host}:{port}/?t={token}"], check=False)
     return token

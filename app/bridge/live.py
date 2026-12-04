@@ -34,7 +34,7 @@ def _order(block: str) -> int:
     name = block.split("[")[0].removeprefix("minecraft:")
     if name in FLUIDS:
         return 2
-    if name.endswith("_leaves") or name in ("azalea_leaves", "flowering_azalea_leaves"):
+    if name.endswith("_leaves"):
         return 0  # leaves are solid enough
     if any(k in name for k in ATTACHED):
         return 3

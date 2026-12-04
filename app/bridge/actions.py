@@ -33,17 +33,13 @@ COOLDOWN = 3.0  # seconds: twelve sheep summoned at once say "sheep" once
 REFUSED = re.compile(r"unknown|incorrect|invalid|error|can't|cannot|no entity|not found|expected", re.I)
 
 
-def _osascript(script: str) -> list[str]:
-    return ["osascript", "-e", script]
-
-
 def _dark_mode(on: bool) -> list[str]:
-    return _osascript('tell application "System Events" to tell appearance preferences '
-                      f'to set dark mode to {"true" if on else "false"}')
+    return ["osascript", "-e", 'tell application "System Events" to tell appearance preferences '
+            f'to set dark mode to {"true" if on else "false"}']
 
 
 def _noise(path: Path, seconds: float, rumble: bool) -> Path:
-    """A rain hiss, or a thunder rumble that fades: made once, kept in out/sounds."""
+    """A rain hiss or a fading thunder rumble, written once."""
     if path.exists():
         return path
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -111,9 +107,8 @@ def _ready(action: str, now: float, last: Path) -> bool:
 
 def after(cmd: str, reply: str, rules: list[dict] | None = None, run=None,
           now=time.time, last: Path = LAST) -> list[str]:
-    """Run the actions whose rules match a command the server accepted.
-    Returns the names of the actions started."""
-    live = rules is None  # rules given = a test: run nothing for real, log nothing
+    """Run the actions whose rules match a command the server accepted; return their names."""
+    live = rules is None  # tests pass rules and nothing is logged
     if live:
         if sys.platform != "darwin":
             return []

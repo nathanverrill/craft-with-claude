@@ -498,12 +498,13 @@ def report(since: float, until: float | None = None) -> tuple[str, dict]:
         by_agent[a["type"]].append(a)
     med = lambda xs: statistics.median(xs) if xs else None
     total_in = tok["input"] + tok["cache_write"] + tok["cache_read"]
+    working, busy = working_seconds(turns)
     data = {"since": _when(since), "until": _when(until), "requests": reqs,
             "worlds": snaps, "git": git,
             "totals": {"requests": len(reqs),
                        "active_seconds": sum(s["seconds"] for s in reqs),
-                       "working_hours": round(working_seconds(turns)[0] / 3600, 1),
-                       "claude_busy_hours": round(working_seconds(turns)[1] / 3600, 1),
+                       "working_hours": round(working / 3600, 1),
+                       "claude_busy_hours": round(busy / 3600, 1),
                        "median_request_seconds": med([s["seconds"] for s in reqs]),
                        "median_feedback_seconds": med([s["feedback_seconds"] for s in reqs
                                                        if s["feedback_seconds"] is not None]),
@@ -519,6 +520,8 @@ def report(since: float, until: float | None = None) -> tuple[str, dict]:
                        "denied": sum(s["denied"] for s in reqs)}}
     T = data["totals"]
     lines = [f"# Craft with Claude report, {data['since']} to {data['until']}", "",
+             "Craft with Claude · © 2026 Nathan Verrill · github.com/nathanverrill/craft-with-claude · "
+             "MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.", "",
              "## Totals", "",
              (f"- {T['working_hours']} working hours (time with a prompt or an agent running, pauses "
               f"of up to {PAUSE // 60} minutes counted); Claude busy for {T['claude_busy_hours']} of them"),

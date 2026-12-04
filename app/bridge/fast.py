@@ -1,8 +1,5 @@
-"""The fast path: a short list of spoken phrases that the prompt hook runs at
-once, before the model has read the prompt. Everything else goes to the model
-as before. Each phrase is plain pattern matching (no AI, nothing leaves the
-computer); a match is one or a few server commands, so it lands in well under
-a second. The model is then told it is done and only confirms it.
+"""The fast path: spoken phrases the prompt hook runs by pattern matching, before
+the model reads the prompt. The model is then told it is done.
 
 "Those" and "there" mean the spot under the player's crosshair. "Them" means
 the mobs the fast path last made or touched, else the mobs around that spot.
@@ -33,7 +30,6 @@ Phrases (after lower-casing and dropping punctuation and "please"):
 
 import json
 import math
-import os
 import random
 import re
 import subprocess
@@ -128,7 +124,7 @@ class Ctx:
             x, y, z = self.spot
             return f"@e[type={kind},x={x},y={y},z={z},distance=..24]", f"the {kind}"
         m = self.memory
-        if m and time.time() - m.get("t", 0) < 1800:
+        if self.recent():
             x, y, z = m["spot"]
             return f"@e[type={m['mob']},x={x},y={y},z={z},distance=..24]", f"the {m['mob']}"
         x, y, z = self.spot
@@ -149,8 +145,7 @@ def bunch(ctx: Ctx, kind: str, n: int = BUNCH):
 def convert(ctx: Ctx, a: str, b: str):
     ctx.cmd(f"execute at {ctx.player} as @e[type={a},distance=..96] at @s run summon {b} ~ ~ ~")
     ctx.cmd(f"execute at {ctx.player} as @e[type={a},distance=..96] run tp @s ~ -200 ~")
-    ctx.memory = {"mob": b, "spot": list(ctx.spot), "t": time.time()}
-    MEMORY.write_text(json.dumps(ctx.memory))
+    ctx.remember(b)
     ctx.done.append(f"turned the {a} within 96 blocks into {b}")
 
 
@@ -260,7 +255,7 @@ def slash(rcon, player: str, text: str) -> list[str]:
 
 def detached(ctx: Ctx, args: list[str], what: str):
     """Longer actions run in the background so the hook returns at once."""
-    subprocess.Popen([sys.executable, "-m", "bridge", *args], cwd=os.getcwd(),
+    subprocess.Popen([sys.executable, "-m", "bridge", *args],
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
     ctx.done.append(what)
 
@@ -272,9 +267,7 @@ def another(ctx: Ctx):
     detached(ctx, ["put", str(saved[-1]), "--look"], f"putting another {saved[-1].stem} where the player looks")
 
 
-# Chains: steps run one after another, each followed by a chime that rises,
-# with a pause before each, so the player sees and hears every step land.
-# They run in the background, so the hook still answers at once.
+# Chains run in the background: a pause before each step and a rising chime after it.
 CHIME = "minecraft:block.note_block.bell"
 PITCHES = [1.0, 1.19, 1.41, 1.68, 2.0]  # a rising scale, one note a step
 POP = "minecraft:entity.chicken.egg"
@@ -307,7 +300,7 @@ def blow_up(ctx: Ctx, word="them"):
 CHAINS = {
     "phoebe": [
         (0.0, sheep_one_by_one),
-        (0.8, lambda c: rainbow(c)),
+        (0.8, rainbow),
         (1.8, lambda c: scale(c, "them", "big")),     # twice the size
         (1.8, lambda c: scale(c, "them", "giant")),   # five times
         (1.0, blow_up),
@@ -316,7 +309,7 @@ CHAINS = {
 
 
 def chime(ctx: Ctx, step: int):
-    pitch = PITCHES[min(step, len(PITCHES) - 1)]  # played at the player, so it is heard however far the spot is
+    pitch = PITCHES[min(step, len(PITCHES) - 1)]  # at the player, so it is heard however far the spot is
     ctx.cmd(f"execute at {ctx.player} run playsound {CHIME} master {ctx.player} ~ ~ ~ 1 {pitch}")
 
 
@@ -332,12 +325,10 @@ def run_chain(rcon, player: str, name: str, spot, look_target=None, player_view=
 
 
 def start_chain(ctx: Ctx, name: str):
-    x, y, z = ctx.spot  # found now, so the chain lands where the player looked when they said it
-    subprocess.Popen([sys.executable, "-m", "bridge", "chain", name, str(x), str(y), str(z), ctx.player],
-                     cwd=os.getcwd(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                     start_new_session=True)
-    ctx.done.append(f"started the {name} chain at {x} {y} {z}: sheep one by one, one rainbow, twice the size, "
-                    "five times the size, then they blow up, each step with a chime")
+    x, y, z = ctx.spot  # found now, where the player looked when they said it
+    detached(ctx, ["chain", name, str(x), str(y), str(z), ctx.player],
+             f"started the {name} chain at {x} {y} {z}: sheep one by one, one rainbow, twice the size, "
+             "five times the size, then they blow up, each step with a chime")
 
 
 RULES = [
