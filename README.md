@@ -8,6 +8,8 @@ A POC for using Claude Code to build in Minecraft, live.
 
 I wanted to do builds in Minecraft by voice, while playing on Xbox Minecraft at the same time, and have the ability to make new agents, improve things etc, all by talking to the Claude app on my phone. And it worked :)
 
+And it's multilingual! ([talk from your phone in any language](docs/guide.md#talking-from-your-phone-even-offline))
+
 ## Setting up
 
 You need [Claude Code](https://claude.com/claude-code), [Docker](https://www.docker.com/products/docker-desktop/) running, and Minecraft (Java or Bedrock).

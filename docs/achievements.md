@@ -57,6 +57,27 @@ Limits:
 
 The measurements behind these are in [2026-12-03-local-models.md](changes/2026-12-03-local-models.md). Later results on OpenAI gpt-oss 20B, with their own achievements, are in [2026-12-03-local-models-day.md](changes/2026-12-03-local-models-day.md).
 
+## Talking from a phone, in any language
+
+The phone page lets someone in the game make requests from their phone, on the home Wi-Fi, with no internet on the phone.
+
+| Achieved | Measured by | By doing |
+|---|---|---|
+| Requests from a phone with no internet, for a named player | requests sent from an iPhone and done in the game for that gamertag | a small HTTPS page served by the bridge, asking for the gamertag once |
+| Pairing by scanning a code | `app/PHONE.png`, opened on the computer and scanned | `qrencode` writing the address as a QR code that stays on the computer; Claude never sees the address |
+| Speech to text on the computer | 0.12–0.18 s a request in English (base model), 0.45 s in Spanish (small model) | whisper.cpp's server, started by `bridge web` |
+| Requests in other languages | a typed Spanish request done in the game; a spoken "que se haga de noche" turned into "night" and run at once | Whisper's multilingual model detects the language, and gives an English version that is tried against the instant phrases; anything else goes to Claude as said, marked with its language |
+| The translation is shown | "Translated from Spanish: night" on the page and in game chat; Claude's bar says "Translating Spanish to English" | the instant phrase notes it; a rule in `CLAUDE.md` tells Claude to |
+| Phone requests on the user's own Claude sign-in | a request that failed with "credit balance too low" | stopping an API key in the shell from reaching the page's Claude runs |
+
+Why it matters: anyone can ask for a build in their own language, standing in the game, from a phone with no data plan, and a known phrase still lands in about a second.
+
+- Two passes for another language: 1.2–1.5 s, against well under a second in English.
+- Whisper's translation is rough ("haz que llueva" came out "I ask you"), so it only triggers instant phrases it matches exactly; the rest goes to Claude, which understands Spanish well.
+- Tested with a synthetic Spanish voice; single words came through worst, so full sentences work best.
+- The multilingual model takes about 0.6 GB while the page runs.
+- Hold-to-talk still needs checking on more phones; the phone's keyboard microphone in the text box works on any of them.
+
 ## The project so far
 
 These figures are from the last full report, over 13.5 working hours. Claude was busy for 7.5 of them.

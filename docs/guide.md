@@ -59,14 +59,15 @@ Small things work too: "put a round stone tower on that hill", "make it night", 
 
 ## Talking from your phone, even offline
 
-The Claude app needs the internet, but the phone page doesn't. Say "start the phone page", then open `app/PHONE.txt` on the computer and open the address in it once on your phone (same Wi-Fi).
+The Claude app needs the internet, but the phone page doesn't. Say "start the phone page", then run `open app/PHONE.png` on the computer and scan the QR code with your phone (same Wi-Fi). The address is also in `app/PHONE.txt`.
 
 - The page asks for your gamertag once; everything you say is done for that player, who must be in the game.
-- Hold the big button, speak, and let go. The words are turned into text on the computer (whisper.cpp), so it works with the phone in airplane mode and Wi-Fi on. Or type in the box below it.
-- The first time, the phone warns that the connection isn't private: continue. To use the microphone, tap "Set up the microphone" and trust the computer's certificate once.
+- Hold the big button, speak, and let go. The words are turned into text on the computer (whisper.cpp), so it works with the phone in airplane mode and Wi-Fi on. Or type in the box below it; the keyboard's own microphone works there too.
+- The first time, the phone warns that the connection isn't private: continue. If the button can't reach the microphone, tap "Set up the microphone" and trust the computer's certificate once, or use the keyboard's microphone.
 - Known phrases ("sheep", "set them on fire", "make it night") happen at once, with no AI involved. Anything else goes to Claude Code on the computer, and the answer appears on the page.
-- Keep the address private: anyone on your Wi-Fi with it can send requests. It can't run raw server commands.
-- Hold-to-talk needs `brew install whisper-cpp` and its multilingual model in `~/models/craft/ggml-small.bin` (`curl -L -o ~/models/craft/ggml-small.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin`). Speak in any language: Claude gets the words as said, and quick phrases (sheep, rain, night) run at once, marked "Translated from Spanish".
+- Speak in any language. Claude gets your words as you said them and shows "Translating Spanish to English" on the bar. A quick phrase ("que se haga de noche") runs at once and is marked "Translated from Spanish: night".
+- Keep the address and the QR code private: anyone on your Wi-Fi with them can send requests. It can't run raw server commands.
+- Hold-to-talk needs `brew install whisper-cpp` and its multilingual model in `~/models/craft/ggml-small.bin` (`curl -L -o ~/models/craft/ggml-small.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin`). The QR code needs `brew install qrencode`.
 
 ## Connecting
 
