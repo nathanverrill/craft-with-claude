@@ -66,7 +66,7 @@ The Claude app needs the internet, but the phone page doesn't. Say "start the ph
 - The first time, the phone warns that the connection isn't private: continue. To use the microphone, tap "Set up the microphone" and trust the computer's certificate once.
 - Known phrases ("sheep", "set them on fire", "make it night") happen at once, with no AI involved. Anything else goes to Claude Code on the computer, and the answer appears on the page.
 - Keep the address private: anyone on your Wi-Fi with it can send requests. It can't run raw server commands.
-- Hold-to-talk needs `brew install whisper-cpp` and its small English model in `~/models/craft/ggml-base.en.bin`.
+- Hold-to-talk needs `brew install whisper-cpp` and its multilingual model in `~/models/craft/ggml-small.bin` (`curl -L -o ~/models/craft/ggml-small.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin`). Speak in any language: Claude gets the words as said, and quick phrases (sheep, rain, night) run at once, marked "Translated from Spanish".
 
 ## Connecting
 

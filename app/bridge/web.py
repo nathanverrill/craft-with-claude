@@ -117,10 +117,12 @@ def ask_claude(text: str, player: str, root: Path, run=subprocess.run) -> str:
 
 
 def handle(text: str, player: str, fast_match, fast_run, claude, replies: Replies,
-           online=lambda name: name,
+           online=lambda name: name, spoken: dict | None = None, tell=lambda player, line: None,
            background=lambda f: threading.Thread(target=f, daemon=True).start()) -> dict:
     """Route one request for a player: a known phrase runs now, anything else goes to Claude.
-    `online` returns the player's name as the game knows it, or None if they aren't in the game."""
+    `online` returns the player's name as the game knows it, or None if they aren't in the game.
+    `spoken` is what whisper heard: for another language, its English is tried as a known phrase,
+    and Claude gets the words as said, marked with the language."""
     text, player = clean_text(text), clean_text(player).strip()
     if not PLAYER.fullmatch(player):
         return {"ok": False, "error": "Enter your gamertag first."}
@@ -130,19 +132,26 @@ def handle(text: str, player: str, fast_match, fast_run, claude, replies: Replie
     if not name:
         return {"ok": False, "error": f"{player} isn't in the game right now."}
     player = name
-    if fast_match(text) and not SLASH.match(text):  # raw server commands only at the computer
+    language = ((spoken or {}).get("language") or "english").capitalize()
+    phrase = (spoken or {}).get("english", "") if language != "English" else text
+    if phrase and fast_match(phrase) and not SLASH.match(phrase):  # raw server commands only at the computer
         try:
-            done = fast_run(text, player)
+            done = fast_run(phrase, player)
         except Exception as e:  # no server: say so on the page
             rid = replies.add(text, "failed", f"Couldn't reach the game: {e}"[:300], player)
             return {"ok": False, "id": rid, "error": "Couldn't reach the game."}
         if done:
-            rid = replies.add(text, "done", "; ".join(done), player)
+            note = "; ".join(done)
+            if language != "English":
+                note = f"Translated from {language}: {phrase}. {note}"
+                tell(player, f"Translated from {language}: {phrase}")
+            rid = replies.add(text, "done", note, player)
             return {"ok": True, "id": rid, "fast": True}
     rid = replies.add(text, "working", "", player)
+    prompt = text if language == "English" else f"[{language}] {text}"
 
     def go():
-        replies.update(rid, "done", claude(text, player))
+        replies.update(rid, "done", claude(prompt, player))
     background(go)
     return {"ok": True, "id": rid, "fast": False}
 
@@ -205,24 +214,29 @@ async function sendText(text){text=text.trim();if(!text)return;$('err').textCont
 $('f').addEventListener('submit',e=>{e.preventDefault();sendText($('t').value)});
 // Hold to talk: record while held, send when let go.
 let ctx,stream,src,proc,chunks=[],began=0,rec=false;
-// The microphone stays open between presses. If the phone has taken it away (keyboard dictation,
-// a call, the screen locking), it is opened again.
+// Phones only start audio inside the touch itself, so the audio is created and resumed before
+// anything is awaited. The microphone stays open between presses; if the phone has taken it
+// away (keyboard dictation, a call, the screen locking), it is opened again.
 async function openMic(){
- if(stream)stream.getTracks().forEach(t=>t.stop());if(ctx)ctx.close().catch(()=>{});
- ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+ if(stream)stream.getTracks().forEach(t=>t.stop());if(src)src.disconnect();
  stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
- src=ctx.createMediaStreamSource(stream);proc=ctx.createScriptProcessor(4096,1,1);
- proc.onaudioprocess=ev=>{if(rec)chunks.push(new Float32Array(ev.inputBuffer.getChannelData(0)))};
- src.connect(proc);proc.connect(ctx.destination)}
-const live=()=>ctx&&ctx.state==='running'&&stream&&stream.getAudioTracks().some(t=>t.readyState==='live'&&!t.muted);
+ src=ctx.createMediaStreamSource(stream);
+ if(!proc){proc=ctx.createScriptProcessor(4096,1,1);
+  proc.onaudioprocess=ev=>{if(rec)chunks.push(new Float32Array(ev.inputBuffer.getChannelData(0)))};
+  proc.connect(ctx.destination)}
+ src.connect(proc)}
+const live=()=>stream&&stream.getAudioTracks().some(t=>t.readyState==='live'&&!t.muted);
 async function down(e){if(!micOK||rec)return;e.preventDefault();rec=true;began=Date.now();chunks=[];
  try{e.target.setPointerCapture(e.pointerId)}catch(x){}
+ if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
+ const resumed=ctx.resume();
  $('talk').classList.add('on');$('talk').textContent='Listening…';$('heard').textContent='';$('err').textContent='';
- try{if(ctx&&ctx.state!=='running')await ctx.resume().catch(()=>{});if(!live())await openMic()}
+ try{if(!live())await openMic();await resumed}
  catch(err){rec=false;reset();$('err').textContent='The microphone is blocked: allow it for this page.'}}
 async function up(e){if(!rec)return;e.preventDefault();rec=false;
  if(Date.now()-began<400){reset();$('err').textContent='Hold the button down while you talk.';return}
- if(!chunks.length){reset();stream=null;$('err').textContent='No sound reached the page. Try again.';return}
+ if(!chunks.length){reset();const tr=stream&&stream.getAudioTracks()[0];
+  $('err').textContent='No sound reached the page (audio '+(ctx?ctx.state:'none')+', microphone '+(tr?tr.readyState+(tr.muted?' muted':''):'none')+'). Try again.';stream&&stream.getTracks().forEach(t=>t.stop());stream=null;return}
  $('talk').textContent='Sending…';$('talk').disabled=true;
  try{const j=await post('/listen',wav(chunks,ctx.sampleRate),'audio/wav');
   $('heard').textContent=j.heard?'“'+j.heard+'”':'';if(!j.ok)$('err').textContent=j.error||'Not sent.'}
@@ -285,15 +299,26 @@ def ensure_certs(ip: str, folder: Path = CERTS, run=subprocess.run) -> tuple[Pat
     return ca, cert, key
 
 
-def transcribe(wav: bytes, url: str = WHISPER) -> str:
-    """Speech to text with whisper.cpp's server on this computer."""
+def whisper(wav: bytes, url: str = WHISPER, translate: bool = False) -> dict:
+    """One request to whisper.cpp's server on this computer: the text and the language heard."""
     b = secrets.token_hex(8)
+    field = lambda name, value: f'\r\n--{b}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}'
     body = (f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="a.wav"\r\n'
             f"Content-Type: audio/wav\r\n\r\n").encode() + wav + (
-            f'\r\n--{b}\r\nContent-Disposition: form-data; name="response_format"\r\n\r\njson\r\n--{b}--\r\n').encode()
+            field("response_format", "verbose_json") + field("language", "auto")
+            + field("translate", "true" if translate else "false") + f"\r\n--{b}--\r\n").encode()
     req = urllib.request.Request(url, data=body, headers={"Content-Type": f"multipart/form-data; boundary={b}"})
     with urllib.request.urlopen(req, timeout=60) as r:
-        return clean_text(json.load(r).get("text", ""))
+        return json.load(r)
+
+
+def transcribe(wav: bytes, url: str = WHISPER) -> dict:
+    """What was said, in its own language, and for another language also whisper's English."""
+    said = whisper(wav, url)
+    heard = {"text": clean_text(said.get("text", "")), "language": said.get("language") or "english"}
+    if heard["text"] and heard["language"] != "english":
+        heard["english"] = clean_text(whisper(wav, url, translate=True).get("text", ""))
+    return heard
 
 
 def make_handler(token: str, route, replies: Replies, listen=transcribe, ca: Path | None = None):
@@ -344,14 +369,15 @@ def make_handler(token: str, route, replies: Replies, listen=transcribe, ca: Pat
                     return self._send(200, {"ok": False, "error": "Didn't catch that. Hold the button down while you talk."})
                 except OSError:
                     return self._send(200, {"ok": False, "error": "Speech-to-text isn't running on the computer."})
-                if not heard:
+                if not heard["text"]:
                     return self._send(200, {"ok": False, "error": "Didn't catch that. Try again."})
-                return self._send(200, {**route(heard, self.headers.get("X-Player", "")), "heard": heard})
+                return self._send(200, {**route(heard["text"], self.headers.get("X-Player", ""), heard),
+                                        "heard": heard["text"]})
             try:
                 body = json.loads(raw or b"{}")
             except ValueError:
                 return self._send(400, {"ok": False, "error": "Bad request."})
-            self._send(200, route(body.get("text", ""), body.get("player", "")))
+            self._send(200, route(body.get("text", ""), body.get("player", ""), None))
     return Handler
 
 
