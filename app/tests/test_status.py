@@ -154,8 +154,11 @@ def test_failure_says_why_in_chat():
     status = status_for(rcon, "Build a hut")
     status.finish(failed=True, note="Unknown block type 'stoone'")
     chat = [json.loads(c[len("tellraw @a "):]) for c in rcon.sent if c.startswith("tellraw")]
-    assert chat == [{"text": "Claude: Build a hut - failed: Unknown block type 'stoone'",
+    assert chat == [{"text": "! Claude: Build a hut - failed: Unknown block type 'stoone'",
                      "color": "red"}]
+    tags = [c for c in rcon.sent if "summon armor_stand" in c]
+    assert any('"text": "!"' in c for c in tags)  # a red "!" floating over the beacon
+    assert any("stoone" in c for c in tags)  # with the reason under it
 
 
 def test_standing_beacons_are_known_so_an_undo_never_keeps_one(tmp_path):
@@ -261,3 +264,18 @@ def test_owners_survive_save_and_attach(tmp_path):
     status.save(path)
     again = Status.attach(FakeRcon(), path)
     assert again.owners["pearl_bob"] == "Bob statue"
+
+
+def test_a_turn_that_changed_nothing_counts_as_failed(tmp_path, monkeypatch):
+    from bridge import __main__ as main, stats
+    log = tmp_path / "events.jsonl"
+    monkeypatch.setattr(stats, "EVENTS", log)
+    log.write_text("\n".join(json.dumps(e) for e in [
+        {"ts": "2026-12-03T10:00:01Z", "kind": "cmd", "command": "tps"},
+        {"ts": "2026-12-03T10:00:02Z", "kind": "cmd", "command": "data get entity steve Pos"},
+    ]) + "\n")
+    t0 = 1796292000.0  # 2026-12-03T10:00:00Z
+    assert not main.changed_in_game_since(t0)
+    with log.open("a") as fh:
+        fh.write(json.dumps({"ts": "2026-12-03T10:00:05Z", "kind": "cmd", "command": "give steve apple"}) + "\n")
+    assert main.changed_in_game_since(t0)

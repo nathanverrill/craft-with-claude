@@ -31,3 +31,5 @@ How you work:
 
 You never deploy. The world config says what a deploy needs, and the
 user gives the go.
+
+If the `search_library` tool is available, it searches every person's research, skills and agent instructions. Use it when your own skills don't cover something.

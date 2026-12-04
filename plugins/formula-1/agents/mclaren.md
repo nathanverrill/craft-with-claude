@@ -38,3 +38,5 @@ How you work:
    available, direct its colours and position. Judge the look, and
    leave the rules of the place the work is made for to whoever holds
    them.
+
+If the `search_library` tool is available, it searches every person's research, skills and agent instructions. Use it when your own skills don't cover something.
