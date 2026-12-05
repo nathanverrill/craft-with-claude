@@ -18,13 +18,21 @@ PORT="${LOCAL_MODELS_PORT:-8080}"
 mkdir -p "$DIR"
 command -v llama-server >/dev/null || { echo "llama.cpp is not installed: brew install llama.cpp" >&2; exit 1; }
 
-get() {  # file name, URL: download once, full precision so the vectors match the cloud's
+get() {  # file name, URL, sha256: download once, full precision so the vectors match the cloud's
   [ -f "$DIR/$1" ] && return
   echo "Downloading $1..." >&2
-  curl -fL --progress-bar -o "$DIR/$1.part" "$2" && mv "$DIR/$1.part" "$DIR/$1"
+  curl -fL --progress-bar -o "$DIR/$1.part" "$2" || exit 1
+  if ! echo "$3  $DIR/$1.part" | shasum -a 256 -c --status; then
+    rm -f "$DIR/$1.part"
+    echo "$1 does not match its checksum: not used." >&2
+    exit 1
+  fi
+  mv "$DIR/$1.part" "$DIR/$1"
 }
-get Nemotron-3-Embed-1B-BF16.gguf https://huggingface.co/michaelkrauty/Nemotron-3-Embed-1B-GGUF/resolve/main/Nemotron-3-Embed-1B-BF16.gguf
-get e5-base-v2-f16.gguf https://huggingface.co/mradermacher/e5-base-v2-GGUF/resolve/main/e5-base-v2.f16.gguf
+get Nemotron-3-Embed-1B-BF16.gguf https://huggingface.co/michaelkrauty/Nemotron-3-Embed-1B-GGUF/resolve/main/Nemotron-3-Embed-1B-BF16.gguf \
+  f1a708974d187ddf8b32461c349a2a3145074c731fea701cb57ef4d1a8c67486
+get e5-base-v2-f16.gguf https://huggingface.co/mradermacher/e5-base-v2-GGUF/resolve/main/e5-base-v2.f16.gguf \
+  c4ade5881dd65bcf5330a472b61339bb0d549905cc62a430d5ebec7042047167
 
 PRESET="$DIR/local-models.ini"
 cat >"$PRESET" <<EOF
