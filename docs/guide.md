@@ -102,6 +102,8 @@ Tested on 4 December 2026: all 7 checks passed, and 10 of 13 Spanish requests sp
 
 Minecraft's commands can stand for actions in the real world. Every command the bridge sends over RCON is checked against `app/actions.json`: a rule names a command pattern and an action, and when the server accepts a matching command, the action runs on the computer.
 
+This is off by default, so a fresh copy never changes anyone's Mac. To turn it on: `cp app/actions.example.json app/actions.json`. Delete `app/actions.json` to turn it off again.
+
 | Command in the game | On the Mac |
 | --- | --- |
 | `time set night` | dark mode on |
