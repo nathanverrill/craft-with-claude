@@ -1,6 +1,7 @@
 """Game commands that also do something outside the game.
 
-Every server command the bridge sends is checked against app/actions.json, a
+Off by default: copy app/actions.example.json to app/actions.json (gitignored)
+to turn it on. Every server command the bridge sends is then checked against it, a
 list of rules: a pattern for the command and the name of an action. When a
 command matches and the server did not refuse it, the action runs in the
 background. The rules can only name actions defined here, never run a command

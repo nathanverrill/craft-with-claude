@@ -97,7 +97,7 @@ Ports, all on this computer only unless noted: 25575 RCON, 1789 the live connect
 About 6,700 lines of Python and shell in `app/bridge/`, `app/generators/` and `app/scripts/`. The bridge uses only the standard library; the live-connection client is optional.
 
 - `app/docker-compose.yml`: the server, with the Geyser, Floodgate and mcpq plugins pinned. Each world version is a folder in `app/server/` (gitignored), chosen by `LEVEL`.
-- `app/actions.json`: game commands that also act on the Mac (night turns on dark mode); the actions themselves are in `app/bridge/actions.py`. Delete the file to turn it off.
+- `app/actions.example.json`: the rules for game commands that also act on the Mac, off by default (copy it to `app/actions.json`, which is gitignored, to turn them on) (night turns on dark mode); the actions themselves are in `app/bridge/actions.py`. Delete the file to turn it off.
 - `app/library/`: the optional library search (a container, started only with `setup --rag`).
 - `app/LOCAL.md`: the short instructions a local-model session reads instead of `CLAUDE.md`.
 - `app/patches/`: settings applied when the server starts: `geyser.json` (what Bedrock needs when running in Docker), `bstats.json` (turns off server usage statistics) and `mcpq.json` (lets the bridge reach the live connection from outside the container).

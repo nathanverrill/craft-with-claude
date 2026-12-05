@@ -70,7 +70,7 @@ If the upload fails with "530 Authentication failed", the Apex login in `app/dep
 | Phone page: requests look stuck | Not a quick phrase, and no internet for Claude | The page answers at once since the fix; say it as a quick phrase or in English |
 | Phone page: a language is misheard | whisper guessing the language | Start it with `CRAFT_SPEECH_LANGUAGE=es` (or `el`, `he`) |
 | Phone page: microphone won't open | Certificate not trusted on the phone | Tap "Set up the microphone" and trust the certificate once |
-| Night doesn't turn the Mac dark | macOS permission, or no rules file | Allow the terminal to control System Events; check `app/actions.json` exists |
+| Night doesn't turn the Mac dark | macOS permission, or no rules file | Allow the terminal to control System Events; `cp app/actions.example.json app/actions.json` (off by default) |
 | A build left blocks behind | A sketch or an interrupted builder | `python3 -m bridge list`, then undo by number |
 
 ## Logs and reports
@@ -97,7 +97,7 @@ Edit these lines without displaying the file.
 
 | Feature | Off |
 | --- | --- |
-| Game commands acting outside the game | Delete `app/actions.json` |
+| Game commands acting outside the game | Off by default; delete `app/actions.json` if it was turned on |
 | Whole-second reply timing | `BRIDGE_CADENCE=0` |
 | Language-only mode | `python3 -m bridge setup --language off` |
 | Phone page | Stop it (above) |

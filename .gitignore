@@ -26,3 +26,6 @@ art/
 
 # The library index (rebuilt from the markdown)
 app/library/data/
+
+# Game commands that act outside the game: off unless copied from app/actions.example.json
+app/actions.json
