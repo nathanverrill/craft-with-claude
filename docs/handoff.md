@@ -35,7 +35,6 @@ Where things stand on 4 December 2026, for a new session starting with no contex
   - a learning loop for misheard words
   - Latin
 - **Accepted risk:** anyone on the home Wi-Fi with the pairing code can use the phone page.
-- **Not checksummed:** model downloads in `local-models.sh` are checked against pinned SHA-256s, except the chat model, which llama.cpp downloads itself.
 - **Old player names:** real gamertags appear in older commits only, not in current files. Rewriting public history was judged not worth it.
 
 ## Secrets

@@ -4,7 +4,7 @@ The markdown (docs/, .claude/agents, .claude/skills, plugins/) is the source of 
 reads it into one SQLite file:
 - full-text search (FTS5);
 - vectors from one embedding model, from an OpenAI-compatible /v1/embeddings endpoint
-  (llama-server here, or OpenRouter). Set by EMBED_BASE_URL, EMBED_MODEL, EMBED_DIMS and
+  (OpenRouter, a local server, anything that speaks it). Set by EMBED_BASE_URL, EMBED_MODEL, EMBED_DIMS and
   EMBED_API_KEY; vectors longer than EMBED_DIMS are cut to it and re-normalised.
 
 `search` ranks by words and by meaning and merges the two (reciprocal rank fusion). With no
@@ -31,10 +31,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LIBRARY_ROOT") or HERE.parent.parent)  # the repo
 DB = Path(os.environ.get("LIBRARY_DB") or HERE / "data" / "library.sqlite")
-BASE_URL = os.environ.get("EMBED_BASE_URL", "http://127.0.0.1:8080/v1").rstrip("/")
+BASE_URL = os.environ.get("EMBED_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/")
 API_KEY = os.environ.get("EMBED_API_KEY", "")
 
-MODEL = os.environ.get("EMBED_MODEL", "nemotron-3-embed-1b")
+MODEL = os.environ.get("EMBED_MODEL", "nvidia/nemotron-3-embed-1b:free")
 DIMS = int(os.environ.get("EMBED_DIMS", "2048"))
 CHARS = 12000  # the most of a passage the model is sent
 KEY = f"{MODEL}:{DIMS}"  # vectors are stored under this, so changing either re-embeds

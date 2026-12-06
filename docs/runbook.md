@@ -35,7 +35,6 @@ How to run, check and fix Craft with Claude on one computer. Commands run from t
 | 8765 | phone page (HTTPS) | home network, pairing code needed |
 | 8178 | whisper.cpp | this computer only |
 | 8766 | library search | this computer only |
-| 8080 | local model server, when used | this computer only |
 
 Never forward RCON or the live connection on the router.
 
