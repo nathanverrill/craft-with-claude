@@ -1,5 +1,7 @@
 # Claude Code on a local model: first runs
 
+> Removed in v2: the local-model session tooling this note describes (`claude-local.sh`, `LOCAL.md`, `model_tests.py`, `local-models.sh` and the rest) is no longer in the project. This is a record of what was measured.
+
 Craft with Claude · © 2026 Nathan Verrill · github.com/nathanverrill/craft-with-claude · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
 Branch `llama`. Claude Code can run on a model served by Ollama on this computer, so a request never leaves it. Claude Code is still the harness: the same tools, hooks, bridge, fast path, saved builds and logs. Only the model changes. Anthropic does not support this ("doesn't support routing Claude Code to non-Claude models through any gateway"), so anything that breaks is ours to fix.

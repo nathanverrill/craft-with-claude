@@ -1,5 +1,7 @@
 # Claude Code on local models: 3 December 2026
 
+> Removed in v2: the local-model session tooling this note describes (`claude-local.sh`, `LOCAL.md`, `model_tests.py`, `local-models.sh` and the rest) is no longer in the project. This is a record of what was measured.
+
 Craft with Claude · © 2026 Nathan Verrill · github.com/nathanverrill/craft-with-claude · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
 Branch `llama`. Everything here was measured on one Apple M1 Pro with 32 GB, with no tuning, while it also ran Chrome (4 windows, 23 tabs), about 25 Docker containers, the Minecraft server (5.5 GB) and Claude Code itself.

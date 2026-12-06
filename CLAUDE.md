@@ -26,7 +26,7 @@ To stop: `docker compose --project-directory app down`. Starting the server acce
 
 Passwords, logins and network addresses must not enter the conversation, because the conversation leaves this computer.
 
-- Never read, print, search or copy `app/.env`, `app/deploy.env`, `app/JOIN.txt` or anything under `app/server/` (the server's own files hold the password, the address and sign-in tokens). The settings deny reading them; do not work around that with shell commands such as `cat`, `grep`, `head` or `sed`.
+- Never read, print, search or copy `app/.env`, `app/deploy.env`, `app/library/library.env` (an API key), `app/JOIN.txt` or anything under `app/server/` (the server's own files hold the password, the address and sign-in tokens). The settings deny reading them; do not work around that with shell commands such as `cat`, `grep`, `head` or `sed`.
 - Never run a command that prints those values: `docker compose config`, `docker inspect`, `env`, `printenv`, `ipconfig`, `ifconfig`.
 - The bridge and the scripts read these files themselves and print none of it. To change a setting, edit one line by name without displaying the file.
 - If a value does appear in output, say so plainly to the user. Do not repeat it.

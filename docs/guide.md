@@ -280,7 +280,7 @@ It's a game first. But a lot rubs off:
 - **Writing clear instructions.** Vague requests give vague builds.
 - **Architecture, art and design history.** Compare an agent's brief with the real thing.
 - **Geometry and measurement.** One block is one metre.
-- **Programming.** The bridge is plain standard-library Python with 256 tests. Add a shape to `app/bridge/builds.py` and test it without a server.
+- **Programming.** The bridge is plain standard-library Python with 257 tests. Add a shape to `app/bridge/builds.py` and test it without a server.
 - **A way into computing.** From a sentence said out loud to reading an agent, editing a skill, and opening a pull request.
 - **Working together.** Several people, on any device, can build one site.
 
@@ -325,6 +325,12 @@ Before using it with students, check your school's AI and account policies: play
 
 You never need to open `app/`.
 
+## The library
+
+Every agent's research, skills and instructions are searchable by words and by meaning. It is its own container (`app/library/`), started with the server, and Claude Code and every agent reach it as the MCP server `craft-library` (listed in `.mcp.json`) with two tools: `search_library` and `library_people`. The markdown stays the source of truth; the library re-indexes it when it changes.
+
+The meaning half needs an embedding model from any OpenAI-compatible endpoint. Which one is set only in `app/library/library.env` (`EMBED_BASE_URL`, `EMBED_MODEL`, `EMBED_DIMS`, `EMBED_API_KEY`), made from `library.env.example` the first time you say "let's rock". The default is OpenRouter, so it needs your key there. Until it works, the library searches by words alone and catches up later. After editing the file: `docker compose --project-directory app up -d library`.
+
 ## Security
 
 - **Passwords and addresses stay on your computer.** Claude never sees them. How to join is in `app/JOIN.txt`, for you to open. Claude Code can't read the settings or server files.
@@ -335,7 +341,7 @@ You never need to open `app/`.
 - **The bridge uses only Python's standard library**, plus an optional client for the live connection.
 - **The live connection only opens on your computer.** It's 25× faster than RCON but has no password, so it's bound to `127.0.0.1`. It never goes to Apex.
 - **The bridge checks what it sends**: whole-number positions, real block ids, plain names. `bridge cmd` is the exception: it runs any command as operator.
-- **A few commands skip the permission prompt:** `python3 -m bridge`, `python3 -m builds`, the backup script, and reading the server's status and logs. Edit `.claude/settings.json` to be asked each time. Deploys always ask.
+- **A few commands skip the permission prompt:** `python3 -m bridge`, `python3 -m builds`, the backup script, the library's search tool, and reading the server's status and logs. Edit `.claude/settings.json` to be asked each time. Deploys always ask.
 - **The status hooks stay local**, showing your prompt only in your own server.
 - **Deploys are encrypted** (SFTP or FTPS only) and **never automatic**.
 - **Downloads are pinned** to exact versions in `app/docker-compose.yml`.

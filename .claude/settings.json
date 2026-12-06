@@ -14,6 +14,7 @@
     "deny": [
       "Read(./app/.env)",
       "Read(./app/deploy.env)",
+      "Read(./app/library/library.env)",
       "Read(./app/JOIN.txt)",
       "Read(./app/PHONE.txt)",
       "Read(./app/PHONE.png)",

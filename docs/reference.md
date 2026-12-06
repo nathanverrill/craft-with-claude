@@ -83,19 +83,20 @@ Set in `app/.env` (by `setup` or by hand) or in the shell before a command.
 | `WHISPER_MODEL` | whisper.cpp's model file | `~/models/craft/ggml-small.bin` |
 | `WEB_TOKEN` | the phone page's pairing code; empty it to pair phones again | made once |
 
-Ports, all on this computer only unless noted: 25575 RCON, 1789 the live connection, 8765 the phone page (home network), 8178 whisper.cpp, 8766 the library, 8080 local models. The game itself uses 25565 (Java) and 19132 (Bedrock) on the home network.
+Ports, all on this computer only unless noted: 25575 RCON, 1789 the live connection, 8765 the phone page (home network), 8178 whisper.cpp, 8766 the library. The game itself uses 25565 (Java) and 19132 (Bedrock) on the home network.
 
 
 ## What is in `app/`
 
-About 6,700 lines of Python and shell in `app/bridge/`, `app/generators/` and `app/scripts/`. The bridge uses only the standard library; the live-connection client is optional.
+About 6,000 lines of Python and shell in `app/bridge/`, `app/generators/` and `app/scripts/`. The bridge uses only the standard library; the live-connection client is optional.
 
 - `app/docker-compose.yml`: the server, with the Geyser, Floodgate and mcpq plugins pinned. Each world version is a folder in `app/server/` (gitignored), chosen by `LEVEL`.
 - `app/actions.example.json`: the rules for game commands that also act on the Mac, off by default (copy it to `app/actions.json`, which is gitignored, to turn them on) (night turns on dark mode); the actions themselves are in `app/bridge/actions.py`. Delete the file to turn it off.
 - `app/patches/`: settings applied when the server starts: `geyser.json` (what Bedrock needs when running in Docker), `bstats.json` (turns off server usage statistics) and `mcpq.json` (lets the bridge reach the live connection from outside the container).
 - `app/bridge/`: RCON client, live placement over mcpq (`live.py`), geometry, parametric builds, the terrain survey (it reads the world's region files), the build status beacon and bars, the list of builds with undo, world versions (`worlds.py`), pictures to blocks (`image.py`), logs and reports (`stats.py`), structure export/place, quick phrases (`fast.py`), the phone page (`web.py`), outside actions (`actions.py`), whole-second timing (`cadence.py`) and `bridge play` (`play.py`).
+- `app/library/`: the library, its own container with its own settings: `library.env` (copied from `library.env.example` by `setup`; gitignored) holds `EMBED_BASE_URL`, `EMBED_MODEL`, `EMBED_DIMS` and `EMBED_API_KEY` for any OpenAI-compatible embeddings endpoint, and nothing else reads them. Claude Code reaches it through `.mcp.json` (`craft-library`: `search_library`, `library_people`). Without a working endpoint it searches by words only.
 - `app/tests/`: pure-Python tests, no server needed.
 - `app/generators/`: `example.py`, a sample generator written as code (builders now write cubes of blocks instead, see `app/bridge/cube.py`).
 - `app/builds/`: your own builds, generators, saved `.nbt` files and each world's build list (gitignored).
-- `app/scripts/`: world backup, Apex deploy, the placement benchmark, the offline proof, and the local-model launcher and tests.
+- `app/scripts/`: world backup, Apex deploy, the placement benchmark, the offline proof.
 - `app/logs/`, `app/art/`, `app/.deps/`: logs and reports, pictures to reproduce, and the optional live-connection client (all gitignored).

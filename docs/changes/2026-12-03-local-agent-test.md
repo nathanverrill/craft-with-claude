@@ -1,5 +1,7 @@
 # Can an agent run on a local model?
 
+> Removed in v2: the local-model session tooling this note describes (`claude-local.sh`, `LOCAL.md`, `model_tests.py`, `local-models.sh` and the rest) is no longer in the project. This is a record of what was measured.
+
 Craft with Claude · © 2026 Nathan Verrill · github.com/nathanverrill/craft-with-claude · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
 The agent hand-off works locally, but the agent didn't do its job. In three tries the main model handed off to the `world-check` agent every time, the agent ran with its own prompt on the local model, and its answer came back. Claude Code counted 2 of 3 as successes, but 0 of 3 checked the build. Most causes are in the setup and can be fixed; a few are the model's own.
