@@ -78,6 +78,7 @@ Set in `app/.env` (by `setup` or by hand) or in the shell before a command.
 | `BRIDGE_GROW` | `0` puts a build in at once instead of layer by layer | on |
 | `BRIDGE_CADENCE` | answers land on this step after the prompt (seconds, or a ladder such as `0.5,1,2`); `0` turns it off | `1` |
 | `BRIDGE_LAN_IP` | overrides this computer's address on the home network (the offline proof sets it) | found by `setup` |
+| `CRAFT_FAST_BLOCK` | `0` lets the model reply after a quick phrase the prompt hook has already done; otherwise the prompt ends there with no model asked | on |
 | `CRAFT_LANGUAGE` | language-only mode, set by `setup --language` | off |
 | `CRAFT_SPEECH_LANGUAGE` | the phone page's speech language (`es`, `el`, `he`...), so whisper stops guessing | guess |
 | `WHISPER_MODEL` | whisper.cpp's model file | `~/models/craft/ggml-small.bin` |
@@ -96,7 +97,7 @@ About 6,000 lines of Python and shell in `app/bridge/`, `app/generators/` and `a
 - `app/bridge/`: RCON client, live placement over mcpq (`live.py`), geometry, parametric builds, the terrain survey (it reads the world's region files), the build status beacon and bars, the list of builds with undo, world versions (`worlds.py`), pictures to blocks (`image.py`), logs and reports (`stats.py`), structure export/place, quick phrases (`fast.py`), the phone page (`web.py`), outside actions (`actions.py`), whole-second timing (`cadence.py`) and `bridge play` (`play.py`).
 - `app/library/`: the library, its own container with its own settings: `library.env` (copied from `library.env.example` by `setup`; gitignored) holds `EMBED_BASE_URL`, `EMBED_MODEL`, `EMBED_DIMS` and `EMBED_API_KEY` for any OpenAI-compatible embeddings endpoint, and nothing else reads them. Claude Code reaches it through `.mcp.json` (`craft-library`: `search_library`, `library_people`). Without a working endpoint it searches by words only.
 - `app/tests/`: pure-Python tests, no server needed.
-- `app/generators/`: `example.py`, a sample generator written as code (builders now write cubes of blocks instead, see `app/bridge/cube.py`).
-- `app/builds/`: your own builds, generators, saved `.nbt` files and each world's build list (gitignored).
+- `app/generators/`: `example.py`, a sample generator written as code, run as `python3 -m generators.example` (builders now write cubes of blocks instead, see `app/bridge/cube.py`).
+- `app/builds/`: made as you build and gitignored: builders' grids (`<name>/<name>.grid.json`), saved `.nbt` files and each world's build list (`.worlds/`).
 - `app/scripts/`: world backup, Apex deploy, the placement benchmark, the offline proof.
 - `app/logs/`, `app/art/`, `app/.deps/`: logs and reports, pictures to reproduce, and the optional live-connection client (all gitignored).

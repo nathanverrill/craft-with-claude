@@ -150,3 +150,12 @@ def test_take_me_to_a_named_build_still_goes_by_name(monkeypatch):
     action, m = fast.match("take me to the castle")
     action(None, m)
     assert ran == [["go", "castle"]]
+
+
+@pytest.mark.parametrize("value, blocks", [(None, True), ("1", True), ("0", False), ("off", False)])
+def test_fast_path_skips_the_model_by_default(monkeypatch, value, blocks):
+    if value is None:
+        monkeypatch.delenv("CRAFT_FAST_BLOCK", raising=False)
+    else:
+        monkeypatch.setenv("CRAFT_FAST_BLOCK", value)
+    assert fast.blocks_model() is blocks

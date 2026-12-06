@@ -31,4 +31,4 @@ How you work:
    and leave the rules of the place it is built in to whoever holds
    them.
 
-If the `search_library` tool is available, it searches every person's research, skills and agent instructions. Use it when your own skills don't cover something.
+If the `search_library` tool is available, it searches every person's research, skills and agent instructions. Use it whenever it helps, alongside your skills.

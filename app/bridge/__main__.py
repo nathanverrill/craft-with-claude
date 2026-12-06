@@ -654,7 +654,7 @@ def cmd_heard() -> None:
             stats.log_event("fast", prompt=prompt[:500], error=str(e)[:200])
         if done:
             stats.log_event("fast", prompt=prompt[:500], done=done, seconds=round(time.time() - began, 2))
-            if os.environ.get("CRAFT_FAST_BLOCK"):  # done: no model needed, so none is asked
+            if fast.blocks_model():  # done: no model needed, so none is asked
                 fast.remember_untold(prompt, done)  # told to the model with its next prompt
                 print(json.dumps({"decision": "block", "reason": "Done in the game: " + "; ".join(done) + "."}))
                 return

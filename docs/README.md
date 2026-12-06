@@ -237,8 +237,9 @@ flowchart LR
    paragraph, the order of work as a numbered list, and what to do when
    the method needs something a world may not allow (mods, entities,
    shaders).
-7. **List it.** Add a row to the builders table in `CLAUDE.md`, the ways
-   voice dictation mishears the name, and the agent's name in
+7. **List it.** The agent's `description` is how it is chosen, so no
+   table needs a row. Add the ways voice dictation mishears the name to
+   `CLAUDE.md`, and the agent's name to
    `docs/guide.md` (the agents table and "Sources and citations"). Start a new Claude Code session: agents are read at
    startup.
 8. **Test it.** Ask for something small in that style and compare it

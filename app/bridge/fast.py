@@ -31,6 +31,7 @@ Phrases (after lower-casing and dropping punctuation and "please"):
 
 import json
 import math
+import os
 import random
 import re
 import subprocess
@@ -200,6 +201,11 @@ def me_size(ctx: Ctx, size: str):
 
 
 UNTOLD = Path("out/fast-untold.json")
+
+
+def blocks_model() -> bool:
+    """A phrase done here ends the prompt without asking the model, unless CRAFT_FAST_BLOCK=0."""
+    return os.environ.get("CRAFT_FAST_BLOCK", "1").strip().lower() not in ("0", "false", "off", "no")
 
 
 def remember_untold(prompt: str, done: list[str]) -> None:
