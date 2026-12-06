@@ -44,16 +44,11 @@ services:
   # (SQLite, two embedding models), served to Claude Code over MCP on this computer only.
   # The markdown stays the source of truth; it is mounted read-only and re-indexed when it changes.
   library:
-    profiles: ["rag"] # only with RAG on: `python3 -m bridge setup --rag local|openrouter`
+    profiles: ["rag"] # only with RAG on: `python3 -m bridge setup --rag on`
     build: ./library
-    environment:
-      # Any OpenAI-compatible embeddings endpoint: llama-server on this computer by default,
-      # or OpenRouter (EMBED_BASE_URL=https://openrouter.ai/api/v1, EMBED_API_KEY, and
-      # EMBED_MODEL_NEMOTRON=nvidia/nemotron-3-embed-1b:free, EMBED_MODEL_E5=intfloat/e5-base-v2).
-      EMBED_BASE_URL: ${EMBED_BASE_URL:-http://host.docker.internal:8080/v1}
-      EMBED_API_KEY: ${EMBED_API_KEY:-}
-      EMBED_MODEL_NEMOTRON: ${EMBED_MODEL_NEMOTRON:-nemotron-3-embed-1b}
-      EMBED_MODEL_E5: ${EMBED_MODEL_E5:-e5-base-v2}
+    env_file: # the embedding models and server: this service's own settings, nothing else reads them
+      - path: ./library/library.env
+        required: false
     ports:
       - "127.0.0.1:${LIBRARY_PORT:-8766}:8765" # MCP, local only (the phone page uses 8765)
     volumes:

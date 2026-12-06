@@ -58,7 +58,7 @@ python3 -m bridge report --days 7 --json              # report from app/logs/: r
 python3 -m bridge saved "stone tower"                 # the `put` command for a saved build a request names
 python3 -m bridge web                                 # the phone page (port 8765) and whisper.cpp (port 8178)
 python3 -m bridge setup --language spanish            # only requests in Spanish are done; `off` to stop
-python3 -m bridge setup --rag local                   # the optional library search (port 8766); openrouter or off
+python3 -m bridge setup --rag on                      # the optional library search (port 8766); or off; models in app/library/library.env
 app/scripts/prove_offline.sh [--keep] [--language=es|el|he]  # the phone page in a no-internet sandbox
 app/scripts/backup.sh                                 # archive the active world to app/backups/
 app/scripts/bench_placement.py                        # time placing one build over RCON and over mcpq
@@ -83,7 +83,6 @@ Set in `app/.env` (by `setup` or by hand) or in the shell before a command.
 | `CRAFT_SPEECH_LANGUAGE` | the phone page's speech language (`es`, `el`, `he`...), so whisper stops guessing | guess |
 | `WHISPER_MODEL` | whisper.cpp's model file | `~/models/craft/ggml-small.bin` |
 | `WEB_TOKEN` | the phone page's pairing code; empty it to pair phones again | made once |
-| `RAG`, `EMBED_API_KEY` | the library search, set by `setup --rag` | off |
 
 Ports, all on this computer only unless noted: 25575 RCON, 1789 the live connection, 8765 the phone page (home network), 8178 whisper.cpp, 8766 the library, 8080 local models. The game itself uses 25565 (Java) and 19132 (Bedrock) on the home network.
 
