@@ -133,3 +133,20 @@ def test_blocked_prompts_are_told_to_the_model_later(tmp_path, monkeypatch):
     assert fast.take_untold() == ['"sheep": summoned 12 sheep',
                                   '"Put the hearth house there.": putting hearth_house (4 files)']
     assert fast.take_untold() == []
+
+
+@pytest.mark.parametrize("prompt,number", [("go to 7", "7"), ("Go to 12.", "12"), ("take me to number 3", "3")])
+def test_go_to_a_number_is_a_numbered_test_build(prompt, number, monkeypatch):
+    ran = []
+    monkeypatch.setattr(fast, "detached", lambda c, args, what: ran.append(args))
+    action, m = fast.match(prompt)
+    action(None, m)
+    assert ran == [["go", f"rate-{number}"]]
+
+
+def test_take_me_to_a_named_build_still_goes_by_name(monkeypatch):
+    ran = []
+    monkeypatch.setattr(fast, "detached", lambda c, args, what: ran.append(args))
+    action, m = fast.match("take me to the castle")
+    action(None, m)
+    assert ran == [["go", "castle"]]

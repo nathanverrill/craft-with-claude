@@ -1279,6 +1279,171 @@ def name_arg(value: str) -> str:
     return value
 
 
+def cmd_builds(args) -> None:
+    for name, fn in BUILDS.items():
+        print(f"{name}{inspect.signature(fn)} - {fn.__doc__}")
+
+
+def cmd_play(args) -> int:
+    from bridge import play
+
+    def alive() -> bool:
+        load_env()
+        try:
+            connect().command("list")
+            return True
+        except Exception:
+            return False
+    return play.play(cmd_setup, alive)
+
+
+def cmd_setup_action(args) -> None:
+    cmd_setup()
+    if args.live:  # downloads the mcpq client from PyPI: only when asked
+        import subprocess
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", ".deps",
+                        "mcpq==2.0.2"], check=True)
+        print("Installed the live-connection client into app/.deps.")
+    if args.rag:
+        cmd_rag(args.rag)
+    if args.language:
+        only = "" if args.language.lower() == "off" else args.language.lower()
+        set_env("CRAFT_LANGUAGE", only)
+        print(f"Only requests in {only.capitalize()} are done now." if only else "Requests in any language are done.")
+
+
+def cmd_web(args) -> None:
+    """The phone page, with whisper.cpp's server beside it for speech to text."""
+    import subprocess
+    from . import fast, web
+    token = web.pairing(lambda: os.environ.get("WEB_TOKEN", ""),
+                        lambda t: set_env("WEB_TOKEN", t), lan_ip(), args.port)
+
+    def online(name: str):
+        """The player as the game knows them (a Bedrock name may be typed without its "."), or None."""
+        try:
+            with connect() as rcon:
+                players = online_players(rcon)
+        except (RconError, OSError):
+            return None
+        for candidate in (name, "." + name):
+            for p in players:
+                if p.lower() == candidate.lower():
+                    return p
+        return None
+
+    def run_fast(text: str, player: str):
+        with connect() as rcon:
+            done = fast.run(rcon, player, text, look_target, player_view)
+        stats.log_event("fast", prompt=text[:500], done=done, via="web", player=player)
+        return done
+
+    def claude(text: str, player: str) -> str:
+        stats.log_event("web", prompt=text[:500], player=player)
+        return web.ask_claude(text, player, APP.parent)
+
+    def tell(player: str, line: str) -> None:
+        with connect() as rcon:
+            rcon.command("tellraw " + player + " " + json.dumps({"text": line, "color": "gray"}))
+
+    model = Path(os.environ.get("WHISPER_MODEL", "~/models/craft/ggml-small.bin")).expanduser()
+    whisper = None
+    if shutil.which("whisper-server") and model.exists():
+        whisper = subprocess.Popen(["whisper-server", "-m", str(model), "--host", "127.0.0.1", "--port", "8178"],
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    else:
+        print("Hold-to-talk needs whisper.cpp (brew install whisper-cpp) and its model at "
+              f"{model}; typing works without it.")
+    ip = lan_ip()
+    certs = web.ensure_certs(ip) if ip else None
+    replies = web.Replies()
+    only = os.environ.get("CRAFT_LANGUAGE", "").lower()
+    try:
+        web.serve(token, lambda text, player, spoken: web.handle(
+            text, player, fast.match, run_fast, claude, replies, online=online, spoken=spoken, tell=tell,
+            only=only),
+            replies, args.port, certs=certs)
+    finally:
+        if whisper:
+            whisper.terminate()
+
+
+def cmd_list(args) -> None:
+    for entry in ledger.entries():
+        print(ledger.describe(entry))
+
+
+def cmd_log(args) -> None:
+    stats.log_event(args.kind, **dict(f.partition("=")[::2] for f in args.fields))
+
+
+def cmd_stats(args) -> None:
+    if args.step == "collect":
+        print(f"{stats.collect()} turns stored in {shown(stats.TURNS)}")
+    else:
+        for snap in stats.snapshot_worlds():
+            print(json.dumps(snap))
+
+
+def cmd_chain(args) -> None:  # the fast path's chains, run in the background
+    from . import fast
+    with connect() as rcon:
+        done = fast.run_chain(rcon, args.player, args.name, args.spot)
+    stats.log_event("fast", chain=args.name, done=done)
+
+
+def cmd_cmd(rcon: Rcon, args) -> None:
+    mark_changed()  # it may be a command that changes blocks
+    command = args.command.removeprefix("/")
+    if "@me" in command:  # the player who is asking
+        command = command.replace("@me", resolve_player(rcon, None))
+    reply = rcon.command(command)
+    stats.log_event("cmd", command=command[:500], reply=reply[:300])
+    print(reply)
+
+
+def cmd_pose(rcon: Rcon, args) -> None:
+    player = resolve_player(rcon, args.player)
+    (x, y, z), yaw, pitch = player_view(rcon, player)
+    print(f"{player} at {x:.1f} {y:.1f} {z:.1f} facing {facing_from_yaw(yaw)[0]}")
+    target = look_target(rcon, (x, y, z), yaw, pitch)
+    if target:
+        print("looking at {} {} {} (--look builds from {} {} {})"
+              .format(*target[0], *target[1]))
+
+
+# Commands that need no server connection, run before the settings are loaded
+# (setup, play) or without a lock on the world (the rest).
+OFFLINE = {"builds": cmd_builds, "setup": cmd_setup_action}
+NO_RCON = {"web": cmd_web, "list": cmd_list, "world": cmd_world, "saved": cmd_saved,
+           "brief": cmd_brief, "log": cmd_log, "stats": cmd_stats, "report": cmd_report,
+           "chain": cmd_chain, "heard": lambda args: cmd_heard()}
+# Commands that talk to the server over one RCON connection.
+WITH_RCON = {"cmd": cmd_cmd, "pose": cmd_pose, "go": cmd_go, "survey": cmd_survey,
+             "status": cmd_status, "spec": cmd_spec, "again": cmd_again, "undo": cmd_undo,
+             "demo": cmd_demo, "export": cmd_export, "place": cmd_place, "mural": cmd_mural,
+             "put": cmd_put, "cube": cmd_cube, "build": cmd_build}
+
+
+def dispatch(args) -> None:
+    action = args.action
+    if action in OFFLINE:
+        return OFFLINE[action](args)
+    if action == "play":
+        sys.exit(cmd_play(args))
+    load_env()
+    if action in NO_RCON:
+        return NO_RCON[action](args)
+    Status.detach = True  # don't hold the command while the result is shown
+    try:
+        if action == "run":
+            return cmd_run(args)
+        with connect() as rcon:
+            WITH_RCON[action](rcon, args)
+    except RconError as e:
+        sys.exit(f"Error: {e}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="bridge", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -1440,173 +1605,7 @@ def main() -> None:
         args.files = [str(Path(f).resolve()) for f in args.files]
     os.chdir(APP)
 
-    if args.action == "builds":
-        for name, fn in BUILDS.items():
-            print(f"{name}{inspect.signature(fn)} - {fn.__doc__}")
-        return
-    if args.action == "play":
-        from bridge import play
-
-        def alive() -> bool:
-            load_env()
-            try:
-                connect().command("list")
-                return True
-            except Exception:
-                return False
-        sys.exit(play.play(cmd_setup, alive))
-    if args.action == "setup":
-        cmd_setup()
-        if args.live:  # downloads the mcpq client from PyPI: only when asked
-            import subprocess
-            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", ".deps",
-                            "mcpq==2.0.2"], check=True)
-            print("Installed the live-connection client into app/.deps.")
-        if args.rag:
-            cmd_rag(args.rag)
-        if args.language:
-            only = "" if args.language.lower() == "off" else args.language.lower()
-            set_env("CRAFT_LANGUAGE", only)
-            print(f"Only requests in {only.capitalize()} are done now." if only else "Requests in any language are done.")
-        return
-    load_env()
-    if args.action == "web":
-        from . import fast, web
-        token = web.pairing(lambda: os.environ.get("WEB_TOKEN", ""),
-                            lambda t: set_env("WEB_TOKEN", t), lan_ip(), args.port)
-
-        def online(name: str):
-            """The player as the game knows them (a Bedrock name may be typed without its "."), or None."""
-            try:
-                with connect() as rcon:
-                    players = online_players(rcon)
-            except (RconError, OSError):
-                return None
-            for candidate in (name, "." + name):
-                for p in players:
-                    if p.lower() == candidate.lower():
-                        return p
-            return None
-
-        def run_fast(text: str, player: str):
-            with connect() as rcon:
-                done = fast.run(rcon, player, text, look_target, player_view)
-            stats.log_event("fast", prompt=text[:500], done=done, via="web", player=player)
-            return done
-
-        def claude(text: str, player: str) -> str:
-            stats.log_event("web", prompt=text[:500], player=player)
-            return web.ask_claude(text, player, APP.parent)
-
-        # Speech to text on this computer: whisper.cpp's server, with its model loaded once.
-        import shutil
-        import subprocess
-        model = Path(os.environ.get("WHISPER_MODEL", "~/models/craft/ggml-small.bin")).expanduser()
-        whisper = None
-        if shutil.which("whisper-server") and model.exists():
-            whisper = subprocess.Popen(["whisper-server", "-m", str(model), "--host", "127.0.0.1", "--port", "8178"],
-                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        else:
-            print("Hold-to-talk needs whisper.cpp (brew install whisper-cpp) and its model at "
-                  f"{model}; typing works without it.")
-        ip = lan_ip()
-        certs = web.ensure_certs(ip) if ip else None
-        replies = web.Replies()
-        try:
-            def tell(player: str, line: str) -> None:
-                with connect() as rcon:
-                    rcon.command("tellraw " + player + " " + json.dumps({"text": line, "color": "gray"}))
-
-            only = os.environ.get("CRAFT_LANGUAGE", "").lower()
-            web.serve(token, lambda text, player, spoken: web.handle(
-                text, player, fast.match, run_fast, claude, replies, online=online, spoken=spoken, tell=tell,
-                only=only),
-                replies, args.port, certs=certs)
-        finally:
-            if whisper:
-                whisper.terminate()
-        return
-    if args.action == "list":
-        for entry in ledger.entries():
-            print(ledger.describe(entry))
-        return
-    if args.action == "world":
-        return cmd_world(args)
-    if args.action == "saved":
-        return cmd_saved(args)
-    if args.action == "brief":
-        return cmd_brief(args)
-    if args.action == "log":
-        return stats.log_event(args.kind, **dict(f.partition("=")[::2] for f in args.fields))
-    if args.action == "stats":
-        if args.step == "collect":
-            print(f"{stats.collect()} turns stored in {shown(stats.TURNS)}")
-        else:
-            for snap in stats.snapshot_worlds():
-                print(json.dumps(snap))
-        return
-    if args.action == "report":
-        return cmd_report(args)
-    if args.action == "chain":  # the fast path's chains, run in the background
-        from . import fast
-        with connect() as rcon:
-            done = fast.run_chain(rcon, args.player, args.name, args.spot)
-        stats.log_event("fast", chain=args.name, done=done)
-        return
-    if args.action == "heard":
-        return cmd_heard()
-    Status.detach = True  # don't hold the command while the result is shown
-    if args.action == "run":
-        try:
-            return cmd_run(args)
-        except RconError as e:
-            sys.exit(f"Error: {e}")
-    try:
-        with connect() as rcon:
-            if args.action == "cmd":
-                mark_changed()  # it may be a command that changes blocks
-                command = args.command.removeprefix("/")
-                if "@me" in command:  # the player who is asking
-                    command = command.replace("@me", resolve_player(rcon, None))
-                reply = rcon.command(command)
-                stats.log_event("cmd", command=command[:500], reply=reply[:300])
-                print(reply)
-            elif args.action == "go":
-                cmd_go(rcon, args)
-            elif args.action == "survey":
-                cmd_survey(rcon, args)
-            elif args.action == "status":
-                cmd_status(rcon, args)
-            elif args.action == "spec":
-                cmd_spec(rcon, args)
-            elif args.action == "again":
-                cmd_again(rcon, args)
-            elif args.action == "undo":
-                cmd_undo(rcon, args)
-            elif args.action == "demo":
-                cmd_demo(rcon, args)
-            elif args.action == "export":
-                cmd_export(rcon, args)
-            elif args.action == "place":
-                cmd_place(rcon, args)
-            elif args.action == "mural":
-                cmd_mural(rcon, args)
-            elif args.action == "put":
-                cmd_put(rcon, args)
-            elif args.action == "cube":
-                cmd_cube(rcon, args)
-            elif args.action == "pose":
-                player = resolve_player(rcon, args.player)
-                (x, y, z), yaw, pitch = player_view(rcon, player)
-                print(f"{player} at {x:.1f} {y:.1f} {z:.1f} facing {facing_from_yaw(yaw)[0]}")
-                target = look_target(rcon, (x, y, z), yaw, pitch)
-                if target:
-                    print("looking at {} {} {} (--look builds from {} {} {})"
-                          .format(*target[0], *target[1]))
-            else:
-                cmd_build(rcon, args)
-    except RconError as e:
-        sys.exit(f"Error: {e}")
+    dispatch(args)
 
 
 if __name__ == "__main__":

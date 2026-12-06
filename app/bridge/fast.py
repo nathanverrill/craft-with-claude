@@ -24,6 +24,7 @@ Phrases (after lower-casing and dropping punctuation and "please"):
     jump higher | night vision
     make me giant|tiny|normal
     take me to (the) <build>
+    go to <number>                          a numbered test build (rate-<number>)
     put another one (over) there
     undo (that)
 """
@@ -361,6 +362,7 @@ RULES = [
     (r"(?:make me |make my player |let me )?(?:go|run|move) (?:a lot |much |way )?faster", lambda c, m: me(c, "speed", 5)),
     (r"(?:make me |let me )?jump higher", lambda c, m: me(c, "jump_boost", 3)),
     (r"(?:give me )?night vision", lambda c, m: me(c, "night_vision", 0)),
+    (r"(?:go|take me) to (?:number |build )?(\d+)", lambda c, m: detached(c, ["go", f"rate-{m[1]}"], f"taking the player to build {m[1]}")),
     (r"take me to (?:the )?([a-z0-9 ]+)", lambda c, m: detached(c, ["go", m[1]], f"taking the player to {m[1]}")),
     (r"put another one (?:over )?there", lambda c, m: another(c)),
     (r"(?:put|place|drop|add|build)(?: down)? (?:a |an |the |another |one more |a copy of )?(.+?) "
