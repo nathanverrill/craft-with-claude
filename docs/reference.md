@@ -58,7 +58,6 @@ python3 -m bridge report --days 7 --json              # report from app/logs/: r
 python3 -m bridge saved "stone tower"                 # the `put` command for a saved build a request names
 python3 -m bridge web                                 # the phone page (port 8765) and whisper.cpp (port 8178)
 python3 -m bridge setup --language spanish            # only requests in Spanish are done; `off` to stop
-python3 -m bridge setup --rag on                      # the optional library search (port 8766); or off; models in app/library/library.env
 app/scripts/prove_offline.sh [--keep] [--language=es|el|he]  # the phone page in a no-internet sandbox
 app/scripts/backup.sh                                 # archive the active world to app/backups/
 app/scripts/bench_placement.py                        # time placing one build over RCON and over mcpq
@@ -93,7 +92,6 @@ About 6,700 lines of Python and shell in `app/bridge/`, `app/generators/` and `a
 
 - `app/docker-compose.yml`: the server, with the Geyser, Floodgate and mcpq plugins pinned. Each world version is a folder in `app/server/` (gitignored), chosen by `LEVEL`.
 - `app/actions.example.json`: the rules for game commands that also act on the Mac, off by default (copy it to `app/actions.json`, which is gitignored, to turn them on) (night turns on dark mode); the actions themselves are in `app/bridge/actions.py`. Delete the file to turn it off.
-- `app/library/`: the optional library search (a container, started only with `setup --rag`).
 - `app/patches/`: settings applied when the server starts: `geyser.json` (what Bedrock needs when running in Docker), `bstats.json` (turns off server usage statistics) and `mcpq.json` (lets the bridge reach the live connection from outside the container).
 - `app/bridge/`: RCON client, live placement over mcpq (`live.py`), geometry, parametric builds, the terrain survey (it reads the world's region files), the build status beacon and bars, the list of builds with undo, world versions (`worlds.py`), pictures to blocks (`image.py`), logs and reports (`stats.py`), structure export/place, quick phrases (`fast.py`), the phone page (`web.py`), outside actions (`actions.py`), whole-second timing (`cadence.py`) and `bridge play` (`play.py`).
 - `app/tests/`: pure-Python tests, no server needed.

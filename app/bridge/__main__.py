@@ -195,40 +195,6 @@ def cmd_setup(path: Path = ENV, example: Path = Path(".env.example"), ip=lan_ip,
     print("How to join is in app/JOIN.txt (open it yourself; it is not shown here).")
 
 
-LIBRARY_MCP = "http://127.0.0.1:8766/mcp"
-
-
-def cmd_rag(mode: str, path: Path = ENV) -> None:
-    """Turn the library on or off: its container (compose profile "rag") and its MCP tool in
-    Claude Code for this project. Which embedding models it uses is its own business:
-    app/library/library.env."""
-    import subprocess
-    compose = ["docker", "compose", "--project-directory", str(APP)]
-    remove = ["claude", "mcp", "remove", "--scope", "local", "craft-library"]
-    if mode == "off":
-        set_env("COMPOSE_PROFILES", "", path)
-        subprocess.run(compose + ["--profile", "rag", "stop", "library"], capture_output=True)
-        subprocess.run(remove, capture_output=True)
-        print("The library is off: stopped, and Claude Code no longer lists it.")
-        return
-    config = APP / "library" / "library.env"
-    if not config.exists():
-        shutil.copy(config.with_suffix(".env.example"), config)
-        print("Made app/library/library.env: edit it to change the embedding models or server.")
-    set_env("COMPOSE_PROFILES", "rag", path)
-    up = subprocess.run(compose + ["--profile", "rag", "up", "-d", "--build", "library"],
-                        capture_output=True, text=True)
-    if up.returncode:
-        raise SystemExit("The library container did not start: " + up.stderr.strip()[-300:])
-    subprocess.run(remove, capture_output=True)
-    added = subprocess.run(["claude", "mcp", "add", "--transport", "http", "--scope", "local",
-                            "craft-library", LIBRARY_MCP], capture_output=True, text=True)
-    print(f"The library is on at {LIBRARY_MCP} and indexes the markdown in the background; "
-          + ("Claude Code lists it for this project (restart Claude Code to see it)."
-             if added.returncode == 0 else "add it to Claude Code with: claude mcp add --transport http "
-             f"--scope local craft-library {LIBRARY_MCP}"))
-
-
 def online_players(rcon: Rcon) -> list[str]:
     """Names from the server's `list` reply: "There are 2 of a max of 20 players online: a, b"."""
     return [p.strip() for p in rcon.command("list").partition(":")[2].split(",") if p.strip()]
@@ -1257,8 +1223,10 @@ def cmd_setup_action(args) -> None:
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", ".deps",
                         "mcpq==2.0.2"], check=True)
         print("Installed the live-connection client into app/.deps.")
-    if args.rag:
-        cmd_rag(args.rag)
+    config = APP / "library" / "library.env"  # the library's own settings, made once
+    if not config.exists():
+        shutil.copy(config.with_suffix(".env.example"), config)
+        print("Made app/library/library.env: edit it to change the embedding models or server.")
     if args.language:
         only = "" if args.language.lower() == "off" else args.language.lower()
         set_env("CRAFT_LANGUAGE", only)
@@ -1479,9 +1447,6 @@ def main() -> None:
     p = sub.add_parser("setup", help="first run: make .env with a generated RCON password")
     p.add_argument("--live", action="store_true",
                    help="also install the live-connection client (mcpq) into app/.deps")
-    p.add_argument("--rag", choices=["on", "off"],
-                   help="the library search for Claude Code and its agents, on or off "
-                        "(its models and server are set in app/library/library.env)")
     p.add_argument("--language", metavar="LANGUAGE",
                    help="only requests in this language are done, for learning it (spanish, french...), or off")
     p = sub.add_parser("spec", help="build a box spec (lines or JSON) in front of a player")

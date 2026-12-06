@@ -20,6 +20,7 @@
       "Read(./app/server/**)"
     ]
   },
+  "enabledMcpjsonServers": ["craft-library"],
   "fastMode": true,
   "hooks": {
     "UserPromptSubmit": [

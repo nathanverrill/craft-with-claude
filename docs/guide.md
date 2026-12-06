@@ -438,7 +438,7 @@ If you're named here and want something corrected or removed, open an issue.
 
 ## Privacy
 
-**Everything runs on your computer.** The only outside connection this project makes is Claude Code talking to Anthropic (and OpenRouter, only if you turn on the optional library search with it).
+**Everything runs on your computer.** The only outside connection this project makes is Claude Code talking to Anthropic (and the embeddings provider you choose for the library in `app/library/library.env`, if it is not on this computer).
 
 - The bridge only connects to the local server (`127.0.0.1`).
 - No telemetry, accounts or cloud storage. bStats is off.
