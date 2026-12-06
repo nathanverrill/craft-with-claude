@@ -1,14 +1,12 @@
 #!/usr/bin/env bash
-# Serve the local models on this computer behind one address, http://127.0.0.1:8080 (llama.cpp's
-# llama-server in router mode, OpenAI- and Anthropic-compatible):
+# Optional, and never started for you: serve the library's embedding model on this computer, for
+# EMBED_BASE_URL=http://host.docker.internal:8080/v1 in app/library/library.env. Skip it if the
+# library points at a hosted provider (OpenRouter, say).
 #
-#   gpt-oss-20b          OpenAI gpt-oss 20B
-#   nemotron-3-embed-1b  NVIDIA Nemotron 3 Embed 1B, full precision: the library's preferred embeddings
-#   e5-base-v2           Microsoft E5 base v2, full precision: the library's second embeddings
+#   nemotron-3-embed-1b  NVIDIA Nemotron 3 Embed 1B, full precision, 2048 dims (EMBED_DIMS)
 #
-# Together they need about 15 GB once loaded. Files are downloaded once, into ~/models/craft
-# (LOCAL_MODELS_DIR to change it); gpt-oss comes through llama.cpp's own Hugging Face cache.
-# Needs llama.cpp (brew install llama.cpp). Local only: it listens on 127.0.0.1.
+# The file is downloaded once, into ~/models/craft (LOCAL_MODELS_DIR to change it), and checked
+# against a pinned SHA-256. Needs llama.cpp (brew install llama.cpp). It listens on 127.0.0.1 only.
 #
 #   app/scripts/local-models.sh          # start it (stays in the foreground; Ctrl-C stops it)
 set -euo pipefail
@@ -31,38 +29,7 @@ get() {  # file name, URL, sha256: download once, full precision so the vectors 
 }
 get Nemotron-3-Embed-1B-BF16.gguf https://huggingface.co/michaelkrauty/Nemotron-3-Embed-1B-GGUF/resolve/main/Nemotron-3-Embed-1B-BF16.gguf \
   f1a708974d187ddf8b32461c349a2a3145074c731fea701cb57ef4d1a8c67486
-get e5-base-v2-f16.gguf https://huggingface.co/mradermacher/e5-base-v2-GGUF/resolve/main/e5-base-v2.f16.gguf \
-  c4ade5881dd65bcf5330a472b61339bb0d549905cc62a430d5ebec7042047167
 
-PRESET="$DIR/local-models.ini"
-cat >"$PRESET" <<EOF
-[gpt-oss-20b]
-hf-repo = ggml-org/gpt-oss-20b-GGUF
-ctx-size = 32768
-parallel = 2
-kv-unified = true
-jinja = true
-flash-attn = on
-n-gpu-layers = 99
-
-[nemotron-3-embed-1b]
-model = $DIR/Nemotron-3-Embed-1B-BF16.gguf
-embedding = true
-pooling = mean
-ctx-size = 4096
-batch-size = 4096
-ubatch-size = 4096
-n-gpu-layers = 99
-
-[e5-base-v2]
-model = $DIR/e5-base-v2-f16.gguf
-embedding = true
-pooling = mean
-ctx-size = 512
-batch-size = 512
-ubatch-size = 512
-n-gpu-layers = 99
-EOF
-
-echo "Serving gpt-oss-20b, nemotron-3-embed-1b and e5-base-v2 on http://127.0.0.1:$PORT" >&2
-exec llama-server --models-preset "$PRESET" --models-max 3 --host 127.0.0.1 --port "$PORT" --no-webui
+exec llama-server --host 127.0.0.1 --port "$PORT" --no-webui --embedding --pooling mean \
+  --model "$DIR/Nemotron-3-Embed-1B-BF16.gguf" --alias nemotron-3-embed-1b \
+  --ctx-size 4096 --batch-size 4096 --ubatch-size 4096 --n-gpu-layers 99

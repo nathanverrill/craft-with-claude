@@ -6,9 +6,9 @@ import pytest
 from library import library as lib
 
 
-def fake_embed(texts, model, role):
+def fake_embed(texts, role):
     """Deterministic stand-in for an embeddings endpoint: a bag of letters, unit length."""
-    dims = lib.MODELS[model]["dims"]
+    dims = lib.DIMS
     out = []
     for t in texts:
         v = [0.0] * dims
@@ -49,7 +49,7 @@ def test_rrf_rewards_agreement():
 def test_index_reads_research_and_skills_not_project_notes(corpus):
     root, db = corpus
     stats = lib.index(root, db, log=lambda *_: None)
-    assert stats["files"] == 2 and stats["embedded"] == {"nemotron": 3, "e5": 3}
+    assert stats["files"] == 2 and stats["embedded"] == 3
     assert {p["person"] for p in lib.people(db)} == {"wright", "trixie"}
     again = lib.index(root, db, log=lambda *_: None)  # nothing changed: nothing re-read
     assert again["changed"] == 0
@@ -64,15 +64,12 @@ def test_hybrid_search_finds_by_words_and_filters_by_person(corpus):
     assert all(h["person"] == "trixie" for h in lib.search("colour", person="trixie", db=db))
 
 
-def test_both_models_vectors_are_kept_with_their_settings(corpus):
+def test_vectors_are_kept_under_the_model_and_its_dims(corpus):
     root, db = corpus
     lib.index(root, db, log=lambda *_: None)
     con = lib.connect(db)
-    dims = dict(con.execute("SELECT name, dims FROM models"))
-    assert dims == {"nemotron": 2048, "e5": 768}
-    for model, d in dims.items():
-        blob = con.execute("SELECT vec FROM vectors WHERE model = ? LIMIT 1", (model,)).fetchone()[0]
-        assert len(blob) == 4 * d
+    blob = con.execute("SELECT vec FROM vectors WHERE model = ? LIMIT 1", (lib.KEY,)).fetchone()[0]
+    assert len(blob) == 4 * lib.DIMS
 
 
 def test_search_works_by_words_when_embeddings_are_down(corpus, monkeypatch):

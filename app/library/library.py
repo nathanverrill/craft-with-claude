@@ -3,10 +3,9 @@
 The markdown (docs/, .claude/agents, .claude/skills, plugins/) is the source of truth. `index`
 reads it into one SQLite file:
 - full-text search (FTS5);
-- vectors from two embedding models, each stored with its settings:
-    nemotron  NVIDIA Nemotron 3 Embed 1B, 2048 dims (the first 1024 or 512, re-normalised, also work)
-    e5        Microsoft E5 base v2, 768 dims
-  fetched from an OpenAI-compatible /v1/embeddings endpoint: llama-server here, or OpenRouter.
+- vectors from one embedding model, from an OpenAI-compatible /v1/embeddings endpoint
+  (llama-server here, or OpenRouter). Set by EMBED_BASE_URL, EMBED_MODEL, EMBED_DIMS and
+  EMBED_API_KEY; vectors longer than EMBED_DIMS are cut to it and re-normalised.
 
 `search` ranks by words and by meaning and merges the two (reciprocal rank fusion). With no
 embeddings endpoint it searches by words only. Standard library only.
@@ -35,14 +34,10 @@ DB = Path(os.environ.get("LIBRARY_DB") or HERE / "data" / "library.sqlite")
 BASE_URL = os.environ.get("EMBED_BASE_URL", "http://127.0.0.1:8080/v1").rstrip("/")
 API_KEY = os.environ.get("EMBED_API_KEY", "")
 
-# "id" is the model's name at the endpoint; "chars" keeps the input within what the model reads.
-MODELS = {
-    "nemotron": {"id": os.environ.get("EMBED_MODEL_NEMOTRON", "nemotron-3-embed-1b"), "dims": 2048,
-                 "chars": 12000, "query": "query: ", "passage": "passage: "},
-    "e5": {"id": os.environ.get("EMBED_MODEL_E5", "e5-base-v2"), "dims": 768,
-           "chars": 1000, "query": "query: ", "passage": "passage: "},
-}
-PREFERRED = "nemotron"
+MODEL = os.environ.get("EMBED_MODEL", "nemotron-3-embed-1b")
+DIMS = int(os.environ.get("EMBED_DIMS", "2048"))
+CHARS = 12000  # the most of a passage the model is sent
+KEY = f"{MODEL}:{DIMS}"  # vectors are stored under this, so changing either re-embeds
 
 # What is in the library, and what kind of thing each file is.
 CORPUS = [
@@ -112,17 +107,17 @@ def corpus_files(root: Path = ROOT) -> dict[str, str]:
 
 # -- embeddings ----------------------------------------------------------------------
 
-def embed(texts: list[str], model: str, role: str) -> list[array.array]:
-    """Unit-length vectors for texts, from the OpenAI-compatible endpoint."""
-    spec = MODELS[model]
-    body = json.dumps({"model": spec["id"], "input": [spec[role] + t[:spec["chars"]] for t in texts]}).encode()
+def embed(texts: list[str], role: str) -> list[array.array]:
+    """Unit-length vectors of DIMS numbers for texts, from the OpenAI-compatible endpoint.
+    `role` is "query" or "passage" (the prefix the model expects)."""
+    body = json.dumps({"model": MODEL, "input": [f"{role}: " + t[:CHARS] for t in texts]}).encode()
     req = urllib.request.Request(BASE_URL + "/embeddings", data=body, headers={
         "Content-Type": "application/json", **({"Authorization": f"Bearer {API_KEY}"} if API_KEY else {})})
     with urllib.request.urlopen(req, timeout=120) as r:
         data = json.load(r)["data"]
     out = []
     for item in sorted(data, key=lambda d: d["index"]):
-        v = item["embedding"]
+        v = item["embedding"][:DIMS]
         n = math.sqrt(sum(x * x for x in v)) or 1.0
         out.append(array.array("f", (x / n for x in v)))
     return out
@@ -140,17 +135,12 @@ def connect(db: Path = DB) -> sqlite3.Connection:
             id INTEGER PRIMARY KEY, file TEXT, kind TEXT, person TEXT, heading TEXT, text TEXT, sources TEXT);
         CREATE VIRTUAL TABLE IF NOT EXISTS passages_fts USING fts5(text, heading, person, tokenize='porter');
         CREATE TABLE IF NOT EXISTS vectors (passage INTEGER, model TEXT, vec BLOB, PRIMARY KEY (passage, model));
-        CREATE TABLE IF NOT EXISTS models (name TEXT PRIMARY KEY, id TEXT, dims INTEGER, query_prefix TEXT,
-                                           passage_prefix TEXT, normalised INTEGER);
     """)
-    for name, spec in MODELS.items():  # how the vectors were made
-        con.execute("INSERT OR REPLACE INTO models VALUES (?,?,?,?,?,1)",
-                    (name, spec["id"], spec["dims"], spec["query"], spec["passage"]))
     con.commit()
     return con
 
 
-def index(root: Path = ROOT, db: Path = DB, models=tuple(MODELS), log=print) -> dict:
+def index(root: Path = ROOT, db: Path = DB, log=print) -> dict:
     """Re-read changed files, drop removed ones, and embed any passage that has no vector yet."""
     con = connect(db)
     files = corpus_files(root)
@@ -174,23 +164,20 @@ def index(root: Path = ROOT, db: Path = DB, models=tuple(MODELS), log=print) -> 
         con.execute("INSERT OR REPLACE INTO files VALUES (?,?,?)", (rel, h, kind))
         changed += 1
     con.commit()
-    embedded = {}
-    for model in models:
-        missing = con.execute("SELECT id, heading, text FROM passages WHERE id NOT IN "
-                              "(SELECT passage FROM vectors WHERE model = ?)", (model,)).fetchall()
-        done = 0
-        for i in range(0, len(missing), 16):
-            batch = missing[i:i + 16]
-            try:
-                vecs = embed([f"{h}\n{t}" for _, h, t in batch], model, "passage")
-            except OSError as e:  # endpoint down: the next run fills the gap
-                log(f"{model}: embeddings unavailable ({e}); {len(missing) - done} passages left for later")
-                break
-            con.executemany("INSERT OR REPLACE INTO vectors VALUES (?,?,?)",
-                            [(pid, model, v.tobytes()) for (pid, _, _), v in zip(batch, vecs)])
-            con.commit()
-            done += len(batch)
-        embedded[model] = done
+    missing = con.execute("SELECT id, heading, text FROM passages WHERE id NOT IN "
+                          "(SELECT passage FROM vectors WHERE model = ?)", (KEY,)).fetchall()
+    embedded = 0
+    for i in range(0, len(missing), 16):
+        batch = missing[i:i + 16]
+        try:
+            vecs = embed([f"{h}\n{t}" for _, h, t in batch], "passage")
+        except OSError as e:  # endpoint down: the next run fills the gap
+            log(f"embeddings unavailable ({e}); {len(missing) - embedded} passages left for later")
+            break
+        con.executemany("INSERT OR REPLACE INTO vectors VALUES (?,?,?)",
+                        [(pid, KEY, v.tobytes()) for (pid, _, _), v in zip(batch, vecs)])
+        con.commit()
+        embedded += len(batch)
     total = con.execute("SELECT COUNT(*) FROM passages").fetchone()[0]
     log(f"{len(files)} files, {changed} changed, {total} passages; embedded {embedded}")
     return {"files": len(files), "changed": changed, "passages": total, "embedded": embedded}
@@ -228,7 +215,7 @@ def _filter_sql(person, kind):
 
 
 def search(query: str, person: str | None = None, kind: str | None = None, k: int = 6,
-           model: str = PREFERRED, db: Path = DB, depth: int = 40) -> list[dict]:
+           db: Path = DB, depth: int = 40) -> list[dict]:
     """The k passages that best answer the query, by words and meaning together."""
     con = connect(db)
     extra, args = _filter_sql(person, kind)
@@ -239,9 +226,9 @@ def search(query: str, person: str | None = None, kind: str | None = None, k: in
         (words, *args, depth))] if words else []
     by_meaning = []
     try:
-        q = embed([query], model, "query")[0]
+        q = embed([query], "query")[0]
         rows = con.execute(f"SELECT v.passage, v.vec FROM vectors v JOIN passages p ON p.id = v.passage "
-                           f"WHERE v.model = ?{extra}", (model, *args)).fetchall()
+                           f"WHERE v.model = ?{extra}", (KEY, *args)).fetchall()
         scored = []
         for pid, blob in rows:
             v = array.array("f")
@@ -279,7 +266,6 @@ def main() -> None:
     s.add_argument("--person")
     s.add_argument("--kind", choices=["research", "skill", "agent"])
     s.add_argument("--k", type=int, default=6)
-    s.add_argument("--model", choices=list(MODELS), default=PREFERRED)
     sub.add_parser("people")
     a = ap.parse_args()
     if a.cmd == "index":
@@ -290,7 +276,7 @@ def main() -> None:
         print(json.dumps(people(), indent=1))
     else:
         began = time.time()
-        for r in search(a.query, a.person, a.kind, a.k, a.model):
+        for r in search(a.query, a.person, a.kind, a.k):
             print(f"[{r['score']}] {r['person']} / {r['kind']} / {r['file']} > {r['heading']} ({r['matched']})")
             print("   " + r["text"][:300].replace("\n", " "))
         print(f"in {time.time() - began:.2f} s", file=sys.stderr)
