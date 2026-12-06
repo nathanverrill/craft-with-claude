@@ -12,7 +12,6 @@ are there. A spec or command file is found from where you ran the command.
     python3 -m bridge spec - --look <<< "cyl 0 0 0 4 12 stone hollow"  # boxes and shapes, see parse_spec
     python3 -m bridge spec car.json --at X Y Z --facing north
     python3 -m bridge run out/build.txt [--dry-run] [--pace 60]        # a generated command file
-    python3 -m bridge demo [--distance 8] [--pace 12]      # watch the status beacon work
 
     python3 -m bridge list                                 # what has been built, newest last
     python3 -m bridge undo [name]                          # put back what a build replaced
@@ -1054,14 +1053,6 @@ def cmd_undo(rcon: Rcon, args) -> None:
     print(f"Undid {entry['name']} (#{entry['id']}): put back {sent} boxes of blocks")
 
 
-def cmd_demo(rcon: Rcon, args) -> None:
-    """A throwaway tower, one layer per command, to watch the status beacon."""
-    layers = [Box(-2, up, 0, 2, up, 4, "white_concrete" if up % 2 else "light_blue_concrete")
-              for up in range(12)]
-    place_boxes(rcon, args, "Demo tower", layers, box_lines(layers))
-    print("The tower is real: remove it with `python3 -m bridge undo`.")
-
-
 def read_commands(path: str) -> list[str]:
     """Commands from a generated file, refusing anything but fill/setblock."""
     cmds = []
@@ -1182,16 +1173,6 @@ def cmd_saved(args) -> None:
     parts = f" ({len(g['files'])} passes, in the order they were made)" if len(g["files"]) > 1 else ""
     print(f"{g['name']}{parts}. Put it where the player looks with:\n"
           f"python3 -m bridge put {paths} --look --say \"{g['name']}\"")
-
-
-def cmd_brief(args) -> None:
-    """A designer's principles from their skills, packed by priority into a token budget."""
-    from . import brief
-    budget = args.tokens or int(os.environ.get("CRAFT_BRIEF_TOKENS", "2500"))
-    text, info = brief.pack(" ".join(args.person), budget)
-    print(text)
-    print(f"\n(packed from {', '.join(info['skills'])}: {info['rules_kept']} of {info['rules_total']} rules, "
-          f"about {info['tokens']} of {info['budget']} tokens)")
 
 
 def cmd_world(args) -> None:
@@ -1416,12 +1397,12 @@ def cmd_pose(rcon: Rcon, args) -> None:
 # (setup, play) or without a lock on the world (the rest).
 OFFLINE = {"builds": cmd_builds, "setup": cmd_setup_action}
 NO_RCON = {"web": cmd_web, "list": cmd_list, "world": cmd_world, "saved": cmd_saved,
-           "brief": cmd_brief, "log": cmd_log, "stats": cmd_stats, "report": cmd_report,
+           "log": cmd_log, "stats": cmd_stats, "report": cmd_report,
            "chain": cmd_chain, "heard": lambda args: cmd_heard()}
 # Commands that talk to the server over one RCON connection.
 WITH_RCON = {"cmd": cmd_cmd, "pose": cmd_pose, "go": cmd_go, "survey": cmd_survey,
              "status": cmd_status, "spec": cmd_spec, "again": cmd_again, "undo": cmd_undo,
-             "demo": cmd_demo, "export": cmd_export, "place": cmd_place, "mural": cmd_mural,
+             "export": cmd_export, "place": cmd_place, "mural": cmd_mural,
              "put": cmd_put, "cube": cmd_cube, "build": cmd_build}
 
 
@@ -1534,9 +1515,6 @@ def main() -> None:
     p = sub.add_parser("spec", help="build a box spec (lines or JSON) in front of a player")
     p.add_argument("file", help="a spec file, or - to read it from stdin")
     where(p)
-    p = sub.add_parser("demo", help="build a small tower to watch the status beacon")
-    where(p, distance=8)
-    p.set_defaults(pace=12)
     p = sub.add_parser("export", help="save a box of the world to builds/<name>.nbt")
     p.add_argument("name", type=name_arg)
     p.add_argument("corner1", nargs=3, type=int, metavar=("X1", "Y1", "Z1"))
@@ -1575,9 +1553,6 @@ def main() -> None:
                         "all go at the first one's spot, in order")
     p.add_argument("--name", help="the build's name (default: the file's)")
     where(p, distance=None)  # default: the grid's own origin; --look, --at, --distance or --on to move it
-    p = sub.add_parser("brief", help="a designer's principles, packed to fit a model's window")
-    p.add_argument("person", nargs="+", help='e.g. "Frank Lloyd Wright" or monet')
-    p.add_argument("--tokens", type=int, help="the budget (default CRAFT_BRIEF_TOKENS, else 2500)")
     p = sub.add_parser("saved", help="find a saved build by what was asked for, as one put command")
     p.add_argument("request", nargs="*", help='e.g. "Bob the Drag Queen"; none lists every saved build')
     p = sub.add_parser("stats", help="collect Claude Code's session statistics into logs/")

@@ -2,7 +2,7 @@
 # Serve the local models on this computer behind one address, http://127.0.0.1:8080 (llama.cpp's
 # llama-server in router mode, OpenAI- and Anthropic-compatible):
 #
-#   gpt-oss-20b          OpenAI gpt-oss 20B, for Claude Code (app/scripts/claude-local.sh)
+#   gpt-oss-20b          OpenAI gpt-oss 20B
 #   nemotron-3-embed-1b  NVIDIA Nemotron 3 Embed 1B, full precision: the library's preferred embeddings
 #   e5-base-v2           Microsoft E5 base v2, full precision: the library's second embeddings
 #

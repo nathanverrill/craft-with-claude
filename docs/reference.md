@@ -37,7 +37,6 @@ python3 -m bridge undo                                # put back what the last b
 python3 -m bridge undo "#4"                           # undo a particular build, by its number in `bridge list`
 python3 -m bridge again tower --look                  # build it once more somewhere else
 python3 -m bridge spec - --on tower <<< "dome 0 12 0 4 glass hollow"       # add to an earlier build
-python3 -m bridge demo                                # watch the status beacon and boss bar work
 python3 -m bridge spec car.json --at 90 80 60 --facing north  # same, at an exact spot
 python3 -m bridge status start "Build a castle"       # bar naming the request (beacon goes to the build's site); then:
 python3 -m bridge status agent scar "shaping the land"  # one bar per agent; `status done` ends it
@@ -57,12 +56,10 @@ python3 -m bridge world load v2                       # switch back
 python3 -m bridge world save                          # archive the active world and its build list
 python3 -m bridge report --days 7 --json              # report from app/logs/: requests, time, tokens, builds
 python3 -m bridge saved "stone tower"                 # the `put` command for a saved build a request names
-python3 -m bridge brief monet                         # a designer's skills packed for a small model's window
 python3 -m bridge web                                 # the phone page (port 8765) and whisper.cpp (port 8178)
 python3 -m bridge setup --language spanish            # only requests in Spanish are done; `off` to stop
 python3 -m bridge setup --rag local                   # the optional library search (port 8766); openrouter or off
 app/scripts/prove_offline.sh [--keep] [--language=es|el|he]  # the phone page in a no-internet sandbox
-app/scripts/local-models.sh & app/scripts/claude-local.sh    # Claude Code on a model on this computer
 app/scripts/backup.sh                                 # archive the active world to app/backups/
 app/scripts/bench_placement.py                        # time placing one build over RCON and over mcpq
 docker compose --project-directory app down          # stop the server
@@ -87,7 +84,6 @@ Set in `app/.env` (by `setup` or by hand) or in the shell before a command.
 | `WHISPER_MODEL` | whisper.cpp's model file | `~/models/craft/ggml-small.bin` |
 | `WEB_TOKEN` | the phone page's pairing code; empty it to pair phones again | made once |
 | `RAG`, `EMBED_API_KEY` | the library search, set by `setup --rag` | off |
-| `CRAFT_BRIEF_TOKENS` | how much `bridge brief` packs | 2500 |
 
 Ports, all on this computer only unless noted: 25575 RCON, 1789 the live connection, 8765 the phone page (home network), 8178 whisper.cpp, 8766 the library, 8080 local models. The game itself uses 25565 (Java) and 19132 (Bedrock) on the home network.
 
@@ -99,7 +95,6 @@ About 6,700 lines of Python and shell in `app/bridge/`, `app/generators/` and `a
 - `app/docker-compose.yml`: the server, with the Geyser, Floodgate and mcpq plugins pinned. Each world version is a folder in `app/server/` (gitignored), chosen by `LEVEL`.
 - `app/actions.example.json`: the rules for game commands that also act on the Mac, off by default (copy it to `app/actions.json`, which is gitignored, to turn them on) (night turns on dark mode); the actions themselves are in `app/bridge/actions.py`. Delete the file to turn it off.
 - `app/library/`: the optional library search (a container, started only with `setup --rag`).
-- `app/LOCAL.md`: the short instructions a local-model session reads instead of `CLAUDE.md`.
 - `app/patches/`: settings applied when the server starts: `geyser.json` (what Bedrock needs when running in Docker), `bstats.json` (turns off server usage statistics) and `mcpq.json` (lets the bridge reach the live connection from outside the container).
 - `app/bridge/`: RCON client, live placement over mcpq (`live.py`), geometry, parametric builds, the terrain survey (it reads the world's region files), the build status beacon and bars, the list of builds with undo, world versions (`worlds.py`), pictures to blocks (`image.py`), logs and reports (`stats.py`), structure export/place, quick phrases (`fast.py`), the phone page (`web.py`), outside actions (`actions.py`), whole-second timing (`cadence.py`) and `bridge play` (`play.py`).
 - `app/tests/`: pure-Python tests, no server needed.
