@@ -32,13 +32,35 @@ def corpus(tmp_path, monkeypatch):
         "---\nname: trixie-makeup\n---\n# Trixie\n\n## Colour\n\nPink, white and blonde; a toy first.\n")
     (root / "docs/changes").mkdir()
     (root / "docs/changes/note.md").write_text("# Not research\n\nskip me\n")
+    (root / "docs/runbook.md").write_text("# Runbook\n\nHow to run the project, not research.\n")
+    (root / ".claude/agents").mkdir(parents=True)
+    (root / ".claude/agents/trixie.md").write_text(
+        "---\nname: trixie\ndescription: Look designer for a doll-like face and big blonde hair.\n"
+        "skills:\n  - trixie-makeup\n  - mc-generator\neffort: low\n---\n\nYou design faces.\n")
+    (root / ".claude/skills/mc-generator").mkdir(parents=True)
+    (root / ".claude/skills/mc-generator/SKILL.md").write_text(
+        "---\nname: mc-generator\ndescription: Use whenever a build is written down.\n---\n# Grids\n\nLayers.\n")
+    (root / "plugins/architects/agents").mkdir(parents=True)
+    (root / "plugins/architects/agents/hadid.md").write_text(
+        "---\nname: hadid\ndescription: Architect of flowing civic buildings and stations.\n"
+        "skills:\n  - hadid-ground\n  - mc-generator\n---\n\nMovement is the subject.\n")
+    (root / "plugins/architects/skills/hadid-ground").mkdir(parents=True)
+    (root / "plugins/architects/skills/hadid-ground/SKILL.md").write_text(
+        "---\nname: hadid-ground\ndescription: Use when the ground rises into the building.\n---\n"
+        "# Ground\n\nSweeping angular sculptural ramps.\n")
     monkeypatch.setattr(lib, "embed", fake_embed)
+    (tmp_path / "plugins").mkdir()  # Claude Code's plugin folder, with no plugin installed
+    monkeypatch.setattr(lib, "PLUGINS_FILE", tmp_path / "plugins" / "installed_plugins.json")
+    monkeypatch.setattr(lib, "LOG", tmp_path / "activity.jsonl")
+    monkeypatch.setattr(lib, "DB", tmp_path / "lib.sqlite")
     return root, tmp_path / "lib.sqlite"
 
 
-def test_chunks_follow_headings_and_drop_front_matter():
+def test_chunks_follow_headings_and_leave_front_matter_to_the_catalog():
     parts = lib.chunks("---\nname: x\n---\n# A\n\nintro\n\n## B\n\nbody\n")
     assert parts == [("A", "intro"), ("A > B", "body")]
+    meta, _ = lib.front_matter("---\nname: x\ndescription: 'Does y.'\nskills:\n  - a\n  - b\ntools: [Read, Bash]\n---\nbody")
+    assert meta == {"name": "x", "description": "Does y.", "skills": ["a", "b"], "tools": ["Read", "Bash"]}
 
 
 def test_rrf_rewards_agreement():
@@ -46,13 +68,73 @@ def test_rrf_rewards_agreement():
     assert [pid for pid, _ in ranked][:2] == [1, 3]
 
 
-def test_index_reads_research_and_skills_not_project_notes(corpus):
+def test_index_reads_research_agents_and_skills_not_project_notes(corpus):
     root, db = corpus
     stats = lib.index(root, db, log=lambda *_: None)
-    assert stats["files"] == 2 and stats["embedded"] == 3
-    assert {p["person"] for p in lib.people(db)} == {"wright", "trixie"}
-    again = lib.index(root, db, log=lambda *_: None)  # nothing changed: nothing re-read
-    assert again["changed"] == 0
+    assert stats["files"] == 6 and stats["capabilities"] == 5
+    files = {r[0] for r in lib.query("SELECT path FROM files", db=db)["rows"]}
+    assert "docs/runbook.md" not in files and "docs/changes/note.md" not in files
+    again = lib.index(root, db, log=lambda *_: None)  # nothing changed: nothing re-read or re-embedded
+    assert again["changed"] == 0 and again["embedded"] == 0
+
+
+def test_the_catalog_comes_from_front_matter(corpus):
+    root, db = corpus
+    lib.index(root, db, log=lambda *_: None)
+    rows = lib.query("SELECT invoke_as, namespace, installed, metadata FROM agents ORDER BY 1", db=db)["rows"]
+    assert rows[0][:3] == ["architects:hadid", "architects", 0]  # plugin record readable: not installed
+    assert rows[1][:3] == ["trixie", "project", 1] and '"effort": "low"' in rows[1][3]
+    skills = dict(lib.query("SELECT invoke_as, person FROM skills", db=db)["rows"])
+    assert skills == {"trixie-makeup": "trixie", "mc-generator": "shared", "architects:hadid-ground": "hadid"}
+    rel = lib.query("SELECT agent, target, type FROM relationships ORDER BY 1, 2", db=db)["rows"]
+    assert ["trixie", "mc-generator", "uses_skill"] in rel and ["architects:hadid", "architects:hadid-ground",
+                                                                 "uses_skill"] in rel
+
+
+def test_installed_is_unknown_when_the_plugin_record_cannot_be_read(tmp_path):
+    assert lib.installed_plugins(tmp_path / "missing" / "installed_plugins.json") is None
+    assert lib.installed_plugins(tmp_path / "installed_plugins.json") == set()
+    (tmp_path / "installed_plugins.json").write_text('{"version": 2, "plugins": {"architects@craft-with-claude": []}}')
+    assert lib.installed_plugins(tmp_path / "installed_plugins.json") == {"architects"}
+
+
+def test_agent_and_skill_searches_return_records(corpus):
+    root, db = corpus
+    lib.index(root, db, log=lambda *_: None)
+    agents = lib.find("agent", "blonde hair doll face", db=db)
+    assert agents[0]["invoke_as"] == "trixie" and agents[0]["skills"] == ["mc-generator", "trixie-makeup"]
+    skills = lib.find("skill", "angular sculptural forms for hair", db=db)
+    assert skills[0]["invoke_as"] == "architects:hadid-ground" and skills[0]["used_by"] == ["architects:hadid"]
+    assert all(s["installed"] for s in lib.find("skill", "angular sculptural", installed_only=True, db=db))
+
+
+def test_queries_are_read_only_and_bounded(corpus, monkeypatch):
+    root, db = corpus
+    lib.index(root, db, log=lambda *_: None)
+    for sql in ("DELETE FROM passages", "SELECT * FROM vectors", "SELECT * FROM capabilities",
+                "SELECT name FROM sqlite_master", "ATTACH 'x.db' AS x", "SELECT 1; SELECT 2",
+                "SELECT load_extension('x')"):
+        assert "error" in lib.query(sql, db=db), sql
+    hit = lib.query("SELECT p.person FROM passages_fts f JOIN passages p ON p.id = f.rowid "
+                    "WHERE passages_fts MATCH ? ORDER BY bm25(passages_fts)", ["cantilevered"], db=db)
+    assert hit["rows"][0] == ["wright"]
+    assert lib.query("SELECT url FROM sources", db=db)["rows"] == [["https://example.org/wright"]]
+    monkeypatch.setattr(lib, "QUERY_ROWS", 2)
+    assert lib.query("SELECT id FROM passages", db=db)["truncated"]
+    monkeypatch.setattr(lib, "QUERY_SECONDS", 0.05)
+    forever = "WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM c) SELECT count(*) FROM c"
+    assert "stopped" in lib.query(forever, db=db)["error"]
+
+
+def test_activity_is_logged(corpus):
+    import json
+    root, db = corpus
+    lib.index(root, db, log=lambda *_: None)
+    lib.search("roof", db=db)
+    lib.find("agent", "hair", db=db)
+    lib.query("SELECT 1", db=db)
+    events = [json.loads(line)["event"] for line in lib.LOG.read_text().splitlines()]
+    assert {"index", "search", "search_agents", "query"} <= set(events)
 
 
 def test_hybrid_search_finds_by_words_and_filters_by_person(corpus):

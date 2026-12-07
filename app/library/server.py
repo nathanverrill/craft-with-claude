@@ -1,5 +1,6 @@
-"""The library's search over MCP, at http://127.0.0.1:8766/mcp on this computer (see app/docker-compose.yml).
-It re-indexes changed markdown on start and every minute."""
+"""The library over MCP, at http://127.0.0.1:8766/mcp on this computer (see app/docker-compose.yml).
+It re-indexes changed markdown on start and every minute. It only answers: what to do with an
+answer (start an agent, load a skill) is the caller's choice."""
 import threading
 import time
 
@@ -9,26 +10,51 @@ from mcp.server.mcpserver import MCPServer
 import library
 
 ABOUT = (
-    "Search the research, skills and instructions behind every Craft with Claude agent: architects, "
-    "Minecraft builders, look designers, painters, makeup artists, film designers and the Formula 1 agents. "
-    "Each result has the passage, its file and heading, who it is about, and the sources it cites."
+    "Who can help, which techniques exist, and what they know: the agents, skills and research of "
+    "every person in Craft with Claude (architects, Minecraft builders, look designers, painters, makeup "
+    "artists, film designers, Formula 1). Agents and skills come from their own front matter; `installed` "
+    "says whether the harness has one now."
 )
 
 server = MCPServer(name="craft-library", instructions=ABOUT)
 
 
 @server.tool(description=(
-    "Search every agent's research, skills and instructions by words and meaning. `person` limits it to "
-    "one person (e.g. 'wright', 'trixie', 'grian'), `kind` to 'research', 'skill' or 'agent'. Returns up "
-    "to k passages with file, heading, person and sources."))
-def search_library(query: str, person: str | None = None, kind: str | None = None, k: int = 6) -> list[dict]:
-    return library.search(query, person=person, kind=kind, k=max(1, min(k, 20)))
+    "Agents ranked for a need, by their description and by what their instructions and skills say. "
+    "Each has invoke_as (the name to start it by), description, skills, research files and installed. "
+    "`namespace` limits to 'project' or plugins (one, a list or comma-separated)."))
+def search_agents(query: str, limit: int = 5, namespace: str | list[str] | None = None,
+                  installed_only: bool = False) -> list[dict]:
+    return library.find("agent", query, max(1, min(limit, 30)), namespace, installed_only)
 
 
-@server.tool(description="Who is in the library, with how many passages of research, skills and "
-                         "agent instructions each has.")
-def library_people() -> list[dict]:
-    return library.people()
+@server.tool(description=(
+    "Skills (techniques) ranked for a need, from any discipline, by description and content. Each has "
+    "invoke_as, description, person, used_by (agents) and installed."))
+def search_skills(query: str, limit: int = 5, namespace: str | list[str] | None = None,
+                  installed_only: bool = False) -> list[dict]:
+    return library.find("skill", query, max(1, min(limit, 30)), namespace, installed_only)
+
+
+@server.tool(description=(
+    "Passages of research, skills and agent instructions that answer a question, by words and meaning, "
+    "with file, heading, person and cited sources. `person` and `kind` ('research', 'skill', 'agent') "
+    "each take one value or a list."))
+def search_library(query: str, person: str | list[str] | None = None, kind: str | list[str] | None = None,
+                   k: int = 6) -> list[dict]:
+    return library.search(query, person=person, kind=kind, k=max(1, min(k, 30)))
+
+
+@server.tool(description="The views query_library can read (agents, skills, relationships, passages, "
+                         "sources, files, passages_fts), their columns and the query limits.")
+def library_schema() -> dict:
+    return library.schema()
+
+
+@server.tool(description="One read-only SQL SELECT over the views in library_schema, with ? parameters. "
+                         "Bounded in rows and time.")
+def query_library(sql: str, params: list | None = None) -> dict:
+    return library.query(sql, params)
 
 
 def keep_indexed(every: float = 60) -> None:
@@ -37,6 +63,7 @@ def keep_indexed(every: float = 60) -> None:
             library.index(log=lambda m: print("index:", m, flush=True))
         except Exception as e:  # an indexing problem must not stop the server
             print("index failed:", e, flush=True)
+            library.log_event("index", error=str(e)[:500])
         time.sleep(every)
 
 

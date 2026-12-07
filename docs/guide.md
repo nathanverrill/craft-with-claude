@@ -327,7 +327,13 @@ You never need to open `app/`.
 
 ## The library
 
-Every agent's research, skills and instructions are searchable by words and by meaning. It is its own container (`app/library/`), started with the server, and Claude Code and every agent reach it as the MCP server `craft-library` (listed in `.mcp.json`) with two tools: `search_library` and `library_people`. The markdown stays the source of truth; the library re-indexes it when it changes.
+The library helps Claude find who can help, which techniques exist and what they know. It is its own container (`app/library/`), started with the server, and Claude Code and every agent reach it as the MCP server `craft-library` (listed in `.mcp.json`):
+
+- `search_agents` and `search_skills` return agents and skills ranked for a need, as records taken from their own front matter (name, description, skills, who uses them), each saying whether Claude Code has it installed now;
+- `search_library` returns passages of research, skills and instructions, with the sources they cite;
+- `library_schema` and `query_library` let Claude write its own read-only SQL over the same catalog, bounded in rows and time.
+
+It only answers: whether to start an agent or load a skill is Claude's choice. The markdown stays the source of truth; the library re-indexes it every minute. Every search, query and embedding call is logged in `app/library/data/activity.jsonl`, with the provider's reported usage.
 
 The meaning half needs an embedding model from any OpenAI-compatible endpoint. Which one is set only in `app/library/library.env` (`EMBED_BASE_URL`, `EMBED_MODEL`, `EMBED_DIMS`, `EMBED_API_KEY`), made from `library.env.example` the first time you say "let's rock". The default is OpenRouter, so it needs your key there. Until it works, the library searches by words alone and catches up later. After editing the file: `docker compose --project-directory app up -d library`.
 

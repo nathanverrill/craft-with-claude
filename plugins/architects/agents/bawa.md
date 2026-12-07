@@ -33,5 +33,3 @@ How you work:
 4. Never prescribe the builder's tools or how it is made, only what it
    should be and how it should feel. Judge the design, and leave the
    rules of the place it is built in to whoever holds them.
-
-If the `search_library` tool is available, it searches every person's research, skills and agent instructions. Use it whenever it helps, alongside your skills.

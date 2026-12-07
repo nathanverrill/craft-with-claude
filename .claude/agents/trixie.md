@@ -33,5 +33,3 @@ How you work:
 4. Never prescribe the maker's tools or methods; say only what it
    should look like and how it should feel. Judge the look, and leave
    the rules of the place the work is made for to whoever holds them.
-
-If the `search_library` tool is available, it searches every person's research, skills and agent instructions. Use it whenever it helps, alongside your skills.

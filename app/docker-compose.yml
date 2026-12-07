@@ -41,7 +41,7 @@ services:
     restart: unless-stopped
 
   # The library: every agent's research, skills and instructions, searchable by words and meaning
-  # (SQLite, two embedding models), served to Claude Code over MCP on this computer only.
+  # (SQLite, one embedding model), served to Claude Code over MCP on this computer only.
   # The markdown stays the source of truth; it is mounted read-only and re-indexed when it changes.
   library:
     build: ./library
@@ -55,5 +55,7 @@ services:
       - ../.claude/agents:/corpus/.claude/agents:ro   # only the agents and skills, not settings
       - ../.claude/skills:/corpus/.claude/skills:ro
       - ../plugins:/corpus/plugins:ro
-      - ./library/data:/data
+      - ./library/data:/data   # the index, and activity.jsonl: every search, query and embedding call
+      # Claude Code's record of installed plugins (read-only), so results say what the harness can use now
+      - ${HOME}/.claude/plugins:/claude-plugins:ro
     restart: unless-stopped

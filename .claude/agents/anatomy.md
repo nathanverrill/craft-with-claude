@@ -32,5 +32,3 @@ How you work:
 5. Never place blocks and never run `status done`. If you were given a
    status bar, use `python3 -m bridge status agent anatomy "<step>"` as
    you go and `python3 -m bridge status agent anatomy` at the end.
-
-If the `search_library` tool is available, it searches every person's research, skills and agent instructions. Use it whenever it helps, alongside your skills.
