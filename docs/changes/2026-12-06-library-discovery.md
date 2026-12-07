@@ -9,8 +9,8 @@
 - No skill belongs to an agent. Any agent may use any skill; an agent's list is descriptive.
   A skill's attribution is the people whose research it cites (167 of 170 skills; the three
   general methods, `architect-brief`, `art-direction-brief` and `mc-generator`, have none).
-- MCP tools: `search_agents`, `search_skills`, `search_library`, `library_schema` and
-  `query_library` (one read-only, bounded SELECT over exposed views). `library_people` is gone.
+- MCP tools: `search_agents`, `search_skills` and `search_library`. `library_people` is gone. (A read-only
+  SQL tool, `query_library`, was added and then removed in v2 as more than the library needs.)
 - Each record says whether Claude Code has it installed, from its own installed-plugin record.
 - Every search, query, index pass and embedding call is logged to `app/library/data/activity.jsonl`.
 - Agents and skills carry no instructions about the library; the tool descriptions are enough.
@@ -20,10 +20,8 @@ Kept: SQLite, FTS5, the embeddings, reciprocal rank fusion, incremental indexing
 ## Verified (2026-12-06)
 
 - 278 tests pass (`cd app && python3 -m pytest`).
-- All five MCP tools were called through the real `mcp==2.3.0` server code, on the real repo,
+- The MCP tools were called through the real `mcp==2.3.0` server code, on the real repo,
   with search by words only.
-- Read-only queries refuse writes, ATTACH, pragmas, extensions, hidden tables and second
-  statements, and stop an endless query at the time limit.
 - In Claude Code, a subagent can see and load any skill, not only the ones its file lists.
 
 ## Not yet verified
@@ -43,8 +41,7 @@ Kept: SQLite, FTS5, the embeddings, reciprocal rank fusion, incremental indexing
   sentences (studied-from lines, source video ids, "sources are in ...") left the loaded text,
   about 11,700 characters, 1.5% of it. Every video id removed is still in its research file. Pointers that serve
   the work (where to check a figure, a palette table) stayed.
-- Searches return attribution, research files and cited sources only with `provenance`;
-  `query_library` reaches all of it.
+- Searches return attribution, research files and cited sources only with `provenance`.
 
 ## Technique as the core concept (later the same day)
 

@@ -49,17 +49,6 @@ def search_library(query: str, person: str | list[str] | None = None, kind: str 
     return library.search(query, person=person, kind=kind, k=max(1, min(k, 30)), provenance=provenance)
 
 
-@server.tool(description="The views query_library can read (agents, skills, relationships, passages, "
-                         "sources, files, passages_fts), their columns and the query limits.")
-def library_schema() -> dict:
-    return library.schema()
-
-
-@server.tool(description="One read-only SQL SELECT over the views in library_schema, with ? parameters. "
-                         "Bounded in rows and time.")
-def query_library(sql: str, params: list | None = None) -> dict:
-    return library.query(sql, params)
-
 
 def keep_indexed(every: float = 60) -> None:
     while True:

@@ -11,8 +11,8 @@ The markdown (docs/<group>/, .claude/agents, .claude/skills, plugins/) is the so
   to it and re-normalised.
 
 Searches rank by words and by meaning and merge the two (reciprocal rank fusion); with no embeddings
-endpoint they use words only. `query` runs one bounded, read-only SELECT over the views in VIEWS.
-Every search, query, index pass and embedding call is logged as a JSON line to LIBRARY_LOG.
+endpoint they use words only.
+Every search, index pass and embedding call is logged as a JSON line to LIBRARY_LOG.
 Standard library only.
 
     python3 library.py index
@@ -51,9 +51,6 @@ MODEL = os.environ.get("EMBED_MODEL", "nvidia/nemotron-3-embed-1b:free")
 DIMS = int(os.environ.get("EMBED_DIMS", "2048"))
 CHARS = 12000  # the most of a passage the model is sent
 KEY = f"{MODEL}:{DIMS}"  # vectors are stored under this, so changing either re-embeds
-QUERY_ROWS = int(os.environ.get("LIBRARY_QUERY_ROWS", "200"))  # the most rows a query returns
-QUERY_SECONDS = float(os.environ.get("LIBRARY_QUERY_SECONDS", "2"))  # and the longest it runs
-CELL_CHARS = 4000  # the most of one text cell a query returns
 
 # What is in the library, and what kind of thing each file is. Research is the people's own
 # folders under docs/; the documents at the top of docs/ are about running the project.
@@ -545,81 +542,6 @@ def find(kind: str, query: str, limit: int = 5, namespace=None, installed_only: 
     return out
 
 
-# -- schema and read-only queries ----------------------------------------------------
-
-VIEWS = {
-    "agents": "Every agent: name, invoke_as (the name the harness uses; plugin agents are "
-              "'<plugin>:<name>'), namespace ('project' or the plugin), description, path, installed "
-              "(1 the harness has it now, 0 not installed, null unknown), metadata (other front matter, JSON).",
-    "skills": "Every skill, usable by any agent: name, invoke_as, namespace, attribution (comma-separated "
-              "people whose research it cites), description, path, installed, metadata (JSON).",
-    "relationships": "source, target, type: 'references' (an agent lists a skill it commonly uses; "
-                     "descriptive, not a restriction), 'cites' (a skill's research file, provenance), "
-                     "'research' (an agent's research file, provenance).",
-    "passages": "Every passage: id, file, kind ('agent', 'skill' or 'research'), person, heading, text, "
-                "sources (space-separated URLs).",
-    "sources": "Every cited URL: url, file, person, heading, passage (a passages id).",
-    "files": "Every indexed file: path, hash, kind.",
-    "passages_fts": "Full-text index of passages (rowid = passages.id; columns text, heading, person). "
-                    "Use `passages_fts MATCH 'words'` and ORDER BY bm25(passages_fts).",
-}
-
-
-def schema() -> dict:
-    """What can be queried: the views, their columns, the relationships and the limits."""
-    con = connect(DB)
-    columns = {v: [r[1] for r in con.execute(f"PRAGMA table_info({v})")] for v in VIEWS}
-    return {"views": {v: {"about": about, "columns": columns[v]} for v, about in VIEWS.items()},
-            "query": f"query_library runs one read-only SELECT (or WITH ... SELECT) over these views, "
-                     f"with ? parameters; at most {QUERY_ROWS} rows, {QUERY_SECONDS:g} s, and "
-                     f"{CELL_CHARS} characters a cell.",
-            "embeddings": {"model": MODEL, "dims": DIMS}}
-
-
-_PRAGMA, _READ, _SELECT, _FUNCTION, _RECURSIVE = 19, 20, 21, 31, 33
-_HIDDEN = {"vectors", "capability_vectors"}  # tables nothing in VIEWS exposes
-
-
-def query(sql: str, params: list | None = None, db: Path = DB) -> dict:
-    """Run one read-only SELECT over VIEWS, bounded in rows, time and cell size."""
-    began = time.time()
-    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True, timeout=5)
-    con.execute("PRAGMA query_only = ON")
-
-    def allow(action, arg1, arg2, dbname, source):
-        if action in (_SELECT, _FUNCTION, _RECURSIVE):
-            return sqlite3.SQLITE_OK
-        if action == _READ and dbname is None:
-            return sqlite3.SQLITE_OK  # a WITH table of the query's own
-        if action == _READ and dbname == "main" and arg1 not in _HIDDEN and (
-                arg1 in VIEWS or source in VIEWS or arg1.startswith("passages_fts_")):
-            return sqlite3.SQLITE_OK  # a view, what a view reads, or the full-text index's own tables
-        if action == _PRAGMA and arg1 == "data_version" and arg2 is None:
-            return sqlite3.SQLITE_OK  # FTS5 asks this itself
-        return sqlite3.SQLITE_DENY
-
-    con.set_authorizer(allow)
-    deadline = began + QUERY_SECONDS
-    con.set_progress_handler(lambda: int(time.time() > deadline), 10000)
-    try:
-        cur = con.execute(sql, params or [])
-        names = [d[0] for d in cur.description or []]
-        rows = cur.fetchmany(QUERY_ROWS + 1)
-        result = {"columns": names,
-                  "rows": [[v[:CELL_CHARS] if isinstance(v, str) else v for v in r] for r in rows[:QUERY_ROWS]],
-                  "truncated": len(rows) > QUERY_ROWS}
-        log_event("query", sql=sql[:2000], rows=len(result["rows"]), truncated=result["truncated"],
-                  ms=round(1000 * (time.time() - began)))
-        return result
-    except sqlite3.Error as e:
-        error = (f"stopped after {QUERY_SECONDS:g} s" if "interrupted" in str(e)
-                 else f"{e}: only one SELECT over the views in library_schema is allowed")
-        log_event("query", sql=sql[:2000], error=error, ms=round(1000 * (time.time() - began)))
-        return {"error": error}
-    finally:
-        con.close()
-
-
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -633,9 +555,6 @@ def main() -> None:
     s.add_argument("--person")
     s.add_argument("--kind")
     s.add_argument("--k", type=int, default=6)
-    s = sub.add_parser("query")
-    s.add_argument("sql")
-    sub.add_parser("schema")
     a = ap.parse_args()
     began = time.time()
     if a.cmd == "index":
@@ -644,10 +563,6 @@ def main() -> None:
         for r in find(a.cmd[:-1], a.query, a.limit):
             print(f"[{r['score']}] {r['invoke_as']} ({r['namespace']}, installed {r['installed']}): "
                   f"{r['description'][:160]}")
-    elif a.cmd == "query":
-        print(json.dumps(query(a.sql), indent=1))
-    elif a.cmd == "schema":
-        print(json.dumps(schema(), indent=1))
     else:
         for r in search(a.query, a.person, a.kind, a.k):
             print(f"[{r['score']}] {r['person']} / {r['kind']} / {r['file']} > {r['heading']} ({r['matched']})")

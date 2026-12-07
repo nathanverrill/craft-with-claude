@@ -1,9 +1,15 @@
 import array
 import math
+import sqlite3
 
 import pytest
 
 from library import library as lib
+
+
+def rows(db, sql, *params):
+    """What the index holds, read straight from its SQLite file."""
+    return [list(r) for r in sqlite3.connect(db).execute(sql, params)]
 
 
 def fake_embed(texts, role):
@@ -75,7 +81,7 @@ def test_index_reads_research_agents_and_skills_not_project_notes(corpus):
     root, db = corpus
     stats = lib.index(root, db, log=lambda *_: None)
     assert stats["files"] == 6 and stats["capabilities"] == 5
-    files = {r[0] for r in lib.query("SELECT path FROM files", db=db)["rows"]}
+    files = {r[0] for r in rows(db, "SELECT path FROM files")}
     assert "docs/runbook.md" not in files and "docs/changes/note.md" not in files
     again = lib.index(root, db, log=lambda *_: None)  # nothing changed: nothing re-read or re-embedded
     assert again["changed"] == 0 and again["embedded"] == 0
@@ -84,14 +90,14 @@ def test_index_reads_research_agents_and_skills_not_project_notes(corpus):
 def test_the_catalog_comes_from_front_matter(corpus):
     root, db = corpus
     lib.index(root, db, log=lambda *_: None)
-    rows = lib.query("SELECT invoke_as, namespace, installed, metadata FROM agents ORDER BY 1", db=db)["rows"]
-    assert rows[0][:3] == ["architects:hadid", "architects", 0]  # plugin record readable: not installed
-    assert rows[1][:3] == ["trixie", "project", 1] and '"effort": "low"' in rows[1][3]
+    agents = rows(db, "SELECT invoke_as, namespace, installed, metadata FROM agents ORDER BY 1")
+    assert agents[0][:3] == ["architects:hadid", "architects", 0]  # plugin record readable: not installed
+    assert agents[1][:3] == ["trixie", "project", 1] and '"effort": "low"' in agents[1][3]
     # No skill belongs to an agent: attribution is the research a skill cites, and an agent's list
     # of skills is a reference.
-    skills = dict(lib.query("SELECT invoke_as, attribution FROM skills", db=db)["rows"])
+    skills = dict(rows(db, "SELECT invoke_as, attribution FROM skills"))
     assert skills == {"trixie-makeup": "", "mc-generator": "", "architects:hadid-ground": "wright"}
-    rel = lib.query("SELECT source, target, type FROM relationships ORDER BY 1, 2", db=db)["rows"]
+    rel = rows(db, "SELECT source, target, type FROM relationships ORDER BY 1, 2")
     assert ["trixie", "mc-generator", "references"] in rel
     assert ["architects:hadid", "mc-generator", "references"] in rel
     assert ["architects:hadid-ground", "docs/architects/wright.md", "cites"] in rel
@@ -119,33 +125,14 @@ def test_agent_and_skill_searches_return_records(corpus):
     assert all(s["installed"] for s in lib.find("skill", "angular sculptural", installed_only=True, db=db))
 
 
-def test_queries_are_read_only_and_bounded(corpus, monkeypatch):
-    root, db = corpus
-    lib.index(root, db, log=lambda *_: None)
-    for sql in ("DELETE FROM passages", "SELECT * FROM vectors", "SELECT * FROM capabilities",
-                "SELECT name FROM sqlite_master", "ATTACH 'x.db' AS x", "SELECT 1; SELECT 2",
-                "SELECT load_extension('x')"):
-        assert "error" in lib.query(sql, db=db), sql
-    hit = lib.query("SELECT p.person FROM passages_fts f JOIN passages p ON p.id = f.rowid "
-                    "WHERE passages_fts MATCH ? ORDER BY bm25(passages_fts)", ["cantilevered"], db=db)
-    assert hit["rows"][0] == ["wright"]
-    assert lib.query("SELECT url FROM sources", db=db)["rows"] == [["https://example.org/wright"]]
-    monkeypatch.setattr(lib, "QUERY_ROWS", 2)
-    assert lib.query("SELECT id FROM passages", db=db)["truncated"]
-    monkeypatch.setattr(lib, "QUERY_SECONDS", 0.05)
-    forever = "WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM c) SELECT count(*) FROM c"
-    assert "stopped" in lib.query(forever, db=db)["error"]
-
-
 def test_activity_is_logged(corpus):
     import json
     root, db = corpus
     lib.index(root, db, log=lambda *_: None)
     lib.search("roof", db=db)
     lib.find("agent", "hair", db=db)
-    lib.query("SELECT 1", db=db)
     events = [json.loads(line)["event"] for line in lib.LOG.read_text().splitlines()]
-    assert {"index", "search", "search_agents", "query"} <= set(events)
+    assert {"index", "search", "search_agents"} <= set(events)
 
 
 def test_hybrid_search_finds_by_words_and_filters_by_person(corpus):
@@ -180,5 +167,5 @@ def test_invocation_names_come_from_the_plugin_manifest(corpus):
     root, db = corpus
     (root / "plugins/architects/.claude-plugin/plugin.json").write_text('{"name": "great-architects"}')
     lib.index(root, db, log=lambda *_: None)
-    names = {r[0] for r in lib.query("SELECT invoke_as FROM skills", db=db)["rows"]}
+    names = {r[0] for r in rows(db, "SELECT invoke_as FROM skills")}
     assert "great-architects:hadid-ground" in names and "trixie-makeup" in names
