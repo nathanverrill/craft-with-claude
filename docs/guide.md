@@ -215,7 +215,7 @@ How it fits together, briefly:
 
 ### More agents, as plugins
 
-22 agents are always loaded. 28 more are optional. Add this repo as a plugin source once, then install any of the five:
+22 agents are always loaded. 40 more are optional. Add this repo as a plugin source once, then install any of the six:
 
 ```
 /plugin marketplace add nathanverrill/craft-with-claude
@@ -229,6 +229,7 @@ How it fits together, briefly:
 | `makeup-artists` (1) | `kimchi` (Kim Chi)                                                                                                                               |
 | `painters` (3)       | `dali`, `lichtenstein`, `mondrian`                                                                                                               |
 | `formula-1` (5)      | `f1` checks the 2026 rules; `rwanda`, `mclaren`, `williams` and `partners` style the Rwanda circuit, team looks and partner displays             |
+| `clockmakers` (12)   | Clocks with gears: `harrison`, `clickspring`; tower clocks: `grimthorpe`, `pugin`; watches: `breguet`, `philippe`, `lange`, `daniels`, `dufour`, `journe`, `voutilainen`, `smith` |
 
 From your own copy, use `/plugin marketplace add ./`. Plugin agents carry the plugin's name (`architects:hadid`), but asking for "Zaha Hadid" still works.
 
@@ -437,6 +438,23 @@ Every agent is written from public material (videos, interviews, books, official
 | `trixie`       | Trixie Mattel                                                          | [docs/designers/trixie.md](designers/trixie.md)             | 20 linked sources |
 | `vermette`     | Patrice Vermette                                                       | [docs/designers/vermette.md](designers/vermette.md)         | 10 linked sources |
 | `williams`     | Williams (Formula 1 team)                                              | [docs/designers/williams.md](designers/williams.md)         | 25 linked sources |
+
+**Clockmakers and watchmakers**
+
+| Agent | Studied from | Research and citations | Sources |
+| --- | --- | --- | --- |
+| `breguet` | Abraham-Louis Breguet | [docs/clockmakers/breguet.md](clockmakers/breguet.md) | 25 linked sources |
+| `clickspring` | Chris Budiselic (Clickspring) | [docs/clockmakers/clickspring.md](clockmakers/clickspring.md) | 42 linked sources |
+| `daniels` | George Daniels | [docs/clockmakers/daniels.md](clockmakers/daniels.md) | 35 linked sources |
+| `dufour` | Philippe Dufour | [docs/clockmakers/dufour.md](clockmakers/dufour.md) | 26 linked sources |
+| `grimthorpe` | Edmund Beckett Denison, Lord Grimthorpe | [docs/clockmakers/grimthorpe.md](clockmakers/grimthorpe.md) | 13 linked sources |
+| `harrison` | John Harrison | [docs/clockmakers/harrison.md](clockmakers/harrison.md) | 21 linked sources |
+| `journe` | François-Paul Journe | [docs/clockmakers/journe.md](clockmakers/journe.md) | 19 linked sources |
+| `lange` | Ferdinand Adolph Lange | [docs/clockmakers/lange.md](clockmakers/lange.md) | 22 linked sources |
+| `philippe` | Adrien Philippe | [docs/clockmakers/philippe.md](clockmakers/philippe.md) | 14 linked sources |
+| `pugin` | Augustus Pugin | [docs/clockmakers/pugin.md](clockmakers/pugin.md) | 15 linked sources |
+| `smith` | Roger W. Smith | [docs/clockmakers/smith.md](clockmakers/smith.md) | 22 linked sources |
+| `voutilainen` | Kari Voutilainen | [docs/clockmakers/voutilainen.md](clockmakers/voutilainen.md) | 32 linked sources |
 
 If you're named here and want something corrected or removed, open an issue.
 

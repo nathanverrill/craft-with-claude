@@ -14,6 +14,7 @@ passes between them, and how to add one.
 | Look designers | 2 | 4 (`film-design`) | `docs/designers/` | A look brief for a place, vehicle or scene, and a review |
 | Face and character artists | 2 | 1 (`makeup-artists`) | `docs/designers/` | A look brief for a face, figure or costume, and a review |
 | Painters | 2 | 3 (`painters`) | `docs/designers/` | A look brief for a mural, facade, garden or scene, and a review |
+| Clockmakers and watchmakers | | 12 (`clockmakers`) | `docs/clockmakers/` | A design brief for a mechanical clock, watch or clock tower, and a review |
 | Formula 1 | | 5 (`formula-1`) | `docs/designers/` | A look brief for the Rwanda circuit, a team's look and sponsors, or a display of sponsored organizations |
 | `anatomy` | 1 | | `docs/designers/` | A check of a figure's proportions, pose, balance and joints, or a short pose spec |
 | `world-check` | 1 | | `WORLD_CONFIG.md` | A check of the build against this world's rules |

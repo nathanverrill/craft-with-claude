@@ -49,6 +49,12 @@ Everything is orchestrated by Claude Code. You can still Code, too.
 
 Oh yeah, it also works on XBOX, by voice, and it [translates](docs/guide.md#talking-from-your-phone-even-offline).
 
+Want a clock tower with a gear-driven clock inside, or a giant wristwatch you can walk around in? There are optional agents for that: famous clockmakers and watchmakers like John Harrison, Breguet, George Daniels and F.P. Journe, plus the designers of Big Ben's clock and tower. Install the `clockmakers` plugin ([how](docs/guide.md#more-agents-as-plugins)) and try:
+
+> "Build a clock tower designed by Pugin with its clockwork by Lord Grimthorpe."
+
+Every agent is based on a real person's technique and written from public sources, with citations ([sources](docs/guide.md#sources-and-citations)).
+
 See **[the full guide](docs/guide.md)**, and the **[runbook](docs/runbook.md)** for running, checking and fixing it.
 
 Origin story: I wanted to do builds in Minecraft by voice, while playing on Xbox Minecraft at the same time, and have the ability to make new agents, improve things etc, all by talking to the Claude app on my phone. And it worked :)

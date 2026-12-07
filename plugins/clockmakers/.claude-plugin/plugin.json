@@ -1,0 +1,6 @@
+{
+  "name": "clockmakers",
+  "description": "Clockmakers, watchmakers and a clock-tower architect for Craft with Claude: John Harrison, Lord Grimthorpe, Augustus Pugin, Abraham-Louis Breguet, Adrien Philippe, Ferdinand Adolph Lange, George Daniels, Philippe Dufour, François-Paul Journe, Kari Voutilainen, Roger W. Smith and Chris Budiselic (Clickspring). Each writes a design brief for a mechanical clock with gears, a watch or a clock tower and reviews it.",
+  "version": "1.0.0",
+  "license": "MIT"
+}

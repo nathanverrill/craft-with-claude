@@ -4,7 +4,7 @@
     "name": "Craft with Claude"
   },
   "metadata": {
-    "description": "Optional architects, designers, LEGO builders and Formula 1 agents for Craft with Claude"
+    "description": "Optional architects, designers, LEGO builders, clockmakers and Formula 1 agents for Craft with Claude"
   },
   "plugins": [
     {
@@ -36,6 +36,11 @@
       "name": "brick-builders",
       "source": "./plugins/brick-builders",
       "description": "LEGO builders for Craft with Claude: Deepak Shenoy, Nathan Sawaya, Jamie Berard, Paweł Kmieć (Sariel), Jason Allemann, Allan Bedford and Tom Alphin. Each builds so `bridge lego` turns the build into a real LEGO model and parts list."
+    },
+    {
+      "name": "clockmakers",
+      "source": "./plugins/clockmakers",
+      "description": "Clockmakers, watchmakers and a clock-tower architect for Craft with Claude: Harrison, Grimthorpe, Pugin, Breguet, Philippe, Lange, Daniels, Dufour, Journe, Voutilainen, Roger W. Smith and Clickspring. Each writes a design brief for a mechanical clock with gears, a watch or a clock tower and reviews it."
     }
   ]
 }
