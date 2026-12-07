@@ -332,3 +332,32 @@ def test_builds_under_way_at_once_keep_their_own_boxes():
     status.cover(((0, 64, 0), (12, 72, 12)), "a cherry tree")
     assert status.origin == (6, 75, 6)  # not halfway between the two
     assert set(status.sites) == {"a cherry tree", "a spaceship"}
+
+
+def test_blocks_go_in_while_the_shared_request_is_unlocked(tmp_path, monkeypatch):
+    import fcntl
+    from bridge import __main__ as bridge
+    monkeypatch.chdir(tmp_path)
+
+    class Request:
+        request, entries, failed, saved, covered = "a hut", {}, False, 0, None
+
+        def save(self):
+            Request.saved += 1
+
+        def cover(self, site, key=None, ground=None):
+            Request.covered = key
+
+    monkeypatch.setattr(bridge.Status, "attach", classmethod(lambda cls, rcon: Request()))
+    monkeypatch.setattr(bridge.live, "ground", lambda: None)
+    free = []
+
+    def send(*a, **k):  # another builder could take the lock now
+        with open("out/status.lock", "w") as fh:
+            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            free.append(True)
+        return 1, {"refused"}
+
+    monkeypatch.setattr(bridge, "send", send)
+    bridge.run_with_status(None, "hut", ["setblock 0 64 0 stone"], 0, (0, 64, 0), say="a hut")
+    assert free == [True] and Request.saved == 2 and Request.covered == "a hut"

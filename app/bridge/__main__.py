@@ -460,18 +460,26 @@ def run_with_status(rcon: Rcon, title: str, cmds: list[str], pace: float, pos,
         return ledger.record(site, take_snapshot(rcon, cmds), name=key or title, say=say,
                              into=joined and joined["id"], **record)["id"]
 
+    # The shared request is locked only while it is read and saved, not while the
+    # blocks go in, so builders working side by side place at the same time.
     with locked():
         open_request = Status.attach(rcon)  # `bridge status start` already showed the ask
         if open_request:
             key = say or open_request.request  # several builds may be under way at once
             if record is not None and site:
                 open_request.entries[key] = remember(key)
-            result = send(rcon, cmds, pace, open_request, label=title, say=say,
-                          request=key, entry=open_request.entries.get(key), site=site)
-            if site:  # the beacon over what now stands there
-                open_request.cover(site, key, live.ground())
-            open_request.save()  # keeps a failure and the beacon's cells for `status done`
-            return result
+            open_request.save()
+    if open_request:
+        sent, problems = send(rcon, cmds, pace, open_request, label=title, say=say,
+                              request=key, entry=open_request.entries.get(key), site=site)
+        with locked():  # read again: others may have changed it while this placed
+            now = Status.attach(rcon)
+            if now:
+                now.failed = now.failed or bool(problems)
+                if site:  # the beacon over what now stands there
+                    now.cover(site, key, live.ground())
+                now.save()  # keeps a failure and the beacon's cells for `status done`
+        return sent, problems
     entry = remember(say)
     origin = marker_over(site) if site else tuple(math.floor(v) for v in pos)
     with Status(rcon, say or title, origin) as status:
