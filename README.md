@@ -1,22 +1,14 @@
 # Craft with Claude
 
-![Two requests in the game, side by side: a Frank Lloyd Wright bungalow at dusk beside Fallingwater, and giant sheep set on fire on the beach, each with Claude's status bar showing the request](docs/images/bungalow-and-sheep.jpg)
+![Two views in the game, side by side: a Frank Lloyd Wright bungalow at dusk beside Fallingwater with Claude's status bar showing the request, and a wide view of the day's builds: an ice castle with a tall spire, a giant statue in a red gown, a giant robot, a tall painted mural and an island on pillars in the sky](docs/images/bungalow-and-builds.jpg)
 
 > Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
 A POC for using Claude Code to build in Minecraft, live.
 
-I wanted to do builds in Minecraft by voice, while playing on Xbox Minecraft at the same time, and have the ability to make new agents, improve things etc, all by talking to the Claude app on my phone. And it worked :)
-
-And it's multilingual! ([talk from your phone in any language](docs/guide.md#talking-from-your-phone-even-offline))
-
-![Giant sheep on a beach. Across the top, the request as it was heard, "make the sheet tiny and rainbow", and below it Claude's progress bar; a beacon marks the spot, with a Frank Lloyd Wright house behind](docs/images/claude-at-work.jpg)
-
-Say it and watch: your words appear in the game straight away, Claude's bar shows it working, and a beacon marks where the build is going up.
-
 ## Setting up
 
-You need [Claude Code](https://claude.com/claude-code), [Docker](https://www.docker.com/products/docker-desktop/) running, and Minecraft (Java or Bedrock).
+You need [Claude Code](https://claude.com/claude-code), [Docker](https://www.docker.com/products/docker-desktop/) running, and a Minecraft client (Java or Bedrock).
 
 ```sh
 git clone https://github.com/nathanverrill/craft-with-claude
@@ -27,23 +19,37 @@ Then say:
 
 > Let's rock
 
-That's it.
+**That's it.**
+
+---
+
+Once it starts, Claude will tell you what to do and what it's doing. When it's done setting up, you can try:
+
+> "Put some sheep there."
+
+And then:
+
+> "Light them on fire."
+
+But that isn't nearly as impressive as:
+
+> "Make a house designed by Frank Lloyd Wright with a car in the driveway designed by Frank Gehry. Put a big statue in front with makeup by Raven."
+
+Or
+
+Anything else. Just describe it.
+
+---
+
+Everything is orchestrated by Claude Code. You can still Code, too.
+
+Oh yeah, it also works on XBOX, by voice, and it [translates](docs/guide.md#talking-from-your-phone-even-offline).
 
 See **[the full guide](docs/guide.md)**, and the **[runbook](docs/runbook.md)** for running, checking and fixing it.
 
-p.s. It really is awesome.
+Origin story: I wanted to do builds in Minecraft by voice, while playing on Xbox Minecraft at the same time, and have the ability to make new agents, improve things etc, all by talking to the Claude app on my phone. And it worked :)
 
-## Some things it built
-
-![A tower from the bottom of the world to the build limit, a different scene on every level: a Japanese garden, a pagoda, a floating street, modern towers, a sky port with an airship, an enchanted garden and a citadel on top](docs/images/showcase-tower.jpg)
-
-Twelve builder agents at once, one layer each, from bedrock to the build limit.
-
-![A wide view over a forest: an ice castle with a tall spire, a giant statue in a red gown, a giant robot, a tall painted mural and an island on pillars in the sky](docs/images/world-panorama.jpg)
-
-A day's requests, side by side.
-
-![A house with red walls and hanging vines under a floating stone island, a waterfall falling past it, with a mural and a giant robot behind](docs/images/floating-island.jpg)
+Use /remote-control with this session and then say what you want: everyone in the game sees it straight away. Claude's bar shows it working, and a beacon marks where the build is going up.
 
 ## License
 

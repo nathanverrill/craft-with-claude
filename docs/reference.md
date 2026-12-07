@@ -106,17 +106,17 @@ Ports, all on this computer only unless noted: 25575 RCON, 1789 the live connect
 
 ## What is in `app/`
 
-About 6,600 lines of Python and shell in `app/bridge/`, `app/generators/` and `app/scripts/`. The bridge uses only the standard library; the live-connection client is optional.
+About 7,500 lines of Python and shell in `app/bridge/`, `app/generators/` and `app/scripts/`. The bridge uses only the standard library; the live-connection client is optional.
 
 - `app/docker-compose.yml`: the server, with the Geyser, Floodgate and mcpq plugins pinned. Each world version is a folder in `app/server/` (gitignored), chosen by `LEVEL`.
 - `app/actions.example.json`: the rules for game commands that also act on the Mac, off by default (copy it to `app/actions.json`, which is gitignored, to turn them on) (night turns on dark mode); the actions themselves are in `app/bridge/actions.py`. Delete the file to turn it off.
 - `app/patches/`: settings applied when the server starts: `geyser.json` (what Bedrock needs when running in Docker), `bstats.json` (turns off server usage statistics) and `mcpq.json` (lets the bridge reach the live connection from outside the container, and turns on its debug lines so every block it places is in the server log).
-- `app/bridge/`, about 25 files, none over 600 lines:
+- `app/bridge/`, about 30 files, none over 600 lines:
   - the command line: `__main__.py` (arguments and dispatch only), `commands.py` (the small commands), `request.py` (the prompt hook and `bridge status`), `startup.py` (`setup`, `play`, `web`);
   - where and how blocks go in: `where.py` (the player, their line of sight, where a build goes), `placing.py` (sending blocks, the undo snapshot, the beacon around a build), `live.py` (the live connection over mcpq), `rcon.py`, `geometry.py` (positions, commands, the world's rules), `spec.py` (box specs and command files), `builds.py` (parametric builds), `image.py` (pictures to blocks);
   - cubes and the world on disk: `cube.py` (the grid format and `cube`, `put`, `compare`), `region.py` (reading the world's region files), `survey.py`, `structure.py` (`.nbt` files), `saved.py`;
   - keeping track: `ledger.py` (the build list and undo), `worlds.py` (world versions), `status.py` (the beacon and bars), `stats.py` (logs and reports), `serverlog.py` (the copy of the server's log), `settings.py` (the limits), `common.py` (what all of them share);
-  - the rest: quick phrases (`fast.py`), the phone page (`web.py`), outside actions (`actions.py`), whole-second timing (`cadence.py`) and `bridge play`'s checks (`play.py`).
+  - the rest: quick phrases (`fast.py`), the phone page (`web.py`), outside actions (`actions.py`), whole-second timing (`cadence.py`), smooth noise for generators (`noise.py`) and `bridge play`'s checks (`play.py`).
 - `app/tests/`: pure-Python tests, no server needed.
 - `app/generators/`: `example.py`, a sample generator written as code, run as `python3 -m generators.example` (builders now write cubes of blocks instead, see `app/bridge/cube.py`).
 - `app/builds/`: made as you build and gitignored: builders' grids (`<name>/<name>.grid.json`), saved `.nbt` files and each world's build list (`.worlds/`).

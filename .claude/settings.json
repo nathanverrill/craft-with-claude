@@ -4,8 +4,7 @@
       "Bash(python3 -m bridge:*)",
       "Bash(app/scripts/backup.sh)",
       "Bash(docker compose --project-directory app ps:*)",
-      "Bash(docker compose --project-directory app logs:*)",
-      "Bash(python3 -m builds:*)"
+      "Bash(docker compose --project-directory app logs:*)"
     ],
     "ask": [
       "Bash(app/scripts/deploy.sh:*)"

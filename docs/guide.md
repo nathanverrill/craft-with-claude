@@ -94,7 +94,7 @@ The full lists are `WORDS` in `app/bridge/web.py`.
 
 ### Proving it works offline
 
-`app/scripts/prove_offline.sh` runs the phone page, whisper.cpp and the bridge inside a macOS sandbox that refuses every network connection except to this computer (`app/scripts/offline.sb`). It checks the internet really is refused, then sends a typed "sheep" and a spoken request for night in Spanish through the page, checks both happened in the game, and lists every connection the page held. The report goes to `app/logs/offline-proof-<date>.md`. Add `--keep` to leave the page running offline for a test from your phone, and `--language=el` or `--language=he` to speak Greek or Hebrew instead of Spanish (macOS's Melina and Carmit voices).
+`app/scripts/prove_offline.sh` runs the phone page, whisper.cpp and the bridge inside a macOS sandbox that refuses every network connection except to this computer (`app/scripts/offline.sb`). It checks the internet really is refused, then sends a typed "sheep" and a spoken request for night in Spanish through the page, checks both happened in the game, and lists every connection the page held. The report goes to `app/logs/offline-proof-<date>-<language>.md`. Add `--keep` to leave the page running offline for a test from your phone, and `--language=el` or `--language=he` to speak Greek or Hebrew instead of Spanish (macOS's Melina and Carmit voices).
 
 Tested on 4 December 2026: all 7 checks passed, and 10 of 13 Spanish requests spoken from a phone in airplane mode worked, including "otra" placing a saved 1,122-block tower in under a second. The Minecraft server runs outside the sandbox: players already signed in keep playing, but new sign-ins need Mojang or Xbox Live.
 
@@ -280,7 +280,7 @@ It's a game first. But a lot rubs off:
 - **Writing clear instructions.** Vague requests give vague builds.
 - **Architecture, art and design history.** Compare an agent's brief with the real thing.
 - **Geometry and measurement.** One block is one metre.
-- **Programming.** The bridge is plain standard-library Python with 290 tests. Add a shape to `app/bridge/builds.py` and test it without a server.
+- **Programming.** The bridge is plain standard-library Python with over 300 tests. Add a shape to `app/bridge/builds.py` and test it without a server.
 - **A way into computing.** From a sentence said out loud to reading an agent, editing a skill, and opening a pull request.
 - **Working together.** Several people, on any device, can build one site.
 
@@ -339,7 +339,7 @@ The library, a search over every agent's research, skills and instructions serve
 - **The bridge uses only Python's standard library**, plus an optional client for the live connection.
 - **The live connection only opens on your computer.** It's 25× faster than RCON but has no password, so it's bound to `127.0.0.1`. It never goes to Apex.
 - **The bridge checks what it sends**: whole-number positions, real block ids, plain names. `bridge cmd` is the exception: it runs any command as operator.
-- **A few commands skip the permission prompt:** `python3 -m bridge`, `python3 -m builds`, the backup script, and reading the server's status and logs. Edit `.claude/settings.json` to be asked each time. Deploys always ask.
+- **A few commands skip the permission prompt:** `python3 -m bridge`, the backup script, and reading the server's status and logs. Edit `.claude/settings.json` to be asked each time. Deploys always ask.
 - **The status hooks stay local**, showing your prompt only in your own server.
 - **Deploys are encrypted** (SFTP or FTPS only) and **never automatic**.
 - **Downloads are pinned** to exact versions in `app/docker-compose.yml`.

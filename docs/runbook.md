@@ -65,7 +65,7 @@ If the upload fails with "530 Authentication failed", the Apex login in `app/dep
 | Bedrock can't join | The computer's address changed | Say "let's rock" (setup updates the address), then restart |
 | iPhone fails with "Terracotta" | Local network access off | Settings → Privacy & Security → Local Network → Minecraft |
 | The status bar keeps naming an old request | Agents of an earlier request still listed | `python3 -m bridge status done --force` |
-| Phone page: requests look stuck | Not a quick phrase, and no internet for Claude | The page answers at once since the fix; say it as a quick phrase or in English |
+| Phone page: requests look stuck | Not a quick phrase, and no internet for Claude | The page answers at once with what it heard; say it as a quick phrase, or wait for the internet |
 | Phone page: a language is misheard | whisper guessing the language | Start it with `CRAFT_SPEECH_LANGUAGE=es` (or `el`, `he`) |
 | Phone page: microphone won't open | Certificate not trusted on the phone | Tap "Set up the microphone" and trust the certificate once |
 | Night doesn't turn the Mac dark | macOS permission, or no rules file | Allow the terminal to control System Events; `cp app/actions.example.json app/actions.json` (off by default) |

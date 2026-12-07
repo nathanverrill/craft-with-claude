@@ -6,7 +6,7 @@ Where things stand on 7 December 2026, for a new session starting with no contex
 
 ## State
 
-- **Branch:** `main`, pushed and clean. 290 tests pass (`cd app && PYTHONPATH=. uvx pytest -q tests`, or `pytest` where it is installed). The latest code release on GitHub, `release-2026-12-04`, is older than `main`.
+- **Branch:** `main`. 307 tests pass (`cd app && PYTHONPATH=. uvx pytest -q tests`, or `pytest` where it is installed). The latest code release on GitHub, `release-2026-12-04`, is older than `main`.
 - **Other branches:**
   - `library`: the library (search over every agent's research and skills, its own container and MCP server), set aside on 7 December to keep the application simple. How to bring it back is in `docs/changes/2026-12-07-library-set-aside.md`.
   - `opencode-experiment`: kept on purpose and not for merging. It swaps Claude Code for OpenCode, which doesn't apply `.claude/settings.json`, so the rules that hide secrets don't hold there.
