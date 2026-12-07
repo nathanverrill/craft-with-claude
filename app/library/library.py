@@ -345,7 +345,7 @@ def _embed_missing(con, log) -> int:
     records = con.execute("SELECT DISTINCT hash, name || char(10) || description FROM capabilities WHERE hash NOT IN "
                           "(SELECT hash FROM capability_vectors WHERE model = ?)", (KEY,)).fetchall()
     todo = [("vectors", pid, t) for pid, t in passages] + [("capability_vectors", h, t) for h, t in records]
-    embedded = 0
+    embedded, stop = 0, False
     for i in range(0, len(todo), 16):
         batch = todo[i:i + 16]
         try:
@@ -356,11 +356,14 @@ def _embed_missing(con, log) -> int:
                 break
             # The endpoint refused something in this batch: send each text alone and
             # leave out the ones it refuses, so one passage cannot hold up the rest.
-            done = []
+            done, stop = [], False
             for item in batch:
                 try:
                     done.append((item, embed([item[2]], "passage")[0]))
                 except urllib.error.HTTPError as one:
+                    if one.code not in (400, 413, 422):  # rate limit or outage: later
+                        stop = True
+                        break
                     log(f"embedding refused for {item[0]} {item[1]} ({one.code}); left out")
             batch, vecs = [item for item, _ in done], [v for _, v in done]
         except OSError as e:  # endpoint down: the next run fills the gap
@@ -370,6 +373,9 @@ def _embed_missing(con, log) -> int:
             con.execute(f"INSERT OR REPLACE INTO {table} VALUES (?,?,?)", (key, KEY, v.tobytes()))
         con.commit()
         embedded += len(batch)
+        if stop:
+            log(f"embeddings paused (rate limit or outage); {len(todo) - embedded} left for later")
+            break
     return embedded
 
 
