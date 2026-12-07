@@ -75,6 +75,8 @@ If the upload fails with "530 Authentication failed", the Apex login in `app/dep
 
 ## Logs and reports
 
+The bridge's logs are below; the Minecraft server keeps its own, and what each can and cannot see is in [logging.md](logging.md).
+
 - `app/logs/events.jsonl`: every request heard, status step, batch of blocks, quick phrase, outside action, undo and deploy.
 - `app/logs/turns.jsonl`: each Claude Code turn, with time, tokens and agents.
 - `python3 -m bridge report --since <YYYY-MM-DD>` writes a report to `app/logs/`.

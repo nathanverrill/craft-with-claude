@@ -7,6 +7,7 @@ services:
     image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
     environment:
       EULA: "TRUE"
+      TZ: UTC # the server log's times match the bridge's logs (UTC)
       TYPE: PAPER
       VERSION: "26.3" # keep in sync with the Apex server
       PAPER_BUILD: "273"
@@ -38,6 +39,9 @@ services:
     volumes:
       - ./server:/data
       - ./patches:/patches:ro
+    logging: # the container's own copy of the server log; the server also keeps logs/ itself
+      driver: json-file
+      options: { max-size: 20m, max-file: "10" }
     restart: unless-stopped
 
   # The library: every agent's research, skills and instructions, searchable by words and meaning

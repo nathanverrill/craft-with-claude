@@ -279,3 +279,11 @@ def test_a_turn_that_changed_nothing_counts_as_failed(tmp_path, monkeypatch):
     with log.open("a") as fh:
         fh.write(json.dumps({"ts": "2026-12-03T10:00:05Z", "kind": "cmd", "command": "give steve apple"}) + "\n")
     assert main.changed_in_game_since(t0)
+
+
+def test_the_status_bar_keeps_the_servers_own_logging_on():
+    rcon = FakeRcon()
+    status_for(rcon).start(place_marker=False)
+    assert "gamerule send_command_feedback false" in rcon.sent  # no command lines in chat
+    assert "gamerule log_admin_commands true" in rcon.sent  # but the server log keeps them
+    assert "gamerule log_admin_commands false" not in rcon.sent

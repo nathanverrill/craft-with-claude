@@ -1,0 +1,72 @@
+# Logging
+
+> Craft with Claude · © 2026 Nathan Verrill · [github.com/nathanverrill/craft-with-claude](https://github.com/nathanverrill/craft-with-claude) · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
+
+The bridge and the Minecraft server each keep their own log of what happens. They share nothing, so
+one can be checked against the other. Both stay on this computer and are gitignored.
+
+| | Application (the bridge) | Minecraft server |
+| --- | --- | --- |
+| Where | `app/logs/` | `app/server/logs/` (`latest.log`; Paper's default is to compress each finished log beside it as `YYYY-MM-DD-N.log.gz`), and `docker compose --project-directory app logs mc` |
+| Format | JSON lines (`events.jsonl`, `blocks.jsonl`, `turns.jsonl`, `worlds.jsonl`) | Paper's text log, `[HH:MM:SS INFO]` |
+| Times | UTC, ISO 8601 with milliseconds (`2026-12-07T04:51:03.415Z`) | UTC (`TZ: UTC` in `docker-compose.yml`); the date is in the archive's name |
+| Archives | kept as they are; nothing rotates or deletes them | Paper compresses each finished log into `logs/`; the container's own copy keeps the last 10 files of 20 MB |
+
+## What the server records on its own
+
+Two game rules decide it, and the bridge sets both when a status bar starts:
+
+- `send_command_feedback false`: no `[Rcon: ...]` lines in chat.
+- `log_admin_commands true`: the same lines go to the server log instead. (Vanilla sends them to
+  operators' chat only while `send_command_feedback` is on, and to the log while `log_admin_commands`
+  is on, so the two are independent.) Before v2 the bridge turned this off; it never does now.
+
+What reaches the server log, checked against the running server (Paper 26.3 build 273):
+
+| Activity | In the server log? |
+| --- | --- |
+| Players joining, leaving, chatting, dying | Yes |
+| RCON connections | Yes, as "Thread RCON Client ... started" with no command |
+| `setblock` over RCON | Yes: "Changed the block at x, y, z" |
+| `fill` over RCON | Only the result: "Successfully filled N block(s)", with no coordinates |
+| Other RCON commands that change something (`gamerule`, `bossbar`, `tp`, `give`) | Yes, as the result text |
+| RCON commands that only read (`list`, `time query`) | No |
+| Blocks placed over the live connection (mcpq), which is most builds | **No** |
+| `bridge undo` (also sent over mcpq) | **No** |
+| Structure placement (`bridge place`, `bridge put` of a .nbt) | Not tested; `place template` over RCON prints a result line, anything sent over mcpq does not appear |
+| Entities (mobs, the beacon) | Deaths and teleports of players only; spawns by command show as the result text |
+| Water, fire, growth, explosions | No |
+
+The command text itself is never in the server log for RCON: only what the command answered.
+
+## CoreProtect
+
+CoreProtect (a plugin that records block, entity and container changes in a database) was
+investigated and **not installed**:
+
+- **Paper 26.3 is not supported by a public release.** The newest on Modrinth and Hangar, 24.1
+  (2026-09-24), lists Minecraft 1.16.5 to 26.2. Its maintainer said on 2026-10-24 that the code
+  base supports 26.3 and that the compiled build (v25) is on the project's Patreon; the README
+  links `coreprotect.net/latest` for 26.3. Nothing was downloaded or run.
+- **It logs by listening to Bukkit events** (`BlockPlaceEvent`, `BlockBreakEvent`, explosions,
+  burning, fading, spreading, pistons, entity and container listeners). Its only command listener is
+  `PlayerCommandPreprocessEvent`, so it sees commands typed by players and none from RCON or the
+  console. By how it is built, it would not see `fill` or `setblock` run from RCON, blocks the mcpq
+  plugin sets through the server's API, or the bridge's undo, because none of those fire the player
+  events it listens for. It has an API for other plugins to log changes (`BlockAPI`); neither the
+  bridge nor mcpq calls it. This is from reading its source, not from running it.
+- To test it for real, it would need the 26.3 build and a server restart (which disconnects the
+  player).
+
+## What cannot be recorded independently
+
+- Blocks placed over the live connection and their undo: only the bridge's `blocks.jsonl` has them.
+- The text of RCON commands: only the bridge's `blocks.jsonl` and `events.jsonl` have it.
+- Anything a player does is in the server log, but not in the bridge's.
+
+## Private information
+
+The server log holds player names and, when a player joins, their network address; the bridge's
+`events.jsonl` holds prompts as typed. Neither is committed, neither is sent anywhere, and Claude
+is told not to read `app/server/` (see `CLAUDE.md`). Read the server log through
+`docker compose logs`, and strip addresses when showing it.

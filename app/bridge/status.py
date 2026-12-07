@@ -25,7 +25,6 @@ STATE = Path("out/status.json")
 SHOW_DONE = 4  # seconds the finished state stays up
 PREFIX = "Claude: "  # every request bar starts with who is doing it
 COORDS = re.compile(r"-?\d+")
-QUIET_RULES = ("send_command_feedback", "log_admin_commands")
 GAP = 3  # blocks between the top of the build and its beacon
 MAX_Y = 319
 LOCK = Path("out/status.lock")
@@ -286,9 +285,10 @@ class Status:
 
     # -- lifecycle --------------------------------------------------------
     def start(self, place_marker: bool = True) -> None:
-        # Keep chat clean: only the boss bars should show, not "[Rcon: ...]" lines.
-        for rule in QUIET_RULES:
-            self.rcon.command(f"gamerule {rule} false")
+        # Chat stays clean (no "[Rcon: ...]" lines), but the server keeps logging admin
+        # commands to its own log: feedback goes to chat, log_admin_commands to the log.
+        self.rcon.command("gamerule send_command_feedback false")
+        self.rcon.command("gamerule log_admin_commands true")
         self._add_bar(BAR, PREFIX + self.request, "yellow", "progress")
         self._set_value(BAR, 0)
         if place_marker:  # else wait until the build's site is known
