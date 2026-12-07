@@ -452,13 +452,14 @@ def run_with_status(rcon: Rcon, title: str, cmds: list[str], pace: float, pos,
     with locked():
         open_request = Status.attach(rcon)  # `bridge status start` already showed the ask
         if open_request:
-            if record is not None and site:  # every step of a request is one build
-                # named after the request, not after whichever file ran first
-                open_request.entry = remember(open_request.entry, open_request.request)
+            key = say or open_request.request  # several builds may be under way at once
+            if record is not None and site:  # every step of one build is one entry,
+                # named after what was asked for it, not after whichever file ran first
+                open_request.entries[key] = remember(open_request.entries.get(key), key)
             if site:
-                open_request.cover(site)
+                open_request.cover(site, key)
             result = send(rcon, cmds, pace, open_request, label=title, say=say,
-                          request=open_request.request, entry=open_request.entry, site=site)
+                          request=key, entry=open_request.entries.get(key), site=site)
             open_request.save()  # keeps a failure and the beacon's cells for `status done`
             return result
     remember()

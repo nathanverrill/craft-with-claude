@@ -225,7 +225,10 @@ class Status:
         self.total, self.step, self.failed = 0, 1, False
         self.located = False  # True once the beacon stands at the build's site
         self.site = None  # the box holding everything this request has built so far
-        self.entry = None  # the ledger entry this request's steps are recorded in
+        # Several builds can run at once under one open status: each is recorded and
+        # marked on its own, keyed by what was asked for it (`--say`).
+        self.entries: dict[str, int] = {}  # what was asked -> its ledger entry
+        self.sites: dict[str, tuple] = {}  # what was asked -> the box built for it
         self.note = ""  # on failure: why, for the line in chat
         self.placed: dict[tuple[int, int, int], str] = {}  # cells we took, and their block
 
@@ -261,11 +264,14 @@ class Status:
         self.origin, self.located = tuple(origin), True
         self._place_marker()
 
-    def cover(self, site) -> None:
-        """Keep the beacon over everything built so far: as later steps build
-        wider or higher, it moves to stay centred above them."""
+    def cover(self, site, key: str | None = None) -> None:
+        """Keep the beacon over the build now growing: as its later steps build
+        wider, it moves to stay centred above them. `key` names the build, so
+        builds running at once each keep their own box."""
         self.site = union(self.site, site)
-        over = marker_over(self.site)
+        key = key or self.request
+        self.sites[key] = union(self.sites.get(key), site)
+        over = marker_over(self.sites[key])
         if over != self.origin or not self.placed:
             self.move(over)
 
@@ -438,7 +444,8 @@ class Status:
         path.parent.mkdir(exist_ok=True)
         path.write_text(json.dumps({
             "id": self.id, "request": self.request, "origin": self.origin, "located": self.located,
-            "site": self.site, "entry": self.entry,
+            "site": self.site, "entries": self.entries,
+            "sites": self.sites,
             "placed": [[*cell, block] for cell, block in self.placed.items()],
             "agents": self.agents, "etas": self.etas, "owners": self.owners,
             "failed": self.failed}))
@@ -463,7 +470,8 @@ class Status:
         status.agents, status.failed = data["agents"], data["failed"]
         status.etas = data.get("etas", {})
         status.owners = data.get("owners", {})
-        status.located, status.entry = data["located"], data.get("entry")
+        status.located, status.entries = data["located"], data.get("entries", {})
+        status.sites = {k: tuple(tuple(c) for c in v) for k, v in data.get("sites", {}).items()}
         if data.get("site"):
             status.site = tuple(tuple(corner) for corner in data["site"])
         status.placed = {(x, y, z): block for x, y, z, block in data["placed"]}

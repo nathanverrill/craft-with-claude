@@ -303,3 +303,14 @@ def test_the_request_id_is_kept_across_commands_and_reaches_the_logs(tmp_path, m
     stats.log_blocks(["setblock 1 2 3 stone"], "x", "rcon")
     for name in ("events.jsonl", "blocks.jsonl"):
         assert json.loads((tmp_path / name).read_text().splitlines()[-1])["req"] == first.id
+
+
+def test_builds_under_way_at_once_keep_their_own_boxes():
+    rcon = FakeRcon()
+    status = status_for(rcon)
+    status.cover(((0, 64, 0), (10, 70, 10)), "a cherry tree")
+    status.cover(((200, 64, 200), (210, 70, 210)), "a spaceship")  # another build, far away
+    assert status.origin == (205, 74, 205)  # the beacon goes to the build now growing
+    status.cover(((0, 64, 0), (12, 72, 12)), "a cherry tree")
+    assert status.origin == (6, 74, 6)  # not halfway between the two
+    assert set(status.sites) == {"a cherry tree", "a spaceship"}
