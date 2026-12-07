@@ -48,10 +48,18 @@ PLUGINS_FILE = Path(os.environ.get("LIBRARY_PLUGINS_FILE")
 BASE_URL = os.environ.get("EMBED_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/")
 API_KEY = os.environ.get("EMBED_API_KEY", "")
 
-MODEL = os.environ.get("EMBED_MODEL", "nvidia/nemotron-3-embed-1b:free")
-DIMS = int(os.environ.get("EMBED_DIMS", "2048"))
+MODEL = os.environ.get("EMBED_MODEL", "qwen/qwen3-embedding-8b")
+DIMS = int(os.environ.get("EMBED_DIMS", "4096"))
+# What goes before a search and before a passage. Qwen3-Embedding wants a one-line task
+# instruction on the search and nothing on the passages; E5 and Nemotron want "query: " and
+# "passage: ". "\n" in a setting is a line break.
+QUERY_PREFIX = os.environ.get("EMBED_QUERY_PREFIX", (
+    "Instruct: Given a request for a Minecraft build or a question about a designer's or "
+    "builder's technique, retrieve the research, skills and agents that answer it\\nQuery: ")).replace("\\n", "\n")
+PASSAGE_PREFIX = os.environ.get("EMBED_PASSAGE_PREFIX", "").replace("\\n", "\n")
 CHARS = 12000  # the most of a passage the model is sent
-KEY = f"{MODEL}:{DIMS}"  # vectors are stored under this, so changing either re-embeds
+# Vectors are stored under this, so changing the model, its size or the passage prefix re-embeds.
+KEY = f"{MODEL}:{DIMS}:{hashlib.sha256(PASSAGE_PREFIX.encode()).hexdigest()[:8]}"
 
 # What is in the library, and what kind of thing each file is. Research is the people's own
 # folders under docs/; the documents at the top of docs/ are about running the project.
@@ -229,10 +237,10 @@ def catalog(root: Path, files: dict[str, str], plugins: set[str] | None) -> tupl
 
 def embed(texts: list[str], role: str) -> list[array.array]:
     """Unit-length vectors of DIMS numbers for texts, from the OpenAI-compatible endpoint.
-    `role` is "query" or "passage" (the prefix the model expects). Every call is logged, with the
+    `role` is "query" or "passage" (QUERY_PREFIX or PASSAGE_PREFIX goes in front). Every call is logged, with the
     usage the provider reports."""
     began = time.time()
-    body = json.dumps({"model": MODEL, "input": [f"{role}: " + t[:CHARS] for t in texts]}).encode()
+    body = json.dumps({"model": MODEL, "input": [(QUERY_PREFIX if role == "query" else PASSAGE_PREFIX) + t[:CHARS] for t in texts]}).encode()
     req = urllib.request.Request(BASE_URL + "/embeddings", data=body, headers={
         "Content-Type": "application/json", **({"Authorization": f"Bearer {API_KEY}"} if API_KEY else {})})
     try:

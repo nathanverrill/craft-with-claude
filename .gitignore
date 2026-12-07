@@ -31,3 +31,7 @@ app/library/library.env
 # Game commands that act outside the game: off unless copied from app/actions.example.json
 app/actions.json
 .DS_Store
+
+# Any copy of the library settings holds the embeddings key
+app/library/*env*
+!app/library/library.env.example

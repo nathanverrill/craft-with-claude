@@ -334,7 +334,7 @@ The library helps Claude find who can help, which techniques exist and what they
 
 It only answers: whether to start an agent or load a skill is Claude's choice. The markdown stays the source of truth; the library re-indexes it every minute. Every search and embedding call is logged in `app/library/data/activity.jsonl`, with the provider's reported usage.
 
-The meaning half needs an embedding model from any OpenAI-compatible endpoint. Which one is set only in `app/library/library.env` (`EMBED_BASE_URL`, `EMBED_MODEL`, `EMBED_DIMS`, `EMBED_API_KEY`), made from `library.env.example` the first time you say "let's rock". The default is OpenRouter, so it needs your key there. Until it works, the library searches by words alone and catches up later. After editing the file: `docker compose --project-directory app up -d library`.
+The meaning half needs an embedding model from any OpenAI-compatible endpoint. Which one is set only in `app/library/library.env` (`EMBED_BASE_URL`, `EMBED_MODEL`, `EMBED_DIMS`, `EMBED_API_KEY`, and the optional `EMBED_QUERY_PREFIX` and `EMBED_PASSAGE_PREFIX`), made from `library.env.example` the first time you say "let's rock". The default is `qwen/qwen3-embedding-8b` on OpenRouter, so it needs your key there; searches carry a one-line task instruction, as that model expects. Until it works, the library searches by words alone and catches up later. After editing the file: `docker compose --project-directory app up -d library`.
 
 ## Security
 
