@@ -1,6 +1,6 @@
 ---
 name: gaudi-principles
-description: Use when directing a design in Antoni Gaudí's manner.
+description: Antoni Gaudí's architectural technique. Use when directing a design in Antoni Gaudí's manner.
 research:
   - docs/architects/gaudi.md
 ---

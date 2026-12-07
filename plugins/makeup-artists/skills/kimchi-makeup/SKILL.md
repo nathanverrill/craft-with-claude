@@ -1,6 +1,6 @@
 ---
 name: kimchi-makeup
-description: Use when directing the look of a face, figure or character in Kim Chi's manner.
+description: Kim Chi's makeup technique. Use when directing the look of a face, figure or character in Kim Chi's manner.
 research:
   - docs/designers/kimchi.md
 ---

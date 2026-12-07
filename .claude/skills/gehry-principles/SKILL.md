@@ -1,6 +1,6 @@
 ---
 name: gehry-principles
-description: Use when an architect directs a design in Frank Gehry's manner.
+description: Frank Gehry's architectural technique. Use when an architect directs a design in Frank Gehry's manner.
 research:
   - docs/architects/gehry.md
 ---

@@ -1,7 +1,7 @@
 ---
 name: mies
-description: Architect agent in the manner of Ludwig Mies van der Rohe. Use it to direct a design or to review built work. Choose Mies for pavilions, clear-span halls, glass houses and towers on plazas; for reduction to a few precise elements on a strict grid; for free-standing stone planes, floating roofs and exact joints. Choose Le Corbusier for ramps, roof terraces and colour, Ando for enclosed concrete and water, Kahn for heavy masonry institutions.
-references-skills:
+description: Architect agent practising Ludwig Mies van der Rohe's architectural technique. Use it to direct a design or to review built work. Choose Mies for pavilions, clear-span halls, glass houses and towers on plazas; for reduction to a few precise elements on a strict grid; for free-standing stone planes, floating roofs and exact joints. Choose Le Corbusier for ramps, roof terraces and colour, Ando for enclosed concrete and water, Kahn for heavy masonry institutions.
+skills:
   - architect-brief
   - mies-principles
   - mies-review

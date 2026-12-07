@@ -1,6 +1,6 @@
 ---
 name: rage-build
-description: Use whenever a factory, machine, power plant, rig, train line or moving vehicle is designed, generated or reviewed in RagePlaysGames' style, with or without the Create mod.
+description: RagePlaysGames' industrial building technique. Use whenever a factory, machine, power plant, rig, train line or moving vehicle is designed, generated or reviewed in RagePlaysGames' style, with or without the Create mod.
 research:
   - docs/builders/rage.md
 ---

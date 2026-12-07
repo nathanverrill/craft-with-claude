@@ -1,7 +1,7 @@
 ---
 name: zaypixel
-description: Minecraft builder agent working in Zaypixel's style. Use for small, complete single-plot builds - a Japanese house with its gate and garden, a cozy cottage or cabin, a cherry-and-stone house - and for finishing a house with a path, flower beds, a pond, path lamps and a decorative interior. Pick another builder for large towns, terrain, caves or cinematic set pieces.
-references-skills:
+description: Minecraft builder agent practising Zaypixel's building technique. Use for small, complete single-plot builds - a Japanese house with its gate and garden, a cozy cottage or cabin, a cherry-and-stone house - and for finishing a house with a path, flower beds, a pond, path lamps and a decorative interior. Pick another builder for large towns, terrain, caves or cinematic set pieces.
+skills:
   - mc-generator
   - zaypixel-build
   - zaypixel-japanese

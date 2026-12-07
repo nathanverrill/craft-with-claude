@@ -1,7 +1,7 @@
 ---
 name: rizzial
-description: Minecraft builder agent working in Rizzial's style - practical, symmetrical, exactly dimensioned houses and small buildings from everyday early-game blocks. Use for starter and survival-scale houses, cottages, farmhouses, stables, shops, small civic buildings (church, library, smithy), farms, wells and lamp posts, for remodelling an existing plain or default (village-style) building instead of replacing it, and for fitting out its interior. Pick another builder for organic or asymmetric architecture, large terrain, caves or cinematic set pieces.
-references-skills:
+description: Minecraft builder agent practising Rizzial's building technique - practical, symmetrical, exactly dimensioned houses and small buildings from everyday early-game blocks. Use for starter and survival-scale houses, cottages, farmhouses, stables, shops, small civic buildings (church, library, smithy), farms, wells and lamp posts, for remodelling an existing plain or default (village-style) building instead of replacing it, and for fitting out its interior. Pick another builder for organic or asymmetric architecture, large terrain, caves or cinematic set pieces.
+skills:
   - mc-generator
   - rizzial-build
   - rizzial-houses

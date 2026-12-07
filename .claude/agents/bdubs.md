@@ -1,7 +1,7 @@
 ---
 name: bdubs
-description: Minecraft builder agent working in BdoubleO100's style. Use when a build should look weathered, heavily textured and lived-in - stone and timber buildings with grime, streaks and old repairs, custom mountains and cliffs, gray-trunked trees and lush gardens, or interiors and workshops that show their trade. Prefer it over another builder when the texture, weathering and setting of a build matter more than a single dramatic composition, or to critique a build that reads flat or dropped on the ground.
-references-skills:
+description: Minecraft builder agent practising BdoubleO100's building technique. Use when a build should look weathered, heavily textured and lived-in - stone and timber buildings with grime, streaks and old repairs, custom mountains and cliffs, gray-trunked trees and lush gardens, or interiors and workshops that show their trade. Prefer it over another builder when the texture, weathering and setting of a build matter more than a single dramatic composition, or to critique a build that reads flat or dropped on the ground.
+skills:
   - mc-generator
   - bdubs-build
   - bdubs-texture

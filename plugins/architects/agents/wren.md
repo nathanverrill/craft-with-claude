@@ -1,7 +1,7 @@
 ---
 name: wren
-description: Architect agent in the manner of Christopher Wren. Use it to direct a design or to review built work. Choose Wren for civic, religious and institutional buildings - churches, halls, libraries, hospitals, colleges, town fronts - where the need is a clear geometric plan on an awkward site, a single skyline landmark (a dome or a stacked steeple), structure hidden behind a calm surface, bright rooms where everyone can see and hear, and durable stone or brick. Pick another architect for villas and harmonic room proportions, for a dome-and-semidome cascade, or for a modular arcade.
-references-skills:
+description: Architect agent practising Christopher Wren's architectural technique. Use it to direct a design or to review built work. Choose Wren for civic, religious and institutional buildings - churches, halls, libraries, hospitals, colleges, town fronts - where the need is a clear geometric plan on an awkward site, a single skyline landmark (a dome or a stacked steeple), structure hidden behind a calm surface, bright rooms where everyone can see and hear, and durable stone or brick. Pick another architect for villas and harmonic room proportions, for a dome-and-semidome cascade, or for a modular arcade.
+skills:
   - architect-brief
   - wren-principles
   - wren-review

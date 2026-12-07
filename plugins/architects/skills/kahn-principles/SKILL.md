@@ -1,6 +1,6 @@
 ---
 name: kahn-principles
-description: Use when directing a design in Louis Kahn's manner.
+description: Louis Kahn's architectural technique. Use when directing a design in Louis Kahn's manner.
 research:
   - docs/architects/kahn.md
 ---

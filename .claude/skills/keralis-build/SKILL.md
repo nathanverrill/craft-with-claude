@@ -1,6 +1,6 @@
 ---
 name: keralis-build
-description: Use whenever a town, city district, street, block of houses, row houses, apartment block, office tower, harbour front or modern house is planned, generated or reviewed in Keralis's style.
+description: Keralis's city-building technique. Use whenever a town, city district, street, block of houses, row houses, apartment block, office tower, harbour front or modern house is planned, generated or reviewed in Keralis's style.
 research:
   - docs/builders/keralis.md
 ---

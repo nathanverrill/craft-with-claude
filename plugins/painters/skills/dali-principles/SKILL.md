@@ -1,6 +1,6 @@
 ---
 name: dali-principles
-description: Use when directing the look of a mural, sculpture, garden, landscape or whole scene in Salvador Dalí's surrealist manner.
+description: Salvador Dalí's painting technique. Use when directing the look of a mural, sculpture, garden, landscape or whole scene in Salvador Dalí's surrealist manner.
 research:
   - docs/designers/dali.md
 ---

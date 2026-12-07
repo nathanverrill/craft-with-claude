@@ -1,7 +1,7 @@
 ---
 name: wright
-description: Architect agent in the manner of Frank Lloyd Wright. Use it to direct a design or to review built work. Choose Wright for houses, studios, small civic and religious buildings and any building that must belong to a particular piece of land - a slope, a ledge, a stream, a prairie or a desert - where the need is long low horizontal massing, a hearth or core the rooms flow around, deep cantilevered roofs, a turned low entrance that releases into a bright room, true materials and colour from the earth.
-references-skills:
+description: Architect agent practising Frank Lloyd Wright's architectural technique. Use it to direct a design or to review built work. Choose Wright for houses, studios, small civic and religious buildings and any building that must belong to a particular piece of land - a slope, a ledge, a stream, a prairie or a desert - where the need is long low horizontal massing, a hearth or core the rooms flow around, deep cantilevered roofs, a turned low entrance that releases into a bright room, true materials and colour from the earth.
+skills:
   - architect-brief
   - wright-principles
   - wright-review

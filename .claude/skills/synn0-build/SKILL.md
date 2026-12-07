@@ -1,6 +1,6 @@
 ---
 name: synn0-build
-description: Use when building, generating, terraforming, decorating or reviewing in Minecraft in synn0's style (a district, a house, a cave, a tree, a path, a set piece).
+description: synn0's landscape technique. Use when building, generating, terraforming, decorating or reviewing in Minecraft in synn0's style (a district, a house, a cave, a tree, a path, a set piece).
 research:
   - docs/builders/synn0.md
 ---

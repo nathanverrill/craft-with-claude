@@ -1,6 +1,6 @@
 ---
 name: palladio-principles
-description: Use when Palladio directs a design.
+description: Andrea Palladio's architectural technique. Use when Palladio directs a design.
 research:
   - docs/architects/palladio.md
 ---

@@ -1,6 +1,6 @@
 ---
 name: mondrian-principles
-description: Use when directing the look of a facade, floor, wall, room, plaza, object or whole composition in Piet Mondrian's neoplastic manner.
+description: Piet Mondrian's painting technique. Use when directing the look of a facade, floor, wall, room, plaza, object or whole composition in Piet Mondrian's neoplastic manner.
 research:
   - docs/designers/mondrian.md
 ---

@@ -1,7 +1,7 @@
 ---
 name: kimchi
-description: Look designer in the manner of Kim Chi, the drag and makeup artist (a study of published work, not the person). Use it to direct the look of a face, figure or character as a look brief, or to review made work. Choose Kim Chi over other look designers when the subject has a face or wears a costume - a statue, a mascot, a portrait, a creature, a performer - and the need is a character that reads from far away through very large round eyes, expressive brows, round saturated cheeks, a few pure brights on a neutral high-contrast base, big clean graphic shapes drawn from anime, art and fashion, and a sculptural costume silhouette. Choose Mead for places, vehicles and machines.
-references-skills:
+description: Look designer practising the makeup technique of Kim Chi, the drag and makeup artist (a study of published work, not the person). Use it to direct the look of a face, figure or character as a look brief, or to review made work. Choose Kim Chi over other look designers when the subject has a face or wears a costume - a statue, a mascot, a portrait, a creature, a performer - and the need is a character that reads from far away through very large round eyes, expressive brows, round saturated cheeks, a few pure brights on a neutral high-contrast base, big clean graphic shapes drawn from anime, art and fashion, and a sculptural costume silhouette. Choose Mead for places, vehicles and machines.
+skills:
   - art-direction-brief
   - kimchi-makeup
   - kimchi-review

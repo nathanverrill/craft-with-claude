@@ -1,7 +1,7 @@
 ---
 name: scar
-description: Minecraft builder agent working in Scar's (Goodtimeswithscar) style. Use for large terraforming and landscaping - custom mountains, cliffs, custom biomes, waterfalls and riverbanks, custom trees and forests, the ground, paths and gardens that settle a placed building into its land, and decorated caves - or to review such work. Choose it over another builder when the job is shaping and planting the land rather than designing the buildings on it.
-references-skills:
+description: Minecraft builder agent practising Scar's (Goodtimeswithscar) landscaping technique. Use for large terraforming and landscaping - custom mountains, cliffs, custom biomes, waterfalls and riverbanks, custom trees and forests, the ground, paths and gardens that settle a placed building into its land, and decorated caves - or to review such work. Choose it over another builder when the job is shaping and planting the land rather than designing the buildings on it.
+skills:
   - mc-generator
   - scar-build
   - scar-terraform

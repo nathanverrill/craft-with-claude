@@ -1,6 +1,6 @@
 ---
 name: hadid-principles
-description: Use when an architect directs a design in Zaha Hadid's manner.
+description: Zaha Hadid's architectural technique. Use when an architect directs a design in Zaha Hadid's manner.
 research:
   - docs/architects/hadid.md
 ---

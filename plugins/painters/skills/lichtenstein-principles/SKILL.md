@@ -1,6 +1,6 @@
 ---
 name: lichtenstein-principles
-description: Use when directing the look of an image, mural, facade, object or sculpture in Roy Lichtenstein's manner.
+description: Roy Lichtenstein's painting technique. Use when directing the look of an image, mural, facade, object or sculpture in Roy Lichtenstein's manner.
 research:
   - docs/designers/lichtenstein.md
 ---

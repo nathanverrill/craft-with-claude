@@ -1,6 +1,6 @@
 ---
 name: pearl-build
-description: Use when building, generating, transforming, decorating or reviewing in Minecraft in PearlescentMoon's style.
+description: PearlescentMoon's building and sculpting technique. Use when building, generating, transforming, decorating or reviewing in Minecraft in PearlescentMoon's style.
 research:
   - docs/builders/pearl.md
 ---

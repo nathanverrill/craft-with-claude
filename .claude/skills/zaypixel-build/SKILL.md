@@ -1,6 +1,6 @@
 ---
 name: zaypixel-build
-description: Use whenever a small house, cottage, Japanese house or other cozy single-plot build is designed, generated or reviewed in Zaypixel's style.
+description: Zaypixel's building technique. Use whenever a small house, cottage, Japanese house or other cozy single-plot build is designed, generated or reviewed in Zaypixel's style.
 research:
   - docs/builders/zaypixel.md
 ---

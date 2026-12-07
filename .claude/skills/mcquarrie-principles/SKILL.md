@@ -1,6 +1,6 @@
 ---
 name: mcquarrie-principles
-description: Use when directing the look of a place, vehicle or object in Ralph McQuarrie's manner.
+description: Ralph McQuarrie's concept-painting technique. Use when directing the look of a place, vehicle or object in Ralph McQuarrie's manner.
 research:
   - docs/designers/mcquarrie.md
 ---

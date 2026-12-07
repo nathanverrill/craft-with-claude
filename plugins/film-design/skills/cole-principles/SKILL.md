@@ -1,6 +1,6 @@
 ---
 name: cole-principles
-description: Use when directing a look in Dylan Cole's manner.
+description: Dylan Cole's concept-art technique. Use when directing a look in Dylan Cole's manner.
 research:
   - docs/designers/cole.md
 ---

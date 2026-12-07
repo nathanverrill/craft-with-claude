@@ -1,6 +1,6 @@
 ---
 name: kuma-principles
-description: Use when directing a design in Kengo Kuma's manner.
+description: Kengo Kuma's architectural technique. Use when directing a design in Kengo Kuma's manner.
 research:
   - docs/architects/kuma.md
 ---

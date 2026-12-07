@@ -1,6 +1,6 @@
 ---
 name: cortez-build
-description: Use whenever a Japanese-style building, a set of stock houses with variants, a shrine, pagoda, castle compound or a small garden landscape is designed, generated or reviewed in Cortezerino's style.
+description: Cortezerino's Japanese building technique. Use whenever a Japanese-style building, a set of stock houses with variants, a shrine, pagoda, castle compound or a small garden landscape is designed, generated or reviewed in Cortezerino's style.
 research:
   - docs/builders/cortez.md
 ---

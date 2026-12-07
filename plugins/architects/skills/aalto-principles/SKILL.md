@@ -1,6 +1,6 @@
 ---
 name: aalto-principles
-description: Use when directing a design in Alvar Aalto's manner.
+description: Alvar Aalto's architectural technique. Use when directing a design in Alvar Aalto's manner.
 research:
   - docs/architects/aalto.md
 ---

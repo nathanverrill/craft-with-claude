@@ -1,6 +1,6 @@
 ---
 name: wren-principles
-description: Use when directing a design in Christopher Wren's manner.
+description: Christopher Wren's architectural technique. Use when directing a design in Christopher Wren's manner.
 research:
   - docs/architects/wren.md
 ---

@@ -209,7 +209,7 @@ def catalog(root: Path, files: dict[str, str], plugins: set[str] | None) -> tupl
                         "metadata": {k: v for k, v in meta.items() if k not in PROVENANCE_KEYS}})
     skills = {(r["namespace"], r["name"]): r for r in records if r["kind"] == "skill"}
     for agent in (r for r in records if r["kind"] == "agent"):
-        listed = agent["metadata"].get("references-skills") or agent["metadata"].get("skills") or []
+        listed = agent["metadata"].get("skills") or []
         for name in [listed] if isinstance(listed, str) else listed:
             skill = skills.get((agent["namespace"], name)) or skills.get(("project", name))
             relations.append((agent["invoke_as"], skill["invoke_as"] if skill else name, "references"))
@@ -529,7 +529,7 @@ def find(kind: str, query: str, limit: int = 5, namespace=None, installed_only: 
                     "SELECT target FROM relationships WHERE source = ? AND type = 'cites'", (invoke_as,))]
             rec["referenced_by"] = [r[0] for r in con.execute(
                 "SELECT source FROM relationships WHERE target = ? AND type = 'references'", (invoke_as,))]
-        rec["metadata"] = {k: v for k, v in json.loads(meta).items() if k not in ("skills", "references-skills")}
+        rec["metadata"] = {k: v for k, v in json.loads(meta).items() if k != "skills"}
         out.append(rec)
     log_event(f"search_{kind}s", query=query[:500], namespace=namespace, installed_only=installed_only,
               provenance=provenance,

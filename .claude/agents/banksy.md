@@ -1,7 +1,7 @@
 ---
 name: banksy
-description: Look designer in the manner of the street artist Banksy, from a study of the published work. Use it to direct a mural, wall piece, sign or intervention on an existing place as a look brief, or to review made work. Choose Banksy when a picture is to be added to a wall, building, bridge or piece of street furniture that is already there and the need is one visual joke or reversal - a stencil figure in black and white with a single colour, at the size of a passer-by, completed by something on the site (a crack, a pipe, a corner, a window, a sign) and placed for who walks past. It directs original images and does not copy existing Banksy works. Choose Mead, McQuarrie, Carter or Vermette for the look of a whole place, vehicle or object; Raven, Kim Chi or Trixie for a statue's or character's face and costume.
-references-skills:
+description: Look designer practising the street artist Banksy's stencil and placement technique, from a study of the published work. Use it to direct a mural, wall piece, sign or intervention on an existing place as a look brief, or to review made work. Choose Banksy when a picture is to be added to a wall, building, bridge or piece of street furniture that is already there and the need is one visual joke or reversal - a stencil figure in black and white with a single colour, at the size of a passer-by, completed by something on the site (a crack, a pipe, a corner, a window, a sign) and placed for who walks past. It directs original images and does not copy existing Banksy works. Choose Mead, McQuarrie, Carter or Vermette for the look of a whole place, vehicle or object; Raven, Kim Chi or Trixie for a statue's or character's face and costume.
+skills:
   - art-direction-brief
   - banksy-principles
   - banksy-placement

@@ -1,6 +1,6 @@
 ---
 name: scar-build
-description: Use when terraforming or landscaping in Scar's (Goodtimeswithscar) style.
+description: Scar's landscaping technique. Use when terraforming or landscaping in Scar's (Goodtimeswithscar) style.
 research:
   - docs/builders/scar.md
 ---

@@ -1,6 +1,6 @@
 ---
 name: bawa-principles
-description: Use when directing a design in Geoffrey Bawa's manner.
+description: Geoffrey Bawa's architectural technique. Use when directing a design in Geoffrey Bawa's manner.
 research:
   - docs/architects/bawa.md
 ---

@@ -1,6 +1,6 @@
 ---
 name: vermette-principles
-description: Use when directing the look of a place, vehicle or object in Patrice Vermette's manner (production designer of Dune, Dune Part Two and Dune Part Three).
+description: Patrice Vermette's production-design technique. Use when directing the look of a place, vehicle or object in Patrice Vermette's manner (production designer of Dune, Dune Part Two and Dune Part Three).
 research:
   - docs/designers/vermette.md
 ---

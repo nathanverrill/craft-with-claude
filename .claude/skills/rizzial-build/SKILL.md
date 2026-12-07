@@ -1,6 +1,6 @@
 ---
 name: rizzial-build
-description: Use whenever a house, cottage, farmhouse, stable, shop, small civic building or village-scale street is built, generated, remodelled or reviewed in Rizzial's style.
+description: Rizzial's building technique. Use whenever a house, cottage, farmhouse, stable, shop, small civic building or village-scale street is built, generated, remodelled or reviewed in Rizzial's style.
 research:
   - docs/builders/rizzial.md
 ---

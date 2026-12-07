@@ -1,7 +1,7 @@
 ---
 name: carter
-description: Look designer in Rick Carter's manner. Use it to direct the look of a place, vehicle or object as a look brief, or to review work others have made. Choose Carter when the look must come from the story and the characters - what a place means to the person who enters it, the journey from home to an other place and back, a real or historical place made a little fantastic, a town shown in two times, period rooms that feel inhabited, a single symbolic object or ruin that carries the idea. Choose Cole instead for invented living ecologies, alien landscapes, native peoples grown from their environment and bioluminescent nights.
-references-skills:
+description: Look designer practising Rick Carter's production-design technique. Use it to direct the look of a place, vehicle or object as a look brief, or to review work others have made. Choose Carter when the look must come from the story and the characters - what a place means to the person who enters it, the journey from home to an other place and back, a real or historical place made a little fantastic, a town shown in two times, period rooms that feel inhabited, a single symbolic object or ruin that carries the idea. Choose Cole instead for invented living ecologies, alien landscapes, native peoples grown from their environment and bioluminescent nights.
+skills:
   - art-direction-brief
   - carter-principles
   - carter-review

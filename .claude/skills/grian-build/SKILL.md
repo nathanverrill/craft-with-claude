@@ -1,6 +1,6 @@
 ---
 name: grian-build
-description: Use whenever a house, street, village, bridge or other surface building is designed, generated, improved or reviewed in Grian's style.
+description: Grian's building technique. Use whenever a house, street, village, bridge or other surface building is designed, generated, improved or reviewed in Grian's style.
 research:
   - docs/builders/grian.md
 ---

@@ -34,6 +34,22 @@ its own, named `<agent>-<topic>`, and three skills are shared:
 | `architect-brief` | every architect | The form of a design brief and of a review |
 | `art-direction-brief` | every look designer, character artist and painter | The form of a look brief and of a review |
 
+## Words
+
+| Word | Meaning | Where it lives |
+| --- | --- | --- |
+| Knowledge | What a person knows, with its sources | Research, `docs/` |
+| Skill | A reusable capability, open to every agent | `.claude/skills/`, `plugins/*/skills/` |
+| Technique | How a person selects, orders and applies skills: philosophy, foundational skills, order of work | Their technique skill (`grian-build`, `wright-principles`) and their agent's body |
+| Agent | A specialist practising one person's technique | `.claude/agents/`, `plugins/*/agents/` |
+| Tool | Something that runs | The bridge, the library |
+| Style | How a finished work looks | Words in a request, not a file |
+
+Say "Grian's building technique", "Wright's architectural technique",
+"Monet's painting technique". Creativity is combining techniques in a new
+place: Wright's architectural technique with Grian's building technique,
+Gehry's way of composing angular forms used for hair.
+
 ## The three files behind an agent
 
 ```mermaid
@@ -48,10 +64,11 @@ flowchart LR
   each item with its source. Nothing reads it at build time. It exists so
   a skill can be checked and corrected.
 - **Skills** (`.claude/skills/<name>/SKILL.md`) are the instructions. Each
-  covers one part of the work (surfaces, roofs, interiors, a review) and
-  names the research it came from.
+  covers one part of the work (surfaces, roofs, interiors, a review); one
+  of them, the person's technique skill, holds the order of work. Each
+  names the research it came from in its `research:` front matter.
 - **The agent** (`.claude/agents/<name>.md`) is short. Its frontmatter
-  says when to choose it and which skills it commonly uses. Its body states the
+  says when to choose it and which skills it starts with. Its body states the
   style in one paragraph and the order of work.
 
 Agent frontmatter:
@@ -60,7 +77,7 @@ Agent frontmatter:
 ---
 name: zonex
 description: Minecraft builder agent working in zOnex's style - very large planned projects. Use for ... Pick grian for a single house or street, and scar for natural terrain and trees on their own.
-references-skills:
+skills:
   - mc-generator
   - zonex-build
   - zonex-surfaces
@@ -71,12 +88,14 @@ effort: medium
 
 - `description` is all Claude sees when it picks an agent. It says what
   the agent is for and when another agent is the better choice.
-- `references-skills` lists the skills the agent commonly uses. It is a
-  recommendation, not a restriction: nothing is loaded when the agent
-  starts, and the agent loads whichever skills its task needs, these or
-  any other. (Claude Code's own `skills:` key would preload them in full,
-  choosing the knowledge before the agent has read its task.) The
-  library records the list as structured relationships.
+- `skills` are the person's foundational skills, loaded in full when the
+  agent starts: its technique is there before it reads its task. They
+  are not a limit. Every skill is open to every agent, so an agent can
+  load another person's skills to combine techniques. `mc-generator`
+  comes first for builders: it is this project's grid format, shared,
+  not part of anyone's technique (as `architect-brief` and
+  `art-direction-brief` are for briefs). The library records the list
+  as relationships.
 - `model: inherit` uses the model selected in Claude Code, as does an
   agent with no `model:` line. `world-check` is set to `haiku`.
 - `effort` is how much the agent thinks before acting: `low` for
@@ -246,7 +265,7 @@ flowchart LR
      ordered list of blocks, a count kept the same across passes).
    - Give the `description` the situations that should load the skill.
 6. **Write the agent file.** Frontmatter as shown above, with
-   `mc-generator` first in `references-skills`. The body: the style in one
+   `mc-generator` first in `skills`. The body: the style in one
    paragraph, the order of work as a numbered list, and what to do when
    the method needs something a world may not allow (mods, entities,
    shaders).

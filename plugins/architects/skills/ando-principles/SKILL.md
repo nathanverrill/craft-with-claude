@@ -1,6 +1,6 @@
 ---
 name: ando-principles
-description: Use when directing a design in Tadao Ando's manner.
+description: Tadao Ando's architectural technique. Use when directing a design in Tadao Ando's manner.
 research:
   - docs/architects/ando.md
 ---

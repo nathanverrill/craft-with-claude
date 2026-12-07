@@ -1,6 +1,6 @@
 ---
 name: tange-principles
-description: Use when directing a design in Kenzo Tange's manner.
+description: Kenzo Tange's architectural technique. Use when directing a design in Kenzo Tange's manner.
 research:
   - docs/architects/tange.md
 ---

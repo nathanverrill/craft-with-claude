@@ -1,6 +1,6 @@
 ---
 name: fraser-principles
-description: Use when directing the light, atmosphere, colour and framing of a place, vehicle or object in Greig Fraser's manner (cinematographer of Dune and Dune Part Two).
+description: Greig Fraser's cinematography technique. Use when directing the light, atmosphere, colour and framing of a place, vehicle or object in Greig Fraser's manner (cinematographer of Dune and Dune Part Two).
 research:
   - docs/designers/fraser.md
 ---

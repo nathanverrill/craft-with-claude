@@ -1,6 +1,6 @@
 ---
 name: wright-principles
-description: Use when directing a design in Frank Lloyd Wright's manner.
+description: Frank Lloyd Wright's architectural technique. Use when directing a design in Frank Lloyd Wright's manner.
 research:
   - docs/architects/wright.md
 ---

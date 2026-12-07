@@ -1,6 +1,6 @@
 ---
 name: zonex-build
-description: Use whenever a large build is designed, generated or reviewed in zOnex's style.
+description: zOnex's megabuild technique. Use whenever a large build is designed, generated or reviewed in zOnex's style.
 research:
   - docs/builders/zonex.md
 ---

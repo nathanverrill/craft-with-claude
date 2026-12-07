@@ -1,6 +1,6 @@
 ---
 name: trixie-makeup
-description: Use when directing the look of a face, figure, statue, mascot or character in Trixie Mattel's manner.
+description: Trixie Mattel's makeup technique. Use when directing the look of a face, figure, statue, mascot or character in Trixie Mattel's manner.
 research:
   - docs/designers/trixie.md
 ---

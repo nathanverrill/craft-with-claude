@@ -36,14 +36,30 @@ Kept: SQLite, FTS5, the embeddings, reciprocal rank fusion, incremental indexing
 
 ## Skills are chosen, provenance is kept apart (later the same day)
 
-- Agents list their skills as `references-skills`, not Claude Code's `skills:`, which loaded
-  them in full at start. Nothing is preloaded; the agent loads what its task needs. The
-  library still records the list as relationships (215 references, all to existing skills).
+- For a while agents listed their skills as `references-skills`, so nothing was preloaded.
+  That was reversed the same day (below): a person's foundational skills are their technique,
+  not orchestration.
 - A skill's research files moved from its body to its `research:` front matter: 132 credit
   sentences (studied-from lines, source video ids, "sources are in ...") left the loaded text,
   about 11,700 characters, 1.5% of it. Every video id removed is still in its research file. Pointers that serve
   the work (where to check a figure, a palette table) stayed.
 - Searches return attribution, research files and cited sources only with `provenance`;
   `query_library` reaches all of it.
-- Not yet verified: how agents behave without preloaded skills. Agent files are read when a
-  session starts, so this shows from the next session, in the build results and the logs.
+
+## Technique as the core concept (later the same day)
+
+- A person's technique is how they work: philosophy, foundational skills, order of work.
+  Style is how a finished work looks. Both words are defined once, in `docs/README.md` and in
+  `CLAUDE.md`.
+- Agents preload their foundational skills again (`skills:`); every skill stays open to every
+  agent, so techniques combine. `mc-generator`, `architect-brief` and `art-direction-brief`
+  are the project's shared formats, not anyone's technique.
+- 43 agent descriptions lead with "<person>'s <discipline> technique" ("Minecraft builder
+  agent practising Grian's building technique"); each person's technique skill
+  (`grian-build`, `wright-principles`, `raven-makeup`...) starts its description the same way.
+  Non-endorsement wording is kept. Agents that are not one person's (anatomy, world-check,
+  the Formula 1 teams, circuit and partners) are unchanged.
+- Library: 215 agent-to-skill references, 166 citations; technique-worded searches find the
+  person's technique skill first. 278 tests pass.
+- Not yet verified: whether the new descriptions change which agent is chosen. Agent files
+  are read when a session starts; the logs will show it.

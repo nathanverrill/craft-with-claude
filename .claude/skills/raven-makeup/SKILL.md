@@ -1,6 +1,6 @@
 ---
 name: raven-makeup
-description: Use when directing the look of a face, figure or character in the manner of the drag artist and makeup artist Raven.
+description: Raven's makeup technique. Use when directing the look of a face, figure or character in the manner of the drag artist and makeup artist Raven.
 research:
   - docs/designers/raven.md
 ---

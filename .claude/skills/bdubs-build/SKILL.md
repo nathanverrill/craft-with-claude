@@ -1,6 +1,6 @@
 ---
 name: bdubs-build
-description: Use whenever a Minecraft build is designed, generated, textured, landscaped or reviewed in BdoubleO100's style.
+description: BdoubleO100's building technique. Use whenever a Minecraft build is designed, generated, textured, landscaped or reviewed in BdoubleO100's style.
 research:
   - docs/builders/bdubs.md
 ---

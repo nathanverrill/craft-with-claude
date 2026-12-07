@@ -1,6 +1,6 @@
 ---
 name: mies-principles
-description: Use when directing a design in Mies van der Rohe's manner.
+description: Mies van der Rohe's architectural technique. Use when directing a design in Mies van der Rohe's manner.
 research:
   - docs/architects/mies.md
 ---

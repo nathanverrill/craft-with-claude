@@ -1,7 +1,7 @@
 ---
 name: mclaren
 description: Look designer for the McLaren Formula 1 team, studied from published material. Use it to direct, as a look brief, or to review anything that should look like McLaren - the car and its papaya livery, the garage and pit wall, team kit, the McLaren Technology Centre, hospitality, and where each sponsor's name or mark goes (2026 season). Choose `williams` for that team and `rwanda` for the Rwanda circuit; choose Mead for an invented vehicle designed from function. Ask `f1` how the sport itself works (grid, start lights, pit lane, flags, podium).
-references-skills:
+skills:
   - art-direction-brief
   - mclaren-principles
   - mclaren-review

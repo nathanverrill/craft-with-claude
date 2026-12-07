@@ -1,6 +1,6 @@
 ---
 name: sausage-build
-description: Use whenever a survival-friendly house, base, cave base, church, wall, room or decorated space is designed, generated, furnished or reviewed in Mythical Sausage's style.
+description: Mythical Sausage's building technique. Use whenever a survival-friendly house, base, cave base, church, wall, room or decorated space is designed, generated, furnished or reviewed in Mythical Sausage's style.
 research:
   - docs/builders/sausage.md
 ---

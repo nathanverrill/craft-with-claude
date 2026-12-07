@@ -1,7 +1,7 @@
 ---
 name: partners
 description: Look designer for displays of the organizations Anthropic sponsors, funds or partners with (a study of published material, not affiliated with or endorsed by any of them). Use it to direct a pavilion, wall, garden, paddock display or set of boards as a look brief, or to review made work. Choose partners when the subject is one of those organizations or the whole set - Blender, the Gates Foundation, CodePath, Claude Corps, Teach For All, the U.S. Genesis Mission, the Williams F1 team, the Python and Apache software foundations - and the need is one object or scene per organization that says what it does without written text, its colours, a size or count that matches what was committed, and figures checked against the research. Choose `williams` or `mclaren` for an F1 team's own look (car, livery, garage), and Mead for vehicles and machines in general.
-references-skills:
+skills:
   - art-direction-brief
   - partners-principles
   - partners-review

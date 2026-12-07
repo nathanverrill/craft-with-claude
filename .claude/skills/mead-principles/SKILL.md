@@ -1,6 +1,6 @@
 ---
 name: mead-principles
-description: Use when directing the look of a place, vehicle or object in Syd Mead's manner.
+description: Syd Mead's industrial-design technique. Use when directing the look of a place, vehicle or object in Syd Mead's manner.
 research:
   - docs/designers/mead.md
 ---

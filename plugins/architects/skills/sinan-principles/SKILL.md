@@ -1,6 +1,6 @@
 ---
 name: sinan-principles
-description: Use when the Sinan architect agent writes a design brief or gives design direction.
+description: Mimar Sinan's architectural technique. Use when the Sinan architect agent writes a design brief or gives design direction.
 research:
   - docs/architects/sinan.md
 ---

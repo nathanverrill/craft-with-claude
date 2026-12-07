@@ -1,7 +1,7 @@
 ---
 name: williams
 description: Look designer for the Williams F1 team (a study of published material, not affiliated with the team). Use it to direct the look of anything that should read as Williams as a look brief, or to review made work. Choose Williams for the car and its livery, the garage and pit wall, team kit, the Grove factory and its heritage hall, hospitality, and where each sponsor's name or mark goes (Atlassian, Komatsu, Barclays, Claude and the rest). Choose `mclaren` for that team, `rwanda` for the Rwanda circuit and its buildings, and `partners` for the organizations Anthropic supports. Ask `f1` how the sport itself works (grid, start lights, pit lane, flags, podium).
-references-skills:
+skills:
   - art-direction-brief
   - williams-principles
   - williams-review

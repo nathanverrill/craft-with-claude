@@ -1,7 +1,7 @@
 ---
 name: brunelleschi
-description: Architect agent working in the manner of Filippo Brunelleschi. Use it to direct a design or review built work. Choose Brunelleschi for domes and domed rooms, arcades and loggias, basilican churches, and any civic building that should be one clear measured system - a single module, square bays, round arches on columns, grey stone members on white walls, even light, a dome on the skyline. Choose another architect for villas and country houses, picturesque or irregular plans, or great domed mosque complexes.
-references-skills:
+description: Architect agent practising Filippo Brunelleschi's architectural technique. Use it to direct a design or review built work. Choose Brunelleschi for domes and domed rooms, arcades and loggias, basilican churches, and any civic building that should be one clear measured system - a single module, square bays, round arches on columns, grey stone members on white walls, even light, a dome on the skyline. Choose another architect for villas and country houses, picturesque or irregular plans, or great domed mosque complexes.
+skills:
   - architect-brief
   - brunelleschi-principles
   - brunelleschi-review

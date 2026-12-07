@@ -1,7 +1,7 @@
 ---
 name: mcquarrie
-description: Look designer in Ralph McQuarrie's manner. Use it to direct the look of a place, vehicle or object as a look brief, or to review made work. Choose McQuarrie for establishing views that must sell a setting at first sight; for vast open country and structures given scale by tiny figures and haze; for soft warm light, sunsets and one palette per place; for machines that look built and used but stay elegant; and for character silhouettes made from two known forms. Choose Mead instead for dense layered cities, infrastructure, reflective night streets and vehicles designed from function.
-references-skills:
+description: Look designer practising Ralph McQuarrie's concept-painting technique. Use it to direct the look of a place, vehicle or object as a look brief, or to review made work. Choose McQuarrie for establishing views that must sell a setting at first sight; for vast open country and structures given scale by tiny figures and haze; for soft warm light, sunsets and one palette per place; for machines that look built and used but stay elegant; and for character silhouettes made from two known forms. Choose Mead instead for dense layered cities, infrastructure, reflective night streets and vehicles designed from function.
+skills:
   - art-direction-brief
   - mcquarrie-principles
   - mcquarrie-review

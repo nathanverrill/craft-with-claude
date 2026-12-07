@@ -1,6 +1,6 @@
 ---
 name: carter-principles
-description: Use when directing a look in Rick Carter's manner.
+description: Rick Carter's production-design technique. Use when directing a look in Rick Carter's manner.
 research:
   - docs/designers/carter.md
 ---

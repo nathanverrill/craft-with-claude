@@ -36,14 +36,14 @@ def corpus(tmp_path, monkeypatch):
     (root / ".claude/agents").mkdir(parents=True)
     (root / ".claude/agents/trixie.md").write_text(
         "---\nname: trixie\ndescription: Look designer for a doll-like face and big blonde hair.\n"
-        "references-skills:\n  - trixie-makeup\n  - mc-generator\neffort: low\n---\n\nYou design faces.\n")
+        "skills:\n  - trixie-makeup\n  - mc-generator\neffort: low\n---\n\nYou design faces.\n")
     (root / ".claude/skills/mc-generator").mkdir(parents=True)
     (root / ".claude/skills/mc-generator/SKILL.md").write_text(
         "---\nname: mc-generator\ndescription: Use whenever a build is written down.\n---\n# Grids\n\nLayers.\n")
     (root / "plugins/architects/agents").mkdir(parents=True)
     (root / "plugins/architects/agents/hadid.md").write_text(
         "---\nname: hadid\ndescription: Architect of flowing civic buildings and stations.\n"
-        "references-skills:\n  - hadid-ground\n  - mc-generator\n---\n\nMovement is the subject.\n")
+        "skills:\n  - hadid-ground\n  - mc-generator\n---\n\nMovement is the subject.\n")
     (root / "plugins/architects/skills/hadid-ground").mkdir(parents=True)
     (root / "plugins/architects/skills/hadid-ground/SKILL.md").write_text(
         "---\nname: hadid-ground\ndescription: Use when the ground rises into the building.\n"

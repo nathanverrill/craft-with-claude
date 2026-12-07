@@ -1,6 +1,6 @@
 ---
 name: corbusier-principles
-description: Use when directing a design in Le Corbusier's manner.
+description: Le Corbusier's architectural technique. Use when directing a design in Le Corbusier's manner.
 research:
   - docs/architects/corbusier.md
 ---

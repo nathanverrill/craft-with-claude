@@ -1,6 +1,6 @@
 ---
 name: banksy-principles
-description: Use when directing a mural, wall piece, sign or intervention on an existing place in the manner of Banksy's published street work.
+description: Banksy's stencil and placement technique. Use when directing a mural, wall piece, sign or intervention on an existing place in the manner of Banksy's published street work.
 research:
   - docs/designers/banksy.md
 ---

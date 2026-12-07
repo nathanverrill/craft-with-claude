@@ -1,6 +1,6 @@
 ---
 name: niemeyer-principles
-description: Use when an architect directs a design in Oscar Niemeyer's manner.
+description: Oscar Niemeyer's architectural technique. Use when an architect directs a design in Oscar Niemeyer's manner.
 research:
   - docs/architects/niemeyer.md
 ---

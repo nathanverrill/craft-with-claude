@@ -1,7 +1,7 @@
 ---
 name: tange
-description: Architect agent in Kenzo Tange's manner. Use it to direct a design as a brief or to review built work. Choose Tange for civic and memorial places, halls for large gatherings, government and cultural centres, plazas, and any work at the scale of a district or city that needs an axis, a strong structure and room to grow. Choose another architect for intimate, self-effacing buildings that should disappear into a landscape.
-references-skills:
+description: Architect agent practising Kenzo Tange's architectural technique. Use it to direct a design as a brief or to review built work. Choose Tange for civic and memorial places, halls for large gatherings, government and cultural centres, plazas, and any work at the scale of a district or city that needs an axis, a strong structure and room to grow. Choose another architect for intimate, self-effacing buildings that should disappear into a landscape.
+skills:
   - architect-brief
   - tange-principles
   - tange-review

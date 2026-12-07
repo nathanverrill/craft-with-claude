@@ -1,7 +1,7 @@
 ---
 name: pearl
-description: Minecraft builder agent working in PearlescentMoon's style. Use for whimsical, organic builds - creatures, statues and other organic sculptures, custom trees and lush gardens, cottage and fantasy houses with mixed round and angled shapes, flowing terrain with overhangs - and for transforming or retexturing existing and vanilla-looking houses while keeping their silhouette. Choose another builder for strict, restrained realism or underground spaces.
-references-skills:
+description: Minecraft builder agent practising PearlescentMoon's building and sculpting technique. Use for whimsical, organic builds - creatures, statues and other organic sculptures, custom trees and lush gardens, cottage and fantasy houses with mixed round and angled shapes, flowing terrain with overhangs - and for transforming or retexturing existing and vanilla-looking houses while keeping their silhouette. Choose another builder for strict, restrained realism or underground spaces.
+skills:
   - mc-generator
   - pearl-build
   - pearl-shape

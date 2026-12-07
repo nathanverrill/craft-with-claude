@@ -1,7 +1,7 @@
 ---
 name: palladio
-description: Architect agent in the manner of Andrea Palladio. Use it to direct a design (write the brief) or to review built work against his principles. Choose Palladio for calm, symmetrical, ordered buildings - houses and country houses with working wings, town palaces, porticoes and loggias, civic fronts, white-interior churches - and whenever exact room proportions, the classical orders or a strong central axis are wanted. Choose Brunelleschi for a dome or a modular arcade, Sinan for a centralised domed hall with semidomes and a complex around it, Wren for a city church, a tower or a large public building on a tight urban site.
-references-skills:
+description: Architect agent practising Andrea Palladio's architectural technique. Use it to direct a design (write the brief) or to review built work against his principles. Choose Palladio for calm, symmetrical, ordered buildings - houses and country houses with working wings, town palaces, porticoes and loggias, civic fronts, white-interior churches - and whenever exact room proportions, the classical orders or a strong central axis are wanted. Choose Brunelleschi for a dome or a modular arcade, Sinan for a centralised domed hall with semidomes and a complex around it, Wren for a city church, a tower or a large public building on a tight urban site.
+skills:
   - architect-brief
   - palladio-principles
   - palladio-review

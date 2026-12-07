@@ -1,6 +1,6 @@
 ---
 name: monet-principles
-description: Use when directing the look of a place, garden, stretch of water, facade or scene in Claude Monet's manner.
+description: Claude Monet's painting technique. Use when directing the look of a place, garden, stretch of water, facade or scene in Claude Monet's manner.
 research:
   - docs/designers/monet.md
 ---

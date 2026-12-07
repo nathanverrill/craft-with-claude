@@ -1,6 +1,6 @@
 ---
 name: brunelleschi-principles
-description: Use when the brunelleschi architect agent writes a design brief or directs a design.
+description: Filippo Brunelleschi's architectural technique. Use when the brunelleschi architect agent writes a design brief or directs a design.
 research:
   - docs/architects/brunelleschi.md
 ---
