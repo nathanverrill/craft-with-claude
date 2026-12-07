@@ -1,0 +1,105 @@
+---
+name: brick-model
+description: Use whenever a LEGO model is designed, written down, checked or improved - the brick file, its parts and colours, and `bridge lego`.
+---
+
+# A LEGO model, written in real parts
+
+A LEGO build is designed in real parts and written as a brick file
+(`.brick`). `python3 -m bridge lego <file.brick>` checks it and writes the
+model for BrickLink Studio and LeoCAD, a BrickLink wanted list, a parts list
+and pictures. No game is involved: the model is the build.
+
+Choose parts as a LEGO builder would: a 3 x 3 x 1 slab is one 3 x 3 plate; a
+wall 10 long is a 1 x 10 brick, not ten 1 x 1s. Fewer, larger parts are
+cheaper, stronger and easier to build.
+
+## Units
+
+- x across (to the right), z away from the viewer, both in **studs** (8 mm).
+- y up, in **plates** (3.2 mm). A brick is 3 plates (9.6 mm). Five plates are
+  as high as two studs are wide (16 mm).
+- The viewer stands at the front, on the -z side. A part's x, z is the low
+  corner of its footprint; its y is the plate its bottom sits on. Start the
+  model at 0 0 0.
+
+## The file
+
+```
+# name: Stone tower
+fill plate Dark Bluish Gray 0 0 0 7 7          # an 8 x 8 base: one 8 x 8 plate
+fill brick Light Bluish Gray 0 1 0 7 0 4       # front wall, 8 long, 4 bricks high
+part slope 45 2x2 Red 0 13 0 front             # one part, its sloped face to the front
+part tile 2x2 White 2 13 2                     # a smooth top
+```
+
+- `part <part> <colour> <x> <y> <z> [turn]`. The part is its number (`3001`)
+  or name (`brick 2x4`, `plate 3x3`, `tile 1x2`, `slope 45 2x2`,
+  `slope 30 1x2x2/3`, `brick 1x1 round`). `turn` says where a slope's face or
+  a side stud points: `front` (the default), `right`, `back`, `left`. A long
+  part lies along x; turned `left` or `right` it lies along z.
+- `fill <brick|plate|tile> <colour> <x1> <y> <z1> <x2> <z2> [layers]` covers
+  the studs x1..x2 by z1..z2, at plate y, with the fewest parts of that kind,
+  `layers` deep. Each layer starts from the other end, so the joints overlap
+  and the layers bind. Use it for walls, floors and solid masses; use `part`
+  for every part chosen by eye.
+- `#` starts a comment. One `# name:` line names the model.
+
+## Parts the bridge knows
+
+| Kind | Sizes (studs) | Height | Studs on top |
+| --- | --- | --- | --- |
+| brick | 1 x 1, 2, 3, 4, 6, 8, 10, 12, 16; 2 x 2, 3, 4, 6, 8, 10 | 3 plates | all |
+| plate | 1 x 1, 2, 3, 4, 6, 8; 2 x 2, 3, 4, 6, 8; 3 x 3; 4 x 4, 6, 8, 10, 12; 6 x 6, 8, 10, 12, 16; 8 x 8, 16 | 1 | all |
+| tile (smooth plate) | 1 x 1, 2, 3, 4, 6, 8; 2 x 2, 4 | 1 | none |
+| slope 45 | 2 x 1, 2 x 2, 2 x 3, 2 x 4 (2 deep, the width across) | 3 | the high row at the back only |
+| slope 30 | 1 x 1 x 2/3 (54200), 1 x 2 x 2/3 (85984) | 2 | none |
+| brick 1 x 1 round (3062b), plate 1 x 1 round (4073) | 1 x 1 | 3, 1 | all |
+| jumper plate 1 x 2 with 1 stud (3794b) | 1 x 2 | 1 | treated as all; half-stud offsets are not drawn |
+| brick 1 x 1 with stud on 1 side (87087) | 1 x 1 | 3 | all; the side stud points where `turn` says |
+
+Other parts (brackets, hinges, arches, windows, round and curved parts) are
+not in the catalogue: build the shape from these, or note the part for the
+person building the real model.
+
+## Colours
+
+The colours are LEGO's own, by their BrickLink names: Black, White, Light
+Bluish Gray, Dark Bluish Gray, Red, Dark Red, Blue, Dark Blue, Medium Blue,
+Medium Azure, Yellow, Bright Light Yellow, Bright Light Orange, Orange, Dark
+Orange, Green, Dark Green, Bright Green, Lime, Sand Green, Olive Green, Tan,
+Dark Tan, Reddish Brown, Dark Brown, Medium Nougat, Nougat, Bright Pink, Dark
+Pink, Magenta, Medium Lavender, Dark Turquoise, Sand Blue; and Trans-Clear,
+Trans-Light Blue, Trans-Red, Trans-Yellow, Trans-Orange, Trans-Green. Not every
+part is made in every colour; the common greys, black, white, tan, reddish
+brown and red are the safest for large counts.
+
+## What holds a model together
+
+A part is held only by studs: its bottom on the studs of a part below, or
+parts above pressing onto its studs. Parts side by side are not joined.
+
+- Every part must connect, through studs, to the rest. Tiles and the face of
+  a slope have no studs: nothing holds on top of them.
+- Overlap joints from layer to layer (a running bond); `fill` does it.
+  Cross plates over joints in a floor or roof.
+- An overhang holds only where the part above reaches back over something solid.
+- Hide what cannot be seen: hollow inside, the inside walls in any colour.
+
+## Check and fix
+
+```sh
+python3 -m bridge lego app/builds/lego/<name>.brick
+```
+
+It prints the part count, lots, colours and size in studs, plates and
+centimetres, lists every overlap and every part that is not held to the main
+piece (with its line), and fails on unknown parts, colours or overlaps. Then
+read the pictures it writes, `app/out/<name>.front.png`, `.side.png` and
+`.top.png` (a stud 10 pixels wide, a plate 4 high), to see the model. Fix
+until it is one piece with no overlaps. Keep brick files in
+`app/builds/lego/`.
+
+A Minecraft build can be turned into a brick file to start from
+(`bridge lego <grid or .nbt>`, `--build "#N"`, `--box`), but it makes a part per
+block's worth of studs; a model designed in parts is better.

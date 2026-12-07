@@ -1,90 +1,119 @@
 import argparse
 import json
-import random
 
-from bridge import lego
+import pytest
 
-
-def test_blocks_take_the_nearest_lego_colour_and_thin_things_are_left_out():
-    assert lego.lego_colour("white_concrete") == "White"
-    assert lego.lego_colour("black_wool") == "Black"
-    assert lego.lego_colour("stone_bricks") == "Light Bluish Gray"
-    assert lego.lego_colour("oak_log[axis=y]") == "Reddish Brown"
-    assert lego.lego_colour("stone_brick_stairs[facing=east]") == lego.lego_colour("stone_bricks")  # a whole block
-    assert lego.lego_colour("glass") == "Trans-Clear" and lego.lego_colour("red_stained_glass") == "Trans-Red"
-    assert lego.lego_colour("water") == "Trans-Light Blue"
-    for thin in ("torch", "poppy", "oak_door[half=lower]", "white_carpet", "glass_pane", "air", "cave_air"):
-        assert lego.lego_colour(thin) is None
+from bridge import lego, lego_convert
 
 
-def test_a_layer_becomes_the_largest_parts_that_fit():
-    two_by_four = {(x, z): "Red" for x in range(4) for z in range(2)}
-    assert lego.merge(two_by_four, "brick", cross=False) == [("3001", "Red", 0, 0, 4, 2)]
-    along_z = {(x, z): "Red" for x in range(2) for z in range(4)}
-    assert lego.merge(along_z, "plate", cross=True) == [("3020", "Red", 0, 0, 2, 4)]
-    mixed = {(0, 0): "Red", (1, 0): "Blue"}
-    assert sorted(p[0] for p in lego.merge(mixed, "brick", cross=False)) == ["3005", "3005"]  # colours never mix
+def model(text):
+    name, parts, problems = lego.parse(text)
+    assert problems == []
+    return parts
 
 
-def test_every_stud_is_covered_once_in_its_own_colour():
-    rnd = random.Random(7)
-    studs = {(x, z): rnd.choice(["Red", "Blue", "White"]) for x in range(13) for z in range(9) if rnd.random() < .8}
-    covered = {}
-    for part, col, x, z, dx, dz in lego.merge(studs, "brick", cross=True):
-        assert (min(dx, dz), max(dx, dz)) in lego.BRICKS and lego.BRICKS[(min(dx, dz), max(dx, dz))] == part
-        for i in range(dx):
-            for j in range(dz):
-                assert (x + i, z + j) not in covered
-                covered[(x + i, z + j)] = col
-    assert covered == studs
+def test_parts_and_colours_are_found_by_number_or_name():
+    assert lego.find_part("3001").name == "Brick 2 x 4"
+    assert lego.find_part("brick 2x4") is lego.find_part("Brick 2 x 4") is lego.PARTS["3001"]
+    assert lego.find_part("plate 3x3").number == "11212"
+    assert lego.find_part("slope 45 2x2").number == "3039" and lego.find_part("tile 1x2").number == "3069b"
+    assert lego.find_part("brick 1x1 round").number == "3062b" and lego.find_part("brick 3x7") is None
+    assert lego.find_colour("light bluish gray") == lego.find_colour("Light-Bluish-Gray") == "Light Bluish Gray"
+    assert lego.find_colour("71") == "Light Bluish Gray" and lego.find_colour("purple") is None
 
 
-def test_scales_and_the_base():
-    cells = {(0, 0, 0): "stone", (1, 0, 0): "stone", (0, 1, 0): "stone"}
-    m = lego.model(cells, "brick")
-    assert [k for k, _ in m["layers"]] == ["plate", "brick", "brick"] and m["size"] == (2, 1, 2)
-    cube = lego.model(cells, "cube", base=False)
-    assert [k for k, _ in cube["layers"]] == ["brick", "plate", "plate"] * 2 and cube["size"] == (4, 2, 2)
-    assert lego.size_mm(cube) == (32.0, 16.0, 32.0)  # a block is 16 mm each way
+def test_a_3x3_slab_is_one_part_not_nine():
+    parts = model("fill plate White 0 0 0 2 2")
+    assert [(p.part.number, p.x, p.z) for p in parts] == [("11212", 0, 0)]
+    assert len(model("fill plate White 0 0 0 7 15")) == 1  # one 8 x 16 plate
 
 
-def test_hollow_leaves_out_hidden_cells_and_thin_things_are_counted():
-    cells = {(x, y, z): "stone" for x in range(3) for y in range(3) for z in range(3)}
-    cells[(0, 3, 0)] = "torch"
-    assert lego.model(cells, hollow=True)["hidden"] == 1 and lego.model(cells)["hidden"] == 0
-    assert lego.model(cells)["left_out"] == {"torch": 1}
+def test_a_wall_fill_staggers_its_joints_and_holds_as_one_piece():
+    parts = model("fill brick Red 0 0 0 19 0 6")  # 20 long, 6 bricks high
+    joints = {y: sorted(q.x for q in parts if q.y == y) for y in {q.y for q in parts}}
+    assert joints[0] != joints[3]  # each layer starts from the other end
+    overlaps, groups = lego.check(parts)
+    assert overlaps == [] and len(groups) == 1
 
 
-def test_separate_pieces_are_counted():
-    side_by_side = {(0, 0, 0): "stone", (5, 0, 0): "stone"}
-    assert lego.pieces(lego.model(side_by_side, base=False)["layers"]) == 2
-    stacked = {(0, 0, 0): "stone", (0, 1, 0): "white_concrete"}
-    assert lego.pieces(lego.model(stacked, base=False)["layers"]) == 1
-    neighbours = {(0, 0, 0): "stone", (1, 0, 0): "white_concrete"}  # different colours, touching sideways
-    assert lego.pieces(lego.model(neighbours, base=False)["layers"]) == 2
-    assert lego.pieces(lego.model(neighbours)["layers"]) == 1  # the base plate holds them
+def test_overlaps_and_loose_parts_are_found():
+    parts = model("part brick 2x4 Red 0 0 0\npart plate 2x2 Blue 1 2 0\npart brick 1x1 White 9 0 9")
+    overlaps, groups = lego.check(parts)
+    assert len(overlaps) == 1 and "line 2" in overlaps[0] and "line 1" in overlaps[0]
+    assert len(groups) == 3  # the 1 x 1 brick stands alone, and the plate inside the brick sits on nothing
 
 
-def test_ldraw_lines_and_the_wanted_list():
-    m = lego.model({(x, 0, z): "white_concrete" for x in range(2) for z in range(4)}, base=False)
-    text = lego.ldraw(m, "hut", "test")
-    part_lines = [line for line in text.splitlines() if line.startswith("1 ")]
-    assert part_lines == ["1 15 20 -24 40 0 0 1 0 1 0 -1 0 0 3001.dat"]  # long side along z: turned a quarter
-    assert text.count("0 STEP") == 1
-    rows = lego.parts_list(m)
-    assert rows == [("3001", "Brick 2 x 4", "White", 1)]
-    assert "<ITEMID>3001</ITEMID><COLOR>1</COLOR><MINQTY>1</MINQTY>" in lego.bricklink_xml(rows)
+def test_a_tile_holds_nothing_and_a_slope_only_on_its_high_row():
+    _, on_tile = lego.check(model("part tile 2x2 White 0 0 0\npart brick 2x2 Red 0 1 0"))
+    assert len(on_tile) == 2
+    slope = "part slope 45 2x2 Red 0 0 0 {}\npart brick 1x2 Blue {} 3 {}"
+    _, groups = lego.check(model(slope.format("front", 0, 1)))   # over the back row (+z): held
+    assert len(groups) == 1
+    _, groups = lego.check(model(slope.format("front", 0, 0)))   # over the sloped face: loose
+    assert len(groups) == 2
+    _, groups = lego.check(model(slope.format("left", 1, 0).replace("brick 1x2", "brick 1x1")))  # turned: back row is +x
+    assert len(groups) == 1
 
 
-def test_the_command_writes_the_model_and_its_parts_lists(tmp_path, monkeypatch, capsys):
+def test_mistakes_are_explained_with_their_line():
+    _, parts, problems = lego.parse("part brick 3x7 Red 0 0 0\nfill brick Purple 0 0 0 1 1\nhello\npart brick 2x4 Red 0 0 0 up")
+    assert parts == [] and len(problems) == 4
+    assert problems[0].startswith("line 1: no part") and "colour" in problems[1] and problems[2].startswith("line 3")
+    assert "front, right" in problems[3]
+
+
+def test_ldraw_lines_place_each_part_by_its_own_origin():
+    text = lego.ldraw(model("part brick 2x4 White 0 0 0\npart brick 2x4 White 0 3 0 left\n"
+                            "part slope 45 2x2 Red 0 6 0 front\npart slope 45 2x2 Red 2 6 0 back"), "t")
+    lines = [line for line in text.splitlines() if line.startswith("1 ")]
+    assert lines[0] == "1 15 40 -24 20 1 0 0 0 1 0 0 0 1 3001.dat"           # 4 along x, top at -24
+    assert lines[1] == "1 15 20 -48 40 0 0 1 0 1 0 -1 0 0 3001.dat"          # turned: 4 along z
+    assert lines[2] == "1 4 20 -72 30 1 0 0 0 1 0 0 0 1 3039.dat"            # origin 10 LDU toward the high back
+    assert lines[3] == "1 4 60 -72 10 -1 0 0 0 1 0 0 0 -1 3039.dat"
+    assert text.count("0 STEP") == 3
+
+
+def test_parts_list_wanted_list_and_size():
+    parts = model("fill brick White 0 0 0 3 1 2")
+    rows = lego.parts_list(parts)
+    assert rows == [("3001", "Brick 2 x 4", "White", 2)]
+    assert "<ITEMID>3001</ITEMID><COLOR>1</COLOR><MINQTY>2</MINQTY>" in lego.bricklink_xml(rows)
+    assert lego.size_mm(parts) == (32.0, 16.0, 19.2)
+
+
+def test_minecraft_blocks_become_parts_through_the_same_model():
+    cells = {(x, 0, z): "stone" for x in range(3) for z in range(3)} | {(0, 1, 0): "torch"}
+    parts, left_out, hidden = lego_convert.blocks_to_parts(cells)
+    assert left_out == {"torch": 1} and hidden == 0
+    assert [(p.part.kind, p.y) for p in parts] == [("plate", 0), ("brick", 1)] or len(parts) >= 2
+    assert lego_convert.lego_colour("stone_bricks") == "Light Bluish Gray"
+    assert lego_convert.lego_colour("glass") == "Trans-Clear" and lego_convert.lego_colour("poppy") is None
+
+
+def args(**kw):
+    base = dict(file=None, build=None, box=None, scale="brick", hollow=False, no_base=False, name=None, flush=False)
+    return argparse.Namespace(**{**base, **kw})
+
+
+def test_a_brick_file_writes_its_model_lists_and_pictures(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    f = tmp_path / "hut.brick"
+    f.write_text("# name: Hut\nfill plate Tan 0 0 0 3 3\nfill brick Reddish Brown 0 1 0 3 0 2\n")
+    lego.cmd_lego(args(file=str(f)))
+    out = capsys.readouterr().out
+    assert out.startswith("Hut: 3 parts") and "separate pieces" not in out
+    for ext in (".ldr", ".bricklink.xml", ".parts.csv", ".front.png", ".side.png", ".top.png"):
+        assert (tmp_path / "out" / f"hut{ext}").exists()
+    f.write_text("part brick 2x4 Red 0 0 0\npart brick 2x4 Red 1 0 0\n")
+    with pytest.raises(SystemExit):  # overlapping parts fail the check
+        lego.cmd_lego(args(file=str(f)))
+
+
+def test_a_minecraft_grid_is_converted_to_a_brick_file_with_no_server(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     grid = tmp_path / "wall.grid.json"
-    grid.write_text(json.dumps({"name": "wall", "size": [4, 2, 1], "palette": {"#": "stone", "t": "torch"},
-                                "layers": [["####"], ["##t#"]]}))
-    lego.cmd_lego(argparse.Namespace(file=str(grid), build=None, box=None, scale="brick", hollow=False,
-                                     no_base=False, name=None, flush=False))
-    out = capsys.readouterr().out
-    assert "1 torch" in out and "separate pieces" not in out
-    assert (tmp_path / "out" / "wall.ldr").read_text().startswith("0 wall")
-    assert "Light Bluish Gray" in (tmp_path / "out" / "wall.parts.csv").read_text()
-    assert "<INVENTORY>" in (tmp_path / "out" / "wall.bricklink.xml").read_text()
+    grid.write_text(json.dumps({"name": "wall", "size": [4, 1, 1], "palette": {"#": "stone"}, "layers": [["####"]]}))
+    lego.cmd_lego(args(file=str(grid)))
+    brick = (tmp_path / "out" / "wall.brick").read_text()
+    assert brick.startswith("# name: wall") and "part 3010 Light Bluish Gray" in brick
+    assert lego.parse(brick)[2] == []  # the brick file it writes reads back

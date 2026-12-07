@@ -1,40 +1,45 @@
-"""A build as a real LEGO model: an LDraw file and a parts list to order.
+"""LEGO models, designed in real parts: a brick file in, a model and parts list out.
 
-`bridge lego` takes a grid or `.nbt` (or a box of the world, or a build from
-the list) and writes, in app/out/:
+A LEGO build is written as a brick file (`.brick`): each line places a real
+part, or fills a rectangle with the fewest parts of one kind. Units are LEGO's
+own: x across and z away in studs, y up in plates (a brick is 3 plates, 9.6 mm;
+a stud is 8 mm; a plate 3.2 mm). Nothing in it depends on Minecraft.
 
-- `<name>.ldr`: the model in LDraw, the open format BrickLink Studio, LeoCAD
-  and LDView read; one step a layer, so Studio can make building
-  instructions from it;
-- `<name>.bricklink.xml`: a BrickLink wanted list (part, colour, quantity),
-  to upload and order;
-- `<name>.parts.csv`: the same list to read.
+    # name: Stone tower
+    fill plate Dark Bluish Gray 0 0 0 7 7          # an 8 x 8 base: one 8 x 8 plate
+    fill brick Light Bluish Gray 0 1 0 7 0 4       # a wall 8 long, 4 bricks high, joints staggered
+    part 3039 Red 0 13 0 front                     # a 2 x 2 slope, sloped face to the front
+    part tile 2x2 White 2 13 2
 
-Two scales. `brick` (default): a block is a 1 x 1 brick, 8 mm square and 9.6 mm
-tall, so the model is a fifth taller than the build. `cube`: a block is 2 x 2
-studs and a brick plus two plates tall (16 mm each way), true to shape and
-four to ten times the parts. Each layer is merged into the largest bricks or
-plates that fit (up to 2 x 8), long sides crossing from layer to layer so the
-layers bind. A layer of plates under the bottom one holds it together
-(`--no-base` leaves it off). `--hollow` leaves out cells hidden on all six
-sides, which saves parts but can leave a roof or a floor with nothing under
-it: the command says how many separate pieces the model falls into. Only
-plain bricks and plates are used: stairs and slabs become whole
-blocks, glass becomes clear bricks, water light blue, and thin things
-(torches, flowers, carpets, panes, doors) are left out and counted.
+`part <part> <colour> <x> <y> <z> [turn]`: the part's footprint starts at stud
+(x, z), its bottom at plate y. A part is its number (3001) or its name
+(`brick 2x4`, `plate 3x3`, `tile 1x2`, `slope 45 2x2`). `turn` is where a
+slope's face or a side stud points: front (toward the viewer, -z, the
+default), right, back, left; or 0, 90, 180, 270.
 
-Not every part is made in every colour: check the wanted list against what
-sellers have before ordering. Sizes and part numbers are from the LDraw
-parts library and the LDraw file format; colour codes from LDraw's
-LDConfig and BrickLink's colour guide.
+`fill <brick|plate|tile> <colour> <x1> <y> <z1> <x2> <z2> [layers]`: the
+rectangle of studs x1..x2 by z1..z2, at plate y, in the fewest parts, `layers`
+deep, each layer starting from the other end so the joints overlap.
+
+`bridge lego <file.brick>` checks it (parts and colours known, nothing
+overlapping, every part held by studs to the rest) and writes, in app/out/:
+`<name>.ldr` (LDraw: BrickLink Studio, LeoCAD and LDView open it, one step a
+layer), `<name>.bricklink.xml` (a BrickLink wanted list), `<name>.parts.csv`,
+and front, side and top pictures (`<name>.front.png` ...). Not every part is
+made in every colour: BrickLink shows what sellers have.
+
+Part numbers, sizes and slope directions are from the LDraw parts library's
+own files; units and axes from the LDraw file format; colour codes from
+LDraw's LDConfig and BrickLink's colour guide. A Minecraft build can also be
+turned into a brick file (`lego_convert.py`), but a model designed in parts
+needs far fewer of them.
 """
 
-import os
+import re
+from dataclasses import dataclass
 from pathlib import Path
 
-from .image import BLOCK_COLOURS, _lab
-from .region import AIR
-from .survey import color, is_plant
+from .image import _lab
 
 # (BrickLink name, LDraw code, BrickLink id, RGB) - solid colours in production
 SOLID = [
@@ -55,41 +60,8 @@ CLEAR = [
     ("Trans-Clear", 47, 12, "FCFCFC"), ("Trans-Light Blue", 43, 15, "AEE9EF"), ("Trans-Red", 36, 17, "C91A09"),
     ("Trans-Yellow", 46, 19, "F5CD2F"), ("Trans-Orange", 57, 98, "F08F1C"), ("Trans-Green", 34, 20, "237841"),
 ]
-# (short side, long side) in studs -> part; the long side lies along LDraw x
-BRICKS = {(1, 1): "3005", (1, 2): "3004", (1, 3): "3622", (1, 4): "3010", (1, 6): "3009", (1, 8): "3008",
-          (2, 2): "3003", (2, 3): "3002", (2, 4): "3001", (2, 6): "2456", (2, 8): "3007"}
-PLATES = {(1, 1): "3024", (1, 2): "3023", (1, 3): "3623", (1, 4): "3710", (1, 6): "3666", (1, 8): "3460",
-          (2, 2): "3022", (2, 3): "3021", (2, 4): "3020", (2, 6): "3795", (2, 8): "3034"}
-STUD, BRICK_H, PLATE_H = 20, 24, 8  # LDraw units; -y is up
-SCALES = {"brick": (1, ["brick"]), "cube": (2, ["brick", "plate", "plate"])}  # studs a block, layers a block
-
-# Blocks too thin or small to be a brick: left out of the model.
-THIN = ("torch", "lantern", "button", "lever", "pressure_plate", "carpet", "rail", "sign", "banner", "ladder",
-        "pane", "bars", "chain", "candle", "head", "skull", "cobweb", "tripwire", "door", "fence", "wall_",
-        "flower_pot", "end_rod", "lightning_rod", "campfire", "bell", "anvil", "dripstone", "amethyst_",
-        "frame", "painting", "scaffolding", "vine", "lichen", "petals", "moss_carpet", "lily_pad",
-        "_wall", "trapdoor")
-SOLID_PLANTS = ("_leaves", "_log", "_wood", "_mushroom_block", "mushroom_stem")
-# Common building blocks the mural table lacks (approximate average colours).
-MORE_COLOURS = {
-    "stone_bricks": (138, 137, 138), "mossy_stone_bricks": (120, 128, 108), "cobblestone": (136, 135, 136),
-    "mossy_cobblestone": (110, 118, 94), "bricks": (150, 97, 83), "smooth_stone": (159, 159, 159),
-    "deepslate_bricks": (70, 70, 71), "deepslate_tiles": (54, 54, 55), "cobbled_deepslate": (77, 77, 80),
-    "blackstone": (42, 36, 41), "polished_blackstone_bricks": (48, 42, 49), "tuff_bricks": (98, 102, 95),
-    "mud_bricks": (137, 104, 79), "quartz_block": (235, 229, 222), "nether_bricks": (44, 21, 26),
-    "red_nether_bricks": (69, 7, 9), "prismarine_bricks": (99, 171, 158), "end_stone_bricks": (218, 224, 162),
-    "oak_log": (98, 64, 32), "spruce_log": (58, 37, 16), "birch_log": (216, 215, 210),
-    "dark_oak_log": (60, 47, 26), "jungle_log": (90, 62, 28), "acacia_log": (103, 96, 86),
-    "cherry_log": (54, 33, 44), "mangrove_log": (84, 66, 36),
-    "oak_leaves": (60, 120, 40), "spruce_leaves": (40, 80, 45), "birch_leaves": (90, 130, 60),
-    "dark_oak_leaves": (45, 95, 30), "jungle_leaves": (50, 130, 30), "acacia_leaves": (80, 125, 35),
-    "cherry_leaves": (230, 172, 196), "azalea_leaves": (90, 115, 45), "mangrove_leaves": (80, 120, 40),
-    "copper_block": (192, 107, 79), "exposed_copper": (161, 125, 103), "weathered_copper": (108, 153, 110),
-    "oxidized_copper": (82, 162, 132), "gold_block": (246, 208, 61), "iron_block": (220, 220, 220),
-    "hay_block": (166, 136, 38), "pumpkin": (198, 118, 24), "melon": (111, 145, 30), "glowstone": (171, 131, 84),
-    "sea_lantern": (172, 199, 190), "obsidian": (15, 10, 24), "netherrack": (97, 38, 38),
-}
-PREFIXES = ("waxed_", "polished_", "smooth_", "cut_", "chiseled_", "cracked_", "stripped_", "infested_")
+COLOUR = {c[0]: c for c in SOLID + CLEAR}
+STUD, PLATE = 20, 8  # LDraw units; -y is up
 
 
 def _rgb(hexa: str) -> tuple[int, int, int]:
@@ -97,238 +69,402 @@ def _rgb(hexa: str) -> tuple[int, int, int]:
 
 
 _LAB = {name: _lab(_rgb(h)) for name, _, _, h in SOLID + CLEAR}
-COLOUR = {c[0]: c for c in SOLID + CLEAR}
 
 
-def _nearest(rgb, table) -> str:
+def nearest(rgb, table=SOLID) -> str:
+    """The LEGO colour nearest an RGB colour, by perceived difference."""
     lab = _lab(rgb)
     return min(table, key=lambda c: sum((a - b) ** 2 for a, b in zip(_LAB[c[0]], lab)))[0]
 
 
-def lego_colour(block: str) -> str | None:
-    """The LEGO colour a block becomes, or None if it is left out (air, thin things)."""
-    name = block.removeprefix("minecraft:").partition("[")[0]
-    if name in AIR or name == "snow" or name == "light":
-        return None
-    if name == "water":
-        return "Trans-Light Blue"
-    if name == "lava":
-        return "Trans-Orange"
-    if is_plant(name) and not name.endswith(SOLID_PLANTS):
-        return None
-    if any(k in name for k in THIN):
-        return None
-    base = name.removesuffix("_slab").removesuffix("_stairs")
-    if "glass" in name:
-        tint = BLOCK_COLOURS.get(name.replace("stained_glass", "concrete"))
-        return _nearest(tint, CLEAR) if tint and "tinted" not in name else "Trans-Clear"
-    return _nearest(block_rgb(base), SOLID)
+@dataclass(frozen=True)
+class Part:
+    number: str        # BrickLink and LEGO number
+    ldraw: str         # the LDraw file
+    name: str
+    kind: str          # brick, plate, tile, slope, round, jumper, side
+    wide: int          # studs along x (the part's own x)
+    deep: int          # studs along z
+    height: int        # plates
+    studs: str = "all"  # where it has studs on top: all, none, back (the high row of a slope)
+    shift: int = 0     # LDraw origin's offset along the part's own z, in LDU, from the footprint's centre
 
 
-def block_rgb(base: str) -> tuple[int, int, int]:
-    """A block's average colour: the tables first, trying the plural, planks
-    and the name without a finish (polished, cut, stripped...), then a guess
-    from words in its name."""
-    plain = "_".join(w for w in base.split("_") if w + "_" not in PREFIXES)
-    names = [base, plain] if plain and plain != base else [base]
-    for n in names:
-        for c in (n, n + "s", n + "_block", n + "_planks", n.replace("_wood", "_log")):
-            rgb = MORE_COLOURS.get(c) or BLOCK_COLOURS.get(c)
-            if rgb:
-                return rgb
-    return color(base)
-
-
-def visible(cells: dict) -> dict:
-    """The cells with at least one face open (hidden ones carry nothing to see)."""
-    def shut(p):
-        x, y, z = p
-        return all((x + dx, y + dy, z + dz) in cells for dx, dy, dz in
-                   ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)))
-    return {p: c for p, c in cells.items() if not shut(p)}
-
-
-def merge(studs: dict, kind: str, cross: bool) -> list[tuple]:
-    """One layer of {(x, z): colour} as parts: [(part, colour, x, z, dx, dz)],
-    each the largest that fits, long sides along x, or along z when `cross`."""
-    sizes = sorted(BRICKS if kind == "brick" else PLATES, key=lambda s: -s[0] * s[1])
-    free = dict(studs)
-    out = []
-    for x, z in sorted(studs, key=lambda p: (p[1], p[0]) if not cross else p):
-        if (x, z) not in free:
-            continue
-        col = free[(x, z)]
-        for short, long in sizes:
-            shapes = [(short, long), (long, short)] if cross else [(long, short), (short, long)]
-            for dx, dz in dict.fromkeys(shapes):
-                spot = [(x + i, z + j) for i in range(dx) for j in range(dz)]
-                if all(free.get(s) == col for s in spot):
-                    for s in spot:
-                        del free[s]
-                    table = BRICKS if kind == "brick" else PLATES
-                    out.append((table[(short, long)], col, x, z, dx, dz))
-                    break
-            else:
-                continue
-            break
+def _parts() -> dict[str, Part]:
+    out = {}
+    bricks = {(1, 1): "3005", (1, 2): "3004", (1, 3): "3622", (1, 4): "3010", (1, 6): "3009", (1, 8): "3008",
+              (1, 10): "6111", (1, 12): "6112", (1, 16): "2465", (2, 2): "3003", (2, 3): "3002", (2, 4): "3001",
+              (2, 6): "2456", (2, 8): "3007", (2, 10): "3006"}
+    plates = {(1, 1): "3024", (1, 2): "3023", (1, 3): "3623", (1, 4): "3710", (1, 6): "3666", (1, 8): "3460",
+              (2, 2): "3022", (2, 3): "3021", (2, 4): "3020", (2, 6): "3795", (2, 8): "3034", (3, 3): "11212",
+              (4, 4): "3031", (4, 6): "3032", (4, 8): "3035", (4, 10): "3030", (4, 12): "3029", (6, 6): "3958",
+              (6, 8): "3036", (6, 10): "3033", (6, 12): "3028", (6, 16): "3027", (8, 8): "41539", (8, 16): "92438"}
+    tiles = {(1, 1): "3070b", (1, 2): "3069b", (1, 3): "63864", (1, 4): "2431", (1, 6): "6636", (1, 8): "4162",
+             (2, 2): "3068b", (2, 4): "87079"}
+    for table, kind, height, studs in ((bricks, "brick", 3, "all"), (plates, "plate", 1, "all"),
+                                       (tiles, "tile", 1, "none")):
+        for (short, long), number in table.items():  # the long side lies along the part's own x
+            out[number] = Part(number, number, f"{kind.capitalize()} {short} x {long}", kind, long, short, height, studs)
+    # 45-degree slopes: the high side, with its row of studs, at the part's back (+z); body 2 studs deep
+    for width, number, ldraw in ((1, "3040", "3040b"), (2, "3039", "3039"), (3, "3038", "3038"), (4, "3037", "3037")):
+        out[number] = Part(number, ldraw, f"Slope 45 2 x {width}", "slope", width, 2, 3, "back", 10)
+    out["85984"] = Part("85984", "85984", "Slope 30 1 x 2 x 2/3", "slope", 2, 1, 2, "none")
+    out["54200"] = Part("54200", "54200", "Slope 30 1 x 1 x 2/3", "slope", 1, 1, 2, "none")
+    out["3062b"] = Part("3062b", "3062b", "Brick 1 x 1 Round", "round", 1, 1, 3)
+    out["4073"] = Part("4073", "6141", "Plate 1 x 1 Round", "round", 1, 1, 1)
+    out["3794b"] = Part("3794b", "3794b", "Plate 1 x 2 with 1 Stud (jumper)", "jumper", 2, 1, 1)
+    out["87087"] = Part("87087", "87087", "Brick 1 x 1 with Stud on 1 Side", "side", 1, 1, 3)
     return out
 
 
-def model(cells: dict, scale: str = "brick", hollow: bool = False, base: bool = True) -> dict:
-    """{(right, up, forward): block} -> the model: layers of parts, what was
-    left out, and its size. Right becomes LDraw x, forward LDraw z. With
-    `base`, a layer of plates in the bottom layer's commonest colour goes
-    under it, so bricks side by side at the bottom are held together."""
-    per, kinds = SCALES[scale]
-    colours, left_out = {}, {}
-    for pos, block in cells.items():
-        col = lego_colour(block)
-        if col:
-            colours[pos] = col
-        elif block.partition("[")[0].removeprefix("minecraft:") not in AIR:
-            name = block.partition("[")[0]
-            left_out[name] = left_out.get(name, 0) + 1
-    shown = visible(colours) if hollow else colours
-    if not shown:
-        return {"layers": [], "left_out": left_out, "hidden": 0, "size": (0, 0, 0), "per": per, "kinds": kinds}
-    r0 = min(p[0] for p in shown)
-    f0 = min(p[2] for p in shown)
-    u0 = min(p[1] for p in shown)
-    top = max(p[1] for p in shown)
-    layers = []
-    for u in range(u0, top + 1):
-        studs = {}
-        for (r, uu, f), col in shown.items():
-            if uu == u:
-                for i in range(per):
-                    for j in range(per):
-                        studs[((r - r0) * per + i, (f - f0) * per + j)] = col
-        if base and not layers and studs:
-            common = max(set(studs.values()), key=list(studs.values()).count)
-            layers.append(("plate", merge(dict.fromkeys(studs, common), "plate", cross=False)))
-        for kind in kinds:
-            n = len(layers)
-            layers.append((kind, merge(studs, kind, cross=n % 2 == 1) if studs else []))
-    size = ((max(p[0] for p in shown) - r0 + 1) * per, (max(p[2] for p in shown) - f0 + 1) * per, top - u0 + 1)
-    return {"layers": layers, "left_out": left_out, "hidden": len(colours) - len(shown), "size": size,
-            "per": per, "kinds": kinds}
+PARTS = _parts()
+FILLS = {"brick": "brick", "plate": "plate", "tile": "tile"}
+TURNS = {"front": 0, "right": 270, "back": 180, "left": 90, "0": 0, "90": 90, "180": 180, "270": 270}
+# LDraw rotation for each turn: where the part's own +z (a slope's high back) goes
+MATRIX = {0: "1 0 0 0 1 0 0 0 1", 90: "0 0 1 0 1 0 -1 0 0", 180: "-1 0 0 0 1 0 0 0 -1", 270: "0 0 -1 0 1 0 1 0 0"}
 
 
-def pieces(layers: list) -> int:
-    """How many separate pieces the model falls into: parts join when one
-    sits on another's studs."""
-    parent = {}
+def find_part(words: str) -> Part | None:
+    """A part by number (3001) or name (`brick 2x4`, `plate 3 x 3`, `slope 45 2x2`)."""
+    w = re.sub(r"\s*x\s*", " x ", words.strip().lower())
+    w = re.sub(r"\s+", " ", w).strip()
+    if w in PARTS:
+        return PARTS[w]
+    named = {re.sub(r"\s+", " ", p.name.lower()): p for p in PARTS.values()}
+    if w in named:
+        return named[w]
+    w = w.replace(" x ", "x")
+    m = re.fullmatch(r"(brick|plate|tile|slope 45|slope 30)\s+(\d+)\s*x\s*(\d+)", w)
+    if not m:
+        return None
+    kind, a, b = m[1], int(m[2]), int(m[3])
+    for p in PARTS.values():
+        if kind.startswith("slope 45") and p.kind == "slope" and p.shift and {p.wide, p.deep} == {a, b}:
+            return p
+        if kind == "slope 30" and p.kind == "slope" and not p.shift and p.height == 2 and {p.wide, p.deep} == {a, b}:
+            return p
+        if p.kind == kind and {p.wide, p.deep} == {a, b}:
+            return p
+    return None
+
+
+def find_colour(words: str) -> str | None:
+    w = re.sub(r"[\s_-]+", " ", words.strip().lower())
+    for name, ldraw, _, _ in SOLID + CLEAR:
+        if w in (re.sub(r"[\s_-]+", " ", name.lower()), str(ldraw)):
+            return name
+    return None
+
+
+@dataclass(frozen=True)
+class Placed:
+    part: Part
+    colour: str
+    x: int   # stud, footprint's low corner
+    y: int   # plate, bottom
+    z: int
+    turn: int
+    line: int = 0
+
+    @property
+    def size(self) -> tuple[int, int]:
+        """Footprint (along x, along z) after turning."""
+        return (self.part.deep, self.part.wide) if self.turn in (90, 270) else (self.part.wide, self.part.deep)
+
+    def cells(self):
+        dx, dz = self.size
+        return [(self.x + i, self.y + k, self.z + j) for i in range(dx) for j in range(dz)
+                for k in range(self.part.height)]
+
+    def top_studs(self) -> set:
+        dx, dz = self.size
+        if self.part.studs == "none":
+            return set()
+        foot = {(self.x + i, self.z + j) for i in range(dx) for j in range(dz)}
+        if self.part.studs == "all":
+            return foot
+        # "back": the high row; turned, it sits on the side the part's own +z went to
+        edge = {0: lambda x, z: z == self.z + dz - 1, 180: lambda x, z: z == self.z,
+                90: lambda x, z: x == self.x + dx - 1, 270: lambda x, z: x == self.x}[self.turn]
+        return {c for c in foot if edge(*c)}
+
+    def foot(self) -> set:
+        dx, dz = self.size
+        return {(self.x + i, self.z + j) for i in range(dx) for j in range(dz)}
+
+
+def merge(studs: set, kind: str, reverse: bool = False, cross: bool = False) -> list[tuple]:
+    """Cover the studs with the fewest parts of a kind: [(part, x, z, dx, dz)].
+    `reverse` starts from the far corner (so joints move from layer to
+    layer), `cross` lays long sides along z first."""
+    if not studs:
+        return []
+    if reverse:
+        hx, hz = max(x for x, _ in studs), max(z for _, z in studs)
+        flipped = merge({(hx - x, hz - z) for x, z in studs}, kind, cross=cross)
+        return [(p, hx - x - dx + 1, hz - z - dz + 1, dx, dz) for p, x, z, dx, dz in flipped]
+    sizes = sorted(((p.deep, p.wide, p) for p in PARTS.values() if p.kind == kind), key=lambda s: -s[0] * s[1])
+    free = set(studs)
+    out = []
+    for x, z in sorted(studs, key=(lambda c: c) if cross else (lambda c: (c[1], c[0]))):
+        if (x, z) not in free:
+            continue
+        for short, long, part in sizes:
+            shapes = [(short, long), (long, short)] if cross else [(long, short), (short, long)]
+            done = False
+            for dx, dz in dict.fromkeys(shapes):
+                spot = {(x + i, z + j) for i in range(dx) for j in range(dz)}
+                if spot <= free:
+                    free -= spot
+                    out.append((part, x, z, dx, dz))
+                    done = True
+                    break
+            if done:
+                break
+    return out
+
+
+def placed_from(part: Part, colour: str, x: int, y: int, z: int, dx: int, dz: int, line: int = 0) -> Placed:
+    turn = 0 if (dx, dz) == (part.wide, part.deep) else 90
+    return Placed(part, colour, x, y, z, turn, line)
+
+
+class BrickError(ValueError):
+    pass
+
+
+def parse(text: str) -> tuple[str | None, list[Placed], list[str]]:
+    """(name, placed parts, problems) from a brick file."""
+    name, out, problems = None, [], []
+    fill_count = 0
+    for n, raw in enumerate(text.splitlines(), 1):
+        line = raw.split("#", 1)[0].strip() if not raw.lstrip().startswith("# name:") else ""
+        if raw.lstrip().startswith("# name:"):
+            name = raw.split(":", 1)[1].strip()
+            continue
+        if not line:
+            continue
+        words = line.split()
+        try:
+            if words[0] == "part":
+                at = next(i for i in range(2, len(words) - 2)
+                          if all(re.fullmatch(r"-?\d+", w) for w in words[i:i + 3]))
+                split = next((k for k in range(2, at) if find_part(" ".join(words[1:k]))
+                              and find_colour(" ".join(words[k:at]))), None)
+                if split is None:
+                    if not any(find_part(" ".join(words[1:k])) for k in range(2, at + 1)):
+                        raise BrickError(f"no part '{' '.join(words[1:at])}' in the catalogue (see `brick-model`)")
+                    raise BrickError(f"'{' '.join(words[1:at])}' is not a part followed by a LEGO colour")
+                part, colour = find_part(" ".join(words[1:split])), find_colour(" ".join(words[split:at]))
+                x, y, z = map(int, words[at:at + 3])
+                rest = words[at + 3:]
+                turn = TURNS.get(rest[0].lower()) if rest else 0
+                if turn is None:
+                    raise BrickError(f"'{rest[0]}' is not front, right, back, left, 0, 90, 180 or 270")
+                out.append(Placed(part, colour, x, y, z, turn, n))
+            elif words[0] == "fill":
+                kind = words[1].lower()
+                if kind not in FILLS:
+                    raise BrickError(f"fill makes brick, plate or tile, not '{words[1]}'")
+                nums_at = next(i for i in range(2, len(words)) if re.fullmatch(r"-?\d+", words[i]))
+                colour = find_colour(" ".join(words[2:nums_at]))
+                if colour is None:
+                    raise BrickError(f"no colour '{' '.join(words[2:nums_at])}'")
+                vals = list(map(int, words[nums_at:]))
+                if len(vals) not in (5, 6):
+                    raise BrickError("fill needs x1 y z1 x2 z2 and optionally layers")
+                x1, y, z1, x2, z2 = vals[:5]
+                layers = vals[5] if len(vals) == 6 else 1
+                studs = {(x, z) for x in range(min(x1, x2), max(x1, x2) + 1) for z in range(min(z1, z2), max(z1, z2) + 1)}
+                h = 3 if kind == "brick" else 1
+                for k in range(layers):
+                    odd = (fill_count + k) % 2 == 1
+                    for part, x, z, dx, dz in merge(studs, kind, reverse=odd, cross=odd):
+                        out.append(placed_from(part, colour, x, y + k * h, z, dx, dz, n))
+                fill_count += layers
+            else:
+                raise BrickError(f"a line starts with part or fill, not '{words[0]}'")
+        except BrickError as e:
+            problems.append(f"line {n}: {e}")
+        except (StopIteration, ValueError, IndexError):
+            problems.append(f"line {n}: can't read '{line}' (part <part> <colour> <x> <y> <z> [turn], "
+                            "or fill <brick|plate|tile> <colour> <x1> <y> <z1> <x2> <z2> [layers])")
+    return name, out, problems
+
+
+def check(parts: list[Placed]) -> tuple[list[str], list[list[Placed]]]:
+    """(overlaps, pieces): parts sharing a cell, and the model split into the
+    groups of parts held together by studs (one group when it holds)."""
+    owner, overlaps = {}, []
+    for i, p in enumerate(parts):
+        for c in p.cells():
+            if c in owner:
+                q = parts[owner[c]]
+                overlaps.append(f"line {p.line} ({p.part.name}) overlaps line {q.line} ({q.part.name}) "
+                                f"at stud {c[0]} {c[2]}, plate {c[1]}")
+                break
+            owner[c] = i
+    parent = list(range(len(parts)))
 
     def find(a):
-        while parent.setdefault(a, a) != a:
+        while parent[a] != a:
             parent[a] = parent[parent[a]]
             a = parent[a]
         return a
-    below = {}
-    for n, (_, parts) in enumerate(layers):
-        here = {}
-        for k, (_, _, x, z, dx, dz) in enumerate(parts):
-            find((n, k))
-            for i in range(dx):
-                for j in range(dz):
-                    here[(x + i, z + j)] = (n, k)
-                    if (x + i, z + j) in below:
-                        parent[find((n, k))] = find(below[(x + i, z + j)])
-        below = here
-    return len({find(a) for a in parent})
+    by_top = {}
+    for i, p in enumerate(parts):
+        for s in p.top_studs():
+            by_top[(s[0], p.y + p.part.height, s[1])] = i
+    for i, p in enumerate(parts):  # a part is held by the studs under its bottom
+        for x, z in p.foot():
+            j = by_top.get((x, p.y, z))
+            if j is not None:
+                parent[find(i)] = find(j)
+    groups = {}
+    for i, p in enumerate(parts):
+        groups.setdefault(find(i), []).append(p)
+    return overlaps, sorted(groups.values(), key=len, reverse=True)
 
 
-def ldraw(m: dict, name: str, source: str) -> str:
-    """The model as an LDraw file: one step a layer, bottom first."""
-    lines = [f"0 {name}", f"0 Name: {name}.ldr", "0 Author: Craft with Claude (bridge lego)",
-             f"0 // from {source}", ""]
-    y = 0
-    for kind, parts in m["layers"]:
-        y -= BRICK_H if kind == "brick" else PLATE_H
-        for part, col, x, z, dx, dz in parts:
-            cx, cz = (x + dx / 2) * STUD, (z + dz / 2) * STUD
-            turn = "0 0 1 0 1 0 -1 0 0" if dz > dx else "1 0 0 0 1 0 0 0 1"
-            lines.append(f"1 {COLOUR[col][1]} {cx:g} {y} {cz:g} {turn} {part}.dat")
+def ldraw(parts: list[Placed], name: str, note: str = "") -> str:
+    """The model as LDraw, one step for each plate level a part starts at."""
+    lines = [f"0 {name}", f"0 Name: {name}.ldr", "0 Author: Craft with Claude (bridge lego)"]
+    if note:
+        lines.append(f"0 // {note}")
+    lines.append("")
+    for y in sorted({p.y for p in parts}):
+        for p in sorted((p for p in parts if p.y == y), key=lambda p: (p.z, p.x)):
+            dx, dz = p.size
+            cx, cz = (p.x + dx / 2) * STUD, (p.z + dz / 2) * STUD
+            if p.part.shift:  # the origin sits off the footprint's centre, along the part's own z
+                sx, sz = {0: (0, 1), 90: (1, 0), 180: (0, -1), 270: (-1, 0)}[p.turn]
+                cx, cz = cx + sx * p.part.shift, cz + sz * p.part.shift
+            top = -(p.y + p.part.height) * PLATE
+            lines.append(f"1 {COLOUR[p.colour][1]} {cx:g} {top} {cz:g} {MATRIX[p.turn]} {p.part.ldraw}.dat")
         lines.append("0 STEP")
     return "\n".join(lines) + "\n"
 
 
-def parts_list(m: dict) -> list[tuple]:
-    """[(part, kind name, colour, count)], most first."""
+def parts_list(parts: list[Placed]) -> list[tuple]:
+    """[(number, name, colour, count)], most first."""
     count = {}
-    for kind, parts in m["layers"]:
-        for part, col, _, _, dx, dz in parts:
-            key = (part, f"{kind.capitalize()} {min(dx, dz)} x {max(dx, dz)}", col)
-            count[key] = count.get(key, 0) + 1
-    return sorted(((p, n, c, q) for (p, n, c), q in count.items()), key=lambda t: (-t[3], t[0], t[2]))
+    for p in parts:
+        key = (p.part.number, p.part.name, p.colour)
+        count[key] = count.get(key, 0) + 1
+    return sorted(((a, b, c, q) for (a, b, c), q in count.items()), key=lambda t: (-t[3], t[0], t[2]))
 
 
 def bricklink_xml(rows) -> str:
-    items = "".join(f"<ITEM><ITEMTYPE>P</ITEMTYPE><ITEMID>{p}</ITEMID><COLOR>{COLOUR[c][2]}</COLOR>"
-                    f"<MINQTY>{q}</MINQTY></ITEM>\n" for p, _, c, q in rows)
+    items = "".join(f"<ITEM><ITEMTYPE>P</ITEMTYPE><ITEMID>{n}</ITEMID><COLOR>{COLOUR[c][2]}</COLOR>"
+                    f"<MINQTY>{q}</MINQTY></ITEM>\n" for n, _, c, q in rows)
     return f"<INVENTORY>\n{items}</INVENTORY>\n"
 
 
-def size_mm(m: dict) -> tuple[float, float, float]:
-    w, d, _ = m["size"]
-    h = sum(9.6 if kind == "brick" else 3.2 for kind, _ in m["layers"])
-    return w * 8.0, d * 8.0, round(h, 1)
+def bounds(parts: list[Placed]) -> tuple:
+    cells = [c for p in parts for c in p.cells()]
+    lo = tuple(min(c[i] for c in cells) for i in range(3))
+    hi = tuple(max(c[i] for c in cells) for i in range(3))
+    return lo, hi
+
+
+def size_mm(parts: list[Placed]) -> tuple[float, float, float]:
+    (x0, y0, z0), (x1, y1, z1) = bounds(parts)
+    return (x1 - x0 + 1) * 8.0, (z1 - z0 + 1) * 8.0, round((y1 - y0 + 1) * 3.2, 1)
+
+
+def pictures(parts: list[Placed]) -> dict[str, list]:
+    """Front (from -z), side (from +x) and top views as rows of RGB: a stud is
+    10 pixels wide, a plate 4 pixels high, true to the parts' proportions."""
+    (x0, y0, z0), (x1, y1, z1) = bounds(parts)
+    cell = {}
+    for p in parts:
+        for c in p.cells():
+            cell[c] = _rgb(COLOUR[p.colour][3])
+    sky = (236, 240, 244)
+    views = {}
+    front = [[next((cell[(x, y, z)] for z in range(z0, z1 + 1) if (x, y, z) in cell), sky) for x in range(x0, x1 + 1)]
+             for y in range(y1, y0 - 1, -1)]
+    side = [[next((cell[(x, y, z)] for x in range(x1, x0 - 1, -1) if (x, y, z) in cell), sky)
+             for z in range(z0, z1 + 1)] for y in range(y1, y0 - 1, -1)]
+    top = [[next((cell[(x, y, z)] for y in range(y1, y0 - 1, -1) if (x, y, z) in cell), sky)
+            for x in range(x0, x1 + 1)] for z in range(z1, z0 - 1, -1)]
+    for name, rows, sy in (("front", front, 4), ("side", side, 4), ("top", top, 10)):
+        views[name] = [[px for px in row for _ in range(10)] for row in rows for _ in range(sy)]
+    return views
+
+
+def write(parts: list[Placed], stem: str, out: Path, note: str = "") -> dict:
+    """Write the model, its lists and pictures; return the figures."""
+    from .survey import png
+    out.mkdir(parents=True, exist_ok=True)
+    rows = parts_list(parts)
+    (out / f"{stem}.ldr").write_text(ldraw(parts, stem, note))
+    (out / f"{stem}.bricklink.xml").write_text(bricklink_xml(rows))
+    (out / f"{stem}.parts.csv").write_text("part,description,colour,ldraw_colour,bricklink_colour,quantity\n" + "".join(
+        f"{n},{d},{c},{COLOUR[c][1]},{COLOUR[c][2]},{q}\n" for n, d, c, q in rows))
+    for view, rgb in pictures(parts).items():
+        (out / f"{stem}.{view}.png").write_bytes(png(rgb))
+    (x0, y0, z0), (x1, y1, z1) = bounds(parts)
+    return {"parts": len(parts), "lots": len(rows), "colours": len({c for _, _, c, _ in rows}),
+            "studs": (x1 - x0 + 1, z1 - z0 + 1), "plates": y1 - y0 + 1, "mm": size_mm(parts)}
+
+
+def report(name: str, figures: dict, overlaps: list[str], groups: list[list[Placed]]) -> list[str]:
+    w, d, h = figures["mm"]
+    lines = [f"{name}: {figures['parts']:,} parts in {figures['lots']} lots, {figures['colours']} colours, "
+             f"{figures['studs'][0]} x {figures['studs'][1]} studs and {figures['plates']} plates high, "
+             f"{w / 10:.1f} x {d / 10:.1f} x {h / 10:.1f} cm"]
+    if overlaps:
+        lines.append(f"{len(overlaps)} overlaps, e.g. " + "; ".join(overlaps[:3]))
+    if len(groups) > 1:
+        loose = groups[1:]
+        lines.append(f"It falls into {len(groups)} separate pieces. Not held to the main one: " + "; ".join(
+            f"line {g[0].line} ({len(g)} part{'s' if len(g) > 1 else ''}, {g[0].part.name} at stud "
+            f"{g[0].x} {g[0].z}, plate {g[0].y})" for g in loose[:6]) + (" ..." if len(loose) > 6 else ""))
+    return lines
 
 
 # -- the command -------------------------------------------------------------
 
 def cmd_lego(args) -> None:
-    """Write a build as an LDraw model and a parts list (see the module text)."""
-    from . import cube, ledger, worlds
-    from .common import connect, flush_if_changed, shown
-    from .region import World
-    if args.file:
-        header, _, cells = cube.load(args.file)
-        name = args.name or header.get("name") or Path(args.file).stem
-        source = shown(Path(args.file))
+    """Check a brick file and write its model, parts lists and pictures; or turn
+    a Minecraft build into a brick file first (see lego_convert)."""
+    from . import ledger
+    from .common import shown
+    path = Path(args.file) if args.file else None
+    if path and path.suffix == ".brick":
+        name, parts, problems = parse(path.read_text(encoding="utf-8"))
+        name = args.name or name or path.stem
+        note = f"from {shown(path)}"
     else:
-        if args.build:
-            entry = ledger.find(args.build)
-            if not entry or not entry.get("lo"):
-                raise SystemExit(f"No build {args.build} in the list: see `python3 -m bridge list`")
-            lo, hi, name = entry["lo"], entry["hi"], args.name or entry["name"]
-        elif args.box:
-            lo, hi, name = args.box[:3], args.box[3:], args.name or "box"
-        else:
-            raise SystemExit("Give a grid or .nbt file, --build \"#N\", or --box X1 Y1 Z1 X2 Y2 Z2.")
-        lo, hi = [min(a, b) for a, b in zip(lo, hi)], [max(a, b) for a, b in zip(lo, hi)]
-        with connect() as rcon:
-            flush_if_changed(rcon, args.flush)
-        world = World(os.environ.get("WORLD_REGION_DIR") or worlds.region_dir())
-        cells = {(x - lo[0], y - lo[1], z - lo[2]): world.block(x, y, z) for x in range(lo[0], hi[0] + 1)
-                 for y in range(lo[1], hi[1] + 1) for z in range(lo[2], hi[2] + 1)}
-        source = "{} {} {} to {} {} {}".format(*lo, *hi)
-    m = model(cells, args.scale, args.hollow, not args.no_base)
-    if not m["layers"]:
-        raise SystemExit("Nothing in it becomes a brick (only air or thin things).")
+        from .lego_convert import from_minecraft
+        name, parts, note, notes = from_minecraft(args)
+        if notes:
+            print("\n".join(notes))
+        problems = []
+        brick = Path("out") / f"{ledger.slug(name)}.brick"
+        brick.parent.mkdir(exist_ok=True)
+        brick.write_text(brick_text(name, parts, note))
+        print(f"Wrote {shown(brick)}: the parts as a brick file, to refine")
+    if problems:
+        print("\n".join(problems))
+    if not parts:
+        raise SystemExit("No parts to build.")
     stem = ledger.slug(name)
-    out = Path("out")
-    out.mkdir(exist_ok=True)
-    rows = parts_list(m)
-    (out / f"{stem}.ldr").write_text(ldraw(m, stem, source))
-    (out / f"{stem}.bricklink.xml").write_text(bricklink_xml(rows))
-    (out / f"{stem}.parts.csv").write_text("part,description,colour,ldraw_colour,bricklink_colour,quantity\n" + "".join(
-        f"{p},{n},{c},{COLOUR[c][1]},{COLOUR[c][2]},{q}\n" for p, n, c, q in rows))
-    total = sum(r[3] for r in rows)
-    w, d, h = size_mm(m)
-    print(f"{name}: {total:,} parts in {len(rows)} lots, {len({r[2] for r in rows})} colours, "
-          f"{m['size'][0]} x {m['size'][1]} studs, {w / 10:.1f} x {d / 10:.1f} x {h / 10:.1f} cm, {len(m['layers'])} layers "
-          f"({args.scale} scale)")
-    split = pieces(m["layers"])
-    if split > 1:
-        print(f"It falls into {split} separate pieces: parts that touch nothing above or below, "
-              "or overhangs held by nothing. Join them before building it.")
-    if m["hidden"]:
-        print(f"{m['hidden']:,} cells hidden on every side were left out (--hollow).")
-    if m["left_out"]:
-        top = sorted(m["left_out"].items(), key=lambda kv: -kv[1])
-        print("Left out, too thin for a brick: " + ", ".join(f"{n} {k}" for k, n in top[:8])
-              + (f" and {len(top) - 8} more kinds" if len(top) > 8 else ""))
-    print(f"Wrote {shown(out / (stem + '.ldr'))} (open in BrickLink Studio or LeoCAD), "
-          f"{shown(out / (stem + '.bricklink.xml'))} (upload as a BrickLink wanted list) and "
-          f"{shown(out / (stem + '.parts.csv'))}. Check each part is made in its colour before ordering.")
+    overlaps, groups = check(parts)
+    figures = write(parts, stem, Path("out"), note)
+    print("\n".join(report(name, figures, overlaps, groups)))
+    print(f"Wrote {shown(Path('out') / (stem + '.ldr'))} (open in BrickLink Studio or LeoCAD), the BrickLink "
+          f"wanted list {stem}.bricklink.xml, {stem}.parts.csv, and pictures {stem}.front.png, .side.png, "
+          ".top.png. Check each part is made in its colour before ordering.")
+    if problems or overlaps:
+        raise SystemExit(1)
+
+
+def brick_text(name: str, parts: list[Placed], note: str = "") -> str:
+    """A brick file that places these parts."""
+    turn = {0: "front", 90: "left", 180: "back", 270: "right"}
+    lines = [f"# name: {name}"] + ([f"# {note}"] if note else [])
+    for p in sorted(parts, key=lambda p: (p.y, p.z, p.x)):
+        lines.append(f"part {p.part.number} {p.colour} {p.x} {p.y} {p.z}" + (f" {turn[p.turn]}" if p.turn else ""))
+    return "\n".join(lines) + "\n"

@@ -75,7 +75,7 @@ from .commands import (
 )
 from .common import APP, connect, load_env
 from .cube import cmd_compare, cmd_cube, cmd_put
-from .lego import SCALES, cmd_lego
+from .lego import cmd_lego
 from .geometry import FACINGS
 from .rcon import RconError
 from .request import cmd_heard, cmd_status
@@ -261,13 +261,13 @@ def main() -> None:
     p.add_argument("--show", type=int, default=12, help="kinds of difference listed (default 12)")
     p.add_argument("--flush", action="store_true",
                    help="save the world first even if the bridge changed nothing (edits made in the game)")
-    p = sub.add_parser("lego", help="a build as a real LEGO model: an LDraw file and a parts list to order")
-    p.add_argument("file", nargs="?", help="a .grid.json or .nbt (or use --build or --box)")
+    p = sub.add_parser("lego", help="a LEGO model: check a .brick file, write its LDraw model, parts lists and pictures")
+    p.add_argument("file", nargs="?", help="a .brick file (a model in parts); or a Minecraft grid or .nbt to convert")
     p.add_argument("--build", metavar="#N", help="a build from `bridge list`, read from the world")
     p.add_argument("--box", nargs=6, type=int, metavar=("X1", "Y1", "Z1", "X2", "Y2", "Z2"),
                    help="a box of the world")
-    p.add_argument("--scale", choices=list(SCALES), default="brick",
-                   help="brick: a block is a 1x1 brick (a fifth taller); cube: 2x2 studs, true to shape")
+    p.add_argument("--scale", choices=["brick", "cube"], default="brick",
+                   help="converting: a block is a 1x1 brick (a fifth taller), or cube: 2x2 studs, true to shape")
     p.add_argument("--hollow", action="store_true",
                    help="leave out cells hidden on every side: fewer parts, but roofs may lose their support")
     p.add_argument("--no-base", action="store_true", help="no layer of plates under the bottom to hold it together")
