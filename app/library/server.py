@@ -21,7 +21,7 @@ server = MCPServer(name="craft-library", instructions=ABOUT)
 
 @server.tool(description=(
     "Agents ranked for a need, by their description and by what their instructions and skills say. "
-    "Each has invoke_as (the name to start it by), description, skills, research files and installed. "
+    "Each has invoke_as (the name to start it by), description, references_skills, research files and installed. "
     "`namespace` limits to 'project' or plugins (one, a list or comma-separated)."))
 def search_agents(query: str, limit: int = 5, namespace: str | list[str] | None = None,
                   installed_only: bool = False) -> list[dict]:
@@ -29,8 +29,9 @@ def search_agents(query: str, limit: int = 5, namespace: str | list[str] | None 
 
 
 @server.tool(description=(
-    "Skills (techniques) ranked for a need, from any discipline, by description and content. Each has "
-    "invoke_as, description, person, used_by (agents) and installed."))
+    "Skills (techniques) ranked for a need, from any discipline, by description and content. Any agent "
+    "may use any skill. Each has invoke_as, description, attribution (whose research it cites), "
+    "referenced_by (agents that list it) and installed."))
 def search_skills(query: str, limit: int = 5, namespace: str | list[str] | None = None,
                   installed_only: bool = False) -> list[dict]:
     return library.find("skill", query, max(1, min(limit, 30)), namespace, installed_only)

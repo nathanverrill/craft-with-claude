@@ -47,7 +47,8 @@ def corpus(tmp_path, monkeypatch):
     (root / "plugins/architects/skills/hadid-ground").mkdir(parents=True)
     (root / "plugins/architects/skills/hadid-ground/SKILL.md").write_text(
         "---\nname: hadid-ground\ndescription: Use when the ground rises into the building.\n---\n"
-        "# Ground\n\nSweeping angular sculptural ramps.\n")
+        "# Ground\n\nSweeping angular sculptural ramps, after Wright's terraces "
+        "(sources in `docs/architects/wright.md`).\n")
     monkeypatch.setattr(lib, "embed", fake_embed)
     (tmp_path / "plugins").mkdir()  # Claude Code's plugin folder, with no plugin installed
     monkeypatch.setattr(lib, "PLUGINS_FILE", tmp_path / "plugins" / "installed_plugins.json")
@@ -84,11 +85,15 @@ def test_the_catalog_comes_from_front_matter(corpus):
     rows = lib.query("SELECT invoke_as, namespace, installed, metadata FROM agents ORDER BY 1", db=db)["rows"]
     assert rows[0][:3] == ["architects:hadid", "architects", 0]  # plugin record readable: not installed
     assert rows[1][:3] == ["trixie", "project", 1] and '"effort": "low"' in rows[1][3]
-    skills = dict(lib.query("SELECT invoke_as, person FROM skills", db=db)["rows"])
-    assert skills == {"trixie-makeup": "trixie", "mc-generator": "shared", "architects:hadid-ground": "hadid"}
-    rel = lib.query("SELECT agent, target, type FROM relationships ORDER BY 1, 2", db=db)["rows"]
-    assert ["trixie", "mc-generator", "uses_skill"] in rel and ["architects:hadid", "architects:hadid-ground",
-                                                                 "uses_skill"] in rel
+    # No skill belongs to an agent: attribution is the research a skill cites, and an agent's list
+    # of skills is a reference.
+    skills = dict(lib.query("SELECT invoke_as, attribution FROM skills", db=db)["rows"])
+    assert skills == {"trixie-makeup": "", "mc-generator": "", "architects:hadid-ground": "wright"}
+    rel = lib.query("SELECT source, target, type FROM relationships ORDER BY 1, 2", db=db)["rows"]
+    assert ["trixie", "mc-generator", "references"] in rel
+    assert ["architects:hadid", "mc-generator", "references"] in rel
+    assert ["architects:hadid-ground", "docs/architects/wright.md", "cites"] in rel
+    assert lib.search("terraces", person="wright", kind="skill", db=db)[0]["file"].endswith("hadid-ground/SKILL.md")
 
 
 def test_installed_is_unknown_when_the_plugin_record_cannot_be_read(tmp_path):
@@ -102,9 +107,11 @@ def test_agent_and_skill_searches_return_records(corpus):
     root, db = corpus
     lib.index(root, db, log=lambda *_: None)
     agents = lib.find("agent", "blonde hair doll face", db=db)
-    assert agents[0]["invoke_as"] == "trixie" and agents[0]["skills"] == ["mc-generator", "trixie-makeup"]
+    assert agents[0]["invoke_as"] == "trixie"
+    assert agents[0]["references_skills"] == ["mc-generator", "trixie-makeup"]
     skills = lib.find("skill", "angular sculptural forms for hair", db=db)
-    assert skills[0]["invoke_as"] == "architects:hadid-ground" and skills[0]["used_by"] == ["architects:hadid"]
+    assert skills[0]["invoke_as"] == "architects:hadid-ground" and skills[0]["attribution"] == ["wright"]
+    assert skills[0]["referenced_by"] == ["architects:hadid"]
     assert all(s["installed"] for s in lib.find("skill", "angular sculptural", installed_only=True, db=db))
 
 

@@ -329,7 +329,7 @@ You never need to open `app/`.
 
 The library helps Claude find who can help, which techniques exist and what they know. It is its own container (`app/library/`), started with the server, and Claude Code and every agent reach it as the MCP server `craft-library` (listed in `.mcp.json`):
 
-- `search_agents` and `search_skills` return agents and skills ranked for a need, as records taken from their own front matter (name, description, skills, who uses them), each saying whether Claude Code has it installed now;
+- `search_agents` and `search_skills` return agents and skills ranked for a need, as records taken from their own front matter (name, description, the skills an agent references, the research a skill cites; any agent may use any skill), each saying whether Claude Code has it installed now;
 - `search_library` returns passages of research, skills and instructions, with the sources they cite;
 - `library_schema` and `query_library` let Claude write its own read-only SQL over the same catalog, bounded in rows and time.
 

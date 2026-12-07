@@ -107,11 +107,14 @@ def front_matter(text: str) -> tuple[dict, str]:
 
 def person_of(rel: str, kind: str) -> str:
     """Who a file is about, from its name: the agent, the research file's subject, or for a skill
-    the first word of its name (the catalog corrects this from the agents that use the skill)."""
+    the first word of its name (the catalog replaces this with the research the skill cites)."""
     p = Path(rel)
     if kind == "skill":
         return p.parent.name.split("-")[0]
     return p.stem.lower()
+
+
+CITED = re.compile(r"(?:plugins/[\w-]+/)?docs/[\w-]+/[\w-]+\.md")
 
 
 def namespace_of(rel: str) -> str:
@@ -176,34 +179,36 @@ def installed_plugins(path: Path | None = None) -> set[str] | None:
 
 
 def catalog(root: Path, files: dict[str, str], plugins: set[str] | None) -> tuple[list[dict], list[tuple]]:
-    """Every agent and skill as a record from its own front matter, and who uses which skill and
-    whose research is which: (records, relationships as (agent, target, type))."""
-    records = []
+    """Every agent and skill as a record from its own front matter, and how they relate:
+    (records, relationships as (source, target, type)). A skill belongs to no agent: any agent may
+    use any skill, and an agent's `skills:` list only says which it references. A skill's
+    attribution is the people whose research it cites."""
+    research = {rel for rel, kind in files.items() if kind == "research"}
+    records, relations = [], []
     for rel, kind in sorted(files.items()):
         if kind not in ("agent", "skill"):
             continue
-        meta, _ = front_matter((root / rel).read_text(errors="replace"))
+        meta, body = front_matter((root / rel).read_text(errors="replace"))
         ns = namespace_of(rel)
         name = meta.get("name") or (Path(rel).stem if kind == "agent" else Path(rel).parent.name)
         installed = 1 if ns == "project" else (None if plugins is None else int(ns in plugins))
-        records.append({"path": rel, "kind": kind, "name": name, "namespace": ns,
-                        "invoke_as": name if ns == "project" else f"{ns}:{name}",
+        invoke_as = name if ns == "project" else f"{ns}:{name}"
+        cited = sorted({c for c in CITED.findall(body) if c in research}) if kind == "skill" else []
+        relations += [(invoke_as, c, "cites") for c in cited]
+        attribution = sorted({person_of(c, "research") for c in cited})
+        if kind == "skill" and not attribution and any(person_of(r, "research") == person_of(rel, kind)
+                                                       for r in research):
+            attribution = [person_of(rel, kind)]  # no citation, but named after someone researched
+        records.append({"path": rel, "kind": kind, "name": name, "namespace": ns, "invoke_as": invoke_as,
                         "description": meta.get("description", ""), "installed": installed,
-                        "person": name if kind == "agent" else person_of(rel, kind),
+                        "attribution": [name] if kind == "agent" else attribution,
                         "metadata": {k: v for k, v in meta.items() if k not in ("name", "description")}})
     skills = {(r["namespace"], r["name"]): r for r in records if r["kind"] == "skill"}
-    relations, users = [], {}
     for agent in (r for r in records if r["kind"] == "agent"):
         listed = agent["metadata"].get("skills") or []
         for name in [listed] if isinstance(listed, str) else listed:
             skill = skills.get((agent["namespace"], name)) or skills.get(("project", name))
-            target = skill["invoke_as"] if skill else name
-            relations.append((agent["invoke_as"], target, "uses_skill"))
-            if skill:
-                users.setdefault(skill["path"], []).append(agent["name"])
-    for skill in skills.values():  # a skill one agent uses is that agent's; a shared one is no one's
-        owners = users.get(skill["path"], [])
-        skill["person"] = owners[0] if len(owners) == 1 else ("shared" if owners else skill["person"])
+            relations.append((agent["invoke_as"], skill["invoke_as"] if skill else name, "references"))
     agents = {r["name"]: r["invoke_as"] for r in records if r["kind"] == "agent"}
     for rel, kind in files.items():
         if kind == "research" and person_of(rel, kind) in agents:
@@ -253,14 +258,14 @@ def connect(db: Path = DB) -> sqlite3.Connection:
         CREATE TABLE IF NOT EXISTS passage_sources (passage INTEGER, url TEXT);
         CREATE TABLE IF NOT EXISTS capabilities (
             id INTEGER PRIMARY KEY, path TEXT UNIQUE, kind TEXT, name TEXT, invoke_as TEXT, namespace TEXT,
-            person TEXT, description TEXT, installed INTEGER, metadata TEXT, hash TEXT);
+            attribution TEXT, description TEXT, installed INTEGER, metadata TEXT, hash TEXT);
         CREATE VIRTUAL TABLE IF NOT EXISTS capabilities_fts USING fts5(name, description, tokenize='porter');
         CREATE TABLE IF NOT EXISTS capability_vectors (hash TEXT, model TEXT, vec BLOB, PRIMARY KEY (hash, model));
-        CREATE TABLE IF NOT EXISTS relationships (agent TEXT, target TEXT, type TEXT);
+        CREATE TABLE IF NOT EXISTS relationships (source TEXT, target TEXT, type TEXT);
         DROP VIEW IF EXISTS agents; DROP VIEW IF EXISTS skills; DROP VIEW IF EXISTS sources;
         CREATE VIEW agents AS SELECT name, invoke_as, namespace, description, path, installed, metadata
             FROM capabilities WHERE kind = 'agent';
-        CREATE VIEW skills AS SELECT name, invoke_as, namespace, person, description, path, installed, metadata
+        CREATE VIEW skills AS SELECT name, invoke_as, namespace, attribution, description, path, installed, metadata
             FROM capabilities WHERE kind = 'skill';
         CREATE VIEW sources AS SELECT s.url, p.file, p.person, p.heading, p.id AS passage
             FROM passage_sources s JOIN passages p ON p.id = s.passage;
@@ -276,7 +281,7 @@ def index(root: Path = ROOT, db: Path = DB, log=print) -> dict:
     con = connect(db)
     files = corpus_files(root)
     records, relations = catalog(root, files, installed_plugins())
-    owner = {r["path"]: r["person"] for r in records}
+    credited = {r["path"]: (r["attribution"] or [None])[0] for r in records}
     known = dict(con.execute("SELECT path, hash FROM files"))
     changed = 0
     for rel in set(known) - set(files):
@@ -287,7 +292,7 @@ def index(root: Path = ROOT, db: Path = DB, log=print) -> dict:
         if known.get(rel) == h:
             continue
         drop_file(con, rel)
-        person = owner.get(rel) or person_of(rel, kind)
+        person = credited[rel] if rel in credited else person_of(rel, kind)
         for heading, body in chunks(text):
             urls = sorted(set(re.findall(r"https?://[^\s)>\]]+", body)))
             cur = con.execute("INSERT INTO passages (file, kind, person, heading, text, sources) "
@@ -297,16 +302,17 @@ def index(root: Path = ROOT, db: Path = DB, log=print) -> dict:
             con.executemany("INSERT INTO passage_sources VALUES (?,?)", [(cur.lastrowid, u) for u in urls])
         con.execute("INSERT OR REPLACE INTO files VALUES (?,?,?)", (rel, h, kind))
         changed += 1
-    for rel, person in owner.items():  # who owns a skill can change without the skill changing
-        con.execute("UPDATE passages SET person = ? WHERE file = ? AND person != ?", (person, rel, person))
+    for rel, person in credited.items():  # attribution can change with another file
+        con.execute("UPDATE passages SET person = ? WHERE file = ? AND person IS NOT ?", (person, rel, person))
     con.execute("DELETE FROM capabilities")
     con.execute("DELETE FROM capabilities_fts")
     con.execute("DELETE FROM relationships")
     for r in records:
         h = hashlib.sha256(f"{r['name']}\n{r['description']}".encode()).hexdigest()
-        cur = con.execute("INSERT INTO capabilities (path, kind, name, invoke_as, namespace, person, description, "
-                          "installed, metadata, hash) VALUES (?,?,?,?,?,?,?,?,?,?)",
-                          (r["path"], r["kind"], r["name"], r["invoke_as"], r["namespace"], r["person"],
+        cur = con.execute("INSERT INTO capabilities (path, kind, name, invoke_as, namespace, attribution, "
+                          "description, installed, metadata, hash) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                          (r["path"], r["kind"], r["name"], r["invoke_as"], r["namespace"],
+                           ",".join(r["attribution"]),
                            r["description"], r["installed"], json.dumps(r["metadata"]), h))
         con.execute("INSERT INTO capabilities_fts (rowid, name, description) VALUES (?,?,?)",
                     (cur.lastrowid, r["name"].replace("-", " "), r["description"]))
@@ -470,11 +476,12 @@ def find(kind: str, query: str, limit: int = 5, namespace=None, installed_only: 
     # Passages vote for the agent or skill whose file they come from (and an agent's skills for it).
     by_file = {path: cid for cid, path in con.execute(
         f"SELECT c.id, c.path FROM capabilities c WHERE {cond}", args)}
-    if kind == "agent":
+    if kind == "agent":  # a skill only one agent references also speaks for that agent
         for cid, skill_path in con.execute(
-                f"SELECT c.id, s.path FROM capabilities c JOIN relationships r ON r.agent = c.invoke_as "
+                f"SELECT c.id, s.path FROM capabilities c JOIN relationships r ON r.source = c.invoke_as "
                 f"JOIN capabilities s ON s.invoke_as = r.target AND s.kind = 'skill' "
-                f"WHERE {cond} AND r.type = 'uses_skill' AND s.person != 'shared'", args):
+                f"WHERE {cond} AND r.type = 'references' AND (SELECT COUNT(*) FROM relationships x "
+                f"WHERE x.target = r.target AND x.type = 'references') = 1", args):
             by_file.setdefault(skill_path, cid)
     pw, pm = _rank_passages(con, query, " AND p.kind IN ('agent','skill')", [], depth * 3, state)
     why: dict[int, str] = {}
@@ -492,21 +499,21 @@ def find(kind: str, query: str, limit: int = 5, namespace=None, installed_only: 
     ranked = rrf(by_words, by_meaning, vote(pw), vote(pm))[:max(1, limit)]
     out = []
     for cid, score in ranked:
-        name, invoke_as, ns, person, desc, path, installed, meta = con.execute(
-            "SELECT name, invoke_as, namespace, person, description, path, installed, metadata "
+        name, invoke_as, ns, attribution, desc, path, installed, meta = con.execute(
+            "SELECT name, invoke_as, namespace, attribution, description, path, installed, metadata "
             "FROM capabilities WHERE id = ?", (cid,)).fetchone()
         rec = {"name": name, "invoke_as": invoke_as, "namespace": ns, "description": desc, "path": path,
                "installed": None if installed is None else bool(installed), "score": round(score, 4),
                "matched_passage": why.get(cid)}
         if kind == "agent":
-            rec["skills"] = [r[0] for r in con.execute(
-                "SELECT target FROM relationships WHERE agent = ? AND type = 'uses_skill'", (invoke_as,))]
+            rec["references_skills"] = [r[0] for r in con.execute(
+                "SELECT target FROM relationships WHERE source = ? AND type = 'references'", (invoke_as,))]
             rec["research"] = [r[0] for r in con.execute(
-                "SELECT target FROM relationships WHERE agent = ? AND type = 'research'", (invoke_as,))]
+                "SELECT target FROM relationships WHERE source = ? AND type = 'research'", (invoke_as,))]
         else:
-            rec["person"] = person
-            rec["used_by"] = [r[0] for r in con.execute(
-                "SELECT agent FROM relationships WHERE target = ? AND type = 'uses_skill'", (invoke_as,))]
+            rec["attribution"] = attribution.split(",") if attribution else []
+            rec["referenced_by"] = [r[0] for r in con.execute(
+                "SELECT source FROM relationships WHERE target = ? AND type = 'references'", (invoke_as,))]
         rec["metadata"] = {k: v for k, v in json.loads(meta).items() if k != "skills"}
         out.append(rec)
     log_event(f"search_{kind}s", query=query[:500], namespace=namespace, installed_only=installed_only,
@@ -521,10 +528,11 @@ VIEWS = {
     "agents": "Every agent: name, invoke_as (the name the harness uses; plugin agents are "
               "'<plugin>:<name>'), namespace ('project' or the plugin), description, path, installed "
               "(1 the harness has it now, 0 not installed, null unknown), metadata (other front matter, JSON).",
-    "skills": "Every skill: name, invoke_as, namespace, person (the agent that owns it, or 'shared'), "
-              "description, path, installed, metadata (JSON).",
-    "relationships": "agent (invoke_as), target, type: 'uses_skill' (target is a skill's invoke_as) or "
-                     "'research' (target is the research file about that agent's person).",
+    "skills": "Every skill, usable by any agent: name, invoke_as, namespace, attribution (comma-separated "
+              "people whose research it cites), description, path, installed, metadata (JSON).",
+    "relationships": "source, target, type: 'references' (an agent lists a skill it commonly uses; "
+                     "descriptive, not a restriction), 'cites' (a skill cites a research file), "
+                     "'research' (an agent's research file).",
     "passages": "Every passage: id, file, kind ('agent', 'skill' or 'research'), person, heading, text, "
                 "sources (space-separated URLs).",
     "sources": "Every cited URL: url, file, person, heading, passage (a passages id).",
