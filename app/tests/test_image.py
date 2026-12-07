@@ -1,5 +1,5 @@
 from bridge import image
-from bridge.__main__ import mural_boxes
+from bridge.commands import mural_boxes
 from bridge.survey import png
 
 

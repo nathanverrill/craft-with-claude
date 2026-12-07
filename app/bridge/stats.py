@@ -162,11 +162,11 @@ class Usage:
             self.seen.add(mid)
             u, m = msg["usage"], self.models[msg.get("model", "?")]
             m["calls"] += 1
-            m["input"] += u.get("input_tokens", 0)
-            m["cache_write"] += u.get("cache_creation_input_tokens", 0)
-            m["cache_read"] += u.get("cache_read_input_tokens", 0)
-            m["output"] += u.get("output_tokens", 0)
-            m["thinking"] += (u.get("output_tokens_details") or {}).get("thinking_tokens", 0)
+            m["input"] += (u.get("input_tokens") or 0)
+            m["cache_write"] += (u.get("cache_creation_input_tokens") or 0)
+            m["cache_read"] += (u.get("cache_read_input_tokens") or 0)
+            m["output"] += (u.get("output_tokens") or 0)
+            m["thinking"] += ((u.get("output_tokens_details") or {}).get("thinking_tokens") or 0)
         uses = []
         for block in msg.get("content") or []:
             if isinstance(block, dict) and block.get("type") == "tool_use" \

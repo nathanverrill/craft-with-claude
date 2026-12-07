@@ -2,7 +2,7 @@ import io
 
 import pytest
 
-from bridge.__main__ import spec_boxes
+from bridge.spec import spec_boxes
 from bridge.geometry import Box, fill_commands
 
 

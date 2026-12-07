@@ -37,7 +37,8 @@ APP = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(APP))
 os.chdir(APP)
 
-from bridge.__main__ import connect, load_env, online_players  # noqa: E402
+from bridge.common import connect, load_env  # noqa: E402
+from bridge.where import online_players  # noqa: E402
 
 load_env()
 TOKEN = os.environ.get("WEB_TOKEN", "")

@@ -6,7 +6,7 @@ set -e
 cd "$(dirname "$0")/../.."
 # The sandbox refuses even the route lookup the bridge uses to find this computer's
 # address, so it is found here, outside, and passed in.
-BRIDGE_LAN_IP=$(cd app && python3 -c 'from bridge.__main__ import lan_ip; print(lan_ip() or "")')
+BRIDGE_LAN_IP=$(cd app && python3 -c 'from bridge.startup import lan_ip; print(lan_ip() or "")')
 export BRIDGE_LAN_IP
 pkill -f "bridge web" 2>/dev/null || true   # an unsandboxed page would hold the port
 pkill -f "whisper-server" 2>/dev/null || true

@@ -92,7 +92,7 @@ class Server:
 
 
 def test_a_player_inside_new_blocks_is_lifted_on_top_of_them():
-    from bridge.__main__ import push_up
+    from bridge.placing import push_up
     cells = {(0, y, 0): "stone" for y in range(64, 70)} | {(1, 64, 0): "stone"}
     s = Server((0.5, 64.0, 0.5))
     assert push_up(s, ["fill 0 64 0 1 69 0 stone"], cells) == ["Steve"]
@@ -100,7 +100,7 @@ def test_a_player_inside_new_blocks_is_lifted_on_top_of_them():
 
 
 def test_players_beside_the_build_or_in_soft_blocks_stay_put():
-    from bridge.__main__ import push_up
+    from bridge.placing import push_up
     cells = {(0, 64, 0): "stone", (2, 64, 0): "short_grass", (2, 65, 0): "water"}
     for pos in ((5.5, 64.0, 0.5), (2.5, 64.0, 0.5), (0.5, 70.0, 0.5)):
         s = Server(pos)
@@ -123,7 +123,7 @@ def test_two_part_and_hanging_blocks_go_by_exact_setblock_supports_first():
 
 
 def test_a_live_build_sends_fragile_blocks_after_the_rest(monkeypatch):
-    from bridge import __main__ as bridge
+    from bridge import placing as bridge
 
     class Conn:
         placed = None

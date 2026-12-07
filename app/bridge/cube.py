@@ -24,14 +24,25 @@ the file. Two formats:
 - **Structure** (`.nbt`), the vanilla structure file (from `bridge export`,
   Minecraft's structure blocks, or any tool that writes them): x is the
   player's right, y up, z away from the player; every cell is set.
+
+The format comes first; below it are the commands that use it: `cube`,
+`put` (and saving a build as `.nbt`) and `compare`.
 """
 
+import argparse
 import gzip
 import json
+import os
+import sys
 from pathlib import Path
 
-from .geometry import local_to_world, world_block
-from .region import AIR, block_name, parse_nbt
+from . import ledger, stats, worlds
+from .common import BUILDS_DIR, flush_if_changed, shown
+from .geometry import FACINGS, cell_commands, check_command, local_to_world, world_block, world_command
+from .placing import run_with_status
+from .rcon import Rcon, RconError
+from .region import AIR, World, block_name, parse_nbt
+from .where import placement, player_pose, resolve_player
 
 KEEP = " "
 FIXED = {"air": ".", "cave_air": ".", "water": "~", "lava": "!", "grass_block": "g", "dirt": "d",
@@ -222,3 +233,158 @@ def compare(cells: dict, world, origin, forward) -> list[dict]:
             out.append({"at": list(at), "cell": [r, u, f], "want": cells[r, u, f], "found": found,
                         "kind": kind})
     return out
+
+
+# -- the commands: cube, put, compare -----------------------------------
+
+def cmd_cube(rcon: Rcon, args) -> None:
+    """Write what a cube holds now as a grid a builder can edit and `put` back."""
+    forward = dict(FACINGS)[args.facing]
+    flush_if_changed(rcon, args.flush)  # reads the save on disk
+    world = World(os.environ.get("WORLD_REGION_DIR") or worlds.region_dir())
+    at = list(args.at)
+    cells = from_world(world, at, forward, args.size)
+    grid = to_grid(args.size, cells, name=args.name, origin=at, facing=args.facing)
+    out = Path("out") / f"{ledger.slug(args.name)}.grid.json"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps(grid, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"Wrote {shown(out)}: {args.size[0]}x{args.size[1]}x{args.size[2]} from {at[0]} {at[1]} {at[2]} "
+          f"facing {args.facing}, {len(grid['palette'])} kinds of block")
+
+
+def put_where(args, header: dict) -> tuple[list[int], str]:
+    """Where a cube was put, for checking it: --at (and --facing), the
+    frame of a build named by --on, the grid's own origin, or for a saved
+    .nbt the build list's entry that saved it."""
+    if args.at:
+        return list(args.at), args.facing or header.get("facing", "south")
+    if args.on:
+        entry = ledger.find(args.on)
+    elif header.get("origin"):
+        return list(header["origin"]), args.facing or header.get("facing", "south")
+    else:
+        entry = next((e for e in reversed(ledger.entries()) if e.get("saved") == Path(args.file).name), None)
+    if not entry or not entry.get("origin"):
+        raise SystemExit("Where was it put? Give --at X Y Z --facing F, or --on <name> from `bridge list`.")
+    return list(entry["origin"]), entry.get("facing", "south")
+
+
+def cmd_compare(rcon: Rcon, args) -> None:
+    """Check a grid or .nbt against the world cell by cell; write every
+    difference and a grid of just those cells to put them right."""
+    try:
+        header, size, cells = load(args.file)
+    except (OSError, ValueError, KeyError) as e:
+        raise SystemExit(f"{args.file}: {e}") from e
+    name = args.name or header.get("name") or Path(args.file).stem
+    at, facing = put_where(args, header)
+    flush_if_changed(rcon, args.flush)  # reads the save on disk
+    world = World(os.environ.get("WORLD_REGION_DIR") or worlds.region_dir())
+    diffs = compare(cells, world, at, dict(FACINGS)[facing])
+    kinds: dict[str, int] = {}
+    for d in diffs:
+        kind = d["kind"].split()[0] if d["kind"].startswith("state") else d["kind"]
+        kinds[kind] = kinds.get(kind, 0) + 1
+    stem = ledger.slug(name)
+    report = Path("out") / f"{stem}.compare.json"
+    report.parent.mkdir(exist_ok=True)
+    report.write_text(json.dumps({"name": name, "file": shown(Path(args.file)), "origin": at, "facing": facing,
+                                  "size": list(size), "cells": len(cells), "differ": len(diffs),
+                                  "kinds": kinds, "differences": diffs}, indent=1), encoding="utf-8")
+    stats.log_event("compare", name=name, cells=len(cells), differ=len(diffs), kinds=kinds)
+    print(f"Compared {name} ({size[0]}x{size[1]}x{size[2]}) at {at[0]} {at[1]} {at[2]} facing {facing}: "
+          f"{len(cells) - len(diffs)} of {len(cells)} cells as wanted")
+    if not diffs:
+        return
+    print(f"{len(diffs)} differ: " + ", ".join(f"{n} {k}" for k, n in sorted(kinds.items(), key=lambda kv: -kv[1])))
+    groups: dict[tuple, list] = {}
+    for d in diffs:
+        groups.setdefault((d["want"], d["found"], d["kind"]), []).append(d["at"])
+    ranked = sorted(groups.items(), key=lambda g: (-len(g[1]), g[0]))
+    for (want, found, kind), spots in ranked[:args.show]:
+        print(f"  {len(spots)} x {want} -> {found} ({kind}), first at {spots[0][0]} {spots[0][1]} {spots[0][2]}")
+    if len(ranked) > args.show:
+        print(f"  ... {len(ranked) - args.show} more kinds of difference")
+    fix = Path("out") / f"{stem}.fix.grid.json"
+    grid = to_grid(size, {tuple(d["cell"]): d["want"] for d in diffs}, name=name, origin=at, facing=facing)
+    fix.write_text(json.dumps(grid, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"Every difference: {shown(report)}. Just those cells, to put again: "
+          f"python3 -m bridge put {shown(fix)} --say \"<the build's request words>\"")
+    sys.exit(1)
+
+
+def save_build(name: str, cells: dict, at, facing: str, say: str | None) -> Path:
+    """Save a put as builds/<name>.nbt. A later pass of the same build (the
+    same ledger entry, in the same frame) is added to what the file holds, so
+    the file is the whole build, not its last pass."""
+    from .structure import structure_bytes
+    saved = BUILDS_DIR / f"{ledger.slug(name)}.nbt"
+    entry = ledger.recent(say or name)
+    if (entry and entry.get("saved") == saved.name and saved.exists()
+            and entry.get("origin") == list(at) and entry.get("facing") == facing):
+        _, earlier = read_nbt(saved.read_bytes())
+        cells = {**earlier, **cells}
+    if not cells:
+        return saved
+    half = max(max(-r, r + 1) for r, _, _ in cells)
+    size = (2 * half, max(u for _, u, _ in cells) + 1, max(f for _, _, f in cells) + 1)
+    palette: dict[str, int] = {}
+    blocks = [(r + half, u, f, palette.setdefault(b, len(palette))) for (r, u, f), b in cells.items()]
+    BUILDS_DIR.mkdir(exist_ok=True)
+    saved.write_bytes(structure_bytes(size, list(palette), blocks))
+    if entry:
+        ledger.update(entry["id"], saved=saved.name)
+    return saved
+
+
+def cmd_put(rcon: Rcon, args) -> tuple:
+    """Place a cube of blocks (a builder's .grid.json, or a structure .nbt)
+    at --at/--facing, or at the origin and facing the grid names."""
+    files = args.files
+    if len(files) > 1:  # a build saved in passes: every file at the first one's spot, in order
+        first = argparse.Namespace(**{**vars(args), "files": files[:1]})
+        at, facing = cmd_put(rcon, first)
+        for f in files[1:]:
+            cmd_put(rcon, argparse.Namespace(**{**vars(args), "files": [f], "at": list(at), "facing": facing,
+                                                "look": False, "on": None, "distance": None}))
+        return at, facing
+    args.file = files[0]
+    try:
+        header, size, cells = load(args.file)
+    except (OSError, ValueError, KeyError) as e:
+        raise SystemExit(f"{args.file}: {e}") from e
+    if args.at or args.look or args.on or args.distance is not None or not header.get("origin"):
+        if args.distance is None:
+            args.distance = 10
+        _, _, at, facing, forward, _ = placement(rcon, args)  # --look: where the crosshair is
+        if args.at and not args.facing and header.get("facing"):
+            facing = header["facing"]
+            forward = dict(FACINGS)[facing]
+    else:  # the grid's own spot
+        at, facing = header["origin"], header.get("facing", "south")
+        forward = dict(FACINGS)[facing]
+    name = args.name or header.get("name") or Path(args.file).stem
+    world = {local_to_world(at, forward, r, u, f): b for (r, u, f), b in cells.items()}
+    cmds = cell_commands(world)
+    for i, cmd in enumerate(cmds):  # a palette entry must be a block id, never NBT or more command
+        if problem := check_command(cmd):
+            raise SystemExit(f"{args.file}: {problem}: {cmd[:80]}")
+        try:
+            cmds[i] = world_command(cmd)
+        except ValueError as e:
+            raise SystemExit(f"{args.file}: {e}") from e
+    try:
+        pos, _ = player_pose(rcon, resolve_player(rcon, args.player))
+    except RconError:
+        pos = at
+    sent, problems = run_with_status(rcon, name, cmds, args.pace, pos, args.say,
+                                     record={"origin": list(at), "facing": facing})
+    print(f"Put {name} ({size[0]}x{size[1]}x{size[2]}, {len(cells)} blocks) at "
+          f"{at[0]} {at[1]} {at[2]} facing {facing}: {sent} commands")
+    if Path(args.file).suffix != ".nbt":  # keep it as a standard structure file, to put again anywhere
+        saved = save_build(name, cells, at, facing, args.say)
+        print(f"Saved as {shown(saved)}: `bridge put {shown(saved)} --look` puts another one where you look")
+    if problems:
+        print(f"{len(problems)} distinct errors, e.g.: {min(problems)}")
+        sys.exit(1)
+    return at, facing

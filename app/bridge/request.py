@@ -1,0 +1,279 @@
+"""A request's life in the game: the prompt hook (`heard`) and `bridge status`.
+"""
+
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+from . import stats
+from .common import ENV, connect
+from .geometry import facing_from_yaw, origin_in_front
+from .rcon import Rcon, RconError
+from .status import THINKING, Status, in_background, locked, run_ticker
+from .where import look_target, marker_spot, on_the_ground, placement, player_view, resolve_player
+
+TICKER = Path("out/ticker.pid")
+
+
+def start_ticker() -> None:
+    """Start the background process that keeps the claude bar moving, unless
+    one is already running. It ends by itself when the request closes."""
+    try:
+        os.kill(int(TICKER.read_text()), 0)
+        return  # still alive
+    except (OSError, ValueError):
+        pass
+    sys.stdout.flush()
+    if not in_background():
+        return
+    try:
+        TICKER.write_text(str(os.getpid()))
+        with connect() as rcon:
+            run_ticker(rcon)
+    finally:
+        TICKER.unlink(missing_ok=True)
+        os._exit(0)
+
+
+# Prompts about the project, not the game: these are not shown in the game.
+DEV_WORDS = re.compile(
+    r"\b(commit|commits|push|merge|branch|pull request|pr|git|tests?|pytest|lint|code|refactor|"
+    r"readme|docs?|documentation|claude\.md|memory|artifact|report|reports|stats|tokens?|"
+    r"benchmark|logs?|python|script|plugin|install|docker|config|settings|hooks?|feature|"
+    r"function|bug|error|agents?|effort|model|deploy|release|repo|repository)\b", re.IGNORECASE)
+
+
+# ...unless they also say where in the game something should happen
+GAME_PLACES = re.compile(
+    r"in front of me|where i'?m looking|next to me|behind me|around me|on top of|take me|"
+    r"teleport|\btp\b|give me|my left|my right|over there", re.IGNORECASE)
+
+
+def is_game_request(prompt: str) -> bool:
+    """Whether a prompt is for the game (shown on the status bar at once) or
+    about the project (commits, docs, reports: not shown)."""
+    return bool(GAME_PLACES.search(prompt)) or not DEV_WORDS.search(prompt)
+
+
+def cmd_heard() -> None:
+    """Called by the prompt hook the moment a request arrives: show it in the
+    game at once, before any thinking. Reads the hook's JSON from stdin, says
+    nothing, and never fails (no server or nobody online is fine)."""
+    from . import cadence
+    arrived = time.time()  # the clock every result of this request is shown on
+    try:
+        prompt = " ".join(str(json.load(sys.stdin).get("prompt", "")).split())
+    except ValueError:
+        return
+    if not prompt or prompt.startswith(("/", "<", "[")):
+        return  # a command, or a note from an agent or the system: not a request
+    cadence.mark_arrival(arrived)
+    from . import fast
+    only = os.environ.get("CRAFT_LANGUAGE", "").lower()
+    if only and is_game_request(prompt):  # learning a language: the model judges each game request
+        name = only.capitalize()
+        print(f"{name}-only mode, for learning {name}. Do a request only if it is in {name}. If it is not, "
+              f"do nothing in the game: reply with how to say it in {name}. After doing a {name} request, "
+              f"reply in {name} with the English in brackets, and if the {name} had a mistake, give the "
+              "right way to say it, kindly.")
+    elif not only and fast.match(prompt):  # a known phrase: do it now, before the model has read it
+        began = time.time()
+        try:
+            with connect() as rcon:
+                done = fast.run(rcon, resolve_player(rcon, None, ENV), prompt, look_target, player_view,
+                                t0=arrived)
+        except (RconError, OSError) as e:
+            done = None
+            stats.log_event("fast", prompt=prompt[:500], error=str(e)[:200])
+        if done:
+            stats.log_event("fast", prompt=prompt[:500], done=done, seconds=round(time.time() - began, 2))
+            if fast.blocks_model():  # done: no model needed, so none is asked
+                fast.remember_untold(prompt, done)  # told to the model with its next prompt
+                print(json.dumps({"decision": "block", "reason": "Done in the game: " + "; ".join(done) + "."}))
+                return
+            print("Already done in the game by the fast path (do not do it again): " + "; ".join(done)
+                  + ". Reply in one short sentence that it is done.")
+            return
+    if untold := fast.take_untold():  # what the fast path did while the model was not asked
+        print("Since your last turn, the fast path did these in the game, without you (they are "
+              "in `bridge list` and can be undone): " + " | ".join(untold))
+    if not is_game_request(prompt):
+        stats.log_event("heard", prompt=prompt[:500], shown=False, game=False)
+        return  # about the project, not the game: nothing to show in it
+    shown_in_game = False
+    try:
+        with connect() as rcon:
+            player = resolve_player(rcon, None, ENV)  # only if someone is there to see it
+            with locked():
+                status = Status.attach(rcon)
+                if status and status.helpers:
+                    return  # a build is under way: its bars stay as they are
+                if status:
+                    status.rename(prompt)
+                else:
+                    from .status import clear_alerts
+                    clear_alerts(rcon)  # an earlier failure's "!" goes when a new request comes
+                    status = Status(rcon, prompt, (0, 0, 0))
+                    status.start(place_marker=False)
+                    # Up at once over the crosshair (or ahead, at the sky) so the player sees
+                    # something is happening; it moves to the build's site once that is known.
+                    pos, yaw, pitch = player_view(rcon, player)
+                    target = look_target(rcon, pos, yaw, pitch)
+                    if target:
+                        status.move(marker_spot(rcon, target[1]))
+                    else:
+                        _, forward = facing_from_yaw(yaw)
+                        x, y, z = origin_in_front(pos, forward, 4)
+                        status.move((x, y + 2, z))
+                status.agent("claude", THINKING)
+                status.save()
+                shown_in_game = True
+        start_ticker()
+    except (RconError, OSError):
+        pass
+    finally:
+        stats.log_event("heard", prompt=prompt[:500], shown=shown_in_game)
+
+
+LOOKING = ("list", "tps", "data get", "bossbar", "title", "tellraw", "execute as", "forceload query")
+
+
+def changed_in_game_since(t0: float | None) -> bool:
+    """Whether anything reached the game after t0: a command that changes it, placed blocks,
+    or a fast phrase done (looking, the status bar and messages do not count)."""
+    if t0 is None:
+        return True  # no clock to judge by: do not call it a failure
+    try:
+        lines = stats.EVENTS.read_text().splitlines()[-400:]
+    except OSError:
+        return True
+    for line in reversed(lines):
+        try:
+            e = json.loads(line)
+            t = datetime.fromisoformat(e["ts"].replace("Z", "+00:00")).timestamp()
+        except (ValueError, KeyError):
+            continue
+        if t < t0:
+            break
+        if e.get("kind") == "blocks" or (e.get("kind") == "fast" and e.get("done")):
+            return True
+        if e.get("kind") == "cmd" and not str(e.get("command", "")).startswith(LOOKING):
+            return True
+    return False
+
+
+def last_reply() -> str:
+    """The model's last words this turn, from the Stop hook's input (its transcript)."""
+    try:
+        if sys.stdin.isatty():
+            return ""
+        hook = json.load(sys.stdin)
+        text = hook.get("last_assistant_message") or ""
+        if not text and hook.get("transcript_path"):
+            for line in reversed(Path(hook["transcript_path"]).read_text().splitlines()[-50:]):
+                row = json.loads(line)
+                if row.get("type") == "assistant":
+                    parts = [c.get("text", "") for c in row["message"].get("content", []) if c.get("type") == "text"]
+                    if any(p.strip() for p in parts):
+                        text = " ".join(parts)
+                        break
+        return " ".join(str(text).split())[:160]
+    except (ValueError, OSError, KeyError, AttributeError):
+        return ""
+
+
+def cmd_status(rcon: Rcon, args) -> None:
+    """Open, update and close the on-screen status of a request with many steps."""
+    stats.log_event("status", step=args.step, text=" ".join(args.text) or None,
+                    doing=args.doing, eta=args.eta)
+    if args.step == "start":
+        text = " ".join(args.text)
+        with locked():
+            status = Status.attach(rcon)  # the prompt hook may have opened it already
+            busy = status and status.helpers
+            if busy and text:  # earlier work still under way: its bars stay, the title moves on
+                print(f"Still under way: {status.request} ({', '.join(sorted(status.helpers))}); "
+                      "the bar now names this request.")
+                status.take_over(text)
+            elif status and text:
+                status.rename(text)
+            elif not status:
+                if not text:
+                    raise SystemExit('status start needs what was asked: '
+                                     'status start "<the request>"')
+                status = Status(rcon, text, (0, 0, 0))
+                status.start(place_marker=False)
+            if args.doing:
+                status.agent("claude", args.doing, args.eta)
+            if args.on or args.at or args.look or args.distance is not None:
+                _, _, origin, facing, _, where = placement(rcon, args)
+                if args.distance is not None and not (args.on or args.at or args.look):
+                    origin = on_the_ground(origin)  # a player flying: the build starts on the ground below
+                # Over the spot, before anything is built: this is where it will be.
+                status.move(marker_spot(rcon, origin))
+                print("Beacon is up {}. Build there with: --at {} {} {} --facing {}"
+                      .format(where, *origin, facing))
+            status.save()
+        if "claude" in status.agents:
+            start_ticker()
+        return
+    if args.step == "end":  # the turn is over: close whatever is still open
+        from . import cadence
+        with locked():
+            status = Status.attach(rcon)
+            if status and status.helpers:
+                return  # agents are still at work in the background: not over yet
+            Status.forget()
+        if status and (status.site or status.failed):
+            status.finish()
+        elif status and not changed_in_game_since(cadence.arrival()):
+            # A request for the game ended with nothing done in it: that is a failure the
+            # model did not report. Say so, with the model's own last words as the reason.
+            status.finish(failed=True, note=last_reply() or "nothing was done in the game")
+        elif status:
+            status.dismiss()
+        return
+    with locked():
+        status = Status.attach(rcon)
+        if not status:
+            if args.step == "fail":  # nothing open, but a failure is still shown
+                from .status import alert
+                note = " ".join(args.text)
+                alert(rcon, note)
+                rcon.command("tellraw @a " + json.dumps({"text": "! Claude: " + (note or "it failed"),
+                                                         "color": "red"}))
+                return
+            raise SystemExit("No status is showing. Open one with: status start \"<the request>\"")
+        if args.step == "at":
+            status.move(tuple(int(v) for v in args.text[:3]))
+            status.save()
+        elif args.step == "agent":
+            name, *doing = args.text
+            if not doing:
+                status.agent_done(name)
+            else:
+                status.agent(name, " ".join(doing), args.eta)
+            status.save()
+            start_ticker()
+        elif status.helpers and not args.force:
+            # Agents are still at work (perhaps another session's): only say it.
+            note = " ".join(args.text)
+            if note:
+                rcon.command("tellraw @a " + json.dumps({"text": "Claude: " + note,
+                             "color": "red" if args.step == "fail" else "green"}))
+            if not any(status.owners.get(a) == status.request for a in status.helpers):
+                if "claude" in status.agents:
+                    status.agent_done("claude")
+                status.settle(closing=True)  # this request is over: name one still going
+                status.save()
+            print("Not closed: still working: " + ", ".join(sorted(status.agents))
+                  + ". Remove each with `status agent <name>` first, or use --force.")
+            return
+        else:
+            Status.forget()
+    if args.step in ("done", "fail"):  # the text, if any, is the line for chat
+        status.finish(failed=args.step == "fail", note=" ".join(args.text))

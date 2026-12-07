@@ -87,7 +87,7 @@ def test_an_achievement_line_names_what_how_and_by_what():
 
 
 def test_every_block_command_is_logged_with_its_error(app, monkeypatch):
-    from bridge import __main__ as bridge
+    from bridge import placing as bridge
 
     class Rcon:
         def command(self, c):
@@ -108,3 +108,13 @@ def test_block_log_can_be_turned_off(app, monkeypatch):
     monkeypatch.setenv("CRAFT_LOG_BLOCKS", "0")
     stats.log_blocks(["setblock 0 0 0 stone"], "x", "rcon")
     assert not stats.BLOCKS.exists()
+
+
+def test_an_empty_token_count_counts_as_none():
+    from bridge import stats
+    usage = stats.Usage()
+    usage.add({"message": {"id": "m1", "model": "claude", "usage": {
+        "input_tokens": 5, "cache_creation_input_tokens": None, "cache_read_input_tokens": None,
+        "output_tokens": 7, "output_tokens_details": {"thinking_tokens": None}}}})
+    m = usage.models["claude"]
+    assert (m["input"], m["cache_write"], m["cache_read"], m["output"], m["thinking"]) == (5, 0, 0, 7, 0)

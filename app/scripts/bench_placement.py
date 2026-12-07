@@ -21,7 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from bridge import live
-from bridge.__main__ import OK_REPLIES, connect, load_env
+from bridge.common import OK_REPLIES, connect, load_env
 from bridge.geometry import cell_commands
 
 load_env()

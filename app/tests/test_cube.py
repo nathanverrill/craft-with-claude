@@ -36,7 +36,7 @@ def test_structure_files_are_cubes_too():
 
 
 def test_a_builds_saved_file_holds_every_pass(tmp_path, monkeypatch):
-    from bridge import __main__ as bridge, ledger
+    from bridge import cube as bridge, ledger
     monkeypatch.chdir(tmp_path)
     index = tmp_path / "index.json"
     monkeypatch.setattr(ledger, "default_index", lambda: index)
@@ -92,7 +92,8 @@ class FakeWorld:
 
 def test_compare_lists_each_difference_and_writes_a_grid_to_fix_them(tmp_path, monkeypatch, capsys):
     import json
-    from bridge import __main__ as bridge
+    import argparse
+    from bridge import cube as bridge
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(bridge, "World", FakeWorld)
     grid = tmp_path / "hut.grid.json"
@@ -105,7 +106,7 @@ def test_compare_lists_each_difference_and_writes_a_grid_to_fix_them(tmp_path, m
         def command(self, cmd):
             return ""
 
-    args = bridge.argparse.Namespace(file=str(grid), at=None, facing=None, on=None, name=None, show=12, flush=True)
+    args = argparse.Namespace(file=str(grid), at=None, facing=None, on=None, name=None, show=12, flush=True)
     with pytest.raises(SystemExit) as stop:
         bridge.cmd_compare(Rcon(), args)
     assert stop.value.code == 1

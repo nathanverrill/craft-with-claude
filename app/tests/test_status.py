@@ -220,7 +220,7 @@ def test_a_bar_with_an_estimate_counts_down():
 
 
 def test_only_game_requests_are_shown_in_the_game():
-    from bridge.__main__ import is_game_request
+    from bridge.request import is_game_request
     for prompt in ("build a small stone tower in front of me", "make it taller", "take me to the castle",
                    "put the Water Lilies painting in front of me", "make it night", "undo that"):
         assert is_game_request(prompt), prompt
@@ -285,7 +285,7 @@ def test_owners_survive_save_and_attach(tmp_path):
 
 
 def test_a_turn_that_changed_nothing_counts_as_failed(tmp_path, monkeypatch):
-    from bridge import __main__ as main, stats
+    from bridge import request as main, stats
     log = tmp_path / "events.jsonl"
     monkeypatch.setattr(stats, "EVENTS", log)
     log.write_text("\n".join(json.dumps(e) for e in [
@@ -336,7 +336,7 @@ def test_builds_under_way_at_once_keep_their_own_boxes():
 
 def test_blocks_go_in_while_the_shared_request_is_unlocked(tmp_path, monkeypatch):
     import fcntl
-    from bridge import __main__ as bridge
+    from bridge import placing as bridge
     monkeypatch.chdir(tmp_path)
 
     class Request:
@@ -369,7 +369,7 @@ def test_the_beacon_can_be_raised_off_the_surface(monkeypatch):
 
 
 def test_a_spot_ahead_of_a_flying_player_drops_to_the_ground():
-    from bridge.__main__ import on_the_ground
+    from bridge.where import on_the_ground
     assert on_the_ground((5, 202, 7), lambda x, z: 63) == (5, 64, 7)
     assert on_the_ground((5, 64, 7), lambda x, z: 63) == (5, 64, 7)   # already on the ground
     assert on_the_ground((5, 60, 7), lambda x, z: 63) == (5, 60, 7)   # in a cave: left where it is

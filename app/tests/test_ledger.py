@@ -1,7 +1,7 @@
 import math
 
 from bridge import ledger
-from bridge.__main__ import look_target
+from bridge.where import look_target
 from bridge.geometry import cell_commands
 
 

@@ -1,12 +1,9 @@
 import pytest
 
-from bridge.__main__ import (
-    cmd_setup,
-    parse_params,
-    player_pose,
-    resolve_player,
-    set_env,
-)
+from bridge.common import set_env
+from bridge.spec import parse_params
+from bridge.startup import cmd_setup
+from bridge.where import player_pose, resolve_player
 from bridge.rcon import RconError
 
 

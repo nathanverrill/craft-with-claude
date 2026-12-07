@@ -1,4 +1,5 @@
-from bridge.__main__ import online_players, stands_in
+from bridge.placing import stands_in
+from bridge.where import online_players
 
 
 class FakeRcon:

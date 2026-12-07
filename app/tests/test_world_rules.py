@@ -1,7 +1,7 @@
 """WORLD_CONFIG.md's rules that the bridge enforces itself."""
 import pytest
 
-from bridge.__main__ import read_commands
+from bridge.spec import read_commands
 from bridge.geometry import world_block, world_command
 
 
