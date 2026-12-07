@@ -193,7 +193,7 @@ For anything more than a simple shape, name who should design and build it, in a
 
 > "Build Fallingwater on a lake that looks like Monet's water lilies. Have Trixie Mattel decorate the inside, and hang paintings by famous artists on the walls."
 
-Or name no one: Claude picks the builder whose style fits best. There are 50 agents, two of them reviewers (`anatomy` and `world-check`). Their skills are in `.claude/skills/` and their research in `docs/`. [docs/README.md](README.md) explains how they fit together and how to add one.
+Or name no one: Claude picks the builder whose style fits best. There are 62 agents, two of them reviewers (`anatomy` and `world-check`). Their skills are in `.claude/skills/` and their research in `docs/`. [docs/README.md](README.md) explains how they fit together and how to add one.
 
 | Kind                           | Agents                                                                                                             | What they do                                                                                  |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |

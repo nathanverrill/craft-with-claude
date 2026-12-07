@@ -14,6 +14,46 @@ Every figure here comes from the project's own logs in `app/logs/` (gitignored, 
 
 Time is given as working hours.
 
+## Later on 7 December: the README's example built live, and twelve clockmaker agents
+
+Counted on 7 December 2026 from the report for that day (5.3 working hours, Claude busy for 3.8):
+71 requests, 171 builds, about 1.44 million cells placed, 16 commits, a median of 0.5 s to the
+first feedback in the game.
+
+- **Achieved:** the README's own example request built by three agents at once, each in a named person's technique.
+  - **Measured by:** "Make a house designed by Frank Lloyd Wright with a car in the driveway
+    designed by Frank Gehry. Put a big statue in front with makeup by Raven." `grian` (Wright's
+    technique) finished the house in 14.5 minutes, `rage` (Gehry's) the car and driveway in 4.0, and
+    `pearl` (Raven's makeup) the statue in 16.9, all running together. The house is about 6,800
+    blocks and the car and drive about 770. Every pass was checked cell by cell with
+    `bridge compare`, with 0 placing errors. Asked for "much larger", `pearl` rebuilt the statue at
+    79 blocks tall (about 12,400 blocks) in 7.7 minutes, with a turned head, a face in relief,
+    fingers and jewellery.
+  - **By doing:** a sketch at the crosshair within seconds, then one cube per part, each handed to the
+    builder whose technique fits, with the designer's skills loaded into that builder (one handoff).
+  - **Why it matters:** a sentence naming three real designers becomes one scene in about a quarter of
+    an hour, and a change of mind ("cancel", "put it where I'm looking", "much larger") is one more
+    sentence.
+- **Achieved:** a new optional plugin of clockmakers, watchmakers and a clock-tower architect.
+  - **Measured by:** 12 agents and 36 skills in `plugins/clockmakers/`: John Harrison and Clickspring
+    (clocks with gears), Lord Grimthorpe and Augustus Pugin (the Westminster clock and its tower),
+    Breguet, Adrien Philippe, F. A. Lange and George Daniels (historical watchmakers), and Philippe
+    Dufour, F.P. Journe, Kari Voutilainen and Roger W. Smith (working today). All 12 passed the
+    source check; their research in `docs/clockmakers/` links 286 sources, every item marked
+    **said** or **inferred**. Each researcher took 6.5 to 9.6 minutes, six at a time.
+  - **By doing:** one brief for every researcher with a gate (write nothing unless the person's method
+    can be cited from sources read in full), "found, not read" lists, and working values labelled
+    wherever a source gives no number, which is most tooth counts.
+  - **Why it matters:** clock towers, gear trains and watches can now be directed by the people who
+    defined them, and every rule can be traced to where it came from.
+- **Achieved:** the project explained as a case study.
+  - **Measured by:** a published case study page covering the brief, how a request becomes blocks,
+    before-and-after results, the four-agent Buddha build, the phone and languages, how agents are
+    made from public YouTube tutorials and other sources (with the prompts and a researcher brief),
+    all agents by kind, what was dropped, and screenshots of this build going up.
+  - **By doing:** every figure taken from this file and the day's reports.
+  - **Why it matters:** the project can be shown to others in one page.
+
 ## 6 and 7 December: builds that check themselves, and a simpler app
 
 Counted on 7 December 2026 over 8.8 working hours from the start of 6 December: 167 requests,

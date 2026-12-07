@@ -21,8 +21,8 @@ passes between them, and how to add one.
 
 Always-loaded agents are in `.claude/agents/` with their skills in
 `.claude/skills/` (88 skills). Each plugin is a folder,
-`plugins/<plugin>/`, with its own `agents/` and `skills/` (82 skills
-across the five) and a manifest in `.claude-plugin/plugin.json`;
+`plugins/<plugin>/`, with its own `agents/` and `skills/` (118 skills
+across the six) and a manifest in `.claude-plugin/plugin.json`;
 `.claude-plugin/marketplace.json` at the repo root lists them. A plugin's
 agents load only for someone who has installed it, and are named
 `<plugin>:<agent>`. Put a new agent in a plugin unless it belongs in
