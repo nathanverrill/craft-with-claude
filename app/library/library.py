@@ -119,9 +119,16 @@ PROVENANCE_KEYS = ("name", "description", "research")
 CITED = re.compile(r"(?:plugins/[\w-]+/)?docs/[\w-]+/[\w-]+\.md")
 
 
-def namespace_of(rel: str) -> str:
-    """'project' for the repo's own agents and skills, else the plugin that holds the file."""
-    return rel.split("/")[1] if rel.startswith("plugins/") else "project"
+def namespace_of(rel: str, root: Path | None = None) -> str:
+    """'project' for the repo's own agents and skills, else the name of the plugin that holds the
+    file, as its .claude-plugin/plugin.json gives it (Claude Code invokes `<plugin>:<skill>`)."""
+    if not rel.startswith("plugins/"):
+        return "project"
+    folder = rel.split("/")[1]
+    try:
+        return json.loads((root / "plugins" / folder / ".claude-plugin/plugin.json").read_text())["name"]
+    except (TypeError, OSError, ValueError, KeyError):
+        return folder
 
 
 def chunks(text: str) -> list[tuple[str, str]]:
@@ -191,7 +198,7 @@ def catalog(root: Path, files: dict[str, str], plugins: set[str] | None) -> tupl
         if kind not in ("agent", "skill"):
             continue
         meta, body = front_matter((root / rel).read_text(errors="replace"))
-        ns = namespace_of(rel)
+        ns = namespace_of(rel, root)
         name = meta.get("name") or (Path(rel).stem if kind == "agent" else Path(rel).parent.name)
         installed = 1 if ns == "project" else (None if plugins is None else int(ns in plugins))
         invoke_as = name if ns == "project" else f"{ns}:{name}"

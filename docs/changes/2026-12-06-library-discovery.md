@@ -74,3 +74,28 @@ Kept: SQLite, FTS5, the embeddings, reciprocal rank fusion, incremental indexing
   `search_agents` finds others.
 - The F1 and Banksy agents no longer carry rules about voice, identity or published material;
   that wording, like the rest of the provenance, is a front-matter comment the model never reads.
+
+## Discovery that does not depend on the skill listing (later the same day)
+
+What Claude Code does, from its documentation (code.claude.com/docs/en/skills, /sub-agents):
+
+- It lists every skill's name, and its description only while the listing fits a budget of 1%
+  of the context window (each entry at most 1,536 characters). Beyond that it drops the
+  descriptions of the least-used skills first; the name stays. The Skills row in `/context`
+  shows what is actually sent, and `/doctor` estimates it. `skillListingBudgetFraction` or
+  `SLASH_COMMAND_TOOL_CHAR_BUDGET` raise the budget.
+- A subagent can load any skill through the Skill tool, listed or not; `skills:` preloads full
+  text (up to 32) and does not limit access. Subagents inherit MCP tools when `tools` is
+  omitted, as here, so every agent has the library. Subagents also load CLAUDE.md.
+
+Here: 170 skills, about 23,400 characters of names and descriptions (137 on average). The 88
+project skills were all listed with descriptions in this session; with every plugin installed
+the listing may exceed the budget, and it will as the library grows. Searchable discovery does
+not depend on it: `search_skills` ranks every skill by meaning and words and returns
+`invoke_as`, the exact name the Skill tool loads, and `installed`.
+
+- `invoke_as` for a plugin skill now takes the plugin's name from its `.claude-plugin/plugin.json`
+  (`<plugin>:<skill>`), not the folder name. A test covers it. 279 tests pass.
+- Not verified: the listing size with every plugin installed (`/context` will show it), and
+  that `#` comments in front matter parse (valid YAML; a parse failure would show as an empty
+  description in the listing, and in `--debug`).
