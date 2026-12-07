@@ -84,3 +84,27 @@ def test_an_achievement_line_names_what_how_and_by_what():
     assert line.startswith("Achieved Built a pond, measured by 2m05s from request to finish")
     assert "4,000 blocks placed" in line and "90% read from cache" in line
     assert "by doing scar (opus-5-5, 1m30s)" in line and line.endswith("Why it matters: ")
+
+
+def test_every_block_command_is_logged_with_its_error(app, monkeypatch):
+    from bridge import __main__ as bridge
+
+    class Rcon:
+        def command(self, c):
+            if c.startswith("list"):
+                return "There are 0 of a max of 20 players online: "
+            return "Successfully filled 8 block(s)" if c.startswith("fill") else "Unknown block type"
+
+    monkeypatch.setenv("BRIDGE_LIVE", "0")
+    monkeypatch.setattr(bridge.live.Live, "connect", classmethod(lambda cls: None))
+    bridge.send(Rcon(), ["fill 0 0 0 1 1 1 stone", "setblock 5 5 5 dirt"], 0, label="Hut")
+    rows = stats.read(stats.BLOCKS)
+    assert [r["command"] for r in rows] == ["fill 0 0 0 1 1 1 stone", "setblock 5 5 5 dirt"]
+    assert rows[0]["label"] == "Hut" and rows[0]["world"] == "world-v2" and "error" not in rows[0]
+    assert rows[1]["error"] == "Unknown block type"
+
+
+def test_block_log_can_be_turned_off(app, monkeypatch):
+    monkeypatch.setenv("CRAFT_LOG_BLOCKS", "0")
+    stats.log_blocks(["setblock 0 0 0 stone"], "x", "rcon")
+    assert not stats.BLOCKS.exists()

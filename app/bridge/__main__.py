@@ -385,6 +385,7 @@ def send(rcon: Rcon, cmds: list[str], pace: float,
             status.begin(len(live.steps(cells)))
         calls, problems = conn.place(cells, (lambda i, n: status.progress(i)) if status else None,
                                      grow=grow)
+        stats.log_blocks(cmds, label or (status.request if status else None), "mcpq")
         if status:
             status.failed = status.failed or bool(problems)
         stats.log_event("blocks", label=label or (status.request if status else None),
@@ -398,17 +399,20 @@ def send(rcon: Rcon, cmds: list[str], pace: float,
         status.begin(len(cmds))
     problems = set()
     errors = 0
+    refused: dict[int, str] = {}
     for n, cmd in enumerate(cmds, 1):
         reply = rcon.command(cmd)
         if not reply.startswith(OK_REPLIES):
             problems.add(reply)
             errors += 1
+            refused[n - 1] = reply
             if status:
                 status.failed = True
         if status:
             status.progress(n)
         if pace > 0:
             time.sleep(pace / len(cmds))
+    stats.log_blocks(cmds, label or (status.request if status else None), "rcon", refused)
     stats.log_event("blocks", label=label or (status.request if status else None),
                     transport="rcon", commands=len(cmds), errors=errors,
                     error_examples=sorted(problems)[:3],
@@ -571,6 +575,8 @@ def cmd_place(rcon: Rcon, args) -> None:
                 break
             time.sleep(0.5)
         stats.log_event("place", name=args.name, at=(x, y, z), reply=reply)
+        stats.log_blocks([f"place template minecraft:{args.name} {x} {y} {z}"], args.name, "rcon",
+                         {0: reply} if "not found" in reply.lower() or "unknown" in reply.lower() else {})
         print(reply)
     finally:
         shutil.rmtree(pack)
@@ -1337,6 +1343,8 @@ def cmd_cmd(rcon: Rcon, args) -> None:
         command = command.replace("@me", resolve_player(rcon, None))
     reply = rcon.command(command)
     stats.log_event("cmd", command=command[:500], reply=reply[:300])
+    if command.split(maxsplit=1)[0] in ("fill", "setblock", "clone", "place"):  # blocks by hand
+        stats.log_blocks([command], "cmd", "rcon", {} if reply.startswith(OK_REPLIES) else {0: reply})
     print(reply)
 
 

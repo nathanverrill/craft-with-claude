@@ -10,6 +10,9 @@
   reply, tokens per model (input, cache writes, cache reads, output, thinking),
   tool calls, files written or edited, and every agent it started with that
   agent's own time, model, tokens and tools.
+- logs/blocks.jsonl: every block command the bridge sends to the world, one line
+  each (fill, setblock, place template), with what it was for and any error;
+  CRAFT_LOG_BLOCKS=0 turns it off.
 - logs/worlds.jsonl: a snapshot of each world (size on disk, builds, blocks
   placed) whenever a world is switched or saved and whenever a report is made.
 
@@ -31,11 +34,37 @@ LOGS = Path("logs")
 EVENTS = LOGS / "events.jsonl"
 TURNS = LOGS / "turns.jsonl"
 WORLDS = LOGS / "worlds.jsonl"
+BLOCKS = LOGS / "blocks.jsonl"
 STATE = LOGS / ".collected.json"
 
 
 def now_iso() -> str:
     return datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
+def log_blocks(cmds: list[str], label: str | None, transport: str,
+               errors: dict[int, str] | None = None) -> None:
+    """Append one line per block command sent to the world: the command (so where and
+    what), what it was for and, when the server refused it, its reply. Never breaks
+    the command that logs. CRAFT_LOG_BLOCKS=0 turns it off."""
+    if os.environ.get("CRAFT_LOG_BLOCKS", "1").strip().lower() in ("0", "false", "off", "no"):
+        return
+    try:
+        from . import worlds
+        try:
+            world = worlds.level()
+        except SystemExit:
+            world = None
+        ts, errors = now_iso(), errors or {}
+        LOGS.mkdir(exist_ok=True)
+        with BLOCKS.open("a") as fh:
+            for i, cmd in enumerate(cmds):
+                line = {"ts": ts, "world": world, "label": label, "transport": transport, "command": cmd}
+                if i in errors:
+                    line["error"] = errors[i][:300]
+                fh.write(json.dumps(line) + "\n")
+    except OSError:
+        pass
 
 
 def log_event(kind: str, **data) -> None:

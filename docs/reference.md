@@ -79,6 +79,7 @@ Set in `app/.env` (by `setup` or by hand) or in the shell before a command.
 | `BRIDGE_CADENCE` | answers land on this step after the prompt (seconds, or a ladder such as `0.5,1,2`); `0` turns it off | `1` |
 | `BRIDGE_LAN_IP` | overrides this computer's address on the home network (the offline proof sets it) | found by `setup` |
 | `CRAFT_FAST_BLOCK` | `0` lets the model reply after a quick phrase the prompt hook has already done; otherwise the prompt ends there with no model asked | on |
+| `CRAFT_LOG_BLOCKS` | `0` stops `app/logs/blocks.jsonl`, the line-per-command record of every block the bridge sends (fill, setblock, place template, and block commands sent with `cmd`) | on |
 | `CRAFT_LANGUAGE` | language-only mode, set by `setup --language` | off |
 | `CRAFT_SPEECH_LANGUAGE` | the phone page's speech language (`es`, `el`, `he`...), so whisper stops guessing | guess |
 | `WHISPER_MODEL` | whisper.cpp's model file | `~/models/craft/ggml-small.bin` |
