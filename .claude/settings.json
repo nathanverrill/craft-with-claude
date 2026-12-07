@@ -5,8 +5,7 @@
       "Bash(app/scripts/backup.sh)",
       "Bash(docker compose --project-directory app ps:*)",
       "Bash(docker compose --project-directory app logs:*)",
-      "Bash(python3 -m builds:*)",
-      "mcp__craft-library"
+      "Bash(python3 -m builds:*)"
     ],
     "ask": [
       "Bash(app/scripts/deploy.sh:*)"
@@ -21,7 +20,6 @@
       "Read(./app/server/**)"
     ]
   },
-  "enabledMcpjsonServers": ["craft-library"],
   "fastMode": true,
   "hooks": {
     "UserPromptSubmit": [

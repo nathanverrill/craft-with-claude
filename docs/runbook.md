@@ -34,7 +34,6 @@ How to run, check and fix Craft with Claude on one computer. Commands run from t
 | 1789 | live connection for fast block placing | this computer only |
 | 8765 | phone page (HTTPS) | home network, pairing code needed |
 | 8178 | whisper.cpp | this computer only |
-| 8766 | library search | this computer only |
 
 Never forward RCON or the live connection on the router.
 
@@ -70,7 +69,6 @@ If the upload fails with "530 Authentication failed", the Apex login in `app/dep
 | Phone page: a language is misheard | whisper guessing the language | Start it with `CRAFT_SPEECH_LANGUAGE=es` (or `el`, `he`) |
 | Phone page: microphone won't open | Certificate not trusted on the phone | Tap "Set up the microphone" and trust the certificate once |
 | Night doesn't turn the Mac dark | macOS permission, or no rules file | Allow the terminal to control System Events; `cp app/actions.example.json app/actions.json` (off by default) |
-| Library search finds only exact words | The embeddings endpoint or key in `app/library/library.env` is wrong or down | Fix it, then `docker compose --project-directory app up -d library`; it catches up on its own |
 | A build left blocks behind | A sketch or an interrupted builder | `python3 -m bridge list`, then undo by number |
 
 ## Logs and reports
@@ -85,7 +83,7 @@ Logs stay on this computer and are never committed.
 
 ## Secrets
 
-The secrets are the RCON password and the phone page's pairing code (`app/.env`), the Apex login (`app/deploy.env`), the embeddings key (`app/library/library.env`), the network address (`app/JOIN.txt`, `app/PHONE.txt`, `app/PHONE.png`) and the server's own files (`app/server/`). All are gitignored, and Claude Code is denied reading them.
+The secrets are the RCON password and the phone page's pairing code (`app/.env`), the Apex login (`app/deploy.env`), the embeddings key of the library, set aside on the `library` branch (`app/library/library.env`, if it is still on disk), the network address (`app/JOIN.txt`, `app/PHONE.txt`, `app/PHONE.png`) and the server's own files (`app/server/`). All are gitignored, and Claude Code is denied reading them.
 
 If one is exposed:
 

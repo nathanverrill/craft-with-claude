@@ -1370,10 +1370,6 @@ def cmd_setup_action(args) -> None:
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", ".deps",
                         "mcpq==2.0.2"], check=True)
         print("Installed the live-connection client into app/.deps.")
-    config = APP / "library" / "library.env"  # the library's own settings, made once
-    if not config.exists():
-        shutil.copy(config.with_suffix(".env.example"), config)
-        print("Made app/library/library.env: edit it to change the embedding models or server.")
     if args.language:
         only = "" if args.language.lower() == "off" else args.language.lower()
         set_env("CRAFT_LANGUAGE", only)

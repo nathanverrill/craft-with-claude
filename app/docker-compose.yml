@@ -43,23 +43,3 @@ services:
       driver: json-file
       options: { max-size: 20m, max-file: "10" }
     restart: unless-stopped
-
-  # The library: every agent's research, skills and instructions, searchable by words and meaning
-  # (SQLite, one embedding model), served to Claude Code over MCP on this computer only.
-  # The markdown stays the source of truth; it is mounted read-only and re-indexed when it changes.
-  library:
-    build: ./library
-    env_file: # the embedding models and server: this service's own settings, nothing else reads them
-      - path: ./library/library.env
-        required: false
-    ports:
-      - "127.0.0.1:${LIBRARY_PORT:-8766}:8765" # MCP, local only (the phone page uses 8765)
-    volumes:
-      - ../docs:/corpus/docs:ro
-      - ../.claude/agents:/corpus/.claude/agents:ro   # only the agents and skills, not settings
-      - ../.claude/skills:/corpus/.claude/skills:ro
-      - ../plugins:/corpus/plugins:ro
-      - ./library/data:/data   # the index, and activity.jsonl: every search, query and embedding call
-      # Claude Code's record of installed plugins (read-only), so results say what the harness can use now
-      - ${HOME}/.claude/plugins:/claude-plugins:ro
-    restart: unless-stopped

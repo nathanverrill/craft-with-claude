@@ -23,7 +23,7 @@ Passwords, logins and network addresses must not enter the conversation, because
 - Never run a command that prints those values: `docker compose config`, `docker inspect`, `env`, `printenv`, `ipconfig`, `ifconfig`.
 - The bridge and scripts read these files themselves and print none of it. To change a setting, edit one line by name without displaying the file.
 - If a value does appear in output, say so plainly. Do not repeat it.
-- This project contacts nothing but Anthropic (and the library's embedding endpoint). Download nothing without the user's go.
+- This project contacts nothing but Anthropic. Download nothing without the user's go.
 
 ## Tools
 
@@ -34,7 +34,6 @@ Everything is `python3 -m bridge <command>`: `python3 -m bridge --help` and `doc
 - Where a build goes (`build`, `spec`, `put`, `again`): `--distance N` ahead (default), `--look` where the player looks, `--at X Y Z [--facing F]`, or `--on <name>` for an earlier build's frame. Every `build`, `spec`, `put` and `run` takes `--say "<what was asked>"`: several builds can run at once, and each `--say` is recorded (for `list` and `undo`) and marked by the beacon as its own build, so give every build its own request words.
 - A build is a cube of blocks: `cube` writes what a cube holds now as `app/out/<name>.grid.json`; `put <grid or .nbt>` places one and saves it as `app/builds/<name>.nbt` (format in `app/bridge/cube.py` and the `mc-generator` skill); `compare <grid or .nbt>` checks it cell by cell against the world and writes a grid of just what differs, to `put` again.
 - Two logs, kept apart: the bridge writes `app/logs/` and the Minecraft server writes its own `logs/`, both in UTC (`docs/logging.md`). Read the server's in `app/logs/minecraft/` (copied with addresses removed as each turn ends; `python3 -m bridge logs` copies it now). Never turn the server's `log_admin_commands` off.
-- The library (the `craft-library` MCP server) finds agents, skills and research by words and meaning.
 - Phrases: "start the phone page" / "I'm offline on my phone" is `web` in the background (pairing is in `app/PHONE.png`, which the person opens: offer `open app/PHONE.png`); "Spanish only" / "turn off Spanish mode" is `setup --language <lang|off>`, then restart `web`; "new world" / "reset the world" is `world new` with the next number (it restarts the server); "stats" / "how did we do" is `report`; "take me to the castle" is `go castle`; "take me there" is `pose`, then `tp @me` to the block it reports.
 
 ## Feedback in the game

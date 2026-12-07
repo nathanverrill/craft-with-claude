@@ -325,16 +325,9 @@ Before using it with students, check your school's AI and account policies: play
 
 You never need to open `app/`.
 
-## The library
+## The library (set aside)
 
-The library helps Claude find who can help, which techniques exist and what they know. It is its own container (`app/library/`), started with the server, and Claude Code and every agent reach it as the MCP server `craft-library` (listed in `.mcp.json`):
-
-- `search_agents` and `search_skills` return agents and skills ranked for a need, as records taken from their own front matter (name, description, the skills an agent references, the research a skill cites; any agent may use any skill), each saying whether Claude Code has it installed now;
-- `search_library` returns passages of research, skills and instructions, with the sources they cite.
-
-It only answers: whether to start an agent or load a skill is Claude's choice. The markdown stays the source of truth; the library re-indexes it every minute. Every search and embedding call is logged in `app/library/data/activity.jsonl`, with the provider's reported usage.
-
-The meaning half needs an embedding model from any OpenAI-compatible endpoint. Which one is set only in `app/library/library.env` (`EMBED_BASE_URL`, `EMBED_MODEL`, `EMBED_DIMS`, `EMBED_API_KEY`, and the optional `EMBED_QUERY_PREFIX` and `EMBED_PASSAGE_PREFIX`), made from `library.env.example` the first time you say "let's rock". The default is `qwen/qwen3-embedding-8b` on OpenRouter, so it needs your key there; searches carry a one-line task instruction, as that model expects. Until it works, the library searches by words alone and catches up later. After editing the file: `docker compose --project-directory app up -d library`.
+The library, a search over every agent's research, skills and instructions served to Claude Code over MCP, was taken out on 7 December 2026 to keep the application simple: in the world-v9 session no agent used it. It is kept whole on the `library` branch. To bring it back: `git checkout library -- app/library app/tests/test_library.py .mcp.json`, then restore its service in `app/docker-compose.yml`, its lines in `.claude/settings.json` and its settings file step in `bridge setup` from the same branch (`git diff main library` shows them all).
 
 ## Security
 
@@ -346,7 +339,7 @@ The meaning half needs an embedding model from any OpenAI-compatible endpoint. W
 - **The bridge uses only Python's standard library**, plus an optional client for the live connection.
 - **The live connection only opens on your computer.** It's 25× faster than RCON but has no password, so it's bound to `127.0.0.1`. It never goes to Apex.
 - **The bridge checks what it sends**: whole-number positions, real block ids, plain names. `bridge cmd` is the exception: it runs any command as operator.
-- **A few commands skip the permission prompt:** `python3 -m bridge`, `python3 -m builds`, the backup script, the library's search tool, and reading the server's status and logs. Edit `.claude/settings.json` to be asked each time. Deploys always ask.
+- **A few commands skip the permission prompt:** `python3 -m bridge`, `python3 -m builds`, the backup script, and reading the server's status and logs. Edit `.claude/settings.json` to be asked each time. Deploys always ask.
 - **The status hooks stay local**, showing your prompt only in your own server.
 - **Deploys are encrypted** (SFTP or FTPS only) and **never automatic**.
 - **Downloads are pinned** to exact versions in `app/docker-compose.yml`.
@@ -449,7 +442,7 @@ If you're named here and want something corrected or removed, open an issue.
 
 ## Privacy
 
-**Everything runs on your computer.** The only outside connection this project makes is Claude Code talking to Anthropic (and the embeddings provider you choose for the library in `app/library/library.env`, if it is not on this computer).
+**Everything runs on your computer.** The only outside connection this project makes is Claude Code talking to Anthropic.
 
 - The bridge only connects to the local server (`127.0.0.1`).
 - No telemetry, accounts or cloud storage. bStats is off.

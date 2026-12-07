@@ -42,7 +42,7 @@ its own, named `<agent>-<topic>`, and three skills are shared:
 | Skill | A reusable capability, open to every agent | `.claude/skills/`, `plugins/*/skills/` |
 | Technique | How a person selects, orders and applies skills: philosophy, foundational skills, order of work | Their technique skill (`grian-build`, `wright-principles`) and their agent's body |
 | Agent | A specialist practising one person's technique | `.claude/agents/`, `plugins/*/agents/` |
-| Tool | Something that runs | The bridge, the library |
+| Tool | Something that runs | The bridge |
 | Style | How a finished work looks | Words in a request, not a file |
 
 Say "Grian's building technique", "Wright's architectural technique",
@@ -95,8 +95,7 @@ effort: medium
   load another person's skills to combine techniques. `mc-generator`
   comes first for builders: it is this project's grid format, shared,
   not part of anyone's technique (as `architect-brief` and
-  `art-direction-brief` are for briefs). The library records the list
-  as relationships.
+  `art-direction-brief` are for briefs).
 - `model: inherit` uses the model selected in Claude Code, as does an
   agent with no `model:` line. `world-check` is set to `haiku`.
 - `effort` is how much the agent thinks before acting: `low` for
@@ -106,8 +105,7 @@ effort: medium
 A skill's own `description` says when to load it. Every skill is open to
 every agent. A skill's provenance (the research file it comes from) is in
 its own `research:` front matter, which is not loaded with the skill; the
-research file holds the sources and video ids, and the library returns
-them on request.
+research file holds the sources and video ids.
 
 ## Who knows what
 
