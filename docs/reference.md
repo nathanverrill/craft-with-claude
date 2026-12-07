@@ -88,7 +88,7 @@ Set in `app/.env` (by `setup` or by hand) or in the shell before a command. A nu
 | `BRIDGE_KEEP_BUILDS` | builds kept in the build list (older ones and their undo are dropped) | `200` |
 | `BRIDGE_JOIN_SECONDS` | a pass with the same `--say` this soon after the last one joins that build | `1800` |
 | `BRIDGE_FILL_MAX` | blocks one `/fill` may change; raise only with the server's own limit | `32768` |
-| `BRIDGE_BEACON_LIFT` | blocks the beacon floats over the top of the build site | `10` |
+| `BRIDGE_BEACON_LIFT` | blocks of air under the beacon; `0` sits it on the surface of the build site, in view | `0` |
 | `BRIDGE_SHOW_DONE`, `BRIDGE_SHOW_FAILED` | seconds a finished or failed request stays on screen | `4`, `15` |
 | `BRIDGE_LOOK_REACH` | blocks `--look` follows the player's line of sight | `320` |
 | `BRIDGE_CADENCE` | answers land on this step after the prompt (seconds, or a ladder such as `0.5,1,2`); `0` turns it off | `1` |

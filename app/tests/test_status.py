@@ -74,9 +74,9 @@ def test_beacon_never_replaces_a_block_that_is_there():
 
 
 def test_beacon_floats_over_the_middle_of_the_build():
-    assert marker_over(((100, 70, 50), (120, 75, 60))) == (110, 80, 55)  # 10 above the ground there
-    assert marker_over(((100, 70, 50), (120, 90, 60))) == (110, 93, 55)  # over a tall build, not in it
-    assert marker_over(((100, 20, 50), (120, 40, 60)), top=72) == (110, 82, 55)  # a cave: over the land
+    assert marker_over(((100, 70, 50), (120, 75, 60)), top=69) == (110, 70, 55)  # on the surface, in view
+    assert marker_over(((100, 70, 50), (120, 90, 60))) == (110, 91, 55)  # on top of a tall build, not in it
+    assert marker_over(((100, 20, 50), (120, 40, 60)), top=72) == (110, 73, 55)  # a cave: on the land above
     assert marker_over(((0, 315, 0), (4, 319, 4))) == (2, 317, 2)  # stays inside the world
 
 
@@ -84,21 +84,21 @@ def test_beacon_is_measured_from_the_highest_block_without_itself():
     rcon = FakeRcon()
     status = status_for(rcon)
     status.cover(((0, 20, 0), (10, 40, 10)), ground=lambda x, z: 68)
-    assert status.origin == (5, 78, 5)
+    assert status.origin == (5, 69, 5)  # resting on the highest block
     seen = []
     status.cover(((0, 20, 0), (10, 40, 10)), ground=lambda x, z: seen.append(dict(status.placed)) or 68)
-    assert seen == [{}] and status.origin == (5, 78, 5)  # taken down before measuring, so it never climbs
+    assert seen == [{}] and status.origin == (5, 69, 5)  # taken down before measuring, so it never climbs
 
 
 def test_beacon_follows_the_build_as_it_grows():
     rcon = FakeRcon()
     status = status_for(rcon)
     status.cover(((0, 64, 0), (10, 70, 10)))
-    assert status.origin == (5, 74, 5) and "setblock 5 75 5 beacon" in rcon.sent
+    assert status.origin == (5, 71, 5) and "setblock 5 72 5 beacon" in rcon.sent
     status.cover(((0, 64, 0), (10, 80, 30)))  # a later pass builds further and taller
-    assert status.origin == (5, 83, 15)
-    assert "fill 5 75 5 5 75 5 air replace beacon" in rcon.sent
-    assert "setblock 5 84 15 beacon" in rcon.sent
+    assert status.origin == (5, 81, 15)
+    assert "fill 5 72 5 5 72 5 air replace beacon" in rcon.sent
+    assert "setblock 5 82 15 beacon" in rcon.sent
 
 
 def test_site_of_reads_every_fill_and_setblock():
@@ -328,9 +328,9 @@ def test_builds_under_way_at_once_keep_their_own_boxes():
     status = status_for(rcon)
     status.cover(((0, 64, 0), (10, 70, 10)), "a cherry tree")
     status.cover(((200, 64, 200), (210, 70, 210)), "a spaceship")  # another build, far away
-    assert status.origin == (205, 74, 205)  # the beacon goes to the build now growing
+    assert status.origin == (205, 71, 205)  # the beacon goes to the build now growing
     status.cover(((0, 64, 0), (12, 72, 12)), "a cherry tree")
-    assert status.origin == (6, 75, 6)  # not halfway between the two
+    assert status.origin == (6, 73, 6)  # not halfway between the two
     assert set(status.sites) == {"a cherry tree", "a spaceship"}
 
 
@@ -361,3 +361,15 @@ def test_blocks_go_in_while_the_shared_request_is_unlocked(tmp_path, monkeypatch
     monkeypatch.setattr(bridge, "send", send)
     bridge.run_with_status(None, "hut", ["setblock 0 64 0 stone"], 0, (0, 64, 0), say="a hut")
     assert free == [True] and Request.saved == 2 and Request.covered == "a hut"
+
+
+def test_the_beacon_can_be_raised_off_the_surface(monkeypatch):
+    monkeypatch.setenv("BRIDGE_BEACON_LIFT", "10")
+    assert marker_over(((100, 70, 50), (120, 75, 60)), top=69) == (110, 80, 55)
+
+
+def test_a_spot_ahead_of_a_flying_player_drops_to_the_ground():
+    from bridge.__main__ import on_the_ground
+    assert on_the_ground((5, 202, 7), lambda x, z: 63) == (5, 64, 7)
+    assert on_the_ground((5, 64, 7), lambda x, z: 63) == (5, 64, 7)   # already on the ground
+    assert on_the_ground((5, 60, 7), lambda x, z: 63) == (5, 60, 7)   # in a cave: left where it is

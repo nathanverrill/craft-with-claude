@@ -612,9 +612,22 @@ def cmd_place(rcon: Rcon, args) -> None:
 
 
 
+def on_the_ground(cell, ground=None) -> tuple[int, int, int]:
+    """The cell just over the highest block below `cell` (a spot ahead of a
+    flying player is in the air); `cell` itself without a live connection."""
+    ground = ground if ground is not None else live.ground()
+    x, y, z = cell
+    try:
+        top = ground(x, z) if ground else None
+    except Exception:  # noqa: BLE001
+        top = None
+    return (x, top + 1, z) if top is not None and top + 1 < y else tuple(cell)
+
+
 def marker_spot(rcon: Rcon, cell) -> tuple[int, int, int]:
-    """Where the beacon floats over `cell`: LIFT blocks up in the open,
-    lower under a cave roof or ceiling so it still fits in the air there."""
+    """Where the beacon goes for `cell`, the empty cell over the ground: on
+    the surface there (BRIDGE_BEACON_LIFT higher), lower under a cave roof or
+    ceiling so it still fits in the air there."""
     x, y, z = cell
     up = lift()
     for k in range(1, up + 3):
@@ -816,6 +829,8 @@ def cmd_status(rcon: Rcon, args) -> None:
                 status.agent("claude", args.doing, args.eta)
             if args.on or args.at or args.look or args.distance is not None:
                 _, _, origin, facing, _, where = placement(rcon, args)
+                if args.distance is not None and not (args.on or args.at or args.look):
+                    origin = on_the_ground(origin)  # a player flying: the build starts on the ground below
                 # Over the spot, before anything is built: this is where it will be.
                 status.move(marker_spot(rcon, origin))
                 print("Beacon is up {}. Build there with: --at {} {} {} --facing {}"

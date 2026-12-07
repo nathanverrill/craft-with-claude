@@ -28,7 +28,7 @@ STATE = Path("out/status.json")
 SHOW_DONE = 4  # BRIDGE_SHOW_DONE: seconds the finished state stays up
 PREFIX = "Claude: "  # every request bar starts with who is doing it
 COORDS = re.compile(r"-?\d+")
-LIFT = 10  # BRIDGE_BEACON_LIFT: blocks the beacon floats above the ground at the build site
+LIFT = 0  # BRIDGE_BEACON_LIFT: blocks of air under the beacon's base; 0 sits it on the surface, in view
 MAX_Y = 319
 LOCK = Path("out/status.lock")
 SOUNDS = {False: ("block.note_block.chime", 1.5), True: ("block.note_block.bass", 0.6)}
@@ -151,7 +151,7 @@ SHOW_FAILED = 15  # BRIDGE_SHOW_FAILED: seconds a failure stays up, so it is not
 
 
 def lift() -> int:
-    return number("BRIDGE_BEACON_LIFT", LIFT, 3)
+    return number("BRIDGE_BEACON_LIFT", LIFT, 0)
 
 
 def shown_for(failed: bool) -> float:
@@ -204,14 +204,13 @@ def site_of(cmds: list[str]):
 
 
 def marker_over(site, top: int | None = None) -> tuple[int, int, int]:
-    """Where the beacon base is centred: over the middle of the build, LIFT
-    blocks above `top`, the highest block in that column (the ground, or the
-    build where it stands taller), so it is never inside a tall build or down
-    in a cave. Without `top`, LIFT above the build's bottom or 3 over its top,
-    whichever is higher."""
+    """Where the beacon base is centred: over the middle of the build,
+    resting on `top`, the highest block in that column (the ground, or the
+    build where it stands taller), so it is in view where the work is, never
+    inside a tall build or down in a cave. Without `top`, on top of the
+    build's box. BRIDGE_BEACON_LIFT raises it off the surface."""
     (x1, y1, z1), (x2, y2, z2) = site
-    up = lift()
-    y = top + up if top is not None else max(y1 + up, y2 + 3)
+    y = (top if top is not None else y2) + 1 + lift()
     return (x1 + x2) // 2, min(y, MAX_Y - 2), (z1 + z2) // 2
 
 
