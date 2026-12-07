@@ -1,6 +1,7 @@
 {
   "file": "/data/plugins/mcpq/config.yml",
   "ops": [
-    { "$set": { "path": "$.host", "value": "0.0.0.0" } }
+    { "$set": { "path": "$.host", "value": "0.0.0.0" } },
+    { "$set": { "path": "$.debug", "value": true } }
   ]
 }
