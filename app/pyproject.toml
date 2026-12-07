@@ -1,0 +1,14 @@
+# The bridge, its scripts and tests. Nothing to install: the bridge is standard library only.
+[project]
+name = "craft-with-claude"
+version = "2"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+live = ["mcpq==2.0.2"]  # optional live connection; `python3 -m bridge setup --live` installs it into app/.deps
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

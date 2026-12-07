@@ -1,6 +1,6 @@
 ---
 name: world-check
-description: Applies a world's own rules to a Minecraft build. Use after any builder agent (grian, pearl, scar, zonex and the others) designs or generates something for a world that has a WORLD_CONFIG.md, and before anything is deployed. Reviews the design or generator against the world config, fixes what breaks it, and reports.
+description: Applies a world's own rules to a Minecraft build. Use to review a build or generator against a world's WORLD_CONFIG.md when it may break a rule the bridge does not check itself (fluids, what stands on what, Bedrock rendering, story fit, protected areas), or before a deploy. Fixes what breaks a rule, and reports.
 model: haiku
 effort: low
 ---

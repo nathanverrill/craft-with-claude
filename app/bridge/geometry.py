@@ -220,6 +220,40 @@ def check_command(cmd: str) -> str | None:
     return None
 
 
+# WORLD_CONFIG.md's rules that code can hold a build to. Not applied to undo,
+# which puts back exactly what was there.
+NOT_IN_THIS_WORLD = {
+    "light": "light blocks do not show on Bedrock",
+    "structure_void": "structure voids do not show on Bedrock",
+    "command_block": "nothing may depend on command blocks",
+    "chain_command_block": "nothing may depend on command blocks",
+    "repeating_command_block": "nothing may depend on command blocks",
+}
+
+
+def world_block(block: str) -> str:
+    """The block as this world allows it: leaves made persistent so they never
+    decay; ValueError for a block the world does not allow."""
+    name, _, states = block.removeprefix("minecraft:").partition("[")
+    if name in NOT_IN_THIS_WORLD:
+        raise ValueError(f"{name}: {NOT_IN_THIS_WORLD[name]} (WORLD_CONFIG.md)")
+    if not name.endswith("_leaves"):
+        return block
+    kept = [s for s in states.rstrip("]").split(",") if s and not s.startswith("persistent=")]
+    return f"{name}[{','.join(kept + ['persistent=true'])}]"
+
+
+def world_command(cmd: str) -> str:
+    """A plain fill or setblock with its placed block held to world_block (a
+    `replace` filter is left alone, so it still matches what is there)."""
+    parts = cmd.split()
+    at = {"fill": 7, "setblock": 4}.get(parts[0]) if parts else None
+    if at is None or len(parts) <= at:
+        return cmd
+    parts[at] = world_block(parts[at])
+    return " ".join(parts)
+
+
 def by_layer(cmds: list[str]) -> list[str]:
     """Split each plain /fill into one fill per layer, bottom first, so a
     paced build rises instead of landing in slabs. Order is otherwise kept."""

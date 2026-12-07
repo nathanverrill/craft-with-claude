@@ -6,7 +6,7 @@ Claude Code runs all of this for you. This page is for doing it by hand or for r
 
 ## Setting up by hand
 
-Needs Docker, Python 3.10 or newer, and Minecraft.
+Needs Docker, Python 3.11 or newer (declared in `app/pyproject.toml`), and Minecraft.
 
 ```sh
 (cd app && python3 -m bridge play)               # all of the below in one step: what "let's rock" runs; safe to run again

@@ -33,6 +33,11 @@ are there. A spec or command file is found from where you ran the command.
     python3 -m bridge world save [--as world-v2]           # archive the active world to backups/
 """
 
+import sys
+
+if sys.version_info < (3, 11):  # as declared in app/pyproject.toml
+    sys.exit("Craft with Claude needs Python 3.11 or newer; this is " + sys.version.split()[0] + ".")
+
 import argparse
 import inspect
 import json
@@ -42,7 +47,6 @@ import re
 import secrets
 import shutil
 import socket
-import sys
 import time
 from datetime import datetime
 from pathlib import Path
@@ -64,6 +68,7 @@ from .geometry import (
     local_to_world,
     origin_in_front,
     shape_boxes,
+    world_command,
 )
 from .rcon import Rcon, RconError
 from .region import World
@@ -484,8 +489,12 @@ def place_boxes(rcon: Rcon, args, name: str, boxes: list[Box], spec: str,
                 what: str = "Built") -> None:
     """Build local boxes where the placement arguments say, and report."""
     _, pos, origin, facing, forward, where = placement(rcon, args)
+    try:
+        cmds = [world_command(c) for c in fill_commands(boxes, origin, forward)]
+    except ValueError as e:
+        raise SystemExit(f"{name}: {e}") from e
     sent, problems = run_with_status(
-        rcon, name, fill_commands(boxes, origin, forward), args.pace, pos, args.say,
+        rcon, name, cmds, args.pace, pos, args.say,
         record={"origin": origin, "facing": facing, "spec": spec})
     frame = "" if args.at else f", origin {origin[0]} {origin[1]} {origin[2]}"
     print(f"{what} {name} {where}{frame}, facing {facing} ({sent} fills)")
@@ -999,6 +1008,10 @@ def read_commands(path: str) -> list[str]:
         if not line or line.startswith("#"):
             continue
         problem = check_command(line)
+        try:
+            line = world_command(line) if not problem else line
+        except ValueError as e:
+            problem = str(e)
         if problem:
             raise SystemExit(f"{path}:{n}: {problem}: {line[:80]}")
         cmds.append(line)
@@ -1071,9 +1084,13 @@ def cmd_put(rcon: Rcon, args) -> tuple:
     name = args.name or header.get("name") or Path(args.file).stem
     world = {local_to_world(at, forward, r, u, f): b for (r, u, f), b in cells.items()}
     cmds = cell_commands(world)
-    for cmd in cmds:  # a palette entry must be a block id, never NBT or more command
+    for i, cmd in enumerate(cmds):  # a palette entry must be a block id, never NBT or more command
         if problem := check_command(cmd):
             raise SystemExit(f"{args.file}: {problem}: {cmd[:80]}")
+        try:
+            cmds[i] = world_command(cmd)
+        except ValueError as e:
+            raise SystemExit(f"{args.file}: {e}") from e
     try:
         pos, _ = player_pose(rcon, resolve_player(rcon, args.player))
     except RconError:

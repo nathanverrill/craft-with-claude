@@ -203,7 +203,7 @@ Or name no one: Claude picks the builder whose style fits best. There are 50 age
 | Face and character artists (2) | `raven`, `trixie`                                                                                                  | Drag makeup styles. Plan a face, figure or statue.                                            |
 | Painters (2)                   | `monet`, `banksy`                                                                                                  | Plan a mural, facade, garden or scene in a painter's manner.                                  |
 | `anatomy`                      |                                                                                                                    | Checks a figure's proportions, pose, balance and left/right. Fixes come as numbers.           |
-| `world-check`                  |                                                                                                                    | Checks every build against the world's rules in `WORLD_CONFIG.md`.                            |
+| `world-check`                  |                                                                                                                    | Reviews a build against the world's rules in `WORLD_CONFIG.md` when it helps (the bridge enforces those code can check). |
 
 How it fits together, briefly:
 

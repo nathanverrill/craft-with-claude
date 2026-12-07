@@ -94,12 +94,15 @@ flowchart TB
         builder["Builder"]
     end
     subgraph world["Knows this world only"]
-        check["world-check"]
+        bridge["bridge: refuses or fixes what code can check"]
+        check["world-check: reviews the rest, when it helps"]
     end
     architect -->|design brief| builder
     look -->|look brief| builder
-    builder -->|grids of blocks| check
-    config["WORLD_CONFIG.md"] --> check
+    builder -->|grids of blocks| bridge
+    builder -.->|optional review| check
+    config["WORLD_CONFIG.md"] --> bridge
+    config --> check
 ```
 
 For most builds the builder loads the designer's skills itself (for
@@ -147,9 +150,10 @@ sequenceDiagram
 ```
 
 Claude chooses the agents from their descriptions when the request names
-nobody. `CLAUDE.md` holds the table it chooses from and the order of
-work. A small build skips the survey: one builder builds it in one pass,
-or, for a plain shape, Claude sends a box spec itself with `bridge spec`.
+nobody, and decides the order of work itself; the diagram shows one
+common way. For a plain shape, Claude sends a box spec itself with
+`bridge spec`. The world's rules in `WORLD_CONFIG.md` bind every build;
+the bridge enforces those that code can check.
 
 A builder works in passes (shape, then roofs or water, then openings and
 detail, then planting and interiors) and puts its grid after

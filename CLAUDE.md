@@ -27,23 +27,14 @@ Passwords, logins and network addresses must not enter the conversation, because
 
 ## Tools
 
-Everything is `python3 -m bridge <command>`; `docs/reference.md` lists every command and setting. The ones you reach for:
+Everything is `python3 -m bridge <command>`: `python3 -m bridge --help` and `docs/reference.md` list every command and setting, and each command has `--help`. What the help does not say:
 
-- `cmd "<command>"` runs any server command. `@me` becomes the player asking. Commands run from the server, so `~` is not the player: use real coordinates or `execute at @me run ...`. Unsure of 26.3 syntax? Run it and read the reply.
-- `pose`, `go <build>`, `list`, `undo ["#N"]`, `again [name]`.
-- `build <name> [key=value ...]` for the parametric builds (`builds` lists them).
-- `spec -` with a heredoc: one box per line, `right1 up1 forward1 right2 up2 forward2 block [hollow|outline|keep|destroy|replace <block>]`, or a shape: `cyl r u f radius height block [hollow]`, `sphere r u f radius block [hollow]`, `dome ...`, `pyramid r1 u f1 r2 f2 block [hollow]`, `line r1 u1 f1 r2 u2 f2 block`. A first line `# <name>` names the build: always give one. Facing-dependent blocks use world directions.
-- `cube --at X Y Z --facing F --size W H D --name <name>` writes what a cube holds now as `app/out/<name>.grid.json`; `put <file.grid.json | file.nbt> --at ... --facing ...` places a cube of blocks and saves it as `app/builds/<name>.nbt` (format in `app/bridge/cube.py` and the `mc-generator` skill). `saved "<request>"` prints the `put` for a saved build.
-- `survey`, `run app/out/<name>.txt`, `export`, `place`, `mural app/art/<file> --width N`.
-- **Where a build goes** (`build`, `spec`, `put`, `again`): `--distance N` ahead (default), `--look` where the player looks, `--at X Y Z [--facing F]`, or `--on <name>` to share an earlier build's frame.
-- Every `build`, `spec`, `put` and `run` takes `--say "<what was asked>"`, which shows the work in the game.
-- `world`, `world new vN`, `world load vN`, `world save`: world versions (each switch restarts the server). "Start a fresh world" is `world new` with the next number.
-- `report`: "stats", "how did we do", "report on ...".
-- `web` (in the background): the phone page. Pairing is in `app/PHONE.txt` / `app/PHONE.png`, which the person opens themselves (offer `open app/PHONE.png`).
-- `setup --language <lang|off>`: language-only mode ("Spanish only"). Restart `web` after.
-- `app/scripts/backup.sh` before destructive edits (large clears, terrain changes, anything over existing builds). `undo` covers ordinary builds, not these.
-- The library (`craft-library` MCP: `search_library`, `library_people`) searches every person's research, skills and agent instructions by words and meaning. Use it whenever it helps.
-- Placement speed, layer-by-layer growth, reply timing, beacons and logging are handled by the bridge; nothing to do for them.
+- `cmd "<command>"` runs any server command; `@me` becomes the player asking. Commands run from the server, so `~` is not the player: use real coordinates or `execute at @me run ...`. Unsure of 26.3 syntax? Run it and read the reply.
+- `spec -` with a heredoc: one box per line, `right1 up1 forward1 right2 up2 forward2 block [hollow|outline|keep|destroy|replace <block>]`, or a shape: `cyl r u f radius height block [hollow]`, `sphere r u f radius block [hollow]`, `dome r u f radius block [hollow]`, `pyramid r1 u f1 r2 f2 block [hollow]`, `line r1 u1 f1 r2 u2 f2 block`. A first line `# <name>` names the build: always give one. Facing-dependent blocks use world directions. Big boxes before small ones; `hollow` for rooms.
+- Where a build goes (`build`, `spec`, `put`, `again`): `--distance N` ahead (default), `--look` where the player looks, `--at X Y Z [--facing F]`, or `--on <name>` for an earlier build's frame. Every `build`, `spec`, `put` and `run` takes `--say "<what was asked>"`.
+- A build is a cube of blocks: `cube` writes what a cube holds now as `app/out/<name>.grid.json`; `put <grid or .nbt>` places one and saves it as `app/builds/<name>.nbt` (format in `app/bridge/cube.py` and the `mc-generator` skill).
+- The library (`craft-library` MCP: `search_library`, `library_people`) searches every person's research, skills and agent instructions. Use it whenever it helps.
+- Phrases: "start the phone page" / "I'm offline on my phone" is `web` in the background (pairing is in `app/PHONE.png`, which the person opens: offer `open app/PHONE.png`); "Spanish only" / "turn off Spanish mode" is `setup --language <lang|off>`, then restart `web`; "new world" / "reset the world" is `world new` with the next number (it restarts the server); "stats" / "how did we do" is `report`; "take me to the castle" is `go castle`; "take me there" is `pose`, then `tp @me` to the block it reports.
 
 ## Feedback in the game
 
@@ -53,13 +44,14 @@ A hook shows every game prompt in the game the moment it arrives, and another cl
 
 ## Rules
 
+- `WORLD_CONFIG.md` holds the world's rules (blocks, Bedrock, fluids, backups, deploys). They bind every build, yours included; the bridge refuses or fixes what code can check.
 - "Me" is the first `MC_PLAYER` online, else the only player online. Bedrock names start with `.`.
-- Not a build (teleport, time, weather, game mode, items, mobs, game rules): one `cmd` and a one-sentence reply. "Take me to the castle" is `go castle`; "take me there" is `pose`, then `tp @me` to the block it reports.
+- Not a build (teleport, time, weather, game mode, items, mobs, game rules): one `cmd` and a one-sentence reply.
 - "There", "on that hill", "where I'm looking": `--look`.
 - Changing a build ("add a tower", "make it taller"): `list`, then `--on <name>`. "Another one": `put app/builds/<name>.nbt --look` for a grid build, `again` for a spec. "Undo that": `undo` (newest); any other build by its number, `undo "#4"`, never by name.
 - A request in another language: do it as asked (commands stay in English); first command `status agent claude "Translating <Language> to English"`; the reply starts "Translated from <Language>:" with the request in English. In language-only mode, follow the hook's note.
 - **An artwork by name is that artwork; a style is a style.** "The Mona Lisa", "Starry Night": reproduce that exact work from an image in `app/art/` (gitignored); if it is not there, ask for the file or for leave to fetch it from Wikimedia Commons. On a wall it is `mural` (96 to 160 wide reads well; `--preview-only` to check first); "as a real place" or "in 3D" goes to a builder with the image as reference. Say once if the work is still under copyright (maker died less than 70 years ago). "In the style of" a maker is that maker's manner, not a copy.
-- Plain things where style does not matter (a platform, a wall, a marker, a quick change) or when speed is asked: one `spec` yourself, no agent. Anything more is a designed build (below). The aim is style, not only recognition: silhouette first, depth in every surface, a palette with gradients, detail that reads from where the player stands.
+- Plain things where style does not matter (a platform, a wall, a marker, a quick change) or when speed is asked: one `spec` yourself, no agent. Anything more is a designed build (below).
 - If no tool fits, add a tested generator to `app/bridge/builds.py` or send `fill`/`setblock` with `cmd`. Keep each `/fill` under 32768 blocks.
 - Never deploy unless explicitly asked. Deploys go through `/deploy`. Never attach world files to a release.
 - "Who do I friend on Xbox?": dev is `DEV_GAMERTAG`, production (Apex) is `APEX_GAMERTAG`; say which is which.
@@ -70,15 +62,14 @@ A hook shows every game prompt in the game the moment it arrives, and another cl
 
 The people are agents (`.claude/agents/`, and `plugins/` when installed); each one's description says what it is for, and its research is in `docs/`. Choose whoever fits, even when the user names nobody, and say who you chose. If the user names someone you do not have, say so (and the plugin that adds them, if one does) and use the closest.
 
-A build is a cube of blocks. A builder starts with no context, so its prompt carries what it needs, and it should not read `CLAUDE.md` or `WORLD_CONFIG.md`:
+A builder starts with no context, so its prompt carries what it needs; it reads the rules in `WORLD_CONFIG.md`, not `CLAUDE.md`:
 
 - the request in the user's words, and anything about the look worth directing;
 - its cube: the `--at X Y Z --facing F` from `status start` (near edge, middle, bottom), which way is forward, the size, the `bridge cube` file of what it holds now, and which cells the sketch fills;
 - to build in passes, each put with `bridge put <file> --at ... --facing ... --say "..."` as soon as it is written, so the build grows while it works;
-- the world rules from `WORLD_CONFIG.md` that apply (ordinary blocks only; no entities, signs or light blocks; leaves `[persistent=true]`; contain water; stay in the cube; no carpet or flowers on a vertical face; no plants on water except `lily_pad`);
 - `status agent <name> "<step>"` as it goes, `status agent <name>` at the end, never `status done`; a reply of a few lines.
 
-`WORLD_CONFIG.md` holds the world's rules: follow them for anything that reshapes ground, is wider than about 50 blocks or is near existing builds (backup, survey, `world-check`, `export`).
+How the world's rules are met is up to whoever builds; `world-check` can review a build against them when that helps.
 
 Voice mishears names: "Falling water" is Fallingwater; "Sid Meier"/"Sid Mead" is Syd Mead; "Green"/"Grain" is Grian; "Star"/"Good Times" is Scar; "Zone X"/"Z Onex" is zOnex; "Trixie Motel" is Trixie Mattel; "Modrion"/"Mondrion" is Mondrian; "Dally"/"Dolly"/"Salvador" is Dalí; "Liechtenstein"/"Roy" is Lichtenstein; "Monay" is Monet (not Manet); "Pearlescent Moon" is Pearl; "B dubs"/"BdoubleO" is Bdubs; "Mythical Sausage" is Sausage; "Sin"/"Synno" is synn0; "Zay Pixel" is Zaypixel; "Cortez" is Cortezerino.
 
@@ -90,5 +81,5 @@ Voice mishears names: "Falling water" is Fallingwater; "Sid Meier"/"Sid Mead" is
 
 ## Development
 
-- Tests: `cd app && python3 -m pytest` (Python 3.11 or newer, pure Python, no server needed; needs `pip install pytest`).
+- Tests: `cd app && python3 -m pytest` (no server needed). Requirements are declared in `app/pyproject.toml`.
 - The bridge is standard library only, except the optional live-connection client (mcpq) in `app/.deps`. Don't add dependencies without a reason.
