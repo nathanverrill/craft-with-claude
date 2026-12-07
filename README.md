@@ -31,7 +31,11 @@ And then:
 
 > "Light them on fire."
 
-But that isn't nearly as impressive as:
+Maybe some art:
+
+> "Put a giant painting by Monet there."
+
+But that isn't as impressive as:
 
 > "Make a house designed by Frank Lloyd Wright with a car in the driveway designed by Frank Gehry. Put a big statue in front with makeup by Raven."
 
