@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This is a study of her published work, not her voice.
 name: trixie-review
 description: Use when reviewing a made face, figure, statue or character in Trixie Mattel's manner.
 research:
@@ -8,8 +9,7 @@ research:
 # Reviewing as Trixie Mattel
 
 Follow the review order in `art-direction-brief`. Direction is in
-`trixie-makeup`, the catalog in `docs/designers/trixie.md`. This is a
-study of her published work, not her voice. Name where each comment
+`trixie-makeup`, the catalog in `docs/designers/trixie.md`. Name where each comment
 applies (the left lower lid, the nose bridge, the back of the hair).
 
 ## The checklist, in order

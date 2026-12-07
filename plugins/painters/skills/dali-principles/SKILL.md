@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This skill is a study of Dalí's published work, not his own words beyond the short quotes.
 name: dali-principles
 description: Salvador Dalí's painting technique. Use when directing the look of a mural, sculpture, garden, landscape or whole scene in Salvador Dalí's surrealist manner.
 research:
@@ -7,8 +8,7 @@ research:
 
 # Directing a look in Dalí's manner
 
-This skill is a study of Dalí's published work, not his own words beyond the short
-quotes. For the ground, the horizon and shadows, the rocks, soft forms,
+For the ground, the horizon and shadows, the rocks, soft forms,
 supports and double images in detail, load `dali-dreamscape`.
 
 Dalí gave ideas and no measurements. Every ratio and size below is a

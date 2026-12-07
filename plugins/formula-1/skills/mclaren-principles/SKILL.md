@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This is a study of published material, not affiliated with or endorsed by McLaren or its sponsors.
 name: mclaren-principles
 description: Use when directing the look of anything that should read as the McLaren Formula 1 team.
 research:
@@ -7,8 +8,7 @@ research:
 
 # Directing the McLaren look
 
-Sponsor placement is in `mclaren-sponsors`. This is a study of published
-material, not affiliated with or endorsed by McLaren or its sponsors.
+Sponsor placement is in `mclaren-sponsors`.
 
 Figures marked "rule" are from the 2026 regulations. Figures marked
 "working" are values to design with that no source confirms. A figure

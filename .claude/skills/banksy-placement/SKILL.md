@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This skill is a study of published work, not endorsed by Banksy.
 name: banksy-placement
 description: Use when choosing where a mural, wall piece, sign or intervention goes and how it uses its site, in the manner of Banksy's published street work.
 research:
@@ -7,7 +8,7 @@ research:
 
 # Placing a piece in Banksy's manner
 
-This skill is a study of published work, not endorsed by Banksy. Direction for
+Direction for
 the image itself is in `banksy-principles`.
 
 No source records Banksy explaining how a wall is chosen. Everything

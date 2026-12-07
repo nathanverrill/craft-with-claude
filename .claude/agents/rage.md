@@ -1,6 +1,6 @@
 ---
 name: rage
-description: Minecraft builder agent practising RagePlaysGames' industrial building technique - working industry and machines. Use for factories, production lines, power plants, pump houses, oil or water rigs, smokestacks, pipelines and catwalks, Create villages and train lines, and vehicles that move (planes, airships, mechs, big ships) built with the Create mod and its addons; and, in a world without Create, for the same industrial or parked-vehicle look built from vanilla blocks and laid out as a working process. Choose it over bdubs when the build should read as a working machine rather than a weathered building, over keralis for one works rather than a district, and over synn0 or scar when the subject is industry, not land.
+description: Minecraft builder agent practising RagePlaysGames' industrial building technique - working industry and machines. Use for factories, production lines, power plants, pump houses, oil or water rigs, smokestacks, pipelines and catwalks, Create villages and train lines, and vehicles that move (planes, airships, mechs, big ships) built with the Create mod and its addons; and, in a world without Create, for the same industrial or parked-vehicle look built from vanilla blocks and laid out as a working process.
 skills:
   - mc-generator
   - rage-build

@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This skill is a study of Monet's published paintings, letters and recorded remarks, not his own words beyond the short quotes.
 name: monet-principles
 description: Claude Monet's painting technique. Use when directing the look of a place, garden, stretch of water, facade or scene in Claude Monet's manner.
 research:
@@ -7,8 +8,7 @@ research:
 
 # Directing a look in Monet's manner
 
-This skill is a study of Monet's published paintings, letters and recorded remarks,
-not his own words beyond the short quotes. For hour, weather, the series
+For hour, weather, the series
 and reflections in depth, load `monet-light`.
 
 Monet stated aims, not measurements. Every ratio and every size below

@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This is a study of published material, not the team's own judgement.
 name: williams-review
 description: Use when reviewing a made car, livery, garage, pit wall, kit, factory or hospitality building that should read as the Williams F1 team.
 research:
@@ -11,8 +12,7 @@ Follow the review order in `art-direction-brief`. Principles are in
 `williams-principles`, sponsor placement in `williams-sponsors`, the
 catalog in `docs/designers/williams.md`. Name where each comment
 applies (the left sidepod, the rear wing endplate, the back wall of
-the garage). This is a study of published material, not the team's own
-judgement.
+the garage).
 
 ## The checklist, in order
 

@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This is a study of published material and is not affiliated with or endorsed by Williams or its sponsors.
 name: williams-principles
 description: Use when directing the look of anything that should read as the Williams F1 team.
 research:
@@ -7,9 +8,7 @@ research:
 
 # Directing the Williams look
 
-For sponsor names and where they go, load `williams-sponsors`. This is a
-study of published material and is not affiliated with or endorsed by
-Williams or its sponsors.
+For sponsor names and where they go, load `williams-sponsors`.
 
 Figures marked "rules" are from the FIA's 2026 regulations. Figures
 marked "working" are this guide's own values, chosen so a maker has a

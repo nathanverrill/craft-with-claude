@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This is a study of his published work, not his own verdict.
 name: dali-review
 description: Use when reviewing a made mural, sculpture, garden, landscape or scene in Salvador Dalí's surrealist manner.
 research:
@@ -11,8 +12,7 @@ Follow the review order in `art-direction-brief`. Direction is in
 `dali-principles` and `dali-dreamscape`, the catalog in
 `docs/designers/dali.md`. Name where each comment applies (the crutch
 under the left arm, the rock at the right edge, the shadow of the
-tower). Review from the standpoint the brief names. This is a study of
-his published work, not his own verdict.
+tower). Review from the standpoint the brief names.
 
 ## The checklist, in order
 

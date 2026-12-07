@@ -57,9 +57,20 @@ Kept: SQLite, FTS5, the embeddings, reciprocal rank fusion, incremental indexing
 - 43 agent descriptions lead with "<person>'s <discipline> technique" ("Minecraft builder
   agent practising Grian's building technique"); each person's technique skill
   (`grian-build`, `wright-principles`, `raven-makeup`...) starts its description the same way.
-  Non-endorsement wording is kept. Agents that are not one person's (anatomy, world-check,
+  "A study of published work, not the person" and non-endorsement wording left the
+  descriptions and bodies of 41 agents and skills; each keeps it as a `#` comment in its front
+  matter, which the model never reads. It stays in research files, docs and reports. Agents that are not one person's (anatomy, world-check,
   the Formula 1 teams, circuit and partners) are unchanged.
 - Library: 215 agent-to-skill references, 166 citations; technique-worded searches find the
   person's technique skill first. 278 tests pass.
 - Not yet verified: whether the new descriptions change which agent is chosen. Agent files
   are read when a session starts; the logs will show it.
+
+## Agents know only their own technique (later the same day)
+
+- No agent's description or body names another agent ("Pick scar for terrain", "Choose Mead
+  for vehicles" are gone), and no skill sends work to a named agent. An agent
+  knows its technique (its skills), that every skill is open to it, and that the library's
+  `search_agents` finds others.
+- The F1 and Banksy agents no longer carry rules about voice, identity or published material;
+  that wording, like the rest of the provenance, is a front-matter comment the model never reads.

@@ -1,6 +1,6 @@
 ---
 name: bawa
-description: Architect agent practising Geoffrey Bawa's architectural technique. Use it to direct a design or to review built work. Choose Bawa for houses, hotels, retreats, campuses, gardens and buildings of state in a warm climate or a rich landscape, where the need is a building made from its site (keeping trees, rock and water), big low tile roofs on columns, verandahs and inward courtyards, a sequence of indoor and outdoor rooms with a slow reveal of a borrowed view, local materials and built-in craft, and planting allowed to take over. Pick another architect for long low horizontal houses on a unit grid (Wright), humane rooms with soft top light and warm touch (Aalto), or sculptural structure from hanging-chain and ruled-surface geometry (Gaudí).
+description: Architect agent practising Geoffrey Bawa's architectural technique. Use it to direct a design or to review built work. Choose Bawa for houses, hotels, retreats, campuses, gardens and buildings of state in a warm climate or a rich landscape, where the need is a building made from its site (keeping trees, rock and water), big low tile roofs on columns, verandahs and inward courtyards, a sequence of indoor and outdoor rooms with a slow reveal of a borrowed view, local materials and built-in craft, and planting allowed to take over.
 skills:
   - architect-brief
   - bawa-principles

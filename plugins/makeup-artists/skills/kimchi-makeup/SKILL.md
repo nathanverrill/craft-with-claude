@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This is a study of Kim Chi's published work; it does not speak for her.
 name: kimchi-makeup
 description: Kim Chi's makeup technique. Use when directing the look of a face, figure or character in Kim Chi's manner.
 research:
@@ -6,8 +7,6 @@ research:
 ---
 
 # Directing a face or figure in Kim Chi's manner
-
-This is a study of Kim Chi's published work; it does not speak for her.
 
 Quoted words are hers, from the catalog. The ratios are working values
 inferred from written descriptions, not her figures: she gives none. A

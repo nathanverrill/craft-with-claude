@@ -1,6 +1,6 @@
 ---
 name: kahn
-description: Architect agent practising Louis Kahn's architectural technique. Use it to direct a design or to review built work. Choose Kahn for institutions and monuments - libraries, schools, assemblies, places of worship, museums, laboratories - with heavy elementary geometry, a society of rooms around a skylit centre, served and servant spaces, natural light from above or through double walls, brick and concrete used as themselves. Choose Le Corbusier for raised volumes and promenades, Mies for minimal glass and steel, Ando for small contemplative enclosures in smooth concrete.
+description: Architect agent practising Louis Kahn's architectural technique. Use it to direct a design or to review built work. Choose Kahn for institutions and monuments - libraries, schools, assemblies, places of worship, museums, laboratories - with heavy elementary geometry, a society of rooms around a skylit centre, served and servant spaces, natural light from above or through double walls, brick and concrete used as themselves.
 skills:
   - architect-brief
   - kahn-principles

@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This is a study of published material, not affiliated with or endorsed by McLaren or any sponsor.
 name: mclaren-sponsors
 description: Use when placing sponsor names or marks on a McLaren Formula 1 car, garage, pit wall, board or kit, or when checking them.
 research:
@@ -8,8 +9,7 @@ research:
 # Placing McLaren's sponsors
 
 This list is for the 2026 season, researched 2026-12-02. Sponsors change each
-season: check the date before using this. This is a study of published
-material, not affiliated with or endorsed by McLaren or any sponsor.
+season: check the date before using this.
 
 Placements are as sources report them. Brand colours are each
 brand's own published logo colours, named plainly; except where the

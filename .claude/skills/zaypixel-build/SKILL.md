@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: Techniques studied from Zaypixel (YouTube @Zaypixel), read from video frames: their tutorials have no narration, so the source is the on-screen material lists, step captions, measurement overlays and the picture.
 name: zaypixel-build
 description: Zaypixel's building technique. Use whenever a small house, cottage, Japanese house or other cozy single-plot build is designed, generated or reviewed in Zaypixel's style.
 research:
@@ -7,10 +8,7 @@ research:
 
 # Building the Zaypixel way
 
-Techniques studied from Zaypixel (YouTube @Zaypixel), read from video
-frames: their tutorials have no narration, so the source is the
-on-screen material lists, step captions, measurement overlays and the
-picture. This skill is the process; the topic skills hold the detail:
+This skill is the process; the topic skills hold the detail:
 
 | Part of the build | Skill |
 |---|---|

@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This is a study of published material and is not affiliated with or endorsed by Williams or any sponsor.
 name: williams-sponsors
 description: Use when placing sponsor and partner names on a Williams Formula 1 car, garage, pit wall, board or kit, or when checking them.
 research:
@@ -9,8 +10,7 @@ research:
 
 It is the 2026 season as published on 2026-12-02. Partners, titles and
 positions change every season: check the catalog's date, and say in the
-brief which season is shown. This is a study of published material and
-is not affiliated with or endorsed by Williams or any sponsor. Use a
+brief which season is shown. Use a
 name only as that company uses it, and do not invent partners.
 
 "Sourced" means a published report states the position. "Working"

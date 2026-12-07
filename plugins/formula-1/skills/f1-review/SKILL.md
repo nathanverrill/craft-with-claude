@@ -12,9 +12,7 @@ The facts are in `f1-rules`. General track sizes are in
 
 This is an accuracy check, not a look review. Say what is wrong
 against the rules, what the rule is and where it comes from, and what
-the scene should show instead. Leave whether it looks good to the look
-designer, and leave a circuit's or a team's own look to `rwanda`,
-`mclaren` or `williams`.
+the scene should show instead. Leave whether it looks good, and a circuit's or a team's own look, to the look designer.
 
 Three kinds of finding. Keep them apart in the report:
 

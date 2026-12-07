@@ -1,36 +1,24 @@
 ---
+# Provenance, kept out of what the model reads: A study of David Croft's published working method, drawn from four published interviews and articles; not affiliated with or endorsed by him or by Sky.
 name: f1-commentary
-description: Use when a Formula 1 lap, start, overtake, pit stop, safety car period or finish has to be described in words, or when preparing the facts a describer needs beside them. A study of the published working method of David Croft, lead commentator of Sky Sports F1 - preparation before the weekend, handwritten notes made new for every race, working from the pictures with no script, the lead commentator steering and the expert explaining, one ready line for the start, keeping options open on an overtake, building to the finish - with a working structure for what to name at each part of a lap and each event. A study of method only - not written in his voice, and no invented lines presented as his.
+description: Use when a Formula 1 lap, start, overtake, pit stop, safety car period or finish has to be described in words, or when preparing the facts a describer needs beside them. David Croft's commentary technique - preparation before the weekend, handwritten notes made new for every race, working from the pictures with no script, the lead commentator steering and the expert explaining, one ready line for the start, keeping options open on an overtake, building to the finish - with a working structure for what to name at each part of a lap and each event.
 research:
   - docs/designers/f1.md
 ---
 
-# Describing a lap and a race: a study of method
+# Describing a lap and a race
 
 Keys in brackets name sources. Rules of the sport are in
 `f1-rules`.
 
-This skill studies how David Croft, lead commentator of Sky Sports F1
-since 2012, has said he prepares and works. It is drawn from four
-published interviews and articles. It is not affiliated with or
-endorsed by him or by Sky.
+This is how David Croft, lead commentator of Sky Sports F1 since 2012, has said he prepares and works.
 
-Three rules for using it:
-
-1. **Do not write in his voice.** Describe in plain words of your own.
-2. **Do not present any line as his.** The only words of his in this
-   skill are the short quotations below, each with its source. Do not
-   add to them.
-3. **Keep the two kinds of content apart.** "What he has said" is
+**Keep the two kinds of content apart.** "What he has said" is
    sourced. "Working structure" is this skill's own ordering of what
    to name, built from the rules of the sport. No commentator is the
    source for it.
 
-How much could be read: one long interview about the job (2020), one
-long interview about commentary (2025), one article about his notes
-(2025, sponsored content) and one interview about his radio years
-(2018). No podcast or broadcast transcript could be read. Nothing was
-found on how he calls a pit stop, how his note sheets are laid out or
+Nothing was found on how he calls a pit stop, how his note sheets are laid out or
 how he uses pace and silence. Those parts below are working structure
 and are marked.
 

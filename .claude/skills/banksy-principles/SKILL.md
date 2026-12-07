@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This skill is a study of Banksy's published work, not Banksy's own words beyond the short quotes, and not endorsed by Banksy or Pest Control.
 name: banksy-principles
 description: Banksy's stencil and placement technique. Use when directing a mural, wall piece, sign or intervention on an existing place in the manner of Banksy's published street work.
 research:
@@ -7,8 +8,7 @@ research:
 
 # Directing a wall piece in Banksy's manner
 
-This skill is a study of Banksy's published work, not Banksy's own words beyond
-the short quotes, and not endorsed by Banksy or Pest Control. For
+For
 choosing the wall and using what is on it, load `banksy-placement`.
 
 Banksy has published almost no method. The sizes and ratios below are

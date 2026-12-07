@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This is a study of his published work, not his own verdict.
 name: monet-review
 description: Use when reviewing a made place, garden, stretch of water, facade or scene in Claude Monet's manner.
 research:
@@ -10,8 +11,7 @@ research:
 Follow the review order in `art-direction-brief`. Direction is in
 `monet-principles` and `monet-light`, the catalog in
 `docs/designers/monet.md`. Name where each comment applies (the shaded
-side of the tower, the far bank, the water under the bridge). This is
-a study of his published work, not his own verdict.
+side of the tower, the far bank, the water under the bridge).
 
 Review from the standpoint the brief names, at the hour it names.
 Then go close.

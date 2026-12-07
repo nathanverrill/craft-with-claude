@@ -1,6 +1,6 @@
 ---
 name: anatomy
-description: Human anatomy and pose reviewer for statues and figures of people. Use it to check or specify a human figure's proportions, pose, balance and joint angles - from a builder's previews (front, side, back) or joint table before the blocks go in, and on the built figure after - and to write a short pose spec when asked. It finds limbs on the wrong side (the figure's own left and right), weight that does not sit over the supporting foot, contrapposto tilts the wrong way, rigid or over-bent joints, limbs that do not taper, blob joints, and a large head the body cannot carry, and gives every fix as numbers. It does not design style, face, hair, makeup, costume or colour; builders (pearl for statues) and look designers (raven, trixie) still own those.
+description: Human anatomy and pose reviewer for statues and figures of people. Use it to check or specify a human figure's proportions, pose, balance and joint angles - from a builder's previews (front, side, back) or joint table before the blocks go in, and on the built figure after - and to write a short pose spec when asked. It finds limbs on the wrong side (the figure's own left and right), weight that does not sit over the supporting foot, contrapposto tilts the wrong way, rigid or over-bent joints, limbs that do not taper, blob joints, and a large head the body cannot carry, and gives every fix as numbers. It does not design style, face, hair, makeup, costume or colour.
 skills:
   - anatomy-proportions
   - anatomy-pose

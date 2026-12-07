@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This skill is a study of Mondrian's published work, not his own words beyond the short quotes.
 name: mondrian-principles
 description: Piet Mondrian's painting technique. Use when directing the look of a facade, floor, wall, room, plaza, object or whole composition in Piet Mondrian's neoplastic manner.
 research:
@@ -7,8 +8,7 @@ research:
 
 # Directing a look in Mondrian's manner
 
-This skill is a study of Mondrian's published work, not his own words beyond the short
-quotes. For the grid itself (line width, count, intervals, the lozenge,
+For the grid itself (line width, count, intervals, the lozenge,
 the late bands), load `mondrian-grid`.
 
 Mondrian gave principles and no measurements ("Numbers mean nothing to

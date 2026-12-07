@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This is a study of his published work, not his own verdict.
 name: lichtenstein-review
 description: Use when reviewing a made image, mural, facade, object or sculpture in Roy Lichtenstein's manner.
 research:
@@ -11,7 +12,6 @@ Follow the review order in `art-direction-brief`. Direction is in
 `lichtenstein-principles` and `lichtenstein-dots`, the catalog in
 `docs/designers/lichtenstein.md`. Name where each comment applies (the
 dotted sky top left, the outline of the jaw, the tail of the balloon).
-This is a study of his published work, not his own verdict.
 
 ## The checklist, in order
 

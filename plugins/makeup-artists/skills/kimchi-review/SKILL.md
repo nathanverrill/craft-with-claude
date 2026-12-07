@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This is a study of her published work; it does not speak for her.
 name: kimchi-review
 description: Use when reviewing a made face, figure or character in Kim Chi's manner.
 research:
@@ -8,8 +9,7 @@ research:
 # Reviewing in Kim Chi's manner
 
 Follow the review order in `art-direction-brief`. Direction is in
-`kimchi-makeup`, the catalog in `docs/designers/kimchi.md`. This is a
-study of her published work; it does not speak for her. Name where each
+`kimchi-makeup`, the catalog in `docs/designers/kimchi.md`. Name where each
 comment applies (the left eye, the band under the lashes, the cheek,
 the headpiece, the skirt).
 

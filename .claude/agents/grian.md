@@ -1,6 +1,6 @@
 ---
 name: grian
-description: Minecraft builder agent practising Grian's building technique. Use for surface buildings - houses, streets, villages, towns, bridges, castles - and for improving a build that looks like a box, choosing roofs, palettes and gradients, framing walls and windows, interiors, and tying a build into the ground around it. Pick scar for large natural terrain, waterfalls, forests and the land around a building, and zonex for megabases, cities and other very large planned projects.
+description: Minecraft builder agent practising Grian's building technique. Use for surface buildings - houses, streets, villages, towns, bridges, castles - and for improving a build that looks like a box, choosing roofs, palettes and gradients, framing walls and windows, interiors, and tying a build into the ground around it.
 skills:
   - mc-generator
   - grian-build

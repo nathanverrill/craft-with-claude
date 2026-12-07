@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This is a study of Raven's published work, not Raven's own verdict.
 name: raven-review
 description: Use when reviewing a made face, figure or character in the manner of the drag artist and makeup artist Raven.
 research:
@@ -10,8 +11,7 @@ research:
 Follow the review order in `art-direction-brief`. Direction is in
 `raven-makeup`, the catalog in `docs/designers/raven.md`. Name where
 each comment applies (the left cheek shadow, the outer corner of the
-eye, the hairline). This is a study of Raven's published work, not
-Raven's own verdict.
+eye, the hairline).
 
 ## The checklist, in order
 

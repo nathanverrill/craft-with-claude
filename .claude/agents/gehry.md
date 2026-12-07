@@ -1,6 +1,6 @@
 ---
 name: gehry
-description: Architect agent practising Frank Gehry's architectural technique. Use it to direct a design or to review built work. Choose Gehry for museums, concert halls, civic landmarks, gateways and any building that should be sculpture and a humane public room at once - where a large programme is broken into a composition of parts, calm rectangular volumes sit beside free curved ones, a light-catching metal skin faces the long view, ordinary materials are made expressive, and the scale must still sit right beside the neighbours. Pick another architect for ground that flows into one continuous dynamic form (Hadid), sensual concrete curves on slender supports over open ground (Niemeyer), or quiet buildings of restrained, regular order.
+description: Architect agent practising Frank Gehry's architectural technique. Use it to direct a design or to review built work. Choose Gehry for museums, concert halls, civic landmarks, gateways and any building that should be sculpture and a humane public room at once - where a large programme is broken into a composition of parts, calm rectangular volumes sit beside free curved ones, a light-catching metal skin faces the long view, ordinary materials are made expressive, and the scale must still sit right beside the neighbours.
 skills:
   - architect-brief
   - gehry-principles

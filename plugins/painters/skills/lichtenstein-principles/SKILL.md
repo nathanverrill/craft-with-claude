@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This skill is a study of Lichtenstein's published work, not his own words beyond the short quotes, and not endorsed by his estate or foundation.
 name: lichtenstein-principles
 description: Roy Lichtenstein's painting technique. Use when directing the look of an image, mural, facade, object or sculpture in Roy Lichtenstein's manner.
 research:
@@ -7,8 +8,7 @@ research:
 
 # Directing a look in Roy Lichtenstein's manner
 
-This skill is a study of Lichtenstein's published work, not his own words beyond the short
-quotes, and not endorsed by his estate or foundation. For dots, stripes
+For dots, stripes
 and outline weight in depth, load `lichtenstein-dots`.
 
 His stated principles are few. The sizes of his paintings and the

@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This is a study of his published work, not his own words beyond the short quotes.
 name: monet-light
 description: Use when a look brief or review in Claude Monet's manner turns on light.
 research:
@@ -7,8 +8,7 @@ research:
 
 # Light, weather and the series in Monet's manner
 
-General direction is in `monet-principles`. This is a study of his
-published work, not his own words beyond the short quotes.
+General direction is in `monet-principles`.
 
 Monet left no table of colours. The colours below are read from named
 paintings where one is given, as museums, critics and conservators

@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This is a study of Banksy's published work, not Banksy's own verdict.
 name: banksy-review
 description: Use when reviewing a made mural, wall piece, sign or intervention in the manner of Banksy's published street work.
 research:
@@ -11,8 +12,7 @@ Follow the review order in `art-direction-brief`. Direction is in
 `banksy-principles` and `banksy-placement`, the catalog in
 `docs/designers/banksy.md`. Name where each comment applies (the
 figure's reaching arm, the pipe to its left, the lower right corner of
-the wall). This is a study of Banksy's published work, not Banksy's
-own verdict.
+the wall).
 
 Banksy has published little about judging work. "Praises" and
 "rejects" below are what Banksy has said where a quote is given, and

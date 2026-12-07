@@ -356,8 +356,6 @@ Y marks the car with the yellow camera.
 | Alpine | Blue and pink | Gasly 10, Colapinto 43 (Y) |
 | Cadillac | White one side, black the other | Bottas 77 (Y), Pérez 11 |
 
-For the full McLaren or Williams look, ask `mclaren` or `williams`.
-
 ## What to avoid
 
 - A grid in side-by-side pairs with no stagger, or with a different

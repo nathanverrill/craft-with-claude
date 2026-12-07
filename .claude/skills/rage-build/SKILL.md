@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: Techniques studied from RagePlaysGames (YouTube @rageplaysgames), a Create mod creator, read from auto-captions of 14 videos.
 name: rage-build
 description: RagePlaysGames' industrial building technique. Use whenever a factory, machine, power plant, rig, train line or moving vehicle is designed, generated or reviewed in RagePlaysGames' style, with or without the Create mod.
 research:
@@ -7,8 +8,7 @@ research:
 
 # Building the RagePlaysGames way
 
-Techniques studied from RagePlaysGames (YouTube @rageplaysgames), a
-Create mod creator, read from auto-captions of 14 videos. This skill is
+This skill is
 the process; the topic skills hold the detail:
 
 | Part of the build | Skill |

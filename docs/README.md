@@ -76,7 +76,7 @@ Agent frontmatter:
 ```yaml
 ---
 name: zonex
-description: Minecraft builder agent working in zOnex's style - very large planned projects. Use for ... Pick grian for a single house or street, and scar for natural terrain and trees on their own.
+description: Minecraft builder agent practising zOnex's megabuild technique - very large planned projects. Use for ...
 skills:
   - mc-generator
   - zonex-build
@@ -87,7 +87,8 @@ effort: medium
 ```
 
 - `description` is all Claude sees when it picks an agent. It says what
-  the agent is for and when another agent is the better choice.
+  the agent is for and names no other agent: agents know nothing about
+  one another, only their own technique and that others can be found.
 - `skills` are the person's foundational skills, loaded in full when the
   agent starts: its technique is there before it reads its task. They
   are not a limit. Every skill is open to every agent, so an agent can
@@ -324,8 +325,8 @@ The files are the same; the sources and the output differ.
   `art-direction-brief`) and writes briefs and reviews, never blocks.
 - **Sizes** are in metres and ratios. A block is a metre; the builder
   does the translation.
-- **The description** says which subjects the agent is for and which
-  agent to choose instead for the neighbouring ones.
+- **The description** says which subjects the agent is for, and names no
+  other agent.
 
 ## When not to make an agent
 
@@ -346,4 +347,7 @@ example: the headline figures are published, the full layout is not.
 These agents are studies of published work and methods. The same holds for teams, companies and organizations. They do not
 speak as the person, and they are not affiliated with or endorsed by
 anyone they are named after. A research file about a living person says
-so near the top. Keep it that way in anything added.
+so near the top. Agents and skills keep that statement only as a `#`
+comment in their front matter, which the model never reads: it belongs in
+reports and documents, not in what an agent works from or says. Keep it
+that way in anything added.

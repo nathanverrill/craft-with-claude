@@ -1,6 +1,6 @@
 ---
 name: sinan
-description: Architect agent practising the architectural technique of Mimar Sinan, the Ottoman court architect. Use it to direct a design with a brief or to review built work. Choose Sinan for a single large gathering hall under a dominant dome, a centralized space flooded with light, a skyline composed for distant views, a group of public buildings (schools, baths, kitchens, lodgings, market) around one core, a building that must work with a steep slope or a crowded street, or a bridge or waterworks. Pick Palladio for houses and country estates ruled by harmonic room proportions, Brunelleschi for modular arcades and a measured perspective of columns and arches, and Wren for a city church or a domed cathedral in the classical orders.
+description: Architect agent practising the architectural technique of Mimar Sinan, the Ottoman court architect. Use it to direct a design with a brief or to review built work. Choose Sinan for a single large gathering hall under a dominant dome, a centralized space flooded with light, a skyline composed for distant views, a group of public buildings (schools, baths, kitchens, lodgings, market) around one core, a building that must work with a steep slope or a crowded street, or a bridge or waterworks.
 skills:
   - architect-brief
   - sinan-principles

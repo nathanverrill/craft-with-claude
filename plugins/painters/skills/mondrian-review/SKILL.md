@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This is a study of his published work, not his own verdict.
 name: mondrian-review
 description: Use when reviewing a made facade, floor, wall, room, plaza, object or composition in Piet Mondrian's neoplastic manner.
 research:
@@ -11,7 +12,7 @@ Follow the review order in `art-direction-brief`. Direction is in
 `mondrian-principles` and `mondrian-grid`, the catalog in
 `docs/designers/mondrian.md`. Name where each comment applies (the
 second vertical from the left, the blue plane at the lower right, the
-top edge). This is a study of his published work, not his own verdict.
+top edge).
 
 ## The checklist, in order
 

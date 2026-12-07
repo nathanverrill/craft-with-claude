@@ -1,4 +1,5 @@
 ---
+# Provenance, kept out of what the model reads: This is a study of his published work, not his own instruction.
 name: mondrian-grid
 description: Use when composing or checking the grid of a facade, floor, wall, room or object in Piet Mondrian's manner.
 research:
@@ -7,8 +8,7 @@ research:
 
 # Composing the grid in Mondrian's manner
 
-Direction for the whole look is in `mondrian-principles`. This is a
-study of his published work, not his own instruction.
+Direction for the whole look is in `mondrian-principles`.
 
 He stated no measurements. The dated facts below (line counts, canvas
 sizes, colour weights) come from museums and one study of 45
