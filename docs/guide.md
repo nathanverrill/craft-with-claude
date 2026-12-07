@@ -57,20 +57,6 @@ Small things work too: "put a round stone tower on that hill", "make it night", 
 - Agents are based on real architects, builders, artists and designers, written from public sources with every source cited ([Sources and citations](#sources-and-citations)). Say "add an agent for [name]" to make a new one.
 - Runs locally in Docker. Optionally deploy the finished, plain world to a host like Apex, which Claude Code can't reach.
 
-## Real LEGO models
-
-Ask for a LEGO model ("a LEGO model of the Empire State Building", "build a LEGO street café") and a LEGO builder designs it in real parts: a 3 x 3 slab is one 3 x 3 plate, a wall is long bricks with their joints overlapping. No Minecraft is involved; the same design brief an architect or designer writes can go to a LEGO builder instead of a Minecraft one. The model is written as a brick file (each line places a part, or fills a floor or wall with the fewest parts), and `bridge lego` checks it and writes, in `app/out/`:
-
-- `<name>.ldr`, the model in LDraw, which [BrickLink Studio](https://www.bricklink.com/v3/studio/download.page), LeoCAD and LDView open, one step a layer so Studio can make building instructions;
-- `<name>.bricklink.xml`, a wanted list to upload to BrickLink and order from, and `<name>.parts.csv` to read;
-- front, side and top pictures.
-
-It knows the common bricks, plates (up to 8 x 16), tiles, 45 and 30 degree slopes, round 1 x 1s, the jumper plate and a brick with a side stud, in 39 LEGO colours. It reports overlapping parts and any part not held by studs to the rest, so the model holds together before anything is ordered. Not every part comes in every colour: BrickLink shows what sellers have when you upload the list.
-
-A Minecraft build can still be turned into a LEGO brick file to start from ("make that build in LEGO"): each block becomes a 1 x 1 brick's worth of studs, or 2 x 2 studs at `--scale cube`, merged into the largest parts that fit. A model designed in parts is better and needs far fewer.
-
-The LEGO builders are a plugin, `brick-builders` (below).
-
 ## Talking from your phone, even offline
 
 The Claude app needs the internet, but the phone page doesn't. Say "start the phone page", then run `open app/PHONE.png` on the computer and scan the QR code with your phone (same Wi-Fi). The address is also in `app/PHONE.txt`.
@@ -207,7 +193,7 @@ For anything more than a simple shape, name who should design and build it, in a
 
 > "Build Fallingwater on a lake that looks like Monet's water lilies. Have Trixie Mattel decorate the inside, and hang paintings by famous artists on the walls."
 
-Or name no one: Claude picks the builder whose style fits best. There are 57 agents, two of them reviewers (`anatomy` and `world-check`). Their skills are in `.claude/skills/` and their research in `docs/`. [docs/README.md](README.md) explains how they fit together and how to add one.
+Or name no one: Claude picks the builder whose style fits best. There are 50 agents, two of them reviewers (`anatomy` and `world-check`). Their skills are in `.claude/skills/` and their research in `docs/`. [docs/README.md](README.md) explains how they fit together and how to add one.
 
 | Kind                           | Agents                                                                                                             | What they do                                                                                  |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
@@ -229,7 +215,7 @@ How it fits together, briefly:
 
 ### More agents, as plugins
 
-22 agents are always loaded. 35 more are optional. Add this repo as a plugin source once, then install any of the six:
+22 agents are always loaded. 28 more are optional. Add this repo as a plugin source once, then install any of the five:
 
 ```
 /plugin marketplace add nathanverrill/craft-with-claude
@@ -242,7 +228,6 @@ How it fits together, briefly:
 | `film-design` (4)    | `carter`, `cole`, `vermette`, `fraser`: production design, invented worlds, light                                                                |
 | `makeup-artists` (1) | `kimchi` (Kim Chi)                                                                                                                               |
 | `painters` (3)       | `dali`, `lichtenstein`, `mondrian`                                                                                                               |
-| `brick-builders` (7) | `shenoy` (real buildings), `sawaya` (sculpture), `berard` (modular streets), `sariel` (vehicles and machines), `allemann` (story scenes), `bedford` (fundamentals), `alphin` (architectural styles): LEGO models in real parts |
 | `formula-1` (5)      | `f1` checks the 2026 rules; `rwanda`, `mclaren`, `williams` and `partners` style the Rwanda circuit, team looks and partner displays             |
 
 From your own copy, use `/plugin marketplace add ./`. Plugin agents carry the plugin's name (`architects:hadid`), but asking for "Zaha Hadid" still works.
@@ -453,18 +438,6 @@ Every agent is written from public material (videos, interviews, books, official
 | `vermette`     | Patrice Vermette                                                       | [docs/designers/vermette.md](designers/vermette.md)         | 10 linked sources |
 | `williams`     | Williams (Formula 1 team)                                              | [docs/designers/williams.md](designers/williams.md)         | 25 linked sources |
 
-**LEGO builders**
-
-| Agent      | Studied from                 | Research and citations                      | Sources                                   |
-| ---------- | ---------------------------- | ------------------------------------------- | ----------------------------------------- |
-| `alphin`   | Tom Alphin (Brick Architect) | [docs/lego/alphin.md](lego/alphin.md)       | his book, site and parts guide            |
-| `allemann` | Jason Allemann (JK Brickworks) | [docs/lego/allemann.md](lego/allemann.md) | his blog posts and interviews             |
-| `bedford`  | Allan Bedford                | [docs/lego/bedford.md](lego/bedford.md)     | his book's sample chapter, contents and reviews |
-| `berard`   | Jamie Berard                 | [docs/lego/berard.md](lego/berard.md)       | interviews and set reviews                |
-| `sariel`   | Paweł "Sariel" Kmieć         | [docs/lego/sariel.md](lego/sariel.md)       | his site, tutorials and book contents     |
-| `sawaya`   | Nathan Sawaya                | [docs/lego/sawaya.md](lego/sawaya.md)       | interviews and a podcast transcript       |
-| `shenoy`   | Deepak Shenoy                | [docs/lego/shenoy.md](lego/shenoy.md)       | his articles, site and book chapter       |
-
 If you're named here and want something corrected or removed, open an issue.
 
 ## Privacy
@@ -499,7 +472,7 @@ Anyone who joins should know their gamertag and actions pass through an AI servi
 
 ## The fine print
 
-- **Independent project.** An independent, open-source educational project, not associated with, endorsed by or supported by Anthropic, Microsoft or Mojang. Claude is a trademark of Anthropic; Minecraft is a trademark of Mojang and Microsoft. LEGO is a trademark of the LEGO Group, which does not sponsor, authorize or endorse this project; BrickLink is part of the LEGO Group.
+- **Independent project.** An independent, open-source educational project, not associated with, endorsed by or supported by Anthropic, Microsoft or Mojang. Claude is a trademark of Anthropic; Minecraft is a trademark of Mojang and Microsoft.
 - **Provided as is.** A proof of concept. No warranty, no support.
 - **Your responsibility.** You're responsible for how you use Claude Code, Minecraft and your computer, including what Claude Code may run, your accounts, your network and anything you deploy.
 - **No liability.** The author and this code aren't accountable for what happens when you use it. See the [license](../LICENSE).

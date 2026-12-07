@@ -117,3 +117,54 @@ def test_a_minecraft_grid_is_converted_to_a_brick_file_with_no_server(tmp_path, 
     brick = (tmp_path / "out" / "wall.brick").read_text()
     assert brick.startswith("# name: wall") and "part 3010 Light Bluish Gray" in brick
     assert lego.parse(brick)[2] == []  # the brick file it writes reads back
+
+
+def test_a_jumper_lets_a_part_sit_half_a_stud_over():
+    on_jumper = model("part plate 2x2 White 0 0 0\npart jumper 2x2 White 0 1 0\npart brick 2x2 Red 0.5 2 0.5")
+    overlaps, groups = lego.check(on_jumper)
+    assert overlaps == [] and len(groups) == 1           # held by the jumper's one centre stud
+    off_grid = model("part plate 2x2 White 0 0 0\npart brick 2x2 Red 0.5 1 0.5")
+    assert "hits its wall" in lego.check(off_grid)[0][0]  # plain studs half a stud off can't be sat on
+    off_one_way = model("part plate 2x4 White 0 0 0\npart brick 2x2 Red 0.5 1 0")
+    assert "hits its wall" in lego.check(off_one_way)[0][0]
+    tube = model("part plate 2x2 White 0 0 0\npart jumper 1x2 White 0 1 0\npart brick 1x2 Red 0.5 2 0")
+    assert lego.check(tube)[0] == [] and len(lego.check(tube)[1]) == 1  # 1 x 2 half over a jumper: the stud in a socket
+    beside = model("part plate 2x2 White 0 0 0\npart jumper 1x2 White 0 1 0\npart brick 1x1 Red 1.5 2 0")
+    assert len(lego.check(beside)[1]) == 2               # the 1 x 2 jumper's stud is at x 1, not under 1.5..2.5
+    text = lego.ldraw(on_jumper, "t")
+    assert "1 4 30 -40 30" in text                       # half a stud over: centred at 1.5 studs (30 LDU), top at plate 5
+
+
+def test_a_section_lifts_off_but_still_counts_as_resting():
+    loose = model("part brick 2x4 White 0 0 0\npart tile 2x4 White 0 3 0\npart brick 2x4 Tan 0 4 0")
+    assert len(lego.check(loose)[1]) == 2                # nothing holds a brick on a tile
+    lifted = model("part brick 2x4 White 0 0 0\npart tile 2x4 White 0 3 0\nsection top\npart brick 2x4 Tan 0 4 0")
+    assert len(lego.check(lifted)[1]) == 1 and lifted[-1].section == "top"
+
+
+def test_pictures_cut_a_slopes_face_away():
+    side = lego.pictures(model("part slope 45 2x2 Red 0 0 0 front"))["side"]
+    red = (180, 0, 0)
+    rows = [[px == red for px in row[::5]] for row in side[::4]]  # one entry per half stud and plate, top row first
+    assert rows[0] == [False, False, True, True]          # the top plate only over the back half
+    assert rows[-1] == [True, True, True, True]           # the bottom plate all the way
+    assert lego.find_part("slope 30 1x2").number == "85984"
+
+
+def test_extra_parts_go_on_the_lists_without_being_placed():
+    extras = []
+    name, parts, problems = lego.parse("part brick 2x4 Blue 0 0 0\nextra 55981 Black 4  # wheel 18 x 14\n"
+                                       "extra 970c00 White 1\nextra wheel Black four", extras)
+    assert len(parts) == 1 and len(problems) == 1 and "extra needs" in problems[0]
+    assert extras == [("55981", "wheel 18 x 14", "Black", 4), ("970c00", "extra part", "White", 1)]
+    rows = lego.parts_list(parts, extras)
+    assert ("55981", "wheel 18 x 14", "Black", 4) in rows
+    assert "<ITEMID>55981</ITEMID><COLOR>11</COLOR><MINQTY>4</MINQTY>" in lego.bricklink_xml(rows)
+
+
+def test_a_comma_in_a_description_keeps_the_parts_list_in_its_columns(tmp_path):
+    import csv
+    parts = model("part brick 2x4 Blue 0 0 0")
+    lego.write(parts, "car", tmp_path, extras=[("18976", "wheel, 18 x 12", "Black", 4)])
+    rows = list(csv.reader((tmp_path / "car.parts.csv").open()))
+    assert ["18976", "wheel, 18 x 12", "Black", "0", "11", "4"] in rows and all(len(r) == 6 for r in rows)

@@ -14,27 +14,25 @@ passes between them, and how to add one.
 | Look designers | 2 | 4 (`film-design`) | `docs/designers/` | A look brief for a place, vehicle or scene, and a review |
 | Face and character artists | 2 | 1 (`makeup-artists`) | `docs/designers/` | A look brief for a face, figure or costume, and a review |
 | Painters | 2 | 3 (`painters`) | `docs/designers/` | A look brief for a mural, facade, garden or scene, and a review |
-| LEGO builders | | 7 (`brick-builders`) | `docs/lego/` | A LEGO model in real parts: a brick file, checked by `bridge lego` into an LDraw model and a parts list |
 | Formula 1 | | 5 (`formula-1`) | `docs/designers/` | A look brief for the Rwanda circuit, a team's look and sponsors, or a display of sponsored organizations |
 | `anatomy` | 1 | | `docs/designers/` | A check of a figure's proportions, pose, balance and joints, or a short pose spec |
 | `world-check` | 1 | | `WORLD_CONFIG.md` | A check of the build against this world's rules |
 
 Always-loaded agents are in `.claude/agents/` with their skills in
 `.claude/skills/` (88 skills). Each plugin is a folder,
-`plugins/<plugin>/`, with its own `agents/` and `skills/` (103 skills
-across the six) and a manifest in `.claude-plugin/plugin.json`;
+`plugins/<plugin>/`, with its own `agents/` and `skills/` (82 skills
+across the five) and a manifest in `.claude-plugin/plugin.json`;
 `.claude-plugin/marketplace.json` at the repo root lists them. A plugin's
 agents load only for someone who has installed it, and are named
 `<plugin>:<agent>`. Put a new agent in a plugin unless it belongs in
 everyone's default set. Each agent has two to six of
-its own, named `<agent>-<topic>`, and four skills are shared:
+its own, named `<agent>-<topic>`, and three skills are shared:
 
 | Shared skill | Used by | Holds |
 | --- | --- | --- |
 | `mc-generator` | every builder | How to write a build as a cube of blocks (a grid file) for `bridge put`, and the checks to run on it |
 | `architect-brief` | every architect | The form of a design brief and of a review |
 | `art-direction-brief` | every look designer, character artist and painter | The form of a look brief and of a review |
-| `brick-model` | every LEGO builder (in `brick-builders`) | How a LEGO model is written in real parts as a brick file, the parts and colours `bridge lego` knows, what holds a model together, and how to check it |
 
 ## Words
 

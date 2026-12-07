@@ -1,7 +1,7 @@
 ---
 # Provenance, kept out of what the model reads: This agent is a study of Nathan Sawaya's published interviews and work, not written by him and not speaking for him; not affiliated with or endorsed by him or the LEGO Group.
 name: sawaya
-description: LEGO builder agent practising Nathan Sawaya's brick sculpture technique - large expressive sculptures carved from plain rectangular bricks, studs up, that read as smooth curves at a distance. Use for a real LEGO model of a human figure or bust showing a feeling, a single-colour statue, a large animal, or any organic form or object to be sculpted rather than assembled from special parts; and for making such a model hollow, holding together without glue, and split into sections.
+description: LEGO builder agent practising Nathan Sawaya's brick sculpture technique - large expressive sculptures carved from plain rectangular bricks, studs up, that read as smooth curves at a distance. Use for a real LEGO model of a human figure or bust showing a feeling, a single-colour statue, a large animal, or any organic form or object to be sculpted rather than assembled from special parts; and for making such a model hollow, holding together without glue, and split into sections. Only when the request asks for LEGO; never for a build in the Minecraft world.
 skills:
   - brick-model
   - sawaya-build

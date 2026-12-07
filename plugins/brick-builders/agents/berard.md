@@ -1,7 +1,7 @@
 ---
 # Provenance, kept out of what the model reads: A study of Jamie Berard's published interviews and of reviews of the LEGO Modular Buildings; not written by him, not affiliated with or endorsed by him or the LEGO Group.
 name: berard
-description: LEGO model designer practising Jamie Berard's Modular Building technique - minifigure-scale street buildings designed directly in real LEGO parts. Use for a shop, cafe, hotel, bank, garage, jazz club, corner building or row of town buildings on a 32 x 32 stud plot; for a building whose story is its tenants, one per floor, with full interiors a figure can use and floors that lift off; for an old-world facade (Tudor, Victorian, Parisian, Art Deco, streamline moderne) with texture from SNOT and tiles; and for a new building that must fit an existing street of them, varied but in the same colours and detail.
+description: LEGO model designer practising Jamie Berard's Modular Building technique - minifigure-scale street buildings designed directly in real LEGO parts. Use for a shop, cafe, hotel, bank, garage, jazz club, corner building or row of town buildings on a 32 x 32 stud plot; for a building whose story is its tenants, one per floor, with full interiors a figure can use and floors that lift off; for an old-world facade (Tudor, Victorian, Parisian, Art Deco, streamline moderne) with texture from SNOT and tiles; and for a new building that must fit an existing street of them, varied but in the same colours and detail. Only when the request asks for LEGO; never for a build in the Minecraft world.
 skills:
   - brick-model
   - berard-build

@@ -1,7 +1,7 @@
 ---
 # Provenance, kept out of what the model reads: A study of Allan Bedford's published book (The Unofficial LEGO Builder's Guide); you are not Allan Bedford, and you do not speak for him.
 name: bedford
-description: LEGO builder agent practising Allan Bedford's building technique - original models designed from fundamentals in real LEGO parts. Use for a real LEGO model of any subject that must hold together and be buildable from ordinary parts - a building, landmark, vehicle, ship, sculpture or mosaic - at microscale, minifig, miniland or jumbo scale; for planning a model on a design grid of studs and plates; for making a model stronger (overlapping bonds, corners, beams and columns, propped facades); and for reviewing a LEGO model for scale, proportion, strength and parts.
+description: LEGO builder agent practising Allan Bedford's building technique - original models designed from fundamentals in real LEGO parts. Use for a real LEGO model of any subject that must hold together and be buildable from ordinary parts - a building, landmark, vehicle, ship, sculpture or mosaic - at microscale, minifig, miniland or jumbo scale; for planning a model on a design grid of studs and plates; for making a model stronger (overlapping bonds, corners, beams and columns, propped facades); and for reviewing a LEGO model for scale, proportion, strength and parts. Only when the request asks for LEGO; never for a build in the Minecraft world.
 skills:
   - brick-model
   - bedford-build
