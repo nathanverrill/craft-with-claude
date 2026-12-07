@@ -9,7 +9,7 @@ one can be checked against the other. Both stay on this computer and are gitigno
 | --- | --- | --- |
 | Where | `app/logs/` | `app/server/logs/` (`latest.log`; Paper's default is to compress each finished log beside it as `YYYY-MM-DD-N.log.gz`), copied with addresses removed to `app/logs/minecraft/`, and `docker compose --project-directory app logs mc` |
 | Format | JSON lines (`events.jsonl`, `blocks.jsonl`, `turns.jsonl`, `worlds.jsonl`) | Paper's text log, `[HH:MM:SS INFO]` |
-| Times | UTC, ISO 8601 with milliseconds (`2026-12-07T04:51:03.415Z`) | UTC (`TZ: UTC` in `docker-compose.yml`); the date is in the archive's name |
+| Times | UTC, ISO 8601 with milliseconds (`YYYY-MM-DDTHH:MM:SS.mmmZ`) | UTC (`TZ: UTC` in `docker-compose.yml`); the date is in the archive's name |
 | Archives | kept as they are; nothing rotates or deletes them | Paper compresses each finished log into `logs/`; the container's own copy keeps the last 10 files of 20 MB, which mcpq's debug lines fill in a few busy hours; `app/logs/minecraft/` keeps every log |
 
 ## The copy in `app/logs/minecraft/`
@@ -77,7 +77,7 @@ Commands sent outside a request have no id. The id is on the bars only, not in c
 
 ## What cannot be recorded independently
 
-- Which request placed a block over the live connection: the server log has the block and position (mcpq debug) but no request id; the bridge's `blocks.jsonl` has both. From 06:58 UTC on 7 December the two agreed block for block.
+- Which request placed a block over the live connection: the server log has the block and position (mcpq debug) but no request id; the bridge's `blocks.jsonl` has both. Once both were recording every block, the two agreed block for block.
 - The text of RCON commands: only the bridge's `blocks.jsonl` and `events.jsonl` have it.
 - Anything a player does is in the server log, but not in the bridge's.
 

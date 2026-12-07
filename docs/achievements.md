@@ -2,15 +2,83 @@
 
 Craft with Claude · © 2026 Nathan Verrill · github.com/nathanverrill/craft-with-claude · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
-A snapshot from 4 December 2026, not kept current: the bridge has changed since (see `docs/changes/`). Every figure here comes from the project's own logs in `app/logs/` (gitignored, kept on this computer):
+Every figure here comes from the project's own logs in `app/logs/` (gitignored, kept on this computer). Each section says when its figures were counted.
 
-| Log | What it holds |
-|---|---|
-| `events.jsonl` (1,473 events) | every prompt heard, command, block batch, undo and fast phrase |
-| `turns.jsonl` (512 turns) | each Claude Code turn, with its time, tokens and model |
-| `worlds.jsonl` (40 snapshots) | the worlds' sizes and blocks placed |
+| Log | What it holds | Lines on 7 December |
+|---|---|---|
+| `events.jsonl` | every prompt heard, status step, block batch, compare, undo and fast phrase | 19,470 |
+| `blocks.jsonl` | every block command the bridge sent, with its request id (since 6 December) | 270,256 |
+| `turns.jsonl` | each Claude Code turn, with its time, tokens and model | 1,265 |
+| `worlds.jsonl` | the worlds' sizes and blocks placed | 119 |
+| `minecraft/` | the server's own log, copied with addresses removed (since 7 December) | 40 files |
 
 Time is given as working hours.
+
+## 6 and 7 December: builds that check themselves, and a simpler app
+
+Counted on 7 December 2026 over 8.8 working hours from the start of 6 December: 167 requests,
+262 builds, about 1.6 million cells placed, 35 commits. Claude was busy for 5.8 of those hours;
+the median request took 17 s, and the game showed the first feedback in a median of 0.4 s.
+
+- **Achieved:** a large designed build with four agents, placed and checked with no block set by hand.
+  - **Measured by:** "Buddha in a formula one car driving through a small town in the fall": 78,159
+    cells in 41 passes from `keralis`, `rage`, `pearl` and `scar`, the first blocks 92 s after the
+    request, done in 24.6 minutes including a change of livery to Williams mid-build. 0 placing
+    errors, 40 cell-by-cell checks over 146,479 cells, and 0 `fill` or `setblock` commands typed by
+    hand. In the world-v9 session earlier the same day, builders sent 861 commands by hand across
+    38 builds, 226 of them re-placing doors, plants and hanging blocks the bridge had broken.
+  - **By doing:**
+    - two-part and hanging blocks placed last by exact `setblock`, after what they rest on;
+    - `bridge compare`, which checks every cell of a grid against the world and writes a grid of
+      just what differs, to put again;
+    - each pass joining its build through the build list, so the saved `.nbt` holds the whole build.
+  - **Why it matters:** builders spend their time building, and "is it right?" has a yes or no answer.
+- **Achieved:** a cube can hold any number of kinds of block, and how block characters work is explained on one page.
+  - **Measured by:** 21,593 grid characters, up from about 90; `bridge cube` had refused 6 cubes in
+    the world-v9 session. A published explainer, "Blocks and grid characters", shows a grid turning
+    into blocks, the character ranges with their counts, and the nine steps from a character to a
+    block in the world and back.
+  - **By doing:** palette characters beyond ASCII (other alphabets, then CJK ideographs), written as
+    UTF-8; the explainer written from the bridge's code.
+  - **Why it matters:** detailed builds no longer have to be cut into smaller cubes, and anyone can
+    see how a builder's file becomes blocks.
+- **Achieved:** the server's own log is complete and safe to read.
+  - **Measured by:** 39 finished logs back to 4 December plus the current one (about 100 MB) copied,
+    with 0 address-like strings left in the copy. Docker's copy had kept only the last two hours.
+    Once both were recording every block, the server log and the bridge's `blocks.jsonl` agreed
+    block for block (10,241 each).
+  - **By doing:** `bridge logs`, run as each turn ends, copying the log out with every address
+    removed; a request id on every status bar and every bridge log line; mcpq's debug lines on.
+  - **Why it matters:** any build can be checked from two independent records.
+- **Achieved:** builds placing at the same time no longer queue behind each other.
+  - **Measured by:** in the world-v9 session up to 16 builds were placing within the same five
+    minutes, and the busiest minute held the shared lock for about 57 s of placing. The lock is now
+    held only while the request's state is read and saved.
+  - **By doing:** placing blocks outside the lock, then attaching to the request again to update it;
+    and showing a build a tenth at a time (`BRIDGE_GROW_STEPS`), where the growing animation had
+    been 72% of live placing time.
+  - **Why it matters:** several agents can build at once without waiting on each other.
+- **Achieved:** a simpler application.
+  - **Measured by:** the library (search over research and skills) set aside after 0 searches in 37
+    agent runs; `app/bridge/__main__.py` cut from 1,694 lines to 294, with no file in the bridge over
+    600; 14 of the limits the bridge set on building now settings in `app/.env`.
+  - **By doing:** keeping the library whole on its own branch to bring back later; moving the
+    command code into modules by job, unchanged; reading limits from `app/.env` when they are used.
+  - **Why it matters:** fewer moving parts to run, read and change.
+- **Achieved:** the record of every turn is whole again.
+  - **Measured by:** 1,263 turns caught up into `turns.jsonl`, after the end-of-turn hook had been
+    failing quietly on a transcript with an empty token count.
+  - **By doing:** treating an empty count as none, and copying the server log before the stats.
+  - **Why it matters:** reports and these figures rest on it.
+- **Achieved:** the beacon is seen where work begins.
+  - **Measured by:** the player's report that it was out of sight until they looked up; it now sits
+    on the surface at the build site, and a spot ahead of a flying player drops to the ground.
+  - **By doing:** `BRIDGE_BEACON_LIFT` 0 by default, and the ground height from the live connection.
+  - **Why it matters:** the first sign that a request was understood is where the player is looking.
+- **Achieved:** every change is tested on every push.
+  - **Measured by:** 291 tests, up from 256 on 4 December, none needing a server, with a GitHub workflow (`.github/workflows/tests.yml`) set to run them on each push.
+  - **By doing:** a test for each fix above, in plain-Python fakes of the server and the world.
+  - **Why it matters:** the bridge can change quickly without breaking the game.
 
 ## Talking from a phone, in any language
 
@@ -35,7 +103,7 @@ Why it matters: anyone can ask for a build in their own language, standing in th
 
 ## The project so far
 
-These figures are from the last full report, over 13.5 working hours. Claude was busy for 7.5 of them. Agents, skills, tests and lines of code are counted as of 4 December 2026.
+Counted on 4 December 2026, from the last full report then, over 13.5 working hours. Claude was busy for 7.5 of them.
 
 | | |
 |---|---|
