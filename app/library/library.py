@@ -33,6 +33,7 @@ import re
 import sqlite3
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -349,6 +350,19 @@ def _embed_missing(con, log) -> int:
         batch = todo[i:i + 16]
         try:
             vecs = embed([t for _, _, t in batch], "passage")
+        except urllib.error.HTTPError as e:
+            if e.code not in (400, 413, 422):  # not about what was sent: try again later
+                log(f"embeddings unavailable ({e}); {len(todo) - embedded} left for later")
+                break
+            # The endpoint refused something in this batch: send each text alone and
+            # leave out the ones it refuses, so one passage cannot hold up the rest.
+            done = []
+            for item in batch:
+                try:
+                    done.append((item, embed([item[2]], "passage")[0]))
+                except urllib.error.HTTPError as one:
+                    log(f"embedding refused for {item[0]} {item[1]} ({one.code}); left out")
+            batch, vecs = [item for item, _ in done], [v for _, v in done]
         except OSError as e:  # endpoint down: the next run fills the gap
             log(f"embeddings unavailable ({e}); {len(todo) - embedded} left for later")
             break

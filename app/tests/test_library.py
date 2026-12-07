@@ -169,3 +169,18 @@ def test_invocation_names_come_from_the_plugin_manifest(corpus):
     lib.index(root, db, log=lambda *_: None)
     names = {r[0] for r in rows(db, "SELECT invoke_as FROM skills")}
     assert "great-architects:hadid-ground" in names and "trixie-makeup" in names
+
+
+def test_a_passage_the_endpoint_refuses_does_not_hold_up_the_rest(corpus, monkeypatch):
+    import urllib.error
+    root, db = corpus
+
+    def picky(texts, role):
+        if any("Cherokee" in t for t in texts):
+            raise urllib.error.HTTPError("x", 422, "Unprocessable Entity", {}, None)
+        return fake_embed(texts, role)
+    monkeypatch.setattr(lib, "embed", picky)
+    stats = lib.index(root, db, log=lambda *_: None)
+    assert stats["embedded"] > 0
+    left = rows(db, "SELECT COUNT(*) FROM passages WHERE id NOT IN (SELECT passage FROM vectors)")[0][0]
+    assert left == 1  # only the refused passage
