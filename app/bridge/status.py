@@ -17,6 +17,7 @@ import fcntl
 import json
 import os
 import re
+import secrets
 import time
 from pathlib import Path
 
@@ -215,6 +216,7 @@ class Status:
 
     def __init__(self, rcon, request: str, origin, own: bool = True):
         self.rcon, self.request = rcon, clean(request)
+        self.id = secrets.token_hex(2)  # on the bar, in the server log and in the bridge's logs
         self.origin, self.own = tuple(origin), own  # origin: centre of the iron base
         self.agents: dict[str, str] = {}
         self.owners: dict[str, str] = {}  # agent -> the request it is working on
@@ -289,14 +291,14 @@ class Status:
         # commands to its own log: feedback goes to chat, log_admin_commands to the log.
         self.rcon.command("gamerule send_command_feedback false")
         self.rcon.command("gamerule log_admin_commands true")
-        self._add_bar(BAR, PREFIX + self.request, "yellow", "progress")
+        self._add_bar(BAR, self.title(), "yellow", "progress")
         self._set_value(BAR, 0)
         if place_marker:  # else wait until the build's site is known
             self._place_marker()
 
     def title(self) -> str:
-        """The main bar's text: the request. No counts of blocks or commands."""
-        return PREFIX + self.request
+        """The main bar's text: the request and its id. No counts of blocks or commands."""
+        return f"{PREFIX}{self.request} #{self.id}"
 
     def rename(self, request: str) -> None:
         """Say the request in other words (the heard prompt, then the plan)."""
@@ -372,12 +374,13 @@ class Status:
         cadence.hold(cadence.arrival())  # the outcome lands on the request's beat
         self._beam("red_stained_glass" if failed else "green_stained_glass")
         outcome = "failed" if failed else "done"
-        text = f"{PREFIX}{self.request} - {outcome}"
+        text = f"{PREFIX}{self.request} - {outcome}"  # chat; the bar adds the id
         # The outcome gets a bar of its own, so a request that starts while it
         # is still showing can have the main bar to itself.
         self.done_bar = f"craft:done_{os.getpid()}"
         self.rcon.command(f"bossbar remove {BAR}")
-        self._add_bar(self.done_bar, text, "red" if failed else "green", "progress")
+        self._add_bar(self.done_bar, f"{PREFIX}{self.request} #{self.id} - {outcome}",
+                      "red" if failed else "green", "progress")
         self._set_value(self.done_bar, 0 if failed else 100)
         line = f"{text}: {note}" if failed and note else PREFIX + note if note else text
         if failed:
@@ -433,7 +436,7 @@ class Status:
     def save(self, path: Path = STATE) -> None:
         path.parent.mkdir(exist_ok=True)
         path.write_text(json.dumps({
-            "request": self.request, "origin": self.origin, "located": self.located,
+            "id": self.id, "request": self.request, "origin": self.origin, "located": self.located,
             "site": self.site, "entry": self.entry,
             "placed": [[*cell, block] for cell, block in self.placed.items()],
             "agents": self.agents, "etas": self.etas, "owners": self.owners,
@@ -455,6 +458,7 @@ class Status:
             cls.forget(path)
             return None
         status = cls(rcon, data["request"], data["origin"], own=False)
+        status.id = data.get("id", status.id)
         status.agents, status.failed = data["agents"], data["failed"]
         status.etas = data.get("etas", {})
         status.owners = data.get("owners", {})

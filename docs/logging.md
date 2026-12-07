@@ -58,6 +58,14 @@ investigated and **not installed**:
 - To test it for real, it would need the 26.3 build and a server restart (which disconnects the
   player).
 
+## Matching the two logs
+
+Every request has a four-character id (`#a1b2`), made when its status bar starts. It is in the
+bar's name, so the server log shows it when the bar is created and removed ("Created custom bossbar
+[Claude: Build a tower #a1b2]"), and it is the `req` field on every line of the bridge's
+`events.jsonl` and `blocks.jsonl` while the request is open. Join on it, then on the time.
+Commands sent outside a request have no id. The id is on the bars only, not in chat.
+
 ## What cannot be recorded independently
 
 - Blocks placed over the live connection and their undo: only the bridge's `blocks.jsonl` has them.

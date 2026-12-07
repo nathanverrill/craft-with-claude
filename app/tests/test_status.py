@@ -45,9 +45,9 @@ def test_bar_shows_what_was_asked_and_no_counts():
         for n in range(1, 201):
             status.progress(n)
     shown = names(rcon.sent)
-    assert shown[0] == "Claude: Put a giant red thing on the house"
-    assert shown[-1] == "Claude: Put a giant red thing on the house - done"
-    assert not any(ch.isdigit() for text in shown for ch in text)  # no "12/50" noise
+    assert shown[0] == f"Claude: Put a giant red thing on the house #{status.id}"
+    assert shown[-1] == f"Claude: Put a giant red thing on the house #{status.id} - done"
+    assert not any(ch.isdigit() for text in shown for ch in text.replace(f"#{status.id}", ""))  # no "12/50" noise
 
 
 def test_marker_goes_up_and_comes_down():
@@ -125,7 +125,7 @@ def test_agent_names_are_checked():
 def test_quotes_in_the_request_cannot_break_the_command():
     rcon = FakeRcon()
     status_for(rcon, 'say "hi" {\\} now').start()
-    assert names(rcon.sent)[0] == 'Claude: say "hi" {\\} now'
+    assert names(rcon.sent)[0].startswith('Claude: say "hi" {\\} now #')
 
 
 def test_attach_resumes_a_saved_request_and_ignores_a_stale_one(tmp_path):
@@ -179,7 +179,7 @@ def test_a_heard_prompt_can_be_renamed_and_dismissed_without_a_word():
     status.start()
     status.agent("claude", "thinking")
     status.rename("Floating statue")
-    assert names(rcon.sent)[-1] == "Claude: Floating statue"
+    assert names(rcon.sent)[-1] == f"Claude: Floating statue #{status.id}"
     status.dismiss()
     assert f"bossbar remove {BAR}" in rcon.sent and "bossbar remove craft:agent_claude" in rcon.sent
     assert "fill 10 65 10 10 65 10 air replace beacon" in rcon.sent
@@ -218,7 +218,7 @@ def test_the_main_bar_names_the_request_with_no_numbers():
         def command(self, cmd):
             return ""
     s = Status(Quiet(), "Lily pond", (0, 64, 0))
-    assert s.title() == PREFIX + "Lily pond"
+    assert s.title() == f"{PREFIX}Lily pond #{s.id}"
 
 
 def test_phoebeing_is_one_of_the_words():
@@ -287,3 +287,19 @@ def test_the_status_bar_keeps_the_servers_own_logging_on():
     assert "gamerule send_command_feedback false" in rcon.sent  # no command lines in chat
     assert "gamerule log_admin_commands true" in rcon.sent  # but the server log keeps them
     assert "gamerule log_admin_commands false" not in rcon.sent
+
+
+def test_the_request_id_is_kept_across_commands_and_reaches_the_logs(tmp_path, monkeypatch):
+    from bridge import stats, status as status_module
+    monkeypatch.setattr(status_module, "STATE", tmp_path / "status.json")
+    monkeypatch.setattr(stats, "LOGS", tmp_path)
+    monkeypatch.setattr(stats, "EVENTS", tmp_path / "events.jsonl")
+    monkeypatch.setattr(stats, "BLOCKS", tmp_path / "blocks.jsonl")
+    first = status_for(FakeRcon())
+    first.save(tmp_path / "status.json")
+    again = Status.attach(FakeRcon(), tmp_path / "status.json")  # the next command of the request
+    assert again.id == first.id
+    stats.log_event("cmd", command="x")
+    stats.log_blocks(["setblock 1 2 3 stone"], "x", "rcon")
+    for name in ("events.jsonl", "blocks.jsonl"):
+        assert json.loads((tmp_path / name).read_text().splitlines()[-1])["req"] == first.id

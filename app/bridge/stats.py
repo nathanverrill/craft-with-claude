@@ -42,6 +42,16 @@ def now_iso() -> str:
     return datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
+def current_request() -> str | None:
+    """The id of the request now open (`bridge status start` ... `done`), for tying a log
+    line to the bar named after it in the server's log."""
+    try:
+        from .status import STATE
+        return json.loads(STATE.read_text()).get("id")
+    except (OSError, ValueError):
+        return None
+
+
 def log_blocks(cmds: list[str], label: str | None, transport: str,
                errors: dict[int, str] | None = None) -> None:
     """Append one line per block command sent to the world: the command (so where and
@@ -55,11 +65,11 @@ def log_blocks(cmds: list[str], label: str | None, transport: str,
             world = worlds.level()
         except SystemExit:
             world = None
-        ts, errors = now_iso(), errors or {}
+        ts, errors, req = now_iso(), errors or {}, current_request()
         LOGS.mkdir(exist_ok=True)
         with BLOCKS.open("a") as fh:
             for i, cmd in enumerate(cmds):
-                line = {"ts": ts, "world": world, "label": label, "transport": transport, "command": cmd}
+                line = {"ts": ts, "world": world, "req": req, "label": label, "transport": transport, "command": cmd}
                 if i in errors:
                     line["error"] = errors[i][:300]
                 fh.write(json.dumps(line) + "\n")
@@ -77,7 +87,7 @@ def log_event(kind: str, **data) -> None:
             world = None
         LOGS.mkdir(exist_ok=True)
         with EVENTS.open("a") as fh:
-            fh.write(json.dumps({"ts": now_iso(), "kind": kind, "world": world, **data},
+            fh.write(json.dumps({"ts": now_iso(), "kind": kind, "world": world, "req": current_request(), **data},
                                 default=str) + "\n")
     except OSError:
         pass
