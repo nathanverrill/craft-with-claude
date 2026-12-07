@@ -231,12 +231,18 @@ NOT_IN_THIS_WORLD = {
 }
 
 
+RENAMED = {"chain": "iron_chain"}  # old names the game no longer knows
+
+
 def world_block(block: str) -> str:
-    """The block as this world allows it: leaves made persistent so they never
-    decay; ValueError for a block the world does not allow."""
+    """The block as this world allows it: old names updated, leaves made
+    persistent so they never decay; ValueError for a block the world does not allow."""
     name, _, states = block.removeprefix("minecraft:").partition("[")
     if name in NOT_IN_THIS_WORLD:
         raise ValueError(f"{name}: {NOT_IN_THIS_WORLD[name]} (WORLD_CONFIG.md)")
+    if name in RENAMED:
+        name = RENAMED[name]
+        block = name + (f"[{states}" if states else "")
     if not name.endswith("_leaves"):
         return block
     kept = [s for s in states.rstrip("]").split(",") if s and not s.startswith("persistent=")]

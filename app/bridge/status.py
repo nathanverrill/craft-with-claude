@@ -138,7 +138,9 @@ def run_ticker(rcon, state: Path = STATE, limit: float = 3600) -> None:
         time.sleep(TICK)
 
 
-AGENT = re.compile(r"[a-z0-9_]{1,20}")
+def agent_id(name: str) -> str:
+    """An agent's name as its bar can hold it: "synn0-deep" or "Synn0 Deep" is synn0_deep."""
+    return re.sub(r"[^a-z0-9_]+", "_", name.lower()).strip("_")[:32] or "agent"
 AGENT_COLORS = ["blue", "purple", "pink", "white", "green"]
 
 
@@ -189,13 +191,15 @@ def site_of(cmds: list[str]):
     return tuple(map(min, *points)), tuple(map(max, *points))
 
 
-def marker_over(site) -> tuple[int, int, int]:
+def marker_over(site, top: int | None = None) -> tuple[int, int, int]:
     """Where the beacon base is centred: over the middle of the build, LIFT
-    blocks above the build's bottom (the ground it stands on), close enough to
-    read as part of the site. It only takes empty cells, so a taller build
-    keeps its own blocks."""
-    (x1, y1, z1), (x2, _, z2) = site
-    return (x1 + x2) // 2, min(y1 + LIFT, MAX_Y - 2), (z1 + z2) // 2
+    blocks above `top`, the highest block in that column (the ground, or the
+    build where it stands taller), so it is never inside a tall build or down
+    in a cave. Without `top`, LIFT above the build's bottom or 3 over its top,
+    whichever is higher."""
+    (x1, y1, z1), (x2, y2, z2) = site
+    y = top + LIFT if top is not None else max(y1 + LIFT, y2 + 3)
+    return (x1 + x2) // 2, min(y, MAX_Y - 2), (z1 + z2) // 2
 
 
 def union(a, b):
@@ -264,16 +268,27 @@ class Status:
         self.origin, self.located = tuple(origin), True
         self._place_marker()
 
-    def cover(self, site, key: str | None = None) -> None:
+    def cover(self, site, key: str | None = None, ground=None) -> None:
         """Keep the beacon over the build now growing: as its later steps build
-        wider, it moves to stay centred above them. `key` names the build, so
-        builds running at once each keep their own box."""
+        wider or taller, it moves to stay centred above them. `key` names the
+        build, so builds running at once each keep their own box. `ground`
+        (x, z) -> y gives the highest block in a column; the beacon is taken
+        down first so it does not count itself."""
         self.site = union(self.site, site)
         key = key or self.request
-        self.sites[key] = union(self.sites.get(key), site)
-        over = marker_over(self.sites[key])
-        if over != self.origin or not self.placed:
-            self.move(over)
+        box = self.sites[key] = union(self.sites.get(key), site)
+        if ground is None:
+            over = marker_over(box)
+            if over != self.origin or not self.placed:
+                self.move(over)
+            return
+        self._remove_marker()
+        (x1, _, z1), (x2, _, z2) = box
+        try:
+            top = ground((x1 + x2) // 2, (z1 + z2) // 2)
+        except Exception:  # noqa: BLE001  (no answer: fall back to the box)
+            top = None
+        self.move(marker_over(box, top))
 
     def _beam(self, glass: str) -> None:
         x, y, z = self.origin
@@ -328,8 +343,7 @@ class Status:
     def agent(self, name: str, doing: str, minutes: float | None = None) -> None:
         """Give an agent its own bar, or change what it says. With `minutes`
         (a guess at how long this step takes) the bar counts down."""
-        if not AGENT.fullmatch(name):
-            raise ValueError("agent names are lowercase letters, digits and _")
+        name = agent_id(name)
         bar = f"craft:agent_{name}"
         text = f"{name}: {doing}"
         if name in self.agents:
@@ -349,6 +363,7 @@ class Status:
             self.etas.pop(name, None)
 
     def agent_done(self, name: str) -> None:
+        name = agent_id(name)
         self.rcon.command(f"bossbar remove craft:agent_{name}")
         self.agents.pop(name, None)
         self.etas.pop(name, None)

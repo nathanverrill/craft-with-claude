@@ -169,7 +169,7 @@ Everything shows up in the game, using only vanilla blocks and boss bars, so Jav
 
 Answers land on whole seconds after you speak: a quick phrase ready in 0.3 s shows at 1 s, one ready in 4.6 s at 5 s, which feels steadier than a jumpy instant. Past 10 s nothing is held. `BRIDGE_CADENCE=0` turns this off (`app/bridge/cadence.py`).
 
-Chat stays quiet. The beacon floats about 10 blocks above the ground at the build site and only uses empty air, so it never damages anything. If you're standing where a build goes, you're lifted on top of it. When a request ends, a chime plays and one line in chat gives the answer (red if it failed).
+Chat stays quiet. The beacon floats about 10 blocks above the highest block at the middle of the build site (the ground, or the build where it is taller, and the land over a cave) and only uses empty air, so it never damages anything. If you're standing where a build goes, you're lifted on top of it. When a request ends, a chime plays and one line in chat gives the answer (red if it failed).
 
 **Things you can say**
 
@@ -183,7 +183,7 @@ Chat stays quiet. The beacon floats about 10 blocks above the ground at the buil
 
 Some phrases happen instantly, with no thinking: "a bunch of sheep here", "set them on fire", "make them giant", "make one rainbow", "lightning", "turn the spiders into pigs", "make it night", "make it rain", "go faster", "make me tiny", "undo". The list is in `app/bridge/fast.py`.
 
-Claude remembers the last 30 builds (ask "what have you built?"). Undo restores blocks but not chest contents, and not builds over 400,000 blocks; back up first with `app/scripts/backup.sh`.
+Claude remembers the last 200 builds (ask "what have you built?"). Undo restores blocks but not chest contents, and not builds over 400,000 blocks; back up first with `app/scripts/backup.sh`.
 
 To slow any build down for recording, ask, or add `--pace SECONDS`.
 

@@ -74,8 +74,20 @@ def test_beacon_never_replaces_a_block_that_is_there():
 
 
 def test_beacon_floats_over_the_middle_of_the_build():
-    assert marker_over(((100, 70, 50), (120, 90, 60))) == (110, 80, 55)  # 10 above the ground there
+    assert marker_over(((100, 70, 50), (120, 75, 60))) == (110, 80, 55)  # 10 above the ground there
+    assert marker_over(((100, 70, 50), (120, 90, 60))) == (110, 93, 55)  # over a tall build, not in it
+    assert marker_over(((100, 20, 50), (120, 40, 60)), top=72) == (110, 82, 55)  # a cave: over the land
     assert marker_over(((0, 315, 0), (4, 319, 4))) == (2, 317, 2)  # stays inside the world
+
+
+def test_beacon_is_measured_from_the_highest_block_without_itself():
+    rcon = FakeRcon()
+    status = status_for(rcon)
+    status.cover(((0, 20, 0), (10, 40, 10)), ground=lambda x, z: 68)
+    assert status.origin == (5, 78, 5)
+    seen = []
+    status.cover(((0, 20, 0), (10, 40, 10)), ground=lambda x, z: seen.append(dict(status.placed)) or 68)
+    assert seen == [{}] and status.origin == (5, 78, 5)  # taken down before measuring, so it never climbs
 
 
 def test_beacon_follows_the_build_as_it_grows():
@@ -83,10 +95,10 @@ def test_beacon_follows_the_build_as_it_grows():
     status = status_for(rcon)
     status.cover(((0, 64, 0), (10, 70, 10)))
     assert status.origin == (5, 74, 5) and "setblock 5 75 5 beacon" in rcon.sent
-    status.cover(((0, 64, 0), (10, 80, 30)))  # a later pass builds further
-    assert status.origin == (5, 74, 15)
+    status.cover(((0, 64, 0), (10, 80, 30)))  # a later pass builds further and taller
+    assert status.origin == (5, 83, 15)
     assert "fill 5 75 5 5 75 5 air replace beacon" in rcon.sent
-    assert "setblock 5 75 15 beacon" in rcon.sent
+    assert "setblock 5 84 15 beacon" in rcon.sent
 
 
 def test_site_of_reads_every_fill_and_setblock():
@@ -117,9 +129,15 @@ def test_each_agent_gets_a_bar_that_says_what_it_does():
     assert "bossbar remove craft:agent_grian" in rcon.sent
 
 
-def test_agent_names_are_checked():
-    with pytest.raises(ValueError):
-        status_for(FakeRcon()).agent("x; stop", "bad")
+def test_any_agent_name_gets_a_bar_it_can_hold():
+    rcon = FakeRcon()
+    status = status_for(rcon)
+    status.agent("synn0-deep", "carving")
+    status.agent("x; stop", "bad")
+    assert "bossbar add craft:agent_synn0_deep {\"text\": \"synn0_deep: carving\"}" in rcon.sent
+    assert any(c.startswith("bossbar add craft:agent_x_stop ") for c in rcon.sent)
+    status.agent_done("synn0-deep")
+    assert "bossbar remove craft:agent_synn0_deep" in rcon.sent
 
 
 def test_quotes_in_the_request_cannot_break_the_command():
@@ -312,5 +330,5 @@ def test_builds_under_way_at_once_keep_their_own_boxes():
     status.cover(((200, 64, 200), (210, 70, 210)), "a spaceship")  # another build, far away
     assert status.origin == (205, 74, 205)  # the beacon goes to the build now growing
     status.cover(((0, 64, 0), (12, 72, 12)), "a cherry tree")
-    assert status.origin == (6, 74, 6)  # not halfway between the two
+    assert status.origin == (6, 75, 6)  # not halfway between the two
     assert set(status.sites) == {"a cherry tree", "a spaceship"}

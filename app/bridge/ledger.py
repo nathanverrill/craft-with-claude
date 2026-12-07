@@ -19,7 +19,8 @@ from pathlib import Path
 from . import worlds
 
 SNAPSHOT_LIMIT = 400_000  # cells; above this a build has no undo
-KEEP = 30  # entries; older ones and their snapshots are dropped
+KEEP = 200  # entries; older ones and their snapshots are dropped
+JOIN = 1800  # seconds: a step asked for in the same words this soon after the last is the same build
 
 
 def default_index() -> Path:
@@ -113,6 +114,27 @@ def find(name: str | None = None, index: Path | None = None) -> dict | None:
     return None
 
 
+def recent(say: str | None, index: Path | None = None, now: float | None = None) -> dict | None:
+    """The build last stepped within JOIN seconds that was asked for in these
+    words, so the next step of it joins it (whoever runs it, whatever else is open)."""
+    if not say:
+        return None
+    now = now or time.time()
+    for entry in reversed(entries(index)):
+        if (entry.get("say") or entry["name"]) == say and now - entry.get("updated", entry["time"]) < JOIN:
+            return entry
+    return None
+
+
+def update(entry_id: int, index: Path | None = None, **fields) -> None:
+    index = index or default_index()
+    items = entries(index)
+    for entry in items:
+        if entry["id"] == entry_id:
+            entry.update(fields)
+    _write(items, index)
+
+
 def record(site, cells, *, name: str, say: str | None = None, origin=None, facing=None,
            spec: str | None = None, into: int | None = None, index: Path | None = None,
            undo_dir: Path | None = None) -> dict:
@@ -131,6 +153,7 @@ def record(site, cells, *, name: str, say: str | None = None, origin=None, facin
     else:
         entry["lo"] = list(map(min, entry["lo"], site[0]))
         entry["hi"] = list(map(max, entry["hi"], site[1]))
+    entry["updated"] = int(time.time())
     if cells is None:
         entry["undo"] = None  # one step without a snapshot: the build can't be undone
     elif entry["undo"] is not None:

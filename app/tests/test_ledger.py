@@ -66,3 +66,14 @@ def test_look_target_is_the_block_under_the_crosshair():
     assert hit[1] == 63 and before[1] == 64
     assert hit[0] == 0 and 1 <= hit[2] <= 3 and math.dist(hit, before) == 1
     assert look_target(Ground(), (0.5, 64.0, 0.5), 0.0, -30.0) is None  # at the sky
+
+
+def test_a_step_asked_in_the_same_words_joins_its_build_until_it_goes_quiet(tmp_path, monkeypatch):
+    index, undo = tmp_path / "index.json", tmp_path / "undo"
+    first = ledger.record(((0, 64, 0), (1, 64, 1)), {}, name="a typewriter", say="a typewriter",
+                          index=index, undo_dir=undo)
+    ledger.record(((50, 64, 0), (51, 64, 1)), {}, name="a narwhal", say="a narwhal", index=index, undo_dir=undo)
+    assert ledger.recent("a typewriter", index=index)["id"] == first["id"]  # another build ran in between
+    assert ledger.recent("a castle", index=index) is None and ledger.recent(None, index=index) is None
+    later = first["time"] + ledger.JOIN + 5
+    assert ledger.recent("a typewriter", index=index, now=later) is None  # a new one, much later

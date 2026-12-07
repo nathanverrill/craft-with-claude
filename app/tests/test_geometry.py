@@ -73,3 +73,9 @@ def test_by_layer_splits_fills_bottom_up_and_keeps_the_rest():
         "fill 0 64 0 3 64 4 stone replace air", "fill 0 65 0 3 65 4 stone replace air",
         "fill 0 66 0 3 66 4 stone replace air", "setblock 1 70 1 glass",
         "fill 0 64 0 3 66 4 stone hollow"]
+
+
+def test_old_block_names_are_updated():
+    from bridge.geometry import world_block
+    assert world_block("chain[axis=y]") == "iron_chain[axis=y]" and world_block("chain") == "iron_chain"
+    assert world_block("chainmail") == "chainmail"

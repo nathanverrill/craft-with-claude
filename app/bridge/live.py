@@ -30,6 +30,37 @@ ATTACHED = ("lily_pad", "sugar_cane", "bamboo", "short_grass", "tall_grass", "fe
             "wall", "pane", "bars", "chain", "dripleaf", "berry", "mushroom", "hanging", "roots")
 
 
+# Blocks the live connection breaks: one half of a door, bed or tall plant
+# goes in as the block's default (the other half), which knocks out the half
+# already there, and hanging pieces go in standing and fall. They go by RCON
+# setblock instead, which sets the exact state, after everything they rest on.
+TALL_PLANTS = ("tall_grass", "large_fern", "sunflower", "lilac", "rose_bush", "peony",
+               "pitcher_plant", "tall_seagrass", "small_dripleaf")
+
+
+def fragile(block: str) -> bool:
+    name, _, states = block.removeprefix("minecraft:").partition("[")
+    return ("half=lower" in states or "half=upper" in states or "part=" in states
+            or "hanging=true" in states or name in TALL_PLANTS
+            or name in ("pointed_dripstone", "big_dripleaf_stem", "cave_vines", "cave_vines_plant",
+                        "weeping_vines", "weeping_vines_plant", "twisting_vines", "twisting_vines_plant"))
+
+
+def hangs(block: str) -> bool:
+    """Grows down from what holds it, so it goes in from the top down."""
+    name, _, states = block.removeprefix("minecraft:").partition("[")
+    return ("vertical_direction=down" in states or name.startswith(("cave_vines", "weeping_vines"))
+            or "hanging=true" in states)
+
+
+def fragile_commands(cells: dict) -> list[str]:
+    """setblock commands for the fragile cells: standing ones from the bottom
+    up (a lower half before its upper half), hanging ones from the top down."""
+    pick = [(pos, b) for pos, b in cells.items() if fragile(b)]
+    pick.sort(key=lambda pb: (hangs(pb[1]), -pb[0][1] if hangs(pb[1]) else pb[0][1], pb[1]))
+    return [f"setblock {x} {y} {z} {b}" for (x, y, z), b in pick]
+
+
 def _order(block: str) -> int:
     name = block.split("[")[0].removeprefix("minecraft:")
     if name in FLUIDS:
@@ -114,6 +145,13 @@ def groups(cells: dict) -> list[tuple[str, list]]:
     for pos, block in cells.items():
         by.setdefault(block, []).append(pos)
     return sorted(by.items(), key=lambda kv: (_order(kv[0]), kv[0]))
+
+
+def ground():
+    """A function (x, z) -> y of the highest block there, or None without a
+    live connection."""
+    conn = Live.connect()
+    return (lambda x, z: conn.mc.getHeight(x, z)) if conn else None
 
 
 class Live:

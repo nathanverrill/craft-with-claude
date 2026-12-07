@@ -45,7 +45,7 @@ python3 -m bridge survey --at 6 85 48 --facing south --width 80 --depth 64 --nam
 python3 -m bridge run app/out/build.txt                   # run a generated build
 python3 -m bridge run app/out/build.txt --pace 60         # same, rising layer by layer over a minute (BRIDGE_GROW=0: all at once)
 python3 -m bridge cube --at 6 70 13 --facing south --size 20 12 20 --name hut   # what a cube holds now, as app/out/hut.grid.json
-python3 -m bridge put app/builds/hut/hut.grid.json --at 6 70 13 --facing south  # place a cube of blocks; also saves app/builds/<name>.nbt
+python3 -m bridge put app/builds/hut/hut.grid.json --at 6 70 13 --facing south  # place a cube of blocks; also saves app/builds/<name>.nbt (later passes with the same --say are added to it)
 python3 -m bridge put app/builds/stone_hut.nbt --look   # another one where you are looking
 python3 -m bridge mural app/art/water-lilies.jpg --width 128   # reproduce a picture in blocks (--preview-only to check first)
 python3 -m bridge export house 0 60 0 30 90 30        # save a box as app/builds/house.nbt

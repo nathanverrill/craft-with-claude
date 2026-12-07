@@ -77,3 +77,48 @@ def test_players_beside_the_build_or_in_soft_blocks_stay_put():
     for pos in ((5.5, 64.0, 0.5), (2.5, 64.0, 0.5), (0.5, 70.0, 0.5)):
         s = Server(pos)
         assert push_up(s, ["fill 0 64 0 2 65 0 stone"], cells) == [], pos
+
+
+def test_two_part_and_hanging_blocks_go_by_exact_setblock_supports_first():
+    cells = {(0, 65, 0): "oak_door[half=upper,facing=north]", (0, 64, 0): "oak_door[half=lower,facing=north]",
+             (1, 64, 0): "red_bed[part=head,facing=east]", (2, 64, 0): "red_bed[part=foot,facing=east]",
+             (3, 70, 0): "pointed_dripstone[vertical_direction=down,thickness=tip]",
+             (3, 71, 0): "pointed_dripstone[vertical_direction=down,thickness=base]",
+             (4, 66, 0): "lantern[hanging=true]", (5, 64, 0): "stone", (6, 64, 0): "oak_stairs[half=bottom]"}
+    cmds = live.fragile_commands(cells)
+    assert "setblock 5 64 0 stone" not in cmds and not any("stairs" in c for c in cmds)  # sturdy: live
+    assert cmds.index("setblock 0 64 0 oak_door[half=lower,facing=north]") < \
+        cmds.index("setblock 0 65 0 oak_door[half=upper,facing=north]")
+    assert cmds.index("setblock 3 71 0 pointed_dripstone[vertical_direction=down,thickness=base]") < \
+        cmds.index("setblock 3 70 0 pointed_dripstone[vertical_direction=down,thickness=tip]")
+    assert len(cmds) == 7 and live.fragile("tall_grass[half=upper]") and live.fragile("sunflower")
+
+
+def test_a_live_build_sends_fragile_blocks_after_the_rest(monkeypatch):
+    from bridge import __main__ as bridge
+
+    class Conn:
+        placed = None
+
+        def place(self, cells, progress=None, grow=0.0):
+            Conn.placed = cells
+            return 1, set()
+
+    class Rcon:
+        sent = []
+
+        def command(self, cmd):
+            self.sent.append(cmd)
+            return "Changed the block" if cmd.startswith("setblock") else ""
+
+    monkeypatch.setattr(bridge.live.Live, "connect", classmethod(lambda cls: Conn()))
+    monkeypatch.setattr(bridge, "push_up", lambda *a: [])
+    monkeypatch.setattr(bridge.stats, "log_blocks", lambda *a, **k: None)
+    monkeypatch.setattr(bridge.stats, "log_event", lambda *a, **k: None)
+    monkeypatch.setattr(bridge, "mark_changed", lambda: None)
+    rcon = Rcon()
+    sent, problems = bridge.send(rcon, ["fill 0 63 0 2 63 0 stone",
+                                        "setblock 0 64 0 oak_door[half=lower]",
+                                        "setblock 0 65 0 oak_door[half=upper]"], 0)
+    assert Conn.placed == {(x, 63, 0): "stone" for x in range(3)} and not problems
+    assert rcon.sent == ["setblock 0 64 0 oak_door[half=lower]", "setblock 0 65 0 oak_door[half=upper]"]

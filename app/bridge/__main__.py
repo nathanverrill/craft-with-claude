@@ -382,10 +382,17 @@ def send(rcon: Rcon, cmds: list[str], pace: float,
     conn = live.Live.connect() if cells else None
     if conn:  # every position of one block type in one call, instead of a command each
         grow = pace if pace > 0 else live.grow_seconds(cells)  # rises layer by layer
+        later = live.fragile_commands(cells)  # two-part and hanging blocks: exact states by RCON
+        sturdy = {pos: b for pos, b in cells.items() if not live.fragile(b)}
         if status:
-            status.begin(len(live.steps(cells)))
-        calls, problems = conn.place(cells, (lambda i, n: status.progress(i)) if status else None,
+            status.begin(len(live.steps(sturdy)))
+        calls, problems = conn.place(sturdy, (lambda i, n: status.progress(i)) if status else None,
                                      grow=grow)
+        for cmd in later:
+            reply = rcon.command(cmd)
+            if not reply.startswith(OK_REPLIES):
+                problems.add(reply)
+        calls += len(later)
         stats.log_blocks(cmds, label or (status.request if status else None), "mcpq")
         if status:
             status.failed = status.failed or bool(problems)
@@ -443,30 +450,35 @@ def run_with_status(rcon: Rcon, title: str, cmds: list[str], pace: float, pos,
     build is entered in the ledger with what it replaced, so it can be undone."""
     site = site_of(cmds)
 
-    def remember(into=None, name=None):
+    def remember(key=None):
+        """Every step of one build is one entry, named after what was asked for it.
+        The build list itself says which build a step joins, so builders working
+        side by side never split or swap each other's entries."""
         if record is None or not site:
             return None
-        return ledger.record(site, take_snapshot(rcon, cmds), name=name or title, say=say,
-                             into=into, **record)["id"]
+        joined = ledger.recent(key)
+        return ledger.record(site, take_snapshot(rcon, cmds), name=key or title, say=say,
+                             into=joined and joined["id"], **record)["id"]
 
     with locked():
         open_request = Status.attach(rcon)  # `bridge status start` already showed the ask
         if open_request:
             key = say or open_request.request  # several builds may be under way at once
-            if record is not None and site:  # every step of one build is one entry,
-                # named after what was asked for it, not after whichever file ran first
-                open_request.entries[key] = remember(open_request.entries.get(key), key)
-            if site:
-                open_request.cover(site, key)
+            if record is not None and site:
+                open_request.entries[key] = remember(key)
             result = send(rcon, cmds, pace, open_request, label=title, say=say,
                           request=key, entry=open_request.entries.get(key), site=site)
+            if site:  # the beacon over what now stands there
+                open_request.cover(site, key, live.ground())
             open_request.save()  # keeps a failure and the beacon's cells for `status done`
             return result
-    remember()
+    entry = remember(say)
     origin = marker_over(site) if site else tuple(math.floor(v) for v in pos)
     with Status(rcon, say or title, origin) as status:
         status.located = True
-        sent, problems = send(rcon, cmds, pace, status, label=title, say=say, site=site)
+        sent, problems = send(rcon, cmds, pace, status, label=title, say=say, site=site, entry=entry)
+        if site:
+            status.cover(site, ground=live.ground())
         if problems:
             status.note = min(problems)
         return sent, problems
@@ -1061,6 +1073,31 @@ def cmd_cube(rcon: Rcon, args) -> None:
           f"facing {args.facing}, {len(grid['palette'])} kinds of block")
 
 
+def save_build(name: str, cells: dict, at, facing: str, say: str | None) -> Path:
+    """Save a put as builds/<name>.nbt. A later pass of the same build (the
+    same ledger entry, in the same frame) is added to what the file holds, so
+    the file is the whole build, not its last pass."""
+    from . import cube
+    from .structure import structure_bytes
+    saved = BUILDS_DIR / f"{ledger.slug(name)}.nbt"
+    entry = ledger.recent(say or name)
+    if (entry and entry.get("saved") == saved.name and saved.exists()
+            and entry.get("origin") == list(at) and entry.get("facing") == facing):
+        _, earlier = cube.read_nbt(saved.read_bytes())
+        cells = {**earlier, **cells}
+    if not cells:
+        return saved
+    half = max(max(-r, r + 1) for r, _, _ in cells)
+    size = (2 * half, max(u for _, u, _ in cells) + 1, max(f for _, _, f in cells) + 1)
+    palette: dict[str, int] = {}
+    blocks = [(r + half, u, f, palette.setdefault(b, len(palette))) for (r, u, f), b in cells.items()]
+    BUILDS_DIR.mkdir(exist_ok=True)
+    saved.write_bytes(structure_bytes(size, list(palette), blocks))
+    if entry:
+        ledger.update(entry["id"], saved=saved.name)
+    return saved
+
+
 def cmd_put(rcon: Rcon, args) -> tuple:
     """Place a cube of blocks (a builder's .grid.json, or a structure .nbt)
     at --at/--facing, or at the origin and facing the grid names."""
@@ -1107,12 +1144,7 @@ def cmd_put(rcon: Rcon, args) -> tuple:
     print(f"Put {name} ({size[0]}x{size[1]}x{size[2]}, {len(cells)} blocks) at "
           f"{at[0]} {at[1]} {at[2]} facing {facing}: {sent} commands")
     if Path(args.file).suffix != ".nbt":  # keep it as a standard structure file, to put again anywhere
-        from .structure import structure_bytes
-        palette: dict[str, int] = {}
-        blocks = [(r + size[0] // 2, u, f, palette.setdefault(b, len(palette))) for (r, u, f), b in cells.items()]
-        BUILDS_DIR.mkdir(exist_ok=True)
-        saved = BUILDS_DIR / f"{ledger.slug(name)}.nbt"
-        saved.write_bytes(structure_bytes(size, list(palette), blocks))
+        saved = save_build(name, cells, at, facing, args.say)
         print(f"Saved as {shown(saved)}: `bridge put {shown(saved)} --look` puts another one where you look")
     if problems:
         print(f"{len(problems)} distinct errors, e.g.: {min(problems)}")

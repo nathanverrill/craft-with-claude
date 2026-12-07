@@ -33,3 +33,17 @@ def test_structure_files_are_cubes_too():
     nbt = structure_bytes((3, 1, 2), ["stone", "glass"], [(0, 0, 0, 0), (2, 0, 1, 1)])
     size, cells = cube.read_nbt(nbt)
     assert size == (3, 1, 2) and cells == {(-1, 0, 0): "stone", (1, 0, 1): "glass"}
+
+
+def test_a_builds_saved_file_holds_every_pass(tmp_path, monkeypatch):
+    from bridge import __main__ as bridge, ledger
+    monkeypatch.chdir(tmp_path)
+    index = tmp_path / "index.json"
+    monkeypatch.setattr(ledger, "default_index", lambda: index)
+    ledger.record(((0, 64, 0), (2, 66, 2)), {}, name="a hut", say="a hut", origin=(0, 64, 0), facing="south")
+    bridge.save_build("hut", {(0, 0, 0): "stone", (-1, 0, 0): "stone"}, [0, 64, 0], "south", "a hut")
+    path = bridge.save_build("hut", {(0, 1, 0): "oak_planks", (2, 0, 1): "glass"}, [0, 64, 0], "south", "a hut")
+    _, cells = cube.read_nbt(path.read_bytes())
+    assert cells == {(0, 0, 0): "stone", (-1, 0, 0): "stone", (0, 1, 0): "oak_planks", (2, 0, 1): "glass"}
+    other = bridge.save_build("hut", {(0, 0, 0): "dirt"}, [0, 64, 0], "south", "another hut")
+    assert cube.read_nbt(other.read_bytes())[1] == {(0, 0, 0): "dirt"}  # a different build starts afresh
