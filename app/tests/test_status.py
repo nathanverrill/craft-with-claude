@@ -74,19 +74,19 @@ def test_beacon_never_replaces_a_block_that_is_there():
 
 
 def test_beacon_floats_over_the_middle_of_the_build():
-    assert marker_over(((100, 70, 50), (120, 90, 60))) == (110, 93, 55)
-    assert marker_over(((0, 70, 0), (4, 319, 4))) == (2, 317, 2)  # stays inside the world
+    assert marker_over(((100, 70, 50), (120, 90, 60))) == (110, 80, 55)  # 10 above the ground there
+    assert marker_over(((0, 315, 0), (4, 319, 4))) == (2, 317, 2)  # stays inside the world
 
 
 def test_beacon_follows_the_build_as_it_grows():
     rcon = FakeRcon()
     status = status_for(rcon)
     status.cover(((0, 64, 0), (10, 70, 10)))
-    assert status.origin == (5, 73, 5) and "setblock 5 74 5 beacon" in rcon.sent
-    status.cover(((0, 64, 0), (10, 80, 30)))  # a later pass builds higher and further
-    assert status.origin == (5, 83, 15)
-    assert "fill 5 74 5 5 74 5 air replace beacon" in rcon.sent
-    assert "setblock 5 84 15 beacon" in rcon.sent
+    assert status.origin == (5, 74, 5) and "setblock 5 75 5 beacon" in rcon.sent
+    status.cover(((0, 64, 0), (10, 80, 30)))  # a later pass builds further
+    assert status.origin == (5, 74, 15)
+    assert "fill 5 75 5 5 75 5 air replace beacon" in rcon.sent
+    assert "setblock 5 75 15 beacon" in rcon.sent
 
 
 def test_site_of_reads_every_fill_and_setblock():

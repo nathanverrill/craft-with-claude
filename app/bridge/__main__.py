@@ -77,6 +77,7 @@ from .status import (
     Status,
     in_background,
     locked,
+    LIFT,
     marker_over,
     run_ticker,
     site_of,
@@ -583,17 +584,16 @@ def cmd_place(rcon: Rcon, args) -> None:
         rcon.command("reload")
 
 
-SITE_LIFT = 8  # blocks above the spot where a build is about to go
 
 
 def marker_spot(rcon: Rcon, cell) -> tuple[int, int, int]:
-    """Where the beacon floats over `cell`: SITE_LIFT blocks up in the open,
+    """Where the beacon floats over `cell`: LIFT blocks up in the open,
     lower under a cave roof or ceiling so it still fits in the air there."""
     x, y, z = cell
-    for k in range(1, SITE_LIFT + 3):
+    for k in range(1, LIFT + 3):
         if not rcon.command(f"execute if block {x} {y + k} {z} #minecraft:replaceable").startswith("Test passed"):
             return x, y + max(0, k - 3), z  # room for the base, the beacon and its glass
-    return x, min(y + SITE_LIFT, MAX_Y - 2), z
+    return x, min(y + LIFT, MAX_Y - 2), z
 
 
 TICKER = Path("out/ticker.pid")

@@ -26,7 +26,7 @@ STATE = Path("out/status.json")
 SHOW_DONE = 4  # seconds the finished state stays up
 PREFIX = "Claude: "  # every request bar starts with who is doing it
 COORDS = re.compile(r"-?\d+")
-GAP = 3  # blocks between the top of the build and its beacon
+LIFT = 10  # blocks the beacon floats above the ground at the build site
 MAX_Y = 319
 LOCK = Path("out/status.lock")
 SOUNDS = {False: ("block.note_block.chime", 1.5), True: ("block.note_block.bass", 0.6)}
@@ -190,11 +190,12 @@ def site_of(cmds: list[str]):
 
 
 def marker_over(site) -> tuple[int, int, int]:
-    """Where the beacon base is centred: over the middle of the build, GAP
-    blocks above its top, so the beam marks the site itself from any side and
-    nothing built there blocks it."""
-    (x1, _, z1), (x2, y2, z2) = site
-    return (x1 + x2) // 2, min(y2 + GAP, MAX_Y - 2), (z1 + z2) // 2
+    """Where the beacon base is centred: over the middle of the build, LIFT
+    blocks above the build's bottom (the ground it stands on), close enough to
+    read as part of the site. It only takes empty cells, so a taller build
+    keeps its own blocks."""
+    (x1, y1, z1), (x2, _, z2) = site
+    return (x1 + x2) // 2, min(y1 + LIFT, MAX_Y - 2), (z1 + z2) // 2
 
 
 def union(a, b):
