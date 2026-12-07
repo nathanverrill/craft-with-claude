@@ -57,6 +57,21 @@ Small things work too: "put a round stone tower on that hill", "make it night", 
 - Agents are based on real architects, builders, artists and designers, written from public sources with every source cited ([Sources and citations](#sources-and-citations)). Say "add an agent for [name]" to make a new one.
 - Runs locally in Docker. Optionally deploy the finished, plain world to a host like Apex, which Claude Code can't reach.
 
+## Real LEGO models
+
+Any build can come out as a real LEGO model: say "make that in LEGO" or "how many bricks would the castle take?". Claude writes, in `app/out/`:
+
+- `<name>.ldr`, the model in LDraw, which [BrickLink Studio](https://www.bricklink.com/v3/studio/download.page), LeoCAD and LDView open, one step a layer so Studio can make building instructions;
+- `<name>.bricklink.xml`, a wanted list to upload to BrickLink and order from;
+- `<name>.parts.csv`, the same list to read.
+
+| Scale | A block becomes | Size of a 20-block-wide build |
+| --- | --- | --- |
+| `brick` (default) | one 1 x 1 brick: 8 mm across, 9.6 mm tall, so the model is a fifth taller | 16 cm |
+| `cube` | 2 x 2 studs, a brick and two plates tall: 16 mm each way, true to shape, several times the parts | 32 cm |
+
+Each layer is merged into the largest bricks or plates that fit, up to 2 x 8, crossing direction from layer to layer, on a layer of plates that holds the bottom together. Colours are the nearest LEGO colours in production. Stairs and slabs become whole bricks, glass clear bricks, water light blue; torches, flowers, carpets, panes, doors and fences are left out and counted. It says how many separate pieces the model falls into, so overhangs and floating parts can be joined before you build. Not every part comes in every colour: BrickLink shows what sellers have when you upload the list.
+
 ## Talking from your phone, even offline
 
 The Claude app needs the internet, but the phone page doesn't. Say "start the phone page", then run `open app/PHONE.png` on the computer and scan the QR code with your phone (same Wi-Fi). The address is also in `app/PHONE.txt`.
@@ -472,7 +487,7 @@ Anyone who joins should know their gamertag and actions pass through an AI servi
 
 ## The fine print
 
-- **Independent project.** An independent, open-source educational project, not associated with, endorsed by or supported by Anthropic, Microsoft or Mojang. Claude is a trademark of Anthropic; Minecraft is a trademark of Mojang and Microsoft.
+- **Independent project.** An independent, open-source educational project, not associated with, endorsed by or supported by Anthropic, Microsoft or Mojang. Claude is a trademark of Anthropic; Minecraft is a trademark of Mojang and Microsoft. LEGO is a trademark of the LEGO Group, which does not sponsor, authorize or endorse this project; BrickLink is part of the LEGO Group.
 - **Provided as is.** A proof of concept. No warranty, no support.
 - **Your responsibility.** You're responsible for how you use Claude Code, Minecraft and your computer, including what Claude Code may run, your accounts, your network and anything you deploy.
 - **No liability.** The author and this code aren't accountable for what happens when you use it. See the [license](../LICENSE).

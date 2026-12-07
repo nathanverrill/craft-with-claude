@@ -28,6 +28,7 @@ are there. A spec or command file is found from where you ran the command.
     python3 -m bridge export name X1 Y1 Z1 X2 Y2 Z2        # save a box to builds/name.nbt
     python3 -m bridge place name X Y Z                     # place builds/name.nbt there
 
+    python3 -m bridge lego builds/hut/hut.grid.json [--scale cube]   # a real LEGO model and parts list
     python3 -m bridge mural art/water-lilies.jpg --width 128 --distance 20   # an artwork, block for pixel
 
     python3 -m bridge world                                # which world is active, and the others
@@ -74,6 +75,7 @@ from .commands import (
 )
 from .common import APP, connect, load_env
 from .cube import cmd_compare, cmd_cube, cmd_put
+from .lego import SCALES, cmd_lego
 from .geometry import FACINGS
 from .rcon import RconError
 from .request import cmd_heard, cmd_status
@@ -93,7 +95,7 @@ def name_arg(value: str) -> str:
 OFFLINE = {"builds": cmd_builds, "setup": cmd_setup_action}
 
 
-NO_RCON = {"web": cmd_web, "list": cmd_list, "world": cmd_world, "saved": cmd_saved,
+NO_RCON = {"web": cmd_web, "list": cmd_list, "world": cmd_world, "saved": cmd_saved, "lego": cmd_lego,
            "log": cmd_log, "logs": cmd_logs, "stats": cmd_stats, "report": cmd_report,
            "chain": cmd_chain, "heard": lambda args: cmd_heard()}
 
@@ -259,6 +261,19 @@ def main() -> None:
     p.add_argument("--show", type=int, default=12, help="kinds of difference listed (default 12)")
     p.add_argument("--flush", action="store_true",
                    help="save the world first even if the bridge changed nothing (edits made in the game)")
+    p = sub.add_parser("lego", help="a build as a real LEGO model: an LDraw file and a parts list to order")
+    p.add_argument("file", nargs="?", help="a .grid.json or .nbt (or use --build or --box)")
+    p.add_argument("--build", metavar="#N", help="a build from `bridge list`, read from the world")
+    p.add_argument("--box", nargs=6, type=int, metavar=("X1", "Y1", "Z1", "X2", "Y2", "Z2"),
+                   help="a box of the world")
+    p.add_argument("--scale", choices=list(SCALES), default="brick",
+                   help="brick: a block is a 1x1 brick (a fifth taller); cube: 2x2 studs, true to shape")
+    p.add_argument("--hollow", action="store_true",
+                   help="leave out cells hidden on every side: fewer parts, but roofs may lose their support")
+    p.add_argument("--no-base", action="store_true", help="no layer of plates under the bottom to hold it together")
+    p.add_argument("--name", help="the model's name (default: the file's or the build's)")
+    p.add_argument("--flush", action="store_true",
+                   help="save the world first even if the bridge changed nothing (edits made in the game)")
     p = sub.add_parser("saved", help="find a saved build by what was asked for, as one put command")
     p.add_argument("request", nargs="*", help='e.g. "Bob the Drag Queen"; none lists every saved build')
     p = sub.add_parser("stats", help="collect Claude Code's session statistics into logs/")
@@ -281,7 +296,7 @@ def main() -> None:
     args = parser.parse_args()
     if getattr(args, "image", None):
         args.image = str(Path(args.image).resolve())
-    if getattr(args, "file", "-") != "-":
+    if getattr(args, "file", "-") not in ("-", None):
         args.file = str(Path(args.file).resolve())  # before leaving START
     if getattr(args, "files", None):
         args.files = [str(Path(f).resolve()) for f in args.files]

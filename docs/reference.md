@@ -48,6 +48,8 @@ python3 -m bridge cube --at 6 70 13 --facing south --size 20 12 20 --name hut   
 python3 -m bridge put app/builds/hut/hut.grid.json --at 6 70 13 --facing south  # place a cube of blocks; also saves app/builds/<name>.nbt (later passes with the same --say are added to it)
 python3 -m bridge compare app/builds/hut/hut.grid.json --at 6 70 13 --facing south  # every cell checked against the world; writes app/out/hut.fix.grid.json of what differs
 python3 -m bridge put app/builds/stone_hut.nbt --look   # another one where you are looking
+python3 -m bridge lego --build "#38"                    # a build as a real LEGO model: app/out/<name>.ldr, .bricklink.xml, .parts.csv
+python3 -m bridge lego app/builds/hut/hut.grid.json --scale cube   # from a grid; cube: a block is 2x2 studs, true to shape (--hollow, --no-base)
 python3 -m bridge mural app/art/water-lilies.jpg --width 128   # reproduce a picture in blocks (--preview-only to check first)
 python3 -m bridge export house 0 60 0 30 90 30        # save a box as app/builds/house.nbt
 python3 -m bridge place house 100 64 100              # place it again
@@ -114,7 +116,7 @@ About 6,600 lines of Python and shell in `app/bridge/`, `app/generators/` and `a
 - `app/bridge/`, about 25 files, none over 600 lines:
   - the command line: `__main__.py` (arguments and dispatch only), `commands.py` (the small commands), `request.py` (the prompt hook and `bridge status`), `startup.py` (`setup`, `play`, `web`);
   - where and how blocks go in: `where.py` (the player, their line of sight, where a build goes), `placing.py` (sending blocks, the undo snapshot, the beacon around a build), `live.py` (the live connection over mcpq), `rcon.py`, `geometry.py` (positions, commands, the world's rules), `spec.py` (box specs and command files), `builds.py` (parametric builds), `image.py` (pictures to blocks);
-  - cubes and the world on disk: `cube.py` (the grid format and `cube`, `put`, `compare`), `region.py` (reading the world's region files), `survey.py`, `structure.py` (`.nbt` files), `saved.py`;
+  - cubes and the world on disk: `cube.py` (the grid format and `cube`, `put`, `compare`), `lego.py` (a build as a LEGO model and parts list), `region.py` (reading the world's region files), `survey.py`, `structure.py` (`.nbt` files), `saved.py`;
   - keeping track: `ledger.py` (the build list and undo), `worlds.py` (world versions), `status.py` (the beacon and bars), `stats.py` (logs and reports), `serverlog.py` (the copy of the server's log), `settings.py` (the limits), `common.py` (what all of them share);
   - the rest: quick phrases (`fast.py`), the phone page (`web.py`), outside actions (`actions.py`), whole-second timing (`cadence.py`) and `bridge play`'s checks (`play.py`).
 - `app/tests/`: pure-Python tests, no server needed.
