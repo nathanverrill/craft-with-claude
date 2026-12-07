@@ -1,13 +1,11 @@
 ---
 name: synn0-architecture
 description: Use when building or generating structures in Minecraft.
+research:
+  - docs/builders/synn0.md
 ---
 
 # Architecture, paths and interiors
-
-Source: `docs/builders/synn0.md` (MauBauLq7GY, Nu-gKbHxtaA,
-56UPKxl9uzc, MZbmIuXG8Bc, ClkUenB1m0w, CxrBHVySi1o, aC6yDoVmaUI,
-J7JUrGh69nw, 6YOcn98AuTg, le_fPW838XE, 9kG4REVThI0).
 
 Style: early industrial, Tudor with Gothic accents. Stone base first,
 everything else on top. No symmetry.

@@ -1,15 +1,17 @@
 ---
 name: palladio-proportions
 description: Use when Palladio sets or checks dimensions.
+research:
+  - docs/architects/palladio.md
 ---
 
 # Palladio's proportions
 
 From *I quattro libri dell'architettura* (1570), Book I, read in Isaac
-Ware's 1738 translation. The catalog is `docs/architects/palladio.md`.
-Palladio measures in Vicentine feet (about 0.357 m); metres below are
-rounded. For the orders he uses no fixed unit at all: the module is the
-column's own diameter, so the ratios scale to any size.
+Ware's 1738 translation. Palladio measures in Vicentine feet (about
+0.357 m); metres below are rounded. For the orders he uses no fixed unit
+at all: the module is the column's own diameter, so the ratios scale to
+any size.
 
 ## Rooms: the seven shapes (Book I, ch. 21)
 

@@ -1,11 +1,12 @@
 ---
 name: rage-factories
 description: Use when designing, building or reviewing a working Create mod factory, production chain, power plant, Create village, oil rig or train line in RagePlaysGames' style.
+research:
+  - docs/builders/rage.md
 ---
 
 # Factories and production lines
 
-Sources are in `docs/builders/rage.md` (each technique with its video id).
 Base Create unless an addon is named.
 
 ## Laying out a line

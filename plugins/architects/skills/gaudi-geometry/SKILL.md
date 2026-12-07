@@ -1,12 +1,11 @@
 ---
 name: gaudi-geometry
 description: Use when a design in Antoni Gaudí's manner needs his structural geometry.
+research:
+  - docs/architects/gaudi.md
 ---
 
 # Gaudí's geometry
-
-Sources: `docs/architects/gaudi.md` (Colònia Güell, Casa Milà, Casa
-Batlló, Teresianes, Sagrada Família and its schools).
 
 ## The catenary and the hanging model
 

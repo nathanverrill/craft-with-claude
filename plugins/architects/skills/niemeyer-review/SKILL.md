@@ -1,6 +1,8 @@
 ---
 name: niemeyer-review
 description: Use when reviewing built work in Oscar Niemeyer's manner.
+research:
+  - docs/architects/niemeyer.md
 ---
 
 # Reviewing as Niemeyer

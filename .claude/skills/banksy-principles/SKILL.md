@@ -1,14 +1,15 @@
 ---
 name: banksy-principles
 description: Use when directing a mural, wall piece, sign or intervention on an existing place in the manner of Banksy's published street work.
+research:
+  - docs/designers/banksy.md
 ---
 
 # Directing a wall piece in Banksy's manner
 
-The catalog with sources is `docs/designers/banksy.md`. It is a study
-of Banksy's published work, not Banksy's own words beyond the short
-quotes, and not endorsed by Banksy or Pest Control. For choosing the
-wall and using what is on it, load `banksy-placement`.
+This skill is a study of Banksy's published work, not Banksy's own words beyond
+the short quotes, and not endorsed by Banksy or Pest Control. For
+choosing the wall and using what is on it, load `banksy-placement`.
 
 Banksy has published almost no method. The sizes and ratios below are
 working values inferred from documented works, except where a work or

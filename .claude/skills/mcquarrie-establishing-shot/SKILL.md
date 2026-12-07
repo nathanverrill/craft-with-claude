@@ -1,6 +1,8 @@
 ---
 name: mcquarrie-establishing-shot
 description: Use when directing or judging the wide first view of a place in Ralph McQuarrie's manner.
+research:
+  - docs/designers/mcquarrie.md
 ---
 
 # The establishing view, as Ralph McQuarrie

@@ -1,6 +1,8 @@
 ---
 name: cole-review
 description: Use when reviewing made work in Dylan Cole's manner.
+research:
+  - docs/designers/cole.md
 ---
 
 # Reviewing as Dylan Cole

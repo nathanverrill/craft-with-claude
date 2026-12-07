@@ -114,6 +114,8 @@ def person_of(rel: str, kind: str) -> str:
     return p.stem.lower()
 
 
+# Front matter that is catalog structure or provenance, not metadata to return.
+PROVENANCE_KEYS = ("name", "description", "research")
 CITED = re.compile(r"(?:plugins/[\w-]+/)?docs/[\w-]+/[\w-]+\.md")
 
 
@@ -193,7 +195,9 @@ def catalog(root: Path, files: dict[str, str], plugins: set[str] | None) -> tupl
         name = meta.get("name") or (Path(rel).stem if kind == "agent" else Path(rel).parent.name)
         installed = 1 if ns == "project" else (None if plugins is None else int(ns in plugins))
         invoke_as = name if ns == "project" else f"{ns}:{name}"
-        cited = sorted({c for c in CITED.findall(body) if c in research}) if kind == "skill" else []
+        listed = meta.get("research") or []  # a skill's provenance, in front matter so it is not loaded
+        listed = [listed] if isinstance(listed, str) else listed
+        cited = sorted({c for c in [*listed, *CITED.findall(body)] if c in research}) if kind == "skill" else []
         relations += [(invoke_as, c, "cites") for c in cited]
         attribution = sorted({person_of(c, "research") for c in cited})
         if kind == "skill" and not attribution and any(person_of(r, "research") == person_of(rel, kind)
@@ -202,10 +206,10 @@ def catalog(root: Path, files: dict[str, str], plugins: set[str] | None) -> tupl
         records.append({"path": rel, "kind": kind, "name": name, "namespace": ns, "invoke_as": invoke_as,
                         "description": meta.get("description", ""), "installed": installed,
                         "attribution": [name] if kind == "agent" else attribution,
-                        "metadata": {k: v for k, v in meta.items() if k not in ("name", "description")}})
+                        "metadata": {k: v for k, v in meta.items() if k not in PROVENANCE_KEYS}})
     skills = {(r["namespace"], r["name"]): r for r in records if r["kind"] == "skill"}
     for agent in (r for r in records if r["kind"] == "agent"):
-        listed = agent["metadata"].get("skills") or []
+        listed = agent["metadata"].get("references-skills") or agent["metadata"].get("skills") or []
         for name in [listed] if isinstance(listed, str) else listed:
             skill = skills.get((agent["namespace"], name)) or skills.get(("project", name))
             relations.append((agent["invoke_as"], skill["invoke_as"] if skill else name, "references"))
@@ -428,9 +432,11 @@ def _rank_passages(con, query: str, extra: str, args: list, depth: int, state: d
     return by_words, by_meaning
 
 
-def search(query: str, person=None, kind=None, k: int = 6, db: Path = DB, depth: int = 40) -> list[dict]:
+def search(query: str, person=None, kind=None, k: int = 6, db: Path = DB, depth: int = 40,
+           provenance: bool = False) -> list[dict]:
     """The k passages that best answer the query, by words and meaning together. `person` and
-    `kind` each take one value, a comma-separated string or a list."""
+    `kind` each take one value, a comma-separated string or a list. The sources a passage cites
+    are returned only with `provenance`."""
     began, state = time.time(), {}
     con = connect(db)
     extra, args = _filter_sql(person, kind)
@@ -439,18 +445,23 @@ def search(query: str, person=None, kind=None, k: int = 6, db: Path = DB, depth:
     for pid, score in rrf(by_words, by_meaning)[:k]:
         file, kind_, who, heading, text, sources = con.execute(
             "SELECT file, kind, person, heading, text, sources FROM passages WHERE id = ?", (pid,)).fetchone()
-        out.append({"id": pid, "file": file, "kind": kind_, "person": who, "heading": heading, "text": text,
-                    "sources": sources.split() if sources else [], "score": round(score, 4),
-                    "matched": ("words " if pid in by_words else "") + ("meaning" if pid in by_meaning else "")})
-    log_event("search", query=query[:500], person=person, kind=kind, k=k, results=[r["id"] for r in out],
+        hit = {"id": pid, "file": file, "kind": kind_, "person": who, "heading": heading, "text": text,
+               "score": round(score, 4),
+               "matched": ("words " if pid in by_words else "") + ("meaning" if pid in by_meaning else "")}
+        if provenance:
+            hit["sources"] = sources.split() if sources else []
+        out.append(hit)
+    log_event("search", query=query[:500], person=person, kind=kind, k=k, provenance=provenance,
+              results=[r["id"] for r in out],
               meaning=state.get("vector") is not None, ms=round(1000 * (time.time() - began)))
     return out
 
 
 def find(kind: str, query: str, limit: int = 5, namespace=None, installed_only: bool = False,
-         db: Path = DB, depth: int = 40) -> list[dict]:
+         db: Path = DB, depth: int = 40, provenance: bool = False) -> list[dict]:
     """Agents or skills (`kind`) ranked for a need: by their own name and description, and by the
-    passages of their files (for an agent, also of the skills it uses), by words and meaning."""
+    passages of their files (for an agent, also of the skills it references), by words and meaning.
+    Attribution and research files are returned only with `provenance`."""
     began, state = time.time(), {}
     con = connect(db)
     where, args = ["c.kind = ?"], [kind]
@@ -508,15 +519,20 @@ def find(kind: str, query: str, limit: int = 5, namespace=None, installed_only: 
         if kind == "agent":
             rec["references_skills"] = [r[0] for r in con.execute(
                 "SELECT target FROM relationships WHERE source = ? AND type = 'references'", (invoke_as,))]
-            rec["research"] = [r[0] for r in con.execute(
-                "SELECT target FROM relationships WHERE source = ? AND type = 'research'", (invoke_as,))]
+            if provenance:
+                rec["research"] = [r[0] for r in con.execute(
+                    "SELECT target FROM relationships WHERE source = ? AND type = 'research'", (invoke_as,))]
         else:
-            rec["attribution"] = attribution.split(",") if attribution else []
+            if provenance:
+                rec["attribution"] = attribution.split(",") if attribution else []
+                rec["research"] = [r[0] for r in con.execute(
+                    "SELECT target FROM relationships WHERE source = ? AND type = 'cites'", (invoke_as,))]
             rec["referenced_by"] = [r[0] for r in con.execute(
                 "SELECT source FROM relationships WHERE target = ? AND type = 'references'", (invoke_as,))]
-        rec["metadata"] = {k: v for k, v in json.loads(meta).items() if k != "skills"}
+        rec["metadata"] = {k: v for k, v in json.loads(meta).items() if k not in ("skills", "references-skills")}
         out.append(rec)
     log_event(f"search_{kind}s", query=query[:500], namespace=namespace, installed_only=installed_only,
+              provenance=provenance,
               limit=limit, results=[r["invoke_as"] for r in out], meaning=state.get("vector") is not None,
               ms=round(1000 * (time.time() - began)))
     return out
@@ -531,8 +547,8 @@ VIEWS = {
     "skills": "Every skill, usable by any agent: name, invoke_as, namespace, attribution (comma-separated "
               "people whose research it cites), description, path, installed, metadata (JSON).",
     "relationships": "source, target, type: 'references' (an agent lists a skill it commonly uses; "
-                     "descriptive, not a restriction), 'cites' (a skill cites a research file), "
-                     "'research' (an agent's research file).",
+                     "descriptive, not a restriction), 'cites' (a skill's research file, provenance), "
+                     "'research' (an agent's research file, provenance).",
     "passages": "Every passage: id, file, kind ('agent', 'skill' or 'research'), person, heading, text, "
                 "sources (space-separated URLs).",
     "sources": "Every cited URL: url, file, person, heading, passage (a passages id).",

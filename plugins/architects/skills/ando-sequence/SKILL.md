@@ -1,14 +1,15 @@
 ---
 name: ando-sequence
 description: Use when designing or checking the approach, walls and thresholds of a place in Tadao Ando's manner.
+research:
+  - docs/architects/ando.md
 ---
 
 # Approach, wall and threshold
 
-Background and sources are in `docs/architects/ando.md`. For Ando the
-route is the architecture: it prepares the body, cuts it off from the
-outside, and only then gives it the light, water or view the place
-exists for.
+For Ando the route is the architecture: it prepares the body, cuts it
+off from the outside, and only then gives it the light, water or view
+the place exists for.
 
 ## The parts of a route
 

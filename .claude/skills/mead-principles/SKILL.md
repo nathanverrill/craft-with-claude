@@ -1,12 +1,13 @@
 ---
 name: mead-principles
 description: Use when directing the look of a place, vehicle or object in Syd Mead's manner.
+research:
+  - docs/designers/mead.md
 ---
 
 # Directing a look as Syd Mead
 
-The catalog with sources is `docs/designers/mead.md`. For vehicles and
-retrofitting in depth, load `mead-vehicles`.
+For vehicles and retrofitting in depth, load `mead-vehicles`.
 
 Sizes named after a film are Mead's own figures; other values are
 working values read from his paintings. A figure is about 1.8 m.

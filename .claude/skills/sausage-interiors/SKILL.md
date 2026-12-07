@@ -1,12 +1,11 @@
 ---
 name: sausage-interiors
 description: Use when furnishing, decorating or generating the inside of any room in Mythical Sausage's style.
+research:
+  - docs/builders/sausage.md
 ---
 
 # Interiors and furniture
-
-Source: `docs/builders/sausage.md` (TDD6-oin84k, wlIluLJmn_k,
-2zm7eKlK5bw, oUHPny1wJjQ, fq79bUXR5no, 1R6zyIN_rzo).
 
 The idea: furniture is everyday blocks used against their purpose, and
 one swapped block makes a new piece. Mix variants in a room.

@@ -1,12 +1,13 @@
 ---
 name: fraser-principles
 description: Use when directing the light, atmosphere, colour and framing of a place, vehicle or object in Greig Fraser's manner (cinematographer of Dune and Dune Part Two).
+research:
+  - docs/designers/fraser.md
 ---
 
 # Lighting and framing as Greig Fraser
 
-The catalog with sources is `docs/designers/fraser.md`. For named light
-setups to reuse, load `fraser-light`.
+For named light setups to reuse, load `fraser-light`.
 
 Sizes named after a scene are reported from it; the rest are working
 values read from the films, not rules he stated.

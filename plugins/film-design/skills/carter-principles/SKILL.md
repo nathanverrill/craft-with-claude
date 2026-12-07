@@ -1,13 +1,14 @@
 ---
 name: carter-principles
 description: Use when directing a look in Rick Carter's manner.
+research:
+  - docs/designers/carter.md
 ---
 
 # Designing as Rick Carter
 
-The catalog with sources is `docs/designers/carter.md`. For the
-story-first process in depth (finding the whys, the portal, the symbol),
-load `carter-story`.
+For the story-first process in depth (finding the whys, the portal, the
+symbol), load `carter-story`.
 
 Sizes and ratios here are working values read from his films, not rules
 he stated.

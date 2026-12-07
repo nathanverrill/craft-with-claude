@@ -1,6 +1,8 @@
 ---
 name: trixie-review
 description: Use when reviewing a made face, figure, statue or character in Trixie Mattel's manner.
+research:
+  - docs/designers/trixie.md
 ---
 
 # Reviewing as Trixie Mattel

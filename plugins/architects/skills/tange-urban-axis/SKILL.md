@@ -1,6 +1,8 @@
 ---
 name: tange-urban-axis
 description: Use when a Kenzo Tange design or review works at the scale of a district, campus or city, or when a building must be able to grow.
+research:
+  - docs/architects/tange.md
 ---
 
 # The civic axis and the major structure
@@ -8,7 +10,6 @@ description: Use when a Kenzo Tange design or review works at the scale of a dis
 Tange's urban ideas come from the Plan for Tokyo 1960 (with his
 laboratory and members of the Metabolist group), from his doctorate on
 the spatial structure of a large city, and from Yamanashi and Skopje.
-Catalog: `docs/architects/tange.md`.
 
 ## The axis replaces the centre
 

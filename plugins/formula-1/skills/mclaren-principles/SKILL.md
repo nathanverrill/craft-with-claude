@@ -1,14 +1,14 @@
 ---
 name: mclaren-principles
 description: Use when directing the look of anything that should read as the McLaren Formula 1 team.
+research:
+  - docs/designers/mclaren.md
 ---
 
 # Directing the McLaren look
 
-The catalog with sources is `docs/designers/mclaren.md` (2026 season,
-researched 2026-12-02). Sponsor placement is in `mclaren-sponsors`.
-This is a study of published material, not affiliated with or
-endorsed by McLaren or its sponsors.
+Sponsor placement is in `mclaren-sponsors`. This is a study of published
+material, not affiliated with or endorsed by McLaren or its sponsors.
 
 Figures marked "rule" are from the 2026 regulations. Figures marked
 "working" are values to design with that no source confirms. A figure

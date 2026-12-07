@@ -1,12 +1,11 @@
 ---
 name: synn0-underground
 description: Use when building or generating anything underground in Minecraft.
+research:
+  - docs/builders/synn0.md
 ---
 
 # Underground
-
-Source: `docs/builders/synn0.md` (le_fPW838XE, tBWxHZ5MfwU,
-bmgE9Bp7n6M, I7y25UqTs8I, OpQ17LDTdwM, CxrBHVySi1o, QiHOgKpZ0AM).
 
 ## Shaping
 

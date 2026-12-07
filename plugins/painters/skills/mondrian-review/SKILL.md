@@ -1,6 +1,8 @@
 ---
 name: mondrian-review
 description: Use when reviewing a made facade, floor, wall, room, plaza, object or composition in Piet Mondrian's neoplastic manner.
+research:
+  - docs/designers/mondrian.md
 ---
 
 # Reviewing in Mondrian's manner

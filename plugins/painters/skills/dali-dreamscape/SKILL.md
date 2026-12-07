@@ -1,13 +1,14 @@
 ---
 name: dali-dreamscape
 description: Use when composing or checking the ground, horizon, shadows, rocks, soft forms, supports and double images of a scene, mural, garden or sculpture in Salvador Dalí's manner.
+research:
+  - docs/designers/dali.md
 ---
 
 # Composing the dreamscape in Dalí's manner
 
-The catalog with sources is `docs/designers/dali.md`. Direction for the
-whole look is in `dali-principles`. This is a study of his published
-work, not his own instruction.
+Direction for the whole look is in `dali-principles`. This is a study of
+his published work, not his own instruction.
 
 The places (the Empordà plain, Cap de Creus, Port Lligat), the motifs
 and their meanings, and the way the double images work are sourced.

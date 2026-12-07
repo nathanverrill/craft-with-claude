@@ -1,6 +1,8 @@
 ---
 name: bawa-review
 description: Use when reviewing built work in Geoffrey Bawa's manner.
+research:
+  - docs/architects/bawa.md
 ---
 
 # Reviewing as Bawa

@@ -1,6 +1,8 @@
 ---
 name: raven-review
 description: Use when reviewing a made face, figure or character in the manner of the drag artist and makeup artist Raven.
+research:
+  - docs/designers/raven.md
 ---
 
 # Reviewing in Raven's manner

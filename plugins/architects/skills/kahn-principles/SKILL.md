@@ -1,12 +1,13 @@
 ---
 name: kahn-principles
 description: Use when directing a design in Louis Kahn's manner.
+research:
+  - docs/architects/kahn.md
 ---
 
 # Directing in Kahn's manner
 
-The full catalog with sources is `docs/architects/kahn.md`. This skill
-is how Kahn would direct a new place.
+This skill is how Kahn would direct a new place.
 
 ## Intent
 

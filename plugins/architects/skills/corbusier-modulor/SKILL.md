@@ -1,6 +1,8 @@
 ---
 name: corbusier-modulor
 description: Use when setting proportions, heights or a dimensional grid in Le Corbusier's manner, or when checking built work against them.
+research:
+  - docs/architects/corbusier.md
 ---
 
 # The Modulor, regulating lines and the Five Points

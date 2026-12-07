@@ -1,14 +1,15 @@
 ---
 name: niemeyer-curve
 description: Use when a design in Oscar Niemeyer's manner needs its curves and supports worked out.
+research:
+  - docs/architects/niemeyer.md
 ---
 
 # The curve and the support as Niemeyer
 
 Niemeyer's two inseparable ideas are the free curve and the minimal
-support. The curve comes from the landscape and the body; the support
-is made so slender the form seems to float. Sources are in
-`docs/architects/niemeyer.md`.
+support. The curve comes from the landscape and the body; the support is
+made so slender the form seems to float.
 
 ## 1. Where the curve comes from
 

@@ -1,12 +1,13 @@
 ---
 name: ando-principles
 description: Use when directing a design in Tadao Ando's manner.
+research:
+  - docs/architects/ando.md
 ---
 
 # Directing in Ando's manner
 
-The full catalog with sources is `docs/architects/ando.md`. This skill
-is how Ando would direct a new place.
+This skill is how Ando would direct a new place.
 
 ## Intent
 

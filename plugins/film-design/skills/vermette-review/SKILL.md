@@ -1,6 +1,8 @@
 ---
 name: vermette-review
 description: Use when reviewing made work (a place, vehicle or object; descriptions, images or renders) in Patrice Vermette's manner.
+research:
+  - docs/designers/vermette.md
 ---
 
 # Reviewing as Patrice Vermette

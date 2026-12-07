@@ -1,6 +1,8 @@
 ---
 name: lichtenstein-review
 description: Use when reviewing a made image, mural, facade, object or sculpture in Roy Lichtenstein's manner.
+research:
+  - docs/designers/lichtenstein.md
 ---
 
 # Reviewing in Roy Lichtenstein's manner

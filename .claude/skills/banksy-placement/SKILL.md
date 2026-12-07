@@ -1,14 +1,14 @@
 ---
 name: banksy-placement
 description: Use when choosing where a mural, wall piece, sign or intervention goes and how it uses its site, in the manner of Banksy's published street work.
+research:
+  - docs/designers/banksy.md
 ---
 
 # Placing a piece in Banksy's manner
 
-The catalog with sources is `docs/designers/banksy.md`, section
-"Documented works: what the place adds". It is a study of published
-work, not endorsed by Banksy. Direction for the image itself is in
-`banksy-principles`.
+This skill is a study of published work, not endorsed by Banksy. Direction for
+the image itself is in `banksy-principles`.
 
 No source records Banksy explaining how a wall is chosen. Everything
 here is inferred from where documented pieces were put and what they

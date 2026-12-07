@@ -1,6 +1,8 @@
 ---
 name: sinan-domes
 description: Use when the Sinan architect agent directs or reviews a domed space or a group of buildings around one.
+research:
+  - docs/architects/sinan.md
 ---
 
 # Sinan's domes and complexes

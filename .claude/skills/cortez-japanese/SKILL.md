@@ -1,12 +1,11 @@
 ---
 name: cortez-japanese
 description: Use when building or generating the body of a Japanese-style house or hall in Cortezerino's style.
+research:
+  - docs/builders/cortez.md
 ---
 
 # Japanese house kit
-
-Source: `docs/builders/cortez.md` (ya6emfwlBuc, f199QaITMOQ,
-_us0mO5VE-E, tgcAIIq2GsU).
 
 ## Palette by part
 

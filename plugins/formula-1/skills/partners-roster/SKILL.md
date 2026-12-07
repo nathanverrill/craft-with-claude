@@ -1,13 +1,15 @@
 ---
 name: partners-roster
 description: Use when a display of the organizations Anthropic sponsors, funds or partners with needs the list at a glance.
+research:
+  - docs/designers/partners.md
 ---
 
 # The roster
 
-The record with sources is `docs/designers/partners.md`. This table is
-a summary of it as researched on 2026-12-02. These arrangements change:
-when a figure matters, check the research file and its sources.
+This table is a summary of the research of 2026-12-02. These
+arrangements change: when a figure matters, check `docs/designers/partners.md`
+and its sources.
 
 "No figure" means no money amount is published. "Colours not confirmed"
 means no description of the organization's colours was found: use the

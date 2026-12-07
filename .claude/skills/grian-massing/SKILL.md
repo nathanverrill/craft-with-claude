@@ -1,13 +1,11 @@
 ---
 name: grian-massing
 description: Use when planning or generating a building's overall shape and roof in Grian's style.
+research:
+  - docs/builders/grian.md
 ---
 
 # Shape, scale and roofs
-
-Source: `docs/builders/grian.md` (LVB9n5FbPKI, HUzggMjVze8,
-TRVIFdGT1eY, lTqGQ7S3a0c, WM3gvdO1C-s, SVuEhVijYOo, _vbNeYh3C54,
-kUlJBRceh-8).
 
 Shape is what people see first. A good shape looks right in plain
 blocks; a box never does, however detailed.

@@ -1,13 +1,15 @@
 ---
 name: hadid-ground
 description: Use when a design in Zaha Hadid's manner needs its ground worked out.
+research:
+  - docs/architects/hadid.md
 ---
 
 # Ground and field as Hadid
 
 Hadid treated the ground as a surface to design, not a flat datum to
 build on. She drew her plans from the lines of the site and let the
-ground run into the building. Sources are in `docs/architects/hadid.md`.
+ground run into the building.
 
 ## 1. Read the lines
 

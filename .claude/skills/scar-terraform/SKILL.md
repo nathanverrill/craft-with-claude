@@ -1,13 +1,11 @@
 ---
 name: scar-terraform
 description: Use when building or reshaping large landforms in Scar's style.
+research:
+  - docs/builders/scar.md
 ---
 
 # Mountains, cliffs and water edges
-
-Source: `docs/builders/scar.md` (SlFH-UYTsXg, YTUwquhASsw,
-LNNLv67ZYm8, haCEOeLA66E, ajR2kX8n3xs, 88ODAMKW4K4, bT2cmunUDgA,
-fGY2g0jMsVo, yVAunglEXmA).
 
 ## Shaping
 

@@ -1,6 +1,8 @@
 ---
 name: gehry-review
 description: Use when reviewing built work in Frank Gehry's manner.
+research:
+  - docs/architects/gehry.md
 ---
 
 # Reviewing as Gehry

@@ -1,14 +1,13 @@
 ---
 name: grian-build
 description: Use whenever a house, street, village, bridge or other surface building is designed, generated, improved or reviewed in Grian's style.
+research:
+  - docs/builders/grian.md
 ---
 
 # Building the Grian way
 
-Techniques studied from Grian (YouTube @Grian, the Hermitcraft builder,
-mostly the Build School series). The full catalog with source videos is
-`docs/builders/grian.md`. This skill is the process; the topic skills
-hold the detail:
+This skill is the process; the topic skills hold the detail:
 
 | Part of the build | Skill |
 |---|---|

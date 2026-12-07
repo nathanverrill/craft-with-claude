@@ -1,12 +1,12 @@
 ---
 name: zonex-megastructure
 description: Use when planning or generating a megabase, fortress, citadel, arena building, tower group, hub ring or bridge in zOnex's style.
+research:
+  - docs/builders/zonex.md
 ---
 
 # Megastructures
 
-Source: `docs/builders/zonex.md` (QeDLVQH1PdI megabase, faHLMrqjgEs
-Nether base, N2O_2kSJ4oc hub, A6HheRSWdXA wall, uQ4YBIN8iFk chamber).
 Sizes marked "working" are not from the videos.
 
 ## The wireframe

@@ -1,6 +1,8 @@
 ---
 name: mead-review
 description: Use when reviewing a made place, vehicle or object in Syd Mead's manner.
+research:
+  - docs/designers/mead.md
 ---
 
 # Reviewing as Syd Mead

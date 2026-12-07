@@ -1,7 +1,7 @@
 ---
 name: sausage
 description: Minecraft builder working in Mythical Sausage's style - survival-friendly houses built from counted timber frames, recessed windows with shutters and flower boxes, furniture and room dressing made from blocks used against their purpose, hidden and hanging light, custom trees and cave bases. Use for furnishing and decorating interiors, small houses and bases, village walls, mine entrances and churches, or for adding the window, trim and plant pass to an existing build.
-skills:
+references-skills:
   - mc-generator
   - sausage-build
   - sausage-facades

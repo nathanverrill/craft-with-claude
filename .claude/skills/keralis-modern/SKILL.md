@@ -1,12 +1,11 @@
 ---
 name: keralis-modern
 description: Use when building or generating modern houses, villas, row houses, apartment blocks, office towers or skyscrapers.
+research:
+  - docs/builders/keralis.md
 ---
 
 # Modern houses, apartments and towers
-
-Source: `docs/builders/keralis.md` (w7sOds6xs7Q, sG4LAx3Efg4,
-Sb5BR99CkPU, 8bOkn0iaXZ8, ZphGLVAkLHM, 5G_1eKp8dWY, 6FEOauZuM6M).
 
 ## Box, then shape
 

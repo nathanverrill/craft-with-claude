@@ -1,13 +1,14 @@
 ---
 name: mondrian-grid
 description: Use when composing or checking the grid of a facade, floor, wall, room or object in Piet Mondrian's manner.
+research:
+  - docs/designers/mondrian.md
 ---
 
 # Composing the grid in Mondrian's manner
 
-The catalog with sources is `docs/designers/mondrian.md`. Direction for
-the whole look is in `mondrian-principles`. This is a study of his
-published work, not his own instruction.
+Direction for the whole look is in `mondrian-principles`. This is a
+study of his published work, not his own instruction.
 
 He stated no measurements. The dated facts below (line counts, canvas
 sizes, colour weights) come from museums and one study of 45

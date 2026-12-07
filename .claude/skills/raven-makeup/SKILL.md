@@ -1,13 +1,14 @@
 ---
 name: raven-makeup
 description: Use when directing the look of a face, figure or character in the manner of the drag artist and makeup artist Raven.
+research:
+  - docs/designers/raven.md
 ---
 
 # Directing a face or figure in Raven's manner
 
-The catalog with sources is `docs/designers/raven.md`. It is a study of
-Raven's published work, not Raven's own words beyond the short quotes,
-and not endorsed by Raven.
+This skill is a study of Raven's published work, not Raven's own words beyond
+the short quotes, and not endorsed by Raven.
 
 Raven's stated principles are few and clear; the feature-by-feature
 placements and every ratio below are working values inferred from the

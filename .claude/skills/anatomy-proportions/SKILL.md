@@ -1,6 +1,8 @@
 ---
 name: anatomy-proportions
 description: Use when setting or checking the proportions of a human figure or statue - its height in heads, where the landmarks fall, how wide each limb is and how it tapers - including a figure with an enlarged head.
+research:
+  - docs/designers/anatomy.md
 ---
 
 # Proportions of a human figure

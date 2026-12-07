@@ -1,13 +1,11 @@
 ---
 name: grian-detail
 description: Use when detailing or generating a building's walls and openings in Grian's style.
+research:
+  - docs/builders/grian.md
 ---
 
 # Frames, walls, windows, interiors
-
-Source: `docs/builders/grian.md` (TRVIFdGT1eY, HUzggMjVze8,
-SqhRYSgNMVs, LVB9n5FbPKI, a7rbMZWrHsM, mbKy2C7Qa6U, _vbNeYh3C54,
-2cKFre8I7Z8, GXUEFBqr3Og, SVuEhVijYOo).
 
 ## Frame and depth
 

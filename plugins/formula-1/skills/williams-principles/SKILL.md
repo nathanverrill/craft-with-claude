@@ -1,14 +1,15 @@
 ---
 name: williams-principles
 description: Use when directing the look of anything that should read as the Williams F1 team.
+research:
+  - docs/designers/williams.md
 ---
 
 # Directing the Williams look
 
-The catalog with sources is `docs/designers/williams.md` (2026 season,
-researched 2026-12-02). For sponsor names and where they go, load
-`williams-sponsors`. This is a study of published material and is not
-affiliated with or endorsed by Williams or its sponsors.
+For sponsor names and where they go, load `williams-sponsors`. This is a
+study of published material and is not affiliated with or endorsed by
+Williams or its sponsors.
 
 Figures marked "rules" are from the FIA's 2026 regulations. Figures
 marked "working" are this guide's own values, chosen so a maker has a

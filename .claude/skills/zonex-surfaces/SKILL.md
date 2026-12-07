@@ -1,14 +1,14 @@
 ---
 name: zonex-surfaces
 description: Use when choosing blocks for, texturing or generating any large surface in zOnex's style.
+research:
+  - docs/builders/zonex.md
 ---
 
 # Palettes and large surfaces
 
-Source: `docs/builders/zonex.md` (QeDLVQH1PdI, A6HheRSWdXA,
-faHLMrqjgEs, YyjyX4u4-yM, YbLDZGAZ9Yc, Fkw71C0oRRc, PJH-ARQcED0). Where
-the captions give the blocks but not their order, the order below is a
-working one by brightness and says so.
+Where the captions give the blocks but not their order, the order below
+is a working one by brightness and says so.
 
 ## Palettes he used
 

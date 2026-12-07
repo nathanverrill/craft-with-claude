@@ -1,13 +1,11 @@
 ---
 name: synn0-nature
 description: Use when placing or generating trees, bushes, flowers, fields, marsh, overgrowth or any planting in Minecraft, including cave gardens.
+research:
+  - docs/builders/synn0.md
 ---
 
 # Trees and plants
-
-Source: `docs/builders/synn0.md` (qfN-6Xzxy7E, MauBauLq7GY,
-ClkUenB1m0w, 56UPKxl9uzc, tBWxHZ5MfwU, QiHOgKpZ0AM, p_BpR4JFk38,
-CxrBHVySi1o, bmgE9Bp7n6M).
 
 ## Custom trees
 

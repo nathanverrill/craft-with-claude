@@ -1,12 +1,11 @@
 ---
 name: grian-palette
 description: Use when choosing or generating a build's blocks in Grian's style.
+research:
+  - docs/builders/grian.md
 ---
 
 # Gradients, palette and style
-
-Source: `docs/builders/grian.md` (_LrLLvxksVw, kUlJBRceh-8,
-SVuEhVijYOo, LVB9n5FbPKI, HUzggMjVze8, _vbNeYh3C54).
 
 ## Choosing blocks
 

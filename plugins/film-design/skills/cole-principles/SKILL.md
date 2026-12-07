@@ -1,13 +1,14 @@
 ---
 name: cole-principles
 description: Use when directing a look in Dylan Cole's manner.
+research:
+  - docs/designers/cole.md
 ---
 
 # Designing as Dylan Cole
 
-The catalog with sources is `docs/designers/cole.md`. For ecologies,
-cultures grown from their place and the night glow in depth, load
-`cole-ecology`.
+For ecologies, cultures grown from their place and the night glow in
+depth, load `cole-ecology`.
 
 Sizes are working values read from his films, not rules he stated.
 

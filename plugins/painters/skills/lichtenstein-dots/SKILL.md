@@ -1,12 +1,13 @@
 ---
 name: lichtenstein-dots
 description: Use when a look in Roy Lichtenstein's manner needs its dots, stripes and outline settled.
+research:
+  - docs/designers/lichtenstein.md
 ---
 
 # Dots, stripes and outline in Lichtenstein's manner
 
-The catalog with sources is `docs/designers/lichtenstein.md`. Direction
-for the whole look is in `lichtenstein-principles`.
+Direction for the whole look is in `lichtenstein-principles`.
 
 What the sources state: the Ben Day process makes tone with dots of
 one size, evenly spread, and changes the tone by spacing; he enlarged

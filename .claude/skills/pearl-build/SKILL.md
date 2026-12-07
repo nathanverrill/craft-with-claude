@@ -1,13 +1,13 @@
 ---
 name: pearl-build
 description: Use when building, generating, transforming, decorating or reviewing in Minecraft in PearlescentMoon's style.
+research:
+  - docs/builders/pearl.md
 ---
 
 # Building the Pearl way
 
-Techniques studied from PearlescentMoon (YouTube @PearlescentMoon). The
-full catalog with source videos is `docs/builders/pearl.md`. This skill
-is the process; the topic skills hold the detail:
+This skill is the process; the topic skills hold the detail:
 
 | Part of the build | Skill |
 |---|---|

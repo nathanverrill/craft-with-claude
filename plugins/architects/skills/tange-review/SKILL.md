@@ -1,6 +1,8 @@
 ---
 name: tange-review
 description: Use when reviewing built work in Kenzo Tange's manner.
+research:
+  - docs/architects/tange.md
 ---
 
 # Reviewing as Kenzo Tange

@@ -1,15 +1,13 @@
 ---
 name: pearl-detail
 description: Use when choosing a palette, texturing walls and roofs, or adding trim and props to a Minecraft build in PearlescentMoon's style.
+research:
+  - docs/builders/pearl.md
 ---
 
 # Palette, texture and detail
 
-Source: `docs/builders/pearl.md` (5-Y0FC0e3Vk, zAuC6f1Lpzk, dgW8_wfzm7M,
-W9DWtG5GM6k, r2NS8gq1ZO4, bzNl9ZDJzvE, 1kVWsUO5Rg4, 9uK93Cq7_FU,
-KWnPsLZ-By4, YQhdrYXLShQ, bIVr4bLx35Q, twMnCOG7oFA, 4_BlpCtMfbw,
-_xpvOE7Tl9M, iHsv6950jYg). The catalog has a palette table per build
-type.
+`docs/builders/pearl.md` has a palette table per build type.
 
 ## Palette
 

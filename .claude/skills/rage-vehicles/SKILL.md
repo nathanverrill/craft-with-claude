@@ -1,12 +1,14 @@
 ---
 name: rage-vehicles
 description: Use when designing, building or reviewing a vehicle or large moving contraption in RagePlaysGames' style.
+research:
+  - docs/builders/rage.md
 ---
 
 # Vehicles and moving contraptions
 
-Sources are in `docs/builders/rage.md`. Mod names are given where he
-names them; check the pack before relying on any part.
+Mod names are given where he names them; check the pack before relying
+on any part.
 
 ## Reference and scale
 

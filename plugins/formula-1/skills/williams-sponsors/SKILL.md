@@ -1,16 +1,17 @@
 ---
 name: williams-sponsors
 description: Use when placing sponsor and partner names on a Williams Formula 1 car, garage, pit wall, board or kit, or when checking them.
+research:
+  - docs/designers/williams.md
 ---
 
 # Williams sponsors: where the names go
 
-The full table with sources is `docs/designers/williams.md`. It is the
-2026 season as published on 2026-12-02. Partners, titles and positions
-change every season: check the catalog's date, and say in the brief
-which season is shown. This is a study of published material and is
-not affiliated with or endorsed by Williams or any sponsor. Use a name
-only as that company uses it, and do not invent partners.
+It is the 2026 season as published on 2026-12-02. Partners, titles and
+positions change every season: check the catalog's date, and say in the
+brief which season is shown. This is a study of published material and
+is not affiliated with or endorsed by Williams or any sponsor. Use a
+name only as that company uses it, and do not invent partners.
 
 "Sourced" means a published report states the position. "Working"
 means no source read gives it and this guide proposes a place so the

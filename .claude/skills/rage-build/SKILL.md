@@ -1,15 +1,15 @@
 ---
 name: rage-build
 description: Use whenever a factory, machine, power plant, rig, train line or moving vehicle is designed, generated or reviewed in RagePlaysGames' style, with or without the Create mod.
+research:
+  - docs/builders/rage.md
 ---
 
 # Building the RagePlaysGames way
 
-Techniques studied from RagePlaysGames (YouTube @rageplaysgames), a Create
-mod creator, read from auto-captions of 14 videos. The full catalog, with
-each technique's source video and which mod it needs, is
-`docs/builders/rage.md`. This skill is the process; the topic skills hold
-the detail:
+Techniques studied from RagePlaysGames (YouTube @rageplaysgames), a
+Create mod creator, read from auto-captions of 14 videos. This skill is
+the process; the topic skills hold the detail:
 
 | Part of the build | Skill |
 |---|---|

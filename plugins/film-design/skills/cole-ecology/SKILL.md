@@ -1,12 +1,13 @@
 ---
 name: cole-ecology
 description: Use when a Dylan Cole look brief or review turns on an alien or invented ecology, a people grown from their environment, or a bioluminescent night look.
+research:
+  - docs/designers/cole.md
 ---
 
 # Alien ecology and the night glow
 
-Cole's Pandora is designed as a living system first. The catalog with
-sources is `docs/designers/cole.md`.
+Cole's Pandora is designed as a living system first.
 
 ## Build the ecology before the picture
 

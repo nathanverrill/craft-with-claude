@@ -1,12 +1,11 @@
 ---
 name: bdubs-terrain
 description: Use when shaping or texturing large terrain in Minecraft.
+research:
+  - docs/builders/bdubs.md
 ---
 
 # Mountains, cliffs and rope bridges
-
-Source: `docs/builders/bdubs.md` (CtLcJyTb9RE, yFmDbTe-b7I,
-UTo4mXS4l-w, a35MlV6m1s8, EHRCJM3hiZI).
 
 ## Shape
 

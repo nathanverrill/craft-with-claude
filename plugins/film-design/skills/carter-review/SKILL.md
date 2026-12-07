@@ -1,6 +1,8 @@
 ---
 name: carter-review
 description: Use when reviewing made work in Rick Carter's manner.
+research:
+  - docs/designers/carter.md
 ---
 
 # Reviewing as Rick Carter

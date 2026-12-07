@@ -1,6 +1,8 @@
 ---
 name: mead-vehicles
 description: Use when directing or judging a vehicle, craft or machine in Syd Mead's manner, or when retrofitting an existing form.
+research:
+  - docs/designers/mead.md
 ---
 
 # Vehicles and retrofitting, as Syd Mead

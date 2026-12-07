@@ -1,12 +1,11 @@
 ---
 name: sausage-landscape
 description: Use when placing or generating custom trees, ground dressing around a build, or a cave or underground base in Mythical Sausage's style.
+research:
+  - docs/builders/sausage.md
 ---
 
 # Trees, ground and caves
-
-Source: `docs/builders/sausage.md` (ns86kA_28NQ, oUHPny1wJjQ,
-fq79bUXR5no, 1R6zyIN_rzo, ABqXpewIIxg, S9RWxWDEwmw, p8-NPgNvZX8).
 
 ## Custom trees: the order
 

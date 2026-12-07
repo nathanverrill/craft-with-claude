@@ -1,6 +1,8 @@
 ---
 name: ando-review
 description: Use when reviewing built work as Tadao Ando would.
+research:
+  - docs/architects/ando.md
 ---
 
 # Reviewing as Ando

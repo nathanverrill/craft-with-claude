@@ -1,13 +1,14 @@
 ---
 name: rwanda-circuit
 description: Use when directing the track and buildings of the Formula 1 circuit proposed at Bugesera, Rwanda (the African Grand Prix; Wurz Design, Tilke and Dar), whole or in part.
+research:
+  - docs/designers/rwanda.md
 ---
 
 # The Rwanda circuit as direction
 
-The record with sources is `docs/designers/rwanda.md`. The land
-around the track is in `rwanda-landscape`. Sizes that apply to any
-Formula 1 track (width, kerbs, run-off, barriers, pit lane, grid,
+The land around the track is in `rwanda-landscape`. Sizes that apply to
+any Formula 1 track (width, kerbs, run-off, barriers, pit lane, grid,
 stands) are under "General track dimensions" below.
 
 The circuit is a proposal. It is not built and the full layout is not

@@ -1,6 +1,8 @@
 ---
 name: williams-review
 description: Use when reviewing a made car, livery, garage, pit wall, kit, factory or hospitality building that should read as the Williams F1 team.
+research:
+  - docs/designers/williams.md
 ---
 
 # Reviewing the Williams look

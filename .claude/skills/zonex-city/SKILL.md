@@ -1,15 +1,16 @@
 ---
 name: zonex-city
 description: Use when laying out or generating a town, ring city, district, street network or sewer in zOnex's style.
+research:
+  - docs/builders/zonex.md
 ---
 
 # Cities and sewers
 
-Source: `docs/builders/zonex.md` (cdV1vof9ghU mega city, YyjyX4u4-yM
-sewer). The captions give counts and blocks but no street widths,
-building heights or facade methods; sizes marked "working" are ours.
-For how a single house is built use a house builder's skills; this
-skill covers the plan and the kit.
+The captions give counts and blocks but no street widths, building
+heights or facade methods; sizes marked "working" are ours. For how a
+single house is built use a house builder's skills; this skill covers
+the plan and the kit.
 
 ## The idea
 

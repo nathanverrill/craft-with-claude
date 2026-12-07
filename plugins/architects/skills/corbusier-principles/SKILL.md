@@ -1,14 +1,15 @@
 ---
 name: corbusier-principles
 description: Use when directing a design in Le Corbusier's manner.
+research:
+  - docs/architects/corbusier.md
 ---
 
 # Directing in Le Corbusier's manner
 
-The full catalog with sources is `docs/architects/corbusier.md`. This
-skill is how Le Corbusier would direct a new place. Choose the phase
-first and keep to it: the white Purist manner of the 1920s villas, or
-the heavy raw-concrete manner of the 1950s.
+This skill is how Le Corbusier would direct a new place. Choose the
+phase first and keep to it: the white Purist manner of the 1920s villas,
+or the heavy raw-concrete manner of the 1950s.
 
 ## Intent
 

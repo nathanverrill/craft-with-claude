@@ -1,13 +1,11 @@
 ---
 name: bdubs-landscape
 description: Use when setting a Minecraft build into its surroundings or laying out how people move and look.
+research:
+  - docs/builders/bdubs.md
 ---
 
 # Trees, gardens, paths and views
-
-Source: `docs/builders/bdubs.md` (Mb0FJyEq_9A, RyFPKz6_okE,
-wYEb7FqqVcA, tLP65U2dIaE, s2xNK4RZut4, zxPf9Ah1row, 7jT6ryCWGeo,
-NcgfFEEZXNY, CtLcJyTb9RE, yFmDbTe-b7I, uddG1B_iZEU).
 
 The landscape sets a build off. If a build looks dropped on the ground,
 put a tree next to it.

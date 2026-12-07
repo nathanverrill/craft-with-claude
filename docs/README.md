@@ -51,7 +51,7 @@ flowchart LR
   covers one part of the work (surfaces, roofs, interiors, a review) and
   names the research it came from.
 - **The agent** (`.claude/agents/<name>.md`) is short. Its frontmatter
-  says when to choose it and which skills it gets. Its body states the
+  says when to choose it and which skills it commonly uses. Its body states the
   style in one paragraph and the order of work.
 
 Agent frontmatter:
@@ -60,7 +60,7 @@ Agent frontmatter:
 ---
 name: zonex
 description: Minecraft builder agent working in zOnex's style - very large planned projects. Use for ... Pick grian for a single house or street, and scar for natural terrain and trees on their own.
-skills:
+references-skills:
   - mc-generator
   - zonex-build
   - zonex-surfaces
@@ -71,16 +71,23 @@ effort: medium
 
 - `description` is all Claude sees when it picks an agent. It says what
   the agent is for and when another agent is the better choice.
-- `skills` are loaded in full when the agent starts. The agent does not
-  have to find them.
+- `references-skills` lists the skills the agent commonly uses. It is a
+  recommendation, not a restriction: nothing is loaded when the agent
+  starts, and the agent loads whichever skills its task needs, these or
+  any other. (Claude Code's own `skills:` key would preload them in full,
+  choosing the knowledge before the agent has read its task.) The
+  library records the list as structured relationships.
 - `model: inherit` uses the model selected in Claude Code, as does an
   agent with no `model:` line. `world-check` is set to `haiku`.
 - `effort` is how much the agent thinks before acting: `low` for
   designers, architects, `anatomy` and `world-check`, `medium` for builders.
   Plugin agents have no `effort:` line and use the session's.
 
-A skill's own `description` says when to load it. An agent's skills reach it through `skills:`, by plain name, whether
-the skill is in its own plugin or in `.claude/skills/`.
+A skill's own `description` says when to load it. Every skill is open to
+every agent. A skill's provenance (the research file it comes from) is in
+its own `research:` front matter, which is not loaded with the skill; the
+research file holds the sources and video ids, and the library returns
+them on request.
 
 ## Who knows what
 
@@ -229,7 +236,9 @@ flowchart LR
 5. **Split it into skills.** One `<name>-build` skill holds the order of
    work, a table of the other skills and a review checklist. The rest
    take one part each (surfaces, roofs, interiors, landscape). In each:
-   - Name the research file and the video ids at the top.
+   - Name the research file in the skill's `research:` front matter, not
+     in its body: the body is what the agent loads, the sources stay in
+     the research file.
    - State rules as things to do, with block names and sizes.
    - Creators rarely say dimensions. Where a skill gives a size the
      source does not, say it is a working size.
@@ -237,7 +246,7 @@ flowchart LR
      ordered list of blocks, a count kept the same across passes).
    - Give the `description` the situations that should load the skill.
 6. **Write the agent file.** Frontmatter as shown above, with
-   `mc-generator` first in `skills`. The body: the style in one
+   `mc-generator` first in `references-skills`. The body: the style in one
    paragraph, the order of work as a numbered list, and what to do when
    the method needs something a world may not allow (mods, entities,
    shaders).

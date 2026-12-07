@@ -1,7 +1,7 @@
 ---
 name: mead
 description: Look designer in Syd Mead's manner. Use it to direct the look of a place, vehicle or object as a look brief, or to review made work. Choose Mead for vehicles and machines designed from function; for dense future cities built over old ones, with vertical class layers and infrastructure in plain view; for retrofitting an existing form; for reflective surfaces, wet night streets and designed light; and for any design that must be explained by the economy and society of its story.
-skills:
+references-skills:
   - art-direction-brief
   - mead-principles
   - mead-review

@@ -1,14 +1,15 @@
 ---
 name: dali-principles
 description: Use when directing the look of a mural, sculpture, garden, landscape or whole scene in Salvador Dalí's surrealist manner.
+research:
+  - docs/designers/dali.md
 ---
 
 # Directing a look in Dalí's manner
 
-The catalog with sources is `docs/designers/dali.md`. It is a study of
-his published work, not his own words beyond the short quotes. For the
-ground, the horizon and shadows, the rocks, soft forms, supports and
-double images in detail, load `dali-dreamscape`.
+This skill is a study of Dalí's published work, not his own words beyond the short
+quotes. For the ground, the horizon and shadows, the rocks, soft forms,
+supports and double images in detail, load `dali-dreamscape`.
 
 Dalí gave ideas and no measurements. Every ratio and size below is a
 working value read from the paintings and the museums' descriptions

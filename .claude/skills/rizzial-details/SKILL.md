@@ -1,14 +1,11 @@
 ---
 name: rizzial-details
 description: Use when adding the outside detail to a house or small building in Rizzial's style.
+research:
+  - docs/builders/rizzial.md
 ---
 
 # Openings, porches and plants
-
-Source: `docs/builders/rizzial.md` (8mi5VDf0VEg, 9GQvtEUjqdM,
-BaoILd2nWIA, RYWb4wGTwAk, aA33H11Ie9A, wWib9PajBUU, PlswnbZebPU,
-qrJUQ49KpGI, ttBHDany_4A, CjONvAMazBo, IUVJVz3oWlU, HMajlfGdy74,
-hNW-7LyMh0Q, 9HDyDYxf084, cBUifVdb89g, NEf-q_RpGxs, F7CfRSljPMQ).
 
 ## Windows
 

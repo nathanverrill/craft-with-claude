@@ -1,6 +1,8 @@
 ---
 name: hadid-review
 description: Use when reviewing built work in Zaha Hadid's manner.
+research:
+  - docs/architects/hadid.md
 ---
 
 # Reviewing as Hadid

@@ -1,13 +1,11 @@
 ---
 name: keralis-city-planning
 description: Use when laying out a town, city district, suburb, hillside village or harbour quarter before building it.
+research:
+  - docs/builders/keralis.md
 ---
 
 # City planning
-
-Source: `docs/builders/keralis.md` (s30rVgtECgU, oMEzxQs2Uro,
-XrHmZtGU-ZQ, ZphGLVAkLHM, 5G_1eKp8dWY, fnPGTHl3msE, DYXUtR118FA,
-9F0fazNPIZ8, d6oiFezFBpo).
 
 ## Budget the space first
 

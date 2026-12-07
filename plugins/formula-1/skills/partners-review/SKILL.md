@@ -1,6 +1,8 @@
 ---
 name: partners-review
 description: Use when reviewing a made pavilion, wall, garden, paddock display or set of boards that represents the organizations Anthropic sponsors, funds or partners with.
+research:
+  - docs/designers/partners.md
 ---
 
 # Reviewing a display of the partner organizations

@@ -1,12 +1,13 @@
 ---
 name: kimchi-makeup
 description: Use when directing the look of a face, figure or character in Kim Chi's manner.
+research:
+  - docs/designers/kimchi.md
 ---
 
 # Directing a face or figure in Kim Chi's manner
 
-The catalog with sources is `docs/designers/kimchi.md`. This is a study
-of Kim Chi's published work; it does not speak for her.
+This is a study of Kim Chi's published work; it does not speak for her.
 
 Quoted words are hers, from the catalog. The ratios are working values
 inferred from written descriptions, not her figures: she gives none. A

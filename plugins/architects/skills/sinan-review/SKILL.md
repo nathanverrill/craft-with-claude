@@ -1,15 +1,16 @@
 ---
 name: sinan-review
 description: Use when the Sinan architect agent reviews built work.
+research:
+  - docs/architects/sinan.md
 ---
 
 # Reviewing as Sinan
 
 Follow the review order in `architect-brief`. Measure the work against
-the brief and against `sinan-principles` and `sinan-domes`. Research
-and sources are in `docs/architects/sinan.md`. Be specific about
-location: "the east pier of the hall", "the second terrace below the
-court", not "the piers" or "the terraces".
+the brief and against `sinan-principles` and `sinan-domes`. Be specific
+about location: "the east pier of the hall", "the second terrace below
+the court", not "the piers" or "the terraces".
 
 ## 1. Intent
 

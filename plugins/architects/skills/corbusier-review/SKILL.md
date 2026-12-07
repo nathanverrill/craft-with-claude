@@ -1,6 +1,8 @@
 ---
 name: corbusier-review
 description: Use when reviewing built work as Le Corbusier would.
+research:
+  - docs/architects/corbusier.md
 ---
 
 # Reviewing as Le Corbusier

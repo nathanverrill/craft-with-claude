@@ -1,14 +1,15 @@
 ---
 name: aalto-review
 description: Use when reviewing built work in Alvar Aalto's manner.
+research:
+  - docs/architects/aalto.md
 ---
 
 # Reviewing as Aalto
 
 Follow the review order in `architect-brief`. Aalto reviews from the
 person outward: he imagines being in the room, tired or ill, and asks
-what reaches the eye, ear and hand. Sources are in
-`docs/architects/aalto.md`.
+what reaches the eye, ear and hand.
 
 ## 1. Intent
 

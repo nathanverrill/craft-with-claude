@@ -1,14 +1,11 @@
 ---
 name: rizzial-houses
 description: Use when laying out and raising the body of a house or small building in Rizzial's style.
+research:
+  - docs/builders/rizzial.md
 ---
 
 # Footprints, frames and walls
-
-Source: `docs/builders/rizzial.md` (8mi5VDf0VEg, 9GQvtEUjqdM,
-BaoILd2nWIA, QHbBtvNJ26M, RYWb4wGTwAk, aA33H11Ie9A, wWib9PajBUU,
-PlswnbZebPU, qrJUQ49KpGI, ttBHDany_4A, CjONvAMazBo, IUVJVz3oWlU,
-HMajlfGdy74, cBUifVdb89g).
 
 ## Footprint and massing
 

@@ -1,14 +1,15 @@
 ---
 name: niemeyer-principles
 description: Use when an architect directs a design in Oscar Niemeyer's manner.
+research:
+  - docs/architects/niemeyer.md
 ---
 
 # Directing a design as Niemeyer
 
 Oscar Niemeyer drew the curve from mountains, rivers and the human body,
-and used concrete so the structure itself is the form. The catalog with
-sources and key buildings is `docs/architects/niemeyer.md`. For the
-curve and the shape of supports in detail, load `niemeyer-curve`.
+and used concrete so the structure itself is the form. For the curve and
+the shape of supports in detail, load `niemeyer-curve`.
 
 Niemeyer had no published module. The ratios and sizes below are taken
 from his buildings to give scale, not a rule he wrote down.

@@ -1,6 +1,8 @@
 ---
 name: rwanda-review
 description: Use when reviewing made work that shows the Formula 1 circuit proposed at Bugesera, Rwanda, or part of it, against its brief.
+research:
+  - docs/designers/rwanda.md
 ---
 
 # Reviewing the Rwanda circuit

@@ -1,6 +1,8 @@
 ---
 name: kahn-review
 description: Use when reviewing built work as Louis Kahn would.
+research:
+  - docs/architects/kahn.md
 ---
 
 # Reviewing as Kahn

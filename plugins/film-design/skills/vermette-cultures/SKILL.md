@@ -1,6 +1,8 @@
 ---
 name: vermette-cultures
 description: Use when a look must belong to a distinct culture or power, in Patrice Vermette's manner.
+research:
+  - docs/designers/vermette.md
 ---
 
 # Vermette's culture systems

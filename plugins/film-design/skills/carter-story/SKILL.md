@@ -1,13 +1,14 @@
 ---
 name: carter-story
 description: Use when a Rick Carter look brief or review needs his story-first process.
+research:
+  - docs/designers/carter.md
 ---
 
 # The story-first process
 
 Carter starts from feeling and meaning, not from a look. He calls the
-designer's job finding the whys. The catalog with sources is
-`docs/designers/carter.md`.
+designer's job finding the whys.
 
 ## Steps
 

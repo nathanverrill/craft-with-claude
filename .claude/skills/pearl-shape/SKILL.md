@@ -1,13 +1,11 @@
 ---
 name: pearl-shape
 description: Use when massing or blocking out a Minecraft structure in PearlescentMoon's style, or when transforming existing or vanilla-looking houses.
+research:
+  - docs/builders/pearl.md
 ---
 
 # Shape, massing and roofs
-
-Source: `docs/builders/pearl.md` (5-Y0FC0e3Vk, zAuC6f1Lpzk, W9DWtG5GM6k,
-r2NS8gq1ZO4, bzNl9ZDJzvE, 1kVWsUO5Rg4, 9uK93Cq7_FU, YQhdrYXLShQ,
-bIVr4bLx35Q, 16P8LewURmU, twMnCOG7oFA, _xpvOE7Tl9M).
 
 ## Blockout
 

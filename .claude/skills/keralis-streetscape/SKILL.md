@@ -1,13 +1,11 @@
 ---
 name: keralis-streetscape
 description: Use when filling streets, squares, courtyards and waterfronts with life.
+research:
+  - docs/builders/keralis.md
 ---
 
 # Streets, squares and the water's edge
-
-Source: `docs/builders/keralis.md` (s30rVgtECgU, DYXUtR118FA,
-6FEOauZuM6M, fnPGTHl3msE, oMEzxQs2Uro, q1l0b5VgHp0, XrHmZtGU-ZQ,
-d6oiFezFBpo, 9F0fazNPIZ8, 6yjQJ39s3VA, ZphGLVAkLHM).
 
 ## Fronts
 

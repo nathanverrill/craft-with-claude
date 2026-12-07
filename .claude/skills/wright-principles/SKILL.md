@@ -1,13 +1,14 @@
 ---
 name: wright-principles
 description: Use when directing a design in Frank Lloyd Wright's manner.
+research:
+  - docs/architects/wright.md
 ---
 
 # Wright's design language
 
-The catalog with sources is `docs/architects/wright.md`. For the house
-on a unit grid (the Prairie house and the Usonian house) load
-`wright-usonian`.
+For the house on a unit grid (the Prairie house and the Usonian house)
+load `wright-usonian`.
 
 Wright's test for every decision: does the part belong to the whole,
 and does the whole belong to the ground it stands on?

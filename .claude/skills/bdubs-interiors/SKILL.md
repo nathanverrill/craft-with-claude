@@ -1,12 +1,11 @@
 ---
 name: bdubs-interiors
 description: Use when laying out or decorating the inside of a Minecraft building.
+research:
+  - docs/builders/bdubs.md
 ---
 
 # Interiors and form over function
-
-Source: `docs/builders/bdubs.md` (H-OGAQNBaMA, O8nGhvr2PXU,
-Lf4qwj55gWg, 7jT6ryCWGeo, uddG1B_iZEU).
 
 Every space has a purpose. Dividing the floor is what makes decorating
 easy.

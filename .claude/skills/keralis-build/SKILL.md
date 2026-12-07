@@ -1,16 +1,17 @@
 ---
 name: keralis-build
 description: Use whenever a town, city district, street, block of houses, row houses, apartment block, office tower, harbour front or modern house is planned, generated or reviewed in Keralis's style.
+research:
+  - docs/builders/keralis.md
 ---
 
 # Building the Keralis way
 
-Techniques studied from Keralis (YouTube @Keralis). The full catalog with
-source videos is `docs/builders/keralis.md`. Keralis builds at city
-scale: he plans where everything goes before he places a house, raises
-the street fronts first, makes streets out of a few repeated units, and
-then spends most of his time on what makes a street feel lived in. This
-skill is the process; the topic skills hold the detail:
+Keralis builds at city scale: he plans where everything goes before he
+places a house, raises the street fronts first, makes streets out of a
+few repeated units, and then spends most of his time on what makes a
+street feel lived in. This skill is the process; the topic skills hold
+the detail:
 
 | Part of the build | Skill |
 |---|---|

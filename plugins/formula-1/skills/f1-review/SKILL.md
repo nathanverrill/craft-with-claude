@@ -1,12 +1,14 @@
 ---
 name: f1-review
 description: Use when checking a made Formula 1 scene, or a brief for one, for accuracy about how Formula 1 works (2026 season rules). An ordered checklist - which session and season it shows, the grid (stagger, 8 m spacing, count, box lines), the start gantry and its five red lights, the pit lane (fast lane, inner lane, lines, exit lights, pit wall), garages and pit stop crew, flags, panels and marshal posts, safety car, podium and parc ferme, cars (numbers, camera colours, halo, two per team), tyres and their colours, and written claims - with what counts as an error, what is only a working value, and corrections stated as outcomes.
+research:
+  - docs/designers/f1.md
 ---
 
 # Checking a Formula 1 scene for accuracy
 
-The facts are in `f1-rules`. The record with sources is
-`docs/designers/f1.md`. General track sizes are in `rwanda-circuit`.
+The facts are in `f1-rules`. General track sizes are in
+`rwanda-circuit`.
 
 This is an accuracy check, not a look review. Say what is wrong
 against the rules, what the rule is and where it comes from, and what

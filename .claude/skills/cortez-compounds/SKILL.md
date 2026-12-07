@@ -1,12 +1,11 @@
 ---
 name: cortez-compounds
 description: Use when laying out or generating a walled compound, estate or castle base in Cortezerino's style, joining two buildings into one, building a battered stone castle base and the walls over it, or building a shrine or pagoda as a whole structure.
+research:
+  - docs/builders/cortez.md
 ---
 
 # Compounds, castles, shrines and pagodas
-
-Source: `docs/builders/cortez.md` (B0co1AH-QU8, tgcAIIq2GsU,
-dTCt4TzlRrM, mkc1iRBKpgM, IETys3CGljs).
 
 ## Laying out a compound
 

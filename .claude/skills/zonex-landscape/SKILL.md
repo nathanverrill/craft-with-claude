@@ -1,12 +1,12 @@
 ---
 name: zonex-landscape
 description: Use when shaping or generating a custom biome, desert, island, volcano, canyon or the land round a megastructure in zOnex's style.
+research:
+  - docs/builders/zonex.md
 ---
 
 # Landscapes
 
-Source: `docs/builders/zonex.md` (Fkw71C0oRRc and PJH-ARQcED0 black
-desert biome; YbLDZGAZ9Yc tropical island; uQ4YBIN8iFk entrance rocks).
 No landform dimensions are spoken in the videos; sizes marked "working"
 are ours.
 

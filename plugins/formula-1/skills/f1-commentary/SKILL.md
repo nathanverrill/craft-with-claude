@@ -1,13 +1,14 @@
 ---
 name: f1-commentary
 description: Use when a Formula 1 lap, start, overtake, pit stop, safety car period or finish has to be described in words, or when preparing the facts a describer needs beside them. A study of the published working method of David Croft, lead commentator of Sky Sports F1 - preparation before the weekend, handwritten notes made new for every race, working from the pictures with no script, the lead commentator steering and the expert explaining, one ready line for the start, keeping options open on an overtake, building to the finish - with a working structure for what to name at each part of a lap and each event. A study of method only - not written in his voice, and no invented lines presented as his.
+research:
+  - docs/designers/f1.md
 ---
 
 # Describing a lap and a race: a study of method
 
-The record with sources is `docs/designers/f1.md` under "The
-commentary study". Keys in brackets are in its source list. Rules of
-the sport are in `f1-rules`.
+Keys in brackets name sources. Rules of the sport are in
+`f1-rules`.
 
 This skill studies how David Croft, lead commentator of Sky Sports F1
 since 2012, has said he prepares and works. It is drawn from four

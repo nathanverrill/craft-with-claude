@@ -1,6 +1,8 @@
 ---
 name: anatomy-pose
 description: Use when posing a human figure or statue, or checking its pose - contrapposto and the tilts of hips and shoulders, balance over the feet, natural joint angles and resting bends, hands and feet, the figure's own left and right, and writing the pose as a joint table in cube coordinates.
+research:
+  - docs/designers/anatomy.md
 ---
 
 # Posing a human figure

@@ -1,6 +1,8 @@
 ---
 name: dali-review
 description: Use when reviewing a made mural, sculpture, garden, landscape or scene in Salvador Dalí's surrealist manner.
+research:
+  - docs/designers/dali.md
 ---
 
 # Reviewing in Dalí's manner

@@ -1,13 +1,13 @@
 ---
 name: synn0-build
 description: Use when building, generating, terraforming, decorating or reviewing in Minecraft in synn0's style (a district, a house, a cave, a tree, a path, a set piece).
+research:
+  - docs/builders/synn0.md
 ---
 
 # Building the synn0 way
 
-Techniques studied from synn0 (YouTube @synn064). The full catalog with
-source videos is `docs/builders/synn0.md`. This skill is the process;
-the topic skills hold the detail:
+This skill is the process; the topic skills hold the detail:
 
 | Part of the build | Skill |
 |---|---|

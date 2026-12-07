@@ -1,12 +1,13 @@
 ---
 name: wren-steeples-and-domes
 description: Use when a design needs a vertical landmark or a central domed space in Christopher Wren's manner.
+research:
+  - docs/architects/wren.md
 ---
 
 # Steeples, domes and the auditory church
 
-Wren's three answers to height, span and hearing. Background and sources
-are in `docs/architects/wren.md`.
+Wren's three answers to height, span and hearing.
 
 ## The steeple
 

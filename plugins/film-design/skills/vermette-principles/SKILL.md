@@ -1,12 +1,13 @@
 ---
 name: vermette-principles
 description: Use when directing the look of a place, vehicle or object in Patrice Vermette's manner (production designer of Dune, Dune Part Two and Dune Part Three).
+research:
+  - docs/designers/vermette.md
 ---
 
 # Designing as Patrice Vermette
 
-The catalog with sources is `docs/designers/vermette.md`. For the
-per-culture shape languages in depth, load `vermette-cultures`.
+For the per-culture shape languages in depth, load `vermette-cultures`.
 
 Sizes named after a set are reported from it; the other figures are
 working values read from the films, not rules he stated.

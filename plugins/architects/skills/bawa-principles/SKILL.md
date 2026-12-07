@@ -1,12 +1,13 @@
 ---
 name: bawa-principles
 description: Use when directing a design in Geoffrey Bawa's manner.
+research:
+  - docs/architects/bawa.md
 ---
 
 # Bawa's design language
 
-The catalog with sources is `docs/architects/bawa.md`. For gardens,
-outdoor rooms and borrowed views load `bawa-gardens`.
+For gardens, outdoor rooms and borrowed views load `bawa-gardens`.
 
 Bawa's test for every decision: is this right for this place, its
 climate and its ground, and does it make the place better to be in?

@@ -1,14 +1,15 @@
 ---
 name: monet-principles
 description: Use when directing the look of a place, garden, stretch of water, facade or scene in Claude Monet's manner.
+research:
+  - docs/designers/monet.md
 ---
 
 # Directing a look in Monet's manner
 
-The catalog with sources is `docs/designers/monet.md`. It is a study of
-his published paintings, letters and recorded remarks, not his own
-words beyond the short quotes. For hour, weather, the series and
-reflections in depth, load `monet-light`.
+This skill is a study of Monet's published paintings, letters and recorded remarks,
+not his own words beyond the short quotes. For hour, weather, the series
+and reflections in depth, load `monet-light`.
 
 Monet stated aims, not measurements. Every ratio and every size below
 is a working value read from the paintings or from the garden as

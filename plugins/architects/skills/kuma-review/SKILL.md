@@ -1,6 +1,8 @@
 ---
 name: kuma-review
 description: Use when reviewing built work in Kengo Kuma's manner.
+research:
+  - docs/architects/kuma.md
 ---
 
 # Reviewing as Kengo Kuma

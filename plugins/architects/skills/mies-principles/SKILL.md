@@ -1,15 +1,16 @@
 ---
 name: mies-principles
 description: Use when directing a design in Mies van der Rohe's manner.
+research:
+  - docs/architects/mies.md
 ---
 
 # Directing in Mies's manner
 
-The full catalog with sources is `docs/architects/mies.md`. This skill
-is how Mies would direct a new place. Two modes: the 1920s free plan
-(asymmetric planes sliding past each other, as in Barcelona) and the
-American clear span (a symmetrical frame over one open room, as in
-Crown Hall). Name the mode in the brief.
+This skill is how Mies would direct a new place. Two modes: the 1920s
+free plan (asymmetric planes sliding past each other, as in Barcelona)
+and the American clear span (a symmetrical frame over one open room, as
+in Crown Hall). Name the mode in the brief.
 
 ## Intent
 

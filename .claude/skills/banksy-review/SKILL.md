@@ -1,6 +1,8 @@
 ---
 name: banksy-review
 description: Use when reviewing a made mural, wall piece, sign or intervention in the manner of Banksy's published street work.
+research:
+  - docs/designers/banksy.md
 ---
 
 # Reviewing in Banksy's manner

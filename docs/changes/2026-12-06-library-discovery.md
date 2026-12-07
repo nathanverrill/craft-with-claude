@@ -34,7 +34,16 @@ Kept: SQLite, FTS5, the embeddings, reciprocal rank fusion, incremental indexing
 - Whether any of this changes what agents do. The activity log will show it in normal use;
   no search at all is an acceptable result.
 
-## Open question
+## Skills are chosen, provenance is kept apart (later the same day)
 
-An agent's `skills:` front matter makes Claude Code load those skills in full when the agent
-starts, so for now that list is loaded, not merely recommended.
+- Agents list their skills as `references-skills`, not Claude Code's `skills:`, which loaded
+  them in full at start. Nothing is preloaded; the agent loads what its task needs. The
+  library still records the list as relationships (215 references, all to existing skills).
+- A skill's research files moved from its body to its `research:` front matter: 132 credit
+  sentences (studied-from lines, source video ids, "sources are in ...") left the loaded text,
+  about 11,700 characters, 1.5% of it. Every video id removed is still in its research file. Pointers that serve
+  the work (where to check a figure, a palette table) stayed.
+- Searches return attribution, research files and cited sources only with `provenance`;
+  `query_library` reaches all of it.
+- Not yet verified: how agents behave without preloaded skills. Agent files are read when a
+  session starts, so this shows from the next session, in the build results and the logs.

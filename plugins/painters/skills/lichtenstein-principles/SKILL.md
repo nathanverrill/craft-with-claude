@@ -1,14 +1,15 @@
 ---
 name: lichtenstein-principles
 description: Use when directing the look of an image, mural, facade, object or sculpture in Roy Lichtenstein's manner.
+research:
+  - docs/designers/lichtenstein.md
 ---
 
 # Directing a look in Roy Lichtenstein's manner
 
-The catalog with sources is `docs/designers/lichtenstein.md`. It is a
-study of his published work, not his own words beyond the short
-quotes, and not endorsed by his estate or foundation. For dots,
-stripes and outline weight in depth, load `lichtenstein-dots`.
+This skill is a study of Lichtenstein's published work, not his own words beyond the short
+quotes, and not endorsed by his estate or foundation. For dots, stripes
+and outline weight in depth, load `lichtenstein-dots`.
 
 His stated principles are few. The sizes of his paintings and the
 depth of his sculptures given here are from the catalog; every ratio,

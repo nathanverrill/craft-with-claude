@@ -1,12 +1,11 @@
 ---
 name: cortez-roofs
 description: Use when designing or generating a roof in Cortezerino's style.
+research:
+  - docs/builders/cortez.md
 ---
 
 # Roofs built as rings
-
-Source: `docs/builders/cortez.md` (ya6emfwlBuc, f199QaITMOQ,
-_us0mO5VE-E, IETys3CGljs, mkc1iRBKpgM, B0co1AH-QU8).
 
 Every roof is a series of courses, each one ring all the way round
 the building, stepped in and up from the last. Build the support ring

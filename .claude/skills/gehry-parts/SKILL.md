@@ -1,6 +1,8 @@
 ---
 name: gehry-parts
 description: Use when a design in Frank Gehry's manner must break a large programme into a composition of parts.
+research:
+  - docs/architects/gehry.md
 ---
 
 # Parts and collage as Gehry
@@ -8,7 +10,7 @@ description: Use when a design in Frank Gehry's manner must break a large progra
 Gehry often broke a building into separate pieces, each a room or a
 group of rooms with its own form and material, and composed them as a
 cluster. The 1989 Pritzker jury called his work "juxtaposed collages of
-spaces and materials". Sources are in `docs/architects/gehry.md`.
+spaces and materials".
 
 ## 1. List the rooms
 

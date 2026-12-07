@@ -1,6 +1,8 @@
 ---
 name: mclaren-review
 description: Use when reviewing a made car, garage, pit wall, kit, building or hospitality unit that should read as the McLaren Formula 1 team.
+research:
+  - docs/designers/mclaren.md
 ---
 
 # Reviewing the McLaren look

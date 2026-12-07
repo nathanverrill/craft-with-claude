@@ -1,6 +1,8 @@
 ---
 name: mcquarrie-review
 description: Use when reviewing a made place, vehicle or object in Ralph McQuarrie's manner.
+research:
+  - docs/designers/mcquarrie.md
 ---
 
 # Reviewing as Ralph McQuarrie

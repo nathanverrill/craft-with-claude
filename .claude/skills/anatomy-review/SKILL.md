@@ -1,6 +1,8 @@
 ---
 name: anatomy-review
 description: Use when reviewing a human figure or statue for anatomy - its proportions, pose, balance, joint angles, limb shapes and the figure's own left and right - from preview pictures (front, side, back), a joint table or a built figure, before or after its blocks go in.
+research:
+  - docs/designers/anatomy.md
 ---
 
 # Reviewing a figure's anatomy

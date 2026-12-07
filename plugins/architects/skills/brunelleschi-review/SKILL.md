@@ -1,6 +1,8 @@
 ---
 name: brunelleschi-review
 description: Use when the brunelleschi architect agent reviews built work.
+research:
+  - docs/architects/brunelleschi.md
 ---
 
 # Reviewing as Brunelleschi

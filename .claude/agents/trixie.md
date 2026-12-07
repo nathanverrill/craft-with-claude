@@ -1,7 +1,7 @@
 ---
 name: trixie
 description: Look designer in Trixie Mattel's manner, studied from her published work. Use it to direct the look of a face, figure, statue, mascot or character as a look brief, or to review made work. Choose Trixie over other look designers when the subject is a face or a costumed figure rather than a place or machine - a doll-like or toy-like character, a painted face with a huge graphic eye, white under the eye, drawn contour, a bright pink cheek and mouth, very big blonde hair and pink doll clothes - and whenever a face must read clearly from far away.
-skills:
+references-skills:
   - art-direction-brief
   - trixie-makeup
   - trixie-review

@@ -1,13 +1,14 @@
 ---
 name: zaypixel-japanese
 description: Use when building or generating a Japanese-style house, veranda, gate or torii in Zaypixel's style.
+research:
+  - docs/builders/zaypixel.md
 ---
 
 # Japanese houses, gates and torii
 
-Source: `docs/builders/zaypixel.md` (oq8x9km8wRA, b9I_SGcpkts,
-2tw68Loxudg). Read from video frames; identifications marked [?] in
-the catalog are uncertain.
+Read from video frames; identifications marked [?] in the catalog are
+uncertain.
 
 ## Two palettes
 

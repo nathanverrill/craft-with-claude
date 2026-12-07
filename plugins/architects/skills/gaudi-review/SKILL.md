@@ -1,6 +1,8 @@
 ---
 name: gaudi-review
 description: Use when reviewing built work in Antoni Gaudí's manner.
+research:
+  - docs/architects/gaudi.md
 ---
 
 # Reviewing as Gaudí

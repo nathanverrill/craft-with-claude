@@ -1,14 +1,13 @@
 ---
 name: cortez-build
 description: Use whenever a Japanese-style building, a set of stock houses with variants, a shrine, pagoda, castle compound or a small garden landscape is designed, generated or reviewed in Cortezerino's style.
+research:
+  - docs/builders/cortez.md
 ---
 
 # Building the Cortez way
 
-Techniques studied from Cortezerino (YouTube @Cortezerino, narrated
-block-for-block tutorials, mostly Japanese builds). The full catalog
-with source videos is `docs/builders/cortez.md`. This skill is the
-process; the topic skills hold the detail:
+This skill is the process; the topic skills hold the detail:
 
 | Part of the build | Skill |
 |---|---|

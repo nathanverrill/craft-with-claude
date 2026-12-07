@@ -1,6 +1,8 @@
 ---
 name: fraser-light
 description: Use when a look brief or review needs a specific light setup in Greig Fraser's manner.
+research:
+  - docs/designers/fraser.md
 ---
 
 # Fraser's light setups

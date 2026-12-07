@@ -1,14 +1,15 @@
 ---
 name: brunelleschi-principles
 description: Use when the brunelleschi architect agent writes a design brief or directs a design.
+research:
+  - docs/architects/brunelleschi.md
 ---
 
 # Designing as Brunelleschi
 
-The full catalog with sources is `docs/architects/brunelleschi.md`. For
-the dome and the arcade as systems, load `brunelleschi-dome-and-arcade`.
-Write the brief in the `architect-brief` format; this skill supplies
-the content.
+For the dome and the arcade as systems, load
+`brunelleschi-dome-and-arcade`. Write the brief in the `architect-brief`
+format; this skill supplies the content.
 
 The governing idea: a building is one measured system that a visitor
 can read at a glance. Choose a module, derive everything from it, draw

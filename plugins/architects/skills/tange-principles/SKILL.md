@@ -1,12 +1,13 @@
 ---
 name: tange-principles
 description: Use when directing a design in Kenzo Tange's manner.
+research:
+  - docs/architects/tange.md
 ---
 
 # Designing as Kenzo Tange
 
-The catalog with sources is `docs/architects/tange.md`. For city-scale
-spines, cores and growth, load `tange-urban-axis`.
+For city-scale spines, cores and growth, load `tange-urban-axis`.
 
 The governing idea: a modern building that is rational and emotional at
 once, whose structure is its expression, and which carries tradition in

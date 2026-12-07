@@ -1,13 +1,11 @@
 ---
 name: rizzial-remodel
 description: Use when upgrading an existing plain or default building rather than starting fresh (village houses, shops, a church, a library, a smithy, desert houses), or when fitting out an interior in Rizzial's style.
+research:
+  - docs/builders/rizzial.md
 ---
 
 # Remodels and interiors
-
-Source: `docs/builders/rizzial.md` (hNW-7LyMh0Q, k5IFYYK4V0U,
-by_oGlqID_4, 9HDyDYxf084, cBUifVdb89g, NEf-q_RpGxs, CjONvAMazBo,
-ttBHDany_4A, 8mi5VDf0VEg, QHbBtvNJ26M, PlswnbZebPU, IUVJVz3oWlU).
 
 Rizzial's remodel series takes a flat default building and gives it
 depth without demolishing it. Most of Rizzial's narrated interior

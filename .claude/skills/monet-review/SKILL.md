@@ -1,6 +1,8 @@
 ---
 name: monet-review
 description: Use when reviewing a made place, garden, stretch of water, facade or scene in Claude Monet's manner.
+research:
+  - docs/designers/monet.md
 ---
 
 # Reviewing in Monet's manner

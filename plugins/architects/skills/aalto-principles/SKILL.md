@@ -1,11 +1,11 @@
 ---
 name: aalto-principles
 description: Use when directing a design in Alvar Aalto's manner.
+research:
+  - docs/architects/aalto.md
 ---
 
 # Aalto's design language
-
-The catalog with sources is `docs/architects/aalto.md`.
 
 Aalto's test for every decision: how does this feel to the person
 using it, in body and mind, including the tired, the ill and the old?

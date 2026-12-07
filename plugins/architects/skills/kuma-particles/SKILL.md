@@ -1,15 +1,16 @@
 ---
 name: kuma-particles
 description: Use when a Kengo Kuma design or review turns on screens, louvres, lattices, porous walls or layered eaves.
+research:
+  - docs/architects/kuma.md
 ---
 
 # Particles, louvres and lattices
 
 Kuma calls it breaking architecture down into particles: a wall, roof or
 structure made of many small, similar members instead of one continuous
-surface. *Anti-Object* ends with it (Stone Museum); his later work uses it
-at every scale, from a house to a national stadium. Catalog:
-`docs/architects/kuma.md`.
+surface. *Anti-Object* ends with it (Stone Museum); his later work uses
+it at every scale, from a house to a national stadium.
 
 ## Why
 

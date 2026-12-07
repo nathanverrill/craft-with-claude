@@ -1,6 +1,8 @@
 ---
 name: zaypixel-cottage
 description: Use when building or generating a cozy cottage, cabin or small two-storey house in Zaypixel's style.
+research:
+  - docs/builders/zaypixel.md
 ---
 
 # Cottages and cabins

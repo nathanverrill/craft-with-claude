@@ -1,15 +1,16 @@
 ---
 name: f1-rules
 description: Use when directing or fact-checking a Formula 1 scene (2026 season rules) - what goes where and in what count. The weekend format, the starting grid (two staggered columns, 8 m per car, 22 cars), the start gantry and its five red lights, the formation lap, flags and light panels, marshal posts, safety car and virtual safety car, the pit lane (fast lane, inner lane, lines, lights, pit wall), garages and the pit stop crew, parc ferme, the podium, the chequered flag, the yellow detection line that replaced DRS, tyre colours, car numbers, the halo and main car dimensions, points, and the 2026 teams, drivers and colours. Sizes in metres where sourced, working values labelled. General track dimensions are in rwanda-circuit.
+research:
+  - docs/designers/f1.md
 ---
 
 # Formula 1 rules as direction (2026)
 
-The record with sources is `docs/designers/f1.md`. Article numbers in
-brackets refer to the FIA documents listed there: `B`, `A` and `C` are
-the 2026 F1 sporting, general and technical regulations, `H` and `O`
-are appendices to the International Sporting Code. `F1-` and `MS-`
-keys are explainers and press.
+Article numbers in brackets refer to FIA documents:
+`B`, `A` and `C` are the 2026 F1 sporting, general and technical
+regulations, `H` and `O` are appendices to the International Sporting
+Code. `F1-` and `MS-` keys are explainers and press.
 
 These are the 2026 rules, read on 2026-12-02. The rules change every
 year. Say which season a scene shows.

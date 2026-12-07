@@ -1,13 +1,11 @@
 ---
 name: grian-surroundings
 description: Use when shaping or generating the ground around a build in Grian's style.
+research:
+  - docs/builders/grian.md
 ---
 
 # Ground, trees, paths, bridges
-
-Source: `docs/builders/grian.md` (ZG88g1Gbc20, 4vCYV-aqG7Q,
-TRVIFdGT1eY, AfxKpCvZRh8, 9rZ9X_xf1Og, eTzaV3-QwA0, _vbNeYh3C54,
-HUzggMjVze8).
 
 A build that sticks out of flat ground looks pasted in. Every build
 gets a transition: a path from the door, a garden or farm or patio,

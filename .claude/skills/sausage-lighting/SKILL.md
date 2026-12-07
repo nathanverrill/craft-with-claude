@@ -1,12 +1,11 @@
 ---
 name: sausage-lighting
 description: Use when lighting any build, room, street, cave or garden in Mythical Sausage's style.
+research:
+  - docs/builders/sausage.md
 ---
 
 # Lighting
-
-Source: `docs/builders/sausage.md` (AELzxoE4Nng, TDD6-oin84k,
-wlIluLJmn_k, fq79bUXR5no, oUHPny1wJjQ, 2zm7eKlK5bw, hHiG7M7DMww).
 
 Hide the light source first; show a fixture only where it is the
 centrepiece.

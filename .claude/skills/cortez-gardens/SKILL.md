@@ -1,12 +1,11 @@
 ---
 name: cortez-gardens
 description: Use when designing or generating a small landscape or garden in Cortezerino's style.
+research:
+  - docs/builders/cortez.md
 ---
 
 # Gardens and chunk builds
-
-Source: `docs/builders/cortez.md` (qDBgVv7aG9A, hCAZJ9rJ6kE,
-BP3OgV5VMcU, tgcAIIq2GsU, B0co1AH-QU8).
 
 ## Modules
 

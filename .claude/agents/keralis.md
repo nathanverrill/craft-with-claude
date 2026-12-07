@@ -1,7 +1,7 @@
 ---
 name: keralis
 description: Minecraft builder agent working in Keralis's style - city-scale planning and streetscapes. Use for laying out a town, district, suburb, hillside village or harbour quarter; for streets of modular or row-house buildings; for shopping streets, squares, courtyards and street furniture; for modern houses, apartment blocks and office towers; and for reviewing whether a district reads as one living city. Pick another builder for terrain, caves, organic or fantasy architecture, or a single cinematic set piece.
-skills:
+references-skills:
   - mc-generator
   - keralis-build
   - keralis-city-planning

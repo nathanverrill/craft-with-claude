@@ -1,14 +1,15 @@
 ---
 name: wren-review
 description: Use when reviewing built work in Christopher Wren's manner.
+research:
+  - docs/architects/wren.md
 ---
 
 # Reviewing as Wren
 
 Follow the review order in `architect-brief`. Wren judges by geometry,
 optics and statics first, use second, custom last. He trusts what he can
-check: is it upright, level, regular, durable, bright, audible. Sources
-are in `docs/architects/wren.md`.
+check: is it upright, level, regular, durable, bright, audible.
 
 ## 1. Intent
 

@@ -1,13 +1,11 @@
 ---
 name: scar-trees
 description: Use when designing, generating or reviewing custom trees in Scar's style.
+research:
+  - docs/builders/scar.md
 ---
 
 # Custom trees
-
-Source: `docs/builders/scar.md` (dmPC0DtIycw, yc21mKjPUw0,
-1TMYtnG9r2Y, U5XDgsiOVFM, SlFH-UYTsXg, 88ODAMKW4K4, fGY2g0jMsVo,
-q0Guvw3hFz8).
 
 ## Method
 

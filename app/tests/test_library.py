@@ -36,19 +36,19 @@ def corpus(tmp_path, monkeypatch):
     (root / ".claude/agents").mkdir(parents=True)
     (root / ".claude/agents/trixie.md").write_text(
         "---\nname: trixie\ndescription: Look designer for a doll-like face and big blonde hair.\n"
-        "skills:\n  - trixie-makeup\n  - mc-generator\neffort: low\n---\n\nYou design faces.\n")
+        "references-skills:\n  - trixie-makeup\n  - mc-generator\neffort: low\n---\n\nYou design faces.\n")
     (root / ".claude/skills/mc-generator").mkdir(parents=True)
     (root / ".claude/skills/mc-generator/SKILL.md").write_text(
         "---\nname: mc-generator\ndescription: Use whenever a build is written down.\n---\n# Grids\n\nLayers.\n")
     (root / "plugins/architects/agents").mkdir(parents=True)
     (root / "plugins/architects/agents/hadid.md").write_text(
         "---\nname: hadid\ndescription: Architect of flowing civic buildings and stations.\n"
-        "skills:\n  - hadid-ground\n  - mc-generator\n---\n\nMovement is the subject.\n")
+        "references-skills:\n  - hadid-ground\n  - mc-generator\n---\n\nMovement is the subject.\n")
     (root / "plugins/architects/skills/hadid-ground").mkdir(parents=True)
     (root / "plugins/architects/skills/hadid-ground/SKILL.md").write_text(
-        "---\nname: hadid-ground\ndescription: Use when the ground rises into the building.\n---\n"
-        "# Ground\n\nSweeping angular sculptural ramps, after Wright's terraces "
-        "(sources in `docs/architects/wright.md`).\n")
+        "---\nname: hadid-ground\ndescription: Use when the ground rises into the building.\n"
+        "research:\n  - docs/architects/wright.md\n---\n"
+        "# Ground\n\nSweeping angular sculptural ramps, after Wright's terraces.\n")
     monkeypatch.setattr(lib, "embed", fake_embed)
     (tmp_path / "plugins").mkdir()  # Claude Code's plugin folder, with no plugin installed
     monkeypatch.setattr(lib, "PLUGINS_FILE", tmp_path / "plugins" / "installed_plugins.json")
@@ -110,8 +110,10 @@ def test_agent_and_skill_searches_return_records(corpus):
     assert agents[0]["invoke_as"] == "trixie"
     assert agents[0]["references_skills"] == ["mc-generator", "trixie-makeup"]
     skills = lib.find("skill", "angular sculptural forms for hair", db=db)
-    assert skills[0]["invoke_as"] == "architects:hadid-ground" and skills[0]["attribution"] == ["wright"]
-    assert skills[0]["referenced_by"] == ["architects:hadid"]
+    assert skills[0]["invoke_as"] == "architects:hadid-ground" and skills[0]["referenced_by"] == ["architects:hadid"]
+    assert "attribution" not in skills[0] and "research" not in skills[0]["metadata"]  # provenance on request
+    full = lib.find("skill", "angular sculptural forms for hair", db=db, provenance=True)[0]
+    assert full["attribution"] == ["wright"] and full["research"] == ["docs/architects/wright.md"]
     assert all(s["installed"] for s in lib.find("skill", "angular sculptural", installed_only=True, db=db))
 
 
@@ -149,7 +151,8 @@ def test_hybrid_search_finds_by_words_and_filters_by_person(corpus):
     lib.index(root, db, log=lambda *_: None)
     hits = lib.search("overhangs roof", db=db)
     assert hits[0]["person"] == "wright" and "Roofs" in hits[0]["heading"]
-    assert hits[0]["sources"] == ["https://example.org/wright"]
+    assert "sources" not in hits[0]  # provenance only on request
+    assert lib.search("overhangs roof", db=db, provenance=True)[0]["sources"] == ["https://example.org/wright"]
     assert all(h["person"] == "trixie" for h in lib.search("colour", person="trixie", db=db))
 
 

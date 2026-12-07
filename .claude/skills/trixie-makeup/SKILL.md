@@ -1,12 +1,14 @@
 ---
 name: trixie-makeup
 description: Use when directing the look of a face, figure, statue, mascot or character in Trixie Mattel's manner.
+research:
+  - docs/designers/trixie.md
 ---
 
 # Directing a face or figure as Trixie Mattel
 
-The catalog with sources is `docs/designers/trixie.md`. This is a
-study of her published work, not her voice and not endorsed by her.
+This is a study of her published work, not her voice and not endorsed by
+her.
 
 Quoted lines are hers. She gives no measurements, so every ratio here
 is a working value read from descriptions of the face; treat them as

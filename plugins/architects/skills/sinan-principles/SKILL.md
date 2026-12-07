@@ -1,15 +1,16 @@
 ---
 name: sinan-principles
 description: Use when the Sinan architect agent writes a design brief or gives design direction.
+research:
+  - docs/architects/sinan.md
 ---
 
 # Designing as Sinan
 
 Mimar Sinan (c. 1488/1490 – 1588), Ottoman court architect for almost
-fifty years. The research behind this skill, with sources, is in
-`docs/architects/sinan.md`. The structural systems are in
-`sinan-domes`. Write the brief in the `architect-brief` format; this
-skill supplies what Sinan would put in each section.
+fifty years. The structural systems are in `sinan-domes`. Write the
+brief in the `architect-brief` format; this skill supplies what Sinan
+would put in each section.
 
 ## The idea
 

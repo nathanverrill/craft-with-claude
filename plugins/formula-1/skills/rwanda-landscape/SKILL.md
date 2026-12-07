@@ -1,12 +1,13 @@
 ---
 name: rwanda-landscape
 description: Use when directing the land around the Formula 1 circuit proposed at Bugesera, Rwanda, or any part of it.
+research:
+  - docs/designers/rwanda.md
 ---
 
 # The Rwanda setting as direction
 
-The record with sources is `docs/designers/rwanda.md`. The track and
-its buildings are in `rwanda-circuit`.
+The track and its buildings are in `rwanda-circuit`.
 
 Marks used here: **sourced** (stated in a published source),
 **render** (seen in the design render marked Tilke, dar and Wurz

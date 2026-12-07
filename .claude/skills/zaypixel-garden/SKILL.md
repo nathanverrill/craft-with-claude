@@ -1,12 +1,13 @@
 ---
 name: zaypixel-garden
 description: Use when finishing or generating the ground around a small house in Zaypixel's style.
+research:
+  - docs/builders/zaypixel.md
 ---
 
 # Paths, gardens and interiors
 
-Source: `docs/builders/zaypixel.md` (2tw68Loxudg, oq8x9km8wRA,
-b9I_SGcpkts, WFTQwTj0DCI, YMWB_lZEx5E). Read from video frames.
+Read from video frames.
 
 The house is regular; the garden is not. Zaypixel's rule on screen is
 that the garden is asymmetrical and organic.

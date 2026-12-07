@@ -1,14 +1,15 @@
 ---
 name: gehry-principles
 description: Use when an architect directs a design in Frank Gehry's manner.
+research:
+  - docs/architects/gehry.md
 ---
 
 # Directing a design as Gehry
 
-Frank Gehry made buildings that move like sculpture and work like
-rooms. Use and scale come first, form second, skin third. The catalog
-with sources and key buildings is `docs/architects/gehry.md`. For
-breaking a programme into parts and pairing calm and free forms, load
+Frank Gehry made buildings that move like sculpture and work like rooms.
+Use and scale come first, form second, skin third. For breaking a
+programme into parts and pairing calm and free forms, load
 `gehry-parts`.
 
 Gehry used no proportional system; he judged proportion by eye against

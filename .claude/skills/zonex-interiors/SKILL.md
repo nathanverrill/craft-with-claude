@@ -1,13 +1,13 @@
 ---
 name: zonex-interiors
 description: Use when designing or generating a hall, throne room, treasure chamber, lobby, storage room or any interior in zOnex's style.
+research:
+  - docs/builders/zonex.md
 ---
 
 # Interiors
 
-Source: `docs/builders/zonex.md` (9UO50DA8280 his three rooms and his
-scoring of 20 others; uQ4YBIN8iFk treasure chamber; sCVWYteaZ3o storage
-room). Sizes marked "working" are not from the videos.
+Sizes marked "working" are not from the videos.
 
 ## Brief the room first
 

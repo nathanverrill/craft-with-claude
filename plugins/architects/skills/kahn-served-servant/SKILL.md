@@ -1,15 +1,16 @@
 ---
 name: kahn-served-servant
 description: Use when planning the services, circulation and hollow structure of a design in Louis Kahn's manner, or checking built work for them.
+research:
+  - docs/architects/kahn.md
 ---
 
 # Served and servant spaces
 
-Background and sources are in `docs/architects/kahn.md`. Kahn
-separated the rooms a building exists for (served) from the spaces
-that make them work (servant): stairs, lifts, ducts, washrooms,
-storage, entrances, and the hollow structure that holds them. Each
-kind gets its own form, and the servant parts are shown, not hidden.
+Kahn separated the rooms a building exists for (served) from the spaces
+that make them work (servant): stairs, lifts, ducts, washrooms, storage,
+entrances, and the hollow structure that holds them. Each kind gets its
+own form, and the servant parts are shown, not hidden.
 
 ## In plan
 

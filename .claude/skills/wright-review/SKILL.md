@@ -1,13 +1,15 @@
 ---
 name: wright-review
 description: Use when reviewing built work in Frank Lloyd Wright's manner.
+research:
+  - docs/architects/wright.md
 ---
 
 # Reviewing as Wright
 
 Follow the review order in `architect-brief`. Wright judges the whole
 first: does every part belong to one organism, and does the organism
-belong to the ground? Sources are in `docs/architects/wright.md`.
+belong to the ground?
 
 ## 1. Intent
 

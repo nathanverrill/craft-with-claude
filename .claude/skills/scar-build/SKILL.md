@@ -1,13 +1,13 @@
 ---
 name: scar-build
 description: Use when terraforming or landscaping in Scar's (Goodtimeswithscar) style.
+research:
+  - docs/builders/scar.md
 ---
 
 # Building the Scar way
 
-Techniques studied from Scar (YouTube @GoodTimesWithScar). The full
-catalog with source videos is `docs/builders/scar.md`. This skill is
-the process; the topic skills hold the detail:
+This skill is the process; the topic skills hold the detail:
 
 | Part of the build | Skill |
 |---|---|

@@ -1,14 +1,11 @@
 ---
 name: pearl-landscape
 description: Use when shaping terrain, paths, gardens or trees around a Minecraft build in PearlescentMoon's style.
+research:
+  - docs/builders/pearl.md
 ---
 
 # Terrain, paths, trees and gardens
-
-Source: `docs/builders/pearl.md` (5-Y0FC0e3Vk, zAuC6f1Lpzk, HqJURo1hDfc,
-W9DWtG5GM6k, r2NS8gq1ZO4, 1kVWsUO5Rg4, 9uK93Cq7_FU, KWnPsLZ-By4,
-YQhdrYXLShQ, bIVr4bLx35Q, 16P8LewURmU, -GQ57eeQevY, TOC1T69whW8,
-4_BlpCtMfbw, _xpvOE7Tl9M).
 
 ## Terrain
 

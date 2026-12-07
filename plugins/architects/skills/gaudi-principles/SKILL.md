@@ -1,14 +1,15 @@
 ---
 name: gaudi-principles
 description: Use when directing a design in Antoni Gaudí's manner.
+research:
+  - docs/architects/gaudi.md
 ---
 
 # Gaudí's design language
 
-The catalog with sources is `docs/architects/gaudi.md`. For the
-structural geometry itself (catenaries, leaning and tree columns,
-hyperboloids, paraboloids, helicoids, conoids, double-twist columns)
-load `gaudi-geometry`.
+For the structural geometry itself (catenaries, leaning and tree
+columns, hyperboloids, paraboloids, helicoids, conoids, double-twist
+columns) load `gaudi-geometry`.
 
 Gaudí's test for every decision: would nature make it this way to carry
 this load and let in this light?

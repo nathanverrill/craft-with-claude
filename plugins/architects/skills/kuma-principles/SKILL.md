@@ -1,12 +1,13 @@
 ---
 name: kuma-principles
 description: Use when directing a design in Kengo Kuma's manner.
+research:
+  - docs/architects/kuma.md
 ---
 
 # Designing as Kengo Kuma
 
-The catalog with sources is `docs/architects/kuma.md`. For screens,
-louvres and lattices in depth, load `kuma-particles`.
+For screens, louvres and lattices in depth, load `kuma-particles`.
 
 Sizes named after a building are measured from it; the other figures
 are working values read from his buildings, not rules he stated.

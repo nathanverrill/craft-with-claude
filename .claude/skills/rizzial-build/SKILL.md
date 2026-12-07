@@ -1,15 +1,15 @@
 ---
 name: rizzial-build
 description: Use whenever a house, cottage, farmhouse, stable, shop, small civic building or village-scale street is built, generated, remodelled or reviewed in Rizzial's style.
+research:
+  - docs/builders/rizzial.md
 ---
 
 # Building the Rizzial way
 
-Techniques studied from Rizzial (YouTube @Rizzial). The full catalog with
-source videos is `docs/builders/rizzial.md`. Rizzial builds houses as
-recipes: exact sizes, cheap blocks, a fixed order of work, and one
-feature that gives each house its character. This skill is the process;
-the topic skills hold the detail:
+Rizzial builds houses as recipes: exact sizes, cheap blocks, a fixed
+order of work, and one feature that gives each house its character. This
+skill is the process; the topic skills hold the detail:
 
 | Part of the build | Skill |
 |---|---|

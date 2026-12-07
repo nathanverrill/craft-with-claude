@@ -1,12 +1,11 @@
 ---
 name: bdubs-texture
 description: Use when texturing, weathering or detailing the outside of a Minecraft structure.
+research:
+  - docs/builders/bdubs.md
 ---
 
 # Texture and weathering
-
-Source: `docs/builders/bdubs.md` (EHRCJM3hiZI, X3gwVZto3cs,
-7jT6ryCWGeo, uddG1B_iZEU, O8nGhvr2PXU, NcgfFEEZXNY).
 
 Blocks are paint. Every variation must look caused: by shadow, by
 water, by age, by a repair. Variation with no cause is noise.

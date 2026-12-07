@@ -1,12 +1,11 @@
 ---
 name: scar-landscaping
 description: Use when landscaping around buildings or across open ground in Scar's style.
+research:
+  - docs/builders/scar.md
 ---
 
 # Landscaping and ground cover
-
-Source: `docs/builders/scar.md` (U5XDgsiOVFM, ul4XgkUcjgA,
-SlFH-UYTsXg, pIVakkWc4aM, 88ODAMKW4K4, dmPC0DtIycw).
 
 Landscaping is what makes separate buildings feel like one place
 (ul4XgkUcjgA).

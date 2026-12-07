@@ -1,6 +1,8 @@
 ---
 name: zonex-build
 description: Use whenever a large build is designed, generated or reviewed in zOnex's style.
+research:
+  - docs/builders/zonex.md
 ---
 
 # Building in zOnex's style

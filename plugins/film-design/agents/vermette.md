@@ -1,7 +1,7 @@
 ---
 name: vermette
 description: Look designer in the manner of Patrice Vermette, production designer of Dune, Dune Part Two and Dune Part Three. Use it to direct the look of a place, vehicle or object as a look brief, or to review work someone else made. Choose Vermette for whole cultures and their architecture, monumental carved or brutalist places, fortresses, palaces, caves and desert settlements, places shaped by a hostile climate, and vehicles that must look like they work. Choose Greig Fraser for light and atmosphere alone.
-skills:
+references-skills:
   - art-direction-brief
   - vermette-principles
   - vermette-review

@@ -21,29 +21,30 @@ server = MCPServer(name="craft-library", instructions=ABOUT)
 
 @server.tool(description=(
     "Agents ranked for a need, by their description and by what their instructions and skills say. "
-    "Each has invoke_as (the name to start it by), description, references_skills, research files and installed. "
-    "`namespace` limits to 'project' or plugins (one, a list or comma-separated)."))
+    "Each has invoke_as (the name to start it by), description, references_skills and installed. "
+    "`namespace` limits to 'project' or plugins (one, a list or comma-separated); `provenance` adds "
+    "research files."))
 def search_agents(query: str, limit: int = 5, namespace: str | list[str] | None = None,
-                  installed_only: bool = False) -> list[dict]:
-    return library.find("agent", query, max(1, min(limit, 30)), namespace, installed_only)
+                  installed_only: bool = False, provenance: bool = False) -> list[dict]:
+    return library.find("agent", query, max(1, min(limit, 30)), namespace, installed_only, provenance=provenance)
 
 
 @server.tool(description=(
     "Skills (techniques) ranked for a need, from any discipline, by description and content. Any agent "
-    "may use any skill. Each has invoke_as, description, attribution (whose research it cites), "
-    "referenced_by (agents that list it) and installed."))
+    "may use any skill. Each has invoke_as, description, referenced_by (agents that list it) and "
+    "installed; `provenance` adds attribution and research files."))
 def search_skills(query: str, limit: int = 5, namespace: str | list[str] | None = None,
-                  installed_only: bool = False) -> list[dict]:
-    return library.find("skill", query, max(1, min(limit, 30)), namespace, installed_only)
+                  installed_only: bool = False, provenance: bool = False) -> list[dict]:
+    return library.find("skill", query, max(1, min(limit, 30)), namespace, installed_only, provenance=provenance)
 
 
 @server.tool(description=(
     "Passages of research, skills and agent instructions that answer a question, by words and meaning, "
-    "with file, heading, person and cited sources. `person` and `kind` ('research', 'skill', 'agent') "
-    "each take one value or a list."))
+    "with file, heading and person. `person` and `kind` ('research', 'skill', 'agent') each take one "
+    "value or a list; `provenance` adds the sources each passage cites."))
 def search_library(query: str, person: str | list[str] | None = None, kind: str | list[str] | None = None,
-                   k: int = 6) -> list[dict]:
-    return library.search(query, person=person, kind=kind, k=max(1, min(k, 30)))
+                   k: int = 6, provenance: bool = False) -> list[dict]:
+    return library.search(query, person=person, kind=kind, k=max(1, min(k, 30)), provenance=provenance)
 
 
 @server.tool(description="The views query_library can read (agents, skills, relationships, passages, "

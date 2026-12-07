@@ -1,12 +1,11 @@
 ---
 name: bawa-gardens
 description: Use when a design in Geoffrey Bawa's manner needs its landscape.
+research:
+  - docs/architects/bawa.md
 ---
 
 # Bawa's gardens and outdoor rooms
-
-Sources: `docs/architects/bawa.md` (Lunuganga, Ena de Silva House,
-Number 11, Bentota, Kandalama).
 
 ## The garden as rooms
 

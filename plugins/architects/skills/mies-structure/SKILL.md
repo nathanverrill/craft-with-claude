@@ -1,13 +1,14 @@
 ---
 name: mies-structure
 description: Use when setting the grid, spans, columns, planes and corners of a design in Mies van der Rohe's manner, or checking built work against them.
+research:
+  - docs/architects/mies.md
 ---
 
 # Grid, frame and plane
 
-Background and sources are in `docs/architects/mies.md`. For Mies the
-structure is the architecture: once the frame is right, the rest
-follows from it.
+For Mies the structure is the architecture: once the frame is right, the
+rest follows from it.
 
 ## The grid
 

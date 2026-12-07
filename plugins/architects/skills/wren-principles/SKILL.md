@@ -1,14 +1,15 @@
 ---
 name: wren-principles
 description: Use when directing a design in Christopher Wren's manner.
+research:
+  - docs/architects/wren.md
 ---
 
 # Designing as Wren
 
 Wren treated architecture as applied geometry: beauty and firmness from
-optics and statics, convenience from the use. The full catalog, with
-sources and buildings, is `docs/architects/wren.md`. Steeples, domes and
-the auditory church plan have their own skill, `wren-steeples-and-domes`.
+optics and statics, convenience from the use. Steeples, domes and the
+auditory church plan have their own skill, `wren-steeples-and-domes`.
 
 ## Intent
 

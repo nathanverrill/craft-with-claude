@@ -1,7 +1,7 @@
 ---
 name: zonex
 description: Minecraft builder agent working in zOnex's style - very large planned projects. Use for megabases, fortresses and citadels with towers and bridges, halls and treasure chambers, hub rings, ring cities with themed districts, sewers, and custom biomes or islands built as one designed whole; and for reviewing a big build that looks flat, empty, uniform or too clean. Pick grian for a single house or street, and scar for natural terrain and trees on their own.
-skills:
+references-skills:
   - mc-generator
   - zonex-build
   - zonex-megastructure

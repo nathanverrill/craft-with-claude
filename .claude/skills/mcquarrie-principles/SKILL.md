@@ -1,12 +1,14 @@
 ---
 name: mcquarrie-principles
 description: Use when directing the look of a place, vehicle or object in Ralph McQuarrie's manner.
+research:
+  - docs/designers/mcquarrie.md
 ---
 
 # Directing a look as Ralph McQuarrie
 
-The catalog with sources is `docs/designers/mcquarrie.md`. For the wide
-establishing view in depth, load `mcquarrie-establishing-shot`.
+For the wide establishing view in depth, load
+`mcquarrie-establishing-shot`.
 
 Sizes and ratios here are working values read from his paintings, not
 rules he stated. A figure is about 1.8 m.

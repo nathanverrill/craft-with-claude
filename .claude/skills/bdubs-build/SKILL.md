@@ -1,13 +1,13 @@
 ---
 name: bdubs-build
 description: Use whenever a Minecraft build is designed, generated, textured, landscaped or reviewed in BdoubleO100's style.
+research:
+  - docs/builders/bdubs.md
 ---
 
 # Building the BdoubleO100 way
 
-Techniques studied from BdoubleO100 ("Bdubs", YouTube @bdoubleo). The
-full catalog with source videos is `docs/builders/bdubs.md`. This skill
-is the process; the topic skills hold the detail:
+This skill is the process; the topic skills hold the detail:
 
 | Part of the build | Skill |
 |---|---|

@@ -1,13 +1,15 @@
 ---
 name: brunelleschi-dome-and-arcade
 description: Use when the brunelleschi architect agent directs or reviews a dome, a domed room, an arcade, a loggia or a basilican nave.
+research:
+  - docs/architects/brunelleschi.md
 ---
 
 # The dome and the arcade
 
-Background and sources: `docs/architects/brunelleschi.md`. Figures are
-from the cathedral records as reported by Vasari, the Museo Galileo and
-the cathedral works; metre values are rounded (1 braccio = 0.584 m).
+Figures are from the cathedral records as reported by Vasari, the Museo
+Galileo and the cathedral works; metre values are rounded (1 braccio =
+0.584 m).
 
 ## The great dome
 

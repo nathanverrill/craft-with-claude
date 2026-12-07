@@ -1,13 +1,11 @@
 ---
 name: sausage-facades
 description: Use when building or generating the outside of a building or a defensive wall in Mythical Sausage's style.
+research:
+  - docs/builders/sausage.md
 ---
 
 # Facades, walls, roofs and windows
-
-Source: `docs/builders/sausage.md` (S9RWxWDEwmw, p8-NPgNvZX8,
-ABqXpewIIxg, 1R6zyIN_rzo, hHiG7M7DMww, 1k9FL1gt6_8, oUHPny1wJjQ,
-2zm7eKlK5bw).
 
 ## Timber-frame house (the counted method)
 

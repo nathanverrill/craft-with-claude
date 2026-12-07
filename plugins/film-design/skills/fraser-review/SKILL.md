@@ -1,6 +1,8 @@
 ---
 name: fraser-review
 description: Use when reviewing made work (descriptions, images, renders) for light, atmosphere, colour and framing in Greig Fraser's manner.
+research:
+  - docs/designers/fraser.md
 ---
 
 # Reviewing as Greig Fraser

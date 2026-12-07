@@ -1,6 +1,8 @@
 ---
 name: palladio-review
 description: Use when Palladio reviews built work.
+research:
+  - docs/architects/palladio.md
 ---
 
 # Reviewing as Palladio

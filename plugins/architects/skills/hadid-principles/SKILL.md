@@ -1,14 +1,15 @@
 ---
 name: hadid-principles
 description: Use when an architect directs a design in Zaha Hadid's manner.
+research:
+  - docs/architects/hadid.md
 ---
 
 # Directing a design as Hadid
 
 Zaha Hadid designed buildings as movement made still: forces from the
 site and the city run through the plan, the ground lifts and folds into
-the building, and the public route is the heart of it. The catalog with
-sources and key buildings is `docs/architects/hadid.md`. For the ground,
+the building, and the public route is the heart of it. For the ground,
 landscape and the field-versus-object choice, load `hadid-ground`.
 
 Hadid used no fixed module or proportional system. Give proportion as

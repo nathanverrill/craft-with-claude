@@ -1,11 +1,11 @@
 ---
 name: scar-caves
 description: Use when carving or decorating an underground room, cave, cavern, throne room or tunnel in Scar's style.
+research:
+  - docs/builders/scar.md
 ---
 
 # Caves and underground rooms
-
-Source: `docs/builders/scar.md` (VNPYFyi15fU, Khf6OWHLY4E).
 
 ## Carving
 

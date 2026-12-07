@@ -1,15 +1,13 @@
 ---
 name: sausage-build
 description: Use whenever a survival-friendly house, base, cave base, church, wall, room or decorated space is designed, generated, furnished or reviewed in Mythical Sausage's style.
+research:
+  - docs/builders/sausage.md
 ---
 
 # Building the Mythical Sausage way
 
-Techniques studied from Mythical Sausage (YouTube @TheMythicalSausage:
-the How to Build tutorials, Building with Sausage, the build-ideas
-compilations). The full catalog with source videos is
-`docs/builders/sausage.md`. This skill is the process; the topic skills
-hold the detail:
+This skill is the process; the topic skills hold the detail:
 
 | Part of the build | Skill |
 |---|---|

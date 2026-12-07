@@ -1,14 +1,15 @@
 ---
 name: mondrian-principles
 description: Use when directing the look of a facade, floor, wall, room, plaza, object or whole composition in Piet Mondrian's neoplastic manner.
+research:
+  - docs/designers/mondrian.md
 ---
 
 # Directing a look in Mondrian's manner
 
-The catalog with sources is `docs/designers/mondrian.md`. It is a study
-of his published work, not his own words beyond the short quotes. For
-the grid itself (line width, count, intervals, the lozenge, the late
-bands), load `mondrian-grid`.
+This skill is a study of Mondrian's published work, not his own words beyond the short
+quotes. For the grid itself (line width, count, intervals, the lozenge,
+the late bands), load `mondrian-grid`.
 
 Mondrian gave principles and no measurements ("Numbers mean nothing to
 me"), and the lectures and conservation videos read for the catalog

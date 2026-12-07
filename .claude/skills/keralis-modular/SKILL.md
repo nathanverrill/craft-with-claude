@@ -1,12 +1,11 @@
 ---
 name: keralis-modular
 description: Use when a street, city block or terrace is made of repeated buildings.
+research:
+  - docs/builders/keralis.md
 ---
 
 # Modular blocks and row houses
-
-Source: `docs/builders/keralis.md` (oMEzxQs2Uro, Sb5BR99CkPU,
-sG4LAx3Efg4, q1l0b5VgHp0, s30rVgtECgU).
 
 ## The kit
 

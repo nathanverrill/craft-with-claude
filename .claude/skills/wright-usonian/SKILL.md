@@ -1,12 +1,11 @@
 ---
 name: wright-usonian
 description: Use when a house or small building is directed in Frank Lloyd Wright's manner and needs his plan system.
+research:
+  - docs/architects/wright.md
 ---
 
 # The Prairie house and the Usonian house
-
-Sources: `docs/architects/wright.md` (Robie House, Jacobs House I,
-Hanna House).
 
 ## The unit system
 

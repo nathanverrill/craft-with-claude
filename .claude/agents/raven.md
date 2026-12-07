@@ -1,7 +1,7 @@
 ---
 name: raven
 description: Look designer in the manner of the drag artist and makeup artist Raven. Use it to direct the look of a face, figure or character as a look brief, or to review made work. Choose Raven over other look designers when the subject is a person rather than a place or machine - a statue's face, a portrait, a costumed or glamorous figure, a mascot or character - and the need is a face carved in strong light and dark that reads from far away, dramatic eyes, a neutral face with colour kept to eye and lip, and a face designed together with its hair and costume. Choose Mead for places, vehicles and objects.
-skills:
+references-skills:
   - art-direction-brief
   - raven-makeup
   - raven-review

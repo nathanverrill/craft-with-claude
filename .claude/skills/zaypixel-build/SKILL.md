@@ -1,6 +1,8 @@
 ---
 name: zaypixel-build
 description: Use whenever a small house, cottage, Japanese house or other cozy single-plot build is designed, generated or reviewed in Zaypixel's style.
+research:
+  - docs/builders/zaypixel.md
 ---
 
 # Building the Zaypixel way
@@ -8,9 +10,7 @@ description: Use whenever a small house, cottage, Japanese house or other cozy s
 Techniques studied from Zaypixel (YouTube @Zaypixel), read from video
 frames: their tutorials have no narration, so the source is the
 on-screen material lists, step captions, measurement overlays and the
-picture. The full catalog, with what came from which kind of evidence,
-is `docs/builders/zaypixel.md`. This skill is the process; the topic
-skills hold the detail:
+picture. This skill is the process; the topic skills hold the detail:
 
 | Part of the build | Skill |
 |---|---|

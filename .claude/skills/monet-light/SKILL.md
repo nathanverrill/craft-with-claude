@@ -1,13 +1,14 @@
 ---
 name: monet-light
 description: Use when a look brief or review in Claude Monet's manner turns on light.
+research:
+  - docs/designers/monet.md
 ---
 
 # Light, weather and the series in Monet's manner
 
-The catalog with sources is `docs/designers/monet.md`. General
-direction is in `monet-principles`. This is a study of his published
-work, not his own words beyond the short quotes.
+General direction is in `monet-principles`. This is a study of his
+published work, not his own words beyond the short quotes.
 
 Monet left no table of colours. The colours below are read from named
 paintings where one is given, as museums, critics and conservators

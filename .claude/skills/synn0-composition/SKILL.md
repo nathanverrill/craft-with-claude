@@ -1,12 +1,11 @@
 ---
 name: synn0-composition
 description: Use when laying out or reviewing a Minecraft build's sightlines, framing, reveals and approach.
+research:
+  - docs/builders/synn0.md
 ---
 
 # Composition and cinematography
-
-Source: `docs/builders/synn0.md` (videos aC6yDoVmaUI, Nu-gKbHxtaA,
-CxrBHVySi1o, QiHOgKpZ0AM, le_fPW838XE, 56UPKxl9uzc).
 
 ## Rules
 

@@ -1,13 +1,14 @@
 ---
 name: mclaren-sponsors
 description: Use when placing sponsor names or marks on a McLaren Formula 1 car, garage, pit wall, board or kit, or when checking them.
+research:
+  - docs/designers/mclaren.md
 ---
 
 # Placing McLaren's sponsors
 
-The full list with sources is `docs/designers/mclaren.md`. It is for
-the 2026 season, researched 2026-12-02. Sponsors change each season:
-check the date before using this. This is a study of published
+This list is for the 2026 season, researched 2026-12-02. Sponsors change each
+season: check the date before using this. This is a study of published
 material, not affiliated with or endorsed by McLaren or any sponsor.
 
 Placements are as sources report them. Brand colours are each

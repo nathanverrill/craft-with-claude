@@ -1,12 +1,11 @@
 ---
 name: pearl-organics
 description: Use when building or generating a creature, figure, statue or other organic sculpture in Minecraft (a dragon, an animal, a fish in a fountain, a giant tree creature, a mythic figure) in PearlescentMoon's style.
+research:
+  - docs/builders/pearl.md
 ---
 
 # Organics and statues
-
-Source: `docs/builders/pearl.md` (HqJURo1hDfc, dgW8_wfzm7M, bzNl9ZDJzvE,
-dI5gYxVJlus, r2NS8gq1ZO4, 16P8LewURmU, gUuA0xMFxiM).
 
 Pearl started as an organics builder; this is the core of the style.
 

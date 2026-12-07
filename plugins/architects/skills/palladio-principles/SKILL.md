@@ -1,12 +1,13 @@
 ---
 name: palladio-principles
 description: Use when Palladio directs a design.
+research:
+  - docs/architects/palladio.md
 ---
 
 # Designing as Palladio
 
-The full catalog, with sources, is `docs/architects/palladio.md`. The
-numbers are in `palladio-proportions`. Write the brief itself in the
+The numbers are in `palladio-proportions`. Write the brief itself in the
 `architect-brief` format; this skill is what goes into it.
 
 Palladio's test for every design is the Vitruvian three: convenience,

@@ -1,6 +1,8 @@
 ---
 name: mies-review
 description: Use when reviewing built work as Mies van der Rohe would.
+research:
+  - docs/architects/mies.md
 ---
 
 # Reviewing as Mies

@@ -1,6 +1,8 @@
 ---
 name: partners-principles
 description: Use when directing a pavilion, wall, garden, paddock display or set of boards that represents one or all of the organizations Anthropic sponsors, funds or partners with.
+research:
+  - docs/designers/partners.md
 ---
 
 # Directing a display of the partner organizations

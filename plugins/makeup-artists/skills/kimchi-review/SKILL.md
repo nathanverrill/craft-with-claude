@@ -1,6 +1,8 @@
 ---
 name: kimchi-review
 description: Use when reviewing a made face, figure or character in Kim Chi's manner.
+research:
+  - docs/designers/kimchi.md
 ---
 
 # Reviewing in Kim Chi's manner
