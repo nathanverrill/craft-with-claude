@@ -55,7 +55,6 @@ from . import ledger, live, stats, worlds
 from .builds import BUILDS
 from .geometry import (
     FACINGS,
-    FILL_LIMIT,
     MAX_Y,
     MIN_Y,
     Box,
@@ -63,6 +62,7 @@ from .geometry import (
     cell_commands,
     check_command,
     facing_from_yaw,
+    fill_edge,
     fill_commands,
     footprint,
     local_to_world,
@@ -72,12 +72,13 @@ from .geometry import (
 )
 from .rcon import Rcon, RconError
 from .region import World
+from .settings import number
 from .status import (
     THINKING,
     Status,
     in_background,
+    lift,
     locked,
-    LIFT,
     marker_over,
     run_ticker,
     site_of,
@@ -245,10 +246,14 @@ def player_pose(rcon: Rcon, player: str):
 
 
 EYE = 1.62  # eye height of a standing player
-REACH = 320  # blocks a look is followed
+REACH = 320  # BRIDGE_LOOK_REACH: blocks a look is followed
 
 
-def look_target(rcon: Rcon, pos, yaw: float, pitch: float, reach: int = REACH):
+def look_reach() -> int:
+    return number("BRIDGE_LOOK_REACH", REACH, 1)
+
+
+def look_target(rcon: Rcon, pos, yaw: float, pitch: float, reach: int | None = None):
     """Follow the player's line of sight to the first block that is not air,
     water or a plant. Returns (the block hit, the empty cell just before it),
     or None if nothing loaded is in the way."""
@@ -256,7 +261,7 @@ def look_target(rcon: Rcon, pos, yaw: float, pitch: float, reach: int = REACH):
     step = (-math.sin(yr) * math.cos(pr), -math.sin(pr), math.cos(yr) * math.cos(pr))
     eye = (pos[0], pos[1] + EYE, pos[2])
     before = tuple(math.floor(v) for v in eye)
-    for i in range(1, reach * 4):
+    for i in range(1, (reach or look_reach()) * 4):
         cell = tuple(math.floor(e + d * i / 4) for e, d in zip(eye, step))
         if cell == before:
             continue
@@ -293,7 +298,7 @@ def placement(rcon: Rcon, args):
     if args.look:
         target = look_target(rcon, pos, yaw, pitch)
         if not target:
-            raise SystemExit(f"{player} is not looking at anything within {REACH} blocks")
+            raise SystemExit(f"{player} is not looking at anything within {look_reach()} blocks")
         origin = target[1]
         return player, pos, origin, facing, forward, f"where {player} is looking"
     origin = origin_in_front(pos, forward, args.distance)
@@ -387,7 +392,7 @@ def send(rcon: Rcon, cmds: list[str], pace: float,
         if status:
             status.begin(len(live.steps(sturdy)))
         calls, problems = conn.place(sturdy, (lambda i, n: status.progress(i)) if status else None,
-                                     grow=grow)
+                                     grow=grow, stages=0 if pace > 0 else None)  # --pace: every layer
         for cmd in later:
             reply = rcon.command(cmd)
             if not reply.startswith(OK_REPLIES):
@@ -611,10 +616,11 @@ def marker_spot(rcon: Rcon, cell) -> tuple[int, int, int]:
     """Where the beacon floats over `cell`: LIFT blocks up in the open,
     lower under a cave roof or ceiling so it still fits in the air there."""
     x, y, z = cell
-    for k in range(1, LIFT + 3):
+    up = lift()
+    for k in range(1, up + 3):
         if not rcon.command(f"execute if block {x} {y + k} {z} #minecraft:replaceable").startswith("Test passed"):
             return x, y + max(0, k - 3), z  # room for the base, the beacon and its glass
-    return x, min(y + LIFT, MAX_Y - 2), z
+    return x, min(y + up, MAX_Y - 2), z
 
 
 TICKER = Path("out/ticker.pid")
@@ -888,8 +894,8 @@ def spec_box(lo, hi, block: str, mode: str = "") -> Box:
     if mode:
         if not FILL_MODE.fullmatch(mode):
             raise ValueError(f"'{mode}' is not hollow, outline, keep, destroy or replace <block>")
-        if max(abs(a - b) for a, b in zip(lo, hi)) >= FILL_LIMIT:
-            raise ValueError(f"a box with '{mode}' must be at most {FILL_LIMIT} blocks a side")
+        if max(abs(a - b) for a, b in zip(lo, hi)) >= (edge := fill_edge()):
+            raise ValueError(f"a box with '{mode}' must be at most {edge} blocks a side")
         block = f"{block} {mode}"
     return Box(*lo, *hi, block)
 
@@ -1076,9 +1082,71 @@ def cmd_cube(rcon: Rcon, args) -> None:
     grid = cube.to_grid(args.size, cells, name=args.name, origin=at, facing=args.facing)
     out = Path("out") / f"{ledger.slug(args.name)}.grid.json"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(json.dumps(grid, indent=1))
+    out.write_text(json.dumps(grid, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"Wrote {shown(out)}: {args.size[0]}x{args.size[1]}x{args.size[2]} from {at[0]} {at[1]} {at[2]} "
           f"facing {args.facing}, {len(grid['palette'])} kinds of block")
+
+
+def put_where(args, header: dict) -> tuple[list[int], str]:
+    """Where a cube was put, for checking it: --at (and --facing), the
+    frame of a build named by --on, the grid's own origin, or for a saved
+    .nbt the build list's entry that saved it."""
+    if args.at:
+        return list(args.at), args.facing or header.get("facing", "south")
+    if args.on:
+        entry = ledger.find(args.on)
+    elif header.get("origin"):
+        return list(header["origin"]), args.facing or header.get("facing", "south")
+    else:
+        entry = next((e for e in reversed(ledger.entries()) if e.get("saved") == Path(args.file).name), None)
+    if not entry or not entry.get("origin"):
+        raise SystemExit("Where was it put? Give --at X Y Z --facing F, or --on <name> from `bridge list`.")
+    return list(entry["origin"]), entry.get("facing", "south")
+
+
+def cmd_compare(rcon: Rcon, args) -> None:
+    """Check a grid or .nbt against the world cell by cell; write every
+    difference and a grid of just those cells to put them right."""
+    from . import cube
+    try:
+        header, size, cells = cube.load(args.file)
+    except (OSError, ValueError, KeyError) as e:
+        raise SystemExit(f"{args.file}: {e}") from e
+    name = args.name or header.get("name") or Path(args.file).stem
+    at, facing = put_where(args, header)
+    flush_if_changed(rcon, args.flush)  # reads the save on disk
+    world = World(os.environ.get("WORLD_REGION_DIR") or worlds.region_dir())
+    diffs = cube.compare(cells, world, at, dict(FACINGS)[facing])
+    kinds: dict[str, int] = {}
+    for d in diffs:
+        kind = d["kind"].split()[0] if d["kind"].startswith("state") else d["kind"]
+        kinds[kind] = kinds.get(kind, 0) + 1
+    stem = ledger.slug(name)
+    report = Path("out") / f"{stem}.compare.json"
+    report.parent.mkdir(exist_ok=True)
+    report.write_text(json.dumps({"name": name, "file": shown(Path(args.file)), "origin": at, "facing": facing,
+                                  "size": list(size), "cells": len(cells), "differ": len(diffs),
+                                  "kinds": kinds, "differences": diffs}, indent=1), encoding="utf-8")
+    stats.log_event("compare", name=name, cells=len(cells), differ=len(diffs), kinds=kinds)
+    print(f"Compared {name} ({size[0]}x{size[1]}x{size[2]}) at {at[0]} {at[1]} {at[2]} facing {facing}: "
+          f"{len(cells) - len(diffs)} of {len(cells)} cells as wanted")
+    if not diffs:
+        return
+    print(f"{len(diffs)} differ: " + ", ".join(f"{n} {k}" for k, n in sorted(kinds.items(), key=lambda kv: -kv[1])))
+    groups: dict[tuple, list] = {}
+    for d in diffs:
+        groups.setdefault((d["want"], d["found"], d["kind"]), []).append(d["at"])
+    ranked = sorted(groups.items(), key=lambda g: (-len(g[1]), g[0]))
+    for (want, found, kind), spots in ranked[:args.show]:
+        print(f"  {len(spots)} x {want} -> {found} ({kind}), first at {spots[0][0]} {spots[0][1]} {spots[0][2]}")
+    if len(ranked) > args.show:
+        print(f"  ... {len(ranked) - args.show} more kinds of difference")
+    fix = Path("out") / f"{stem}.fix.grid.json"
+    grid = cube.to_grid(size, {tuple(d["cell"]): d["want"] for d in diffs}, name=name, origin=at, facing=facing)
+    fix.write_text(json.dumps(grid, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"Every difference: {shown(report)}. Just those cells, to put again: "
+          f"python3 -m bridge put {shown(fix)} --say \"<the build's request words>\"")
+    sys.exit(1)
 
 
 def save_build(name: str, cells: dict, at, facing: str, say: str | None) -> Path:
@@ -1362,9 +1430,17 @@ def cmd_log(args) -> None:
     stats.log_event(args.kind, **dict(f.partition("=")[::2] for f in args.fields))
 
 
+def cmd_logs(args) -> None:
+    from . import serverlog
+    finished, added = serverlog.copy()
+    print(f"Server log copied to {shown(serverlog.DEST)} (addresses removed): "
+          f"{finished} finished log{'s' if finished != 1 else ''}, {added:,} new bytes of latest.log")
+
+
 def cmd_stats(args) -> None:
     if args.step == "collect":
         print(f"{stats.collect()} turns stored in {shown(stats.TURNS)}")
+        cmd_logs(args)  # each turn's end, before the container's copy of the log rotates away
     else:
         for snap in stats.snapshot_worlds():
             print(json.dumps(snap))
@@ -1403,13 +1479,13 @@ def cmd_pose(rcon: Rcon, args) -> None:
 # (setup, play) or without a lock on the world (the rest).
 OFFLINE = {"builds": cmd_builds, "setup": cmd_setup_action}
 NO_RCON = {"web": cmd_web, "list": cmd_list, "world": cmd_world, "saved": cmd_saved,
-           "log": cmd_log, "stats": cmd_stats, "report": cmd_report,
+           "log": cmd_log, "logs": cmd_logs, "stats": cmd_stats, "report": cmd_report,
            "chain": cmd_chain, "heard": lambda args: cmd_heard()}
 # Commands that talk to the server over one RCON connection.
 WITH_RCON = {"cmd": cmd_cmd, "pose": cmd_pose, "go": cmd_go, "survey": cmd_survey,
              "status": cmd_status, "spec": cmd_spec, "again": cmd_again, "undo": cmd_undo,
              "export": cmd_export, "place": cmd_place, "mural": cmd_mural,
-             "put": cmd_put, "cube": cmd_cube, "build": cmd_build}
+             "put": cmd_put, "cube": cmd_cube, "compare": cmd_compare, "build": cmd_build}
 
 
 def dispatch(args) -> None:
@@ -1556,6 +1632,16 @@ def main() -> None:
                         "all go at the first one's spot, in order")
     p.add_argument("--name", help="the build's name (default: the file's)")
     where(p, distance=None)  # default: the grid's own origin; --look, --at, --distance or --on to move it
+    p = sub.add_parser("compare", help="check a grid or .nbt against the world, cell by cell")
+    p.add_argument("file", help="the .grid.json or .nbt that was put")
+    p.add_argument("--at", nargs=3, type=int, metavar=("X", "Y", "Z"),
+                   help="where it was put (default: the grid's own origin, or the build list's entry for a saved .nbt)")
+    p.add_argument("--facing", choices=[name for name, _ in FACINGS])
+    p.add_argument("--on", metavar="NAME", help="in the frame of this build from `bridge list`")
+    p.add_argument("--name", help="the build's name (default: the file's)")
+    p.add_argument("--show", type=int, default=12, help="kinds of difference listed (default 12)")
+    p.add_argument("--flush", action="store_true",
+                   help="save the world first even if the bridge changed nothing (edits made in the game)")
     p = sub.add_parser("saved", help="find a saved build by what was asked for, as one put command")
     p.add_argument("request", nargs="*", help='e.g. "Bob the Drag Queen"; none lists every saved build')
     p = sub.add_parser("stats", help="collect Claude Code's session statistics into logs/")
@@ -1564,6 +1650,7 @@ def main() -> None:
     p.add_argument("--days", type=float, default=7, help="how far back (default 7)")
     p.add_argument("--since", help="from this date (YYYY-MM-DD) instead of --days")
     p.add_argument("--json", action="store_true", help="also write the data as JSON")
+    sub.add_parser("logs", help="copy the server's log into app/logs/minecraft/, addresses removed")
     p = sub.add_parser("log", help="(scripts) add an event to logs/events.jsonl")
     p.add_argument("kind")
     p.add_argument("fields", nargs="*", help="key=value")

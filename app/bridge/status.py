@@ -21,12 +21,14 @@ import secrets
 import time
 from pathlib import Path
 
+from .settings import number
+
 BAR = "craft:build"
 STATE = Path("out/status.json")
-SHOW_DONE = 4  # seconds the finished state stays up
+SHOW_DONE = 4  # BRIDGE_SHOW_DONE: seconds the finished state stays up
 PREFIX = "Claude: "  # every request bar starts with who is doing it
 COORDS = re.compile(r"-?\d+")
-LIFT = 10  # blocks the beacon floats above the ground at the build site
+LIFT = 10  # BRIDGE_BEACON_LIFT: blocks the beacon floats above the ground at the build site
 MAX_Y = 319
 LOCK = Path("out/status.lock")
 SOUNDS = {False: ("block.note_block.chime", 1.5), True: ("block.note_block.bass", 0.6)}
@@ -145,7 +147,17 @@ AGENT_COLORS = ["blue", "purple", "pink", "white", "green"]
 
 
 FAIL_TAG = "craft_fail"
-SHOW_FAILED = 15  # seconds a failure stays up, so it is noticed
+SHOW_FAILED = 15  # BRIDGE_SHOW_FAILED: seconds a failure stays up, so it is noticed
+
+
+def lift() -> int:
+    return number("BRIDGE_BEACON_LIFT", LIFT, 3)
+
+
+def shown_for(failed: bool) -> float:
+    """Seconds the end of a request stays up."""
+    return (number("BRIDGE_SHOW_FAILED", SHOW_FAILED, 0) if failed
+            else number("BRIDGE_SHOW_DONE", SHOW_DONE, 0))
 
 
 def _floating(text: dict) -> str:
@@ -198,7 +210,8 @@ def marker_over(site, top: int | None = None) -> tuple[int, int, int]:
     in a cave. Without `top`, LIFT above the build's bottom or 3 over its top,
     whichever is higher."""
     (x1, y1, z1), (x2, y2, z2) = site
-    y = top + LIFT if top is not None else max(y1 + LIFT, y2 + 3)
+    up = lift()
+    y = top + up if top is not None else max(y1 + up, y2 + 3)
     return (x1 + x2) // 2, min(y, MAX_Y - 2), (z1 + z2) // 2
 
 
@@ -420,13 +433,13 @@ class Status:
             # it should not: a child process waits and takes it down.
             saved = _lingering()
             saved[mine] = {"cells": [list(c) for c in self.placed],
-                           "until": time.time() + (SHOW_FAILED if failed else SHOW_DONE) + 2}
+                           "until": time.time() + shown_for(failed) + 2}
             LINGER.parent.mkdir(exist_ok=True)
             LINGER.write_text(json.dumps(saved))
             if not in_background():
                 return
         try:
-            time.sleep(SHOW_FAILED if failed else SHOW_DONE)
+            time.sleep(shown_for(failed))
             self._clear()
             if failed:
                 clear_alerts(self.rcon)

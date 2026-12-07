@@ -8,7 +8,9 @@ import math
 import re
 from typing import NamedTuple
 
-FILL_LIMIT = 32  # 32^3 = 32768, the vanilla /fill volume limit
+from .settings import number
+
+FILL_LIMIT = 32  # 32^3 = 32768, the vanilla /fill volume limit (BRIDGE_FILL_MAX, in blocks, if the server allows more)
 MIN_Y, MAX_Y = -64, 319
 
 # name, forward (dx, dz). Minecraft yaw: 0 = south, 90 = west.
@@ -55,9 +57,16 @@ def local_to_world(origin, forward, right: int, up: int, fwd: int) -> tuple[int,
     return (origin[0] - right * fz + fwd * fx, origin[1] + up, origin[2] + right * fx + fwd * fz)
 
 
+def fill_edge() -> int:
+    """The side of the largest cube one /fill may change: the cube root of
+    BRIDGE_FILL_MAX (blocks; only if the server's own limit was raised) or 32."""
+    return max(1, int(number("BRIDGE_FILL_MAX", FILL_LIMIT ** 3, 1) ** (1 / 3) + 1e-6))
+
+
 def _spans(lo: int, hi: int):
-    for start in range(lo, hi + 1, FILL_LIMIT):
-        yield start, min(start + FILL_LIMIT - 1, hi)
+    edge = fill_edge()
+    for start in range(lo, hi + 1, edge):
+        yield start, min(start + edge - 1, hi)
 
 
 def fill_commands(boxes, origin, forward) -> list[str]:
@@ -215,8 +224,9 @@ def check_command(cmd: str) -> str | None:
         return "not a plain fill or setblock command"
     if cmd.startswith("fill"):
         x1, y1, z1, x2, y2, z2 = map(int, cmd.split()[1:7])
-        if (abs(x2 - x1) + 1) * (abs(y2 - y1) + 1) * (abs(z2 - z1) + 1) > FILL_LIMIT ** 3:
-            return "fill is larger than 32768 blocks"
+        most = fill_edge() ** 3
+        if (abs(x2 - x1) + 1) * (abs(y2 - y1) + 1) * (abs(z2 - z1) + 1) > most:
+            return f"fill is larger than {most} blocks"
     return None
 
 

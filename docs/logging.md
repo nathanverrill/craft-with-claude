@@ -7,10 +7,19 @@ one can be checked against the other. Both stay on this computer and are gitigno
 
 | | Application (the bridge) | Minecraft server |
 | --- | --- | --- |
-| Where | `app/logs/` | `app/server/logs/` (`latest.log`; Paper's default is to compress each finished log beside it as `YYYY-MM-DD-N.log.gz`), and `docker compose --project-directory app logs mc` |
+| Where | `app/logs/` | `app/server/logs/` (`latest.log`; Paper's default is to compress each finished log beside it as `YYYY-MM-DD-N.log.gz`), copied with addresses removed to `app/logs/minecraft/`, and `docker compose --project-directory app logs mc` |
 | Format | JSON lines (`events.jsonl`, `blocks.jsonl`, `turns.jsonl`, `worlds.jsonl`) | Paper's text log, `[HH:MM:SS INFO]` |
 | Times | UTC, ISO 8601 with milliseconds (`2026-12-07T04:51:03.415Z`) | UTC (`TZ: UTC` in `docker-compose.yml`); the date is in the archive's name |
-| Archives | kept as they are; nothing rotates or deletes them | Paper compresses each finished log into `logs/`; the container's own copy keeps the last 10 files of 20 MB |
+| Archives | kept as they are; nothing rotates or deletes them | Paper compresses each finished log into `logs/`; the container's own copy keeps the last 10 files of 20 MB, which mcpq's debug lines fill in a few busy hours; `app/logs/minecraft/` keeps every log |
+
+## The copy in `app/logs/minecraft/`
+
+The server's folder is closed to Claude Code, and the container's copy rotates, so the bridge
+copies the server's log out: each finished `YYYY-MM-DD-N.log.gz` once, and `latest.log` from where
+the last copy stopped (whole lines only). Every IPv4 and IPv6 address, with its port, becomes
+`<address>` (a four-part version number such as a Java build can be caught too); player names stay.
+It runs when each turn ends (the Stop hook's `bridge stats collect`) and on `python3 -m bridge logs`.
+Read the server log there, not through `docker compose logs`.
 
 ## What the server records on its own
 
@@ -76,5 +85,5 @@ Commands sent outside a request have no id. The id is on the bars only, not in c
 
 The server log holds player names and, when a player joins, their network address; the bridge's
 `events.jsonl` holds prompts as typed. Neither is committed, neither is sent anywhere, and Claude
-is told not to read `app/server/` (see `CLAUDE.md`). Read the server log through
-`docker compose logs`, and strip addresses when showing it.
+is told not to read `app/server/` (see `CLAUDE.md`). Read the server log in `app/logs/minecraft/`,
+where addresses are already removed.

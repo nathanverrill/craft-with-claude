@@ -41,6 +41,34 @@ def test_growing_takes_a_tenth_of_a_second_a_layer_up_to_six():
     assert live.grow_seconds(tall, "0") == 0.0 and live.grow_seconds(tall, "2.5") == 2.5
 
 
+def test_growing_follows_its_settings(monkeypatch):
+    tall = {(x, y, 0): "stone" for x in range(20) for y in range(40)}
+    monkeypatch.setenv("BRIDGE_GROW_PER_LAYER", "0.05")
+    assert live.grow_seconds(tall) == 2.0
+    monkeypatch.setenv("BRIDGE_GROW_MAX", "1")
+    assert live.grow_seconds(tall) == 1.0
+    monkeypatch.setenv("BRIDGE_GROW_FROM", "1000")
+    assert live.grow_seconds(tall) == 0.0                         # 800 cells is now a small change
+    monkeypatch.setenv("BRIDGE_GROW_MAX", "lots")                  # not a number: the default
+    monkeypatch.setenv("BRIDGE_GROW_FROM", "")
+    assert live.grow_seconds(tall) == 2.0
+
+
+def test_a_build_shows_a_tenth_at_a_time(monkeypatch):
+    todo = live.steps({(0, y, 0): "stone" for y in range(40)} | {(1, 0, 0): "air", (1, 1, 0): "lily_pad"})
+    pauses = live.grow_pauses(todo, 5.0)
+    assert len(pauses) == 10 and sum(pauses.values()) == 5.0      # ten waits of half a second
+    solid = [i for i, step in enumerate(todo) if step[0][0] == "stone"]
+    assert max(pauses) == solid[-1]                               # the last wait comes after the top layer
+    assert all(i in solid for i in pauses)                        # never after air or plants
+    monkeypatch.setenv("BRIDGE_GROW_STEPS", "0")                  # 0: a wait after every layer, as before
+    assert len(live.grow_pauses(todo, 5.0)) == 40
+    monkeypatch.setenv("BRIDGE_GROW_STEPS", "4")
+    assert sorted(live.grow_pauses(todo, 2.0).values()) == [.5] * 4
+    assert live.grow_pauses(todo, 0.0) == {}                      # not growing: no waits
+    assert len(live.grow_pauses(live.steps({(0, 0, 0): "stone"}), 1.0)) == 1  # fewer layers than steps
+
+
 def test_plain_commands_before_a_sweep_can_go_live():
     cmds = ["fill 0 0 0 1 1 1 stone", "setblock 2 2 2 water", "fill 0 3 0 9 9 9 air replace gravel"]
     assert live.plain_prefix(cmds) == 2 and live.plain_prefix(cmds[2:]) == 0
@@ -100,7 +128,7 @@ def test_a_live_build_sends_fragile_blocks_after_the_rest(monkeypatch):
     class Conn:
         placed = None
 
-        def place(self, cells, progress=None, grow=0.0):
+        def place(self, cells, progress=None, grow=0.0, stages=None):
             Conn.placed = cells
             return 1, set()
 

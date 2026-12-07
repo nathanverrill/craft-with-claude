@@ -43,9 +43,10 @@ python3 -m bridge status agent scar "shaping the land"  # one bar per agent; `st
 python3 -m bridge survey --distance 10 --name site    # read the terrain ahead into app/out/
 python3 -m bridge survey --at 6 85 48 --facing south --width 80 --depth 64 --name site  # or from an exact spot
 python3 -m bridge run app/out/build.txt                   # run a generated build
-python3 -m bridge run app/out/build.txt --pace 60         # same, rising layer by layer over a minute (BRIDGE_GROW=0: all at once)
+python3 -m bridge run app/out/build.txt --pace 60         # same, rising layer by layer over a minute (for recording)
 python3 -m bridge cube --at 6 70 13 --facing south --size 20 12 20 --name hut   # what a cube holds now, as app/out/hut.grid.json
 python3 -m bridge put app/builds/hut/hut.grid.json --at 6 70 13 --facing south  # place a cube of blocks; also saves app/builds/<name>.nbt (later passes with the same --say are added to it)
+python3 -m bridge compare app/builds/hut/hut.grid.json --at 6 70 13 --facing south  # every cell checked against the world; writes app/out/hut.fix.grid.json of what differs
 python3 -m bridge put app/builds/stone_hut.nbt --look   # another one where you are looking
 python3 -m bridge mural app/art/water-lilies.jpg --width 128   # reproduce a picture in blocks (--preview-only to check first)
 python3 -m bridge export house 0 60 0 30 90 30        # save a box as app/builds/house.nbt
@@ -55,6 +56,7 @@ python3 -m bridge world new v3                        # switch to a fresh world-
 python3 -m bridge world load v2                       # switch back
 python3 -m bridge world save                          # archive the active world and its build list
 python3 -m bridge report --days 7 --json              # report from app/logs/: requests, time, tokens, builds
+python3 -m bridge logs                                # copy the server's log to app/logs/minecraft/, addresses removed (also done as each turn ends)
 python3 -m bridge saved "stone tower"                 # the `put` command for a saved build a request names
 python3 -m bridge web                                 # the phone page (port 8765) and whisper.cpp (port 8178)
 python3 -m bridge setup --language spanish            # only requests in Spanish are done; `off` to stop
@@ -68,14 +70,27 @@ docker compose --project-directory app down          # stop the server
 
 ## Settings
 
-Set in `app/.env` (by `setup` or by hand) or in the shell before a command.
+Set in `app/.env` (by `setup` or by hand) or in the shell before a command. A number setting that is not a number is ignored, with a warning.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
 | `MC_PLAYER` | who "me" is | the first player to join alone |
 | `LEVEL` | the active world folder in `app/server/` | set by `bridge world` |
 | `BRIDGE_LIVE` | `0` sends blocks over RCON only | the live connection when it answers |
-| `BRIDGE_GROW` | `0` puts a build in at once instead of layer by layer | on |
+| `BRIDGE_GROW` | seconds a build takes to rise; `0` puts it in at once | `auto` (below) |
+| `BRIDGE_GROW_STEPS` | the build shows in this many steps, each a slice of its layers (`10`: a tenth at a time); `0` is one step a layer (`--pace` always rises a layer at a time) | `10` |
+| `BRIDGE_GROW_PER_LAYER` | with `auto`, seconds a solid layer | `0.1` |
+| `BRIDGE_GROW_MAX` | with `auto`, the longest a build takes to rise (seconds) | `6` |
+| `BRIDGE_GROW_FROM` | with `auto`, changes of fewer cells go in at once | `300` |
+| `BRIDGE_SETTLE_SECONDS` | the longest the bridge waits for the last block to show in the world | `15` |
+| `BRIDGE_LIVE_MAX_CELLS` | a batch larger than this goes by RCON fills, not the live connection | `2000000` |
+| `BRIDGE_UNDO_MAX_CELLS` | a build changing more cells than this is listed without an undo | `400000` |
+| `BRIDGE_KEEP_BUILDS` | builds kept in the build list (older ones and their undo are dropped) | `200` |
+| `BRIDGE_JOIN_SECONDS` | a pass with the same `--say` this soon after the last one joins that build | `1800` |
+| `BRIDGE_FILL_MAX` | blocks one `/fill` may change; raise only with the server's own limit | `32768` |
+| `BRIDGE_BEACON_LIFT` | blocks the beacon floats over the top of the build site | `10` |
+| `BRIDGE_SHOW_DONE`, `BRIDGE_SHOW_FAILED` | seconds a finished or failed request stays on screen | `4`, `15` |
+| `BRIDGE_LOOK_REACH` | blocks `--look` follows the player's line of sight | `320` |
 | `BRIDGE_CADENCE` | answers land on this step after the prompt (seconds, or a ladder such as `0.5,1,2`); `0` turns it off | `1` |
 | `BRIDGE_LAN_IP` | overrides this computer's address on the home network (the offline proof sets it) | found by `setup` |
 | `CRAFT_FAST_BLOCK` | `0` lets the model reply after a quick phrase the prompt hook has already done; otherwise the prompt ends there with no model asked | on |
@@ -95,7 +110,7 @@ About 6,000 lines of Python and shell in `app/bridge/`, `app/generators/` and `a
 - `app/docker-compose.yml`: the server, with the Geyser, Floodgate and mcpq plugins pinned. Each world version is a folder in `app/server/` (gitignored), chosen by `LEVEL`.
 - `app/actions.example.json`: the rules for game commands that also act on the Mac, off by default (copy it to `app/actions.json`, which is gitignored, to turn them on) (night turns on dark mode); the actions themselves are in `app/bridge/actions.py`. Delete the file to turn it off.
 - `app/patches/`: settings applied when the server starts: `geyser.json` (what Bedrock needs when running in Docker), `bstats.json` (turns off server usage statistics) and `mcpq.json` (lets the bridge reach the live connection from outside the container).
-- `app/bridge/`: RCON client, live placement over mcpq (`live.py`), geometry, parametric builds, the terrain survey (it reads the world's region files), the build status beacon and bars, the list of builds with undo, world versions (`worlds.py`), pictures to blocks (`image.py`), logs and reports (`stats.py`), structure export/place, quick phrases (`fast.py`), the phone page (`web.py`), outside actions (`actions.py`), whole-second timing (`cadence.py`) and `bridge play` (`play.py`).
+- `app/bridge/`: RCON client, live placement over mcpq (`live.py`), geometry, parametric builds, the terrain survey (it reads the world's region files), the build status beacon and bars, the list of builds with undo, cubes of blocks and checking them against the world (`cube.py`), world versions (`worlds.py`), pictures to blocks (`image.py`), logs and reports (`stats.py`), the copy of the server's log (`serverlog.py`), settings for the limits (`settings.py`), structure export/place, quick phrases (`fast.py`), the phone page (`web.py`), outside actions (`actions.py`), whole-second timing (`cadence.py`) and `bridge play` (`play.py`).
 - `app/library/`: the library, its own container with its own settings: `library.env` (copied from `library.env.example` by `setup`; gitignored) holds `EMBED_BASE_URL`, `EMBED_MODEL`, `EMBED_DIMS` and `EMBED_API_KEY` (and the optional `EMBED_QUERY_PREFIX` and `EMBED_PASSAGE_PREFIX`, which default to Qwen3-Embedding's task instruction) for any OpenAI-compatible embeddings endpoint, and nothing else reads them. Claude Code reaches it through `.mcp.json` (`craft-library`: `search_agents`, `search_skills`, `search_library`). Without a working endpoint it searches by words only. It reads Claude Code's installed-plugin record (`~/.claude/plugins`, read-only) to say what is installed, and logs its activity to `app/library/data/activity.jsonl`. `LIBRARY_LOG` moves the log.
 - `app/tests/`: pure-Python tests, no server needed.
 - `app/generators/`: `example.py`, a sample generator written as code, run as `python3 -m generators.example` (builders now write cubes of blocks instead, see `app/bridge/cube.py`).

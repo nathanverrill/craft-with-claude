@@ -17,10 +17,11 @@ import time
 from pathlib import Path
 
 from . import worlds
+from .settings import number
 
-SNAPSHOT_LIMIT = 400_000  # cells; above this a build has no undo
-KEEP = 200  # entries; older ones and their snapshots are dropped
-JOIN = 1800  # seconds: a step asked for in the same words this soon after the last is the same build
+SNAPSHOT_LIMIT = 400_000  # BRIDGE_UNDO_MAX_CELLS: cells; above this a build has no undo
+KEEP = 200  # BRIDGE_KEEP_BUILDS: entries; older ones and their snapshots are dropped
+JOIN = 1800  # BRIDGE_JOIN_SECONDS: a step asked for in the same words this soon after the last is the same build
 
 
 def default_index() -> Path:
@@ -51,9 +52,10 @@ def command_boxes(cmds: list[str]):
             yield tuple(map(min, a, b)), tuple(map(max, a, b))
 
 
-def snapshot(world, cmds: list[str], limit: int = SNAPSHOT_LIMIT):
+def snapshot(world, cmds: list[str], limit: int | None = None):
     """{(x, y, z): block} for every cell `cmds` may change, or None if that
-    is more than `limit` cells."""
+    is more than `limit` cells (BRIDGE_UNDO_MAX_CELLS by default)."""
+    limit = number("BRIDGE_UNDO_MAX_CELLS", SNAPSHOT_LIMIT, 0) if limit is None else limit
     cells = {}
     for (x1, y1, z1), (x2, y2, z2) in command_boxes(cmds):
         if (x2 - x1 + 1) * (y2 - y1 + 1) * (z2 - z1 + 1) > limit:
@@ -92,12 +94,13 @@ def entries(index: Path | None = None) -> list[dict]:
 
 
 def _write(items: list[dict], index: Path) -> None:
-    for old in items[:-KEEP]:
+    keep = number("BRIDGE_KEEP_BUILDS", KEEP, 1)
+    for old in items[:-keep]:
         for path in old.get("undo") or []:
             undo_path(path, index).unlink(missing_ok=True)
     index.parent.mkdir(parents=True, exist_ok=True)
     tmp = index.with_suffix(".tmp")
-    tmp.write_text(json.dumps(items[-KEEP:], indent=1))
+    tmp.write_text(json.dumps(items[-keep:], indent=1))
     tmp.replace(index)
 
 
@@ -120,8 +123,9 @@ def recent(say: str | None, index: Path | None = None, now: float | None = None)
     if not say:
         return None
     now = now or time.time()
+    join = number("BRIDGE_JOIN_SECONDS", JOIN, 0.0)
     for entry in reversed(entries(index)):
-        if (entry.get("say") or entry["name"]) == say and now - entry.get("updated", entry["time"]) < JOIN:
+        if (entry.get("say") or entry["name"]) == say and now - entry.get("updated", entry["time"]) < join:
             return entry
     return None
 

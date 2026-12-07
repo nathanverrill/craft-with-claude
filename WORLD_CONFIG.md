@@ -56,7 +56,8 @@ every `build`, `spec`, `run` and `put` (`world_block` in
   now (`python3 -m bridge cube`), writes the blocks it should hold as a grid
   in `app/builds/<name>/` (gitignored: builds are not part of the repo) or a
   structure `.nbt`, and places it with `python3 -m bridge put`. The format is
-  in `app/bridge/cube.py`.
+  in `app/bridge/cube.py`. `python3 -m bridge compare` checks a put against
+  the world, cell by cell.
 - **Passes:** a builder puts its grid after every pass (shape, then
   roofs or water, then detail, then planting), not once at the end, so
   the build can be watched as it grows. The backup is taken before the

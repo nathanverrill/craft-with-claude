@@ -30,8 +30,10 @@ names and the exact commands.
 - Start from the current cube's grid: the ground, water, trees or the build
   to change are already in it. To repaint something, change its blocks and
   leave its shape.
-- One character per block, up to about 90 kinds. Write block states in the
-  palette (facing, half, axis, `persistent=true` on leaves).
+- One character per block. Past about 90 kinds, use letters from other
+  alphabets (`É`, `λ`, `Ж`...); any single character works, and `bridge cube`
+  does the same. Write block states in the palette (facing, half, axis,
+  `persistent=true` on leaves).
 
 ## Patterns
 
@@ -50,4 +52,9 @@ names and the exact commands.
 
 - Read your grid back as the player would see it: the bottom layer on the
   ground, the near row in front.
-- After putting it, survey or look again and fix what is plainly wrong.
+- After putting it, `python3 -m bridge compare <grid> --at X Y Z --facing F`
+  checks every cell against the world: it lists what differs (missing, in
+  the way, wrong block, wrong state) and writes `app/out/<name>.fix.grid.json`
+  holding just those cells, to `put` with the same `--say`. Use it instead of
+  reading the cube back by hand. States the grid leaves out (a fence's
+  connections, a stair's shape) are not counted.

@@ -18,8 +18,16 @@ import sys
 import time
 from pathlib import Path
 
+from .settings import number
+
 DEPS = Path(__file__).resolve().parent.parent / ".deps"
-MAX_CELLS = 2_000_000  # above this a batch goes by RCON fills instead
+MAX_CELLS = 2_000_000  # BRIDGE_LIVE_MAX_CELLS: above this a batch goes by RCON fills instead
+# How a build rises (see grow_seconds and Live.place)
+GROW_STEPS = 10      # BRIDGE_GROW_STEPS: the solid part shows in this many steps (0: a step a layer)
+GROW_PER_LAYER = .1  # BRIDGE_GROW_PER_LAYER: seconds a solid layer, when BRIDGE_GROW is auto
+GROW_MAX = 6.0       # BRIDGE_GROW_MAX: at most this many seconds, when auto
+GROW_FROM = 300      # BRIDGE_GROW_FROM: smaller changes go in at once, when auto
+SETTLE = 15.0        # BRIDGE_SETTLE_SECONDS: longest wait for the last block to show in the world
 FLUIDS = {"water", "lava", "seagrass", "tall_seagrass", "kelp", "kelp_plant", "bubble_column"}
 # blocks that need something under or beside them: placed last
 ATTACHED = ("lily_pad", "sugar_cane", "bamboo", "short_grass", "tall_grass", "fern", "large_fern",
@@ -97,7 +105,7 @@ def cells_of(cmds: list[str]) -> dict | None:
             x1, y1, z1, x2, y2, z2 = map(int, p[1:7])
             n = (abs(x2 - x1) + 1) * (abs(y2 - y1) + 1) * (abs(z2 - z1) + 1)
             total += n
-            if total > MAX_CELLS:
+            if total > number("BRIDGE_LIVE_MAX_CELLS", MAX_CELLS, 0):
                 return None
             for x in range(min(x1, x2), max(x1, x2) + 1):
                 for y in range(min(y1, y2), max(y1, y2) + 1):
@@ -128,15 +136,31 @@ def steps(cells: dict) -> list[list[tuple[str, list]]]:
 
 def grow_seconds(cells: dict, setting: str | None = None) -> float:
     """How long a build takes to rise: BRIDGE_GROW (seconds, or 0 for at
-    once); by default a tenth of a second a solid layer, at most 6 seconds,
-    and at once for small changes."""
-    setting = setting if setting is not None else os.environ.get("BRIDGE_GROW", "auto")
+    once); by default (auto) BRIDGE_GROW_PER_LAYER seconds a solid layer, at
+    most BRIDGE_GROW_MAX, and at once below BRIDGE_GROW_FROM cells."""
+    setting = (setting if setting is not None else os.environ.get("BRIDGE_GROW", "auto")).strip() or "auto"
     if setting != "auto":
-        return max(0.0, float(setting))
-    if len(cells) < 300:
+        try:
+            return max(0.0, float(setting))
+        except ValueError:
+            return 0.0
+    if len(cells) < number("BRIDGE_GROW_FROM", GROW_FROM, 0):
         return 0.0
     layers = {y for (_, y, _), b in cells.items() if _order(b) == 0}
-    return min(6.0, .1 * len(layers))
+    return min(number("BRIDGE_GROW_MAX", GROW_MAX, 0.0), number("BRIDGE_GROW_PER_LAYER", GROW_PER_LAYER, 0.0) * len(layers))
+
+
+def grow_pauses(todo: list, grow: float, stages: int | None = None) -> dict[int, float]:
+    """{index of a step: seconds to wait after it}. The solid layers are
+    split into `stages` runs of about equal length (BRIDGE_GROW_STEPS; 0 is
+    one a layer) and the wait comes after each run, so a build shows a tenth
+    at a time by default instead of in many small waits."""
+    solid = [i for i, step in enumerate(todo) if _order(step[0][0]) == 0]
+    if not grow or not solid:
+        return {}
+    stages = number("BRIDGE_GROW_STEPS", GROW_STEPS, 0) if stages is None else stages
+    stages = min(stages, len(solid)) if stages > 0 else len(solid)
+    return {solid[(k + 1) * len(solid) // stages - 1]: grow / stages for k in range(stages)}
 
 
 def groups(cells: dict) -> list[tuple[str, list]]:
@@ -173,15 +197,15 @@ class Live:
         except Exception:  # noqa: BLE001  (any failure means: use RCON)
             return None
 
-    def place(self, cells: dict, progress=None, grow: float = 0.0) -> tuple[int, set[str]]:
+    def place(self, cells: dict, progress=None, grow: float = 0.0,
+              stages: int | None = None) -> tuple[int, set[str]]:
         """Set the cells; return (calls made, distinct errors). With `grow`
         (seconds), the solid layers go in one after another over that long so
         the build is seen rising. Waits until the last block is really in the
         world (writes land on the next tick)."""
         problems, calls, last = set(), 0, None
         todo = steps(cells)
-        solid_steps = sum(1 for step in todo if _order(step[0][0]) == 0)
-        pause = grow / solid_steps if grow and solid_steps else 0.0
+        pauses = grow_pauses(todo, grow, stages)
         for i, step in enumerate(todo, 1):
             for block, positions in step:
                 try:
@@ -191,13 +215,13 @@ class Live:
                 except Exception as e:  # noqa: BLE001
                     problems.add(f"{block}: {e}"[:200])
                 calls += 1
-            if pause and _order(step[0][0]) == 0:
-                time.sleep(pause)
+            if pauses.get(i - 1):
+                time.sleep(pauses[i - 1])
             if progress:
                 progress(i, len(todo))
         if last:
             want = last[0].split("[")[0].removeprefix("minecraft:")
-            end = time.time() + 15
+            end = time.time() + number("BRIDGE_SETTLE_SECONDS", SETTLE, 0.0)
             while time.time() < end and self.mc.getBlock(self.Vec3(*last[1])) != want:
                 time.sleep(.01)
         return calls, problems

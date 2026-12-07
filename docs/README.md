@@ -168,7 +168,8 @@ sequenceDiagram
         B->>Bridge: cube (what the cube holds now)
         B->>B: write app/builds/dragon/wings.grid.json
         B->>Bridge: put wings.grid.json --at X Y Z --facing F
-        Bridge->>MC: blocks, rising layer by layer
+        Bridge->>MC: blocks, rising a tenth at a time
+        B->>Bridge: compare wings.grid.json (every cell checked)
         B->>Bridge: status agent pearl "wings"
     end
     B-->>Claude: what was built, what it would still change
@@ -185,7 +186,8 @@ the bridge enforces those that code can check.
 A builder works in passes (shape, then roofs or water, then openings and
 detail, then planting and interiors) and puts its grid after
 each, so the build grows in the world while the agent is still working.
-Each pass rises layer by layer over a few seconds.
+Each pass rises from the ground up over a few seconds, a tenth at a time
+(`BRIDGE_GROW_STEPS` in `docs/reference.md`).
 Each agent has a boss bar that says what it is doing and, with `--eta`,
 how long is left.
 
@@ -206,9 +208,12 @@ It writes back the blocks the cube should hold, as a grid:
 Layers go from the bottom up, rows from the player's side away, and each
 row from the player's left to their right. A space leaves a cell as it is,
 so a grid holds only what changes. A structure `.nbt` file works too.
-`python3 -m bridge put <file> --at X Y Z --facing F` places it, rising layer
-by layer, and records it for `bridge undo`. Nothing checks the design: what
-the grid says is what is built.
+`python3 -m bridge put <file> --at X Y Z --facing F` places it, rising from
+the ground up, and records it for `bridge undo`. Nothing checks the design: what
+the grid says is what is built. `python3 -m bridge compare <file> --at X Y Z
+--facing F` checks that it was: every cell against the world, with a grid of
+just the cells that differ, to put again. A palette is one character a block,
+and any character works, so a cube can hold thousands of kinds of block.
 
 ## Adding a builder from YouTube videos
 

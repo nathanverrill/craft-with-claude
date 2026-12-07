@@ -148,7 +148,7 @@ Everything shows up in the game, using only vanilla blocks and boss bars, so Jav
 
 1. Instantly, a yellow bar shows **"Claude: <what you said>"**, with a second bar that keeps changing ("Gallivanting...", "Noodling...") so you know it's alive. A beacon appears where you're looking. Project prompts ("commit that") don't show in the game.
 2. The second bar then says what Claude is doing, and the beacon moves over the build site.
-3. The build rises from the ground up in a few seconds.
+3. The build rises from the ground up in a few seconds, a tenth at a time (how fast and in how many steps are settings: `docs/reference.md`).
 4. The beam and bar turn **green** ("done"), then vanish, leaving only the build.
 
 **A designed build** with several agents:
@@ -264,7 +264,7 @@ sequenceDiagram
     Bridge->>MC: where is the player, which way are they facing?
     MC-->>Bridge: position + facing
     Note over Bridge: turn the shape to face the player,<br/>group its blocks by type
-    Bridge->>MC: one call per block type, layer by layer
+    Bridge->>MC: one call per block type, a tenth of the layers at a time
     Note over MC: the tower rises from the ground up, with a beacon<br/>over it and a boss bar naming the request
     Claude-->>You: "Built a 120-block Eiffel Tower 20 blocks south of you."
 ```

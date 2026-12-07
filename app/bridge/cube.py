@@ -30,14 +30,18 @@ import gzip
 import json
 from pathlib import Path
 
-from .geometry import local_to_world
-from .region import block_name, parse_nbt
+from .geometry import local_to_world, world_block
+from .region import AIR, block_name, parse_nbt
 
 KEEP = " "
 FIXED = {"air": ".", "cave_air": ".", "water": "~", "lava": "!", "grass_block": "g", "dirt": "d",
          "stone": "#", "sand": "s", "gravel": ":"}
-CHARS = [c for c in "abcefhijklmnopqrtuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789*+=-_/|<>^%&@$?;,'`()[]{}"
-         if c not in FIXED.values()]
+ASCII = "abcefhijklmnopqrtuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789*+=-_/|<>^%&@$?;,'`()[]{}"
+# Past the ASCII characters, letters from other alphabets (one character
+# each, a column wide in most fonts), then CJK ideographs: over 20,000 kinds.
+MORE = [*range(0xC0, 0x250), *range(0x391, 0x3CA), *range(0x410, 0x450), *range(0x4E00, 0x9FFF)]
+CHARS = [c for c in ASCII if c not in FIXED.values()] + [
+    chr(n) for n in MORE if chr(n).isalpha() and chr(n) not in "\u00d7\u00f7"]
 
 
 class CubeError(ValueError):
@@ -84,7 +88,7 @@ def to_grid(size, cells: dict, **extra) -> dict:
             try:
                 ch = next(spare)
             except StopIteration as e:
-                raise CubeError("more than 90 different blocks: use a smaller cube") from e
+                raise CubeError(f"more than {len(CHARS)} different blocks: use a smaller cube") from e
         palette[ch], chars[block] = block, ch
     layers = []
     for u in range(h):
@@ -123,6 +127,98 @@ def load(path) -> tuple[dict, tuple[int, int, int], dict]:
     if path.suffix == ".nbt":
         size, cells = read_nbt(path.read_bytes())
         return {"name": path.stem}, size, cells
-    data = json.loads(path.read_text())
+    data = json.loads(path.read_text(encoding="utf-8"))
     size, cells = read_grid(data)
     return {k: data[k] for k in ("name", "origin", "facing") if k in data}, size, cells
+
+
+# The game's default states. The save stores a block whose states are all
+# the default with no states at all (`dark_oak_log`, never
+# `dark_oak_log[axis=y]`), so a wanted state is checked against these.
+DEFAULTS = {"axis": "y", "facing": "north", "half": "bottom", "shape": "straight", "type": "bottom",
+            "waterlogged": "false", "open": "false", "powered": "false", "lit": "false", "hinge": "left",
+            "north": "false", "east": "false", "south": "false", "west": "false", "up": "false",
+            "down": "false", "hanging": "false", "persistent": "false", "distance": "7", "level": "0",
+            "rotation": "0", "age": "0", "snowy": "false", "part": "foot", "occupied": "false",
+            "attached": "false", "face": "wall", "layers": "1", "candles": "1", "pickles": "1", "eggs": "1",
+            "bites": "0", "moisture": "0", "stage": "0", "power": "0", "delay": "1", "note": "0",
+            "has_book": "false", "berries": "false", "tilt": "none", "thickness": "tip",
+            "vertical_direction": "up", "triggered": "false", "extended": "false", "inverted": "false",
+            "enabled": "true", "drag": "true", "bottom": "false", "flower_amount": "1", "attachment": "floor",
+            "in_wall": "false", "conditional": "false", "unstable": "false", "short": "false",
+            "signal_fire": "false", "mode": "compare", "instrument": "harp", "segment_amount": "1"}
+
+
+def default_state(name: str, key: str) -> str | None:
+    """The default of a block's state, or None if not known."""
+    if key == "half" and (name.endswith("_door") or name in ("tall_grass", "large_fern", "sunflower", "lilac",
+                                                            "rose_bush", "peony", "pitcher_plant",
+                                                            "tall_seagrass", "small_dripleaf")):
+        return "lower"
+    if key == "facing":
+        if name == "observer":
+            return "south"
+        if name == "hopper":
+            return "down"
+        if name in ("end_rod", "lightning_rod", "amethyst_cluster", "large_amethyst_bud", "medium_amethyst_bud",
+                    "small_amethyst_bud") or name.endswith("shulker_box"):
+            return "up"
+    if key in ("north", "east", "south", "west") and name.endswith("_wall"):
+        return "none"
+    if key == "up" and name.endswith("_wall"):
+        return "true"
+    if key == "lit" and name in ("redstone_torch", "redstone_wall_torch", "campfire", "soul_campfire"):
+        return "true"
+    if key == "type" and name in ("chest", "trapped_chest"):
+        return "single"
+    if key == "shape" and name.endswith("rail"):
+        return "north_south"
+    if key == "level" and name == "water_cauldron":
+        return "1"
+    if key == "distance" and name == "scaffolding":
+        return "7"
+    return DEFAULTS.get(key)
+
+
+def _parts(block: str) -> tuple[str, dict]:
+    name, _, states = block.removeprefix("minecraft:").partition("[")
+    pairs = (kv.partition("=") for kv in states.rstrip("]").split(",") if kv)
+    return ("air" if name in AIR else name), {k: v for k, _, v in pairs}
+
+
+def difference(want: str, found: str) -> str | None:
+    """How the block found in the world differs from the one wanted, or None
+    if it is the same: the same block (any air is air) with every state the
+    wanted one names. States it leaves out (a fence's connections, a stair's
+    shape, water's level) are the world's to choose. A block the save holds
+    with no states has every state at its default (DEFAULTS). The wanted block is
+    first held to the world's rules, as `put` does (old names updated,
+    leaves persistent)."""
+    try:
+        want = world_block(want)
+    except ValueError:
+        pass
+    (wname, wstates), (fname, fstates) = _parts(want), _parts(found)
+    if wname == fname:
+        if not fstates:  # stored with no states: every one is the default
+            fstates = {k: d for k in wstates if (d := default_state(fname, k)) is not None}
+            wstates = {k: v for k, v in wstates.items() if k in fstates}  # a default not known is not counted
+        wrong = {k: v for k, v in wstates.items() if fstates.get(k) != v}
+        return f"state {','.join(sorted(wrong))}" if wrong else None
+    if fname == "air":
+        return "missing"
+    return "in the way" if wname == "air" else "wrong block"
+
+
+def compare(cells: dict, world, origin, forward) -> list[dict]:
+    """Every cell of a cube that the world does not hold as wanted, in a
+    fixed order (bottom up, near to far, left to right): its world position,
+    its cell, the block wanted, the block found and how they differ."""
+    out = []
+    for r, u, f in sorted(cells, key=lambda c: (c[1], c[2], c[0])):
+        at = local_to_world(origin, forward, r, u, f)
+        found = world.block(*at)
+        if kind := difference(cells[r, u, f], found):
+            out.append({"at": list(at), "cell": [r, u, f], "want": cells[r, u, f], "found": found,
+                        "kind": kind})
+    return out
