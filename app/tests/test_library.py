@@ -49,6 +49,8 @@ def corpus(tmp_path, monkeypatch):
         "---\nname: hadid-ground\ndescription: Use when the ground rises into the building.\n"
         "research:\n  - docs/architects/wright.md\n---\n"
         "# Ground\n\nSweeping angular sculptural ramps, after Wright's terraces.\n")
+    (root / "plugins/architects/.claude-plugin").mkdir()
+    (root / "plugins/architects/.claude-plugin/plugin.json").write_text('{"name": "architects"}')
     monkeypatch.setattr(lib, "embed", fake_embed)
     (tmp_path / "plugins").mkdir()  # Claude Code's plugin folder, with no plugin installed
     monkeypatch.setattr(lib, "PLUGINS_FILE", tmp_path / "plugins" / "installed_plugins.json")
@@ -172,3 +174,11 @@ def test_search_works_by_words_when_embeddings_are_down(corpus, monkeypatch):
         raise OSError("no endpoint")
     monkeypatch.setattr(lib, "embed", down)
     assert lib.search("Cherokee", db=db)[0]["person"] == "wright"
+
+
+def test_invocation_names_come_from_the_plugin_manifest(corpus):
+    root, db = corpus
+    (root / "plugins/architects/.claude-plugin/plugin.json").write_text('{"name": "great-architects"}')
+    lib.index(root, db, log=lambda *_: None)
+    names = {r[0] for r in lib.query("SELECT invoke_as FROM skills", db=db)["rows"]}
+    assert "great-architects:hadid-ground" in names and "trixie-makeup" in names
