@@ -1,6 +1,6 @@
 # Runbook
 
-> Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
+> Craft with Claude · © 2026 Nathan Verrill · [github.com/nathanverrill/craft-with-claude](https://github.com/nathanverrill/craft-with-claude) · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
 How to run, check and fix Craft with Claude on one computer. Commands run from the repo root unless noted. Most of these can also be asked of Claude in plain words ("let's rock", "stop everything", "back up the world").
 
@@ -70,12 +70,17 @@ If the upload fails with "530 Authentication failed", the Apex login in `app/dep
 | Phone page: microphone won't open | Certificate not trusted on the phone | Tap "Set up the microphone" and trust the certificate once |
 | Night doesn't turn the Mac dark | macOS permission, or no rules file | Allow the terminal to control System Events; `cp app/actions.example.json app/actions.json` (off by default) |
 | A build left blocks behind | A sketch or an interrupted builder | `python3 -m bridge list`, then undo by number |
+| A build is missing blocks or has wrong ones | A pass that was interrupted, or the game changed them (snow, grass, falling blocks) | `python3 -m bridge compare <grid> --at X Y Z --facing F`, then put the fix grid it writes |
+| Snow keeps settling on a build | The build is in a snowy biome | `python3 -m bridge cmd "weather clear 7d"`, then put the build's grids again or remove the snow layers |
+| The server log in Docker starts only a few hours back | mcpq's debug lines fill the container's 200 MB | Read `app/logs/minecraft/` instead (`python3 -m bridge logs` brings it up to date) |
 
 ## Logs and reports
 
 The bridge's logs are below; the Minecraft server keeps its own, and what each can and cannot see is in [logging.md](logging.md).
 
-- `app/logs/events.jsonl`: every request heard, status step, batch of blocks, quick phrase, outside action, undo and deploy.
+- `app/logs/events.jsonl`: every request heard, status step, batch of blocks, compare, quick phrase, outside action, undo and deploy.
+- `app/logs/blocks.jsonl`: every block command the bridge sent, one line each, with its request id.
+- `app/logs/minecraft/`: the server's own log, copied with addresses removed as each turn ends.
 - `app/logs/turns.jsonl`: each Claude Code turn, with time, tokens and agents.
 - `python3 -m bridge report --since <YYYY-MM-DD>` writes a report to `app/logs/`.
 
@@ -101,3 +106,5 @@ Edit these lines without displaying the file.
 | Whole-second reply timing | `BRIDGE_CADENCE=0` |
 | Language-only mode | `python3 -m bridge setup --language off` |
 | Phone page | Stop it (above) |
+| A build rising in steps | `BRIDGE_GROW=0` (all at once) |
+| The live connection | `BRIDGE_LIVE=0` (everything by RCON, slower) |

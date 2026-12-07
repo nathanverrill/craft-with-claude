@@ -28,7 +28,7 @@ Two game rules decide it, and the bridge sets both when a status bar starts:
 - `send_command_feedback false`: no `[Rcon: ...]` lines in chat.
 - `log_admin_commands true`: the same lines go to the server log instead. (Vanilla sends them to
   operators' chat only while `send_command_feedback` is on, and to the log while `log_admin_commands`
-  is on, so the two are independent.) Before v2 the bridge turned this off; it never does now.
+  is on, so the two are independent.) Earlier versions of the bridge turned this off; it never does now.
 
 What reaches the server log, checked against the running server (Paper 26.3 build 273):
 
@@ -40,9 +40,9 @@ What reaches the server log, checked against the running server (Paper 26.3 buil
 | `fill` over RCON | Only the result: "Successfully filled N block(s)", with no coordinates |
 | Other RCON commands that change something (`gamerule`, `bossbar`, `tp`, `give`) | Yes, as the result text |
 | RCON commands that only read (`list`, `time query`) | No |
-| Blocks placed over the live connection (mcpq), which is most builds | **No** |
-| `bridge undo` (also sent over mcpq) | **No** |
-| Structure placement (`bridge place`, `bridge put` of a .nbt) | Not tested; `place template` over RCON prints a result line, anything sent over mcpq does not appear |
+| Blocks placed over the live connection (mcpq), which is most builds | Yes, because mcpq's debug lines are on (`app/patches/mcpq.json`): each call's block type and every position, with no request id. Without debug, no |
+| `bridge undo` (also sent over mcpq) | The same: as mcpq debug lines |
+| Structure placement (`bridge place`) | Not tested; `place template` over RCON prints a result line. `bridge put` of a .nbt goes over mcpq like any grid |
 | Entities (mobs, the beacon) | Deaths and teleports of players only; spawns by command show as the result text |
 | Water, fire, growth, explosions | No |
 
@@ -77,7 +77,7 @@ Commands sent outside a request have no id. The id is on the bars only, not in c
 
 ## What cannot be recorded independently
 
-- Blocks placed over the live connection and their undo: only the bridge's `blocks.jsonl` has them.
+- Which request placed a block over the live connection: the server log has the block and position (mcpq debug) but no request id; the bridge's `blocks.jsonl` has both. From 06:58 UTC on 7 December the two agreed block for block.
 - The text of RCON commands: only the bridge's `blocks.jsonl` and `events.jsonl` have it.
 - Anything a player does is in the server log, but not in the bridge's.
 

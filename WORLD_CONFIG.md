@@ -7,7 +7,8 @@ nothing about this world. This file holds the world. Its rules win over
 any brief or technique and bind every build, however it is made. The
 bridge enforces those marked *(enforced)*: it refuses or fixes them for
 every `build`, `spec`, `run` and `put` (`world_block` in
-`app/bridge/geometry.py`). The rest are kept by whoever builds; the
+`app/bridge/geometry.py`), and updates block names the game no longer
+knows (`chain` to `iron_chain`). The rest are kept by whoever builds; the
 `world-check` agent can review a build against them.
 
 ## The world
@@ -62,15 +63,19 @@ every `build`, `spec`, `run` and `put` (`world_block` in
   roofs or water, then detail, then planting), not once at the end, so
   the build can be watched as it grows. The backup is taken before the
   first pass.
-- **Quiet chat:** the status sets `send_command_feedback` and `log_admin_commands` to false so RCON commands don't print "[Rcon: ...]" lines in chat. They are saved with the world, so they reach Apex on deploy; that is harmless but intended.
+- **Quiet chat:** the status sets `send_command_feedback` to false, so RCON commands don't print "[Rcon: ...]" lines in chat, and `log_admin_commands` to true, so they still reach the server log. Both are saved with the world, so they reach Apex on deploy; that is harmless but intended.
 - **Undo:** each world version keeps its build list and undo snapshots in
   `app/builds/.worlds/<world>/`, which is gitignored and never deployed.
-- **Saving:** a finished build is saved with `python3 -m bridge export`
-  as `app/builds/<name>.nbt`, a vanilla structure file.
+- **Saving:** every grid that is put is saved as `app/builds/<name>.nbt`, a
+  vanilla structure file, with later passes of the same build added to it;
+  `python3 -m bridge export` saves any other box of the world the same way.
 
 ## Checks
 
 1. For a command file, `python3 -m bridge run app/out/<name>.txt --dry-run` accepts every command.
 2. `cd app && python3 -m pytest` passes if a generator or the bridge changed.
-3. After the build, survey the same box again under a new name and look
+3. After each put, `python3 -m bridge compare <grid> --at X Y Z --facing F`
+   finds every cell that is not as the grid says and writes a grid of just
+   those cells to put again.
+4. After the build, survey the same box again under a new name and look
    at the top and front pictures against the brief.

@@ -147,16 +147,16 @@ Everything shows up in the game, using only vanilla blocks and boss bars, so Jav
 **A simple request** ("put a round stone tower on that hill"):
 
 1. Instantly, a yellow bar shows **"Claude: <what you said>"**, with a second bar that keeps changing ("Gallivanting...", "Noodling...") so you know it's alive. A beacon appears where you're looking. Project prompts ("commit that") don't show in the game.
-2. The second bar then says what Claude is doing, and the beacon moves over the build site.
+2. The second bar then says what Claude is doing, and the beacon moves to the build site.
 3. The build rises from the ground up in a few seconds, a tenth at a time (how fast and in how many steps are settings: `docs/reference.md`).
 4. The beam and bar turn **green** ("done"), then vanish, leaving only the build.
 
 **A designed build** with several agents:
 
-1. The bar and beacon appear straight away, over the site, before any blocks.
+1. The bar and beacon appear straight away, on the site, before any blocks.
 2. Each agent gets its own coloured bar saying what it's doing ("scar: shaping the land").
 3. The build grows in passes: shape, then roofs and water, then detail, then planting and interiors.
-4. The beacon follows the build as it grows.
+4. The beacon follows the build as it grows, sitting on its top.
 5. Green at the end, then everything but the build disappears.
 
 | You see                        | It means                                            |
@@ -209,8 +209,8 @@ How it fits together, briefly:
 
 - Agents use the model selected in Claude Code; quick jobs run on Haiku.
 - Usually there's one handoff: the builder loads the designer's rules itself.
-- A build is a cube of blocks. The builder gets the cube and what's in it, writes what it should hold, and the bridge places it.
-- Builds are saved in `app/builds/` (not in the repo). `bridge export` saves one as a vanilla structure file; `bridge place` puts it back.
+- A build is a cube of blocks. The builder gets the cube and what's in it, writes what it should hold, and the bridge places it and checks it cell by cell (`bridge compare`).
+- Builds are saved in `app/builds/` (not in the repo) as vanilla structure files: each placed grid automatically, any box of the world with `bridge export`. "Another one, over there" puts one again.
 - No mods or plugins are needed in the finished world: just ordinary blocks.
 
 ### More agents, as plugins
@@ -265,7 +265,7 @@ sequenceDiagram
     MC-->>Bridge: position + facing
     Note over Bridge: turn the shape to face the player,<br/>group its blocks by type
     Bridge->>MC: one call per block type, a tenth of the layers at a time
-    Note over MC: the tower rises from the ground up, with a beacon<br/>over it and a boss bar naming the request
+    Note over MC: the tower rises from the ground up, with a beacon<br/>on top of it and a boss bar naming the request
     Claude-->>You: "Built a 120-block Eiffel Tower 20 blocks south of you."
 ```
 
@@ -280,7 +280,7 @@ It's a game first. But a lot rubs off:
 - **Writing clear instructions.** Vague requests give vague builds.
 - **Architecture, art and design history.** Compare an agent's brief with the real thing.
 - **Geometry and measurement.** One block is one metre.
-- **Programming.** The bridge is plain standard-library Python with 257 tests. Add a shape to `app/bridge/builds.py` and test it without a server.
+- **Programming.** The bridge is plain standard-library Python with 290 tests. Add a shape to `app/bridge/builds.py` and test it without a server.
 - **A way into computing.** From a sentence said out loud to reading an agent, editing a skill, and opening a pull request.
 - **Working together.** Several people, on any device, can build one site.
 
@@ -447,7 +447,7 @@ If you're named here and want something corrected or removed, open an issue.
 - The bridge only connects to the local server (`127.0.0.1`).
 - No telemetry, accounts or cloud storage. bStats is off.
 - Deploys and GitHub releases happen only when you ask.
-- Logs in `app/logs/` stay local and are gitignored.
+- Logs in `app/logs/` stay local and are gitignored. That includes a copy of the server's log, with network addresses removed (`app/logs/minecraft/`).
 
 Two things outside this project connect on their own, as for anyone running Minecraft:
 

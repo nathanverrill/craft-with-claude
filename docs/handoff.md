@@ -1,49 +1,44 @@
 # Handoff
 
-> Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
+> Craft with Claude · © 2026 Nathan Verrill · [github.com/nathanverrill/craft-with-claude](https://github.com/nathanverrill/craft-with-claude) · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
-Where things stand on 4 December 2026, for a new session starting with no context. Read `CLAUDE.md` first; it holds the working rules. Running and fixing the stack is in `docs/runbook.md`; what everything does is in `docs/guide.md`.
+Where things stand on 7 December 2026, for a new session starting with no context. Read `CLAUDE.md` first; it holds the working rules. Running and fixing the stack is in `docs/runbook.md`; what everything does is in `docs/guide.md`; every command and setting is in `docs/reference.md`.
 
 ## State
 
-- **Branch:** `main`, pushed and clean. Latest code release: `release-2026-12-04` on GitHub. 256 tests pass (`cd app && PYTHONPATH=. uvx pytest -q tests`).
-- **Other branch:** `opencode-experiment`, kept on purpose and not for merging. It swaps Claude Code for OpenCode. It works in outline, but OpenCode doesn't apply `.claude/settings.json`, so the rules that hide secrets don't hold there, and the instant phrases are off.
-- **World:** the active world is `world-v5`, also deployed to Apex as release `v5`. The next `/deploy` would be `v6` after `bridge world new v6`, or `v5` again only if the tag is removed.
+- **Branch:** `main`, pushed and clean. 290 tests pass (`cd app && PYTHONPATH=. uvx pytest -q tests`, or `pytest` where it is installed). The latest code release on GitHub, `release-2026-12-04`, is older than `main`.
+- **Other branches:**
+  - `library`: the library (search over every agent's research and skills, its own container and MCP server), set aside on 7 December to keep the application simple. How to bring it back is in `docs/changes/2026-12-07-library-set-aside.md`.
+  - `opencode-experiment`: kept on purpose and not for merging. It swaps Claude Code for OpenCode, which doesn't apply `.claude/settings.json`, so the rules that hide secrets don't hold there.
+- **World:** the active world is `world-v9`. Apex last received `v5`; nothing has been deployed since.
 - **Running services:** may be up or down. Say "let's rock" to start what's missing.
 
-## What was built most recently
+## What changed most recently (5 to 7 December)
 
-1. **Phone page** (`app/bridge/web.py`, `bridge web`, port 8765): hold-to-talk speech from a phone on the home Wi-Fi, even in airplane mode.
-   - Speech is turned into text on the computer by whisper.cpp (port 8178).
-   - Instant phrases run with no AI; anything else goes to `claude -p`, given on stdin.
-   - Paired by a code in `app/.env` (`WEB_TOKEN`); the address and a QR code are in `app/PHONE.txt` and `app/PHONE.png`.
-2. **Languages:** quick-phrase word lists for Spanish, Greek and Hebrew (`WORDS` in `web.py`), with near-misses, accents, Hebrew vowel marks and joined Hebrew prefixes handled. `CRAFT_SPEECH_LANGUAGE=es|el|he` sets whisper's language; it hears much better with it set.
-3. **Offline proof:** `app/scripts/prove_offline.sh [--keep] [--language=es|el|he]` runs the page, whisper and the bridge in a macOS sandbox (`app/scripts/offline.sb`) that refuses the internet, then checks real requests and audits connections. It needs a player in the game. It passed in all three languages; a real Spanish speaker on a phone got 10 of 13 requests through.
-4. **Outside actions:** off by default. `cp app/actions.example.json app/actions.json` turns them on (the copy is gitignored). The rules map Minecraft commands to actions on the Mac, from `app/bridge/actions.py`: night means dark mode, plus rain and thunder sounds and a spoken word. They're checked after every RCON command the server accepts. Rules can only name actions written in code. Delete the JSON file to turn them off.
-5. **Whole-second replies** (`app/bridge/cadence.py`): results show on the next whole second after the prompt, up to 10 s. `BRIDGE_CADENCE=0` turns it off.
-6. **"Let's rock"** (`bridge play`): starts whatever isn't running.
+1. **Placing blocks:** doors, beds, tall plants and hanging blocks go in last by exact `setblock`, since the live connection broke them. Builds placing at the same time no longer wait on each other. A pass joins its build through the build list when it is asked for in the same words (`--say`), and the saved `.nbt` holds every pass.
+2. **Checking builds:** `bridge compare` checks a grid or `.nbt` against the world cell by cell and writes a grid of just what differs. `bridge cube` grids can hold over 21,000 kinds of block (before: about 90).
+3. **Logs:** every request has an id on its status bar and in the bridge's logs. The server's own log is copied to `app/logs/minecraft/` with addresses removed as each turn ends (`bridge logs`). mcpq's debug lines are on, so the server log shows every block it places. `docs/logging.md` has the details.
+4. **Settings:** builds show a tenth at a time (`BRIDGE_GROW_STEPS`), and the bridge's limits are settings, listed in `docs/reference.md`.
+5. **Beacon:** it sits on the surface where the work is, not 10 blocks up, and a build started while flying starts on the ground below.
 
 ## Open items
 
-- **Full chain, unproven:** a Greek or Hebrew word becoming a Minecraft command, then dark mode on the Mac, has never run in one go. Every link is proven on its own, but the last attempt found no player online. To run it: join the game, then `app/scripts/prove_offline.sh --language=el`, and check for an `outside` line in `app/logs/events.jsonl`.
-- **Native speakers:** Greek and Hebrew were tested with macOS's synthetic voices only.
-- **Ideas discussed, not built:**
-  - a `flash` action for lightning
-  - outside actions triggered by game events (a lever, an area entered), not only commands
-  - a smart light, then a simulated drone (PX4), before anything physical
-  - a hybrid word and sound lookup, with SQLite before OpenSearch
-  - a learning loop for misheard words
-  - Latin
+- **Undo of build #38** (the Buddha in a Williams car, world-v9): four passes landed in the sky by mistake and were cleared, but the build list's box for #38 now reaches y 225. Undoing #38 would put back far more than the town; use the backup taken before it (`app/backups/world-v9-20261207-095048.tar.gz`) instead.
+- **`--on <build>`** uses the spot the build list recorded first. For a build begun with a sketch somewhere else, that is the sketch's spot: give `--at` and `--facing` instead.
+- **Snowy biomes:** snow settles on builds there whenever the weather turns. `weather clear 7d` holds it off for a week.
+- **Watched by eye:** the tenth-at-a-time animation and the beacon on the surface pass their tests but have not been confirmed by the player in the game.
+- **Phone, unproven end to end:** a Greek or Hebrew word becoming a Minecraft command and then dark mode on the Mac has never run in one go (`app/scripts/prove_offline.sh --language=el` with a player in the game, then look for an `outside` line in `app/logs/events.jsonl`). Greek and Hebrew were tested with synthetic voices only.
+- **Ideas discussed, not built:** a review pass by the matching architect or designer after a build; a `flash` action for lightning; outside actions triggered by game events; a learning loop for misheard words.
 - **Accepted risk:** anyone on the home Wi-Fi with the pairing code can use the phone page.
-- **Old player names:** real gamertags appear in older commits only, not in current files. Rewriting public history was judged not worth it.
+- **Old player names:** real gamertags appear in older commits only, not in current files.
 
 ## Secrets
 
-The secrets are in `app/.env`, `app/deploy.env`, `app/JOIN.txt`, `app/PHONE.txt`, `app/PHONE.png` and `app/server/`. All are gitignored and denied to Claude Code. A scan of every tracked file and the git history on 4 December found no passwords, keys, home paths, addresses or real gamertags. How to rotate each secret is in the runbook.
+The secrets are in `app/.env`, `app/deploy.env`, `app/JOIN.txt`, `app/PHONE.txt`, `app/PHONE.png`, `app/server/` and, if it is still on disk, the set-aside library's `app/library/library.env`. All are gitignored and denied to Claude Code. How to rotate each is in the runbook.
 
 ## Working preferences
 
-- **In the game:** act without asking; reply in a sentence; sketch a build at once, then hand it to the builder agent that fits best, chosen fresh each time, not by habit.
-- **Features:** each on its own branch, then merged when it's proven. Commit and push only when asked.
-- **Pages and reports:** carry the "Craft with Claude · © 2026 Nathan Verrill · … · Not affiliated…" line. Time is given as working hours.
+- **In the game:** act without asking; reply in a sentence; sketch a build at once, then hand it to the agents that fit best, chosen fresh each time, not by habit.
+- **Features:** each on its own branch, merged when it's proven. Commit and push only when asked.
+- **Pages and reports:** carry the "Craft with Claude · © 2026 Nathan Verrill · … · Not affiliated…" line at the top. Time is given as working hours; no estimates of how long Claude's own work will take.
 - **Claims:** report results honestly. If a step didn't run, say so; never present a link as proven when it wasn't.

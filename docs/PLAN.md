@@ -1,6 +1,8 @@
 # Craft with Claude Plan
 
-This is the plan the project started from, kept for reference. `README.md` describes what was built, which differs in places (Docker instead of start and stop scripts, Java and Bedrock together).
+> Craft with Claude · © 2026 Nathan Verrill · [github.com/nathanverrill/craft-with-claude](https://github.com/nathanverrill/craft-with-claude) · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
+
+This is the plan the project started from, kept for reference. `docs/guide.md` describes what was built, which differs in places (Docker instead of start and stop scripts, Java and Bedrock together).
 
 ## Goal
 

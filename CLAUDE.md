@@ -66,7 +66,7 @@ A builder starts with no context, so its prompt carries what it needs; it reads 
 
 - the request in the user's words, and anything about the look worth directing;
 - its cube: the `--at X Y Z --facing F` from `status start` (near edge, middle, bottom), which way is forward, the size, the `bridge cube` file of what it holds now, and which cells the sketch fills;
-- to build in passes, each put with `bridge put <file> --at ... --facing ... --say "..."` as soon as it is written, so the build grows while it works;
+- to build in passes, each put with `bridge put <file> --at ... --facing ... --say "..."` as soon as it is written, so the build grows while it works, and checked with `bridge compare <file> --at ... --facing ...`;
 - `status agent <name> "<step>"` as it goes, `status agent <name>` at the end, never `status done`; a reply of a few lines.
 
 How the world's rules are met is up to whoever builds; `world-check` can review a build against them when that helps.

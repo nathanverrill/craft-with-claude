@@ -155,7 +155,7 @@ sequenceDiagram
     participant MC as Minecraft
     You->>Claude: "Make a statue of a dragon on that hill"
     Claude->>Bridge: status start "Dragon statue" --look --doing "choosing a builder"
-    Bridge->>MC: boss bar, beacon over the site
+    Bridge->>MC: boss bar, beacon on the site
     Claude->>Bridge: survey
     opt big builds only
         Claude->>D: purpose and site

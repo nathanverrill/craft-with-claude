@@ -2,7 +2,7 @@
 
 Craft with Claude · © 2026 Nathan Verrill · github.com/nathanverrill/craft-with-claude · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
-Every figure here comes from the project's own logs in `app/logs/` (gitignored, kept on this computer):
+A snapshot from 4 December 2026, not kept current: the bridge has changed since (see `docs/changes/`). Every figure here comes from the project's own logs in `app/logs/` (gitignored, kept on this computer):
 
 | Log | What it holds |
 |---|---|
