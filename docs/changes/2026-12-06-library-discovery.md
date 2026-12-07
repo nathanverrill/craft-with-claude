@@ -99,3 +99,21 @@ not depend on it: `search_skills` ranks every skill by meaning and words and ret
 - Not verified: the listing size with every plugin installed (`/context` will show it), and
   that `#` comments in front matter parse (valid YAML; a parse failure would show as an empty
   description in the listing, and in `--debug`).
+
+## Verified once Docker ran (2026-12-06, evening)
+
+- The container builds and serves on 127.0.0.1:8766; Claude Code connects to it. With
+  `qwen3-embedding:0.6b` on this computer's Ollama (1024 dimensions), the first pass embedded
+  all 2,356 passages and records in about 28 minutes, with no failed call; searches then embed
+  the query and log `"meaning": true`.
+- Search by meaning finds what shares no words with the query: "someone who makes a face look
+  like a plastic toy" gives trixie, raven, makeup-artists:kimchi; "making a hillside look less
+  artificial" gives terrain and landscape skills. A cross-discipline brief with nothing like it
+  in the library ("futuristic airport terminal with a sweeping roof and night lighting") ranks
+  poorly: factories and the Rwanda circuit first, no Hadid, Mead or Fraser in the top eight.
+- `installed` reads the mounted plugin record: 88 project skills 1, the 82 plugin skills 0
+  (no plugin installed here).
+- With the skill listing forced to a 400-character budget (Claude Code warned "Skill listing
+  over budget ... descriptions will be truncated"), `wright-usonian` showed as a bare name, and
+  both the main session and the grian agent loaded it by that exact name with the Skill tool.
+  At the default budget, 117 skills (29,592 characters) fit without a warning.
