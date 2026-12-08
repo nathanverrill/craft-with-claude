@@ -6,7 +6,8 @@ import pytest
 
 from bridge import cube
 from bridge.glb import glb_bytes, mesh
-from bridge.glb_import import Model, ModelError, nbt_bytes, read_gltf, to_blocks, triangles, voxelize
+from bridge.glb_import import (Model, ModelError, nbt_bytes, read_gltf, square_turn, to_blocks, triangles, turned,
+                               voxelize)
 from bridge.survey import png
 
 
@@ -106,3 +107,13 @@ def test_compressed_meshes_are_refused_and_the_nbt_loads(tmp_path):
     (tmp_path / "q.nbt").write_bytes(nbt_bytes(cells))
     _, size, back = cube.load(tmp_path / "q.nbt")
     assert size == (4, 4, 1) and len(back) == 16
+
+
+def test_a_scan_made_at_an_angle_is_turned_square_and_a_square_one_is_left(tmp_path):
+    parts, _ = mesh({(r, 0, f): "stone" for r in range(10) for f in range(3)})
+    tris = list(triangles(load(tmp_path, glb_bytes(parts, "s"))))
+    assert square_turn(tris) == 0
+    askew = turned(tris, 35)
+    fix = square_turn(askew)
+    assert fix == 55  # 35 + 55: a quarter turn, square again
+    assert len(to_blocks(voxelize(turned(askew, fix), scale=1))) == 30

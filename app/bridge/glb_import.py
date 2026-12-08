@@ -17,6 +17,8 @@ each column with the block above it. A see-through material (alpha below
 Size: `--size N` makes the longest side N blocks (default 64); `--scale S` is
 S blocks a metre instead (1 keeps a phone scan at its real size). glTF is +Y
 up with the front facing +Z, so the model's front faces whoever places it.
+A scan made at an angle is turned square with the blocks first (`--turn
+auto`, the default; or `--turn DEGREES`, 0 for none).
 """
 
 import base64
@@ -243,6 +245,31 @@ def _primitive(model: Model, prim: dict, m):
 
 # -- into blocks --------------------------------------------------------------
 
+def square_turn(tris: list) -> float:
+    """The turn about the vertical (degrees, 0 to 89) that squares the model
+    with the block grid: the one whose footprint box is smallest. A scan is
+    rarely made facing north; a model already square stays as it is."""
+    pts = [p for t in tris for p in t[0]]
+    pts = pts[::max(1, len(pts) // 6000)]
+
+    def area(deg):
+        c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+        xs = [c * x + s * z for x, _, z in pts]
+        zs = [c * z - s * x for x, _, z in pts]
+        return (max(xs) - min(xs)) * (max(zs) - min(zs))
+    best = min(range(90), key=area)
+    return 0.0 if area(0) <= area(best) * 1.01 else float(best)
+
+
+def turned(tris: list, deg: float) -> list:
+    """The triangles turned `deg` degrees about the vertical."""
+    if not deg:
+        return tris
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    return [(tuple((c * x + s * z, y, c * z - s * x) for x, y, z in t), colour, alpha)
+            for t, colour, alpha in tris]
+
+
 def voxelize(tris: list, size: int | None = 64, scale: float | None = None) -> dict:
     """{(x, y, z): (r, g, b, alpha)} with x right, y up, z forward (the
     model's -Z), every coordinate from 0."""
@@ -360,7 +387,8 @@ def cmd_import(args) -> None:
         raise SystemExit(f"Can't read {path.name}: {e}") from e
     if not tris:
         raise SystemExit(f"{path.name} has no triangles (a point cloud or an empty scene?)")
-    cells = to_blocks(voxelize(tris, args.size, args.scale), args.solid)
+    turn = square_turn(tris) if args.turn == "auto" else float(args.turn)
+    cells = to_blocks(voxelize(turned(tris, turn), args.size, args.scale), args.solid)
     if not cells:
         raise SystemExit("Nothing came out: try a larger --size.")
     out = Path("builds") / f"{name}.nbt"
@@ -369,6 +397,6 @@ def cmd_import(args) -> None:
     w, h, d = (max(p[i] for p in cells) + 1 for i in range(3))
     kinds = len(set(cells.values()))
     print(f"Wrote {shown(out)}: {w} wide, {h} high, {d} deep, {len(cells):,} blocks of {kinds} kinds, "
-          f"from {len(tris):,} triangles. Place it with `python3 -m bridge put {shown(out)} --look`.")
+          f"from {len(tris):,} triangles" + (f", turned {turn:g}°" if turn else "") + f". Place it with `python3 -m bridge put {shown(out)} --look`.")
     if w * h * d > 2_000_000:
         print("That is a big cube: a smaller --size places faster.")
