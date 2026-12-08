@@ -33,8 +33,12 @@ knows (`chain` to `iron_chain`). The rest are kept by whoever builds; the
   the last two are refused *(enforced)*).
   When unsure a block or state shows the same through Geyser, pick a
   plainer one and note it.
-- **No written text.** Generated commands cannot carry sign or book
-  text. A sign made of blocks is fine.
+- **No written text, except the credit book.** Generated commands cannot
+  carry sign or book text. A sign made of blocks is fine. The one exception
+  is the bridge's own credit lectern: when a build is finished, the bridge
+  places a lectern beside it holding a written book of what was asked, who
+  asked, who built it and whose techniques were used. Builders never write
+  it themselves. *(enforced: only the bridge's credit lectern carries text)*
 - **Fire and fluids.** Fire spread is off in this world
   (`fire_spread_radius_around_player 0`), so fire is decoration. Water
   and lava flow when placed: contain every source, and never let lava

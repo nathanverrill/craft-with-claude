@@ -1,0 +1,246 @@
+"""One status per Claude Code run, the sidebar, the asker's action bar and finish,
+the phone page's steps and particles at the site (bridge/status.py)."""
+
+import json
+import subprocess
+import sys
+from types import SimpleNamespace
+
+from bridge import request, stats, status as st, web
+from bridge.status import Status
+
+
+class FakeRcon:
+    def __init__(self):
+        self.sent = []
+
+    def command(self, cmd):
+        self.sent.append(cmd)
+        if cmd.startswith("execute if block"):
+            return "Test passed"
+        if cmd.startswith("bossbar get"):
+            return "Custom bossbar [x] has a value of 0"
+        if cmd == "list":
+            return "There are 1 of a max of 20 players online: steve"
+        return ""
+
+
+def runs_in(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(st, "RUNS", tmp_path / "runs")
+    monkeypatch.setattr(st.time, "sleep", lambda s: None)
+    monkeypatch.setattr(stats, "EVENTS", tmp_path / "events.jsonl")
+    monkeypatch.setattr(stats, "BLOCKS", tmp_path / "blocks.jsonl")
+
+
+def opened(rcon, key, request="a stone tower", site=True):
+    status = Status(rcon, request, (10, 64, 10), own=False, key=key)
+    status.start()
+    if site:
+        status.site, status.located = ((0, 64, 0), (4, 70, 4)), True
+    status.save()
+    return status
+
+
+def test_a_run_is_its_nearest_claude_process():
+    table = {50: (40, "python3"), 40: (30, "/bin/zsh"), 30: (20, "/usr/local/bin/claude"),
+             20: (10, "claude"), 10: (1, "login")}
+    assert st.claude_above(50, table) == 30
+    assert st.claude_above(10, table) is None
+    assert st.claude_above(99, table) is None
+
+
+def test_the_run_id_can_be_set_and_falls_back_to_one_shared_run(monkeypatch):
+    monkeypatch.setenv("CRAFT_RUN_ID", "Phone 12; op me")
+    assert st.run_key() == "phone_12_op_me"  # only what a bar's id can hold
+    monkeypatch.delenv("CRAFT_RUN_ID")
+    monkeypatch.setattr(st, "owner", lambda: 4242)
+    assert st.run_key() == "pid4242"
+    monkeypatch.setattr(st, "owner", lambda: None)
+    assert st.run_key() == st.SHARED
+
+
+def test_each_run_has_its_own_bars_and_file(tmp_path, monkeypatch):
+    runs_in(tmp_path, monkeypatch)
+    rcon = FakeRcon()
+    opened(rcon, "pid1", "a stone tower")
+    opened(rcon, "phone7", "a sailboat")
+    assert "bossbar add craft:pid1_build " in " ".join(rcon.sent)
+    assert "bossbar add craft:phone7_build " in " ".join(rcon.sent)
+    monkeypatch.setenv("CRAFT_RUN_ID", "phone7")
+    assert Status.attach(rcon).request == "a sailboat"
+    monkeypatch.setenv("CRAFT_RUN_ID", "pid1")
+    assert Status.attach(rcon).request == "a stone tower"
+
+
+def test_a_turn_ending_closes_only_its_own_runs_status(tmp_path, monkeypatch):
+    runs_in(tmp_path, monkeypatch)
+    rcon = FakeRcon()
+    opened(rcon, "pid1", "a stone tower")
+    opened(rcon, "phone7", "a sailboat")
+    rcon.sent.clear()
+    monkeypatch.setenv("CRAFT_RUN_ID", "pid1")
+    request.cmd_status(rcon, SimpleNamespace(step="end", text=[], doing=None, eta=None))
+    assert not (tmp_path / "runs" / "pid1.json").exists()
+    assert (tmp_path / "runs" / "phone7.json").exists()
+    assert "bossbar remove craft:pid1_build" in rcon.sent
+    assert not any("phone7" in c for c in rcon.sent)
+    assert not any("objectives remove" in c for c in rcon.sent)  # the sailboat is still listed
+
+
+def test_a_run_whose_claude_has_gone_is_taken_down(tmp_path, monkeypatch):
+    runs_in(tmp_path, monkeypatch)
+    rcon = FakeRcon()
+    gone = subprocess.Popen([sys.executable, "-c", "pass"])
+    gone.wait()
+    monkeypatch.setattr(st, "owner", lambda: gone.pid)
+    old = opened(rcon, "pid9", "a lost boat")
+    monkeypatch.setattr(st, "owner", lambda: None)
+    opened(rcon, "pid1", "a stone tower")
+    rcon.sent.clear()
+    assert st.prune(rcon) == ["pid9"]
+    assert not (tmp_path / "runs" / "pid9.json").exists() and (tmp_path / "runs" / "pid1.json").exists()
+    assert "bossbar remove craft:pid9_build" in rcon.sent
+    assert f"scoreboard players reset {old.line} cwc" in rcon.sent
+    assert any(c.startswith("fill 10 65 10 10 65 10 air replace beacon") for c in rcon.sent)
+
+
+def test_the_sidebar_lists_a_request_safely_and_goes_when_none_is_open(tmp_path, monkeypatch):
+    runs_in(tmp_path, monkeypatch)
+    rcon = FakeRcon()
+    status = opened(rcon, "pid1", 'a "tower"; op me @a and a very long tail of words')
+    sent = " | ".join(rcon.sent)
+    assert "scoreboard objectives add cwc dummy {\"text\": \"Claude is building\"}" in sent
+    assert "scoreboard objectives setdisplay sidebar cwc" in sent
+    assert all(ch.isalnum() or ch == "_" for ch in status.line)  # nothing a command reads as more
+    shown = [c for c in rcon.sent if c.startswith(f"scoreboard players display name {status.line} cwc ")][-1]
+    assert json.loads(shown.split(" cwc ", 1)[1])["text"] == 'a "tower"; op me @a and a ve'
+    status.agent("claude", "laying the base", minutes=10)
+    status.save()
+    assert rcon.sent.count(f"scoreboard players set {status.line} cwc 2") >= 1  # its estimate, in percent
+    line = status.line
+    st.Status.forget(tmp_path / "runs" / "pid1.json")
+    status.finish()
+    assert f"scoreboard players reset {line} cwc" in rcon.sent
+    assert "scoreboard objectives remove cwc" in rcon.sent
+
+
+def test_the_asker_sees_each_step_and_the_finish(tmp_path, monkeypatch):
+    runs_in(tmp_path, monkeypatch)
+    rcon = FakeRcon()
+    status = opened(rcon, "pid1")
+    status.player = "steve"
+    status.agent("claude", st.THINKING)
+    status.agent("claude", "laying the base")
+    status.agent("scar", "shaping the hill")
+    bars = [c for c in rcon.sent if c.startswith("title steve actionbar ")]
+    assert [json.loads(c.split(" actionbar ", 1)[1])["text"] for c in bars] == \
+        ["laying the base", "scar: shaping the hill"]  # thinking is not a step
+    status.finish(note="Built a stone tower.")
+    assert any(c.startswith("title steve title ") and '"Done"' in c for c in rcon.sent)
+    assert any(c.startswith("title steve subtitle ") and "Built a stone tower." in c for c in rcon.sent)
+    assert any("execute as steve at @s run playsound minecraft:entity.player.levelup" in c for c in rcon.sent)
+    assert any(c.startswith("tellraw @a ") for c in rcon.sent)  # the chat line stays
+
+
+def test_a_failure_tells_the_asker_in_red_and_an_odd_name_goes_to_everyone(tmp_path, monkeypatch):
+    runs_in(tmp_path, monkeypatch)
+    rcon = FakeRcon()
+    status = opened(rcon, "pid1")
+    status.player = "steve @e[type=pig]"
+    status.finish(failed=True, note="no room")
+    title = [c for c in rcon.sent if c.startswith("title @a title ")]
+    assert title and json.loads(title[0].split(" title ", 1)[1]) == {"text": "Failed", "color": "red", "bold": True}
+    assert not any("levelup" in c for c in rcon.sent)
+    assert any("block.note_block.bass" in c for c in rcon.sent)
+
+
+def test_a_phone_run_writes_its_steps_to_its_card(tmp_path, monkeypatch):
+    runs_in(tmp_path, monkeypatch)
+    replies = web.Replies(tmp_path / "r.json")
+    rid = replies.add("build a sailboat", "working", "", "steve")
+    monkeypatch.setenv("CRAFT_REPLY_ID", str(rid))
+    rcon = FakeRcon()
+    status = opened(rcon, "phone1", "build a sailboat")
+    status.agent("claude", "sketching the hull")
+    status.agent("dali", "melting the sails")
+    status.finish(note="Built a sailboat.")
+    card = replies.view()[-1]
+    assert card["steps"] == ["sketching the hull", "dali: melting the sails", "Done: Built a sailboat."]
+
+
+def test_steps_are_capped_kept_once_and_only_for_recent_replies(tmp_path):
+    path = tmp_path / "steps.json"
+    for n in range(20):
+        web.add_step(1, f"step {n}", path)
+    web.add_step(1, "step 19", path)
+    assert web.read_steps(path)["1"] == [f"step {n}" for n in range(8, 20)]
+    for rid in range(2, 40):
+        web.add_step(rid, "x\x00<b>", path)
+    kept = web.read_steps(path)
+    assert len(kept) == web.KEEP and "1" not in kept and kept["39"] == ["x <b>"]
+
+
+def test_a_phone_request_runs_as_its_own_run():
+    env = web.claude_env("steve", 12)
+    assert env["CRAFT_REPLY_ID"] == "12" and env["CRAFT_RUN_ID"] == "phone12" and env["MC_PLAYER"] == "steve"
+    assert "CRAFT_REPLY_ID" not in web.claude_env("steve")
+
+
+def test_the_phone_request_passes_its_reply_to_claude(tmp_path):
+    replies, asked = web.Replies(tmp_path / "r.json"), []
+    web.handle("build a castle", "steve", lambda t: False, None,
+               lambda t, p, r: asked.append(r) or "ok", replies, background=lambda f: f())
+    assert asked == [replies.items[-1]["id"]]
+
+
+def test_the_page_shows_steps_escaped():
+    assert "function steps(i)" in web.PAGE and "${esc(t)}" in web.PAGE and "class=\"steps\"" in web.PAGE
+
+
+def test_particles_rise_over_the_blocks_going_in_at_most_once_a_second(tmp_path, monkeypatch):
+    runs_in(tmp_path, monkeypatch)
+    rcon = FakeRcon()
+    status = opened(rcon, "pid1")
+    status.batch = ((0, 64, 0), (7, 64, 7))
+    rcon.sent.clear()
+    for now in (100.0, 100.3, 100.9, 101.1, 101.5, 102.2):
+        status.sparkle(now)
+    puffs = [c for c in rcon.sent if c.startswith("particle ")]
+    assert len(puffs) == 3
+    assert puffs[0] == "particle minecraft:happy_villager 4.0 64.5 4.0 2.0 0.25 2.0 0.0 12 normal"
+    assert puffs[1].startswith("particle minecraft:end_rod 10.5 ")  # the column over the beacon
+    assert all(c.endswith(" normal") for c in puffs)
+
+
+def test_particles_at_the_finish_and_a_setting_to_turn_them_off(tmp_path, monkeypatch):
+    runs_in(tmp_path, monkeypatch)
+    rcon = FakeRcon()
+    opened(rcon, "pid1").finish()
+    assert any(c.startswith("particle minecraft:totem_of_undying ") for c in rcon.sent)
+    rcon = FakeRcon()
+    opened(rcon, "pid2").finish(failed=True, note="no")
+    assert any(c.startswith("particle minecraft:large_smoke ") for c in rcon.sent)
+    monkeypatch.setenv("BRIDGE_PARTICLES", "off")
+    rcon = FakeRcon()
+    status = opened(rcon, "pid3")
+    status.batch = ((0, 64, 0), (7, 64, 7))
+    status.sparkle(100.0)
+    status.finish()
+    assert not any(c.startswith("particle ") for c in rcon.sent)
+
+
+def test_one_ticker_keeps_every_runs_bars_moving(tmp_path, monkeypatch):
+    runs_in(tmp_path, monkeypatch)
+    rcon = FakeRcon()
+    a = opened(rcon, "pid1")
+    a.agent("claude", "laying the base")
+    a.save()
+    b = opened(rcon, "phone2", "a sailboat")
+    b.agent("claude", "sketching")
+    b.save()
+    rcon.sent.clear()
+    st.run_ticker(rcon, tmp_path / "runs", limit=0.05)
+    assert any(c.startswith("bossbar set craft:pid1_agent_claude name") for c in rcon.sent)
+    assert any(c.startswith("bossbar set craft:phone2_agent_claude name") for c in rcon.sent)
+    assert any(c.startswith(f"scoreboard players set {b.line} cwc") for c in rcon.sent)

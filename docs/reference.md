@@ -35,11 +35,12 @@ python3 -m bridge spec - --look <<< "cyl 0 0 0 4 12 stone_bricks hollow"   # a r
 python3 -m bridge list                                # what has been built, newest last
 python3 -m bridge undo                                # put back what the last build replaced
 python3 -m bridge undo "#4"                           # undo a particular build, by its number in `bridge list`
+python3 -m bridge credits "#4"                        # place that build's credit lectern again (replacing the old one)
 python3 -m bridge again tower --look                  # build it once more somewhere else
 python3 -m bridge spec - --on tower <<< "dome 0 12 0 4 glass hollow"       # add to an earlier build
 python3 -m bridge spec car.json --at 90 80 60 --facing north  # same, at an exact spot
 python3 -m bridge status start "Build a castle"       # bar naming the request (beacon goes to the build's site); then:
-python3 -m bridge status agent scar "shaping the land"  # one bar per agent; `status done` ends it
+python3 -m bridge status agent scar "shaping the land"  # one bar per agent, each step on the asker's action bar; `status done` ends it
 python3 -m bridge survey --distance 10 --name site    # read the terrain ahead into app/out/
 python3 -m bridge survey --at 6 85 48 --facing south --width 80 --depth 64 --name site  # or from an exact spot
 python3 -m bridge run app/out/build.txt                   # run a generated build
@@ -91,13 +92,17 @@ Set in `app/.env` (by `setup` or by hand) or in the shell before a command. A nu
 | `BRIDGE_FILL_MAX` | blocks one `/fill` may change; raise only with the server's own limit | `32768` |
 | `BRIDGE_BEACON_LIFT` | blocks of air under the beacon; `0` sits it on the surface of the build site, in view | `0` |
 | `BRIDGE_SHOW_DONE`, `BRIDGE_SHOW_FAILED` | seconds a finished or failed request stays on screen | `4`, `15` |
+| `BRIDGE_CREDITS` | `off` stops the credit lectern: on `status done`, a lectern beside the build (on the side facing whoever asked) holding a book of what was asked, who asked, which agents built it and whose techniques they practise, and the build's size and time; it joins the build in the build list, so `undo` removes it, and its text is kept in `app/builds/credits/<number>.txt` | on |
+| `BRIDGE_PARTICLES` | `off` stops the particles: a few over the blocks going in (one command a second at most), a burst at the site when a request is done, a puff of smoke when it fails | on |
+| `CRAFT_RUN_ID` | which Claude Code run a command belongs to; each run has its own status (bars, beacon, sidebar line, `app/out/status/<run>.json`), and its turn ending closes only that one. Unset: the nearest `claude` process above the command, else one shared run. The phone page sets it to `phone<id>` | found |
+| `CRAFT_REPLY_ID` | set by the phone page for the `claude -p` run it starts: that run's steps go on its card (`app/out/web-steps.json`) | unset |
 | `BRIDGE_LOOK_REACH` | blocks `--look` follows the player's line of sight | `320` |
 | `BRIDGE_CADENCE` | answers land on this step after the prompt (seconds, or a ladder such as `0.5,1,2`); `0` turns it off | `1` |
 | `BRIDGE_LAN_IP` | overrides this computer's address on the home network (the offline proof sets it) | found by `setup` |
 | `CRAFT_FAST_BLOCK` | `0` lets the model reply after a quick phrase the prompt hook has already done; otherwise the prompt ends there with no model asked | on |
 | `CRAFT_LOG_BLOCKS` | `0` stops `app/logs/blocks.jsonl`, the line-per-command record of every block the bridge sends (fill, setblock, place template, and block commands sent with `cmd`) | on |
 | `CRAFT_LANGUAGE` | language-only mode, set by `setup --language` | off |
-| `CRAFT_SPEECH_LANGUAGE` | the phone page's speech language (`es`, `el`, `he`...), so whisper stops guessing | guess |
+| `CRAFT_SPEECH_LANGUAGE` | the phone page's speech language for every phone (`es`, `el`, `he`...), so whisper stops guessing | what the player picks on the page, else this, else the phone's own language if it isn't English, else guess |
 | `WHISPER_MODEL` | whisper.cpp's model file | `~/models/craft/ggml-small.bin` |
 | `WEB_TOKEN` | the phone page's pairing code; empty it to pair phones again | made once |
 

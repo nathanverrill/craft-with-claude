@@ -5,3 +5,6 @@ import pytest
 def no_cadence(monkeypatch):
     """Tests never wait for the reply ladder (bridge/cadence.py); its own tests set it."""
     monkeypatch.setenv("BRIDGE_CADENCE", "0")
+    # One shared run, whatever process runs the tests (bridge/status.py: run_key).
+    monkeypatch.setenv("CRAFT_RUN_ID", "shared")
+    monkeypatch.delenv("CRAFT_REPLY_ID", raising=False)

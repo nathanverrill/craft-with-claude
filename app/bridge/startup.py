@@ -115,9 +115,9 @@ def cmd_web(args) -> None:
         stats.log_event("fast", prompt=text[:500], done=done, via="web", player=player)
         return done
 
-    def claude(text: str, player: str) -> str:
-        stats.log_event("web", prompt=text[:500], player=player)
-        return web.ask_claude(text, player, APP.parent)
+    def claude(text: str, player: str, reply: int | None = None) -> str:
+        stats.log_event("web", prompt=text[:500], player=player, reply=reply)
+        return web.ask_claude(text, player, APP.parent, reply=reply)
 
     def tell(player: str, line: str) -> None:
         with connect() as rcon:

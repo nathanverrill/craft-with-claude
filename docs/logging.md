@@ -75,6 +75,17 @@ bar's name, so the server log shows it when the bar is created and removed ("Cre
 `events.jsonl` and `blocks.jsonl` while the request is open. Join on it, then on the time.
 Commands sent outside a request have no id. The id is on the bars only, not in chat.
 
+Each Claude Code run (the session at the computer, and each phone request's `claude -p`) has its
+own status, so several requests can be open at once, each with its own id. A run's bars are named
+after it (`craft:pid1234_build`, `craft:phone12_agent_scar`; a run with no `claude` process above
+it keeps `craft:build`), and the sidebar (`scoreboard` objective `cwc`) has one line per open
+request, named with its words and id. Both are display only, and show in the server log as
+RCON commands like the bars.
+
+A finished build's credit lectern is logged as a `credits` line in `events.jsonl` (the build's
+number and where the lectern went, or the error); the server log shows its `setblock`, book
+text included.
+
 ## What cannot be recorded independently
 
 - Which request placed a block over the live connection: the server log has the block and position (mcpq debug) but no request id; the bridge's `blocks.jsonl` has both. Once both were recording every block, the two agreed block for block.

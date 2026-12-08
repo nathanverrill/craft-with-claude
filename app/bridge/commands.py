@@ -22,7 +22,7 @@ from .common import (
     set_env,
     shown,
 )
-from .geometry import FACINGS, Box, cell_commands, facing_from_yaw, footprint, origin_in_front
+from .geometry import FACINGS, Box, carries_text, cell_commands, facing_from_yaw, footprint, origin_in_front
 from .placing import box_lines, place_boxes, run_with_status, send
 from .rcon import Rcon, RconError
 from .region import World
@@ -155,6 +155,32 @@ def cmd_go(rcon: Rcon, args) -> None:
         (x1, _, z1), (x2, y2, z2) = entry["lo"], entry["hi"]
         spot = f"{(x1 + x2) // 2 + 0.5} {y2 + 1} {(z1 + z2) // 2 + 0.5}"
     print(rcon.command(f"tp {player} {spot}"))
+
+
+def cmd_credits(rcon: Rcon, args) -> None:
+    """(Re)place the credit lectern of a build in the build list, by its number."""
+    from . import credits, live
+    from .placing import take_snapshot
+    if not args.name.lstrip("#").isdigit():
+        raise SystemExit('Name the build by its number from `bridge list`: credits "#4"')
+    entry = ledger.find(args.name)
+    if not entry or str(entry["id"]) != args.name.lstrip("#"):
+        raise SystemExit(f"No build {args.name}. Try: bridge list")
+    about = (entry.get("credits") or {}).get("about") or {"asked": entry.get("say") or entry["name"]}
+    try:
+        player = resolve_player(rcon, args.player)
+        pos = player_view(rcon, player)[0]
+        about.setdefault("player", player)
+    except RconError:
+        pos = None
+
+    def was(x, y, z):
+        return (take_snapshot(rcon, [f"setblock {x} {y} {z} air"]) or {}).get((x, y, z))
+    where = credits.place(rcon, entry, about, pos, live.ground(), was=was)
+    stats.log_event("credits", entry=entry["id"], at=where)
+    if not where:
+        raise SystemExit(f"No room beside {entry['name']} (#{entry['id']}) for its lectern.")
+    print("Credit lectern for {} (#{}) at {} {} {}, facing {}".format(entry["name"], entry["id"], *where))
 
 
 def cmd_undo(rcon: Rcon, args) -> None:
@@ -341,6 +367,8 @@ def cmd_chain(args) -> None:  # the fast path's chains, run in the background
 def cmd_cmd(rcon: Rcon, args) -> None:
     mark_changed()  # it may be a command that changes blocks
     command = args.command.removeprefix("/")
+    if problem := carries_text(command):
+        raise SystemExit(f"Refused: {problem}")
     if "@me" in command:  # the player who is asking
         command = command.replace("@me", resolve_player(rcon, None))
     reply = rcon.command(command)

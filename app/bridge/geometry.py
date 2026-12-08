@@ -217,9 +217,24 @@ ALLOWED = re.compile(
 )
 
 
+# Book and sign text (WORLD_CONFIG.md: no written text except the credit book,
+# which bridge/credits.py places itself and never sends through these checks).
+TEXT = re.compile(r"written_book|writable_book|front_text|back_text|\bpages\b|\bText[1-4]\b|\bmessages\b",
+                  re.IGNORECASE)
+
+
+def carries_text(cmd: str) -> str | None:
+    """Why a command may not run because it writes book or sign text, or None."""
+    if TEXT.search(cmd):
+        return "no written text in this world, except the bridge's credit book (WORLD_CONFIG.md)"
+    return None
+
+
 def check_command(cmd: str) -> str | None:
     """Why a generated command may not run, or None if it may. Only plain
-    /fill and /setblock with whole-number positions are allowed."""
+    /fill and /setblock with whole-number positions are allowed, and no text."""
+    if problem := carries_text(cmd):
+        return problem
     if not ALLOWED.fullmatch(cmd):
         return "not a plain fill or setblock command"
     if cmd.startswith("fill"):

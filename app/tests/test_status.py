@@ -180,14 +180,14 @@ def test_failure_says_why_in_chat():
 
 
 def test_standing_beacons_are_known_so_an_undo_never_keeps_one(tmp_path):
-    state, linger = tmp_path / "status.json", tmp_path / "markers.json"
+    state, linger = tmp_path / "shared.json", tmp_path / "markers.json"
     status = status_for(FakeRcon())
     status.start()
     status.save(state)
     linger.write_text(json.dumps({
         "1": {"cells": [[1, 2, 3]], "until": time.time() + 5},
         "2": {"cells": [[7, 8, 9]], "until": time.time() - 5}}))  # already taken down
-    cells = standing_markers(state, linger)
+    cells = standing_markers(tmp_path, linger)
     assert (10, 65, 10) in cells and (1, 2, 3) in cells and (7, 8, 9) not in cells
 
 
@@ -309,13 +309,13 @@ def test_the_status_bar_keeps_the_servers_own_logging_on():
 
 def test_the_request_id_is_kept_across_commands_and_reaches_the_logs(tmp_path, monkeypatch):
     from bridge import stats, status as status_module
-    monkeypatch.setattr(status_module, "STATE", tmp_path / "status.json")
+    monkeypatch.setattr(status_module, "RUNS", tmp_path / "runs")
     monkeypatch.setattr(stats, "LOGS", tmp_path)
     monkeypatch.setattr(stats, "EVENTS", tmp_path / "events.jsonl")
     monkeypatch.setattr(stats, "BLOCKS", tmp_path / "blocks.jsonl")
     first = status_for(FakeRcon())
-    first.save(tmp_path / "status.json")
-    again = Status.attach(FakeRcon(), tmp_path / "status.json")  # the next command of the request
+    first.save()
+    again = Status.attach(FakeRcon())  # the next command of the request
     assert again.id == first.id
     stats.log_event("cmd", command="x")
     stats.log_blocks(["setblock 1 2 3 stone"], "x", "rcon")
@@ -340,7 +340,7 @@ def test_blocks_go_in_while_the_shared_request_is_unlocked(tmp_path, monkeypatch
     monkeypatch.chdir(tmp_path)
 
     class Request:
-        request, entries, failed, saved, covered = "a hut", {}, False, 0, None
+        request, entries, failed, saved, covered, blocks = "a hut", {}, False, 0, None, 0
 
         def save(self):
             Request.saved += 1

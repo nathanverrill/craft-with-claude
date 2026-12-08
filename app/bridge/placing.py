@@ -171,12 +171,14 @@ def run_with_status(rcon: Rcon, title: str, cmds: list[str], pace: float, pos,
                 open_request.entries[key] = remember(key)
             open_request.save()
     if open_request:
+        open_request.batch = site  # particles over what goes in now
         sent, problems = send(rcon, cmds, pace, open_request, label=title, say=say,
                               request=key, entry=open_request.entries.get(key), site=site)
         with locked():  # read again: others may have changed it while this placed
             now = Status.attach(rcon)
             if now:
                 now.failed = now.failed or bool(problems)
+                now.blocks += sum(n for b, n in stats.block_cells(cmds).items() if b not in ("air", "cave_air"))
                 if site:  # the beacon over what now stands there
                     now.cover(site, key, live.ground())
                 now.save()  # keeps a failure and the beacon's cells for `status done`
@@ -184,7 +186,7 @@ def run_with_status(rcon: Rcon, title: str, cmds: list[str], pace: float, pos,
     entry = remember(say)
     origin = marker_over(site) if site else tuple(math.floor(v) for v in pos)
     with Status(rcon, say or title, origin) as status:
-        status.located = True
+        status.located, status.batch = True, site
         sent, problems = send(rcon, cmds, pace, status, label=title, say=say, site=site, entry=entry)
         if site:
             status.cover(site, ground=live.ground())

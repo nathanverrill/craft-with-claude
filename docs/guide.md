@@ -70,7 +70,7 @@ The Claude app needs the internet, but the phone page doesn't. Say "start the ph
   ![A weathered stone tower BdoubleO built from the Spanish request "Construye una torre de piedra", with Claude's chat note in the game saying so](images/spanish-tower.jpg)
 
 - **Learning a language?** Say "Spanish only" (or run `python3 -m bridge setup --language spanish`; any language works, `off` turns it off). Then only requests in Spanish are done. Anything else gets back how to say it in Spanish, and each answer comes in Spanish with the English in brackets and a kind correction if something was off. Say "turn off Spanish mode" to go back.
-- **Speaking one language?** Set it, and whisper stops guessing: `CRAFT_SPEECH_LANGUAGE=es` before `python3 -m bridge web` (any two-letter code; unset means guess). Guessing, whisper heard "ovejas" as "Overhouse" and "Au revoir"; set to Spanish, it heard it right.
+- **Pick the language you're speaking** in the menu under the talk button; the phone remembers it. Left on "The phone's language", a phone set to Spanish (or any language but English) listens for that, and an English phone guesses, so any language works. To fix one language for every phone that hasn't picked one, set it: `CRAFT_SPEECH_LANGUAGE=es` before `python3 -m bridge web` (any two-letter code; unset means guess). Guessing, whisper heard "ovejas" as "Overhouse" and "Au revoir"; set to Spanish, it heard it right.
 - With no internet, a request that isn't a quick phrase is answered at once with what was heard, instead of waiting on Claude.
 - Keep the address and the QR code private: anyone on your Wi-Fi with them can send requests. It can't run raw server commands.
 - Hold-to-talk needs `brew install whisper-cpp` and its multilingual model in `~/models/craft/ggml-small.bin` (`WHISPER_MODEL` points elsewhere) (`curl -L -o ~/models/craft/ggml-small.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin`). The QR code needs `brew install qrencode`.
@@ -166,6 +166,15 @@ Everything shows up in the game, using only vanilla blocks and boss bars, so Jav
 | Blocks appearing in stages     | A pass of the build has just been placed            |
 | Green beam, bar ends in "done" | Finished; the beacon and bars go in a few seconds   |
 | Red beam, bar ends in "failed" | Something went wrong; Claude says what in its reply |
+| "Claude is building" sidebar   | Every request under way, with how far along it is   |
+| Words over your hotbar         | The step your own request is on                     |
+| "Done" across your screen      | Your request is finished (red "Failed" if not)      |
+| Sparkles over the site         | Blocks going in; a burst when done, smoke if failed |
+| A lectern beside the build     | Its credit book: what was asked, who asked, who built it and whose techniques |
+
+Several requests can run at once (yours at the computer and others from phones): each has its own bars and beacon, and one finishing never closes another. A request sent from the phone page shows its steps on its card as they happen.
+
+When a build is done, a lectern appears beside it, on your side, holding a book: what was asked and by whom, each agent that built it with the real person whose technique it practises, its size and how long it took. Undoing the build removes the lectern too; `bridge credits "#4"` puts one back, and `BRIDGE_CREDITS=off` stops them.
 
 Answers land on whole seconds after you speak: a quick phrase ready in 0.3 s shows at 1 s, one ready in 4.6 s at 5 s, which feels steadier than a jumpy instant. Past 10 s nothing is held. `BRIDGE_CADENCE=0` turns this off (`app/bridge/cadence.py`).
 

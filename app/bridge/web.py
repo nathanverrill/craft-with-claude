@@ -14,6 +14,7 @@ phrases and requests to Claude, never raw server commands.
 from __future__ import annotations
 
 import difflib
+import fcntl
 import hmac
 import json
 import os
@@ -37,6 +38,8 @@ PLAYER = re.compile(r"\.?[A-Za-z0-9_]{1,32}")  # Java names, and Bedrock names w
 SLASH = re.compile(r"^\s*(?:forward )?slash\b", re.IGNORECASE)
 PHONE = Path("PHONE.txt")  # the page's address with the code, for the person to open
 REPLIES = Path("out/web-replies.json")
+STEPS = Path("out/web-steps.json")  # reply id -> its steps, written by the run working on it
+MAX_STEPS = 12  # steps kept per reply
 MAX_TEXT = 500
 KEEP = 30  # replies kept for the page
 CERTS = Path("out/web")  # the certificate authority and certificate made on this computer
@@ -87,12 +90,48 @@ class Replies:
         except OSError:
             pass
 
+    def view(self, steps: Path = STEPS) -> list[dict]:
+        """The replies for the page, each with the steps its run has taken so far."""
+        done = read_steps(steps)
+        with self.lock:
+            return [{**item, "steps": done.get(str(item["id"]), [])} for item in self.items]
 
-def claude_env(player: str) -> dict:
+
+def read_steps(path: Path = STEPS) -> dict:
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def add_step(rid: int, step: str, path: Path = STEPS) -> None:
+    """Add a step to a reply's card. Called by the bridge in the run working on that
+    reply (another process than the page's), so the steps are a file of their own,
+    changed under a lock; the page's own replies file is never written from outside."""
+    step = clean_text(step)[:120]
+    if not step:
+        return
+    path.parent.mkdir(exist_ok=True)
+    with open(path.with_suffix(".lock"), "w") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        steps = read_steps(path)
+        kept = steps.get(str(rid), [])
+        if kept[-1:] != [step]:
+            steps[str(rid)] = (kept + [step])[-MAX_STEPS:]
+        newest = sorted(steps, key=int)[-KEEP:]  # only replies the page still shows
+        path.write_text(json.dumps({k: steps[k] for k in newest}))
+
+
+def claude_env(player: str, reply: int | None = None) -> dict:
     """The environment for a phone request: "me" is this player, and Claude Code uses its own
-    sign-in, not an ANTHROPIC_API_KEY that happens to be in the shell this page was started from."""
-    env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
-    return {**env, "MC_PLAYER": player}
+    sign-in, not an ANTHROPIC_API_KEY that happens to be in the shell this page was started from.
+    With `reply`, the run has a status of its own (CRAFT_RUN_ID) and writes its steps to that
+    reply's card (CRAFT_REPLY_ID)."""
+    env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "CRAFT_RUN_ID", "CRAFT_REPLY_ID")}
+    env["MC_PLAYER"] = player
+    if reply is not None:
+        env.update(CRAFT_REPLY_ID=str(reply), CRAFT_RUN_ID=f"phone{reply}")
+    return env
 
 
 def claude_reachable(host: str = "api.anthropic.com", timeout: float = 1.5) -> bool:
@@ -104,7 +143,8 @@ def claude_reachable(host: str = "api.anthropic.com", timeout: float = 1.5) -> b
         return False
 
 
-def ask_claude(text: str, player: str, root: Path, run=subprocess.run, reachable=claude_reachable) -> str:
+def ask_claude(text: str, player: str, root: Path, run=subprocess.run, reachable=claude_reachable,
+               reply: int | None = None) -> str:
     """One headless Claude Code run in the project for this player. The prompt goes in on
     stdin, so text such as "update" or "--help" is never read as a command or an option."""
     if not reachable():
@@ -112,7 +152,7 @@ def ask_claude(text: str, player: str, root: Path, run=subprocess.run, reachable
                 "Try again (it heard: \"" + text[:120] + "\"), or say it in English.")
     try:
         out = run(["claude", "-p"], input=text, cwd=root, capture_output=True, text=True, timeout=3600,
-                  env=claude_env(player))
+                  env=claude_env(player, reply))
     except FileNotFoundError:
         return "Claude Code isn't installed on this computer."
     except subprocess.TimeoutExpired:
@@ -179,6 +219,16 @@ WORDS = {
     ],
 }
 HEBREW_PREFIXES = "הולבשכמ"  # "the", "and", "to", "in"... written joined to the next word
+# A request to make something ("crear un caballo gigante...") is a build for Claude, even when
+# one of its words ("gigante") is also a quick phrase. These words, a "make a/an" pair, or more
+# than QUICK_MAX_WORDS words mean it is not a quick phrase.
+BUILD_WORDS = {"crear", "crea", "creame", "creen", "construye", "construyeme", "construir", "construyan", "disena",
+               "disename", "disenado", "disenada", "disenados", "disenadas", "edifica", "dibuja",
+               "φτιαξε", "φτιαξτε", "χτισε", "χτιστε", "δημιουργησε", "σχεδιασε", "σχεδιασμενο", "σχεδιασμενη",
+               "בנה", "תבנה", "תבני", "צור", "תצור", "תיצור", "עצב", "תעצב"}
+MAKE_A = {("haz", "un"), ("haz", "una"), ("hazme", "un"), ("hazme", "una"), ("pon", "un"), ("pon", "una"),
+          ("κανε", "ενα"), ("κανε", "μια")}
+QUICK_MAX_WORDS = 6
 
 
 def plain(text: str) -> str:
@@ -190,6 +240,9 @@ def word_quick(text: str, language: str = "") -> str:
     """The quick phrase a rough transcript most likely means, or ''. The given
     language's words are tried first, then every other language's."""
     words = re.findall(r"\w+", plain(text))
+    if (len(words) > QUICK_MAX_WORDS or any(w in BUILD_WORDS for w in words)
+            or any(pair in MAKE_A for pair in zip(words, words[1:]))):
+        return ""  # a request to build something: Claude's
     language = {"spanish": "es", "greek": "el", "hebrew": "he"}.get(language.lower(), language.lower())
     order = [language] if language in WORDS else []
     order += [code for code in WORDS if code not in order]
@@ -249,7 +302,7 @@ def handle(text: str, player: str, fast_match, fast_run, claude, replies: Replie
     prompt = text if language == "English" else f"({language}) {text}"
 
     def go():
-        replies.update(rid, "done", claude(prompt, player))
+        replies.update(rid, "done", claude(prompt, player, rid))
     background(go)
     return {"ok": True, "id": rid, "fast": False}
 
@@ -258,32 +311,91 @@ PAGE = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Craft with Claude</title>
+<meta name="theme-color" content="#0a0e24">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15171a);--ink:light-dark(#15171a,#ece9e4);--mute:light-dark(#5d6168,#a3a7ad);--card:light-dark(#fff,#1e2125);--grass:#4f9a33;--red:#c0392b;--rule:light-dark(#ddd8cf,#2c3035)}
-*{box-sizing:border-box}
-body{margin:0 auto;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif;padding:14px;max-width:640px}
-h1{font-size:20px;margin:2px 0 6px}
-.note{font-size:14px;color:var(--mute);margin:0 0 10px}
-#who a,.note a{color:var(--grass)}
-#talk{display:block;width:min(78vw,340px);aspect-ratio:1;margin:14px auto 10px;border-radius:50%;border:0;background:var(--grass);color:#fff;
- font:700 26px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#talk.on{background:var(--red);transform:scale(1.04)}
-#talk:disabled{opacity:.5}
-#heard{text-align:center;min-height:24px;font-weight:600;margin-bottom:8px}
-form{display:flex;gap:8px;margin:6px 0 12px}
-input{flex:1;font:17px system-ui,sans-serif;padding:11px;border-radius:12px;border:2px solid var(--rule);background:var(--card);color:var(--ink)}
-input:focus{outline:none;border-color:var(--grass)}
-form button{min-width:72px;font:600 17px system-ui,sans-serif;border:0;border-radius:12px;background:var(--grass);color:#fff}
-ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-li{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px}
-.said{font-weight:600}.ans{color:var(--mute);margin-top:4px;white-space:pre-wrap}
-.state{font-size:13px;float:right;color:var(--mute)}.state.done{color:var(--grass)}.state.failed{color:var(--red)}
-#err{color:var(--red);min-height:20px;font-size:15px;text-align:center}
+/* A night sky over the world: the talk button is a glowing beacon block whose beam rises into the sky,
+   and turns hot pink while it listens. System fonts only: the page must work with no internet. */
+:root{color-scheme:dark;--ink:#f4f2ff;--mute:#aab1d9;--glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.12);--line:rgba(255,255,255,.16);
+ --cyan:#5ef2ff;--teal:#1fb5c9;--deep:#0b4a66;--pink:#ff4f8b;--hot:#ffb36b;--ok:#6dffa8;--bad:#ff6b7d;--gold:#ffd66b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:#070a1c}
+body{margin:0 auto;max-width:560px;min-height:100dvh;padding:max(16px,env(safe-area-inset-top)) 16px 40px;color:var(--ink);
+ --font:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font:17px/1.45 var(--font);position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+ background:radial-gradient(1.5px 1.5px at 12% 18%,#fff9 50%,transparent),radial-gradient(1px 1px at 78% 12%,#fff8 50%,transparent),
+ radial-gradient(1.5px 1.5px at 64% 30%,#fff7 50%,transparent),radial-gradient(1px 1px at 30% 8%,#fffa 50%,transparent),
+ radial-gradient(1px 1px at 88% 40%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 8% 46%,#fff6 50%,transparent),
+ radial-gradient(1px 1px at 46% 22%,#fff8 50%,transparent),radial-gradient(1px 1px at 22% 34%,#fff5 50%,transparent),
+ radial-gradient(120% 55% at 50% 108%,#ff7a3d66,transparent 62%),radial-gradient(90% 60% at 50% 30%,#2b2f86aa,transparent 70%),
+ linear-gradient(#060918,#111641 55%,#3b2252)}
+body::after{content:"";position:fixed;left:-10%;right:-10%;bottom:-2px;height:90px;z-index:-1;opacity:.9;
+ background:linear-gradient(#1c2a1f,#0c120d);clip-path:polygon(0 60%,6% 60%,6% 40%,14% 40%,14% 55%,22% 55%,22% 30%,30% 30%,30% 50%,40% 50%,40% 35%,48% 35%,48% 58%,58% 58%,58% 25%,66% 25%,66% 45%,76% 45%,76% 32%,86% 32%,86% 52%,94% 52%,94% 38%,100% 38%,100% 100%,0 100%)}
+h1{margin:4px 0 2px;font-size:30px;line-height:1.05;font-weight:900;letter-spacing:-.02em;text-align:center;
+ background:linear-gradient(90deg,var(--cyan),#c9b8ff 50%,var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 2px 12px #5ef2ff44)}
+.note{font-size:14px;color:var(--mute);margin:0}
+#who{text-align:center;margin:6px auto 4px;width:fit-content;max-width:100%;padding:8px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px)}
+#who b{color:var(--ink)}
+#who a,.note a{color:var(--cyan);font-weight:700;text-decoration:none;padding:4px 2px}
+#talk{position:relative;display:grid;place-items:center;width:min(80vw,360px);aspect-ratio:1;margin:clamp(34px,9vh,80px) auto 26px;border:0;border-radius:24%;
+ color:#032b3a;font:900 clamp(26px,7.5vw,34px)/1.1 var(--font);letter-spacing:-.01em;cursor:pointer;
+ background:repeating-linear-gradient(0deg,#ffffff10 0 2px,transparent 2px 25%),repeating-linear-gradient(90deg,#ffffff10 0 2px,transparent 2px 25%),
+  radial-gradient(circle at 32% 26%,#e6fffd,var(--cyan) 30%,var(--teal) 62%,var(--deep));
+ box-shadow:inset 0 10px 0 #ffffff55,inset 0 -16px 0 #00000038,inset 10px 0 0 #ffffff22,inset -10px 0 0 #00000022,
+  0 16px 0 #07324a,0 16px 0 2px #04202f,0 30px 60px #000a,0 0 70px #5ef2ff66;
+ transition:transform .12s ease,box-shadow .12s ease,background .2s ease;
+ touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;text-shadow:0 1px 0 #ffffff88;isolation:isolate}
+#talk::before{content:"";position:absolute;left:50%;bottom:55%;width:34%;height:120vh;transform:translateX(-50%);z-index:-1;pointer-events:none;
+ background:linear-gradient(to top,#5ef2ffcc,#5ef2ff33 40%,transparent 80%);filter:blur(6px);border-radius:40%;opacity:.75;transition:opacity .2s,background .2s}
+#talk::after{content:"";position:absolute;inset:-14px;border-radius:30%;border:3px solid #5ef2ff55;pointer-events:none;opacity:0}
+#talk:active{transform:translateY(8px)}
+#talk.on{color:#3b0016;transform:translateY(8px) scale(1.03);
+ background:repeating-linear-gradient(0deg,#ffffff12 0 2px,transparent 2px 25%),repeating-linear-gradient(90deg,#ffffff12 0 2px,transparent 2px 25%),
+  radial-gradient(circle at 32% 26%,#fff0f6,var(--pink) 34%,#c2185b 66%,#5a0a2c);
+ box-shadow:inset 0 10px 0 #ffffff55,inset 0 -16px 0 #00000038,0 8px 0 #4a0722,0 20px 50px #000a,0 0 90px #ff4f8bbb;animation:pulse .9s ease-in-out infinite}
+#talk.on::before{opacity:1;background:linear-gradient(to top,#ff4f8bee,#ffb36b55 45%,transparent 85%)}
+#talk.on::after{border-color:#ff4f8b99;animation:ring 1.1s ease-out infinite}
+#talk:disabled{cursor:wait;color:#2c2400;background:radial-gradient(circle at 32% 26%,#fffbe8,var(--gold) 36%,#c99a1d 68%,#5c4205);
+ box-shadow:inset 0 10px 0 #ffffff55,inset 0 -16px 0 #00000038,0 16px 0 #4a3505,0 30px 60px #000a,0 0 70px #ffd66b88;animation:think 1.2s linear infinite}
+#talk:disabled::before{opacity:1;background:linear-gradient(to top,#ffd66bdd,#ffd66b33 45%,transparent 85%)}
+#talk:focus-visible{outline:4px solid #fff;outline-offset:8px}
+@keyframes pulse{50%{box-shadow:inset 0 10px 0 #ffffff55,inset 0 -16px 0 #00000038,0 8px 0 #4a0722,0 20px 50px #000a,0 0 130px #ff4f8bff}}
+@keyframes ring{from{opacity:.9;transform:scale(.96)}to{opacity:0;transform:scale(1.25)}}
+@keyframes think{50%{filter:brightness(1.15)}}
+.lang{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;color:var(--mute);margin:0 0 10px}
+.lang select{font:600 16px var(--font);padding:10px 38px 10px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);min-height:44px;appearance:none;-webkit-appearance:none;
+ background:var(--glass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235ef2ff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
+.lang select option{color:#111;background:#fff}
+#heard{text-align:center;min-height:28px;font-weight:800;font-size:19px;margin:4px 0 6px;color:#fff;text-shadow:0 0 18px #5ef2ff88}
+#err{color:var(--bad);min-height:22px;font-size:15px;text-align:center;font-weight:600}
+form{display:flex;gap:8px;margin:8px 0 18px}
+input{flex:1;min-width:0;font:17px var(--font);padding:13px 16px;border-radius:16px;border:1px solid var(--line);background:var(--glass);color:var(--ink);backdrop-filter:blur(8px)}
+input::placeholder{color:#8d94bf}
+input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px #5ef2ff33}
+form button{min-width:84px;min-height:48px;font:800 17px var(--font);border:0;border-radius:16px;color:#032b3a;cursor:pointer;
+ background:linear-gradient(var(--cyan),var(--teal));box-shadow:inset 0 3px 0 #ffffff66,0 5px 0 #07324a}
+form button:active{transform:translateY(4px);box-shadow:inset 0 3px 0 #ffffff66,0 1px 0 #07324a}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+li{position:relative;background:rgba(16,20,52,.78);border:1px solid var(--line);border-radius:18px;padding:12px 14px 12px 18px;backdrop-filter:blur(10px);overflow:hidden}
+li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--mute)}
+li:has(.state.done)::before{background:var(--ok)}li:has(.state.failed)::before{background:var(--bad)}li:has(.state.working)::before{background:var(--gold)}
+.said{font-weight:700}.said .note{font-weight:400}
+.ans{color:#cfd3ee;margin-top:6px;white-space:pre-wrap;font-size:15.5px}
+.steps{margin:6px 0 0;font-size:13.5px;color:var(--mute)}
+.step{position:relative;padding-left:14px}.step::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:2px;background:var(--line)}
+.step.now{color:var(--gold);font-weight:700}.step.now::before{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.state{float:right;margin:0 0 4px 10px;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--glass2);color:var(--mute)}
+.state.done{color:#062b16;background:var(--ok)}.state.failed{color:#3a0009;background:var(--bad)}
+.state.working{color:#2c2400;background:linear-gradient(90deg,var(--gold),#fff3c4,var(--gold));background-size:200% 100%;animation:shine 1.4s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <h1>Craft with Claude</h1>
 <p class="note" id="who"></p>
 <form id="g" hidden><input id="p" placeholder="Your gamertag" autocomplete="nickname" autocapitalize="off" spellcheck="false"><button>Save</button></form>
 <button id="talk" type="button">Hold to talk</button>
+<label class="lang">I'm speaking <select id="lang"><option value="">The phone's language</option><option value="auto">Any language (guess)</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option><option value="el">Ελληνικά</option><option value="he">עברית</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="pl">Polski</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="sv">Svenska</option><option value="fi">Suomi</option></select></label>
 <div id="heard"></div>
 <div id="err"></div>
 <form id="f"><input id="t" dir="auto" placeholder="Or type here" enterkeyhint="send"><button>Send</button></form>
@@ -292,7 +404,10 @@ li{background:var(--card);border:1px solid var(--rule);border-radius:12px;paddin
 {
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const q=new URLSearchParams(location.search);let tok=q.get('t'),player='';
-try{if(tok)localStorage.setItem('cwc-token',tok);else tok=localStorage.getItem('cwc-token');player=localStorage.getItem('cwc-player')||''}catch(e){}
+let speech='';
+try{if(tok)localStorage.setItem('cwc-token',tok);else tok=localStorage.getItem('cwc-token');player=localStorage.getItem('cwc-player')||'';speech=localStorage.getItem('cwc-speech')||''}catch(e){}
+$('lang').value=speech;if($('lang').value!==speech){speech='';$('lang').value=''}
+$('lang').addEventListener('change',()=>{speech=$('lang').value;try{localStorage.setItem('cwc-speech',speech)}catch(e){}});
 if(q.get('t'))history.replaceState(null,'',location.pathname);
 if(!tok)$('err').textContent='Open the address in app/PHONE.txt once on this phone to pair it.';
 function who(){$('g').hidden=!!player;$('talk').hidden=$('f').hidden=!player;
@@ -303,7 +418,7 @@ who();
 const micOK=window.isSecureContext&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia;
 if(!micOK){$('talk').textContent='Set up the microphone';$('talk').onclick=()=>{location.href='/setup'}}
 async function post(path,body,type){
- const r=await fetch(path,{method:'POST',headers:{'Content-Type':type,'X-Token':tok||'','X-Player':player},body});
+ const r=await fetch(path,{method:'POST',headers:{'Content-Type':type,'X-Token':tok||'','X-Player':player,'X-Language':(navigator.languages&&navigator.languages[0])||navigator.language||'','X-Speech-Language':speech},body});
  return r.json()}
 async function sendText(text){text=text.trim();if(!text)return;$('err').textContent='';
  try{const j=await post('/say',JSON.stringify({text,player}),'application/json');if(!j.ok)$('err').textContent=j.error||'Not sent.';else $('t').value=''}
@@ -350,8 +465,10 @@ function wav(parts,rate){let len=0;for(const p of parts)len+=p.length;const data
  new Int16Array(buf,44).set(pcm);return new Blob([buf],{type:'audio/wav'})}
 const t=$('talk');t.addEventListener('pointerdown',down);['pointerup','pointercancel'].forEach(ev=>t.addEventListener(ev,up));
 t.addEventListener('contextmenu',e=>e.preventDefault());
+function steps(i){const s=i.steps||[];if(!s.length)return'';
+ return `<div class="steps">${s.map((t,n)=>`<div class="step${i.state==='working'&&n===s.length-1?' now':''}" dir="auto">${esc(t)}</div>`).join('')}</div>`}
 async function poll(){if(!tok)return;try{const r=await fetch('/replies',{headers:{'X-Token':tok}});if(!r.ok)return;const items=await r.json();
- $('list').innerHTML=items.slice().reverse().map(i=>`<li><span class="state ${esc(i.state)}">${esc(i.state)}</span><div class="said" dir="auto">${esc(i.text)}${i.player?` <span class="note">(${esc(i.player)})</span>`:''}</div>${i.answer?`<div class="ans" dir="auto">${esc(i.answer)}</div>`:''}</li>`).join('')}catch(e){}}
+ $('list').innerHTML=items.slice().reverse().map(i=>`<li><span class="state ${esc(i.state)}">${esc(i.state)}</span><div class="said" dir="auto">${esc(i.text)}${i.player?` <span class="note">(${esc(i.player)})</span>`:''}</div>${steps(i)}${i.answer?`<div class="ans" dir="auto">${esc(i.answer)}</div>`:''}</li>`).join('')}catch(e){}}
 poll();setInterval(poll,2000);
 }
 </script></body></html>"""
@@ -396,25 +513,47 @@ def ensure_certs(ip: str, folder: Path = CERTS, run=subprocess.run) -> tuple[Pat
     return ca, cert, key
 
 
-def whisper(wav: bytes, url: str = WHISPER, translate: bool = False) -> dict:
+def language_code(value: str) -> str:
+    """"es-ES,es;q=0.9" -> "es"; "" for anything that isn't a language code."""
+    code = (value or "").split(",")[0].split(";")[0].strip().lower().replace("_", "-").split("-")[0]
+    return code if re.fullmatch(r"[a-z]{2,3}", code) else ""
+
+
+def speech_language(browser: str = "", chosen: str = "") -> str:
+    """The language whisper should hear. In order: what the player picked on the page
+    ("auto" to let whisper guess), CRAFT_SPEECH_LANGUAGE, the phone's own language when it
+    isn't English ("es-ES" -> "es"), else "auto". An English phone still guesses, so someone
+    speaking Spanish on it is heard."""
+    if (chosen or "").strip().lower() == "auto":
+        return "auto"
+    if code := language_code(chosen):
+        return code
+    if setting := language_code(os.environ.get("CRAFT_SPEECH_LANGUAGE", "")):
+        return setting
+    code = language_code(browser)
+    return code if code and code != "en" else "auto"
+
+
+def whisper(wav: bytes, url: str = WHISPER, translate: bool = False, language: str = "auto") -> dict:
     """One request to whisper.cpp's server on this computer: the text and the language heard."""
     b = secrets.token_hex(8)
     field = lambda name, value: f'\r\n--{b}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}'
     body = (f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="a.wav"\r\n'
             f"Content-Type: audio/wav\r\n\r\n").encode() + wav + (
-            field("response_format", "verbose_json") + field("language", os.environ.get("CRAFT_SPEECH_LANGUAGE", "auto") or "auto")
+            field("response_format", "verbose_json") + field("language", language or "auto")
             + field("translate", "true" if translate else "false") + f"\r\n--{b}--\r\n").encode()
     req = urllib.request.Request(url, data=body, headers={"Content-Type": f"multipart/form-data; boundary={b}"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.load(r)
 
 
-def transcribe(wav: bytes, url: str = WHISPER) -> dict:
-    """What was said, in its own language, and for another language also whisper's English."""
-    said = whisper(wav, url)
+def transcribe(wav: bytes, language: str = "auto", url: str = WHISPER) -> dict:
+    """What was said, in its own language, and for another language also whisper's English.
+    `language` is what speech_language chose ("auto" lets whisper guess)."""
+    said = whisper(wav, url, language=language)
     heard = {"text": clean_text(said.get("text", "")), "language": said.get("language") or "english"}
     if heard["text"] and heard["language"] != "english":
-        heard["english"] = clean_text(whisper(wav, url, translate=True).get("text", ""))
+        heard["english"] = clean_text(whisper(wav, url, translate=True, language=language).get("text", ""))
     return heard
 
 
@@ -446,7 +585,7 @@ def make_handler(token: str, route, replies: Replies, listen=transcribe, ca: Pat
             if path == "/replies":
                 if not token_ok(self._token(), token):
                     return self._send(403, {"ok": False, "error": "Not paired."})
-                return self._send(200, replies.items)
+                return self._send(200, replies.view())
             self._send(404, {"ok": False})
 
         def do_POST(self):
@@ -466,7 +605,8 @@ def make_handler(token: str, route, replies: Replies, listen=transcribe, ca: Pat
             raw = self.rfile.read(size)
             if path == "/listen":
                 try:
-                    heard = listen(raw)
+                    hint = speech_language(self.headers.get("X-Language", ""), self.headers.get("X-Speech-Language", ""))
+                    heard = listen(raw, hint) if hint != "auto" else listen(raw)
                 except urllib.error.HTTPError:  # whisper could not read the recording
                     return self._send(200, {"ok": False, "error": "Didn't catch that. Hold the button down while you talk."})
                 except OSError:

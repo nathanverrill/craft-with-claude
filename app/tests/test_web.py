@@ -26,7 +26,7 @@ def test_known_phrases_run_now_without_claude(tmp_path):
 
 def test_everything_else_goes_to_claude(tmp_path):
     replies = web.Replies(tmp_path / "r.json")
-    out = web.handle("build a castle", "steve", lambda t: False, None, lambda t, p: "Built a castle.", replies,
+    out = web.handle("build a castle", "steve", lambda t: False, None, lambda t, p, r=None: "Built a castle.", replies,
                      background=lambda f: f())
     assert out["ok"] and not out["fast"]
     assert replies.items[-1]["state"] == "done" and replies.items[-1]["answer"] == "Built a castle."
@@ -75,7 +75,7 @@ def test_slash_commands_are_not_run_from_the_phone(tmp_path):
     ran, asked = [], []
     replies = web.Replies(tmp_path / "r.json")
     web.handle("slash op somebody", "steve", lambda t: True, lambda t, p: ran.append(t) or ["done"],
-               lambda t, p: asked.append(t) or "ok", replies, background=lambda f: f())
+               lambda t, p, r=None: asked.append(t) or "ok", replies, background=lambda f: f())
     assert ran == [] and asked == ["slash op somebody"]  # not run as a command; Claude decides
 
 
@@ -163,7 +163,7 @@ def test_a_quick_phrase_in_spanish_runs_from_whispers_english(tmp_path):
 
 def test_other_spanish_goes_to_claude_as_said(tmp_path):
     asked = []
-    web.handle("construye una casa", "steve", lambda t: False, None, lambda t, p: asked.append(t) or "ok",
+    web.handle("construye una casa", "steve", lambda t: False, None, lambda t, p, r=None: asked.append(t) or "ok",
                web.Replies(tmp_path / "r.json"), background=lambda f: f(),
                spoken={"text": "construye una casa", "language": "spanish", "english": "build a house"})
     assert asked == ["(Spanish) construye una casa"]
@@ -183,7 +183,7 @@ def test_spanish_only_still_runs_spanish_phrases_and_sends_typing_to_claude(tmp_
     web.handle("que se haga de noche", "steve", lambda t: t == "night", lambda t, p: ran.append(t) or ["night"],
                None, replies, spoken={"text": "que se haga de noche", "language": "spanish", "english": "night"},
                only="spanish")
-    web.handle("make it night", "steve", lambda t: True, lambda t, p: ran.append(t), lambda t, p: asked.append(t),
+    web.handle("make it night", "steve", lambda t: True, lambda t, p: ran.append(t), lambda t, p, r=None: asked.append(t),
                replies, background=lambda f: f(), only="spanish")
     assert ran == ["night"] and asked == ["make it night"]
 
@@ -226,3 +226,35 @@ def test_a_plain_request_in_any_of_these_languages_is_not_a_quick_phrase():
     assert web.word_quick("Construye una torre de piedra") == ""
     assert web.word_quick("Χτίσε ένα σπίτι") == ""
     assert web.word_quick("תבנה בית") == ""
+
+
+def test_a_request_to_make_something_is_not_taken_for_a_quick_word_in_it():
+    # "gigante" alone is "make them giant", but here it describes what to build
+    assert web.word_quick("crear un caballo gigante disendado por frank gehry", "spanish") == ""
+    assert web.word_quick("Crear un caballo gigante diseñado por Frank Gehry") == ""
+    assert web.word_quick("Haz una oveja gigante") == ""
+    assert web.word_quick("Φτιάξε ένα γιγάντιο άλογο") == ""
+    assert web.word_quick("una torre gigante con muchas ovejas alrededor del castillo") == ""  # long: a request
+    assert web.word_quick("Hazlas gigantes") == "make them giant"  # short commands still work
+    assert web.word_quick("¡Qué se hagan de noche!") == "night"
+
+
+def test_the_phone_language_tells_whisper_what_to_hear(monkeypatch):
+    monkeypatch.delenv("CRAFT_SPEECH_LANGUAGE", raising=False)
+    assert web.speech_language("es-ES") == "es"
+    assert web.speech_language("es-419,es;q=0.9,en;q=0.8") == "es"
+    assert web.speech_language("el") == "el"
+    assert web.speech_language("en-US") == "auto"  # an English phone still guesses
+    assert web.speech_language("") == "auto"
+    assert web.speech_language("<script>") == "auto"
+    monkeypatch.setenv("CRAFT_SPEECH_LANGUAGE", "he")
+    assert web.speech_language("es-ES") == "he"  # the computer-wide setting wins
+
+
+def test_the_language_picked_on_the_page_comes_first(monkeypatch):
+    monkeypatch.setenv("CRAFT_SPEECH_LANGUAGE", "he")
+    assert web.speech_language("es-ES", "fr") == "fr"
+    assert web.speech_language("es-ES", "en") == "en"  # English picked: no guessing
+    assert web.speech_language("es-ES", "auto") == "auto"  # "any language": whisper guesses
+    assert web.speech_language("es-ES", "") == "he"  # nothing picked: the computer's setting
+    assert web.speech_language("es-ES", "x\"; rm") == "he"  # not a language code: ignored

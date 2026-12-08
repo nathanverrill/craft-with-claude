@@ -161,7 +161,9 @@ def record(site, cells, *, name: str, say: str | None = None, origin=None, facin
     if cells is None:
         entry["undo"] = None  # one step without a snapshot: the build can't be undone
     elif entry["undo"] is not None:
-        path = undo_dir / f"{entry['id']}-{len(entry['undo'])}.json.gz"
+        n = len(entry["undo"])
+        while (path := undo_dir / f"{entry['id']}-{n}.json.gz").exists():
+            n += 1  # a name freed and taken again (a credit lectern placed anew) is never overwritten
         save_cells(path, cells)
         entry["undo"].append(str(path) if undo_dir != index.parent / ".undo" else path.name)
     _write(items, index)

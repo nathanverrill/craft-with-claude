@@ -15,6 +15,7 @@ are there. A spec or command file is found from where you ran the command.
 
     python3 -m bridge list                                 # what has been built, newest last
     python3 -m bridge undo [name]                          # put back what a build replaced
+    python3 -m bridge credits "#4"                         # place a build's credit lectern (again)
     python3 -m bridge again [name] --look                  # build it once more somewhere else
 
     python3 -m bridge status start "<what was asked>" --look --doing "designing it" --eta 2
@@ -70,6 +71,7 @@ from .commands import (
     cmd_spec,
     cmd_stats,
     cmd_survey,
+    cmd_credits,
     cmd_undo,
     cmd_world,
 )
@@ -103,6 +105,7 @@ NO_RCON = {"web": cmd_web, "list": cmd_list, "world": cmd_world, "saved": cmd_sa
 # Commands that talk to the server over one RCON connection.
 WITH_RCON = {"cmd": cmd_cmd, "pose": cmd_pose, "go": cmd_go, "survey": cmd_survey,
              "status": cmd_status, "spec": cmd_spec, "again": cmd_again, "undo": cmd_undo,
+             "credits": cmd_credits,
              "export": cmd_export, "place": cmd_place, "mural": cmd_mural,
              "put": cmd_put, "cube": cmd_cube, "compare": cmd_compare, "build": cmd_build}
 
@@ -163,6 +166,9 @@ def main() -> None:
     p = sub.add_parser("undo", help="put back what a build replaced (default: the newest)")
     p.add_argument("name", nargs="?", help="a name or #id from `bridge list`")
     p.add_argument("--player")
+    p = sub.add_parser("credits", help="place a build's credit lectern, replacing its earlier one")
+    p.add_argument("name", help="the build's #number from `bridge list`")
+    p.add_argument("--player", help="whose side of the build it goes on")
     p = sub.add_parser("go", help="teleport to a build from `bridge list`")
     p.add_argument("name", nargs="?", help="a name or #id (default: the newest)")
     p.add_argument("--player")

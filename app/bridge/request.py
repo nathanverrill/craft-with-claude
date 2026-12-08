@@ -129,6 +129,8 @@ def cmd_heard() -> None:
                         _, forward = facing_from_yaw(yaw)
                         x, y, z = origin_in_front(pos, forward, 4)
                         status.move((x, y + 2, z))
+                status.player = player  # the action bar and the finish go to whoever asked
+                status.asked = prompt
                 status.agent("claude", THINKING)
                 status.save()
                 shown_in_game = True
@@ -186,6 +188,39 @@ def last_reply() -> str:
         return ""
 
 
+def credit(rcon: Rcon, status) -> None:
+    """The credit lectern beside the build a finished request made (bridge/credits.py).
+    Never stops the request from finishing."""
+    from . import credits, live
+    from .placing import take_snapshot
+    if not credits.on() or not status.site or not status.entries:
+        return
+    try:
+        entry = credits.biggest(status.entries)
+        if not entry:
+            return
+        try:
+            pos = player_view(rcon, status.player)[0] if status.player else None
+        except RconError:
+            pos = None
+
+        def was(x, y, z):
+            return (take_snapshot(rcon, [f"setblock {x} {y} {z} air"]) or {}).get((x, y, z))
+        where = credits.place(rcon, entry, credits.about_request(status), pos, live.ground(), was=was)
+        stats.log_event("credits", entry=entry["id"], at=where)
+    except (OSError, ValueError, KeyError, TypeError, RconError) as e:
+        stats.log_event("credits", error=str(e)[:200])
+
+
+def asker(rcon: Rcon, name: str | None = None) -> str:
+    """Who a request is for: --player, else "me" (the phone page sets MC_PLAYER to
+    its player), else nobody known, when the request's own signals go to everyone."""
+    try:
+        return resolve_player(rcon, name)
+    except RconError:
+        return ""
+
+
 def cmd_status(rcon: Rcon, args) -> None:
     """Open, update and close the on-screen status of a request with many steps."""
     stats.log_event("status", step=args.step, text=" ".join(args.text) or None,
@@ -207,8 +242,12 @@ def cmd_status(rcon: Rcon, args) -> None:
                                      'status start "<the request>"')
                 status = Status(rcon, text, (0, 0, 0))
                 status.start(place_marker=False)
+            if not status.player:
+                status.player = asker(rcon, args.player)
             if args.doing:
                 status.agent("claude", args.doing, args.eta)
+            elif text:
+                status.tell("Started: " + text)
             if args.on or args.at or args.look or args.distance is not None:
                 _, _, origin, facing, _, where = placement(rcon, args)
                 if args.distance is not None and not (args.on or args.at or args.look):
@@ -275,5 +314,7 @@ def cmd_status(rcon: Rcon, args) -> None:
             return
         else:
             Status.forget()
+    if args.step == "done":
+        credit(rcon, status)
     if args.step in ("done", "fail"):  # the text, if any, is the line for chat
         status.finish(failed=args.step == "fail", note=" ".join(args.text))

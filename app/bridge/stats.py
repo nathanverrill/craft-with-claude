@@ -43,11 +43,11 @@ def now_iso() -> str:
 
 
 def current_request() -> str | None:
-    """The id of the request now open (`bridge status start` ... `done`), for tying a log
+    """The id of this run's request now open (`bridge status start` ... `done`), for tying a log
     line to the bar named after it in the server's log."""
     try:
-        from .status import STATE
-        return json.loads(STATE.read_text()).get("id")
+        from .status import state_path
+        return json.loads(state_path().read_text()).get("id")
     except (OSError, ValueError):
         return None
 
