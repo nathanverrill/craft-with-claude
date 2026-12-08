@@ -441,7 +441,8 @@ if(!tok)$('err').textContent='Open the address in app/PHONE.txt once on this pho
 let talkLabel='Hold to talk';
 function who(){$('g').hidden=!!player;$('f').hidden=!player;$('talk').disabled=!player;$('talk').classList.toggle('wait',!player);
  $('talk').textContent=player?talkLabel:'Enter your name to start';
- $('who').innerHTML=player?`Playing as <b>${esc(player)}</b> · <a href="#" id="chg">change</a>`:"What's your name in Minecraft?";
+ $('who').hidden=!player;
+ $('who').innerHTML=player?`Playing as <b>${esc(player)}</b> · <a href="#" id="chg">change</a>`:'';
  if(player)$('chg').onclick=e=>{e.preventDefault();$('p').value=player;player='';who()}}
 $('g').addEventListener('submit',e=>{e.preventDefault();player=$('p').value.trim();try{localStorage.setItem('cwc-player',player)}catch(e){}who()});
 who();
