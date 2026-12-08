@@ -248,6 +248,27 @@ From your own copy, use `/plugin marketplace add ./`. Plugin agents carry the pl
 
 These agents study published work. They aren't affiliated with or endorsed by the people or teams they're named after. F1 facts are for 2026 and will change.
 
+## 3D models and phone scans
+
+Scan a room or an object with your phone and walk around it in the game. Or take any build out of the game as a 3D model.
+
+**Into the game.** [Scaniverse](https://scaniverse.com) (free, iPhone with LiDAR) scans a room or object. Export the scan as **GLB**, put the file on the Mac, and say:
+
+> "Bring in my scan, the Whiteboard.glb in Downloads, where I'm looking."
+
+Claude runs `bridge import`, which turns the model into blocks and saves it as `app/builds/<name>.nbt`, then places it like any other build (it is in the build list, and "undo" removes it).
+
+- **Colour comes from the scan's photo texture**, each block the nearest match.
+- **Size:** the longest side is 64 blocks unless you say otherwise ("make it 120 blocks wide"). `--scale 1` keeps it at real size, a block a metre.
+- **Straight:** a scan is rarely made facing north, so it is turned square with the blocks first.
+- **Shell or solid:** a scan is a surface, so it comes in as a shell one block thick. A closed object can be filled (`--solid`). A room or a wall can't be closed, so `--relief` makes it a solid panel instead, which also holds together as a LEGO model.
+
+Any `.glb` or `.gltf` works, not just scans: from Polycam, 3d Scanner App, Blender or a game engine. Scaniverse's GLB has its texture inside and isn't compressed. A file with compressed meshes (Draco or meshopt) is refused: export it again without compression. Scaniverse's other exports (PLY and LAS point clouds, SPZ Gaussian splats) have no surface to sample, so use GLB.
+
+**Out of the game.** "Save the castle as a GLB" writes `app/out/<name>.glb` with `bridge glb`, from any build in the list, a saved `.nbt` or a box of the world. Blender, 3D viewers and game engines open it. Each block is a one-metre cube in its colour; glass and water are see-through; torches, flowers, carpets and other thin things are left out.
+
+Both are written with Python's standard library: nothing to install.
+
 ## How it works
 
 ```mermaid

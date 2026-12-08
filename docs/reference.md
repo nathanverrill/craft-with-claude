@@ -51,7 +51,7 @@ python3 -m bridge compare app/builds/hut/hut.grid.json --at 6 70 13 --facing sou
 python3 -m bridge put app/builds/stone_hut.nbt --look   # another one where you are looking
 python3 -m bridge mural app/art/water-lilies.jpg --width 128   # reproduce a picture in blocks (--preview-only to check first)
 python3 -m bridge glb --build "#4"                    # a build as a 3D model, app/out/<name>.glb (also a grid, .nbt or --box)
-python3 -m bridge import scan.glb --size 80           # a 3D model (.glb/.gltf, e.g. a phone scan) as app/builds/scan.nbt, to `put`; --scale 1 keeps real size, --solid fills it, a scan at an angle is turned square (--turn)
+python3 -m bridge import scan.glb --size 80           # a 3D model (.glb/.gltf, e.g. a phone scan) as app/builds/scan.nbt, to `put`; --scale 1 keeps real size, --solid fills it, a scan at an angle is turned square (--turn); --relief makes an open scan (a wall, a room) a solid panel
 python3 -m bridge export house 0 60 0 30 90 30        # save a box as app/builds/house.nbt
 python3 -m bridge place house 100 64 100              # place it again
 python3 -m bridge world                               # the active world, the others, the archives

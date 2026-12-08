@@ -53,6 +53,10 @@ Want a clock tower with a gear-driven clock inside, or a giant wristwatch you ca
 
 > "Build a clock tower designed by Pugin with its clockwork by Lord Grimthorpe."
 
+Scan your room with [Scaniverse](https://scaniverse.com) on an iPhone, export it as GLB, and it comes into the game in blocks, in the scan's own colours. Builds go the other way too, as 3D models for Blender or a game engine ([how](docs/guide.md#3d-models-and-phone-scans)):
+
+> "Bring in my whiteboard scan, over there."
+
 Every agent is based on a real person's technique and written from public sources, with citations ([sources](docs/guide.md#sources-and-citations)).
 
 See **[the full guide](docs/guide.md)**, and the **[runbook](docs/runbook.md)** for running, checking and fixing it.
