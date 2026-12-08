@@ -34,6 +34,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 PORT = 8765
+HOME_PORT = 8766  # CRAFT_HOME_PORT: the home page, on this computer only (http://localhost:8766)
 PLAYER = re.compile(r"\.?[A-Za-z0-9_]{1,32}")  # Java names, and Bedrock names with their "."
 SLASH = re.compile(r"^\s*(?:forward )?slash\b", re.IGNORECASE)
 PHONE = Path("PHONE.txt")  # the page's address with the code, for the person to open
@@ -363,6 +364,25 @@ h1{margin:4px 0 2px;font-size:30px;line-height:1.05;font-weight:900;letter-spaci
 @keyframes pulse{50%{box-shadow:inset 0 10px 0 #ffffff55,inset 0 -16px 0 #00000038,0 8px 0 #4a0722,0 20px 50px #000a,0 0 130px #ff4f8bff}}
 @keyframes ring{from{opacity:.9;transform:scale(.96)}to{opacity:0;transform:scale(1.25)}}
 @keyframes think{50%{filter:brightness(1.15)}}
+.tag{text-align:center;margin:0 0 8px;font-size:16px;color:#cfd3ee}
+#talk.wait{cursor:default;color:#1b1f3a;animation:none;filter:none;font-size:clamp(20px,5.5vw,26px);
+ background:radial-gradient(circle at 32% 26%,#f1f3ff,#a9b1d6 40%,#66709a 72%,#2c3254);
+ box-shadow:inset 0 10px 0 #ffffff44,inset 0 -16px 0 #00000030,0 16px 0 #1d2340,0 30px 60px #000a}
+#talk.wait::before{opacity:.25;background:linear-gradient(to top,#c9d0ffaa,transparent 70%)}
+.more{margin:18px auto 0;text-align:center}
+.more summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;cursor:pointer;
+ list-style:none;color:var(--cyan);font-weight:800;background:var(--glass);border:1px solid var(--line)}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.more[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.tray{text-align:left;margin-top:12px;padding:16px 18px;border-radius:18px;background:rgba(16,20,52,.82);border:1px solid var(--line);
+ animation:drop .25s ease-out;color:#dfe2f6;font-size:15.5px}
+.tray p{margin:0 0 10px}.try{font-weight:800;color:var(--ink)!important;margin-bottom:6px!important}
+.ex{display:grid;gap:8px;margin:0 0 12px}
+.ex button{text-align:left;min-height:44px;padding:10px 14px;border-radius:14px;border:1px solid #5ef2ff55;background:#5ef2ff14;color:var(--ink);font:600 15.5px var(--font);cursor:pointer}
+.ex button:active{background:#5ef2ff33}
+.tray .lang{justify-content:flex-start;margin:4px 0 0}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
 .lang{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;color:var(--mute);margin:0 0 10px}
 .lang select{font:600 16px var(--font);padding:10px 38px 10px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);min-height:44px;appearance:none;-webkit-appearance:none;
  background:var(--glass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235ef2ff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
@@ -392,14 +412,22 @@ li:has(.state.done)::before{background:var(--ok)}li:has(.state.failed)::before{b
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <h1>Craft with Claude</h1>
+<p class="tag">Say it. Claude builds it.</p>
 <p class="note" id="who"></p>
-<form id="g" hidden><input id="p" placeholder="Your gamertag" autocomplete="nickname" autocapitalize="off" spellcheck="false"><button>Save</button></form>
+<form id="g" hidden><input id="p" placeholder="Your Minecraft name" autocomplete="nickname" autocapitalize="off" spellcheck="false"><button>Save</button></form>
 <button id="talk" type="button">Hold to talk</button>
-<label class="lang">I'm speaking <select id="lang"><option value="">The phone's language</option><option value="auto">Any language (guess)</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option><option value="el">Ελληνικά</option><option value="he">עברית</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="pl">Polski</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="sv">Svenska</option><option value="fi">Suomi</option></select></label>
 <div id="heard"></div>
 <div id="err"></div>
 <form id="f"><input id="t" dir="auto" placeholder="Or type here" enterkeyhint="send"><button>Send</button></form>
 <ul id="list"></ul>
+<details class="more"><summary>Tell me more</summary><div class="tray">
+<p>Describe anything and Claude builds it in your Minecraft world while you watch: a house, a castle, a giant statue, a painting on a wall. It picks expert builders modelled on real architects, artists and Minecraft builders.</p>
+<p>Use your Minecraft name (gamertag), and be in the game when you ask. Hold the button while you talk, or type.</p>
+<p class="try">Try saying</p>
+<div class="ex"><button type="button" data-say="Build a small stone tower in front of me">Build a small stone tower in front of me</button><button type="button" data-say="Make it night">Make it night</button><button type="button" data-say="Make a house designed by Frank Lloyd Wright">Make a house designed by Frank Lloyd Wright</button></div>
+<p>Speak in any language. Simple requests like "make it night" happen at once.</p>
+<label class="lang">I'm speaking <select id="lang"><option value="">The phone's language</option><option value="auto">Any language (guess)</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option><option value="el">Ελληνικά</option><option value="he">עברית</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="pl">Polski</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="sv">Svenska</option><option value="fi">Suomi</option></select></label>
+</div></details>
 <script>
 {
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -410,13 +438,15 @@ $('lang').value=speech;if($('lang').value!==speech){speech='';$('lang').value=''
 $('lang').addEventListener('change',()=>{speech=$('lang').value;try{localStorage.setItem('cwc-speech',speech)}catch(e){}});
 if(q.get('t'))history.replaceState(null,'',location.pathname);
 if(!tok)$('err').textContent='Open the address in app/PHONE.txt once on this phone to pair it.';
-function who(){$('g').hidden=!!player;$('talk').hidden=$('f').hidden=!player;
- $('who').innerHTML=player?`Playing as <b>${esc(player)}</b> · <a href="#" id="chg">change</a>`:'Who are you in the game? Enter your gamertag.';
+let talkLabel='Hold to talk';
+function who(){$('g').hidden=!!player;$('f').hidden=!player;$('talk').disabled=!player;$('talk').classList.toggle('wait',!player);
+ $('talk').textContent=player?talkLabel:'Enter your name to start';
+ $('who').innerHTML=player?`Playing as <b>${esc(player)}</b> · <a href="#" id="chg">change</a>`:"What's your name in Minecraft?";
  if(player)$('chg').onclick=e=>{e.preventDefault();$('p').value=player;player='';who()}}
 $('g').addEventListener('submit',e=>{e.preventDefault();player=$('p').value.trim();try{localStorage.setItem('cwc-player',player)}catch(e){}who()});
 who();
 const micOK=window.isSecureContext&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia;
-if(!micOK){$('talk').textContent='Set up the microphone';$('talk').onclick=()=>{location.href='/setup'}}
+if(!micOK){talkLabel='Set up the microphone';if(player)$('talk').textContent=talkLabel;$('talk').onclick=()=>{location.href='/setup'}}
 async function post(path,body,type){
  const r=await fetch(path,{method:'POST',headers:{'Content-Type':type,'X-Token':tok||'','X-Player':player,'X-Language':(navigator.languages&&navigator.languages[0])||navigator.language||'','X-Speech-Language':speech},body});
  return r.json()}
@@ -425,6 +455,7 @@ async function sendText(text){text=text.trim();if(!text)return;$('err').textCont
  catch(e){$('err').textContent="Can't reach the computer. Is it on the same Wi-Fi?"}
  poll()}
 $('f').addEventListener('submit',e=>{e.preventDefault();sendText($('t').value)});
+document.querySelectorAll('.ex button').forEach(b=>b.addEventListener('click',()=>{$('t').value=b.dataset.say;(player?$('t'):$('p')).focus()}));
 // Hold to talk: record while held, send when let go.
 let ctx,stream,src,proc,chunks=[],began=0,rec=false;
 // Phones only start audio inside the touch itself, so the audio is created and resumed before
@@ -472,6 +503,30 @@ async function poll(){if(!tok)return;try{const r=await fetch('/replies',{headers
 poll();setInterval(poll,2000);
 }
 </script></body></html>"""
+
+def home_page(page: str = None) -> str:
+    """The home page on this computer: the phone page as it is, plus a QR code that
+    opens the app on a phone. It is served only on localhost, so it needs no pairing."""
+    page = PAGE if page is None else page
+    css = (".qr{text-align:center;margin:22px auto 6px;max-width:320px;padding:18px 18px 14px;border-radius:22px;"
+           "background:rgba(16,20,52,.82);border:1px solid var(--line);backdrop-filter:blur(10px)}"
+           ".qr h2{margin:0 0 10px;font-size:20px;font-weight:900}"
+           ".qr img{display:block;width:100%;max-width:240px;aspect-ratio:1;margin:0 auto 10px;border-radius:14px;"
+           "background:#fff;padding:8px;image-rendering:pixelated}"
+           ".qr p{margin:0;font-size:14px;color:var(--mute)}"
+           "@media(min-width:1000px){.qr{position:fixed;right:max(24px,calc(50vw - 620px));top:50%;"
+           "transform:translateY(-50%);width:300px;margin:0}}")
+    aside = ('<aside class="qr"><h2>Play from your phone</h2>'
+             '<img src="/qr.png" alt="QR code that opens Craft with Claude on your phone" '
+             "onerror=\"this.replaceWith(Object.assign(document.createElement('p'),"
+             "{textContent:'Start the phone page to get its code.'}))\">"
+             "<p>Scan with your phone's camera, on the same Wi-Fi as this computer. "
+             "The first time, the phone warns the connection isn't private: tap continue.</p></aside>")
+    page = page.replace("</style>", css + "</style>", 1)
+    page = page.replace('</details>', '</details>\n' + aside, 1)
+    page = page.replace("let tok=q.get('t'),player='';", "let tok='local',player='';", 1)
+    return page
+
 
 SETUP = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -557,7 +612,10 @@ def transcribe(wav: bytes, language: str = "auto", url: str = WHISPER) -> dict:
     return heard
 
 
-def make_handler(token: str, route, replies: Replies, listen=transcribe, ca: Path | None = None):
+def make_handler(token: str, route, replies: Replies, listen=transcribe, ca: Path | None = None,
+                 home: bool = False, qr: Path | None = None):
+    """With `home`, the handler serves the home page on localhost: no pairing needed,
+    and the phone's QR code at /qr.png."""
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *a):  # requests are logged by the bridge
             pass
@@ -574,25 +632,43 @@ def make_handler(token: str, route, replies: Replies, listen=transcribe, ca: Pat
         def _token(self):
             return self.headers.get("X-Token") or parse_qs(urlparse(self.path).query).get("t", [None])[0]
 
+        def _local_only(self) -> bool:
+            """The home page answers only this computer's own pages: the Host must be
+            localhost (no DNS rebinding) and a request's Origin, when sent, this page
+            (no other website posting requests through the browser)."""
+            def local(value: str) -> bool:
+                host = urlparse(value if "//" in value else "//" + value).hostname or ""
+                return host in ("localhost", "127.0.0.1")
+            origin = self.headers.get("Origin")
+            return local(self.headers.get("Host", "")) and (origin is None or local(origin))
+
         def do_GET(self):
             path = urlparse(self.path).path
+            if home and not self._local_only():
+                return self._send(403, {"ok": False})
             if path == "/":
-                return self._send(200, PAGE, "text/html")
+                return self._send(200, home_page() if home else PAGE, "text/html")
+            if home and path == "/qr.png":
+                if qr and qr.exists():
+                    return self._send(200, qr.read_bytes(), "image/png")
+                return self._send(404, {"ok": False})
             if path == "/setup":
                 return self._send(200, SETUP, "text/html")
             if path == "/ca.pem" and ca and ca.exists():  # the public certificate only
                 return self._send(200, ca.read_bytes(), "application/x-x509-ca-cert")
             if path == "/replies":
-                if not token_ok(self._token(), token):
+                if not home and not token_ok(self._token(), token):
                     return self._send(403, {"ok": False, "error": "Not paired."})
                 return self._send(200, replies.view())
             self._send(404, {"ok": False})
 
         def do_POST(self):
             path = urlparse(self.path).path
+            if home and not self._local_only():
+                return self._send(403, {"ok": False})
             if path not in ("/say", "/listen"):
                 return self._send(404, {"ok": False})
-            if not token_ok(self._token(), token):
+            if not home and not token_ok(self._token(), token):
                 return self._send(403, {"ok": False, "error": "Not paired: open the address in app/PHONE.txt."})
             try:
                 size = int(self.headers.get("Content-Length") or 0)
@@ -652,6 +728,15 @@ def serve(token: str, route, replies: Replies, port: int = PORT, host: str = "0.
           certs: tuple[Path, Path, Path] | None = None, listen=transcribe) -> None:
     ca = certs[0] if certs else None
     server = ThreadingHTTPServer((host, port), make_handler(token, route, replies, listen, ca))
+    home_port = int(os.environ.get("CRAFT_HOME_PORT", HOME_PORT) or HOME_PORT)
+    try:  # the home page: plain http on localhost only, where a browser allows the microphone
+        home = ThreadingHTTPServer(("127.0.0.1", home_port),
+                                   make_handler(token, route, replies, listen, ca, home=True,
+                                                qr=PHONE.with_suffix(".png")))
+        threading.Thread(target=home.serve_forever, daemon=True).start()
+        print(f"The home page is at http://localhost:{home_port}/ on this computer.")
+    except OSError as e:
+        print(f"The home page could not start on port {home_port}: {e}")
     if certs:
         context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         context.load_cert_chain(str(certs[1]), str(certs[2]))

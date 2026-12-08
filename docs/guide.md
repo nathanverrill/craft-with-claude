@@ -57,6 +57,10 @@ Small things work too: "put a round stone tower on that hill", "make it night", 
 - Agents are based on real architects, builders, artists and designers, written from public sources with every source cited ([Sources and citations](#sources-and-citations)). Say "add an agent for [name]" to make a new one.
 - Runs locally in Docker. Optionally deploy the finished, plain world to a host like Apex, which Claude Code can't reach.
 
+## The home page
+
+With the phone page running (say "start the phone page"), open **http://localhost:8766** on this computer, or say "open the home page". It is the same app as on the phone: the big talk button, typing, the language menu and every request with its steps. Beside it is a QR code: scan it with a phone's camera, on the same Wi-Fi, to open the app there. The home page answers only this computer, so it needs no pairing.
+
 ## Talking from your phone, even offline
 
 The Claude app needs the internet, but the phone page doesn't. Say "start the phone page", then run `open app/PHONE.png` on the computer and scan the QR code with your phone (same Wi-Fi). The address is also in `app/PHONE.txt`.

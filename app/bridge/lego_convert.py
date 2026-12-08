@@ -31,6 +31,8 @@ THIN = ("torch", "lantern", "button", "lever", "pressure_plate", "carpet", "rail
         "flower_pot", "end_rod", "lightning_rod", "campfire", "bell", "anvil", "dripstone", "amethyst_",
         "frame", "painting", "scaffolding", "vine", "lichen", "petals", "moss_carpet", "lily_pad",
         "_wall", "trapdoor")
+# Whole blocks whose names hold one of those words.
+WHOLE = {"sea_lantern", "amethyst_block", "budding_amethyst"}
 SOLID_PLANTS = ("_leaves", "_log", "_wood", "_mushroom_block", "mushroom_stem")
 # Common building blocks the mural table lacks (approximate average colours).
 MORE_COLOURS = {
@@ -65,13 +67,18 @@ def lego_colour(block: str) -> str | None:
         return "Trans-Orange"
     if is_plant(name) and not name.endswith(SOLID_PLANTS):
         return None
-    if any(k in name for k in THIN):
+    if is_thin(name):
         return None
     base = name.removesuffix("_slab").removesuffix("_stairs")
     if "glass" in name:
         tint = BLOCK_COLOURS.get(name.replace("stained_glass", "concrete"))
         return nearest(tint, CLEAR) if tint and "tinted" not in name else "Trans-Clear"
     return nearest(block_rgb(base))
+
+
+def is_thin(name: str) -> bool:
+    """Whether a block is too thin or small to be a brick or a cube."""
+    return name not in WHOLE and any(k in name for k in THIN)
 
 
 def block_rgb(base: str) -> tuple[int, int, int]:
@@ -135,8 +142,10 @@ def blocks_to_parts(cells: dict, scale: str = "brick", hollow: bool = False, bas
     return parts, left_out, len(colours) - len(shown)
 
 
-def from_minecraft(args) -> tuple[str, list[Placed], str, list[str]]:
-    """(name, parts, note, problems) from a grid or .nbt file, --build or --box."""
+def read_cells(args) -> tuple[str, dict, str, bool]:
+    """(name, {position: block}, note, local) from a grid or .nbt file, --build
+    or --box. local: positions are (right, up, forward) of a cube, not world
+    x y z from the box's low corner."""
     from . import cube, ledger, worlds
     from .common import connect, flush_if_changed, shown as show
     from .rcon import RconError
@@ -165,6 +174,12 @@ def from_minecraft(args) -> tuple[str, list[Placed], str, list[str]]:
         cells = {(x - lo[0], y - lo[1], z - lo[2]): world.block(x, y, z) for x in range(lo[0], hi[0] + 1)
                  for y in range(lo[1], hi[1] + 1) for z in range(lo[2], hi[2] + 1)}
         note = "from the world, {} {} {} to {} {} {}".format(*lo, *hi)
+    return name, cells, note, bool(args.file)
+
+
+def from_minecraft(args) -> tuple[str, list[Placed], str, list[str]]:
+    """(name, parts, note, problems) from a grid or .nbt file, --build or --box."""
+    name, cells, note, _ = read_cells(args)
     parts, left_out, hidden = blocks_to_parts(cells, args.scale, args.hollow, not args.no_base)
     problems = []
     if hidden:

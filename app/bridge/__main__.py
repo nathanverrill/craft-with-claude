@@ -30,6 +30,7 @@ are there. A spec or command file is found from where you ran the command.
     python3 -m bridge place name X Y Z                     # place builds/name.nbt there
 
     python3 -m bridge lego builds/hut/hut.grid.json [--scale cube]   # a real LEGO model and parts list
+    python3 -m bridge glb --build "#4"                             # a 3D model (.glb) of a build
     python3 -m bridge mural art/water-lilies.jpg --width 128 --distance 20   # an artwork, block for pixel
 
     python3 -m bridge world                                # which world is active, and the others
@@ -77,6 +78,7 @@ from .commands import (
 )
 from .common import APP, connect, load_env
 from .cube import cmd_compare, cmd_cube, cmd_put
+from .glb import cmd_glb
 from .lego import cmd_lego
 from .geometry import FACINGS
 from .rcon import RconError
@@ -98,7 +100,7 @@ OFFLINE = {"builds": cmd_builds, "setup": cmd_setup_action}
 
 
 NO_RCON = {"web": cmd_web, "list": cmd_list, "world": cmd_world, "saved": cmd_saved, "lego": cmd_lego,
-           "log": cmd_log, "logs": cmd_logs, "stats": cmd_stats, "report": cmd_report,
+           "glb": cmd_glb, "log": cmd_log, "logs": cmd_logs, "stats": cmd_stats, "report": cmd_report,
            "chain": cmd_chain, "heard": lambda args: cmd_heard()}
 
 
@@ -277,6 +279,14 @@ def main() -> None:
     p.add_argument("--hollow", action="store_true",
                    help="leave out cells hidden on every side: fewer parts, but roofs may lose their support")
     p.add_argument("--no-base", action="store_true", help="no layer of plates under the bottom to hold it together")
+    p.add_argument("--name", help="the model's name (default: the file's or the build's)")
+    p.add_argument("--flush", action="store_true",
+                   help="save the world first even if the bridge changed nothing (edits made in the game)")
+    p = sub.add_parser("glb", help="save a build as a 3D model (.glb) for Blender, viewers and game engines")
+    p.add_argument("file", nargs="?", help="a grid or .nbt file")
+    p.add_argument("--build", metavar="#N", help="a build from `bridge list`, read from the world")
+    p.add_argument("--box", nargs=6, type=int, metavar=("X1", "Y1", "Z1", "X2", "Y2", "Z2"),
+                   help="a box of the world")
     p.add_argument("--name", help="the model's name (default: the file's or the build's)")
     p.add_argument("--flush", action="store_true",
                    help="save the world first even if the bridge changed nothing (edits made in the game)")

@@ -258,3 +258,43 @@ def test_the_language_picked_on_the_page_comes_first(monkeypatch):
     assert web.speech_language("es-ES", "auto") == "auto"  # "any language": whisper guesses
     assert web.speech_language("es-ES", "") == "he"  # nothing picked: the computer's setting
     assert web.speech_language("es-ES", "x\"; rm") == "he"  # not a language code: ignored
+
+
+def test_the_home_page_shows_the_qr_code_needs_no_pairing_and_refuses_other_sites(tmp_path):
+    import http.client
+    import threading
+    from http.server import ThreadingHTTPServer
+    qr = tmp_path / "PHONE.png"
+    qr.write_bytes(b"PNGDATA")
+    said = []
+    route = lambda t, p, s: said.append((t, p)) or {"ok": True}
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), web.make_handler("secret", route, web.Replies(tmp_path / "r.json"),
+                                                                  home=True, qr=qr))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    port = srv.server_address[1]
+
+    def req(method, path, body=None, headers=None):
+        c = http.client.HTTPConnection("127.0.0.1", port)
+        c.request(method, path, body=body, headers={"Host": f"localhost:{port}", **(headers or {})})
+        r = c.getresponse()
+        return r.status, r.read()
+    try:
+        status, page = req("GET", "/")
+        assert status == 200 and b'src="/qr.png"' in page and b"tok='local'" in page
+        assert req("GET", "/qr.png") == (200, b"PNGDATA")
+        status, _ = req("POST", "/say", b'{"text": "make it night", "player": "steve"}',
+                        {"Content-Type": "application/json", "Origin": f"http://localhost:{port}"})
+        assert status == 200 and said == [("make it night", "steve")]
+        # another website, or a rebound host name, is refused
+        status, _ = req("POST", "/say", b'{"text": "x", "player": "steve"}', {"Origin": "https://evil.example"})
+        assert status == 403
+        status, _ = req("GET", "/", headers={"Host": "evil.example"})
+        assert status == 403
+        assert len(said) == 1
+    finally:
+        srv.shutdown()
+
+
+def test_the_phone_page_still_needs_pairing_and_has_no_qr(tmp_path):
+    assert "qr.png" not in web.PAGE
+    assert "qr.png" in web.home_page()

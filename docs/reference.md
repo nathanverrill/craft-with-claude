@@ -50,6 +50,7 @@ python3 -m bridge put app/builds/hut/hut.grid.json --at 6 70 13 --facing south  
 python3 -m bridge compare app/builds/hut/hut.grid.json --at 6 70 13 --facing south  # every cell checked against the world; writes app/out/hut.fix.grid.json of what differs
 python3 -m bridge put app/builds/stone_hut.nbt --look   # another one where you are looking
 python3 -m bridge mural app/art/water-lilies.jpg --width 128   # reproduce a picture in blocks (--preview-only to check first)
+python3 -m bridge glb --build "#4"                    # a build as a 3D model, app/out/<name>.glb (also a grid, .nbt or --box)
 python3 -m bridge export house 0 60 0 30 90 30        # save a box as app/builds/house.nbt
 python3 -m bridge place house 100 64 100              # place it again
 python3 -m bridge world                               # the active world, the others, the archives
@@ -102,6 +103,7 @@ Set in `app/.env` (by `setup` or by hand) or in the shell before a command. A nu
 | `CRAFT_FAST_BLOCK` | `0` lets the model reply after a quick phrase the prompt hook has already done; otherwise the prompt ends there with no model asked | on |
 | `CRAFT_LOG_BLOCKS` | `0` stops `app/logs/blocks.jsonl`, the line-per-command record of every block the bridge sends (fill, setblock, place template, and block commands sent with `cmd`) | on |
 | `CRAFT_LANGUAGE` | language-only mode, set by `setup --language` | off |
+| `CRAFT_HOME_PORT` | the home page's port on this computer (`http://localhost:<port>/`), served with the phone page | 8766 |
 | `CRAFT_SPEECH_LANGUAGE` | the phone page's speech language for every phone (`es`, `el`, `he`...), so whisper stops guessing | what the player picks on the page, else this, else the phone's own language if it isn't English, else guess |
 | `WHISPER_MODEL` | whisper.cpp's model file | `~/models/craft/ggml-small.bin` |
 | `WEB_TOKEN` | the phone page's pairing code; empty it to pair phones again | made once |
@@ -118,7 +120,7 @@ About 7,500 lines of Python and shell in `app/bridge/`, `app/generators/` and `a
 - `app/patches/`: settings applied when the server starts: `geyser.json` (what Bedrock needs when running in Docker), `bstats.json` (turns off server usage statistics) and `mcpq.json` (lets the bridge reach the live connection from outside the container, and turns on its debug lines so every block it places is in the server log).
 - `app/bridge/`, about 30 files, none over 600 lines:
   - the command line: `__main__.py` (arguments and dispatch only), `commands.py` (the small commands), `request.py` (the prompt hook and `bridge status`), `startup.py` (`setup`, `play`, `web`);
-  - where and how blocks go in: `where.py` (the player, their line of sight, where a build goes), `placing.py` (sending blocks, the undo snapshot, the beacon around a build), `live.py` (the live connection over mcpq), `rcon.py`, `geometry.py` (positions, commands, the world's rules), `spec.py` (box specs and command files), `builds.py` (parametric builds), `image.py` (pictures to blocks);
+  - where and how blocks go in: `where.py` (the player, their line of sight, where a build goes), `placing.py` (sending blocks, the undo snapshot, the beacon around a build), `live.py` (the live connection over mcpq), `rcon.py`, `geometry.py` (positions, commands, the world's rules), `spec.py` (box specs and command files), `builds.py` (parametric builds), `image.py` (pictures to blocks), `glb.py` (builds as 3D models);
   - cubes and the world on disk: `cube.py` (the grid format and `cube`, `put`, `compare`), `region.py` (reading the world's region files), `survey.py`, `structure.py` (`.nbt` files), `saved.py`;
   - keeping track: `ledger.py` (the build list and undo), `worlds.py` (world versions), `status.py` (the beacon and bars), `stats.py` (logs and reports), `serverlog.py` (the copy of the server's log), `settings.py` (the limits), `common.py` (what all of them share);
   - the rest: quick phrases (`fast.py`), the phone page (`web.py`), outside actions (`actions.py`), whole-second timing (`cadence.py`), smooth noise for generators (`noise.py`) and `bridge play`'s checks (`play.py`).
