@@ -297,7 +297,10 @@ def main() -> None:
     size = p.add_mutually_exclusive_group()
     size.add_argument("--size", type=int, default=64, help="blocks along the longest side (default 64)")
     size.add_argument("--scale", type=float, help="blocks a metre instead (1: a scan at its real size)")
-    p.add_argument("--solid", action="store_true", help="fill what the shell encloses")
+    fill = p.add_mutually_exclusive_group()
+    fill.add_argument("--solid", action="store_true", help="fill what the shell encloses")
+    fill.add_argument("--relief", action="store_true",
+                   help="an open scan (a wall, a room) as a solid panel: each row filled from its front to the back")
     p.add_argument("--turn", default="auto", help="degrees to turn it about the vertical; auto squares it with the blocks")
     p.add_argument("--name", help="the build's name (default: the file's)")
     p = sub.add_parser("saved", help="find a saved build by what was asked for, as one put command")

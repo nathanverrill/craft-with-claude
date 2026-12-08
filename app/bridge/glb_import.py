@@ -9,10 +9,12 @@ compressed with Draco or meshopt are refused: export without compression.
 How: every triangle is sampled at points closer together than half a block,
 each point a quarter of a block inside the surface (so a model `bridge glb`
 wrote comes back block for block), and each block takes the average colour of
-its points, matched to the nearest block colour (the mural palette). The
-result is a shell one block thick; `--solid` fills what the shell encloses,
-each column with the block above it. A see-through material (alpha below
-0.6) becomes glass.
+its points, matched to the nearest block colour (the mural palette). A
+see-through material (alpha below 0.6) becomes glass.
+
+The result is a shell one block thick. `--solid` fills what the shell
+encloses. An open scan (a wall, a corner, a room) encloses nothing, so
+`--relief` makes it a solid panel instead: it stands, and holds together as LEGO.
 
 Size: `--size N` makes the longest side N blocks (default 64); `--scale S` is
 S blocks a metre instead (1 keeps a phone scan at its real size). glTF is +Y
@@ -22,6 +24,7 @@ auto`, the default; or `--turn DEGREES`, 0 for none).
 """
 
 import base64
+import io
 import json
 import math
 import shutil
@@ -29,6 +32,7 @@ import struct
 import subprocess
 import tempfile
 from array import array
+from collections import Counter
 from pathlib import Path
 
 from .image import Palette, decode_png
@@ -134,7 +138,6 @@ def decode_image(raw: bytes, largest: int = 1024):
     """(width, height, rows of rgb) of PNG or JPEG bytes, no larger than `largest`."""
     try:
         from PIL import Image  # optional
-        import io
         im = Image.open(io.BytesIO(raw)).convert("RGB")
         im.thumbnail((largest, largest))
         return im.width, im.height, [[im.getpixel((x, y)) for x in range(im.width)] for y in range(im.height)]
@@ -279,12 +282,10 @@ def voxelize(tris: list, size: int | None = 64, scale: float | None = None) -> d
     lo = [min(p[i] for p in allp) for i in range(3)]
     hi = [max(p[i] for p in allp) for i in range(3)]
     if scale is None:
-        scale = (size or 64) / max(max(h - l for h, l in zip(hi, lo)), 1e-9)
+        scale = size / max(max(h - l for h, l in zip(hi, lo)), 1e-9)
     sums: dict = {}
     for (p0, p1, p2), colour, alpha in tris:
-        a = [(p0[i] - lo[i]) * scale for i in range(3)]
-        b = [(p1[i] - lo[i]) * scale for i in range(3)]
-        c = [(p2[i] - lo[i]) * scale for i in range(3)]
+        a, b, c = ([(p[i] - lo[i]) * scale for i in range(3)] for p in (p0, p1, p2))
         u = [b[i] - a[i] for i in range(3)]
         v = [c[i] - a[i] for i in range(3)]
         nrm = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
@@ -305,36 +306,29 @@ def _add(sums, a, b, c, w, inward, colour, alpha):
     w = [x * 0.98 + 0.02 / 3 for x in w]  # off the edges, toward the middle
     p = [a[k] * w[0] + b[k] * w[1] + c[k] * w[2] + inward[k] for k in range(3)]
     key = (math.floor(p[0]), math.floor(p[1]), math.floor(p[2]))
-    rgb = colour(w)
-    s = sums.get(key)
-    if s is None:
-        sums[key] = [rgb[0], rgb[1], rgb[2], alpha, 1]
-    else:
-        s[0] += rgb[0]
-        s[1] += rgb[1]
-        s[2] += rgb[2]
-        s[3] += alpha
-        s[4] += 1
+    s = sums.setdefault(key, [0.0, 0.0, 0.0, 0.0, 0])
+    for k, v in enumerate((*colour(w), alpha, 1)):
+        s[k] += v
 
 
-def to_blocks(voxels: dict, solid: bool = False) -> dict:
-    """{(x, y, z): block} for voxels of colour, matched to the nearest block."""
+def to_blocks(voxels: dict) -> dict:
+    """{(x, y, z): block} for voxels of colour, matched to the nearest block,
+    every coordinate from 0."""
     if not voxels:
         return {}
-    xs = [p[0] for p in voxels]
-    ys = [p[1] for p in voxels]
-    zs = [p[2] for p in voxels]
-    dx, dy, dz = -min(xs), -min(ys), -min(zs)
+    dx, dy, dz = (min(p[i] for p in voxels) for i in range(3))
     palette = Palette()
-    cells = {}
-    for (x, y, z), (r, g, b, a) in voxels.items():
-        block = palette.nearest((r, g, b))[0]
-        if a < 0.6:
-            block = "glass" if max(r, g, b) - min(r, g, b) < 40 else \
-                block.replace("_concrete", "_stained_glass").replace("_wool", "_stained_glass") \
-                if block.endswith(("_concrete", "_wool")) else "glass"
-        cells[x + dx, y + dy, z + dz] = block
-    return fill(cells) if solid else cells
+    return {(x - dx, y - dy, z - dz): _block(palette, rgba) for (x, y, z), rgba in voxels.items()}
+
+
+def _block(palette: Palette, rgba) -> str:
+    """The nearest block; see-through is glass, stained if it has a colour."""
+    *rgb, alpha = rgba
+    block = palette.nearest(rgb)[0]
+    if alpha >= 0.6:
+        return block
+    dye = block.removesuffix("_concrete").removesuffix("_wool")
+    return f"{dye}_stained_glass" if dye != block and max(rgb) - min(rgb) >= 40 else "glass"
 
 
 def fill(cells: dict) -> dict:
@@ -365,6 +359,27 @@ def fill(cells: dict) -> dict:
     return out
 
 
+def relief(cells: dict) -> dict:
+    """The cells made a solid panel: each row front to back filled from its
+    first block to the back with that block, on a whole back wall that holds
+    the islands (a chair, a patch of ceiling)."""
+    back = max(p[2] for p in cells)
+    first: dict = {}
+    for (x, y, z), b in cells.items():
+        if (x, y) not in first or z < first[x, y][0]:
+            first[x, y] = (z, b)
+    out = dict(cells)
+    for (x, y), (z0, b) in first.items():
+        for z in range(z0, back + 1):
+            out.setdefault((x, y, z), b)
+    common = Counter(cells.values()).most_common(1)[0][0]
+    xs, ys = [p[0] for p in first], [p[1] for p in first]
+    for x in range(min(xs), max(xs) + 1):
+        for y in range(min(ys), max(ys) + 1):
+            out.setdefault((x, y, back), common)
+    return out
+
+
 def nbt_bytes(cells: dict) -> bytes:
     from .structure import structure_bytes
     size = [max(p[i] for p in cells) + 1 for i in range(3)]
@@ -388,15 +403,20 @@ def cmd_import(args) -> None:
     if not tris:
         raise SystemExit(f"{path.name} has no triangles (a point cloud or an empty scene?)")
     turn = square_turn(tris) if args.turn == "auto" else float(args.turn)
-    cells = to_blocks(voxelize(turned(tris, turn), args.size, args.scale), args.solid)
+    cells = to_blocks(voxelize(turned(tris, turn), args.size, args.scale))
     if not cells:
         raise SystemExit("Nothing came out: try a larger --size.")
+    if args.solid:
+        cells = fill(cells)
+    elif args.relief:
+        cells = relief(cells)
     out = Path("builds") / f"{name}.nbt"
     out.parent.mkdir(exist_ok=True)
     out.write_bytes(nbt_bytes(cells))
     w, h, d = (max(p[i] for p in cells) + 1 for i in range(3))
     kinds = len(set(cells.values()))
+    turn_note = f", turned {turn:g}°" if turn else ""
     print(f"Wrote {shown(out)}: {w} wide, {h} high, {d} deep, {len(cells):,} blocks of {kinds} kinds, "
-          f"from {len(tris):,} triangles" + (f", turned {turn:g}°" if turn else "") + f". Place it with `python3 -m bridge put {shown(out)} --look`.")
+          f"from {len(tris):,} triangles{turn_note}. Place it with `python3 -m bridge put {shown(out)} --look`.")
     if w * h * d > 2_000_000:
         print("That is a big cube: a smaller --size places faster.")

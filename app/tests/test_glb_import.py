@@ -6,8 +6,8 @@ import pytest
 
 from bridge import cube
 from bridge.glb import glb_bytes, mesh
-from bridge.glb_import import (Model, ModelError, nbt_bytes, read_gltf, square_turn, to_blocks, triangles, turned,
-                               voxelize)
+from bridge.glb_import import (Model, ModelError, fill, nbt_bytes, read_gltf, relief, square_turn, to_blocks,
+                               triangles, turned, voxelize)
 from bridge.survey import png
 
 
@@ -94,7 +94,7 @@ def test_see_through_becomes_glass_and_solid_fills_inside(tmp_path):
     parts, _ = mesh({(r, u, f): "stone" for r in range(5) for u in range(5) for f in range(5)})
     model = load(tmp_path, glb_bytes(parts, "c"))
     shell = to_blocks(voxelize(list(triangles(model)), scale=1))
-    full = to_blocks(voxelize(list(triangles(model)), scale=1), solid=True)
+    full = fill(shell)
     assert len(shell) == 125 - 27 and len(full) == 125
 
 
@@ -117,3 +117,11 @@ def test_a_scan_made_at_an_angle_is_turned_square_and_a_square_one_is_left(tmp_p
     fix = square_turn(askew)
     assert fix == 55  # 35 + 55: a quarter turn, square again
     assert len(to_blocks(voxelize(turned(askew, fix), scale=1))) == 30
+
+
+def test_relief_fills_each_row_from_its_front_to_the_back():
+    out = relief({(0, 0, 0): "stone", (1, 0, 2): "red_wool", (0, 1, 3): "oak_planks"})
+    assert {p for p in out if p[:2] == (0, 0)} == {(0, 0, z) for z in range(4)}
+    assert out[1, 0, 3] == "red_wool" and (1, 0, 1) not in out
+    assert out[0, 0, 3] == "stone"
+    assert (1, 1, 3) in out  # the back wall closes the gap
