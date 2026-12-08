@@ -26,6 +26,23 @@ def test_events_are_appended_with_the_world(app):
     assert rows[0]["world"] == "world-v2" and rows[0]["ts"].endswith("Z")
 
 
+def test_emails_addresses_and_secrets_are_masked_in_the_log(app):
+    stats.log_event("heard", prompt="mail jo.doe@example.co.uk from 192.168.1.20:8765, password: hunter2, "
+                                    "token=abc123 and sk-ant-0123456789abcdefghij")
+    line = stats.EVENTS.read_text()
+    for gone in ("jo.doe", "example.co.uk", "192.168", "hunter2", "abc123", "sk-ant"):
+        assert gone not in line
+    assert "<email>" in line and "<address>" in line and "password: <secret>" in line
+    assert stats.private("build a 120-block tower at 10 64 -5 by 26.3") == "build a 120-block tower at 10 64 -5 by 26.3"
+
+
+def test_a_log_already_written_can_be_scrubbed(app):
+    stats.LOGS.mkdir()
+    stats.EVENTS.write_text('{"prompt": "ask me@example.com"}\n{"prompt": "a tower"}\n')
+    assert stats.scrub(stats.EVENTS) == 1
+    assert "me@example.com" not in stats.EVENTS.read_text() and "a tower" in stats.EVENTS.read_text()
+
+
 def row(kind, ts, **extra):
     return json.dumps({"type": kind, "timestamp": f"2026-12-02T10:00:{ts:02d}.000Z", **extra})
 

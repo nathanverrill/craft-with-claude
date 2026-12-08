@@ -37,6 +37,12 @@ WORLDS = LOGS / "worlds.jsonl"
 BLOCKS = LOGS / "blocks.jsonl"
 STATE = LOGS / ".collected.json"
 
+# What is masked in the logs, whatever was said: email addresses, network
+# addresses, and anything given as a password, token or key.
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+SECRET = re.compile(r"(?i)\b(password|passwd|pwd|token|secret|api[_ -]?key)(\s*(?:is|=|:)\s*)(\S+)")
+KEYLIKE = re.compile(r"\b(?:sk-[\w-]{16,}|gh[pousr]_\w{20,}|AKIA[0-9A-Z]{16})\b")
+
 
 def now_iso() -> str:
     return datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
@@ -77,6 +83,26 @@ def log_blocks(cmds: list[str], label: str | None, transport: str,
         pass
 
 
+def private(text: str) -> str:
+    """The text with email addresses, network addresses and secrets masked."""
+    from .serverlog import redact
+    text = EMAIL.sub("<email>", text)
+    text = SECRET.sub(lambda m: m.group(1) + m.group(2) + "<secret>", text)
+    return redact(KEYLIKE.sub("<secret>", text))
+
+
+def scrub(path: Path) -> int:
+    """Mask what `private` masks in a log already written; the lines changed."""
+    if not path.exists():
+        return 0
+    lines = path.read_text().splitlines(keepends=True)
+    clean = [private(line) for line in lines]
+    changed = sum(a != b for a, b in zip(lines, clean))
+    if changed:
+        path.write_text("".join(clean))
+    return changed
+
+
 def log_event(kind: str, **data) -> None:
     """Append one event. Logging never breaks the command that logs."""
     try:
@@ -87,8 +113,8 @@ def log_event(kind: str, **data) -> None:
             world = None
         LOGS.mkdir(exist_ok=True)
         with EVENTS.open("a") as fh:
-            fh.write(json.dumps({"ts": now_iso(), "kind": kind, "world": world, "req": current_request(), **data},
-                                default=str) + "\n")
+            fh.write(private(json.dumps({"ts": now_iso(), "kind": kind, "world": world, "req": current_request(),
+                                         **data}, default=str)) + "\n")
     except OSError:
         pass
 
@@ -250,7 +276,7 @@ def parse_session(path: Path) -> list[dict]:
                 else:
                     close()
                     cur = {"session": session, "turn": row.get("uuid"), "start": t,
-                           "kind": _kind(text), "prompt": " ".join(text.split())[:2000],
+                           "kind": _kind(text), "prompt": private(" ".join(text.split())[:2000]),
                            "first_reply_seconds": None, "files_changed": [], "agents": [],
                            "denied": 0, "_usage": Usage(), "_times": [t]}
                     continue
