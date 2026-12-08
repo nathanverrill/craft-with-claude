@@ -48,7 +48,7 @@ Never forward RCON or the live connection on the router.
 | Undo the newest build | `python3 -m bridge undo` |
 | Undo another build | `python3 -m bridge list`, then `python3 -m bridge undo "#<number>"` |
 
-Back up before large clears, terrain changes or anything over existing builds. Undo covers ordinary builds, up to 400,000 changed blocks and without chest contents.
+Back up before large clears, terrain changes or anything over existing builds. Undo covers ordinary builds, up to 10 million changed blocks and without chest contents.
 
 ## Deploy to Apex
 

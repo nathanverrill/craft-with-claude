@@ -29,7 +29,7 @@ Passwords, logins and network addresses must not enter the conversation, because
 
 Everything is `python3 -m bridge <command>`: `python3 -m bridge --help` and `docs/reference.md` list every command and setting, and each command has `--help`. What the help does not say:
 
-- `cmd "<command>"` runs any server command; `@me` becomes the player asking. Commands run from the server, so `~` is not the player: use real coordinates or `execute at @me run ...`. Unsure of 26.3 syntax? Run it and read the reply.
+- `cmd "<command>"` runs any server command; `@me` becomes the player asking. Commands run from the server, so `~` is not the player: use real coordinates or `execute at @me run ...`. Unsure of 26.3 syntax? Run it and read the reply. To see what stands somewhere (ground, water, a floor), `column X Z [X Z ...]` reads it top down from the saved world: no loops of `execute if block` and no forceloading.
 - `spec -` with a heredoc: one box per line, `right1 up1 forward1 right2 up2 forward2 block [hollow|outline|keep|destroy|replace <block>]`, or a shape: `cyl r u f radius height block [hollow]`, `sphere r u f radius block [hollow]`, `dome r u f radius block [hollow]`, `pyramid r1 u f1 r2 f2 block [hollow]`, `line r1 u1 f1 r2 u2 f2 block`. A first line `# <name>` names the build: always give one. Facing-dependent blocks use world directions. Big boxes before small ones; `hollow` for rooms.
 - Where a build goes (`build`, `spec`, `put`, `again`): `--distance N` ahead (default), `--look` where the player looks, `--at X Y Z [--facing F]`, or `--on <name>` for an earlier build's frame. Every `build`, `spec`, `put` and `run` takes `--say "<what was asked>"`: several builds can run at once, and each `--say` is recorded (for `list` and `undo`) and marked by the beacon as its own build, so give every build its own request words.
 - A build is a cube of blocks: `cube` writes what a cube holds now as `app/out/<name>.grid.json`; `put <grid or .nbt>` places one and saves it as `app/builds/<name>.nbt` (format in `app/bridge/cube.py` and the `mc-generator` skill); `compare <grid or .nbt>` checks it cell by cell against the world and writes a grid of just what differs, to `put` again.
@@ -67,7 +67,7 @@ A builder starts with no context, so its prompt carries what it needs; it reads 
 
 - the request in the user's words, and anything about the look worth directing;
 - its cube: the `--at X Y Z --facing F` from `status start` (near edge, middle, bottom), which way is forward, the size, the `bridge cube` file of what it holds now, and which cells the sketch fills;
-- to build in passes, each put with `bridge put <file> --at ... --facing ... --say "..."` as soon as it is written, so the build grows while it works, and checked with `bridge compare <file> --at ... --facing ...`;
+- to build in passes, each put with `bridge put <file> --at ... --facing ... --say "..." --by <its name>` as soon as it is written, so the build grows while it works, and checked with `bridge compare <file> --at ... --facing ...`;
 - `status agent <name> "<step>"` as it goes, `status agent <name>` at the end, never `status done`; a reply of a few lines.
 
 How the world's rules are met is up to whoever builds; `world-check` can review a build against them when that helps.

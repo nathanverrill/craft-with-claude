@@ -59,6 +59,7 @@ from .commands import (
     cmd_builds,
     cmd_chain,
     cmd_cmd,
+    cmd_column,
     cmd_export,
     cmd_go,
     cmd_list,
@@ -107,7 +108,7 @@ NO_RCON = {"web": cmd_web, "list": cmd_list, "world": cmd_world, "saved": cmd_sa
 
 
 # Commands that talk to the server over one RCON connection.
-WITH_RCON = {"cmd": cmd_cmd, "pose": cmd_pose, "go": cmd_go, "survey": cmd_survey,
+WITH_RCON = {"cmd": cmd_cmd, "pose": cmd_pose, "go": cmd_go, "column": cmd_column, "survey": cmd_survey,
              "status": cmd_status, "spec": cmd_spec, "again": cmd_again, "undo": cmd_undo,
              "credits": cmd_credits,
              "export": cmd_export, "place": cmd_place, "mural": cmd_mural,
@@ -158,6 +159,7 @@ def main() -> None:
                             "to add to it: see `bridge list`")
         p.add_argument("--player")
         p.add_argument("--say", help="what was asked, shown on the status bar")
+        p.add_argument("--by", metavar="AGENT", help="the agent placing it, named in the build's credit book")
         p.add_argument("--pace", type=float, default=0, metavar="SECONDS",
                        help="build up layer by layer over this many seconds (for recording)")
 
@@ -178,6 +180,10 @@ def main() -> None:
     p.add_argument("--facing", choices=["north", "south", "east", "west"], default="south",
                    help="with --at: the side the reader stands on (default south)")
     p.add_argument("--crew", help="the agents who built it, comma separated, if the book should name them")
+    p = sub.add_parser("column", help="what stands in columns of the world, top down (from the saved world)")
+    p.add_argument("xz", nargs="+", type=int, metavar="X Z", help="one or more columns: X Z [X Z ...]")
+    p.add_argument("--top", type=int, default=120, help="highest y (default 120)")
+    p.add_argument("--bottom", type=int, default=50, help="lowest y (default 50)")
     p = sub.add_parser("go", help="teleport to a build from `bridge list`")
     p.add_argument("name", nargs="?", help="a name or #id (default: the newest)")
     p.add_argument("--player")

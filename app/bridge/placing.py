@@ -145,10 +145,12 @@ def take_snapshot(rcon: Rcon, cmds: list[str]):
 
 
 def run_with_status(rcon: Rcon, title: str, cmds: list[str], pace: float, pos,
-                    say: str | None = None, record: dict | None = None) -> tuple[int, set[str]]:
+                    say: str | None = None, record: dict | None = None,
+                    by: str | None = None) -> tuple[int, set[str]]:
     """Send `cmds` with a beacon over the middle of the build's own site and
     boss bars naming what was asked. With `record` (origin, facing, spec), the
-    build is entered in the ledger with what it replaced, so it can be undone."""
+    build is entered in the ledger with what it replaced, so it can be undone,
+    and with who built it: `by`, else the one agent at work, for its credit book."""
     site = site_of(cmds)
 
     def remember(key=None):
@@ -169,6 +171,7 @@ def run_with_status(rcon: Rcon, title: str, cmds: list[str], pace: float, pos,
             key = say or open_request.request  # several builds may be under way at once
             if record is not None and site:
                 open_request.entries[key] = remember(key)
+                credit(open_request.entries[key], by, open_request.agents)
             open_request.save()
     if open_request:
         open_request.batch = site  # particles over what goes in now
@@ -184,6 +187,7 @@ def run_with_status(rcon: Rcon, title: str, cmds: list[str], pace: float, pos,
                 now.save()  # keeps a failure and the beacon's cells for `status done`
         return sent, problems
     entry = remember(say)
+    credit(entry, by, {})
     origin = marker_over(site) if site else tuple(math.floor(v) for v in pos)
     with Status(rcon, say or title, origin) as status:
         status.located, status.batch = True, site
@@ -193,6 +197,18 @@ def run_with_status(rcon: Rcon, title: str, cmds: list[str], pace: float, pos,
         if problems:
             status.note = min(problems)
         return sent, problems
+
+
+def credit(entry_id: int | None, by: str | None, agents: dict, index: Path | None = None) -> None:
+    """Add who built this step to its entry's crew: `by`, else the one agent
+    at work now (with several at once, only `--by` can say which)."""
+    helpers = [a for a in agents if a != "claude"]
+    who = by or (helpers[0] if len(helpers) == 1 else None)
+    if not entry_id or not who:
+        return
+    entry = next((e for e in ledger.entries(index) if e["id"] == entry_id), None)
+    if entry is not None and who not in entry.get("crew", []):
+        ledger.update(entry_id, index, crew=entry.get("crew", []) + [who])
 
 
 def box_lines(boxes: list[Box]) -> str:
@@ -209,7 +225,7 @@ def place_boxes(rcon: Rcon, args, name: str, boxes: list[Box], spec: str,
         raise SystemExit(f"{name}: {e}") from e
     sent, problems = run_with_status(
         rcon, name, cmds, args.pace, pos, args.say,
-        record={"origin": origin, "facing": facing, "spec": spec})
+        record={"origin": origin, "facing": facing, "spec": spec}, by=getattr(args, "by", None))
     frame = "" if args.at else f", origin {origin[0]} {origin[1]} {origin[2]}"
     print(f"{what} {name} {where}{frame}, facing {facing} ({sent} fills)")
     if problems:

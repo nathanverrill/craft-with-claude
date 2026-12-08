@@ -138,6 +138,27 @@ def cmd_again(rcon: Rcon, args) -> None:
     place_boxes(rcon, args, entry["name"], boxes, entry["spec"])
 
 
+def column_runs(block, x: int, z: int, top: int, bottom: int) -> list[str]:
+    """A column of the world top down, as runs: "101-102 stone_bricks"."""
+    runs: list[list] = []
+    for y in range(top, bottom - 1, -1):
+        name = block(x, y, z).removeprefix("minecraft:").partition("[")[0]
+        if runs and runs[-1][2] == name:
+            runs[-1][1] = y
+        else:
+            runs.append([y, y, name])
+    return [f"{hi}-{lo} {n}" if hi != lo else f"{hi} {n}" for hi, lo, n in runs]
+
+
+def cmd_column(rcon: Rcon, args) -> None:
+    """What stands in a column of the world, from the saved world: no chunk
+    needs loading and no block is tested one by one over RCON."""
+    rcon.command("save-all flush")
+    world = World(os.environ.get("WORLD_REGION_DIR") or worlds.region_dir())
+    for x, z in zip(args.xz[0::2], args.xz[1::2], strict=True):
+        print(f"{x} {z}: " + "; ".join(column_runs(world.block, x, z, args.top, args.bottom)))
+
+
 def cmd_go(rcon: Rcon, args) -> None:
     """Teleport the player to a build from the ledger: a few blocks in front of
     it, facing it (or on top of it, if it has no known front)."""
@@ -179,7 +200,8 @@ def cmd_credits(rcon: Rcon, args) -> None:
     def was(x, y, z):
         return (take_snapshot(rcon, [f"setblock {x} {y} {z} air"]) or {}).get((x, y, z))
     at = (*args.at, args.facing) if args.at else None
-    where = credits.place(rcon, entry, about, pos, live.ground(), was=was, at=at)
+    where = credits.place(rcon, entry, about, pos, live.ground(), was=was, at=at,
+                          block=credits.saved_world(rcon))
     stats.log_event("credits", entry=entry["id"], at=where)
     if not where:
         raise SystemExit(f"No room beside {entry['name']} (#{entry['id']}) for its lectern.")
@@ -228,7 +250,7 @@ def cmd_run(args) -> None:
                                   label=Path(args.file).stem, file=shown(args.file))
         else:
             sent, problems = run_with_status(rcon, Path(args.file).stem, cmds, args.pace,
-                                             pos, args.say, record={})
+                                             pos, args.say, record={}, by=getattr(args, "by", None))
     print(f"Ran {sent} commands from {args.file}")
     if problems:
         print(f"{len(problems)} distinct errors, e.g.: {min(problems)}")

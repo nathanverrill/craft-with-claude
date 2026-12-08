@@ -29,6 +29,7 @@ python3 -m bridge build eiffel height=120 --distance 20
 python3 -m bridge pose                                # where am I, and what am I looking at?
 python3 -m bridge cmd "time set day"                  # any server command; @me is you
 python3 -m bridge go castle                           # teleport to something you built
+python3 -m bridge column 805 1060 794 1057 --top 110   # what stands in those columns, top down (no chunk loading)
 python3 -m bridge spec house.json --distance 10       # build a list of boxes, with a status beacon
 python3 -m bridge spec - --distance 10 <<< "0 0 0 4 3 4 oak_planks hollow"  # the same from stdin, one box per line
 python3 -m bridge spec - --look <<< "cyl 0 0 0 4 12 stone_bricks hollow"   # a round tower where you are looking
@@ -47,7 +48,7 @@ python3 -m bridge survey --at 6 85 48 --facing south --width 80 --depth 64 --nam
 python3 -m bridge run app/out/build.txt                   # run a generated build
 python3 -m bridge run app/out/build.txt --pace 60         # same, rising layer by layer over a minute (for recording)
 python3 -m bridge cube --at 6 70 13 --facing south --size 20 12 20 --name hut   # what a cube holds now, as app/out/hut.grid.json
-python3 -m bridge put app/builds/hut/hut.grid.json --at 6 70 13 --facing south  # place a cube of blocks; also saves app/builds/<name>.nbt (later passes with the same --say are added to it)
+python3 -m bridge put app/builds/hut/hut.grid.json --at 6 70 13 --facing south  # place a cube of blocks; also saves app/builds/<name>.nbt (later passes with the same --say are added to it; --by AGENT names who placed it in the credit book)
 python3 -m bridge compare app/builds/hut/hut.grid.json --at 6 70 13 --facing south  # every cell checked against the world; writes app/out/hut.fix.grid.json of what differs
 python3 -m bridge put app/builds/stone_hut.nbt --look   # another one where you are looking
 python3 -m bridge mural app/art/water-lilies.jpg --width 128   # reproduce a picture in blocks (--preview-only to check first)
@@ -89,7 +90,7 @@ Set in `app/.env` (by `setup` or by hand) or in the shell before a command. A nu
 | `BRIDGE_GROW_FROM` | with `auto`, changes of fewer cells go in at once | `300` |
 | `BRIDGE_SETTLE_SECONDS` | the longest the bridge waits for the last block to show in the world | `15` |
 | `BRIDGE_LIVE_MAX_CELLS` | a batch larger than this goes by RCON fills, not the live connection | `2000000` |
-| `BRIDGE_UNDO_MAX_CELLS` | a build changing more cells than this is listed without an undo | `400000` |
+| `BRIDGE_UNDO_MAX_CELLS` | a build changing more cells than this is listed without an undo (a 10-million-cell undo takes a few GB of memory while it is saved) | `10000000` |
 | `BRIDGE_KEEP_BUILDS` | builds kept in the build list (older ones and their undo are dropped) | `200` |
 | `BRIDGE_JOIN_SECONDS` | a pass with the same `--say` this soon after the last one joins that build | `1800` |
 | `BRIDGE_FILL_MAX` | blocks one `/fill` may change; raise only with the server's own limit | `32768` |

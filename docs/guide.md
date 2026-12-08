@@ -196,7 +196,7 @@ Chat stays quiet. The beacon sits on the highest block at the middle of the buil
 
 Some phrases happen instantly, with no thinking: "a bunch of sheep here", "set them on fire", "make them giant", "make one rainbow", "lightning", "turn the spiders into pigs", "make it night", "make it rain", "go faster", "make me tiny", "undo". The list is in `app/bridge/fast.py`.
 
-Claude remembers the last 200 builds (ask "what have you built?"). Undo restores blocks but not chest contents, and not builds over 400,000 blocks; back up first with `app/scripts/backup.sh`.
+Claude remembers the last 200 builds (ask "what have you built?"). Undo restores blocks but not chest contents, and not builds over 10 million blocks; back up first with `app/scripts/backup.sh`.
 
 To slow any build down for recording, ask, or add `--pace SECONDS`.
 

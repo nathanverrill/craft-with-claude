@@ -19,7 +19,7 @@ from pathlib import Path
 from . import worlds
 from .settings import number
 
-SNAPSHOT_LIMIT = 400_000  # BRIDGE_UNDO_MAX_CELLS: cells; above this a build has no undo
+SNAPSHOT_LIMIT = 10_000_000  # BRIDGE_UNDO_MAX_CELLS: cells; above this a build has no undo
 KEEP = 200  # BRIDGE_KEEP_BUILDS: entries; older ones and their snapshots are dropped
 JOIN = 1800  # BRIDGE_JOIN_SECONDS: a step asked for in the same words this soon after the last is the same build
 
@@ -71,12 +71,14 @@ def snapshot(world, cmds: list[str], limit: int | None = None):
 
 
 def save_cells(path: Path, cells: dict) -> None:
+    """Written as it goes, so a build of millions of cells needs no second copy in memory."""
     palette: dict[str, int] = {}
-    data = [[x, y, z, palette.setdefault(block, len(palette))]
-            for (x, y, z), block in cells.items()]
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(gzip.compress(json.dumps(
-        {"palette": list(palette), "cells": data}, separators=(",", ":")).encode()))
+    with gzip.open(path, "wt", compresslevel=6) as fh:
+        fh.write('{"cells":[')
+        for n, ((x, y, z), block) in enumerate(cells.items()):
+            fh.write(f'{"," if n else ""}[{x},{y},{z},{palette.setdefault(block, len(palette))}]')
+        fh.write('],"palette":' + json.dumps(list(palette)) + "}")
 
 
 def load_cells(path: Path) -> dict:

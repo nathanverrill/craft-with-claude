@@ -18,11 +18,23 @@ class Ground:
 
     def command(self, cmd):
         self.sent.append(cmd)
-        m = re.match(r"execute if block (-?\d+) (-?\d+) (-?\d+) ", cmd)
+        m = re.match(r"execute (if|unless) block (-?\d+) (-?\d+) (-?\d+) ", cmd)
         if m:
-            x, y, z = map(int, m.groups())
-            return "Test failed" if y <= self.floor or (x, y, z) in self.solid else "Test passed"
+            x, y, z = map(int, m.groups()[1:])
+            empty = not (y <= self.floor or (x, y, z) in self.solid)
+            return "Test passed" if empty == (m.group(1) == "if") else "Test failed"
         return "Changed the block"
+
+
+class Sea(Ground):
+    """Water at and below y 62: neither free to stand in nor solid to stand on."""
+
+    def command(self, cmd):
+        self.sent.append(cmd)
+        m = re.match(r"execute (if|unless) block (-?\d+) (-?\d+) (-?\d+) ", cmd)
+        if m and int(m.group(3)) <= 62:
+            return "Test failed"
+        return super().command(cmd)
 
 
 def entry(tmp_path, **more):
@@ -114,6 +126,22 @@ def test_a_blocked_side_falls_back_to_another():
     assert credits.spot(Ground(solid=hill), e, player_pos=(4, 64, -20)) == (4, 65, -1, "north")
 
 
+def test_no_ground_beside_the_build_means_the_first_floor_inside_it():
+    # a city on a rock out at sea: water on every side, a gate floor at y 101 from x 2 inward
+    e = {"lo": [0, 63, 0], "hi": [20, 120, 20], "facing": "west"}
+    sea = Sea(floor=-64)  # RCON sees open water beside it: nowhere to stand
+
+    def block(x, y, z):
+        if y <= 62:
+            return "water"
+        if 0 <= x <= 18 and y <= 100:
+            return "stone"
+        return "air"
+    assert credits.spot(sea, e) is None  # never floats on the sea
+    x, y, z, side = credits.spot(Ground(floor=200), e, block=block)
+    assert y == 101 and side == "east" and x == 18 and z in (13, 7)
+
+
 def test_the_lectern_is_part_of_the_build_so_undo_takes_it_away(tmp_path):
     e, index = entry(tmp_path)
     rcon = Ground()
@@ -140,6 +168,20 @@ def test_it_can_be_put_at_a_chosen_spot_such_as_a_gate(tmp_path):
     assert any(c.startswith("setblock 40 70 9 minecraft:lectern[facing=east") for c in rcon.sent)
     assert not any(c.startswith("execute if block") for c in rcon.sent)  # no looking for room
     assert ledger.find("#1", index)["credits"]["at"] == [40, 70, 9]
+
+
+def test_each_build_remembers_who_placed_it_for_its_book(tmp_path):
+    from bridge.placing import credit
+    e, index = entry(tmp_path)
+    credit(e["id"], None, {"claude": "", "grian": "walls"}, index)  # the one agent at work
+    credit(e["id"], None, {"grian": "", "rage": ""}, index)  # two at once: can't tell, so no one
+    credit(e["id"], "wright", {}, index)  # named with --by
+    assert ledger.find("#1", index)["crew"] == ["grian", "wright"]
+    rcon = Ground()
+    credits.place(rcon, ledger.find("#1", index), {"crew": ["pearl"]}, player_pos=(30, 64, 2),
+                  index=index, saved=tmp_path)
+    text = (tmp_path / "1.txt").read_text()
+    assert text.index("pearl") < text.index("grian: Grian") < text.index("wright")
 
 
 def test_placing_it_again_replaces_the_earlier_lectern(tmp_path):

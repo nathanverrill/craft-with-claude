@@ -378,7 +378,7 @@ def cmd_put(rcon: Rcon, args) -> tuple:
     except RconError:
         pos = at
     sent, problems = run_with_status(rcon, name, cmds, args.pace, pos, args.say,
-                                     record={"origin": list(at), "facing": facing})
+                                     record={"origin": list(at), "facing": facing}, by=args.by)
     print(f"Put {name} ({size[0]}x{size[1]}x{size[2]}, {len(cells)} blocks) at "
           f"{at[0]} {at[1]} {at[2]} facing {facing}: {sent} commands")
     if Path(args.file).suffix != ".nbt":  # keep it as a standard structure file, to put again anywhere

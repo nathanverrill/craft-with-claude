@@ -181,24 +181,67 @@ def free(rcon, x, y, z) -> bool:
                          f"unless block {x} {y} {z} minecraft:water unless block {x} {y} {z} minecraft:lava")
 
 
+def solid(rcon, x, y, z) -> bool:
+    """Something to stand on: not air, plants, water or lava (all replaceable)."""
+    return _passes(rcon, f"execute unless block {x} {y} {z} #minecraft:replaceable")
+
+
 def stand(rcon, x, z, top: int, low: int, ground=None):
-    """The cell over the first solid block below `top` in column x z, or None."""
+    """The cell over the first solid block below `top` in column x z, with room
+    for a reader's head above it, or None. Never on water."""
+    def ok(y):
+        return free(rcon, x, y, z) and free(rcon, x, y + 1, z) and solid(rcon, x, y - 1, z)
     if ground:
         try:
             y = ground(x, z) + 1
-            if low <= y <= top + 1 and free(rcon, x, y, z):
+            if low <= y <= top + 1 and ok(y):
                 return x, y, z
         except Exception:  # noqa: BLE001  (no answer: look by RCON)
             pass
     for y in range(top, low - 1, -1):
         if free(rcon, x, y, z) and not free(rcon, x, y - 1, z):
-            return x, y, z
+            return (x, y, z) if ok(y) else None
     return None
 
 
-def spot(rcon, entry: dict, player_pos=None, ground=None):
+FLUID = ("water", "lava", "bubble_column")
+
+
+def floor_at(block, x, y, z) -> bool:
+    """With a reader of the saved world: a cell a reader can stand in."""
+    from .region import AIR
+    from .survey import is_plant
+
+    def empty(n):
+        return n in AIR or n in ("light", "snow") or (is_plant(n) and not n.endswith(("_leaves", "_log", "_wood")))
+    below = block(x, y - 1, z)
+    return empty(block(x, y, z)) and empty(block(x, y + 1, z)) and not empty(below) and below not in FLUID
+
+
+def inside(entry: dict, order: list[str], block, reach: int = 24):
+    """For a build with no ground beside it (out over water, or tall above a
+    cliff): walk in from the middle of each side and take the first floor a
+    reader can stand on, a few blocks off the middle line so a road or gate
+    through the middle stays clear."""
+    (x1, y1, z1), (x2, y2, z2) = entry["lo"], entry["hi"]
+    for side in order:
+        dx, dz = SIDES[side]
+        for step in range(reach + 1):
+            for shift in (3, -3, 4, -4, 5, -5):
+                if dx:
+                    x, z = (x2 + 1 - step if dx > 0 else x1 - 1 + step), (z1 + z2) // 2 + shift
+                else:
+                    x, z = (x1 + x2) // 2 + shift, (z2 + 1 - step if dz > 0 else z1 - 1 + step)
+                for y in range(y1 - 12, y2 + 1):
+                    if floor_at(block, x, y, z):
+                        return x, y, z, side
+    return None
+
+
+def spot(rcon, entry: dict, player_pos=None, ground=None, block=None):
     """(x, y, z, facing) for the lectern: one block out from the middle of the side
-    facing the player, on the ground; the other sides if that one has no room."""
+    facing the player, on the ground; the other sides if that one has no room;
+    with `block` (a reader of the saved world), the first floor inside the build."""
     (x1, y1, z1), (x2, y2, z2) = entry["lo"], entry["hi"]
     first = side_toward(entry, player_pos)
     order = [first] + [s for s in ("south", "east", "north", "west") if s not in (first, OPPOSITE[first])] \
@@ -214,7 +257,23 @@ def spot(rcon, entry: dict, player_pos=None, ground=None):
             cell = stand(rcon, x, z, top, low, ground)
             if cell:
                 return (*cell, side)
-    return None
+    return inside(entry, order, block) if block else None
+
+
+def saved_world(rcon):
+    """A block reader of the saved world, saving it first on the first read
+    (only needed when there is no ground beside the build)."""
+    from . import worlds
+    from .region import World
+    world = None
+
+    def block(x, y, z):
+        nonlocal world
+        if world is None:
+            rcon.command("save-all flush")
+            world = World(os.environ.get("WORLD_REGION_DIR") or worlds.region_dir())
+        return world.block(x, y, z).removeprefix("minecraft:").partition("[")[0]
+    return block
 
 
 # -- placing ------------------------------------------------------------------
@@ -233,15 +292,18 @@ def remove(rcon, entry: dict, index: Path | None = None) -> None:
 
 
 def place(rcon, entry: dict, about: dict, player_pos=None, ground=None, index: Path | None = None,
-          saved: Path | None = None, was=None, at: tuple | None = None) -> tuple | None:
+          saved: Path | None = None, was=None, at: tuple | None = None, block=None) -> tuple | None:
     """Put the lectern beside the build in `entry` and enter it in that build, so
     `bridge undo` takes it away too. `about` holds what the book says beyond the
     entry (asked, original, language, player, crew, blocks, minutes, done).
     `was` (x, y, z) -> block names what the cell held; air if not given.
-    `at` (x, y, z, facing) puts it there instead of beside the build.
+    `at` (x, y, z, facing) puts it there instead of beside the build; `block`
+    reads the saved world, to look inside a build with no ground beside it.
     Returns where it went, or None when there was no room."""
+    crew = list(dict.fromkeys(list(about.get("crew") or []) + list(entry.get("crew") or [])))
+    about = {**about, "crew": crew}  # the request's helpers, and whoever placed the build
     remove(rcon, entry, index)
-    where = at or spot(rcon, entry, player_pos, ground)
+    where = at or spot(rcon, entry, player_pos, ground, block)
     if not where:
         return None
     x, y, z, facing = where

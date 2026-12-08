@@ -206,7 +206,8 @@ def credit(rcon: Rcon, status) -> None:
 
         def was(x, y, z):
             return (take_snapshot(rcon, [f"setblock {x} {y} {z} air"]) or {}).get((x, y, z))
-        where = credits.place(rcon, entry, credits.about_request(status), pos, live.ground(), was=was)
+        where = credits.place(rcon, entry, credits.about_request(status), pos, live.ground(), was=was,
+                              block=credits.saved_world(rcon))
         stats.log_event("credits", entry=entry["id"], at=where)
     except (OSError, ValueError, KeyError, TypeError, RconError) as e:
         stats.log_event("credits", error=str(e)[:200])
