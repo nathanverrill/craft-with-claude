@@ -244,3 +244,24 @@ def test_one_ticker_keeps_every_runs_bars_moving(tmp_path, monkeypatch):
     assert any(c.startswith("bossbar set craft:pid1_agent_claude name") for c in rcon.sent)
     assert any(c.startswith("bossbar set craft:phone2_agent_claude name") for c in rcon.sent)
     assert any(c.startswith(f"scoreboard players set {b.line} cwc") for c in rcon.sent)
+
+
+def test_the_beacon_shimmers_while_a_request_is_open_and_not_when_particles_are_off(monkeypatch):
+    from bridge import status as st
+    sent = []
+
+    class R:
+        def command(self, c):
+            sent.append(c)
+            return ""
+    saved = {"agents": {}, "placed": [[10, 64, 20, "iron_block"], [10, 65, 20, "beacon"]]}
+    monkeypatch.delenv("BRIDGE_PARTICLES", raising=False)
+    st._tick(R(), "pid1", saved, 0)
+    shimmer = [c for c in sent if c.startswith("particle minecraft:end_rod")]
+    assert shimmer and " 10.5 66.5 20.5 " in shimmer[0]
+    sent.clear()
+    st._tick(R(), "pid1", saved, 1)  # not every tick
+    assert not [c for c in sent if c.startswith("particle")]
+    monkeypatch.setenv("BRIDGE_PARTICLES", "off")
+    st._tick(R(), "pid1", saved, 0)
+    assert not [c for c in sent if c.startswith("particle")]

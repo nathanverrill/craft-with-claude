@@ -93,7 +93,7 @@ Set in `app/.env` (by `setup` or by hand) or in the shell before a command. A nu
 | `BRIDGE_BEACON_LIFT` | blocks of air under the beacon; `0` sits it on the surface of the build site, in view | `0` |
 | `BRIDGE_SHOW_DONE`, `BRIDGE_SHOW_FAILED` | seconds a finished or failed request stays on screen | `4`, `15` |
 | `BRIDGE_CREDITS` | `off` stops the credit lectern: on `status done`, a lectern beside the build (on the side facing whoever asked) holding a book of what was asked, who asked, which agents built it and whose techniques they practise, and the build's size and time; it joins the build in the build list, so `undo` removes it, and its text is kept in `app/builds/credits/<number>.txt` | on |
-| `BRIDGE_PARTICLES` | `off` stops the particles: a few over the blocks going in (one command a second at most), a burst at the site when a request is done, a puff of smoke when it fails | on |
+| `BRIDGE_PARTICLES` | `off` stops the particles: a slow shimmer rising from the beacon every few seconds while a request is open, a few over the blocks going in (one command a second at most), a burst at the site when a request is done, a puff of smoke when it fails | on |
 | `CRAFT_RUN_ID` | which Claude Code run a command belongs to; each run has its own status (bars, beacon, sidebar line, `app/out/status/<run>.json`), and its turn ending closes only that one. Unset: the nearest `claude` process above the command, else one shared run. The phone page sets it to `phone<id>` | found |
 | `CRAFT_REPLY_ID` | set by the phone page for the `claude -p` run it starts: that run's steps go on its card (`app/out/web-steps.json`) | unset |
 | `BRIDGE_LOOK_REACH` | blocks `--look` follows the player's line of sight | `320` |

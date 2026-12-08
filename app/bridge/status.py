@@ -251,6 +251,19 @@ def run_ticker(rcon, runs: Path | None = None, limit: float = 3600) -> None:
         time.sleep(TICK)
 
 
+IDLE_EVERY = 3  # ticks between the beacon's shimmer (about 4.5 s)
+
+
+def idle_shimmer(placed) -> str:
+    """A slow shimmer rising from the beacon while a request is open, so the site
+    shows work is going on even while agents are still designing: one particle
+    command, over the top of the beacon's cells."""
+    x = sum(c[0] for c in placed) / len(placed) + 0.5
+    z = sum(c[2] for c in placed) / len(placed) + 0.5
+    y = max(c[1] for c in placed) + 1.5
+    return f"particle minecraft:end_rod {x:.1f} {y:.1f} {z:.1f} 0.6 0.8 0.6 0.02 5 normal"
+
+
 def _tick(rcon, key: str, saved: dict, n: int) -> None:
     """One tick of one run's bars."""
     agents, etas, tag = saved["agents"], saved.get("etas", {}), bar_tag(key)
@@ -267,6 +280,8 @@ def _tick(rcon, key: str, saved: dict, n: int) -> None:
         rcon.command(f"bossbar set {bar} value {value}")
         if n % 4 == 0:
             rcon.command(f"bossbar set {bar} players @a")
+    if n % IDLE_EVERY == 0 and saved.get("placed") and particles_on():
+        rcon.command(idle_shimmer(saved["placed"]))
     if n % 4 == 0:  # a bar only shows to those online when it was last given players
         rcon.command(f"bossbar set craft:{tag}build players @a")
         if saved.get("line"):  # and the sidebar is put back if another run took it down
