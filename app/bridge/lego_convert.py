@@ -30,7 +30,7 @@ THIN = ("torch", "lantern", "button", "lever", "pressure_plate", "carpet", "rail
         "pane", "bars", "chain", "candle", "head", "skull", "cobweb", "tripwire", "door", "fence", "wall_",
         "flower_pot", "end_rod", "lightning_rod", "campfire", "bell", "anvil", "dripstone", "amethyst_",
         "frame", "painting", "scaffolding", "vine", "lichen", "petals", "moss_carpet", "lily_pad",
-        "_wall", "trapdoor")
+        "_wall", "trapdoor", "wheat", "carrots", "potatoes", "beetroots")
 # Whole blocks whose names hold one of those words.
 WHOLE = {"sea_lantern", "amethyst_block", "budding_amethyst"}
 SOLID_PLANTS = ("_leaves", "_log", "_wood", "_mushroom_block", "mushroom_stem")

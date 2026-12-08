@@ -51,6 +51,7 @@ python3 -m bridge compare app/builds/hut/hut.grid.json --at 6 70 13 --facing sou
 python3 -m bridge put app/builds/stone_hut.nbt --look   # another one where you are looking
 python3 -m bridge mural app/art/water-lilies.jpg --width 128   # reproduce a picture in blocks (--preview-only to check first)
 python3 -m bridge glb --build "#4"                    # a build as a 3D model, app/out/<name>.glb (also a grid, .nbt or --box)
+python3 -m bridge import scan.glb --size 80           # a 3D model (.glb/.gltf, e.g. a phone scan) as app/builds/scan.nbt, to `put`; --scale 1 keeps real size, --solid fills it
 python3 -m bridge export house 0 60 0 30 90 30        # save a box as app/builds/house.nbt
 python3 -m bridge place house 100 64 100              # place it again
 python3 -m bridge world                               # the active world, the others, the archives
@@ -120,7 +121,7 @@ About 7,500 lines of Python and shell in `app/bridge/`, `app/generators/` and `a
 - `app/patches/`: settings applied when the server starts: `geyser.json` (what Bedrock needs when running in Docker), `bstats.json` (turns off server usage statistics) and `mcpq.json` (lets the bridge reach the live connection from outside the container, and turns on its debug lines so every block it places is in the server log).
 - `app/bridge/`, about 30 files, none over 600 lines:
   - the command line: `__main__.py` (arguments and dispatch only), `commands.py` (the small commands), `request.py` (the prompt hook and `bridge status`), `startup.py` (`setup`, `play`, `web`);
-  - where and how blocks go in: `where.py` (the player, their line of sight, where a build goes), `placing.py` (sending blocks, the undo snapshot, the beacon around a build), `live.py` (the live connection over mcpq), `rcon.py`, `geometry.py` (positions, commands, the world's rules), `spec.py` (box specs and command files), `builds.py` (parametric builds), `image.py` (pictures to blocks), `glb.py` (builds as 3D models);
+  - where and how blocks go in: `where.py` (the player, their line of sight, where a build goes), `placing.py` (sending blocks, the undo snapshot, the beacon around a build), `live.py` (the live connection over mcpq), `rcon.py`, `geometry.py` (positions, commands, the world's rules), `spec.py` (box specs and command files), `builds.py` (parametric builds), `image.py` (pictures to blocks), `glb.py` and `glb_import.py` (builds to and from 3D models);
   - cubes and the world on disk: `cube.py` (the grid format and `cube`, `put`, `compare`), `region.py` (reading the world's region files), `survey.py`, `structure.py` (`.nbt` files), `saved.py`;
   - keeping track: `ledger.py` (the build list and undo), `worlds.py` (world versions), `status.py` (the beacon and bars), `stats.py` (logs and reports), `serverlog.py` (the copy of the server's log), `settings.py` (the limits), `common.py` (what all of them share);
   - the rest: quick phrases (`fast.py`), the phone page (`web.py`), outside actions (`actions.py`), whole-second timing (`cadence.py`), smooth noise for generators (`noise.py`) and `bridge play`'s checks (`play.py`).
