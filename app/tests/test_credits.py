@@ -132,6 +132,16 @@ def test_the_lectern_is_part_of_the_build_so_undo_takes_it_away(tmp_path):
     assert "Not affiliated with or endorsed by the people named." in text
 
 
+def test_it_can_be_put_at_a_chosen_spot_such_as_a_gate(tmp_path):
+    e, index = entry(tmp_path)
+    rcon = Ground()
+    where = credits.place(rcon, e, {}, at=(40, 70, 9, "east"), index=index, saved=tmp_path)
+    assert where == (40, 70, 9, "east")
+    assert any(c.startswith("setblock 40 70 9 minecraft:lectern[facing=east") for c in rcon.sent)
+    assert not any(c.startswith("execute if block") for c in rcon.sent)  # no looking for room
+    assert ledger.find("#1", index)["credits"]["at"] == [40, 70, 9]
+
+
 def test_placing_it_again_replaces_the_earlier_lectern(tmp_path):
     e, index = entry(tmp_path)
     credits.place(Ground(), e, {}, player_pos=(30, 64, 2), index=index, saved=tmp_path)

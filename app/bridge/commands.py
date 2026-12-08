@@ -167,6 +167,8 @@ def cmd_credits(rcon: Rcon, args) -> None:
     if not entry or str(entry["id"]) != args.name.lstrip("#"):
         raise SystemExit(f"No build {args.name}. Try: bridge list")
     about = (entry.get("credits") or {}).get("about") or {"asked": entry.get("say") or entry["name"]}
+    if args.crew:
+        about["crew"] = [a.strip() for a in args.crew.split(",") if a.strip()]
     try:
         player = resolve_player(rcon, args.player)
         pos = player_view(rcon, player)[0]
@@ -176,7 +178,8 @@ def cmd_credits(rcon: Rcon, args) -> None:
 
     def was(x, y, z):
         return (take_snapshot(rcon, [f"setblock {x} {y} {z} air"]) or {}).get((x, y, z))
-    where = credits.place(rcon, entry, about, pos, live.ground(), was=was)
+    at = (*args.at, args.facing) if args.at else None
+    where = credits.place(rcon, entry, about, pos, live.ground(), was=was, at=at)
     stats.log_event("credits", entry=entry["id"], at=where)
     if not where:
         raise SystemExit(f"No room beside {entry['name']} (#{entry['id']}) for its lectern.")

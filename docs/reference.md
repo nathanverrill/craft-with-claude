@@ -36,6 +36,7 @@ python3 -m bridge list                                # what has been built, new
 python3 -m bridge undo                                # put back what the last build replaced
 python3 -m bridge undo "#4"                           # undo a particular build, by its number in `bridge list`
 python3 -m bridge credits "#4"                        # place that build's credit lectern again (replacing the old one)
+python3 -m bridge credits "#4" --at 10 70 5 --facing east --crew grian,wright  # at a chosen spot, naming who built it
 python3 -m bridge again tower --look                  # build it once more somewhere else
 python3 -m bridge spec - --on tower <<< "dome 0 12 0 4 glass hollow"       # add to an earlier build
 python3 -m bridge spec car.json --at 90 80 60 --facing north  # same, at an exact spot

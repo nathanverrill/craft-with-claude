@@ -173,6 +173,11 @@ def main() -> None:
     p = sub.add_parser("credits", help="place a build's credit lectern, replacing its earlier one")
     p.add_argument("name", help="the build's #number from `bridge list`")
     p.add_argument("--player", help="whose side of the build it goes on")
+    p.add_argument("--at", nargs=3, type=int, metavar=("X", "Y", "Z"),
+                   help="put it here instead (a gate, a forecourt), with --facing")
+    p.add_argument("--facing", choices=["north", "south", "east", "west"], default="south",
+                   help="with --at: the side the reader stands on (default south)")
+    p.add_argument("--crew", help="the agents who built it, comma separated, if the book should name them")
     p = sub.add_parser("go", help="teleport to a build from `bridge list`")
     p.add_argument("name", nargs="?", help="a name or #id (default: the newest)")
     p.add_argument("--player")

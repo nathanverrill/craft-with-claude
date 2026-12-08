@@ -233,14 +233,15 @@ def remove(rcon, entry: dict, index: Path | None = None) -> None:
 
 
 def place(rcon, entry: dict, about: dict, player_pos=None, ground=None, index: Path | None = None,
-          saved: Path | None = None, was=None) -> tuple | None:
+          saved: Path | None = None, was=None, at: tuple | None = None) -> tuple | None:
     """Put the lectern beside the build in `entry` and enter it in that build, so
     `bridge undo` takes it away too. `about` holds what the book says beyond the
     entry (asked, original, language, player, crew, blocks, minutes, done).
     `was` (x, y, z) -> block names what the cell held; air if not given.
+    `at` (x, y, z, facing) puts it there instead of beside the build.
     Returns where it went, or None when there was no room."""
     remove(rcon, entry, index)
-    where = spot(rcon, entry, player_pos, ground)
+    where = at or spot(rcon, entry, player_pos, ground)
     if not where:
         return None
     x, y, z, facing = where
