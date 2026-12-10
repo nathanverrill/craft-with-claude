@@ -306,3 +306,23 @@ def test_lookups_get_no_bar_and_a_plugin_agent_goes_by_its_own_name(tmp_path, mo
     hook(monkeypatch, {"agent_type": "rage"})
     status_step(rcon, "hired")  # no status open: nothing to do, and no error
     assert rcon.sent == [] or not any("agent_rage" in c for c in rcon.sent)
+
+
+def test_a_builder_claude_stops_loses_its_bar(tmp_path, monkeypatch):
+    runs_in(tmp_path, monkeypatch)
+    monkeypatch.setattr(request, "start_ticker", lambda: None)
+    monkeypatch.setenv("CRAFT_RUN_ID", "pid1")
+    rcon = FakeRcon()
+    opened(rcon, "pid1", "a waterfall")
+    hook(monkeypatch, {"hook_event_name": "SubagentStart", "agent_type": "scar", "agent_id": "agent-ad63c1"})
+    status_step(rcon, "hired")
+    hook(monkeypatch, {"hook_event_name": "SubagentStart", "agent_type": "grian", "agent_id": "b7e2"})
+    status_step(rcon, "hired")
+    hook(monkeypatch, {"tool_name": "TaskStop", "tool_input": {"task_id": "ad63c1"}})
+    status_step(rcon, "stopped")
+    assert "bossbar remove craft:pid1_agent_scar" in rcon.sent
+    left = Status.attach(rcon)
+    assert left.helpers == {"grian"} and left.runs == {"b7e2": "grian"}
+    hook(monkeypatch, {"tool_input": {"task_id": "b1f9"}})  # a shell task, not a builder
+    status_step(rcon, "stopped")
+    assert Status.attach(rcon).helpers == {"grian"}

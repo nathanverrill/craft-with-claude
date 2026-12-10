@@ -234,27 +234,41 @@ def hook_agent(payload: dict) -> str:
     return "" if name.lower() in NOT_BUILDERS else name
 
 
+def run_id(text) -> str:
+    """A subagent's id as the hooks and TaskStop give it ("agent-ab12" or "ab12"): the hex part."""
+    return re.sub(r"^agent[-_]?", "", str(text or "").strip().lower())
+
+
 def helper_hook(rcon: Rcon, step: str) -> None:
-    """A builder started (`hired`) or stopped (`left`), from the subagent hooks: its
-    bar goes up at once, so a turn that ends while it works leaves the status open
-    (`status end` waits for helpers), and comes down when it stops. Reads the hook's
-    JSON from stdin; quiet, and nothing to do when no status is open."""
+    """A builder started (`hired`) or stopped (`left`, or `stopped` when Claude ended
+    it with TaskStop), from the hooks: its bar goes up at once, so a turn that ends
+    while it works leaves the status open (`status end` waits for helpers), and comes
+    down when it stops. Reads the hook's JSON from stdin; quiet, and nothing to do
+    when no status is open."""
     try:
-        name = hook_agent(json.load(sys.stdin))
+        payload = json.load(sys.stdin)
+        name = hook_agent(payload) if step != "stopped" else ""
+        rid = run_id(payload.get("agent_id") if step != "stopped"
+                     else (payload.get("tool_input") or {}).get("task_id"))
     except (ValueError, AttributeError):
-        return
-    if not name:
         return
     with locked():
         status = Status.attach(rcon)
         if not status:
             return
-        if step == "hired" and agent_id(name) not in status.agents:
-            status.agent(name, "starting")
-        elif step == "left" and agent_id(name) in status.agents:
-            status.agent_done(name)
-        else:
+        if step == "stopped":  # TaskStop names the run, not the agent: look it up
+            name = status.runs.get(rid, "")
+        if not name:
             return
+        bar = agent_id(name)
+        if step == "hired":
+            if rid:
+                status.runs[rid] = bar
+            if bar not in status.agents:
+                status.agent(name, "starting")
+        elif bar in status.agents:
+            status.agent_done(name)
+            status.runs = {r: b for r, b in status.runs.items() if b != bar}
         status.save()
     if step == "hired":
         start_ticker()
@@ -262,7 +276,7 @@ def helper_hook(rcon: Rcon, step: str) -> None:
 
 def cmd_status(rcon: Rcon, args) -> None:
     """Open, update and close the on-screen status of a request with many steps."""
-    if args.step in ("hired", "left"):
+    if args.step in ("hired", "left", "stopped"):
         return helper_hook(rcon, args.step)
     stats.log_event("status", step=args.step, text=" ".join(args.text) or None,
                     doing=args.doing, eta=args.eta)

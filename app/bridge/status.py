@@ -420,6 +420,7 @@ class Status:
         self.origin, self.own = tuple(origin), own  # origin: centre of the iron base
         self.agents: dict[str, str] = {}
         self.owners: dict[str, str] = {}  # agent -> the request it is working on
+        self.runs: dict[str, str] = {}  # a subagent's id (from the hooks) -> its bar's name
         self.etas: dict[str, list[float]] = {}  # agent -> [started, expected end]
         self.total, self.step, self.failed = 0, 1, False
         self.located = False  # True once the beacon stands at the build's site
@@ -752,7 +753,7 @@ class Status:
             "sites": self.sites,
             "placed": [[*cell, block] for cell, block in self.placed.items()],
             "agents": self.agents, "etas": self.etas, "owners": self.owners,
-            "failed": self.failed}))
+            "runs": self.runs, "failed": self.failed}))
 
     @staticmethod
     def forget(path: Path | None = None) -> None:
@@ -787,6 +788,7 @@ class Status:
         status.agents, status.failed = data["agents"], data["failed"]
         status.etas = data.get("etas", {})
         status.owners = data.get("owners", {})
+        status.runs = data.get("runs", {})
         status.located, status.entries = data["located"], data.get("entries", {})
         status.sites = {k: tuple(tuple(c) for c in v) for k, v in data.get("sites", {}).items()}
         if data.get("site"):

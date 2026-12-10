@@ -64,6 +64,18 @@
           }
         ]
       }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "TaskStop",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "cd \"$CLAUDE_PROJECT_DIR/app\" && python3 -m bridge status stopped >/dev/null 2>&1 || true"
+          }
+        ]
+      }
     ]
   },
   "env": {
