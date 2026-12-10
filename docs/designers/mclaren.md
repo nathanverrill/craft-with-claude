@@ -114,6 +114,46 @@ Each item is keyed to a source in brackets; the list is at the end.
   liveries [W1].
 - 2022: papaya with blue and black [G1].
 
+### 2025 (MCL39), from photographs
+
+Read from two photographs of Norris's car supplied by the user and
+said to be from the final race of 2025 [P]: one from the left side,
+one from the front three-quarter. Where these differ from the notes
+above, these are what the car carried.
+
+- The body is mostly anthracite: chassis sides, the front and middle
+  of the sidepods, the halo, the engine cover top and the floor.
+- Papaya covers:
+  - the whole nose top, from the cockpit to the tip;
+  - a diagonal wedge on the rear of each sidepod, rising toward the
+    back;
+  - the rear engine cover behind the airbox;
+  - a thin edge round each sidepod inlet;
+  - a vertical panel inside each front wheel.
+- The front wing is dark, with a papaya lip on the endplates. The rear
+  wing planes are papaya, with OKX and a checker pattern in black.
+- Marks on the car:
+  - OKX, large in white with a white checkered X, on each sidepod.
+  - Gemini, a white wordmark with the four-colour sparkle in front,
+    on the dark engine-cover side under the airbox.
+  - allwyn, dark on a papaya band on the airbox side.
+  - DELL Technologies, dark on the papaya rear engine cover.
+  - Cisco, its white bridge mark, on the cockpit side under the halo.
+  - VELO, a multicolour patch on the front of the sidepod.
+  - DP World, white on dark blue, on the nose side by the cockpit.
+  - Richard Mille, dark text on the papaya nose top.
+  - A column of small dark names down the nose.
+  - The sparkle again at the nose tip.
+  - Two overlapping circles, red and yellow, on the front wing's upper
+    flaps.
+  - A small papaya 4 in a roundel on the airbox side.
+- Mirrors are blue with white allwyn.
+- The wheel covers are rings of red, yellow, green and blue round a
+  black hub. The tyre sidewalls in the side photo are yellow (medium).
+- The T-camera is black with a fluorescent yellow top.
+- No large race number on the nose top, and no national flag, is
+  visible in either photo.
+
 ## McLaren Technology Centre, Woking
 
 All from [W2] unless marked. The Foster + Partners project page could
@@ -262,6 +302,8 @@ Splunk appears in [SK] but not on the team's February 2026 page [M1];
 its 2026 status is unconfirmed.
 
 ## Sources
+
+- [P] Two photographs of Norris's MCL39 supplied by the user, 2026-12-10 (kept locally, not in the repo).
 
 - [M1] McLaren, "McLaren Racing reveal livery for the McLaren Mastercard Formula 1 Team's 2026 challenger", 9 Feb 2026: <https://www.mclaren.com/racing/formula-1/2026/mclaren-racing-reveal-livery-for-the-mclaren-mastercard-formula-1-teams-2026-challenger>
 - [M2] McLaren, "McLaren Racing announces partnership extension with Google", 19 Nov 2025: <https://www.mclaren.com/racing/formula-1/2025/mclaren-racing-announces-partnership-extension-with-google/>
