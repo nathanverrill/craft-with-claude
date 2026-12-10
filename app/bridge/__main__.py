@@ -202,7 +202,7 @@ def main() -> None:
     p.add_argument("--flush", action="store_true",
                    help="save the world first even if the bridge changed nothing")
     p = sub.add_parser("status", help="show what a request is doing (beacon and boss bars)")
-    p.add_argument("step", choices=["start", "agent", "at", "done", "fail", "end"],
+    p.add_argument("step", choices=["start", "agent", "at", "done", "fail", "end", "hired", "left"],
                    help='start "<request>" | agent <name> "<doing>" (no text removes it) '
                         '| at X Y Z (move the beacon) | done ["<the answer, for chat>"] '
                         '| fail ["<why>"]')

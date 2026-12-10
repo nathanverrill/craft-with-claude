@@ -265,3 +265,44 @@ def test_the_beacon_shimmers_while_a_request_is_open_and_not_when_particles_are_
     monkeypatch.setenv("BRIDGE_PARTICLES", "off")
     st._tick(R(), "pid1", saved, 0)
     assert not [c for c in sent if c.startswith("particle")]
+
+
+def hook(monkeypatch, payload):
+    import io
+    monkeypatch.setattr(sys, "stdin", io.StringIO(json.dumps(payload)))
+
+
+def status_step(rcon, step):
+    request.cmd_status(rcon, SimpleNamespace(step=step, text=[], doing=None, eta=None))
+
+
+def test_a_builder_hired_in_the_background_keeps_the_status_open_past_the_turn(tmp_path, monkeypatch):
+    runs_in(tmp_path, monkeypatch)
+    monkeypatch.setattr(request, "start_ticker", lambda: None)
+    monkeypatch.setenv("CRAFT_RUN_ID", "pid1")
+    rcon = FakeRcon()
+    opened(rcon, "pid1", "a walk-through heart")
+    hook(monkeypatch, {"hook_event_name": "SubagentStart", "agent_type": "pearl"})
+    status_step(rcon, "hired")
+    assert "bossbar add craft:pid1_agent_pearl" in " ".join(rcon.sent)
+    status_step(rcon, "end")  # the turn ends while pearl works
+    assert (tmp_path / "runs" / "pid1.json").exists()
+    assert Status.attach(rcon).helpers == {"pearl"}
+    hook(monkeypatch, {"hook_event_name": "SubagentStop", "agent_type": "pearl"})
+    status_step(rcon, "left")
+    assert "bossbar remove craft:pid1_agent_pearl" in rcon.sent
+    status_step(rcon, "end")  # the next turn's end closes it
+    assert not (tmp_path / "runs" / "pid1.json").exists()
+
+
+def test_lookups_get_no_bar_and_a_plugin_agent_goes_by_its_own_name(tmp_path, monkeypatch):
+    assert request.hook_agent({"agent_type": "Explore"}) == ""
+    assert request.hook_agent({"tool_input": {"subagent_type": "general-purpose"}}) == ""
+    assert request.hook_agent({"agent_type": "formula-1:mclaren"}) == "mclaren"
+    assert request.hook_agent({}) == ""
+    runs_in(tmp_path, monkeypatch)
+    monkeypatch.setenv("CRAFT_RUN_ID", "pid1")
+    rcon = FakeRcon()
+    hook(monkeypatch, {"agent_type": "rage"})
+    status_step(rcon, "hired")  # no status open: nothing to do, and no error
+    assert rcon.sent == [] or not any("agent_rage" in c for c in rcon.sent)

@@ -43,6 +43,7 @@ python3 -m bridge spec - --on tower <<< "dome 0 12 0 4 glass hollow"       # add
 python3 -m bridge spec car.json --at 90 80 60 --facing north  # same, at an exact spot
 python3 -m bridge status start "Build a castle"       # bar naming the request (beacon goes to the build's site); then:
 python3 -m bridge status agent scar "shaping the land"  # one bar per agent, each step on the asker's action bar; `status done` ends it
+# A builder subagent gets its bar the moment it starts and loses it when it stops (the SubagentStart/SubagentStop hooks run `status hired`/`status left`), so a turn that ends while builders work leaves the status open.
 python3 -m bridge survey --distance 10 --name site    # read the terrain ahead into app/out/
 python3 -m bridge survey --at 6 85 48 --facing south --width 80 --depth 64 --name site  # or from an exact spot
 python3 -m bridge run app/out/build.txt                   # run a generated build

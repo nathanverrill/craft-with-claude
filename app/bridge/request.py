@@ -13,7 +13,7 @@ from . import stats
 from .common import ENV, connect
 from .geometry import facing_from_yaw, origin_in_front
 from .rcon import Rcon, RconError
-from .status import THINKING, Status, in_background, locked, run_ticker
+from .status import THINKING, Status, agent_id, in_background, locked, run_ticker
 from .where import look_target, marker_spot, on_the_ground, placement, player_view, resolve_player
 
 TICKER = Path("out/ticker.pid")
@@ -222,8 +222,48 @@ def asker(rcon: Rcon, name: str | None = None) -> str:
         return ""
 
 
+# Subagent types that look things up rather than build: no bar of their own.
+NOT_BUILDERS = {"explore", "plan", "general-purpose", "claude-code-guide", "web-fetch",
+                "statusline-setup", "fork", "claude"}
+
+
+def hook_agent(payload: dict) -> str:
+    """The builder a subagent hook is about ("formula-1:mclaren" is mclaren), or ""."""
+    kind = payload.get("agent_type") or (payload.get("tool_input") or {}).get("subagent_type") or ""
+    name = str(kind).rsplit(":", 1)[-1].strip()
+    return "" if name.lower() in NOT_BUILDERS else name
+
+
+def helper_hook(rcon: Rcon, step: str) -> None:
+    """A builder started (`hired`) or stopped (`left`), from the subagent hooks: its
+    bar goes up at once, so a turn that ends while it works leaves the status open
+    (`status end` waits for helpers), and comes down when it stops. Reads the hook's
+    JSON from stdin; quiet, and nothing to do when no status is open."""
+    try:
+        name = hook_agent(json.load(sys.stdin))
+    except (ValueError, AttributeError):
+        return
+    if not name:
+        return
+    with locked():
+        status = Status.attach(rcon)
+        if not status:
+            return
+        if step == "hired" and agent_id(name) not in status.agents:
+            status.agent(name, "starting")
+        elif step == "left" and agent_id(name) in status.agents:
+            status.agent_done(name)
+        else:
+            return
+        status.save()
+    if step == "hired":
+        start_ticker()
+
+
 def cmd_status(rcon: Rcon, args) -> None:
     """Open, update and close the on-screen status of a request with many steps."""
+    if args.step in ("hired", "left"):
+        return helper_hook(rcon, args.step)
     stats.log_event("status", step=args.step, text=" ".join(args.text) or None,
                     doing=args.doing, eta=args.eta)
     if args.step == "start":
