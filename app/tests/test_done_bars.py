@@ -38,3 +38,15 @@ def test_an_expired_record_does_not_protect_its_bar(tmp_path):
     linger = tmp_path / "markers.json"
     linger.write_text(json.dumps({"9": {"cells": [], "bar": "2b6e", "until": time.time() - 5}}))
     assert clear_stale_done(Server(["Claude: heart #2b6e - done"]), linger) == ["2b6e"]
+
+
+def test_an_outcome_bar_without_its_id_on_screen_is_found_from_the_record(tmp_path):
+    from bridge.status import note_shown
+    linger, shown = tmp_path / "markers.json", tmp_path / "done_bars.json"
+    linger.write_text(json.dumps({"1": {"cells": [], "bar": "beef", "until": time.time() + 30}}))
+    note_shown("2b6e", shown)
+    note_shown("beef", shown)
+    server = Server(["Claude: a large realistic walk-through heart - done", "Claude: a castle - done"])
+    assert clear_stale_done(server, linger, shown) == ["2b6e"]
+    assert "bossbar remove craft:done_2b6e" in server.sent
+    assert json.loads(shown.read_text()) == ["beef"]  # still showing: kept on record

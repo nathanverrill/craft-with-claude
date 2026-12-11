@@ -1,8 +1,8 @@
 """Show what a request is doing in the world: a beacon and boss bars.
 
-A boss bar names the request in the player's own words, as much of it as fits,
-then what Claude is doing; it fills as Claude's estimate runs down. Each other agent
-at work gets a bar of its own saying what it does in three words at most. A
+Each request has a boss bar, "Claude: " and the player's own words (24 characters at
+most), filling as the estimate runs down; the newest is on top. Under it, each agent at
+work on it has a bar of its own saying what it does in three words at most. A
 beacon on an iron base floats a few blocks over the middle of the build, in
 empty cells only, and follows it as it grows; its glass is yellow while
 working, green when done, red on failure. When the request ends, one line in
@@ -50,7 +50,10 @@ SOUNDS = {False: ("block.note_block.chime", 1.5), True: ("block.note_block.bass"
 SIDEBAR = "cwc"  # the scoreboard objective that once listed open requests (taken down if seen)
 PLAYER = re.compile(r"\.?[A-Za-z0-9_]{1,32}")  # a name safe to put in a command
 MAX_STEPS = 12  # steps a request keeps (for the phone page)
-BAR_CHARS = 90  # BRIDGE_BAR_CHARS: characters on the request's bar, about what a screen shows
+BAR_CHARS = 24  # BRIDGE_BAR_CHARS: characters of the request on its bar
+HOTBAR_CHARS = 90  # the finish line over the asker's hotbar
+AGENT_MARK = "» "  # an agent's bar starts with this, under its request's bar
+AGENT_STYLE = "notched_10"  # and looks lighter than a request's plain bar
 STEP_WORDS = 3  # words in an agent's step on its bar
 REQUEST_KEPT = 300  # characters of a request kept (logs, credits); the bar shows what fits
 PARTICLE_GAP = 1.0  # seconds between particle commands while blocks go in
@@ -198,22 +201,46 @@ def _lingering(path: Path = LINGER) -> dict:
     return {k: v for k, v in saved.items() if v["until"] > time.time()}
 
 
+# Outcome bars as older bridges named them on screen ("... #2b6e - done"), still found
+# so one left up by them comes down too.
 DONE_BAR = re.compile(r"\[" + re.escape(PREFIX) + r".*? #([0-9a-f]{4}) - (?:done|failed)\]")
+SHOWN = Path("out/done_bars.json")  # every outcome bar put up and not yet known to be down
 
 
 def done_bar(request_id: str) -> str:
-    """The id of a request's outcome bar. It carries the request's id, which the bar
-    shows (#2b6e), so a bar whose remover never ran can still be found and taken down."""
+    """The id of a request's outcome bar. It carries the request's id (kept in the logs,
+    not on screen), so a bar whose remover never ran can still be found and taken down."""
     return f"craft:done_{request_id}"
 
 
-def clear_stale_done(rcon, linger: Path = LINGER) -> list[str]:
+def _shown(path: Path) -> list[str]:
+    try:
+        return [str(i) for i in json.loads(path.read_text())]
+    except (OSError, ValueError, TypeError):
+        return []
+
+
+def note_shown(request_id: str, path: Path | None = None) -> None:
+    """Record an outcome bar as put up, so a sweep can find it if its remover never runs."""
+    path = path or SHOWN
+    ids = _shown(path)
+    if request_id not in ids:
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps((ids + [request_id])[-200:]))
+
+
+def clear_stale_done(rcon, linger: Path = LINGER, shown: Path | None = None) -> list[str]:
     """Take down every outcome bar no longer meant to be showing (its command was
     killed, or the machine slept, before it could). Returns the ids removed."""
+    shown = shown or SHOWN
     showing = {str(v.get("bar")) for v in _lingering(linger).values()}
-    stale = [i for i in DONE_BAR.findall(rcon.command("bossbar list")) if i not in showing]
+    recorded = _shown(shown)
+    seen = recorded + [i for i in DONE_BAR.findall(rcon.command("bossbar list")) if i not in recorded]
+    stale = [i for i in seen if i not in showing]
     for request_id in stale:
         rcon.command(f"bossbar remove {done_bar(request_id)}")
+    if recorded:
+        shown.write_text(json.dumps([i for i in recorded if i in showing]))
     return stale
 
 
@@ -224,6 +251,8 @@ def standing_markers(runs: Path | None = None, linger: Path = LINGER) -> set:
     for data in open_runs(runs).values():
         try:
             cells |= {(x, y, z) for x, y, z, _ in data["placed"]}
+            for other in data.get("beacons", {}).values():
+                cells |= {(x, y, z) for x, y, z, _ in other["placed"]}
         except (KeyError, TypeError, ValueError):
             pass
     return cells
@@ -246,13 +275,30 @@ def tick_text(doing: str, n: int) -> str:
     return words + "." * (n % 3 + 1)
 
 
-def main_title(request: str, rid: str, step: str = "") -> str:
-    """The request's bar: the player's words first, as many as fit, then Claude's step
-    and the request's id. Claude has no bar of its own; its step rides here."""
-    tail = f" #{rid}"
-    step = f" | {step}" if step else ""
-    room = number("BRIDGE_BAR_CHARS", BAR_CHARS, 30) - len(PREFIX) - len(tail) - len(step)
-    return f"{PREFIX}{fit(request, max(20, room))}{step}{tail}"
+def main_title(request: str) -> str:
+    """A request's bar: "Claude: " and the player's words, at most BRIDGE_BAR_CHARS (24)
+    of them. Claude's own steps are not shown (its builders' bars say what is going on),
+    and the request's id is kept in the logs."""
+    return PREFIX + fit(request, number("BRIDGE_BAR_CHARS", BAR_CHARS, 10))
+
+
+def agent_text(name: str, step: str) -> str:
+    """An agent's bar, under its request's: "» rage: laying the floor"."""
+    return f"{AGENT_MARK}{name}: {step}"
+
+
+def bar_order(main: str, request: str, bars: dict, owners: dict, agents, tag: str) -> list[str]:
+    """Top to bottom: the newest request's bar and its agents' bars, then each earlier
+    request's bar with its agents', newest first."""
+    def under(req):
+        return [f"craft:{tag}agent_{a}" for a in agents if a != "claude" and owners.get(a, request) == req]
+    order = [main] + under(request)
+    for req in reversed(list(bars)):
+        order += [bars[req]] + under(req)
+    known = {owners.get(a, request) for a in agents} - {request} - set(bars)
+    for req in known:  # an agent whose request has no bar of its own: under the newest
+        order += under(req)
+    return order
 
 
 def overall(etas: dict, now: float) -> int | None:
@@ -325,32 +371,34 @@ def _tick(rcon, key: str, saved: dict, n: int) -> None:
     """One tick of one run's bars."""
     agents, etas, tag = saved["agents"], saved.get("etas", {}), bar_tag(key)
     now = time.time()
-    if "claude" in agents:  # Claude's step is on the request's bar, which fills with the estimate
-        doing = agents["claude"]
-        step = tick_text(eta_text(doing, etas["claude"], now)[0] if "claude" in etas and doing != THINKING
-                         else doing, n)
-        rcon.command(f"bossbar set craft:{tag}build name "
-                     + _name(main_title(saved.get("request", ""), saved.get("id", ""), step)))
-    value = overall(etas, now)
+    owners, bars, request = saved.get("owners", {}), saved.get("bars", {}), saved.get("request", "")
+    mine = {a: e for a, e in etas.items() if a == "claude" or owners.get(a, request) == request}
+    value = overall(mine, now)
     if value is not None:
         rcon.command(f"bossbar set craft:{tag}build value {value}")
+    for req, bar in bars.items():  # each earlier request fills with its own builders' estimates
+        value = overall({a: e for a, e in etas.items() if a != "claude" and owners.get(a) == req}, now)
+        if value is not None:
+            rcon.command(f"bossbar set {bar} value {value}")
     for name, doing in agents.items():
         if name == "claude":
             continue
         bar = f"craft:{tag}agent_{name}"
         if name in etas:
             text, value = eta_text(doing, etas[name], now)
-            text = f"{name}: {text}" + "." * (n % 3 + 1)
+            text = agent_text(name, text) + "." * (n % 3 + 1)
         else:
-            text, value = f"{name}: {doing}" + "." * (n % 3 + 1), 100
+            text, value = agent_text(name, doing) + "." * (n % 3 + 1), 100
         rcon.command(f"bossbar set {bar} name {_name(text)}")
         rcon.command(f"bossbar set {bar} value {value}")
-        if n % 4 == 0:
-            rcon.command(f"bossbar set {bar} players @a")
+    for beacon in saved.get("beacons", {}).values():
+        if n % IDLE_EVERY == 0 and beacon.get("placed") and particles_on():
+            rcon.command(idle_shimmer(beacon["placed"]))
     if n % IDLE_EVERY == 0 and saved.get("placed") and particles_on():
         rcon.command(idle_shimmer(saved["placed"]))
-    if n % 4 == 0:  # a bar only shows to those online when it was last given players
-        rcon.command(f"bossbar set craft:{tag}build players @a")
+    if n % 4 == 0:  # a bar only shows to those online when it was last given players, in order
+        for bar in saved.get("order") or [f"craft:{tag}build"]:
+            rcon.command(f"bossbar set {bar} players @a")
 
 
 def agent_id(name: str) -> str:
@@ -486,6 +534,11 @@ class Status:
         self.sites: dict[str, tuple] = {}  # what was asked -> the box built for it
         self.note = ""  # on failure: why, for the line in chat
         self.placed: dict[tuple[int, int, int], str] = {}  # cells we took, and their block
+        # Each earlier request still being built keeps its own beacon at its own build:
+        # request -> {"origin": [x, y, z], "placed": [[x, y, z, block], ...]}. The fields
+        # above are the beacon of the request the bar names now.
+        self.beacons: dict[str, dict] = {}
+        self.bars: dict[str, str] = {}  # each earlier request still being built -> its own bar
         self.steps: list[str] = []  # what it has done so far, newest last
         self.line = ""  # its holder on the sidebar, once shown
         self.batch = None  # the box the blocks going in now fill, for particles
@@ -509,25 +562,107 @@ class Status:
         return set(self.agents) - {"claude"}
 
     # -- blocks -----------------------------------------------------------
-    def _marker(self) -> dict[tuple[int, int, int], str]:
-        x, y, z = self.origin
+    def _marker(self, origin=None) -> dict[tuple[int, int, int], str]:
+        x, y, z = origin or self.origin
         cells = {(x + dx, y, z + dz): "iron_block" for dx in (-1, 0, 1) for dz in (-1, 0, 1)}
         cells[x, y + 1, z] = "beacon"
         cells[x, y + 2, z] = "yellow_stained_glass"
         return cells
 
     def _place_marker(self) -> None:
-        for (x, y, z), block in self._marker().items():
-            # Only empty cells: the beacon must never replace part of the world.
-            if self.rcon.command(f"execute if block {x} {y} {z} air").startswith("Test passed"):
-                self.rcon.command(f"setblock {x} {y} {z} {block}")
-                self.placed[x, y, z] = block
+        self.placed.update(self._put_marker(self.origin))
 
-    def _remove_marker(self) -> None:
-        for (x, y, z), block in self.placed.items():
+    def _put_marker(self, origin) -> dict:
+        placed = {}
+        for (cx, cy, cz), block in self._marker(origin).items():
+            # Only empty cells: the beacon must never replace part of the world.
+            if self.rcon.command(f"execute if block {cx} {cy} {cz} air").startswith("Test passed"):
+                self.rcon.command(f"setblock {cx} {cy} {cz} {block}")
+                placed[cx, cy, cz] = block
+        return placed
+
+    def _take_marker(self, placed: dict) -> None:
+        for (x, y, z), block in placed.items():
             # Only what we put there: a later build may have used the cell since.
             self.rcon.command(f"fill {x} {y} {z} {x} {y} {z} air replace {block}")
+
+    def _remove_marker(self) -> None:
+        self._take_marker(self.placed)
         self.placed.clear()
+
+    # -- one beacon per request ---------------------------------------------
+    def _switch(self, request: str) -> None:
+        """The bar moves on to `request`: the current request's beacon stays standing
+        at its build (kept in `beacons`), and `request`'s own beacon, if it has one,
+        becomes the current one."""
+        if request == self.request:
+            return
+        # The bar that named the current request goes on naming the new one, so the
+        # current request gets a bar of its own (and `request` gives its own up).
+        if any(self.owners.get(a) == self.request for a in self.helpers):
+            bar = f"craft:{bar_tag(self.key)}req_{secrets.token_hex(3)}"
+            self._add_bar(bar, main_title(self.request), "yellow", "progress")
+            self.bars[self.request] = bar
+        if request in self.bars:
+            self.rcon.command(f"bossbar remove {self.bars.pop(request)}")
+        if self.placed:
+            self.beacons[self.request] = {"origin": list(self.origin),
+                                          "placed": [[*c, b] for c, b in self.placed.items()]}
+        self.placed = {}
+        mine = self.beacons.pop(request, None)
+        if mine:
+            self.origin, self.located = tuple(mine["origin"]), True
+            self.placed = {(x, y, z): b for x, y, z, b in mine["placed"]}
+        else:
+            self.located = False
+
+    def _cover_other(self, request: str, box, top) -> None:
+        """Keep an earlier request's beacon over its own build as that build grows."""
+        old = self.beacons.get(request)
+        over = marker_over(box, top)
+        if old and tuple(old["origin"]) == over and old["placed"]:
+            return
+        if old:
+            self._take_marker({(x, y, z): b for x, y, z, b in old["placed"]})
+        self.beacons[request] = {"origin": list(over),
+                                 "placed": [[*c, b] for c, b in self._put_marker(over).items()]}
+
+    def retire(self, request: str, failed: bool = False) -> None:
+        """An earlier request's last builder has finished: its beacon turns green (red
+        on failure) for a few seconds and comes down, with its bar, while the others carry on."""
+        old = self.beacons.pop(request, None) or {"origin": [0, 0, 0], "placed": []}
+        bar = self.bars.pop(request, None)
+        if not old["placed"] and not bar:
+            return
+        if bar:
+            outcome = "failed" if failed else "done"
+            self.rcon.command(f"bossbar set {bar} name {_name(main_title(request) + ' - ' + outcome)}")
+            self.rcon.command(f"bossbar set {bar} color {'red' if failed else 'green'}")
+            self.rcon.command(f"bossbar set {bar} value {0 if failed else 100}")
+        placed = {(x, y, z): b for x, y, z, b in old["placed"]}
+        x, y, z = old["origin"]
+        if (x, y + 2, z) in placed:
+            glass = "red_stained_glass" if failed else "green_stained_glass"
+            self.rcon.command(f"setblock {x} {y + 2} {z} {glass}")
+            placed[x, y + 2, z] = glass
+        tag = f"{os.getpid()}_{secrets.token_hex(2)}"
+        saved = _lingering()
+        saved[tag] = {"cells": [list(c) for c in placed], "until": time.time() + shown_for(failed) + 2,
+                      "bars": [bar] if bar else []}
+        LINGER.parent.mkdir(exist_ok=True)
+        LINGER.write_text(json.dumps(saved))
+        if not in_background():
+            return
+        try:
+            time.sleep(shown_for(failed))
+            self._take_marker(placed)
+            if bar:
+                self.rcon.command(f"bossbar remove {bar}")
+            saved = _lingering()
+            saved.pop(tag, None)
+            LINGER.write_text(json.dumps(saved))
+        finally:
+            os._exit(0)
 
     def move(self, origin) -> None:
         """Take the beacon to the build's site."""
@@ -535,15 +670,29 @@ class Status:
         self.origin, self.located = tuple(origin), True
         self._place_marker()
 
-    def cover(self, site, key: str | None = None, ground=None) -> None:
+    def cover(self, site, key: str | None = None, ground=None, request: str | None = None) -> None:
         """Keep the beacon over the build now growing: as its later steps build
         wider or taller, it moves to stay centred above them. `key` names the
         build, so builds running at once each keep their own box. `ground`
         (x, z) -> y gives the highest block in a column; the beacon is taken
-        down first so it does not count itself."""
-        self.site = union(self.site, site)
+        down first so it does not count itself. `request` is the request the build
+        belongs to (its builder's): an earlier one moves its own beacon, not this one."""
         key = key or self.request
         box = self.sites[key] = union(self.sites.get(key), site)
+        if request and request != self.request:
+            top = None
+            if ground is not None:
+                old = self.beacons.pop(request, None)  # down first, so it does not count itself
+                if old:
+                    self._take_marker({(x, y, z): b for x, y, z, b in old["placed"]})
+                (x1, _, z1), (x2, _, z2) = box
+                try:
+                    top = ground((x1 + x2) // 2, (z1 + z2) // 2)
+                except Exception:  # noqa: BLE001  (no answer: fall back to the box)
+                    top = None
+            self._cover_other(request, box, top)
+            return
+        self.site = union(self.site, site)
         if ground is None:
             over = marker_over(box)
             if over != self.origin or not self.placed:
@@ -571,6 +720,18 @@ class Status:
                     f"bossbar set {bar} players @a"):
             self.rcon.command(cmd)
 
+    def order(self) -> list[str]:
+        return bar_order(self.bar, self.request, self.bars, self.owners, self.agents, bar_tag(self.key))
+
+    def relayout(self) -> None:
+        """Put the bars in order on screen: a player sees bars in the order they were
+        given them, so each is taken from everyone and given back, top to bottom."""
+        order = self.order()
+        for bar in order:
+            self.rcon.command(f"bossbar set {bar} players")
+        for bar in order:
+            self.rcon.command(f"bossbar set {bar} players @a")
+
     def _set_value(self, bar: str, value: int) -> None:
         self.rcon.command(f"bossbar set {bar} value {value}")
 
@@ -586,10 +747,8 @@ class Status:
             self._place_marker()
 
     def title(self) -> str:
-        """The main bar's text: as much of the request as a screen shows, Claude's step,
-        and the request's id. No counts of blocks or commands."""
-        step = self.agents.get("claude", "")
-        return main_title(self.request, self.id, "" if step == THINKING else step)
+        """The main bar's text: the request. No counts of blocks or commands."""
+        return main_title(self.request)
 
     def rename(self, request: str) -> None:
         """Say the request in other words (the heard prompt, then the plan)."""
@@ -656,18 +815,17 @@ class Status:
         name = agent_id(name)
         bar = self.agent_bar(name)
         said, doing = doing, brief(doing)  # the phone card keeps the whole step
-        text = f"{name}: {doing}"
+        text = agent_text(name, doing)
+        new = name != "claude" and name not in self.agents
         if name == "claude":
             pass  # no bar of its own: its step goes on the request's bar, below
-        elif name in self.agents:
+        elif not new:
             self.rcon.command(f"bossbar set {bar} name {_name(text)}")
         else:
             color = AGENT_COLORS[len(self.helpers) % len(AGENT_COLORS)]
-            self._add_bar(bar, text, color, "progress")
+            self._add_bar(bar, text, color, AGENT_STYLE)
             self._set_value(bar, 100)
         self.agents[name] = doing
-        if name == "claude":
-            self.rcon.command(f"bossbar set {self.bar} name {_name(self.title())}")
         if name == "claude":
             self.owners[name] = self.request  # Claude always speaks for the newest
         else:
@@ -678,6 +836,8 @@ class Status:
             self.etas[name] = [time.time(), time.time() + minutes * 60]
         else:
             self.etas.pop(name, None)
+        if new:
+            self.relayout()  # under its own request's bar
         if doing != THINKING:
             self.tell(said if name == "claude" else f"{name}: {said}")
 
@@ -686,7 +846,9 @@ class Status:
         self.rcon.command(f"bossbar remove {self.agent_bar(name)}")
         self.agents.pop(name, None)
         self.etas.pop(name, None)
-        self.owners.pop(name, None)
+        was = self.owners.pop(name, None)
+        if was and was != self.request and was not in (self.owners.get(a) for a in self.helpers):
+            self.retire(was)  # an earlier request's last builder: its beacon goes green, then down
         self.settle()
 
     def settle(self, closing: bool = False) -> None:
@@ -696,14 +858,21 @@ class Status:
         if closing:
             working = [w for w in working if w != self.request]
         if working and (closing or self.request not in working):
+            over = self.request
+            self._switch(working[-1])
             self.rename(working[-1])
+            self.relayout()
+            if closing:
+                self.retire(over, self.failed)
 
     def take_over(self, request: str) -> None:
         """A new request while agents of earlier ones still work: the bar names
         the newest; each earlier agent keeps its own bar and its own request."""
         for name in self.agents:
             self.owners.setdefault(name, self.request)
+        self._switch(clean(request, REQUEST_KEPT))
         self.rename(request)
+        self.relayout()
 
     def finish(self, failed: bool = False, note: str = "") -> None:
         """Show the outcome: the beam and a bar turn green or red, one line goes
@@ -721,7 +890,8 @@ class Status:
         self.done_bar = done_bar(self.id)
         self.rcon.command(f"bossbar remove {self.bar}")
         self.hide_line()
-        self._add_bar(self.done_bar, f"{PREFIX}{self.request} #{self.id} - {outcome}",
+        note_shown(self.id)
+        self._add_bar(self.done_bar, f"{main_title(self.request)} - {outcome}",
                       "red" if failed else "green", "progress")
         self._set_value(self.done_bar, 0 if failed else 100)
         line = f"{text}: {note}" if failed and note else PREFIX + note if note else text
@@ -766,7 +936,7 @@ class Status:
         self.tell(said)
         who = self.asker()
         self.rcon.command(f"title {who} actionbar " + json.dumps(
-            {"text": fit(said, BAR_CHARS), "color": "red" if failed else "green"}))
+            {"text": fit(said, HOTBAR_CHARS), "color": "red" if failed else "green"}))
         if not failed:
             self.rcon.command(f"execute as {who} at @s run playsound minecraft:entity.player.levelup "
                               "master @s ~ ~ ~ 0.8 1.2")
@@ -777,6 +947,12 @@ class Status:
 
     def _clear(self) -> None:
         self._remove_marker()
+        for other in self.beacons.values():
+            self._take_marker({(x, y, z): b for x, y, z, b in other["placed"]})
+        self.beacons.clear()
+        for bar in self.bars.values():
+            self.rcon.command(f"bossbar remove {bar}")
+        self.bars.clear()
         for name in list(self.agents):
             self.agent_done(name)
         self.rcon.command(f"bossbar remove {self.done_bar}")
@@ -803,6 +979,7 @@ class Status:
             "site": self.site, "entries": self.entries,
             "sites": self.sites,
             "placed": [[*cell, block] for cell, block in self.placed.items()],
+            "beacons": self.beacons, "bars": self.bars, "order": self.order(),
             "agents": self.agents, "etas": self.etas, "owners": self.owners,
             "runs": self.runs, "failed": self.failed}))
 
@@ -846,4 +1023,6 @@ class Status:
         if data.get("site"):
             status.site = tuple(tuple(corner) for corner in data["site"])
         status.placed = {(x, y, z): block for x, y, z, block in data["placed"]}
+        status.beacons = data.get("beacons", {})
+        status.bars = data.get("bars", {})
         return status

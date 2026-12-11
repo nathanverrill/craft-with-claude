@@ -45,9 +45,9 @@ def test_bar_shows_what_was_asked_and_no_counts():
         for n in range(1, 201):
             status.progress(n)
     shown = names(rcon.sent)
-    assert shown[0] == f"Claude: Put a giant red thing on the house #{status.id}"
-    assert shown[-1] == f"Claude: Put a giant red thing on the house #{status.id} - done"
-    assert not any(ch.isdigit() for text in shown for ch in text.replace(f"#{status.id}", ""))  # no "12/50" noise
+    assert shown[0] == "Claude: Put a giant red..."
+    assert shown[-1] == "Claude: Put a giant red... - done"
+    assert not any(ch.isdigit() for text in shown for ch in text)  # no "12/50" noise
 
 
 def test_marker_goes_up_and_comes_down():
@@ -121,8 +121,8 @@ def test_each_agent_gets_a_bar_that_says_what_it_does():
     status.agent("scar", "shaping the gorge")
     status.agent("grian", "building the house")
     status.agent("scar", "planting trees")
-    assert names(rcon.sent) == ["scar: shaping the gorge", "grian: building the house",
-                                "scar: planting trees"]
+    assert names(rcon.sent) == ["» scar: shaping the gorge", "» grian: building the house",
+                                "» scar: planting trees"]
     status.agent_done("scar")
     assert "bossbar remove craft:agent_scar" in rcon.sent
     status.finish()
@@ -134,7 +134,7 @@ def test_any_agent_name_gets_a_bar_it_can_hold():
     status = status_for(rcon)
     status.agent("synn0-deep", "carving")
     status.agent("x; stop", "bad")
-    assert "bossbar add craft:agent_synn0_deep {\"text\": \"synn0_deep: carving\"}" in rcon.sent
+    assert 'bossbar add craft:agent_synn0_deep {"text": "\\u00bb synn0_deep: carving"}' in rcon.sent
     assert any(c.startswith("bossbar add craft:agent_x_stop ") for c in rcon.sent)
     status.agent_done("synn0-deep")
     assert "bossbar remove craft:agent_synn0_deep" in rcon.sent
@@ -143,7 +143,7 @@ def test_any_agent_name_gets_a_bar_it_can_hold():
 def test_quotes_in_the_request_cannot_break_the_command():
     rcon = FakeRcon()
     status_for(rcon, 'say "hi" {\\} now').start()
-    assert names(rcon.sent)[0].startswith('Claude: say "hi" {\\} now #')
+    assert names(rcon.sent)[0] == 'Claude: say "hi" {\\} now'
 
 
 def test_attach_resumes_a_saved_request_and_ignores_a_stale_one(tmp_path):
@@ -197,7 +197,7 @@ def test_a_heard_prompt_can_be_renamed_and_dismissed_without_a_word():
     status.start()
     status.agent("claude", "thinking")
     status.rename("Floating statue")
-    assert names(rcon.sent)[-1] == f"Claude: Floating statue #{status.id}"
+    assert names(rcon.sent)[-1] == "Claude: Floating statue"
     status.dismiss()
     assert f"bossbar remove {BAR}" in rcon.sent and "bossbar remove craft:agent_claude" in rcon.sent
     assert "fill 10 65 10 10 65 10 air replace beacon" in rcon.sent
@@ -212,22 +212,20 @@ def test_the_claude_bar_keeps_moving():
     assert tick_text("designing the arch", 4) == "designing the arch.."
 
 
-def test_claude_s_step_rides_on_the_request_bar():
+def test_the_request_bar_names_the_request_and_not_claude_s_steps():
     from bridge.status import BAR, PREFIX, main_title, overall
     rcon = FakeRcon()
     status = status_for(rcon, "make the McLaren much bigger")
     status.start()
     status.agent("claude", "rage rebuilding the car body", minutes=30)
     assert not any("agent_claude" in c for c in rcon.sent)  # no bar of its own
-    assert names(rcon.sent)[-1] == f"{PREFIX}make the McLaren much bigger | rage rebuilding the #{status.id}"
+    assert names(rcon.sent)[-1] == "Claude: make the McLaren..."  # and no step on the request's
     status.agent("rage", "laying the floor")
     assert any(c.startswith("bossbar add craft:agent_rage ") for c in rcon.sent)
-    long = main_title("word " * 40, "ab12", "laying the floor")
-    assert long.endswith("... | laying the floor #ab12")  # the step and id always show; the request is cut
+    assert main_title("word " * 40) == PREFIX + "word word word word..."  # 24 at most
     assert overall({"claude": [0, 600], "rage": [0, 100]}, 300) == 50  # Claude's estimate leads
     assert overall({"rage": [0, 100], "scar": [0, 400]}, 50) == 50
     assert overall({}, 50) is None
-
 
 def test_a_bar_with_an_estimate_counts_down():
     from bridge.status import eta_text
@@ -264,7 +262,7 @@ def test_the_main_bar_names_the_request_with_no_numbers():
         def command(self, cmd):
             return ""
     s = Status(Quiet(), "Lily pond", (0, 64, 0))
-    assert s.title() == f"{PREFIX}Lily pond #{s.id}"
+    assert s.title() == "Claude: Lily pond"
 
 
 def test_phoebeing_is_one_of_the_words():
@@ -373,7 +371,7 @@ def test_blocks_go_in_while_the_shared_request_is_unlocked(tmp_path, monkeypatch
         def save(self):
             Request.saved += 1
 
-        def cover(self, site, key=None, ground=None):
+        def cover(self, site, key=None, ground=None, request=None):
             Request.covered = key
 
     monkeypatch.setattr(bridge.Status, "attach", classmethod(lambda cls, rcon: Request()))

@@ -13,7 +13,7 @@ from .common import DIRTY, OK_REPLIES, PLAYER_NAME, mark_changed
 from .geometry import Box, by_layer, fill_commands, world_command
 from .rcon import Rcon, RconError
 from .region import World
-from .status import Status, locked, marker_over, site_of, standing_markers
+from .status import Status, agent_id, locked, marker_over, site_of, standing_markers
 from .where import online_players, placement, player_pose
 
 SOFT_BLOCKS = ("air", "cave_air", "water", "short_grass", "tall_grass", "fern", "seagrass", "sugar_cane",
@@ -182,8 +182,9 @@ def run_with_status(rcon: Rcon, title: str, cmds: list[str], pace: float, pos,
             if now:
                 now.failed = now.failed or bool(problems)
                 now.blocks += sum(n for b, n in stats.block_cells(cmds).items() if b not in ("air", "cave_air"))
-                if site:  # the beacon over what now stands there
-                    now.cover(site, key, live.ground())
+                if site:  # the beacon over what now stands there: its own request's beacon
+                    now.cover(site, key, live.ground(),
+                              request=now.owners.get(agent_id(by)) if by else None)
                 now.save()  # keeps a failure and the beacon's cells for `status done`
         return sent, problems
     entry = remember(say)

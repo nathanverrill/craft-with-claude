@@ -112,12 +112,12 @@ def test_the_screen_holds_the_request_and_short_steps(tmp_path, monkeypatch):
     status = opened(rcon, "pid1", asked)
     assert status.request == asked  # all of it is kept
     title = status.title()
-    assert title.startswith(st.PREFIX + "build a tall stone lighthouse") and title.endswith(f"... #{status.id}")
-    assert len(title) <= st.BAR_CHARS
+    assert title.startswith(st.PREFIX + "build a tall stone") and title.endswith("...")
+    assert len(title) <= len(st.PREFIX) + st.BAR_CHARS
     status.agent("scar", "shaping the hill under the lighthouse and the cliff edge")
     named = [c for c in rcon.sent if c.startswith("bossbar set craft:pid1_agent_scar name")
              or c.startswith("bossbar add craft:pid1_agent_scar ")]
-    assert named and json.loads(named[-1].split(" ", 3)[3])["text"] == "scar: shaping the hill"
+    assert named and json.loads(named[-1].split(" ", 3)[3])["text"] == "» scar: shaping the hill"
     assert status.steps[-1] == "scar: shaping the hill under the lighthouse and the cliff edge"  # phone card
     assert not any(c.startswith("scoreboard ") for c in rcon.sent)  # no sidebar
 
@@ -242,9 +242,8 @@ def test_one_ticker_keeps_every_runs_bars_moving(tmp_path, monkeypatch):
     b.save()
     rcon.sent.clear()
     st.run_ticker(rcon, tmp_path / "runs", limit=0.05)
-    assert any(c.startswith("bossbar set craft:pid1_build name") and "laying the base" in c for c in rcon.sent)
-    assert any(c.startswith("bossbar set craft:phone2_build name") and "a sailboat | sketching" in c
-               for c in rcon.sent)
+    assert not any(c.startswith(("bossbar set craft:pid1_build name", "bossbar set craft:phone2_build name"))
+                   for c in rcon.sent)  # the request's bar keeps the request; Claude's steps are not shown
     assert not any("agent_claude" in c for c in rcon.sent)
     assert not any(c.startswith("scoreboard ") for c in rcon.sent)  # no sidebar
 
@@ -345,3 +344,53 @@ def test_a_child_started_under_the_lock_does_not_keep_it(tmp_path):
     time.sleep(0.3)  # time for the child to start
     with open(lock, "w") as fh:  # while the child still runs, the lock is free
         fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
+def test_each_request_keeps_its_own_beacon(tmp_path, monkeypatch):
+    runs_in(tmp_path, monkeypatch)
+    monkeypatch.setattr(st, "LINGER", tmp_path / "markers.json")
+    monkeypatch.setattr(st, "in_background", lambda: False)  # leave the green beacon up
+    rcon = FakeRcon()
+    status = opened(rcon, "pid1", "a donut beach", site=False)
+    status.agent("pearl", "raising the beach")
+    status.move((100, 64, 100))
+    status.take_over("an even bigger car")  # the bar moves on; the beach keeps its beacon
+    status.move((300, 96, 300))
+    assert status.beacons["a donut beach"]["origin"] == [100, 64, 100]
+    assert (300, 97, 300) in status.placed and status.placed[300, 97, 300] == "beacon"
+    rcon.sent.clear()
+    status.cover(((90, 64, 90), (110, 80, 110)), "beach pass", request="a donut beach")
+    assert status.beacons["a donut beach"]["origin"] == [100, 81, 100]  # over the beach as it grows
+    assert (300, 97, 300) in status.placed  # the car's beacon stayed put
+    status.save()
+    back = st.Status.load(rcon, json.loads((tmp_path / "runs" / "pid1.json").read_text()), "pid1")
+    assert back.beacons == status.beacons
+    assert (100, 82, 100) in st.standing_markers(tmp_path / "runs", tmp_path / "markers.json")
+    rcon.sent.clear()
+    status.agent_done("pearl")  # the beach's last builder: its beacon goes green and comes down
+    assert "setblock 100 83 100 green_stained_glass" in rcon.sent
+    assert "a donut beach" not in status.beacons
+    assert (300, 97, 300) in status.placed
+
+
+def test_each_request_has_a_bar_with_its_builders_beneath(tmp_path, monkeypatch):
+    runs_in(tmp_path, monkeypatch)
+    monkeypatch.setattr(st, "LINGER", tmp_path / "markers.json")
+    monkeypatch.setattr(st, "in_background", lambda: False)
+    rcon = FakeRcon()
+    status = opened(rcon, "pid1", "a donut beach with a giant statue lying on the sand", site=False)
+    status.agent("pearl", "raising the beach")
+    status.take_over("an even bigger McLaren on a bigger mesa")
+    status.agent("rage", "laying the floor")
+    status.agent("scar", "raising the base")
+    beach = status.bars["a donut beach with a giant statue lying on the sand"]
+    assert status.order() == ["craft:pid1_build", "craft:pid1_agent_rage", "craft:pid1_agent_scar",
+                              beach, "craft:pid1_agent_pearl"]
+    added = [c for c in rcon.sent if c.startswith(f"bossbar add {beach} ")]
+    assert json.loads(added[0].split(" ", 3)[3])["text"] == "Claude: a donut beach with a..."  # 24 at most
+    shown = [c.split()[2] for c in rcon.sent if c.endswith(" players @a")][-5:]
+    assert shown == status.order()  # given back top to bottom, so they stack in that order
+    rcon.sent.clear()
+    status.agent_done("pearl")  # the beach is done: its bar goes green, then away with its beacon
+    assert f"bossbar set {beach} color green" in rcon.sent and beach not in status.bars
+    assert status.order() == ["craft:pid1_build", "craft:pid1_agent_rage", "craft:pid1_agent_scar"]
