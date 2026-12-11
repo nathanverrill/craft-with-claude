@@ -179,6 +179,25 @@ def _lingering(path: Path = LINGER) -> dict:
     return {k: v for k, v in saved.items() if v["until"] > time.time()}
 
 
+DONE_BAR = re.compile(r"\[" + re.escape(PREFIX) + r".*? #([0-9a-f]{4}) - (?:done|failed)\]")
+
+
+def done_bar(request_id: str) -> str:
+    """The id of a request's outcome bar. It carries the request's id, which the bar
+    shows (#2b6e), so a bar whose remover never ran can still be found and taken down."""
+    return f"craft:done_{request_id}"
+
+
+def clear_stale_done(rcon, linger: Path = LINGER) -> list[str]:
+    """Take down every outcome bar no longer meant to be showing (its command was
+    killed, or the machine slept, before it could). Returns the ids removed."""
+    showing = {str(v.get("bar")) for v in _lingering(linger).values()}
+    stale = [i for i in DONE_BAR.findall(rcon.command("bossbar list")) if i not in showing]
+    for request_id in stale:
+        rcon.command(f"bossbar remove {done_bar(request_id)}")
+    return stale
+
+
 def standing_markers(runs: Path | None = None, linger: Path = LINGER) -> set:
     """Cells that hold a beacon of ours right now, any run's. They were air before it
     (the beacon only takes air), which is what an undo snapshot must record."""
@@ -664,7 +683,7 @@ class Status:
         text = f"{PREFIX}{self.request} - {outcome}"  # chat; the bar adds the id
         # The outcome gets a bar of its own, so a request that starts while it
         # is still showing can have the main bar to itself.
-        self.done_bar = f"craft:{bar_tag(self.key)}done_{os.getpid()}"
+        self.done_bar = done_bar(self.id)
         self.rcon.command(f"bossbar remove {self.bar}")
         self.hide_line()
         self._add_bar(self.done_bar, f"{PREFIX}{self.request} #{self.id} - {outcome}",
@@ -682,25 +701,24 @@ class Status:
                           f"~ ~ ~ 1 {pitch}")
         self.signal(failed, note)
         mine = str(os.getpid())
-        if self.detach:
-            # The result stays up for a few seconds, but the command that built
-            # it should not: a child process waits and takes it down.
-            saved = _lingering()
-            saved[mine] = {"cells": [list(c) for c in self.placed],
-                           "until": time.time() + shown_for(failed) + 2}
-            LINGER.parent.mkdir(exist_ok=True)
-            LINGER.write_text(json.dumps(saved))
-            if not in_background():
-                return
+        # While the result shows it is recorded, with its bar, so a sweep leaves it be.
+        # When detached, the command that built it returns at once: a child process
+        # waits and takes it down.
+        saved = _lingering()
+        saved[mine] = {"cells": [list(c) for c in self.placed], "bar": self.id,
+                       "until": time.time() + shown_for(failed) + 2}
+        LINGER.parent.mkdir(exist_ok=True)
+        LINGER.write_text(json.dumps(saved))
+        if self.detach and not in_background():
+            return
         try:
             time.sleep(shown_for(failed))
             self._clear()
             if failed:
                 clear_alerts(self.rcon)
-            if self.detach:
-                saved = _lingering()
-                saved.pop(mine, None)
-                LINGER.write_text(json.dumps(saved))
+            saved = _lingering()
+            saved.pop(mine, None)
+            LINGER.write_text(json.dumps(saved))
         finally:
             if self.detach:
                 os._exit(0)

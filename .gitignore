@@ -35,3 +35,6 @@ app/actions.json
 # Any copy of the library settings holds the embeddings key
 app/library/*env*
 !app/library/library.env.example
+
+# The Fabric trial server (its jar, libraries, logs and world) stays local
+app/fabric-test/

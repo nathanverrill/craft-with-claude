@@ -317,6 +317,8 @@ def cmd_status(rcon: Rcon, args) -> None:
         return
     if args.step == "end":  # the turn is over: close whatever is still open
         from . import cadence
+        from .status import clear_stale_done
+        clear_stale_done(rcon)  # outcome bars an earlier request left behind
         with locked():
             status = Status.attach(rcon)
             if status and status.helpers:
