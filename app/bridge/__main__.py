@@ -108,7 +108,12 @@ NO_RCON = {"web": cmd_web, "list": cmd_list, "world": cmd_world, "saved": cmd_sa
 
 
 # Commands that talk to the server over one RCON connection.
-WITH_RCON = {"cmd": cmd_cmd, "pose": cmd_pose, "go": cmd_go, "column": cmd_column, "survey": cmd_survey,
+def cmd_names(rcon, args) -> None:
+    from . import names
+    names.run(rcon)
+
+
+WITH_RCON = {"cmd": cmd_cmd, "names": cmd_names, "pose": cmd_pose, "go": cmd_go, "column": cmd_column, "survey": cmd_survey,
              "status": cmd_status, "spec": cmd_spec, "again": cmd_again, "undo": cmd_undo,
              "credits": cmd_credits,
              "export": cmd_export, "place": cmd_place, "mural": cmd_mural,
@@ -140,6 +145,8 @@ def main() -> None:
     sub = parser.add_subparsers(dest="action", required=True)
     p = sub.add_parser("cmd", help="run any server command")
     p.add_argument("command")
+    sub.add_parser("names", help="name the build under each player's crosshair, over the hotbar "
+                                 "(runs until stopped: start it in the background)")
     p = sub.add_parser("pose", help="show a player's position and facing")
     p.add_argument("player", nargs="?")
     sub.add_parser("builds", help="list available builds and their parameters")

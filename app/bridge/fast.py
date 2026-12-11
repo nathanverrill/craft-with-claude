@@ -24,6 +24,7 @@ Phrases (after lower-casing and dropping punctuation and "please"):
     jump higher | night vision
     make me giant|tiny|normal
     take me to (the) <build>
+    go there | take me there | send me there    the build last named over the hotbar (`bridge names`)
     go to <number>                          a numbered test build (rate-<number>)
     put another one (over) there
     undo (that)
@@ -267,6 +268,15 @@ def detached(ctx: Ctx, args: list[str], what: str):
     ctx.done.append(what)
 
 
+def go_there(ctx: Ctx):
+    """To the build last named over the player's hotbar. With none named lately, nothing is
+    done here and the model takes the request (it goes to the block looked at)."""
+    from . import names
+    seen = names.last_named(ctx.player)
+    if seen:
+        detached(ctx, ["go", f"#{seen['id']}", "--player", ctx.player], f"taking the player to {seen['label']}")
+
+
 def another(ctx: Ctx):
     saved = sorted(Path("builds").glob("*.nbt"), key=lambda p: p.stat().st_mtime)
     if not saved:
@@ -368,6 +378,7 @@ RULES = [
     (r"(?:make me |make my player |let me )?(?:go|run|move) (?:a lot |much |way )?faster", lambda c, m: me(c, "speed", 5)),
     (r"(?:make me |let me )?jump higher", lambda c, m: me(c, "jump_boost", 3)),
     (r"(?:give me )?night vision", lambda c, m: me(c, "night_vision", 0)),
+    (r"(?:go|take me|send me|teleport me|tp me) (?:over )?there|go to (?:it|that)", lambda c, m: go_there(c)),
     (r"(?:go|take me) to (?:number |build )?(\d+)", lambda c, m: detached(c, ["go", f"rate-{m[1]}"], f"taking the player to build {m[1]}")),
     (r"take me to (?:the )?([a-z0-9 ]+)", lambda c, m: detached(c, ["go", m[1]], f"taking the player to {m[1]}")),
     (r"put another one (?:over )?there", lambda c, m: another(c)),
