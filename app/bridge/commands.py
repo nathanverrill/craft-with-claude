@@ -159,19 +159,51 @@ def cmd_column(rcon: Rcon, args) -> None:
         print(f"{x} {z}: " + "; ".join(column_runs(world.block, x, z, args.top, args.bottom)))
 
 
+GO_BACK = 4  # blocks outside a build's box where `go` stands the player
+
+
+def front_of(entry) -> tuple[int, int, int] | None:
+    """Where to stand to see a build: GO_BACK blocks outside its box on its front
+    (the side its builder faced it from), level with its origin, in line with it.
+    None if it has no known front."""
+    if not entry.get("origin") or not entry.get("facing"):
+        return None
+    fx, fz = dict(FACINGS)[entry["facing"]]
+    x, y, z = entry["origin"]
+    (x1, _, z1), (x2, _, z2) = entry["lo"], entry["hi"]
+    if fx:  # facing east (+x) stands west of the box, and the other way round
+        x = x1 - GO_BACK if fx > 0 else x2 + GO_BACK
+    if fz:
+        z = z1 - GO_BACK if fz > 0 else z2 + GO_BACK
+    return x, y, z
+
+
+def standing_room(rcon: Rcon, x: int, y: int, z: int, up: int = 64) -> int:
+    """The lowest height from y up where a player fits (two cells clear), so a
+    spot in a hill or under water's surface is not where they land."""
+    for h in range(y, y + up):
+        if all(rcon.command(f"execute if block {x} {h + d} {z} #minecraft:replaceable")
+               .startswith("Test passed") and
+               not rcon.command(f"execute if block {x} {h + d} {z} minecraft:water").startswith("Test passed")
+               for d in (0, 1)):
+            return h
+    return y
+
+
 def cmd_go(rcon: Rcon, args) -> None:
-    """Teleport the player to a build from the ledger: a few blocks in front of
-    it, facing it (or on top of it, if it has no known front)."""
+    """Teleport the player to a build from the ledger: a few blocks outside its
+    box on its front, facing it, with room to stand (or on top of it, if it has
+    no known front)."""
     entry = ledger.find(args.name)
     if not entry:
         raise SystemExit("No such build. Try: bridge list")
     player = resolve_player(rcon, args.player)
     if not PLAYER_NAME.fullmatch(player):
         raise RconError(f"'{player}' is not a valid player name")
-    if entry.get("origin"):
-        fx, fz = dict(FACINGS)[entry["facing"]]
-        x, y, z = entry["origin"]
-        spot = f"{x - 4 * fx + 0.5} {y} {z - 4 * fz + 0.5} {YAWS[entry['facing']]} 0"
+    front = front_of(entry)
+    if front:
+        x, y, z = front
+        spot = f"{x + 0.5} {standing_room(rcon, x, y, z)} {z + 0.5} {YAWS[entry['facing']]} 0"
     else:
         (x1, _, z1), (x2, y2, z2) = entry["lo"], entry["hi"]
         spot = f"{(x1 + x2) // 2 + 0.5} {y2 + 1} {(z1 + z2) // 2 + 0.5}"
