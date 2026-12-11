@@ -200,14 +200,51 @@ def cmd_go(rcon: Rcon, args) -> None:
     player = resolve_player(rcon, args.player)
     if not PLAYER_NAME.fullmatch(player):
         raise RconError(f"'{player}' is not a valid player name")
+    print(rcon.command(f"tp {player} {go_spot(rcon, entry)}"))
+
+
+def go_spot(rcon: Rcon, entry) -> str:
+    """The tp destination for a build: outside its front with room to stand, facing it
+    (or on top of it, if it has no known front)."""
     front = front_of(entry)
     if front:
         x, y, z = front
-        spot = f"{x + 0.5} {standing_room(rcon, x, y, z)} {z + 0.5} {YAWS[entry['facing']]} 0"
-    else:
-        (x1, _, z1), (x2, y2, z2) = entry["lo"], entry["hi"]
-        spot = f"{(x1 + x2) // 2 + 0.5} {y2 + 1} {(z1 + z2) // 2 + 0.5}"
-    print(rcon.command(f"tp {player} {spot}"))
+        return f"{x + 0.5} {standing_room(rcon, x, y, z)} {z + 0.5} {YAWS[entry['facing']]} 0"
+    (x1, _, z1), (x2, y2, z2) = entry["lo"], entry["hi"]
+    return f"{(x1 + x2) // 2 + 0.5} {y2 + 1} {(z1 + z2) // 2 + 0.5}"
+
+
+def cmd_atlas(rcon: Rcon, args) -> None:
+    """The sky atlas: the world as a relief map in a hall up high, with a portal to every build."""
+    from . import atlas
+    skip = {int(v.lstrip("#")) for v in (args.skip or "").split(",") if v.strip().lstrip("#").isdigit()}
+    print(atlas.run(rcon, skip))
+
+
+def cmd_compass(rcon: Rcon, args) -> None:
+    """Give a player the atlas compass (right-click: to the sky atlas), or with build names,
+    a compass for each of those builds (right-click: to the build)."""
+    from . import compass
+    player = resolve_player(rcon, args.player)
+    if not PLAYER_NAME.fullmatch(player):
+        raise RconError(f"'{player}' is not a valid player name")
+    if not args.names:  # the one compass: to the atlas
+        from . import atlas
+        pad = atlas.landing()
+        if not pad:
+            raise SystemExit("There is no atlas yet. Make it with: bridge atlas")
+        compass.setup(rcon)
+        print(rcon.command(f"give {player} {compass.atlas_item(pad)} 1"))
+        return
+    skip = {int(v.lstrip("#")) for v in (args.skip or "").split(",") if v.strip().lstrip("#").isdigit()}
+    every = compass.structures(ledger.entries(), skip)
+    if args.names:
+        wanted = [ledger.find(n) for n in args.names]
+        ids = {e["id"] for e in wanted if e}
+        every = [s for s in every if s["id"] in ids or s.get("go") in ids] or [e for e in wanted if e]
+    compass.setup(rcon)
+    n = compass.give(rcon, player, every)
+    print(f"Gave {player} {n} compass{'es' if n != 1 else ''}: " + ", ".join(compass.label(s) for s in every))
 
 
 def cmd_credits(rcon: Rcon, args) -> None:

@@ -1,6 +1,9 @@
 """Name the build under each player's crosshair, over their hotbar.
 
-`bridge names` runs until stopped (run it in the background). A few times a second it
+`bridge names` runs until stopped (run it in the background). A name shows only once a
+player has held their crosshair on the same build for BRIDGE_NAMES_DWELL seconds (15),
+so it appears only when they want it, and goes the moment they look away. It also takes a player
+to a build when they right-click its compass (bridge/compass.py). A few times a second it
 reads each online player's position and facing, follows their line of sight through
 the boxes in the build list (arithmetic only: no block is tested), and shows the
 name of the first build it enters, like "Walk-through heart (#75)". Where boxes
@@ -26,6 +29,7 @@ from .settings import number
 from .where import EYE, look_reach, online_players, player_view
 
 EVERY = 0.5  # BRIDGE_NAMES_EVERY: seconds between looks
+DWELL = 15.0  # BRIDGE_NAMES_DWELL: seconds a player keeps looking at a build before its name shows
 NEAR = 3.0  # blocks: boxes entered this close behind the first one count as the same spot
 MIN_CELLS = 64  # boxes smaller than this (a fix, a marker) are never named
 LABEL = 40  # characters of a name
@@ -122,14 +126,61 @@ def last_named(player: str, now: float | None = None, path: Path | None = None) 
     return None
 
 
+def go_by_compass(rcon, player: str, items) -> None:
+    """A player right-clicked a build's compass: take them there."""
+    from . import compass
+    from .commands import go_spot
+    build = compass.used(rcon, player)
+    if build == compass.ATLAS:  # the atlas compass: to the hall's landing pad, facing the map
+        from . import atlas
+        pad = atlas.landing()
+        if pad:
+            rcon.command(f"tp {player} {pad[0] + 0.5} {pad[1]} {pad[2] + 0.5} 180 20")
+            show(rcon, player, "Atlas: step into a pad's portal to go to that build")
+        return
+    entry = next((e for e in items if e["id"] == build), None) if build else None
+    if entry:
+        rcon.command(f"tp {player} {go_spot(rcon, entry)}")
+        show(rcon, player, label(entry))
+
+
+class Dwell:
+    """Per player: what they look at, since when, and whether its name is showing."""
+
+    def __init__(self, wait: float):
+        self.wait = wait
+        self.on: dict[str, tuple[int, float]] = {}  # player -> (build, since)
+        self.showing: set[str] = set()
+
+    def look(self, player: str, build: int | None, now: float) -> str:
+        """"show" (keep the name up), "hide" (take it down now) or "" (nothing to do)."""
+        was = self.on.get(player)
+        if build is None or not was or was[0] != build:
+            self.on[player] = (build, now) if build is not None else None
+            if player in self.showing:
+                self.showing.discard(player)
+                return "hide"
+            return ""
+        if now - was[1] >= self.wait:
+            self.showing.add(player)
+            return "show"
+        return ""
+
+
 def run(rcon, limit: float | None = None) -> None:
     """Name what each player looks at, until stopped (or `limit` seconds)."""
     every = number("BRIDGE_NAMES_EVERY", EVERY, 0.1)
+    from . import compass
+    compass.setup(rcon)
+    travel = True
     end = time.time() + limit if limit is not None else math.inf
     items, read = [], 0.0
+    dwell = Dwell(number("BRIDGE_NAMES_DWELL", DWELL, 0.0))
     while time.time() < end:
         if time.time() - read > 10:  # the build list changes as builds go in
             items, read = ledger.entries(), time.time()
+        for player in online_players(rcon) if travel else []:
+            go_by_compass(rcon, player, items)
         if not finishing():
             for player in online_players(rcon):
                 try:
@@ -139,6 +190,10 @@ def run(rcon, limit: float | None = None) -> None:
                 eye = (pos[0], pos[1] + EYE, pos[2])
                 entry = looked_at(eye, direction(yaw, pitch), items, look_reach())
                 if entry:
+                    remember(player, entry)  # what "go there" means, named or not
+                act = dwell.look(player, entry["id"] if entry else None, time.time())
+                if act == "show":
                     show(rcon, player, label(entry))
-                    remember(player, entry)
+                elif act == "hide":
+                    rcon.command(f"title {player} actionbar " + json.dumps({"text": ""}))
         time.sleep(every)

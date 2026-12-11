@@ -61,6 +61,8 @@ from .commands import (
     cmd_cmd,
     cmd_column,
     cmd_export,
+    cmd_atlas,
+    cmd_compass,
     cmd_go,
     cmd_list,
     cmd_log,
@@ -113,7 +115,7 @@ def cmd_names(rcon, args) -> None:
     names.run(rcon)
 
 
-WITH_RCON = {"cmd": cmd_cmd, "names": cmd_names, "pose": cmd_pose, "go": cmd_go, "column": cmd_column, "survey": cmd_survey,
+WITH_RCON = {"cmd": cmd_cmd, "names": cmd_names, "compass": cmd_compass, "atlas": cmd_atlas, "pose": cmd_pose, "go": cmd_go, "column": cmd_column, "survey": cmd_survey,
              "status": cmd_status, "spec": cmd_spec, "again": cmd_again, "undo": cmd_undo,
              "credits": cmd_credits,
              "export": cmd_export, "place": cmd_place, "mural": cmd_mural,
@@ -145,6 +147,13 @@ def main() -> None:
     sub = parser.add_subparsers(dest="action", required=True)
     p = sub.add_parser("cmd", help="run any server command")
     p.add_argument("command")
+    p = sub.add_parser("atlas", help="a hall high in the sky: the world as a relief map, a portal to every build "
+                                     "and one back from each")
+    p.add_argument("--skip", help="build numbers to leave out, comma-separated (cleared builds)")
+    p = sub.add_parser("compass", help="give a player the atlas compass: it points at the sky atlas, right-click goes there")
+    p.add_argument("names", nargs="*", help="instead, a compass for each of these builds (by name or #number)")
+    p.add_argument("--skip", help="build numbers to leave out, comma-separated (cleared builds)")
+    p.add_argument("--player")
     sub.add_parser("names", help="name the build under each player's crosshair, over the hotbar "
                                  "(runs until stopped: start it in the background)")
     p = sub.add_parser("pose", help="show a player's position and facing")

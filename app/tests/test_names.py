@@ -55,3 +55,17 @@ def test_go_there_goes_to_the_build_last_named(tmp_path, monkeypatch):
     action, m = fast.match("go there")
     action(Ctx(), m)
     assert ran == []
+
+
+def test_a_name_shows_only_after_a_long_look_and_goes_when_the_look_moves():
+    from bridge.names import Dwell
+    d = Dwell(15)
+    assert d.look("steve", 75, 0) == ""
+    assert d.look("steve", 75, 14) == ""  # not yet
+    assert d.look("steve", 75, 15) == "show"
+    assert d.look("steve", 75, 15.5) == "show"  # kept up while still looking
+    assert d.look("steve", 19, 16) == "hide"  # looked away: gone at once
+    assert d.look("steve", 19, 30) == ""  # the new build's clock started at 16
+    assert d.look("steve", 19, 31) == "show"
+    assert d.look("steve", None, 32) == "hide"
+    assert d.look("steve", None, 33) == ""
