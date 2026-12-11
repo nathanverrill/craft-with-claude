@@ -1,6 +1,8 @@
 """Show what a request is doing in the world: a beacon and boss bars.
 
-A boss bar names the request, and each agent at work gets a bar of its own. A
+A boss bar names the request in the player's own words, as much of it as fits,
+then what Claude is doing; it fills as Claude's estimate runs down. Each other agent
+at work gets a bar of its own saying what it does in three words at most. A
 beacon on an iron base floats a few blocks over the middle of the build, in
 empty cells only, and follows it as it grows; its glass is yellow while
 working, green when done, red on failure. When the request ends, one line in
@@ -16,6 +18,10 @@ has a status of its own: its own bars, beacon and file, so one run's turn
 ending closes only its own. A run is the nearest `claude` process above the
 command, or CRAFT_RUN_ID when set. A sidebar lists every open request with its
 progress, and the person who asked sees each step on their action bar.
+
+On screen there is little: the request's bar, one short bar per agent, and at the
+end a line over the hotbar for the asker. Nothing large in the middle of the
+screen and no sidebar (the bars already say it all).
 """
 
 import contextlib
@@ -41,11 +47,12 @@ LIFT = 0  # BRIDGE_BEACON_LIFT: blocks of air under the beacon's base; 0 sits it
 MAX_Y = 319
 LOCK = Path("out/status.lock")
 SOUNDS = {False: ("block.note_block.chime", 1.5), True: ("block.note_block.bass", 0.6)}
-SIDEBAR = "cwc"  # the scoreboard objective listing open requests
-SIDEBAR_TITLE = "Claude is building"
-LINE = 28  # characters of a request shown on its sidebar line
+SIDEBAR = "cwc"  # the scoreboard objective that once listed open requests (taken down if seen)
 PLAYER = re.compile(r"\.?[A-Za-z0-9_]{1,32}")  # a name safe to put in a command
 MAX_STEPS = 12  # steps a request keeps (for the phone page)
+BAR_CHARS = 90  # BRIDGE_BAR_CHARS: characters on the request's bar, about what a screen shows
+STEP_WORDS = 3  # words in an agent's step on its bar
+REQUEST_KEPT = 300  # characters of a request kept (logs, credits); the bar shows what fits
 PARTICLE_GAP = 1.0  # seconds between particle commands while blocks go in
 
 
@@ -146,6 +153,9 @@ def particle_over(site, name: str, count: int, speed: float = 0.0, spread: int =
             f"{dx} {dy} {dz} {speed} {count} normal")
 
 
+HELD: list = []  # lock files this process holds open; a forked child lets go of them
+
+
 @contextlib.contextmanager
 def locked(path: Path = LOCK):
     """One bridge command at a time reads, changes and saves the shared
@@ -153,7 +163,11 @@ def locked(path: Path = LOCK):
     path.parent.mkdir(exist_ok=True)
     with open(path, "w") as fh:
         fcntl.flock(fh, fcntl.LOCK_EX)
-        yield
+        HELD.append(fh)
+        try:
+            yield
+        finally:
+            HELD.remove(fh)
 
 
 def in_background() -> bool:
@@ -161,6 +175,11 @@ def in_background() -> bool:
     the terminal, which must end with os._exit."""
     if os.fork():
         return False
+    # A child shares its parent's open lock: left open, a long-lived child (the
+    # ticker) would hold every other bridge command off until it ended.
+    for fh in HELD:
+        fh.close()
+    HELD.clear()
     os.setsid()
     null = os.open(os.devnull, os.O_RDWR)
     for fd in (0, 1, 2):
@@ -220,24 +239,43 @@ VERBS = ["Gallivanting", "Pondering", "Noodling", "Percolating", "Conjuring", "T
 
 
 def tick_text(doing: str, n: int) -> str:
-    """The claude bar at tick `n`: it keeps moving so nobody thinks it hung.
-    While only thinking, a new verb every few ticks; otherwise what Claude is
-    doing. Either way the dots grow and start over."""
-    words = VERBS[n // 3 % len(VERBS)] if doing == THINKING else f"claude: {doing}"
+    """Claude's step on the request's bar at tick `n`: it keeps moving so nobody
+    thinks it hung. While only thinking, a new verb every few ticks; otherwise what
+    Claude is doing. Either way the dots grow and start over."""
+    words = VERBS[n // 3 % len(VERBS)] if doing == THINKING else doing
     return words + "." * (n % 3 + 1)
+
+
+def main_title(request: str, rid: str, step: str = "") -> str:
+    """The request's bar: the player's words first, as many as fit, then Claude's step
+    and the request's id. Claude has no bar of its own; its step rides here."""
+    tail = f" #{rid}"
+    step = f" | {step}" if step else ""
+    room = number("BRIDGE_BAR_CHARS", BAR_CHARS, 30) - len(PREFIX) - len(tail) - len(step)
+    return f"{PREFIX}{fit(request, max(20, room))}{step}{tail}"
+
+
+def overall(etas: dict, now: float) -> int | None:
+    """How full the request's bar is: Claude's estimate when it gave one, else the
+    furthest-along builder's, else None (left as it is)."""
+    if "claude" in etas:
+        return eta_text("", etas["claude"], now)[1]
+    if etas:
+        return max(eta_text("", eta, now)[1] for eta in etas.values())
+    return None
 
 
 def eta_text(doing: str, eta, now: float) -> tuple[str, int]:
     """What an agent's bar says and how full it is, given its estimate
-    [started, expected end]: "about 4 min left", then "taking longer"."""
+    [started, expected end]: "(4 min)", "(1 min)", then "(late)"."""
     began, due = eta
     left = due - now
     if left > 90:
-        words = f"about {round(left / 60)} min left"
+        words = f"{round(left / 60)} min"
     elif left > 0:
-        words = "under a minute left" if left < 45 else "about a minute left"
+        words = "1 min"
     else:
-        words = "taking longer than expected"
+        words = "late"
     done = (now - began) / max(1.0, due - began)
     return f"{doing} ({words})", max(2, min(100, int(done * 100)))
 
@@ -286,13 +324,23 @@ def idle_shimmer(placed) -> str:
 def _tick(rcon, key: str, saved: dict, n: int) -> None:
     """One tick of one run's bars."""
     agents, etas, tag = saved["agents"], saved.get("etas", {}), bar_tag(key)
+    now = time.time()
+    if "claude" in agents:  # Claude's step is on the request's bar, which fills with the estimate
+        doing = agents["claude"]
+        step = tick_text(eta_text(doing, etas["claude"], now)[0] if "claude" in etas and doing != THINKING
+                         else doing, n)
+        rcon.command(f"bossbar set craft:{tag}build name "
+                     + _name(main_title(saved.get("request", ""), saved.get("id", ""), step)))
+    value = overall(etas, now)
+    if value is not None:
+        rcon.command(f"bossbar set craft:{tag}build value {value}")
     for name, doing in agents.items():
+        if name == "claude":
+            continue
         bar = f"craft:{tag}agent_{name}"
         if name in etas:
-            text, value = eta_text(doing, etas[name], time.time())
+            text, value = eta_text(doing, etas[name], now)
             text = f"{name}: {text}" + "." * (n % 3 + 1)
-        elif name == "claude":
-            text, value = tick_text(doing, n), (n % 8 + 1) * 100 // 8
         else:
             text, value = f"{name}: {doing}" + "." * (n % 3 + 1), 100
         rcon.command(f"bossbar set {bar} name {_name(text)}")
@@ -303,9 +351,6 @@ def _tick(rcon, key: str, saved: dict, n: int) -> None:
         rcon.command(idle_shimmer(saved["placed"]))
     if n % 4 == 0:  # a bar only shows to those online when it was last given players
         rcon.command(f"bossbar set craft:{tag}build players @a")
-        if saved.get("line"):  # and the sidebar is put back if another run took it down
-            show_sidebar(rcon, saved["line"], score_of(etas, saved.get("steps", [])),
-                         saved.get("request", ""))
 
 
 def agent_id(name: str) -> str:
@@ -356,6 +401,20 @@ def clean(text: str, limit: int = 70) -> str:
     return " ".join(text.split())[:limit]
 
 
+def brief(step: str, words: int = STEP_WORDS) -> str:
+    """A step as an agent's bar shows it: its first few words."""
+    return " ".join(step.split()[:words])
+
+
+def fit(text: str, room: int) -> str:
+    """As much of `text` as `room` characters hold, cut at a word with "..." if cut."""
+    text = " ".join(text.split())
+    if len(text) <= room:
+        return text
+    cut = text[:max(1, room - 3)]
+    return (cut.rsplit(" ", 1)[0] if " " in cut else cut) + "..."
+
+
 def site_of(cmds: list[str]):
     """Lowest and highest corner (x, y, z) of every fill/setblock in `cmds`."""
     points = []
@@ -390,36 +449,13 @@ def union(a, b):
 
 
 def _name(text: str) -> str:
-    return json.dumps({"text": clean(text)})
-
-
-def score_of(etas: dict, steps: list) -> int:
-    """A request's sidebar score: how far along its estimate is, in percent,
-    or with no estimate the number of steps so far."""
-    if etas:
-        return max(eta_text("", eta, time.time())[1] for eta in etas.values())
-    return len(steps)
-
-
-def line_name(request: str, rid: str) -> str:
-    """The sidebar line's score holder: the request's words in letters, digits and
-    underscores only (nothing a command could read as more), with the request id
-    so two runs asking the same thing get a line each."""
-    words = re.sub(r"[^A-Za-z0-9]+", "_", request[:LINE]).strip("_") or "request"
-    return f"{words}_{re.sub(r'[^a-z0-9]', '', rid)}"
-
-
-def show_sidebar(rcon, line: str, score: int, request: str) -> None:
-    rcon.command(f"scoreboard objectives add {SIDEBAR} dummy {json.dumps({'text': SIDEBAR_TITLE})}")
-    rcon.command(f"scoreboard objectives setdisplay sidebar {SIDEBAR}")
-    rcon.command(f"scoreboard players set {line} {SIDEBAR} {int(score)}")
-    rcon.command(f"scoreboard players display name {line} {SIDEBAR} "
-                 + json.dumps({"text": clean(request, LINE)}))
+    return json.dumps({"text": clean(text, 2 * BAR_CHARS)})
 
 
 def hide_sidebar(rcon, line: str, key: str, runs: Path | None = None) -> None:
     """Take a request's line off the sidebar, and the sidebar itself once no
-    other run has a request open."""
+    other run has a request open. Requests are no longer listed there; this tidies
+    away one left by an older bridge."""
     rcon.command(f"scoreboard players reset {line} {SIDEBAR}")
     if not any(k != key and data.get("line") for k, data in open_runs(runs).items()):
         rcon.command(f"scoreboard objectives remove {SIDEBAR}")
@@ -432,7 +468,7 @@ class Status:
     detach = False  # the CLI sets this: finish() returns at once, a child tidies up
 
     def __init__(self, rcon, request: str, origin, own: bool = True, key: str | None = None):
-        self.rcon, self.request = rcon, clean(request)
+        self.rcon, self.request = rcon, clean(request, REQUEST_KEPT)
         self.key = key or run_key()  # which Claude Code run this status belongs to
         self.player = ""  # who asked: their action bar shows each step, and they get the finish
         self.id = secrets.token_hex(2)  # on the bar, in the server log and in the bridge's logs
@@ -454,6 +490,7 @@ class Status:
         self.line = ""  # its holder on the sidebar, once shown
         self.batch = None  # the box the blocks going in now fill, for particles
         self.asked = ""  # the prompt as it was heard, before any translation (for the credit book)
+        self.plan = ""  # Claude's words for it (`status start`), in English; the bar keeps the heard ones
         self.crew: list[str] = []  # every helper agent that worked on it (for the credit book)
         self.blocks = 0  # blocks it has placed, at most
         self.began = time.time()
@@ -545,17 +582,18 @@ class Status:
         self.rcon.command("gamerule log_admin_commands true")
         self._add_bar(self.bar, self.title(), "yellow", "progress")
         self._set_value(self.bar, 0)
-        self.show_line()
         if place_marker:  # else wait until the build's site is known
             self._place_marker()
 
     def title(self) -> str:
-        """The main bar's text: the request and its id. No counts of blocks or commands."""
-        return f"{PREFIX}{self.request} #{self.id}"
+        """The main bar's text: as much of the request as a screen shows, Claude's step,
+        and the request's id. No counts of blocks or commands."""
+        step = self.agents.get("claude", "")
+        return main_title(self.request, self.id, "" if step == THINKING else step)
 
     def rename(self, request: str) -> None:
         """Say the request in other words (the heard prompt, then the plan)."""
-        self.request = clean(request)
+        self.request = clean(request, REQUEST_KEPT)
         self.rcon.command(f"bossbar set {self.bar} name {_name(self.title())}")
 
     def dismiss(self) -> None:
@@ -569,7 +607,8 @@ class Status:
         self.total, self.step = total, max(1, total // 50)  # about 50 bar moves
 
     def progress(self, done: int) -> None:
-        if done % self.step == 0 or done == self.total:
+        # With an estimate, the ticker fills the bar by it; else it shows blocks placed.
+        if not self.etas and (done % self.step == 0 or done == self.total):
             self._set_value(self.bar, done * 100 // max(1, self.total))
         self.sparkle()
 
@@ -587,27 +626,18 @@ class Status:
             x, y, z = self.origin
             self.rcon.command(f"particle minecraft:end_rod {x + 0.5} {y + 4} {z + 0.5} 0.1 1.5 0.1 0.01 6 normal")
 
-    def show_line(self) -> None:
-        """Put this request on the sidebar (or move its line on), named and scored."""
-        line = line_name(self.request, self.id)
-        if self.line and self.line != line:
-            self.rcon.command(f"scoreboard players reset {self.line} {SIDEBAR}")
-        self.line = line
-        show_sidebar(self.rcon, line, score_of(self.etas, self.steps), self.request)
-
     def hide_line(self) -> None:
         if self.line:
             hide_sidebar(self.rcon, self.line, self.key)
             self.line = ""
 
     def tell(self, step: str) -> None:
-        """A step of the request: kept, shown on the asker's action bar, and added
-        to the phone page's card when the run came from it (CRAFT_REPLY_ID)."""
+        """A step of the request: kept, and added to the phone page's card when the run
+        came from it (CRAFT_REPLY_ID). The agents' bars already show it in the game."""
         step = clean(step, 120)
         if not step or (self.steps and self.steps[-1] == step):
             return
         self.steps = (self.steps + [step])[-MAX_STEPS:]
-        self.rcon.command(f"title {self.asker()} actionbar " + json.dumps({"text": clean(step)}))
         reply = os.environ.get("CRAFT_REPLY_ID", "").strip()
         if reply.isdigit():
             try:
@@ -625,14 +655,19 @@ class Status:
         (a guess at how long this step takes) the bar counts down."""
         name = agent_id(name)
         bar = self.agent_bar(name)
+        said, doing = doing, brief(doing)  # the phone card keeps the whole step
         text = f"{name}: {doing}"
-        if name in self.agents:
+        if name == "claude":
+            pass  # no bar of its own: its step goes on the request's bar, below
+        elif name in self.agents:
             self.rcon.command(f"bossbar set {bar} name {_name(text)}")
         else:
-            color = AGENT_COLORS[len(self.agents) % len(AGENT_COLORS)]
+            color = AGENT_COLORS[len(self.helpers) % len(AGENT_COLORS)]
             self._add_bar(bar, text, color, "progress")
             self._set_value(bar, 100)
         self.agents[name] = doing
+        if name == "claude":
+            self.rcon.command(f"bossbar set {self.bar} name {_name(self.title())}")
         if name == "claude":
             self.owners[name] = self.request  # Claude always speaks for the newest
         else:
@@ -644,7 +679,7 @@ class Status:
         else:
             self.etas.pop(name, None)
         if doing != THINKING:
-            self.tell(doing if name == "claude" else text)
+            self.tell(said if name == "claude" else f"{name}: {said}")
 
     def agent_done(self, name: str) -> None:
         name = agent_id(name)
@@ -724,15 +759,14 @@ class Status:
                 os._exit(0)
 
     def signal(self, failed: bool, note: str) -> None:
-        """The finish for the person who asked: a title over their screen, a sound
+        """The finish for the person who asked: a line over their hotbar, a sound
         just for them when it worked, and particles at the build: a burst when done,
         a puff of smoke when it failed."""
-        self.tell(("Failed: " if failed else "Done: ") + (note or self.request))
+        said = ("Failed: " if failed else "Done: ") + (note or self.request)
+        self.tell(said)
         who = self.asker()
-        self.rcon.command(f"title {who} subtitle " + json.dumps(
-            {"text": clean(note or self.request, 60), "color": "red" if failed else "white"}))
-        self.rcon.command(f"title {who} title " + json.dumps(
-            {"text": "Failed" if failed else "Done", "color": "red" if failed else "green", "bold": True}))
+        self.rcon.command(f"title {who} actionbar " + json.dumps(
+            {"text": fit(said, BAR_CHARS), "color": "red" if failed else "green"}))
         if not failed:
             self.rcon.command(f"execute as {who} at @s run playsound minecraft:entity.player.levelup "
                               "master @s ~ ~ ~ 0.8 1.2")
@@ -759,13 +793,12 @@ class Status:
 
     # -- sharing one request across commands -------------------------------
     def save(self, path: Path | None = None) -> None:
-        """Keep this run's request for its next command, and show it on the sidebar."""
+        """Keep this run's request for its next command."""
         path = path or state_path(self.key)
         path.parent.mkdir(parents=True, exist_ok=True)
-        self.show_line()
         path.write_text(json.dumps({
             "pid": owner(), "player": self.player, "steps": self.steps, "line": self.line,
-            "asked": self.asked, "crew": self.crew, "blocks": self.blocks, "began": self.began,
+            "asked": self.asked, "plan": self.plan, "crew": self.crew, "blocks": self.blocks, "began": self.began,
             "id": self.id, "request": self.request, "origin": self.origin, "located": self.located,
             "site": self.site, "entries": self.entries,
             "sites": self.sites,
@@ -802,6 +835,7 @@ class Status:
         status.id = data.get("id", status.id)
         status.player, status.steps, status.line = data.get("player", ""), data.get("steps", []), data.get("line", "")
         status.asked, status.crew = data.get("asked", ""), data.get("crew", [])
+        status.plan = data.get("plan", "")
         status.blocks, status.began = data.get("blocks", 0), data.get("began", status.began)
         status.agents, status.failed = data["agents"], data["failed"]
         status.etas = data.get("etas", {})

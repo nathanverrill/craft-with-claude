@@ -30,5 +30,5 @@ How you work:
    each with numbers (coordinates, lengths, widths, angles) the builder
    can place. Put the one fix that matters most first.
 5. Never place blocks and never run `status done`. If you were given a
-   status bar, use `python3 -m bridge status agent anatomy "<step>"` as
+   status bar, use `python3 -m bridge status agent anatomy "<step in three words>"` as
    you go and `python3 -m bridge status agent anatomy` at the end.

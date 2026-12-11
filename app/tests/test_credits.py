@@ -205,11 +205,15 @@ def test_a_finished_request_credits_its_build_unless_turned_off(tmp_path, monkey
     status = Status(Ground(), "a stone tower", (4, 71, 2), own=False)
     status.site, status.entries, status.player, status.crew = ((0, 64, 0), (8, 70, 4)), {"a stone tower": 1}, "", ["grian"]
     status.asked = "una torre de piedra"
-    status.steps = ["Translating Spanish to English", "laying stone"]
+    status.steps = ["Translating from Spanish", "laying stone"]
     request.credit(Ground(), status)
     assert placed[0][0] == 1
     about = placed[0][1]
     assert about["crew"] == ["grian"] and about["original"] == "una torre de piedra" and about["language"] == "Spanish"
+    status.request, status.plan = "una torre de piedra", "a stone tower"  # the bar kept the words as said
+    request.credit(Ground(), status)
+    assert placed[-1][1]["asked"] == "a stone tower" and placed[-1][1]["original"] == "una torre de piedra"
+    placed.pop()
     monkeypatch.setenv("BRIDGE_CREDITS", "off")
     request.credit(Ground(), status)
     assert len(placed) == 1

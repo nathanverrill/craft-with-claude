@@ -209,14 +209,31 @@ def test_the_claude_bar_keeps_moving():
     shown = [tick_text("thinking", n) for n in range(7)]
     assert shown[:4] == [VERBS[0] + ".", VERBS[0] + "..", VERBS[0] + "...", VERBS[1] + "."]
     assert len(set(shown)) == 7  # never the same twice in a row of ticks
-    assert tick_text("designing the arch", 4) == "claude: designing the arch.."
+    assert tick_text("designing the arch", 4) == "designing the arch.."
+
+
+def test_claude_s_step_rides_on_the_request_bar():
+    from bridge.status import BAR, PREFIX, main_title, overall
+    rcon = FakeRcon()
+    status = status_for(rcon, "make the McLaren much bigger")
+    status.start()
+    status.agent("claude", "rage rebuilding the car body", minutes=30)
+    assert not any("agent_claude" in c for c in rcon.sent)  # no bar of its own
+    assert names(rcon.sent)[-1] == f"{PREFIX}make the McLaren much bigger | rage rebuilding the #{status.id}"
+    status.agent("rage", "laying the floor")
+    assert any(c.startswith("bossbar add craft:agent_rage ") for c in rcon.sent)
+    long = main_title("word " * 40, "ab12", "laying the floor")
+    assert long.endswith("... | laying the floor #ab12")  # the step and id always show; the request is cut
+    assert overall({"claude": [0, 600], "rage": [0, 100]}, 300) == 50  # Claude's estimate leads
+    assert overall({"rage": [0, 100], "scar": [0, 400]}, 50) == 50
+    assert overall({}, 50) is None
 
 
 def test_a_bar_with_an_estimate_counts_down():
     from bridge.status import eta_text
-    assert eta_text("sculpting", [0, 600], 120) == ("sculpting (about 8 min left)", 20)
-    assert eta_text("sculpting", [0, 600], 560)[0] == "sculpting (under a minute left)"
-    assert eta_text("sculpting", [0, 600], 700) == ("sculpting (taking longer than expected)", 100)
+    assert eta_text("sculpting", [0, 600], 120) == ("sculpting (8 min)", 20)
+    assert eta_text("sculpting", [0, 600], 560)[0] == "sculpting (1 min)"
+    assert eta_text("sculpting", [0, 600], 700) == ("sculpting (late)", 100)
 
 
 def test_only_game_requests_are_shown_in_the_game():
@@ -225,8 +242,19 @@ def test_only_game_requests_are_shown_in_the_game():
                    "put the Water Lilies painting in front of me", "make it night", "undo that"):
         assert is_game_request(prompt), prompt
     for prompt in ("make logical commits", "merge and push, then do the watch builds grow feature",
-                   "update the README", "write a report on the last week", "what effort is used?"):
+                   "update the README", "write a report on the last week", "what effort is used?",
+                   "delete lego and library here an don github", "main has the bridge fix?",
+                   "not yet. why is there a beacon on the mclaren still?", "status of this?"):
         assert not is_game_request(prompt), prompt
+    for prompt in ("send spicy to the mclaren car", "can you make it night?", "build a bridge over the river",
+                   "fix the roof of the castle"):
+        assert is_game_request(prompt), prompt
+
+
+def test_everything_said_on_the_phone_is_for_the_game(monkeypatch):
+    from bridge.request import is_game_request
+    monkeypatch.setenv("CRAFT_REPLY_ID", "7")
+    assert is_game_request("why is the tower so short?")
 
 
 def test_the_main_bar_names_the_request_with_no_numbers():

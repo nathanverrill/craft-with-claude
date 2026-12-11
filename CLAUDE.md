@@ -39,7 +39,7 @@ Everything is `python3 -m bridge <command>`: `python3 -m bridge --help` and `doc
 
 ## Feedback in the game
 
-A hook shows every game prompt in the game the moment it arrives, and another closes it when your turn ends. For any build, your first command is `bridge status start "<request in a few words>" --doing "<what you are about to do>" --eta MINUTES` with where it goes (`--look`, `--distance N`, `--on <name>` or `--at X Y Z`). It prints the `--at X Y Z --facing F` to build with: use exactly that, since the player may move. Then put a quick sketch at the spot with a short `spec` so the player sees where it is happening. Update with `status agent claude "<now doing>"`; give an agent its own bar with `status agent <name> "<step>"` (no text removes it); end with `status done "<answer in one sentence>"` or `status fail "<why>"`.
+A hook shows every game prompt in the game the moment it arrives, and another closes it when your turn ends. For any build, your first command is `bridge status start "<request in a few words>" --doing "<what you are about to do>" --eta MINUTES` with where it goes (`--look`, `--distance N`, `--on <name>` or `--at X Y Z`). It prints the `--at X Y Z --facing F` to build with: use exactly that, since the player may move. Then put a quick sketch at the spot with a short `spec` so the player sees where it is happening. Update with `status agent claude "<now doing>"`; give an agent its own bar with `status agent <name> "<step>"` (no text removes it). The top bar shows the player's own words; a bar's step shows three words at most, so write steps of three words ("laying the base"); end with `status done "<answer in one sentence>"` or `status fail "<why>"`.
 
 **Quick phrases** (`app/bridge/fast.py`) are done by the prompt hook before you see the prompt, and the prompt ends there. You hear of them with your next prompt, already done: do not do them again. To add a phrase, add a pattern and a test there.
 
@@ -50,7 +50,7 @@ A hook shows every game prompt in the game the moment it arrives, and another cl
 - Not a build (teleport, time, weather, game mode, items, mobs, game rules): one `cmd` and a one-sentence reply.
 - "There", "on that hill", "where I'm looking": `--look`.
 - Changing a build ("add a tower", "make it taller"): `list`, then `--on <name>`. "Another one": `put app/builds/<name>.nbt --look` for a grid build, `again` for a spec. "Undo that": `undo` (newest); any other build by its number, `undo "#4"`, never by name.
-- A request in another language: do it as asked (commands stay in English); first command `status agent claude "Translating <Language> to English"`; the reply starts "Translated from <Language>:" with the request in English. In language-only mode, follow the hook's note.
+- A request in another language: do it as asked (commands stay in English); first command `status agent claude "Translating from <Language>"`; the reply starts "Translated from <Language>:" with the request in English. In language-only mode, follow the hook's note.
 - **An artwork by name is that artwork; a technique is a technique.** "The Mona Lisa", "Starry Night": reproduce that exact work from an image in `app/art/` (gitignored); if it is not there, ask for the file or for leave to fetch it from Wikimedia Commons. On a wall it is `mural` (96 to 160 wide reads well; `--preview-only` to check first); "as a real place" or "in 3D" goes to a builder with the image as reference. Say once if the work is still under copyright (maker died less than 70 years ago). "In the style of" a maker, or "using their technique", is that person's agent working in their way, not a copy.
 - Plain things where style does not matter (a platform, a wall, a marker, a quick change) or when speed is asked: one `spec` yourself, no agent. Anything more is a designed build (below).
 - If no tool fits, add a tested generator to `app/bridge/builds.py` or send `fill`/`setblock` with `cmd`. Keep each `/fill` under 32768 blocks.
@@ -68,7 +68,7 @@ A builder starts with no context, so its prompt carries what it needs; it reads 
 - the request in the user's words, and anything about the look worth directing;
 - its cube: the `--at X Y Z --facing F` from `status start` (near edge, middle, bottom), which way is forward, the size, the `bridge cube` file of what it holds now, and which cells the sketch fills;
 - to build in passes, each put with `bridge put <file> --at ... --facing ... --say "..." --by <its name>` as soon as it is written, so the build grows while it works, and checked with `bridge compare <file> --at ... --facing ...`;
-- `status agent <name> "<step>"` as it goes, `status agent <name>` at the end, never `status done`; a reply of a few lines.
+- `status agent <name> "<step in three words>"` as it goes, `status agent <name>` at the end, never `status done`; a reply of a few lines.
 
 How the world's rules are met is up to whoever builds; `world-check` can review a build against them when that helps.
 

@@ -41,8 +41,8 @@ python3 -m bridge credits "#4" --at 10 70 5 --facing east --crew grian,wright  #
 python3 -m bridge again tower --look                  # build it once more somewhere else
 python3 -m bridge spec - --on tower <<< "dome 0 12 0 4 glass hollow"       # add to an earlier build
 python3 -m bridge spec car.json --at 90 80 60 --facing north  # same, at an exact spot
-python3 -m bridge status start "Build a castle"       # bar naming the request (beacon goes to the build's site); then:
-python3 -m bridge status agent scar "shaping the land"  # one bar per agent, each step on the asker's action bar; `status done` ends it
+python3 -m bridge status start "Build a castle"       # bar naming the request (the player's own words when the prompt hook heard them; beacon goes to the build's site); then:
+python3 -m bridge status agent scar "shaping the land"  # one bar per agent, its step in three words at most; `status done` ends it
 # A builder subagent gets its bar the moment it starts and loses it when it stops (the SubagentStart/SubagentStop hooks run `status hired`/`status left`, and stopping one with TaskStop runs `status stopped`), so a turn that ends while builders work leaves the status open and no bar outlives its builder.
 python3 -m bridge survey --distance 10 --name site    # read the terrain ahead into app/out/
 python3 -m bridge survey --at 6 85 48 --facing south --width 80 --depth 64 --name site  # or from an exact spot
@@ -97,6 +97,7 @@ Set in `app/.env` (by `setup` or by hand) or in the shell before a command. A nu
 | `BRIDGE_FILL_MAX` | blocks one `/fill` may change; raise only with the server's own limit | `32768` |
 | `BRIDGE_BEACON_LIFT` | blocks of air under the beacon; `0` sits it on the surface of the build site, in view | `0` |
 | `BRIDGE_SHOW_DONE`, `BRIDGE_SHOW_FAILED` | seconds a finished or failed request stays on screen | `4`, `15` |
+| `BRIDGE_BAR_CHARS` | characters on the request's bar at the top of the screen (the request is cut at a word to fit) | `90` |
 | `BRIDGE_CREDITS` | `off` stops the credit lectern: on `status done`, a lectern beside the build (on the side facing whoever asked) holding a book of what was asked, who asked, which agents built it and whose techniques they practise, and the build's size and time; it joins the build in the build list, so `undo` removes it, and its text is kept in `app/builds/credits/<number>.txt` | on |
 | `BRIDGE_PARTICLES` | `off` stops the particles: a slow shimmer rising from the beacon every few seconds while a request is open, a few over the blocks going in (one command a second at most), a burst at the site when a request is done, a puff of smoke when it fails | on |
 | `CRAFT_RUN_ID` | which Claude Code run a command belongs to; each run has its own status (bars, beacon, sidebar line, `app/out/status/<run>.json`), and its turn ending closes only that one. Unset: the nearest `claude` process above the command, else one shared run. The phone page sets it to `phone<id>` | found |

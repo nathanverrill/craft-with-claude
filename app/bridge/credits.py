@@ -331,9 +331,10 @@ def about_request(status, now: float | None = None) -> dict:
     """What a just-finished request's book says, from its status."""
     now = now or time.time()
     language = next((m.group(1) for s in status.steps
-                     if (m := re.match(r"Translating (\w+) to English", s))), "")
-    original = status.asked if language and status.asked and status.asked != status.request else ""
-    return {"asked": status.asked if not language and status.asked else status.request,
+                     if (m := re.match(r"Translating (?:from )?(\w+)", s))), "")
+    english = status.plan or status.request  # Claude's words for it, in English
+    original = status.asked if language and status.asked and status.asked != english else ""
+    return {"asked": status.asked if not language and status.asked else english,
             "original": original, "language": language, "player": status.player,
             "crew": list(status.crew), "blocks": status.blocks or None,
             "minutes": max(1, round((now - status.began) / 60)) if status.began else None, "done": now}

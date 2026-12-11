@@ -101,44 +101,45 @@ def test_a_run_whose_claude_has_gone_is_taken_down(tmp_path, monkeypatch):
     assert st.prune(rcon) == ["pid9"]
     assert not (tmp_path / "runs" / "pid9.json").exists() and (tmp_path / "runs" / "pid1.json").exists()
     assert "bossbar remove craft:pid9_build" in rcon.sent
-    assert f"scoreboard players reset {old.line} cwc" in rcon.sent
     assert any(c.startswith("fill 10 65 10 10 65 10 air replace beacon") for c in rcon.sent)
 
 
-def test_the_sidebar_lists_a_request_safely_and_goes_when_none_is_open(tmp_path, monkeypatch):
+def test_the_screen_holds_the_request_and_short_steps(tmp_path, monkeypatch):
     runs_in(tmp_path, monkeypatch)
     rcon = FakeRcon()
-    status = opened(rcon, "pid1", 'a "tower"; op me @a and a very long tail of words')
-    sent = " | ".join(rcon.sent)
-    assert "scoreboard objectives add cwc dummy {\"text\": \"Claude is building\"}" in sent
-    assert "scoreboard objectives setdisplay sidebar cwc" in sent
-    assert all(ch.isalnum() or ch == "_" for ch in status.line)  # nothing a command reads as more
-    shown = [c for c in rcon.sent if c.startswith(f"scoreboard players display name {status.line} cwc ")][-1]
-    assert json.loads(shown.split(" cwc ", 1)[1])["text"] == 'a "tower"; op me @a and a ve'
-    status.agent("claude", "laying the base", minutes=10)
-    status.save()
-    assert rcon.sent.count(f"scoreboard players set {status.line} cwc 2") >= 1  # its estimate, in percent
-    line = status.line
-    st.Status.forget(tmp_path / "runs" / "pid1.json")
-    status.finish()
-    assert f"scoreboard players reset {line} cwc" in rcon.sent
-    assert "scoreboard objectives remove cwc" in rcon.sent
+    asked = ("build a tall stone lighthouse on the cliff with a spiral stair, a lantern room "
+             "and a little keeper's cottage beside it")
+    status = opened(rcon, "pid1", asked)
+    assert status.request == asked  # all of it is kept
+    title = status.title()
+    assert title.startswith(st.PREFIX + "build a tall stone lighthouse") and title.endswith(f"... #{status.id}")
+    assert len(title) <= st.BAR_CHARS
+    status.agent("scar", "shaping the hill under the lighthouse and the cliff edge")
+    named = [c for c in rcon.sent if c.startswith("bossbar set craft:pid1_agent_scar name")
+             or c.startswith("bossbar add craft:pid1_agent_scar ")]
+    assert named and json.loads(named[-1].split(" ", 3)[3])["text"] == "scar: shaping the hill"
+    assert status.steps[-1] == "scar: shaping the hill under the lighthouse and the cliff edge"  # phone card
+    assert not any(c.startswith("scoreboard ") for c in rcon.sent)  # no sidebar
 
 
-def test_the_asker_sees_each_step_and_the_finish(tmp_path, monkeypatch):
+def test_a_short_request_shows_whole():
+    from bridge.status import fit
+    assert fit("make it night", 40) == "make it night"
+    assert fit("one two three four", 12) == "one two..."
+
+
+def test_the_asker_sees_the_finish_over_the_hotbar(tmp_path, monkeypatch):
     runs_in(tmp_path, monkeypatch)
     rcon = FakeRcon()
     status = opened(rcon, "pid1")
     status.player = "steve"
     status.agent("claude", st.THINKING)
     status.agent("claude", "laying the base")
-    status.agent("scar", "shaping the hill")
-    bars = [c for c in rcon.sent if c.startswith("title steve actionbar ")]
-    assert [json.loads(c.split(" actionbar ", 1)[1])["text"] for c in bars] == \
-        ["laying the base", "scar: shaping the hill"]  # thinking is not a step
+    assert not any(" actionbar " in c for c in rcon.sent)  # steps are on the bars, not repeated
     status.finish(note="Built a stone tower.")
-    assert any(c.startswith("title steve title ") and '"Done"' in c for c in rcon.sent)
-    assert any(c.startswith("title steve subtitle ") and "Built a stone tower." in c for c in rcon.sent)
+    bars = [json.loads(c.split(" actionbar ", 1)[1]) for c in rcon.sent if c.startswith("title steve actionbar ")]
+    assert bars == [{"text": "Done: Built a stone tower.", "color": "green"}]
+    assert not any(c.startswith("title steve title ") or " subtitle " in c for c in rcon.sent)  # nothing big
     assert any("execute as steve at @s run playsound minecraft:entity.player.levelup" in c for c in rcon.sent)
     assert any(c.startswith("tellraw @a ") for c in rcon.sent)  # the chat line stays
 
@@ -149,8 +150,8 @@ def test_a_failure_tells_the_asker_in_red_and_an_odd_name_goes_to_everyone(tmp_p
     status = opened(rcon, "pid1")
     status.player = "steve @e[type=pig]"
     status.finish(failed=True, note="no room")
-    title = [c for c in rcon.sent if c.startswith("title @a title ")]
-    assert title and json.loads(title[0].split(" title ", 1)[1]) == {"text": "Failed", "color": "red", "bold": True}
+    line = [c for c in rcon.sent if c.startswith("title @a actionbar ")]
+    assert line and json.loads(line[0].split(" actionbar ", 1)[1]) == {"text": "Failed: no room", "color": "red"}
     assert not any("levelup" in c for c in rcon.sent)
     assert any("block.note_block.bass" in c for c in rcon.sent)
 
@@ -241,9 +242,11 @@ def test_one_ticker_keeps_every_runs_bars_moving(tmp_path, monkeypatch):
     b.save()
     rcon.sent.clear()
     st.run_ticker(rcon, tmp_path / "runs", limit=0.05)
-    assert any(c.startswith("bossbar set craft:pid1_agent_claude name") for c in rcon.sent)
-    assert any(c.startswith("bossbar set craft:phone2_agent_claude name") for c in rcon.sent)
-    assert any(c.startswith(f"scoreboard players set {b.line} cwc") for c in rcon.sent)
+    assert any(c.startswith("bossbar set craft:pid1_build name") and "laying the base" in c for c in rcon.sent)
+    assert any(c.startswith("bossbar set craft:phone2_build name") and "a sailboat | sketching" in c
+               for c in rcon.sent)
+    assert not any("agent_claude" in c for c in rcon.sent)
+    assert not any(c.startswith("scoreboard ") for c in rcon.sent)  # no sidebar
 
 
 def test_the_beacon_shimmers_while_a_request_is_open_and_not_when_particles_are_off(monkeypatch):
@@ -326,3 +329,19 @@ def test_a_builder_claude_stops_loses_its_bar(tmp_path, monkeypatch):
     hook(monkeypatch, {"tool_input": {"task_id": "b1f9"}})  # a shell task, not a builder
     status_step(rcon, "stopped")
     assert Status.attach(rcon).helpers == {"grian"}
+
+
+def test_a_child_started_under_the_lock_does_not_keep_it(tmp_path):
+    import fcntl
+    import os
+    import time
+    lock = tmp_path / "status.lock"
+    with st.locked(lock):
+        assert len(st.HELD) == 1
+        if st.in_background():  # the child: a long-lived ticker, say
+            time.sleep(2)
+            os._exit(0)
+    assert st.HELD == []
+    time.sleep(0.3)  # time for the child to start
+    with open(lock, "w") as fh:  # while the child still runs, the lock is free
+        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)

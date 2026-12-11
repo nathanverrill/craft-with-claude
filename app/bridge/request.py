@@ -13,14 +13,14 @@ from . import stats
 from .common import ENV, connect
 from .geometry import facing_from_yaw, origin_in_front
 from .rcon import Rcon, RconError
-from .status import THINKING, Status, agent_id, in_background, locked, run_ticker
+from .status import REQUEST_KEPT, THINKING, Status, agent_id, clean, in_background, locked, run_ticker
 from .where import look_target, marker_spot, on_the_ground, placement, player_view, resolve_player
 
 TICKER = Path("out/ticker.pid")
 
 
 def start_ticker() -> None:
-    """Start the background process that keeps the claude bar moving, unless
+    """Start the background process that keeps the request bars moving, unless
     one is already running. It ends by itself when the request closes."""
     try:
         os.kill(int(TICKER.read_text()), 0)
@@ -41,7 +41,7 @@ def start_ticker() -> None:
 
 # Prompts about the project, not the game: these are not shown in the game.
 DEV_WORDS = re.compile(
-    r"\b(commit|commits|push|merge|branch|pull request|pr|git|tests?|pytest|lint|code|refactor|"
+    r"\b(commit\w*|push(?:ed)?|merged?|branch(?:es)?|pull request|pr|git|github|gitignore|tests?|pytest|lint|code|refactor|"
     r"readme|docs?|documentation|claude\.md|memory|artifact|report|reports|stats|tokens?|"
     r"benchmark|logs?|python|script|plugin|install|docker|config|settings|hooks?|feature|"
     r"function|bug|error|agents?|effort|model|deploy|release|repo|repository)\b", re.IGNORECASE)
@@ -53,10 +53,23 @@ GAME_PLACES = re.compile(
     r"teleport|\btp\b|give me|my left|my right|over there", re.IGNORECASE)
 
 
+# A question asks about something; it does nothing in the game ("why is there a beacon?",
+# "main has the fix?"). A polite request is still a request ("can you make it night?").
+QUESTION = re.compile(r"^(why|what|how|when|where|which|who|whose|does|do|did|is|are|was|were|has|have|"
+                      r"had|should|shall|isn'?t|aren'?t|doesn'?t)\b|\?\s*$", re.IGNORECASE)
+ASKING = re.compile(r"^(can|could|would|will) you\b|^please\b", re.IGNORECASE)
+
+
 def is_game_request(prompt: str) -> bool:
     """Whether a prompt is for the game (shown on the status bar at once) or
-    about the project (commits, docs, reports: not shown)."""
-    return bool(GAME_PLACES.search(prompt)) or not DEV_WORDS.search(prompt)
+    about the project (commits, docs, reports, questions: not shown). Everything said
+    on the phone page is for the game. A game request missed here is still shown,
+    a moment later, when its build calls `status start`."""
+    if os.environ.get("CRAFT_REPLY_ID") or GAME_PLACES.search(prompt):
+        return True
+    if DEV_WORDS.search(prompt):
+        return False
+    return bool(ASKING.search(prompt)) or not QUESTION.search(prompt)
 
 
 def cmd_heard() -> None:
@@ -289,6 +302,8 @@ def cmd_status(rcon: Rcon, args) -> None:
                 print(f"Still under way: {status.request} ({', '.join(sorted(status.helpers))}); "
                       "the bar now names this request.")
                 status.take_over(text)
+            elif status and text and status.asked:
+                status.plan = clean(text, REQUEST_KEPT)  # the bar keeps the words as said
             elif status and text:
                 status.rename(text)
             elif not status:
@@ -333,6 +348,7 @@ def cmd_status(rcon: Rcon, args) -> None:
         elif status:
             status.dismiss()
         return
+    ticker = False
     with locked():
         status = Status.attach(rcon)
         if not status:
@@ -354,7 +370,7 @@ def cmd_status(rcon: Rcon, args) -> None:
             else:
                 status.agent(name, " ".join(doing), args.eta)
             status.save()
-            start_ticker()
+            ticker = True
         elif status.helpers and not args.force:
             # Agents are still at work (perhaps another session's): only say it.
             note = " ".join(args.text)
@@ -371,6 +387,8 @@ def cmd_status(rcon: Rcon, args) -> None:
             return
         else:
             Status.forget()
+    if ticker:  # after the lock is let go, so the ticker never holds it
+        start_ticker()
     if args.step == "done":
         credit(rcon, status)
     if args.step in ("done", "fail"):  # the text, if any, is the line for chat
