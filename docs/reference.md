@@ -44,6 +44,9 @@ python3 -m bridge spec car.json --at 90 80 60 --facing north  # same, at an exac
 python3 -m bridge status start "Build a castle"       # bar naming the request (the player's own words when the prompt hook heard them; beacon goes to the build's site); then:
 python3 -m bridge status agent scar "shaping the land"  # one bar per agent, its step in three words at most; `status done` ends it
 # A builder subagent gets its bar the moment it starts and loses it when it stops (the SubagentStart/SubagentStop hooks run `status hired`/`status left`, and stopping one with TaskStop runs `status stopped`), so a turn that ends while builders work leaves the status open and no bar outlives its builder.
+python3 -m bridge geo find "Circuit de Spa-Francorchamps" --online   # a real place: point and box (OpenStreetMap search)
+python3 -m bridge geo osm --bbox S W N E --name spa --online           # what stands there: buildings, roads, raceways, water, trees
+python3 -m bridge geo terrain --bbox S W N E --scale 4 --name spa --online  # ground heights; all three save to app/out/geo/, only with the person's go
 python3 -m bridge survey --distance 10 --name site    # read the terrain ahead into app/out/
 python3 -m bridge survey --at 6 85 48 --facing south --width 80 --depth 64 --name site  # or from an exact spot
 python3 -m bridge run app/out/build.txt                   # run a generated build

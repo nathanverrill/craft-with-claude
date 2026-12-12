@@ -104,7 +104,12 @@ def name_arg(value: str) -> str:
 OFFLINE = {"builds": cmd_builds, "setup": cmd_setup_action}
 
 
-NO_RCON = {"web": cmd_web, "list": cmd_list, "world": cmd_world, "saved": cmd_saved, "lego": cmd_lego,
+def cmd_geo(args) -> None:
+    from .geo import cmd_geo as run
+    run(args)
+
+
+NO_RCON = {"geo": cmd_geo, "web": cmd_web, "list": cmd_list, "world": cmd_world, "saved": cmd_saved, "lego": cmd_lego,
            "glb": cmd_glb, "import": cmd_import, "log": cmd_log, "logs": cmd_logs, "stats": cmd_stats, "report": cmd_report,
            "chain": cmd_chain, "heard": lambda args: cmd_heard()}
 
@@ -147,6 +152,24 @@ def main() -> None:
     sub = parser.add_subparsers(dest="action", required=True)
     p = sub.add_parser("cmd", help="run any server command")
     p.add_argument("command")
+    p = sub.add_parser("geo", help="real places from open map data (OpenStreetMap, terrain tiles); "
+                                   "fetches only with --online, given once the person says yes")
+    p.add_argument("what", choices=["find", "osm", "terrain", "pictures", "sources"],
+                   help="find: a place name to a point and box; osm: what stands in a box; terrain: ground heights; "
+                        "pictures: aerial or map tiles; sources: the picture sources and their terms")
+    p.add_argument("place", nargs="*", help="find: the place's name")
+    p.add_argument("--bbox", nargs=4, metavar=("SOUTH", "WEST", "NORTH", "EAST"))
+    p.add_argument("--at", nargs=2, metavar=("LAT", "LON"), help="instead of --bbox: a box centred here")
+    p.add_argument("--size", type=float, default=500, help="with --at: the box's width in metres")
+    p.add_argument("--scale", type=float, default=1.0, help="terrain: metres between samples (a block)")
+    p.add_argument("--name", help="file name in app/out/geo/")
+    p.add_argument("--source", default="esri", help="pictures: a source from `geo sources`")
+    p.add_argument("--zoom", type=int, default=18, help="pictures: tile zoom (18 is about 0.4 to 0.6 m a pixel)")
+    p.add_argument("--path", help="pictures: a JSON list of [lat, lon] points; only tiles near it are fetched")
+    p.add_argument("--buffer", type=float, default=60, help="pictures: metres either side of --path")
+    p.add_argument("--frame", help="pictures: a frame JSON (lat0, lon0, scale, x0, z0, y0, base) to give tiles world boxes")
+    p.add_argument("--online", action="store_true",
+                   help="allow contacting the service (only with the person's go)")
     p = sub.add_parser("atlas", help="a hall high in the sky: the world as a relief map, a portal to every build "
                                      "and one back from each")
     p.add_argument("--skip", help="build numbers to leave out, comma-separated (cleared builds)")
