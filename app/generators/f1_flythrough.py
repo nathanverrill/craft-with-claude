@@ -3,25 +3,33 @@
 The fastest lap of a session (pole, for qualifying) comes from OpenF1 (openf1.org, unofficial,
 CC BY-NC-SA 4.0: non-commercial use, credit openf1.org; fetched with the person's go and cached in
 gitignored app/out/openf1/). Its positions go into world blocks through the circuit's f1_frame
-(bridge/f1frame.py), are interpolated to one point per game tick (Catmull-Rom in time), and become a
-datapack: one `tp` per tick for whoever plays it, in spectator mode, with speed, gear, throttle and
-brake on the action bar.
+(bridge/f1frame.py) and are interpolated to one point per game tick (Catmull-Rom in time).
 
-    PYTHONPATH=app python3 app/generators/f1_flythrough.py monaco 2026 "Monte Carlo" Qualifying
-        [--driver N] [--view onboard|chase] [--name monaco_pole]
+F1's positions are F1's reference path placed by progress round the lap, not the car's own line,
+and they leave the built track in places (through Monaco's tunnel walls, across Casino Square's
+island). So every point is put on the built track as the saved world has it (`on_road`): on the
+track's own surface, learnt from the lap; one side of an island for a whole stretch; the eye clear
+of walls, fences and barriers. Then the whole path is checked (`verify`) and nothing is written if
+the camera would be inside a block anywhere, unless --force.
 
-Then, in the game (or with `bridge cmd`):
+    PYTHONPATH=app python3 app/generators/f1_flythrough.py monaco 2026 "Monte Carlo" Qualifying \
+        [--driver N] [--view onboard|chase] [--name monaco_pole] [--force]
+
+writes the path to app/out/flythrough/<name>.json and a datapack, flythrough:<name>. Play it:
+
+    PYTHONPATH=app python3 app/generators/f1_flythrough.py play monaco_pole [--player NAME] [--from SECONDS]
+
+from this computer, paced by the clock, so the lap takes its real time even when the server lags
+(frames are dropped, never slowed); or in the game, with no computer, paced by the server's ticks:
 
     /execute as <player> run function flythrough:<name>          # play it
-    /function flythrough:stop                                      # stop it
-
-F1 positions are F1's reference path placed by progress round the lap, not the car's own line,
-so the camera follows the track at the car's real pace rather than its exact racing line.
+    /function flythrough:stop                                      # stop any
 """
 from __future__ import annotations
 
 import argparse
 import bisect
+import json
 import math
 import os
 import shutil
@@ -142,7 +150,9 @@ def road_top(runs: list[tuple[int, int, str]], h: float) -> int | None:
     return best
 
 
-TRACK_SHARE = 0.03  # a surface under this share of F1's line is not the track (pavement, grass, an island)
+MAIN_SHARE = 0.10   # a surface under this share of F1's line is the track's own
+TRACK_SHARE = 0.05  # a surface between track surfaces in this share of cross-sections is track too (painted lines)
+TRACK_WIDTH = 14    # metres either side of F1's line to look across the road
 RAMP = 10      # ticks over which a sideways shift eases in before a blocked stretch and out after it
 JOIN = 12      # blocked stretches this close (in ticks) are one stretch
 
@@ -186,6 +196,63 @@ def ease(side: list[float], bad: set[int]) -> list[float]:
     return out
 
 
+def learn_track(pts, head, col, surface) -> set[str]:
+    """The track's own materials. The main ones are what a good share (MAIN_SHARE) of F1's line
+    stands on - Monaco's gray and black concrete. A material beside them joins only when it lies
+    between track surfaces with no barrier, track again beyond it: the lines painted on the road.
+    Pavement, an island or a kerb sits at the edge, with a barrier, a building or grass beyond, and
+    is not track, however much of F1's line crosses it."""
+    cell = lambda x, z: (math.floor(x), math.floor(z))  # noqa: E731
+    counts: dict[str, int] = {}
+    for p in pts:
+        b = surface(cell(p[0], p[2]), p[1])
+        if b:
+            counts[b] = counts.get(b, 0) + 1
+    if not counts:
+        return set()
+    top = max(counts, key=counts.get)
+    # Another surface under much of the line is the track's own too, if the line passes onto it from
+    # the top one with no barrier between (Monaco's black concrete), not over a fence (an island).
+    mids = [((pts[i][0] + pts[i + 1][0]) / 2, (pts[i][2] + pts[i + 1][2]) / 2) for i in range(len(pts) - 1)]
+    col.update(columns([cell(*m) for m in mids]))
+    joined = {top}
+    for i in range(len(pts) - 1):
+        a, b = surface(cell(pts[i][0], pts[i][2]), pts[i][1]), surface(cell(pts[i + 1][0], pts[i + 1][2]), pts[i + 1][1])
+        if a != b and top in (a, b) and None not in (a, b):
+            y = road_top(col[cell(pts[i][0], pts[i][2])], pts[i][1])
+            if all(clear_air(block_at(col.get(c, []), y + k)) for k in (1, 2, 3)
+                   for c in (cell(pts[i][0], pts[i][2]), cell(*mids[i]), cell(pts[i + 1][0], pts[i + 1][2]))):
+                joined.add(a if b == top else b)
+    main = {b for b in joined if counts.get(b, 0) >= MAIN_SHARE * len(pts)} | {top}
+    probes = [i for i in range(0, len(pts), 5) if surface(cell(pts[i][0], pts[i][2]), pts[i][1]) in main]
+    at = lambda i, o: cell(pts[i][0] - head[i][1] * o, pts[i][2] + head[i][0] * o)  # noqa: E731
+    col.update(columns([at(i, o) for i in probes for o in range(-TRACK_WIDTH, TRACK_WIDTH + 1)]))
+    between: dict[str, int] = {}
+    seen = 0
+    for i in probes:
+        y = road_top(col[at(i, 0)], pts[i][1])
+        for step in (1, -1):
+            walk = []
+            for o in range(step, step * (TRACK_WIDTH + 1), step):
+                runs = col.get(at(i, o), [])
+                if not all(clear_air(block_at(runs, y + k)) for k in (1, 2, 3)):
+                    break  # a barrier, a wall, a catch-fence: the track ends here
+                b = surface(at(i, o), y + 1)
+                if b is None:
+                    break
+                walk.append(b)
+            seen += len(walk)
+            last_main = max((k for k, b in enumerate(walk) if b in main), default=-1)
+            for b in set(walk[:last_main]) - main:
+                between[b] = between.get(b, 0) + 1
+    track = main | {b for b, k in between.items() if k >= TRACK_SHARE * len(probes)}
+    if os.environ.get("FLY_DEBUG"):
+        print("under the line", {b: round(k / len(pts), 3) for b, k in sorted(counts.items(), key=lambda x: -x[1])})
+        print("between", {b: round(k / len(probes), 3) for b, k in sorted(between.items(), key=lambda x: -x[1])})
+    print("Track surface: " + ", ".join(sorted(track)))
+    return track
+
+
 def on_road(pts: list[tuple[float, float, float]]) -> list[tuple[float, float, float]]:
     """F1's positions put on the built road: where a point's column has no open track surface near
     F1's height (the line runs through a wall or a building, as in Monaco's tunnel, or across a
@@ -207,14 +274,7 @@ def on_road(pts: list[tuple[float, float, float]]) -> list[tuple[float, float, f
         y = road_top(col.get(c, []), h)
         return None if y is None else block_at(col[c], y).split("[")[0]
 
-    # The track's own materials (asphalt, its lines, kerbs): what most of F1's line stands on.
-    counts: dict[str, int] = {}
-    for p in pts:
-        b = surface(cell(p[0], p[2]), p[1])
-        if b:
-            counts[b] = counts.get(b, 0) + 1
-    track = {b for b, k in counts.items() if k >= TRACK_SHARE * n}
-    print("Track surface: " + ", ".join(sorted(track)))
+    track = learn_track(pts, head, col, surface)
     bad = [i for i, p in enumerate(pts) if surface(cell(p[0], p[2]), p[1]) not in track]
     if bad:
         offs = [o for k in range(1, SIDE + 1) for o in (k, -k)]
@@ -321,6 +381,54 @@ def clear_eye(pts: list[tuple[float, float, float]], head: list[tuple[float, flo
     return pts
 
 
+def verify(cams: list[tuple[float, float, float]]) -> tuple[list[int], list[int]]:
+    """Frames whose eye (1.62 over the camera) is inside a block, and frames whose eye comes
+    within MARGIN of one; points halfway to the next frame are checked too."""
+    cells = lambda x, z, m: [(math.floor(x + dx), math.floor(z + dz))  # noqa: E731
+                             for dx in (-m, 0, m) for dz in (-m, 0, m)] if m else [(math.floor(x), math.floor(z))]
+    probes = []
+    for i, p in enumerate(cams):
+        q = cams[min(len(cams) - 1, i + 1)]
+        for f in (0.0, 0.5):
+            probes.append((i, [p[k] + (q[k] - p[k]) * f for k in range(3)]))
+    col = columns([c for _, p in probes for c in cells(p[0], p[2], MARGIN)])
+
+    def hit(p, m) -> bool:
+        e = math.floor(p[1] + 1.62)
+        return any(not (c in col and clear_air(block_at(col[c], e)) and clear_air(block_at(col[c], e - 1)))
+                   for c in cells(p[0], p[2], m))
+    inside = sorted({i for i, p in probes if hit(p, 0)})
+    near = sorted({i for i, p in probes if hit(p, MARGIN)} - set(inside))
+    return inside, near
+
+
+def spans(ticks: list[int]) -> str:
+    """Tick numbers as lap times: 14.20-14.35 s, 15.00 s."""
+    out = []
+    for r in stretches_of(ticks):
+        a, b = r[0] * TICK, r[-1] * TICK
+        out.append(f"{a:.2f} s" if a == b else f"{a:.2f}-{b:.2f} s")
+    return ", ".join(out)
+
+
+def pull_in(cams: list, onboard: list) -> list:
+    """A chase camera that would clip a tunnel roof or a corner is drawn in toward the car's own
+    (onboard) place, which on_road has cleared, just as far as it must, eased in and out."""
+    steps = (0.0, 0.25, 0.5, 0.75, 1.0)
+    mix = lambda f: [tuple(c[k] + (o[k] - c[k]) * f for k in range(3)) for c, o in zip(cams, onboard)]  # noqa: E731
+    bad = {}
+    for f in steps:
+        inside, near = verify(mix(f))
+        bad[f] = set(inside) | set(near)
+    need = [next((f for f in steps if i not in bad[f]), 1.0) for i in range(len(cams))]
+    need = [max(need[max(0, i - 8):i + 9]) for i in range(len(need))]  # hold it in a little either side
+    need = smooth(need, 4)
+    return [tuple(c[k] + (o[k] - c[k]) * f for k in range(3)) for c, o, f in zip(cams, onboard, need)]
+
+
+FRAMES = APP / "out" / "flythrough"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("slug", help="circuit folder in generators/circuits, e.g. monaco")
@@ -331,6 +439,7 @@ def main() -> None:
     ap.add_argument("--view", choices=("onboard", "chase"), default="onboard")
     ap.add_argument("--name", help="function name (default <slug>_<session>)")
     ap.add_argument("--pack", help="datapack folder (default: the active world's datapacks/flythrough)")
+    ap.add_argument("--force", action="store_true", help="write it even if the camera is inside a block somewhere")
     args = ap.parse_args()
 
     sessions = openf1.get("sessions", year=args.year, circuit_short_name=args.circuit, session_name=args.session)
@@ -385,9 +494,21 @@ def main() -> None:
             targets.append((q[0], q[1] + 1.0, q[2]))
         j = max(0, min(len(car) - 1, bisect.bisect_left(car_t, t)))
         info.append(car[j] if car else {})
+    if args.view == "chase":
+        cams = pull_in(cams, [(p[0], p[1] + 0.4, p[2]) for p in (at(i) for i in range(n))])
     yaws, pitches = zip(*(look(c, q) for c, q in zip(cams, targets)))
     yaws = smooth(unwrap(list(yaws)), 2)
     pitches = smooth(list(pitches), 3)
+
+    inside, near = verify(cams)
+    if near:
+        print(f"Close to a block (within {MARGIN} m) at {spans(near)}.")
+    if inside:
+        print(f"Inside a block at {spans(inside)}.")
+        if not args.force:
+            raise SystemExit("Nothing written: the camera would go through blocks there (--force to write it anyway).")
+    else:
+        print("Checked: the camera is never inside a block.")
 
     name = args.name or f"{args.slug}_{args.session.lower()}"
     if args.pack:
@@ -442,16 +563,80 @@ def main() -> None:
         f"gamemode creative {sel}",
         f"tag @a remove fly_{name}",
     ]) + "\n")
-    (fn / "stop.mcfunction").write_text("\n".join([
-        "scoreboard players set #t fly 999999",
-        "schedule clear flythrough:" + name + "/step",
-        f"gamemode creative @a[tag=fly_{name}]",
-        f"tag @a remove fly_{name}",
-    ]) + "\n")
+    names = sorted(d.name for d in fn.iterdir() if d.is_dir())
+    (fn / "stop.mcfunction").write_text("\n".join(
+        ["scoreboard players set #t fly 999999"]
+        + [line for nm in names for line in (f"schedule clear flythrough:{nm}/step",
+                                             f"gamemode creative @a[tag=fly_{nm}]", f"tag @a remove fly_{nm}")]) + "\n")
+    FRAMES.mkdir(parents=True, exist_ok=True)
+    bars = []
+    for i in range(n):
+        d = info[i]
+        bars.append(None if not d or i % 4 else
+                    f'{d.get("speed", 0)} km/h  gear {d.get("n_gear", 0)}  throttle {d.get("throttle", 0)}%'
+                    f'{"  BRAKE" if d.get("brake") else ""}  ·  {i * TICK:5.1f} s')
+    (FRAMES / f"{name}.json").write_text(json.dumps({
+        "name": name, "title": args.slug.replace("_", " ").title(), "label": label,
+        "time": f"{int(secs // 60)}:{secs % 60:06.3f}", "tick": TICK, "source": "OpenF1 (openf1.org), CC BY-NC-SA 4.0",
+        "frames": [[round(c[0], 2), round(c[1], 2), round(c[2], 2), round(yw, 1), round(pt, 1), bar]
+                   for c, yw, pt, bar in zip(cams, yaws, pitches, bars)]}))
     print(f"{label}: {n} ticks, {len(loc)} positions; wrote flythrough:{name} ({args.view})")
-    print(f"Play: execute as <player> run function flythrough:{name}   Stop: function flythrough:stop")
+    print(f"Play from this computer, at real speed: PYTHONPATH=app python3 app/generators/f1_flythrough.py play {name}")
+    print(f"Or in the game: execute as <player> run function flythrough:{name}   Stop: function flythrough:stop")
     print("Data: OpenF1 (openf1.org), CC BY-NC-SA 4.0, non-commercial.")
 
 
+def play(argv: list[str]) -> None:
+    """Play a written fly-through from this computer over RCON, paced by the clock."""
+    import time
+    ap = argparse.ArgumentParser(prog="f1_flythrough.py play", description=play.__doc__)
+    ap.add_argument("name", help="a fly-through in app/out/flythrough/, e.g. monaco_pole")
+    ap.add_argument("--player", help="who watches (default: the player asking, as `bridge` finds them)")
+    ap.add_argument("--from", dest="start", type=float, default=0.0, help="start this many seconds into the lap")
+    args = ap.parse_args(argv)
+    path = FRAMES / f"{args.name}.json"
+    if not path.exists():
+        raise SystemExit(f"No fly-through {args.name}: write it first (see --help)")
+    fly = json.loads(path.read_text())
+    frames, tick = fly["frames"], fly["tick"]
+    from bridge.common import connect, load_env
+    from bridge.where import resolve_player
+    os.chdir(APP)
+    load_env(Path(".env"))
+    with connect() as rcon:
+        who = resolve_player(rcon, args.player)
+        first = max(0, min(len(frames) - 1, int(round(args.start / tick))))
+        x, y, z, yaw, pitch, _ = frames[first]
+        rcon.command(f"gamemode spectator {who}")
+        rcon.command(f"tp {who} {x} {y} {z} {yaw} {pitch}")
+        rcon.command(f'title {who} title {json.dumps({"text": fly["title"], "color": "gold"})}')
+        rcon.command(f'title {who} subtitle {json.dumps({"text": fly["label"], "color": "white"})}')
+        time.sleep(3)  # on the line first, while the chunks load
+        start, last, shown, dropped = time.monotonic(), first - 1, None, 0
+        try:
+            while True:
+                i = first + int((time.monotonic() - start) / tick)
+                if i >= len(frames):
+                    break
+                if i != last:
+                    dropped += max(0, i - last - 1)
+                    x, y, z, yaw, pitch, _ = frames[i]
+                    rcon.command(f"tp {who} {x} {y} {z} {yaw} {pitch}")
+                    bar = next((frames[k][5] for k in range(i, max(-1, i - 4), -1) if frames[k][5]), None)
+                    if bar and bar != shown:
+                        rcon.command(f'title {who} actionbar {json.dumps({"text": bar, "color": "white"})}')
+                        shown = bar
+                    last = i
+                time.sleep(max(0.0, start + (i + 1 - first) * tick - time.monotonic()))
+        finally:
+            rcon.command(f'title {who} title {json.dumps({"text": fly["time"], "color": "gold"})}')
+            rcon.command(f'title {who} subtitle {json.dumps({"text": fly["label"], "color": "white"})}')
+            rcon.command(f"gamemode creative {who}")
+    print(f"Played {fly['name']} for {who} in real time ({dropped} of {len(frames) - first} frames dropped by server lag).")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "play":
+        play(sys.argv[2:])
+    else:
+        main()
