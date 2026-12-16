@@ -142,22 +142,28 @@ def road_top(runs: list[tuple[int, int, str]], h: float) -> int | None:
     return best
 
 
+TRACK_SHARE = 0.03  # a surface under this share of F1's line is not the track (pavement, grass, an island)
 RAMP = 10      # ticks over which a sideways shift eases in before a blocked stretch and out after it
 JOIN = 12      # blocked stretches this close (in ticks) are one stretch
+
+
+def stretches_of(bad) -> list[list[int]]:
+    """Runs of blocked ticks, those JOIN ticks or closer counted as one run."""
+    out: list[list[int]] = []
+    for i in sorted(bad):
+        if out and i - out[-1][-1] <= JOIN:
+            out[-1].extend(range(out[-1][-1] + 1, i + 1))
+        else:
+            out.append([i])
+    return out
 
 
 def ease(side: list[float], bad: set[int]) -> list[float]:
     """Sideways shifts that hold through each blocked stretch (smoothed within it, never pulled back
     toward F1's line by the open road around it) and ease in and out over RAMP ticks at its ends."""
     n = len(side)
-    stretches: list[list[int]] = []
-    for i in sorted(bad):
-        if stretches and i - stretches[-1][-1] <= JOIN:
-            stretches[-1].append(i)
-        else:
-            stretches.append([i])
     out = [0.0] * n
-    for s in stretches:
+    for s in stretches_of(bad):
         a, b = s[0], s[-1]
         known = {i: side[i] for i in s if side[i]}
         if not known:
@@ -181,8 +187,9 @@ def ease(side: list[float], bad: set[int]) -> list[float]:
 
 
 def on_road(pts: list[tuple[float, float, float]]) -> list[tuple[float, float, float]]:
-    """F1's positions put on the built road: where a point's column has no open road near F1's height
-    (the line runs through a wall or a building, as in Monaco's tunnel), it moves sideways to the
+    """F1's positions put on the built road: where a point's column has no open track surface near
+    F1's height (the line runs through a wall or a building, as in Monaco's tunnel, or across a
+    pavement or island beside the track, as at Monaco's Casino Square), it moves sideways to the
     nearest column that has one; then the side shifts and the heights are smoothed. Each returned
     point stands on the road's top (y = top block + 1)."""
     n = len(pts)
@@ -195,23 +202,51 @@ def on_road(pts: list[tuple[float, float, float]]) -> list[tuple[float, float, f
     cell = lambda x, z: (math.floor(x), math.floor(z))  # noqa: E731
     col = columns([cell(p[0], p[2]) for p in pts])
     side, top = [0.0] * n, [None] * n
-    bad = [i for i, p in enumerate(pts) if road_top(col.get(cell(p[0], p[2]), []), p[1]) is None]
+
+    def surface(c: tuple[int, int], h: float) -> str | None:
+        y = road_top(col.get(c, []), h)
+        return None if y is None else block_at(col[c], y).split("[")[0]
+
+    # The track's own materials (asphalt, its lines, kerbs): what most of F1's line stands on.
+    counts: dict[str, int] = {}
+    for p in pts:
+        b = surface(cell(p[0], p[2]), p[1])
+        if b:
+            counts[b] = counts.get(b, 0) + 1
+    track = {b for b, k in counts.items() if k >= TRACK_SHARE * n}
+    print("Track surface: " + ", ".join(sorted(track)))
+    bad = [i for i, p in enumerate(pts) if surface(cell(p[0], p[2]), p[1]) not in track]
     if bad:
         offs = [o for k in range(1, SIDE + 1) for o in (k, -k)]
         col.update(columns([cell(pts[i][0] - head[i][1] * o, pts[i][2] + head[i][0] * o) for i in bad for o in offs]))
-        def ok(i: int, o: int) -> bool:
-            c = cell(pts[i][0] - head[i][1] * o, pts[i][2] + head[i][0] * o)
-            return c in col and road_top(col[c], pts[i][1]) is not None
 
-        for i in bad:
-            first = next((o for o in offs if ok(i, o)), None)
+        def ok(i: int, o: int) -> bool:
+            return surface(cell(pts[i][0] - head[i][1] * o, pts[i][2] + head[i][0] * o), pts[i][1]) in track
+
+        def shift(i: int, step: int) -> tuple[int, int] | None:
+            """The nearest track on one side, then toward its middle (of a tunnel, say), at most 6 m
+            in; and how wide the track found is."""
+            first = next((o for o in range(step, step * (SIDE + 1), step) if ok(i, o)), None)
             if first is None:
-                continue
-            step = 1 if first > 0 else -1
-            far = first  # to the middle of the road found (of a tunnel, say), at most 6 m in
+                return None
+            far = first
             while abs(far + step) <= SIDE and ok(i, far + step):
                 far += step
-            side[i] = first + step * min(6, abs(far - first) // 2)
+            return first + step * min(6, abs(far - first) // 2), abs(far - first) + 1
+
+        # One side for each off-track stretch: with track on both sides (an island, a divided road),
+        # taking the nearer side frame by frame flips the camera across the island.
+        is_bad = set(bad)
+        for stretch in stretches_of(bad):
+            stretch = [i for i in stretch if i in is_bad]  # the frames between are on the track already
+            # the near side, unless the far one is the wider road: a race track is wider than the
+            # service road or pavement strip beside it
+            found = {step: [shift(i, step) for i in stretch] for step in (1, -1)}
+            cost = {step: sum(SIDE * 2 if f is None else abs(f[0]) - 2 * min(f[1], 12) for f in v)
+                    for step, v in found.items()}
+            step = min(cost, key=cost.get)
+            for i, f in zip(stretch, found[step]):
+                side[i] = f[0] if f else 0
     side = ease(side, set(bad))
     moved = [(p[0] - head[i][1] * side[i], p[1], p[2] + head[i][0] * side[i]) for i, p in enumerate(pts)]
     col.update(columns([cell(p[0], p[2]) for p in moved]))
@@ -239,29 +274,47 @@ def block_at(runs: list[tuple[int, int, str]], y: int) -> str:
     return next((b for hi, lo, b in runs if lo <= y <= hi), "air")
 
 
-def clear_eye(pts: list[tuple[float, float, float]], head: list[tuple[float, float]], rounds: int = 3):
-    """Last pass: where the onboard eye (and the block under it) would still be in a block - a tunnel
-    wall on a bend, a barrier on a kerb - nudge the point sideways, up to 8 m, to clear air."""
-    cell = lambda x, z: (math.floor(x), math.floor(z))  # noqa: E731
+AIR = ("air", "cave_air", "void_air", "light")
+AIR_END = ("_carpet", "_button", "_torch", "short_grass", "tall_grass", "_flower", "_sapling")
+MARGIN = 0.4   # clear air the eye keeps around it, in metres
 
-    def clear(c: tuple[int, int], y: float, col) -> bool:
+
+def clear_air(block: str) -> bool:
+    """Air the camera may be in: walls, fences, bars and glass count as solid here."""
+    name = block.split("[")[0]
+    return name in AIR or name.endswith(AIR_END)
+
+
+def clear_eye(pts: list[tuple[float, float, float]], head: list[tuple[float, float]], rounds: int = 8):
+    """Last pass: where the onboard eye would be in or within MARGIN of a block (a tunnel wall on a
+    bend, a barrier or catch-fence on a kerb), nudge the point sideways, up to 8 m, to clear air.
+    Points halfway between ticks are checked too."""
+    cells = lambda x, z: [(math.floor(x + dx), math.floor(z + dz))  # noqa: E731
+                          for dx in (-MARGIN, 0, MARGIN) for dz in (-MARGIN, 0, MARGIN)]
+
+    def clear(x: float, y: float, z: float, col) -> bool:
         e = math.floor(y + 0.4 + 1.62)
-        return c in col and is_open(block_at(col[c], e)) and is_open(block_at(col[c], e - 1))
+        return all(c in col and clear_air(block_at(col[c], e)) and clear_air(block_at(col[c], e - 1))
+                   for c in cells(x, z))
+
+    def mid(i: int):
+        q = pts[min(len(pts) - 1, i + 1)]
+        return [(pts[i][k] + q[k]) / 2 for k in range(3)]
 
     n = len(pts)
     for _ in range(rounds):
-        col = columns([cell(p[0], p[2]) for p in pts])
-        blocked = [i for i, p in enumerate(pts) if not clear(cell(p[0], p[2]), p[1], col)]
+        col = columns([c for i, p in enumerate(pts) for q in (p, mid(i)) for c in cells(q[0], q[2])])
+        blocked = [i for i, p in enumerate(pts) if not clear(*p, col) or not clear(*mid(i), col)]
         if not blocked:
             break
-        offs = [o for k in range(1, 9) for o in (k, -k)]
-        at = lambda i, o: cell(pts[i][0] - head[i][1] * o, pts[i][2] + head[i][0] * o)  # noqa: E731
-        col.update(columns([at(i, o) for i in blocked for o in offs]))
+        offs = [o / 2 for k in range(1, 17) for o in (k, -k)]
+        at = lambda i, o: (pts[i][0] - head[i][1] * o, pts[i][1], pts[i][2] + head[i][0] * o)  # noqa: E731
+        col.update(columns([c for i in blocked for o in offs for c in cells(at(i, o)[0], at(i, o)[2])]))
         side = [0.0] * n
         for i in blocked:
-            o = next((o for o in offs if clear(at(i, o), pts[i][1], col)), None)
+            o = next((o for o in offs if clear(*at(i, o), col)), None)
             if o is not None:
-                side[i] = o + (1 if o > 0 else -1) * clear(at(i, o + (1 if o > 0 else -1)), pts[i][1], col)
+                side[i] = o + (0.5 if o > 0 else -0.5)  # a little further in, for the points between
         side = ease(side, set(blocked))
         pts = [(p[0] - head[i][1] * side[i], p[1], p[2] + head[i][0] * side[i]) for i, p in enumerate(pts)]
         print(f"Eye: {len(blocked)} points nudged clear of walls and barriers.")
