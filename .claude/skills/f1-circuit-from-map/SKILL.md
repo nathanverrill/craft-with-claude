@@ -107,6 +107,12 @@ passes, so the circuit grows across the world while it is built.
   - The `formula-1:f1` agent reviews the grid, pit lane, start lights and
     marshal posts.
   - `world-check` reviews the rules (fluids, what stands on what).
+  - **Room to ride under:** the start gantry, every bridge, footbridge and
+    tunnel over the lap, the pit lane or a road clears a rider on a horse:
+    at least 5 blocks of air, or the real height if more (`bridge column`
+    under each one).
+  - **No beacons left:** `bridge beacons X1 Z1 X2 Z2 --clear` over the
+    circuit's world box once the last tile is in.
 - **Reply:** the lap length in blocks against the published length, the
   landmarks built, what was guessed, and the attribution line from
   `real-world-data`.

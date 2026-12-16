@@ -1,0 +1,281 @@
+{
+ "deg": 1100,
+ "gap": 6000,
+ "plots": [
+  {
+   "code": "BHR",
+   "grand_prix": "Bahrain",
+   "circuit": "Bahrain International Circuit",
+   "lat": 26.032,
+   "lon": 50.511,
+   "centre": [
+    22207,
+    10975
+   ]
+  },
+  {
+   "code": "SAU",
+   "grand_prix": "Saudi Arabian",
+   "circuit": "Jeddah Corniche Circuit",
+   "lat": 21.632,
+   "lon": 39.104,
+   "centre": [
+    17464,
+    17542
+   ]
+  },
+  {
+   "code": "AUS",
+   "grand_prix": "Australian",
+   "circuit": "Albert Park Circuit",
+   "lat": -37.85,
+   "lon": 144.968,
+   "centre": [
+    57277,
+    34939
+   ]
+  },
+  {
+   "code": "JPN",
+   "grand_prix": "Japanese",
+   "circuit": "Suzuka Circuit",
+   "lat": 34.843,
+   "lon": 136.541,
+   "centre": [
+    46019,
+    6259
+   ]
+  },
+  {
+   "code": "CHN",
+   "grand_prix": "Chinese",
+   "circuit": "Shanghai International Circuit",
+   "lat": 31.339,
+   "lon": 121.22,
+   "centre": [
+    40801,
+    9225
+   ]
+  },
+  {
+   "code": "MIA",
+   "grand_prix": "Miami",
+   "circuit": "Miami International Autodrome",
+   "lat": 25.958,
+   "lon": -80.239,
+   "centre": [
+    -28711,
+    12491
+   ]
+  },
+  {
+   "code": "CAN",
+   "grand_prix": "Canadian",
+   "circuit": "Circuit Gilles Villeneuve",
+   "lat": 45.5,
+   "lon": -73.523,
+   "centre": [
+    -25698,
+    2625
+   ]
+  },
+  {
+   "code": "MON",
+   "grand_prix": "Monaco",
+   "circuit": "Circuit de Monaco",
+   "lat": 43.735,
+   "lon": 7.421,
+   "centre": [
+    1933,
+    11365
+   ]
+  },
+  {
+   "code": "POR",
+   "grand_prix": "Portuguese",
+   "circuit": "Algarve International Circuit",
+   "lat": 37.227,
+   "lon": -8.627,
+   "centre": [
+    -8835,
+    13601
+   ]
+  },
+  {
+   "code": "GBR",
+   "grand_prix": "British",
+   "circuit": "Silverstone Circuit",
+   "lat": 52.072,
+   "lon": -1.017,
+   "centre": [
+    -3022,
+    -2102
+   ]
+  },
+  {
+   "code": "AUT",
+   "grand_prix": "Austrian",
+   "circuit": "Red Bull Ring",
+   "lat": 47.22,
+   "lon": 14.765,
+   "centre": [
+    9613,
+    3281
+   ]
+  },
+  {
+   "code": "BEL",
+   "grand_prix": "Belgian",
+   "circuit": "Circuit de Spa-Francorchamps",
+   "lat": 50.437,
+   "lon": 5.969,
+   "centre": [
+    2600,
+    0
+   ]
+  },
+  {
+   "code": "HUN",
+   "grand_prix": "Hungarian",
+   "circuit": "Hungaroring",
+   "lat": 47.582,
+   "lon": 19.251,
+   "centre": [
+    15566,
+    2523
+   ]
+  },
+  {
+   "code": "ITA",
+   "grand_prix": "Italian",
+   "circuit": "Monza Circuit",
+   "lat": 45.616,
+   "lon": 9.281,
+   "centre": [
+    4162,
+    5793
+   ]
+  },
+  {
+   "code": "ESP",
+   "grand_prix": "Spanish",
+   "circuit": "Madring",
+   "lat": 40.465,
+   "lon": -3.616,
+   "centre": [
+    -3939,
+    10129
+   ]
+  },
+  {
+   "code": "AZE",
+   "grand_prix": "Azerbaijan",
+   "circuit": "Baku City Circuit",
+   "lat": 40.373,
+   "lon": 49.853,
+   "centre": [
+    23136,
+    5032
+   ]
+  },
+  {
+   "code": "TUR",
+   "grand_prix": "Turkish",
+   "circuit": "Istanbul Park",
+   "lat": 40.952,
+   "lon": 29.405,
+   "centre": [
+    16786,
+    8398
+   ]
+  },
+  {
+   "code": "SIN",
+   "grand_prix": "Singapore",
+   "circuit": "Marina Bay Street Circuit",
+   "lat": 1.291,
+   "lon": 103.864,
+   "centre": [
+    41083,
+    21470
+   ]
+  },
+  {
+   "code": "USA",
+   "grand_prix": "United States",
+   "circuit": "Circuit of the Americas",
+   "lat": 30.133,
+   "lon": -97.641,
+   "centre": [
+    -33620,
+    9040
+   ]
+  },
+  {
+   "code": "MEX",
+   "grand_prix": "Mexico City",
+   "circuit": "Autodromo Hermanos Rodriguez",
+   "lat": 19.404,
+   "lon": -99.091,
+   "centre": [
+    -36163,
+    14477
+   ]
+  },
+  {
+   "code": "BRA",
+   "grand_prix": "Sao Paulo",
+   "circuit": "Interlagos",
+   "lat": -23.701,
+   "lon": -46.697,
+   "centre": [
+    -20438,
+    33334
+   ]
+  },
+  {
+   "code": "LVG",
+   "grand_prix": "Las Vegas",
+   "circuit": "Las Vegas Strip Circuit",
+   "lat": 36.116,
+   "lon": -115.173,
+   "centre": [
+    -38440,
+    5464
+   ]
+  },
+  {
+   "code": "QAT",
+   "grand_prix": "Qatar",
+   "circuit": "Lusail International Circuit",
+   "lat": 25.49,
+   "lon": 51.454,
+   "centre": [
+    23189,
+    19344
+   ]
+  },
+  {
+   "code": "ABU",
+   "grand_prix": "Abu Dhabi",
+   "circuit": "Yas Marina Circuit",
+   "lat": 24.467,
+   "lon": 54.603,
+   "centre": [
+    26943,
+    14660
+   ]
+  },
+  {
+   "code": "RWA",
+   "grand_prix": "Rwanda (proposed)",
+   "circuit": "Bugesera circuit (proposed)",
+   "lat": -2.23,
+   "lon": 30.16,
+   "centre": [
+    14055,
+    27322
+   ]
+  }
+ ]
+}

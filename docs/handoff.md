@@ -2,43 +2,37 @@
 
 > Craft with Claude · © 2026 Nathan Verrill · [github.com/nathanverrill/craft-with-claude](https://github.com/nathanverrill/craft-with-claude) · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
-Where things stand on 7 December 2026, for a new session starting with no context. Read `CLAUDE.md` first; it holds the working rules. Running and fixing the stack is in `docs/runbook.md`; what everything does is in `docs/guide.md`; every command and setting is in `docs/reference.md`.
+Where things stand on 15 December 2026, for a new session starting with no context. Read `CLAUDE.md` first: it holds the working rules (credit everyone, efficiency before brute force, scripts over agents for mechanical work). Running and fixing the stack is in `docs/runbook.md`; what everything does is in `docs/guide.md`; every command and setting is in `docs/reference.md`; what is left to do is in `docs/PLAN.md` ("To do").
 
 ## State
 
-- **Branch:** `main`. 307 tests pass (`cd app && PYTHONPATH=. uvx pytest -q tests`, or `pytest` where it is installed). The latest code release on GitHub, `release-2026-12-04`, is older than `main`.
-- **Other branches:**
-  - `library`: the library (search over every agent's research and skills, its own container and MCP server), set aside on 7 December to keep the application simple. How to bring it back is in `docs/changes/2026-12-07-library-set-aside.md`.
-  - `opencode-experiment`: kept on purpose and not for merging. It swaps Claude Code for OpenCode, which doesn't apply `.claude/settings.json`, so the rules that hide secrets don't hold there.
-- **World:** the active world is `world-v9`. Apex last received `v5`; nothing has been deployed since.
-- **Running services:** may be up or down. Say "let's rock" to start what's missing.
+- **Branch:** `main`, 515 tests pass (`cd app && .venv/bin/python -m pytest -q`). Not pushed since the F1 work began: push when Nathan asks.
+- **World:** `world-v10`, the F1 world: all 25 circuits of the 2027 calendar plus Rwanda's proposed Bugesera circuit, at real size. The local server runs in Docker (`python3 -m bridge play`; stop with `docker compose --project-directory app down`). Command blocks are on (the F1 kit counter at the atlas).
+- **Apex (production):** a new server, Paper 26.3 build 277 with Geyser 2.12.2, Floodgate 2.2.5 and the MCXboxBroadcast extension (production Xbox account `craftwithclaude`), `auth-type: floodgate`, `enable-command-block=true`. The world release **F1 v1** is on the private repo `nathanverrill/craft-with-claude-worlds` as a GitHub Release (in two parts) with its credit fingerprint. **Upload to Apex through the panel or FileZilla, never the old FTP mirror:** FTPS uploads from this computer arrive cut short. `app/scripts/apex.sh` reads Apex's files (listings, configs, logs) safely.
+- **Running services:** none left running by the last session (the LEGO viewer, the phone page and every render were stopped).
 
-## What changed most recently (5 to 7 December)
+## What was built recently (10 to 15 December)
 
-1. **Placing blocks:** doors, beds, tall plants and hanging blocks go in last by exact `setblock`, since the live connection broke them. Builds placing at the same time no longer wait on each other. A pass joins its build through the build list when it is asked for in the same words (`--say`), and the saved `.nbt` holds every pass.
-2. **Checking builds:** `bridge compare` checks a grid or `.nbt` against the world cell by cell and writes a grid of just what differs. `bridge cube` grids can hold over 21,000 kinds of block (before: about 90).
-3. **Logs:** every request has an id on its status bar and in the bridge's logs. The server's own log is copied to `app/logs/minecraft/` with addresses removed as each turn ends (`bridge logs`). mcpq's debug lines are on, so the server log shows every block it places. `docs/logging.md` has the details.
-4. **Settings:** builds show a tenth at a time (`BRIDGE_GROW_STEPS`), and the bridge's limits are settings, listed in `docs/reference.md`.
-5. **Beacon:** it sits on the surface where the work is, not 10 blocks up, and a build started while flying starts on the ground below.
+1. **The F1 circuits.** Built by builder agents practising real Minecraft creators' techniques (Scar, RagePlaysGames, Keralis, zOnex, synn0, BdoubleO100, PearlescentMoon, Grian, Rizzial), from OpenStreetMap, elevation data and aerial photos (Monaco's ground from French LiDAR). The finishing pass (5 blocks of air for riders, land spilled in at the edges) was done for the last nine circuits by scripts, not agents. Each circuit's generators and plans are committed in `app/generators/circuits/<circuit>/`, so any circuit can be rebuilt with no AI.
+2. **Credit down to the block.** Every placement is signed; `bridge whomade X Y Z` (or `--look`) names the person who directed it, the coordinator and its model, the agent and its model, its skills, the creator whose technique it practised and their sources, and the data. Saved builds (`.nbt`) carry a credit tag; each release's credit record has a fingerprint (`bridge release fingerprint|verify|prove`); LEGO exports credit every part, splitting parts that span several makers by studs.
+3. **LEGO.** Three LEGO designers made from public sources: Kobe (Rok Žgalin Kobe, landmark sets to a piece budget), Tiny Brick City (microscale) and Wayne R. Tyler (real places at microscale, with Brick Sculpt's landscaping). `bridge lego --budget N` shrinks a model to a part count mechanically; the agents do the design judgement. `bridge lego-view` renders a model like a LEGO viewer (BrickLink Studio's parts library). `bridge credentials` signs the model pictures with C2PA Content Credentials (local certificate: verifiers show it untrusted).
+4. **Monaco, in both media.** The Grand Hotel hairpin as a 1,450-part set, plus two modular sections that join it (Mirabeau and the hill, 1,425 parts; the Fairmont and the tunnel, 996 parts): plan and generators in `app/builds/lego/` (gitignored, like all builds; `monaco_modular_plan.md` holds the seams and height ledger).
+5. **Renders of the world.** `bridge render` drives Chunky (path traced, CPU) on a copy of the world, with status beacons left out of the copy. Best shot so far: `app/out/monaco_heli_4.png` (camera in `app/out/monaco_heli_camera.json`, framing chosen the way synn0's composition skill describes).
+6. **Writing.** Two artifacts on claude.ai: "Every block has a name" and the essay "The economics of hijacked expertise" (Monaco in both media, LEGO Ideas and Minecraft Marketplace rules of thumb, value over effort, consent and association).
 
-## Open items
+## Open decisions for Nathan
 
-- **Undo of build #38** (the Buddha in a Williams car, world-v9): four passes landed in the sky by mistake and were cleared, but the build list's box for #38 now reaches y 225. Undoing #38 would put back far more than the town; use the backup taken before it (`app/backups/world-v9-20261207-095048.tar.gz`) instead.
-- **`--on <build>`** uses the spot the build list recorded first. For a build begun with a sketch somewhere else, that is the sketch's spot: give `--at` and `--facing` instead.
-- **Snowy biomes:** snow settles on builds there whenever the weather turns. `weather clear 7d` holds it off for a week.
-- **Watched by eye:** the tenth-at-a-time animation and the beacon on the surface pass their tests but have not been confirmed by the player in the game.
-- **Phone, unproven end to end:** a Greek or Hebrew word becoming a Minecraft command and then dark mode on the Mac has never run in one go (`app/scripts/prove_offline.sh --language=el` with a player in the game, then look for an `outside` line in `app/logs/events.jsonl`). Greek and Hebrew were tested with synthetic voices only.
-- **Ideas discussed, not built:** a review pass by the matching architect or designer after a build; a `flash` action for lightning; outside actions triggered by game events; a learning loop for misheard words.
-- **Accepted risk:** anyone on the home Wi-Fi with the pairing code can use the phone page.
-- **Old player names:** real gamertags appear in older commits only, not in current files.
+- **An Economist-style writer agent:** economist.com refuses automated reading. Sources to choose from: Nathan pastes the style guide pages, his own copy of the book, or secondary sources (weaker).
+- **The 10 low spots** left over circuits' race surfaces (`app/builds/f1_issues.md`); left as "good enough" for now.
+- **The remaining modular Monaco sections** (tower backdrop, terraces, the climb to the Casino) and swapping Technic bricks into the hairpin set's seams.
+- **Consent and association** for the creators credited (see the essay): opt-in, review before naming, payment schemes.
 
-## Secrets
+## Gotchas learned the hard way
 
-The secrets are in `app/.env`, `app/deploy.env`, `app/JOIN.txt`, `app/PHONE.txt`, `app/PHONE.png`, `app/server/` and, if it is still on disk, the set-aside library's `app/library/library.env`. All are gitignored and denied to Claude Code. How to rotate each is in the runbook.
-
-## Working preferences
-
-- **In the game:** act without asking; reply in a sentence; sketch a build at once, then hand it to the agents that fit best, chosen fresh each time, not by habit.
-- **Features:** each on its own branch, merged when it's proven. Commit and push only when asked.
-- **Pages and reports:** carry the "Craft with Claude · © 2026 Nathan Verrill · … · Not affiliated…" line at the top. Time is given as working hours; no estimates of how long Claude's own work will take.
-- **Claims:** report results honestly. If a step didn't run, say so; never present a link as proven when it wasn't.
+- **Captions:** YouTube refuses `yt-dlp` caption requests (HTTP 429) for hours. Read transcripts from the browser's transcript panel instead, save them outside the repo, and delete them once the research is written: they belong to their creators.
+- **Agents and waits:** never leave an agent or a loop waiting. A wait loop whose test matched its own command line ran for hours. Give every wait a time limit and stop stragglers.
+- **Renders take minutes:** always run a 15-second preview (`--spp 8 --size 640x360`) before a final. The Nishita sky renders black in this Chunky setup; use `"sky": "Preetham"` with the sun around 30°.
+- **Status beacons** appear wherever the latest build is while a request is open: they show in renders and screenshots taken mid-turn (`bridge render` now strips them from its copy).
+- **Live puts leave a status open:** close it (`bridge status done ... --force` if old agent bars linger) and clear the beacon (`bridge beacons X1 Z1 X2 Z2 --clear`).
+- **The build list keeps only 200 entries;** the permanent record of who placed what is the `credit` events and `app/logs/credits_backfill.jsonl`.
+- **Spend limits:** heavy multi-agent passes hit the account's limit. Prefer scripts for mechanical passes.

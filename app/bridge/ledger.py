@@ -10,7 +10,10 @@ Block entities (chest contents, sign text) are not kept. A build that changes
 more than SNAPSHOT_LIMIT cells is recorded without an undo: use a backup.
 """
 
+import contextlib
+import fcntl
 import gzip
+import os
 import json
 import re
 import time
@@ -95,13 +98,23 @@ def entries(index: Path | None = None) -> list[dict]:
         return []
 
 
+@contextlib.contextmanager
+def _exclusive(index: Path):
+    """One writer at a time: each reads the list, changes it and saves it whole,
+    so two builders saving at once would otherwise lose an entry or collide."""
+    index.parent.mkdir(parents=True, exist_ok=True)
+    with open(index.with_suffix(".lock"), "w") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        yield
+
+
 def _write(items: list[dict], index: Path) -> None:
     keep = number("BRIDGE_KEEP_BUILDS", KEEP, 1)
     for old in items[:-keep]:
         for path in old.get("undo") or []:
             undo_path(path, index).unlink(missing_ok=True)
     index.parent.mkdir(parents=True, exist_ok=True)
-    tmp = index.with_suffix(".tmp")
+    tmp = index.with_suffix(f".{os.getpid()}.tmp")  # its own file: builders save side by side
     tmp.write_text(json.dumps(items[-keep:], indent=1))
     tmp.replace(index)
 
@@ -132,7 +145,7 @@ def recent(say: str | None, index: Path | None = None, now: float | None = None)
     return None
 
 
-def update(entry_id: int, index: Path | None = None, **fields) -> None:
+def _update(entry_id: int, index: Path | None = None, **fields) -> None:
     index = index or default_index()
     items = entries(index)
     for entry in items:
@@ -141,7 +154,7 @@ def update(entry_id: int, index: Path | None = None, **fields) -> None:
     _write(items, index)
 
 
-def record(site, cells, *, name: str, say: str | None = None, origin=None, facing=None,
+def _record(site, cells, *, name: str, say: str | None = None, origin=None, facing=None,
            spec: str | None = None, into: int | None = None, index: Path | None = None,
            undo_dir: Path | None = None) -> dict:
     """Add a build, or with `into` (an entry id) add one more step to it.
@@ -172,7 +185,7 @@ def record(site, cells, *, name: str, say: str | None = None, origin=None, facin
     return entry
 
 
-def remove(entry_id: int, index: Path | None = None) -> None:
+def _remove(entry_id: int, index: Path | None = None) -> None:
     index = index or default_index()
     items = entries(index)
     for entry in items:
@@ -180,6 +193,25 @@ def remove(entry_id: int, index: Path | None = None) -> None:
             for path in entry.get("undo") or []:
                 undo_path(path, index).unlink(missing_ok=True)
     _write([e for e in items if e["id"] != entry_id], index)
+
+
+def update(entry_id: int, index: Path | None = None, **fields) -> None:
+    index = index or default_index()
+    with _exclusive(index):
+        _update(entry_id, index, **fields)
+
+
+def record(site, cells, *, index: Path | None = None, **kw) -> dict:
+    """Add a build, or with `into` (an entry id) add one more step to it (see `_record`)."""
+    index = index or default_index()
+    with _exclusive(index):
+        return _record(site, cells, index=index, **kw)
+
+
+def remove(entry_id: int, index: Path | None = None) -> None:
+    index = index or default_index()
+    with _exclusive(index):
+        _remove(entry_id, index)
 
 
 def describe(entry: dict, now: float | None = None) -> str:

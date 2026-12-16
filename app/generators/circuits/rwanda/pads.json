@@ -1,0 +1,501 @@
+{
+ "about": "Level pads graded by the ground builder (synn0-rwanda). frame 'u': rect is [east offset from the main straight's centre line from, z from, to, z to], the centre line x = 14860 - (27879 - z) * 16/620; frame 'x': [x1, z1, x2, z2] in world. level is the pad's top block y (stand on level + 1). The lap's own platform is graded to track_y of the nearest lap point, 22 m either side of the centre line, 50 m on the inside (west) along the main straight from the final curve's exit to after T1's braking (pit lane and pit building). Culvert rings and trenches lie at the platform's edge in cuttings. The compound pad is bare: cabins, containers and the batching plant are left to the buildings builder.",
+ "pads": [
+  {
+   "id": "paddock_0_0",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -80,
+    27330,
+    -51,
+    27401
+   ],
+   "level": 210
+  },
+  {
+   "id": "paddock_1_0",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -110,
+    27330,
+    -81,
+    27401
+   ],
+   "level": 204
+  },
+  {
+   "id": "paddock_2_0",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -140,
+    27330,
+    -111,
+    27401
+   ],
+   "level": 198
+  },
+  {
+   "id": "paddock_3_0",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -170,
+    27330,
+    -141,
+    27401
+   ],
+   "level": 192
+  },
+  {
+   "id": "paddock_0_1",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -80,
+    27402,
+    -51,
+    27473
+   ],
+   "level": 212
+  },
+  {
+   "id": "paddock_1_1",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -110,
+    27402,
+    -81,
+    27473
+   ],
+   "level": 206
+  },
+  {
+   "id": "paddock_2_1",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -140,
+    27402,
+    -111,
+    27473
+   ],
+   "level": 200
+  },
+  {
+   "id": "paddock_3_1",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -170,
+    27402,
+    -141,
+    27473
+   ],
+   "level": 194
+  },
+  {
+   "id": "paddock_0_2",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -80,
+    27474,
+    -51,
+    27545
+   ],
+   "level": 213
+  },
+  {
+   "id": "paddock_1_2",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -110,
+    27474,
+    -81,
+    27545
+   ],
+   "level": 207
+  },
+  {
+   "id": "paddock_2_2",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -140,
+    27474,
+    -111,
+    27545
+   ],
+   "level": 201
+  },
+  {
+   "id": "paddock_3_2",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -170,
+    27474,
+    -141,
+    27545
+   ],
+   "level": 195
+  },
+  {
+   "id": "paddock_0_3",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -80,
+    27546,
+    -51,
+    27617
+   ],
+   "level": 215
+  },
+  {
+   "id": "paddock_1_3",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -110,
+    27546,
+    -81,
+    27617
+   ],
+   "level": 209
+  },
+  {
+   "id": "paddock_2_3",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -140,
+    27546,
+    -111,
+    27617
+   ],
+   "level": 203
+  },
+  {
+   "id": "paddock_3_3",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -170,
+    27546,
+    -141,
+    27617
+   ],
+   "level": 197
+  },
+  {
+   "id": "paddock_0_4",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -80,
+    27618,
+    -51,
+    27689
+   ],
+   "level": 216
+  },
+  {
+   "id": "paddock_1_4",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -110,
+    27618,
+    -81,
+    27689
+   ],
+   "level": 210
+  },
+  {
+   "id": "paddock_2_4",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -140,
+    27618,
+    -111,
+    27689
+   ],
+   "level": 204
+  },
+  {
+   "id": "paddock_3_4",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -170,
+    27618,
+    -141,
+    27689
+   ],
+   "level": 198
+  },
+  {
+   "id": "paddock_0_5",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -80,
+    27690,
+    -51,
+    27761
+   ],
+   "level": 218
+  },
+  {
+   "id": "paddock_1_5",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -110,
+    27690,
+    -81,
+    27761
+   ],
+   "level": 212
+  },
+  {
+   "id": "paddock_2_5",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -140,
+    27690,
+    -111,
+    27761
+   ],
+   "level": 207
+  },
+  {
+   "id": "paddock_3_5",
+   "kind": "paddock terrace",
+   "frame": "u",
+   "rect": [
+    -170,
+    27690,
+    -141,
+    27761
+   ],
+   "level": 204
+  },
+  {
+   "id": "stand_1",
+   "kind": "grandstand",
+   "frame": "u",
+   "rect": [
+    23,
+    27734,
+    52,
+    27824
+   ],
+   "level": 219
+  },
+  {
+   "id": "stand_2",
+   "kind": "grandstand",
+   "frame": "u",
+   "rect": [
+    23,
+    27624,
+    52,
+    27714
+   ],
+   "level": 216
+  },
+  {
+   "id": "stand_3",
+   "kind": "grandstand",
+   "frame": "u",
+   "rect": [
+    23,
+    27514,
+    52,
+    27604
+   ],
+   "level": 214
+  },
+  {
+   "id": "stand_4",
+   "kind": "grandstand",
+   "frame": "u",
+   "rect": [
+    23,
+    27404,
+    52,
+    27494
+   ],
+   "level": 212
+  },
+  {
+   "id": "compound",
+   "kind": "site compound (cabins, containers, batching plant)",
+   "frame": "x",
+   "rect": [
+    14680,
+    27920,
+    14790,
+    28040
+   ],
+   "level": 217
+  }
+ ],
+ "heaps": [
+  [
+   13403,
+   27372,
+   9.2,
+   4.9
+  ],
+  [
+   13621,
+   27534,
+   8.9,
+   6.6
+  ],
+  [
+   13923,
+   27560,
+   7.2,
+   3.3
+  ],
+  [
+   14563,
+   27244,
+   10.0,
+   6.8
+  ],
+  [
+   14613,
+   27414,
+   7.3,
+   6.5
+  ],
+  [
+   14902,
+   27291,
+   11.0,
+   5.1
+  ],
+  [
+   14918,
+   27901,
+   13.7,
+   5.0
+  ]
+ ],
+ "haul_roads": [
+  [
+   [
+    14735,
+    28045
+   ],
+   [
+    14700,
+    28140
+   ],
+   [
+    14640,
+    28230
+   ]
+  ],
+  [
+   [
+    14735,
+    27920
+   ],
+   [
+    14760,
+    27860
+   ],
+   [
+    14775,
+    27780
+   ],
+   [
+    14770,
+    27700
+   ]
+  ],
+  [
+   [
+    14660,
+    27330
+   ],
+   [
+    14640,
+    27260
+   ],
+   [
+    14700,
+    27200
+   ]
+  ],
+  [
+   [
+    14910,
+    27610
+   ],
+   [
+    14990,
+    27620
+   ],
+   [
+    15040,
+    27700
+   ]
+  ],
+  [
+   [
+    14250,
+    27640
+   ],
+   [
+    14180,
+    27700
+   ],
+   [
+    14100,
+    27720
+   ]
+  ],
+  [
+   [
+    13760,
+    26900
+   ],
+   [
+    13700,
+    27000
+   ],
+   [
+    13650,
+    27120
+   ]
+  ],
+  [
+   [
+    13420,
+    27200
+   ],
+   [
+    13480,
+    27300
+   ],
+   [
+    13560,
+    27380
+   ]
+  ]
+ ]
+}

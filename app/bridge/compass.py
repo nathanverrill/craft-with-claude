@@ -113,6 +113,17 @@ def atlas_item(landing) -> str:
     return re.sub(r"custom_name=\{[^}]*\}", lambda m: "custom_name=" + name, made, count=1)
 
 
+F1_ATLAS = -1  # the custom data of the F1 atlas compass (build numbers are positive)
+
+
+def f1_atlas_item(landing) -> str:
+    """The F1 atlas compass: it points at the F1 atlas, and right-clicking it goes to
+    its landing pad, where a station leads to every circuit."""
+    entry = {"id": F1_ATLAS, "go": F1_ATLAS, "name": "F1 atlas", "lo": list(landing), "hi": list(landing)}
+    name = json.dumps({"text": "F1 atlas: every circuit", "color": "gold", "italic": False})
+    return re.sub(r"custom_name=\{[^}]*\}", lambda m: "custom_name=" + name, item(entry), count=1)
+
+
 def give(rcon, player: str, entries) -> int:
     """Give `player` a compass for each entry. Returns how many went in."""
     n = 0
@@ -136,5 +147,5 @@ def used(rcon, player: str) -> int | None:
     if not slot:
         return None
     reply = rcon.command(f'data get entity {player} Inventory[{{Slot:{slot[1]}b}}].components."minecraft:custom_data".{TAG}')
-    found = re.search(r"data: (\d+)", reply)
+    found = re.search(r"data: (-?\d+)", reply)
     return int(found[1]) if found else None

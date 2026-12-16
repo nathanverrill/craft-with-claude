@@ -138,6 +138,13 @@ def go_by_compass(rcon, player: str, items) -> None:
             rcon.command(f"tp {player} {pad[0] + 0.5} {pad[1]} {pad[2] + 0.5} 180 20")
             show(rcon, player, "Atlas: step into a pad's portal to go to that build")
         return
+    if build == compass.F1_ATLAS:  # the F1 atlas compass: to its landing pad, facing the map
+        from . import f1_atlas
+        pad = f1_atlas.landing()
+        if pad:
+            rcon.command(f"tp {player} {pad[0] + 0.5} {pad[1]} {pad[2] + 0.5} 180 20")
+            show(rcon, player, "F1 atlas: step into a station to go to that circuit's pole position")
+        return
     entry = next((e for e in items if e["id"] == build), None) if build else None
     if entry:
         rcon.command(f"tp {player} {go_spot(rcon, entry)}")

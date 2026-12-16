@@ -1,0 +1,3090 @@
+[
+{
+"n": 0,
+"box": [
+14806,
+219,
+27514,
+14827,
+224,
+27713
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "pit_floor",
+"structure": "pit",
+"why": "upper storeys of the pit building (3 of air between slabs); the garages on the ground floor have 5"
+},
+{
+"n": 1,
+"box": [
+14807,
+224,
+27544,
+14826,
+228,
+27683
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "pit_floor",
+"structure": "pit",
+"why": "upper storeys of the pit building (3 of air between slabs); the garages on the ground floor have 5"
+},
+{
+"n": 2,
+"box": [
+14891,
+212,
+27404,
+14899,
+212,
+27493
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_under",
+"structure": "stand1",
+"why": "the wedge under the front of the seating rake, between the stand's floor slab and the treads, closed by the 3-high front wall; the ceiling of a stair, not a passage"
+},
+{
+"n": 3,
+"box": [
+14892,
+214,
+27514,
+14900,
+214,
+27603
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_under",
+"structure": "stand2",
+"why": "the wedge under the front of the seating rake, between the stand's floor slab and the treads, closed by the 3-high front wall; the ceiling of a stair, not a passage"
+},
+{
+"n": 4,
+"box": [
+14896,
+216,
+27624,
+14904,
+216,
+27713
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_under",
+"structure": "stand3",
+"why": "the wedge under the front of the seating rake, between the stand's floor slab and the treads, closed by the 3-high front wall; the ceiling of a stair, not a passage"
+},
+{
+"n": 5,
+"box": [
+14899,
+219,
+27734,
+14907,
+219,
+27823
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_under",
+"structure": "stand4",
+"why": "the wedge under the front of the seating rake, between the stand's floor slab and the treads, closed by the 3-high front wall; the ceiling of a stair, not a passage"
+},
+{
+"n": 6,
+"box": [
+14760,
+210,
+27663,
+14771,
+212,
+27673
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "unit",
+"structure": "unit1s",
+"why": "storeys of a paddock hospitality unit (4 m storeys): rooms"
+},
+{
+"n": 7,
+"box": [
+14756,
+209,
+27554,
+14767,
+211,
+27564
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "unit",
+"structure": "unit1n",
+"why": "storeys of a paddock hospitality unit (4 m storeys): rooms"
+},
+{
+"n": 8,
+"box": [
+14911,
+227,
+27530,
+14914,
+231,
+27546
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand2",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 9,
+"box": [
+14911,
+227,
+27572,
+14914,
+231,
+27587
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand2",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 10,
+"box": [
+14915,
+229,
+27682,
+14919,
+233,
+27696
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand3",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 11,
+"box": [
+14915,
+229,
+27642,
+14918,
+233,
+27656
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand3",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 12,
+"box": [
+14909,
+226,
+27544,
+14912,
+228,
+27550
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand2",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 13,
+"box": [
+14909,
+226,
+27568,
+14912,
+228,
+27574
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand2",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 14,
+"box": [
+14913,
+228,
+27654,
+14916,
+230,
+27660
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand3",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 15,
+"box": [
+14913,
+228,
+27678,
+14916,
+230,
+27684
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand3",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 16,
+"box": [
+13265,
+209,
+26700,
+13267,
+210,
+26704
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "machine",
+"structure": null,
+"why": "a parked construction machine standing on the base course (paver hopper, dump-truck bed, excavator body over its tracks): its own undercarriage, nobody rides under it"
+},
+{
+"n": 17,
+"box": [
+13386,
+207,
+26583,
+13390,
+207,
+26585
+],
+"kind": "bridge",
+"least_air": 2,
+"reason": "machine",
+"structure": null,
+"why": "a parked construction machine standing on the base course (paver hopper, dump-truck bed, excavator body over its tracks): its own undercarriage, nobody rides under it"
+},
+{
+"n": 18,
+"box": [
+14811,
+217,
+27665,
+14811,
+219,
+27673
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "pit_wall",
+"structure": "pit",
+"why": "top of the unfinished blockwork back wall of the pit building under the first-floor slab edge: a wall, not a floor"
+},
+{
+"n": 19,
+"box": [
+14409,
+177,
+27576,
+14409,
+177,
+27582
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "machine",
+"structure": null,
+"why": "a parked construction machine standing on the base course (paver hopper, dump-truck bed, excavator body over its tracks): its own undercarriage, nobody rides under it"
+},
+{
+"n": 20,
+"box": [
+14811,
+218,
+27677,
+14811,
+220,
+27683
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "pit_wall",
+"structure": "pit",
+"why": "top of the unfinished blockwork back wall of the pit building under the first-floor slab edge: a wall, not a floor"
+},
+{
+"n": 21,
+"box": [
+14902,
+221,
+27485,
+14907,
+222,
+27485
+],
+"kind": "bridge",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand1",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 22,
+"box": [
+14898,
+219,
+27493,
+14903,
+220,
+27493
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand1",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 23,
+"box": [
+14910,
+228,
+27815,
+14915,
+229,
+27815
+],
+"kind": "bridge",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand4",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 24,
+"box": [
+14906,
+226,
+27823,
+14911,
+227,
+27823
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand4",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 25,
+"box": [
+13861,
+65,
+28427,
+13862,
+65,
+28429
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "tree",
+"structure": null,
+"why": "limb of an umbrella acacia over open savanna ground (coarse dirt is the land's own texture here, no road or path)"
+},
+{
+"n": 26,
+"box": [
+14411,
+176,
+27576,
+14414,
+176,
+27576
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "machine",
+"structure": null,
+"why": "a parked construction machine standing on the base course (paver hopper, dump-truck bed, excavator body over its tracks): its own undercarriage, nobody rides under it"
+},
+{
+"n": 27,
+"box": [
+14411,
+176,
+27582,
+14414,
+176,
+27582
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "machine",
+"structure": null,
+"why": "a parked construction machine standing on the base course (paver hopper, dump-truck bed, excavator body over its tracks): its own undercarriage, nobody rides under it"
+},
+{
+"n": 28,
+"box": [
+14898,
+219,
+27404,
+14901,
+220,
+27404
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand1",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 29,
+"box": [
+14904,
+221,
+27413,
+14907,
+222,
+27413
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand1",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 30,
+"box": [
+14911,
+225,
+27436,
+14911,
+225,
+27439
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand1",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 31,
+"box": [
+14898,
+219,
+27449,
+14901,
+220,
+27449
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand1",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 32,
+"box": [
+14911,
+225,
+27459,
+14911,
+225,
+27462
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand1",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 33,
+"box": [
+14899,
+221,
+27514,
+14902,
+222,
+27514
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand2",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 34,
+"box": [
+14899,
+221,
+27559,
+14902,
+222,
+27559
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand2",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 35,
+"box": [
+14899,
+221,
+27603,
+14902,
+222,
+27603
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand2",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 36,
+"box": [
+14903,
+223,
+27624,
+14906,
+224,
+27624
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand3",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 37,
+"box": [
+14912,
+227,
+27524,
+14912,
+227,
+27527
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand2",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 38,
+"box": [
+14912,
+227,
+27591,
+14912,
+227,
+27594
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand2",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 39,
+"box": [
+14916,
+229,
+27634,
+14916,
+229,
+27637
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand3",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 40,
+"box": [
+14903,
+223,
+27669,
+14906,
+224,
+27669
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand3",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 41,
+"box": [
+14903,
+223,
+27713,
+14906,
+224,
+27713
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand3",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 42,
+"box": [
+14906,
+226,
+27734,
+14909,
+227,
+27734
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand4",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 43,
+"box": [
+14906,
+226,
+27779,
+14909,
+227,
+27779
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand4",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 44,
+"box": [
+14916,
+229,
+27701,
+14916,
+229,
+27704
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand3",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 45,
+"box": [
+14912,
+228,
+27743,
+14915,
+229,
+27743
+],
+"kind": "tunnel",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand4",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 46,
+"box": [
+14919,
+232,
+27789,
+14919,
+232,
+27792
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand4",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 47,
+"box": [
+14087,
+204,
+28229,
+14089,
+204,
+28229
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "tree",
+"structure": null,
+"why": "limb of an umbrella acacia over open savanna ground (coarse dirt is the land's own texture here, no road or path)"
+},
+{
+"n": 48,
+"box": [
+14910,
+225,
+27422,
+14912,
+226,
+27422
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand1",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 49,
+"box": [
+14910,
+225,
+27431,
+14912,
+226,
+27431
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand1",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 50,
+"box": [
+14910,
+225,
+27467,
+14912,
+226,
+27467
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand1",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 51,
+"box": [
+14915,
+229,
+27642,
+14917,
+230,
+27642
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand3",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 52,
+"box": [
+14915,
+229,
+27696,
+14917,
+230,
+27696
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand3",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 53,
+"box": [
+14918,
+232,
+27752,
+14920,
+233,
+27752
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand4",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 54,
+"box": [
+14918,
+232,
+27761,
+14920,
+233,
+27761
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand4",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 55,
+"box": [
+14919,
+232,
+27767,
+14919,
+232,
+27769
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand4",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 56,
+"box": [
+14918,
+232,
+27797,
+14920,
+233,
+27797
+],
+"kind": "gantry",
+"least_air": 2,
+"reason": "stand_seats",
+"structure": "stand4",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 57,
+"box": [
+14905,
+222,
+27443,
+14905,
+222,
+27448
+],
+"kind": "gantry",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand1",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 58,
+"box": [
+14905,
+222,
+27450,
+14905,
+222,
+27455
+],
+"kind": "gantry",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand1",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 59,
+"box": [
+14906,
+224,
+27515,
+14906,
+224,
+27520
+],
+"kind": "gantry",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand2",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 60,
+"box": [
+14910,
+226,
+27625,
+14910,
+226,
+27630
+],
+"kind": "gantry",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand3",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 61,
+"box": [
+14906,
+224,
+27598,
+14906,
+224,
+27602
+],
+"kind": "gantry",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand2",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 62,
+"box": [
+14910,
+226,
+27708,
+14910,
+226,
+27712
+],
+"kind": "gantry",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand3",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 63,
+"box": [
+14913,
+229,
+27773,
+14913,
+229,
+27777
+],
+"kind": "bridge",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand4",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 64,
+"box": [
+12986,
+62,
+26286,
+12986,
+64,
+26289
+],
+"kind": "tunnel",
+"least_air": 3,
+"reason": "other",
+"structure": null,
+"why": "natural overhang of the vanilla land at the box's west edge (mossy cobblestone ledge over coarse dirt), no way"
+},
+{
+"n": 65,
+"box": [
+12939,
+64,
+26799,
+12940,
+64,
+26801
+],
+"kind": "gantry",
+"least_air": 3,
+"reason": "tree",
+"structure": null,
+"why": "limb of an umbrella acacia over open savanna ground (coarse dirt is the land's own texture here, no road or path)"
+},
+{
+"n": 66,
+"box": [
+14902,
+221,
+27440,
+14905,
+222,
+27440
+],
+"kind": "opening",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand1",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 67,
+"box": [
+14902,
+221,
+27458,
+14905,
+222,
+27458
+],
+"kind": "opening",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand1",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 68,
+"box": [
+14903,
+223,
+27523,
+14906,
+224,
+27523
+],
+"kind": "opening",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand2",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 69,
+"box": [
+14903,
+223,
+27550,
+14906,
+224,
+27550
+],
+"kind": "opening",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand2",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 70,
+"box": [
+14903,
+223,
+27568,
+14906,
+224,
+27568
+],
+"kind": "opening",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand2",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 71,
+"box": [
+14903,
+223,
+27595,
+14906,
+224,
+27595
+],
+"kind": "opening",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand2",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 72,
+"box": [
+14907,
+225,
+27633,
+14910,
+226,
+27633
+],
+"kind": "opening",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand3",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 73,
+"box": [
+14907,
+225,
+27660,
+14910,
+226,
+27660
+],
+"kind": "opening",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand3",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 74,
+"box": [
+14907,
+225,
+27678,
+14910,
+226,
+27678
+],
+"kind": "opening",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand3",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 75,
+"box": [
+14907,
+225,
+27705,
+14910,
+226,
+27705
+],
+"kind": "opening",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand3",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 76,
+"box": [
+14910,
+228,
+27770,
+14913,
+229,
+27770
+],
+"kind": "opening",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand4",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 77,
+"box": [
+14910,
+228,
+27788,
+14913,
+229,
+27788
+],
+"kind": "opening",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand4",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 78,
+"box": [
+14913,
+229,
+27735,
+14913,
+229,
+27738
+],
+"kind": "tunnel",
+"least_air": 3,
+"reason": "stand_seats",
+"structure": "stand4",
+"why": "on the grandstand's seating rake: precast treads and seats under the roof truss (iron bars) or the clad wave roof; seating rows nobody rides on"
+},
+{
+"n": 79,
+"box": [
+14212,
+189,
+28055,
+14212,
+189,
+28057
+],
+"kind": "gantry",
+"least_air": 3,
+"reason": "tree",
+"structure": null,
+"why": "limb of an umbrella acacia over open savanna ground (coarse dirt is the land's own texture here, no road or path)"
+},
+{
+"n": 80,
+"box": [
+14673,
+171,
+27036,
+14675,
+171,
+27036
+],
+"kind": "gantry",
+"least_air": 3,
+"reason": "tree",
+"structure": null,
+"why": "limb of an umbrella acacia over open savanna ground (coarse dirt is the land's own texture here, no road or path)"
+},
+{
+"n": 81,
+"box": [
+14992,
+216,
+27952,
+14994,
+217,
+27952
+],
+"kind": "gantry",
+"least_air": 3,
+"reason": "tree",
+"structure": null,
+"why": "limb of an umbrella acacia over open savanna ground (coarse dirt is the land's own texture here, no road or path)"
+},
+{
+"n": 82,
+"box": [
+14756,
+207,
+27523,
+14767,
+207,
+27534
+],
+"kind": "bridge",
+"least_air": 4,
+"reason": "unit",
+"structure": "unit2n",
+"why": "storeys of a paddock hospitality unit (4 m storeys): rooms"
+},
+{
+"n": 83,
+"box": [
+14761,
+212,
+27693,
+14772,
+212,
+27704
+],
+"kind": "bridge",
+"least_air": 4,
+"reason": "unit",
+"structure": "unit2s",
+"why": "storeys of a paddock hospitality unit (4 m storeys): rooms"
+},
+{
+"n": 84,
+"box": [
+14757,
+209,
+27584,
+14767,
+209,
+27593
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "unit",
+"structure": "unit0n",
+"why": "storeys of a paddock hospitality unit (4 m storeys): rooms"
+},
+{
+"n": 85,
+"box": [
+14759,
+210,
+27634,
+14769,
+210,
+27643
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "unit",
+"structure": "unit0s",
+"why": "storeys of a paddock hospitality unit (4 m storeys): rooms"
+},
+{
+"n": 86,
+"box": [
+13372,
+252,
+28205,
+13376,
+252,
+28211
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house256",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 87,
+"box": [
+13257,
+259,
+28114,
+13261,
+259,
+28120
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house225",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 88,
+"box": [
+13642,
+249,
+27550,
+13643,
+249,
+27557
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house158",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 89,
+"box": [
+13643,
+249,
+27554,
+13644,
+249,
+27561
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house158",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 90,
+"box": [
+14212,
+198,
+26685,
+14218,
+198,
+26689
+],
+"kind": "bridge",
+"least_air": 4,
+"reason": "house",
+"structure": "house68",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 91,
+"box": [
+13054,
+266,
+28407,
+13060,
+266,
+28409
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house304",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 92,
+"box": [
+13108,
+265,
+28204,
+13116,
+265,
+28205
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house258",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 93,
+"box": [
+13168,
+257,
+28404,
+13170,
+257,
+28411
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house303",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 94,
+"box": [
+15050,
+214,
+27386,
+15056,
+214,
+27388
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house152",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 95,
+"box": [
+13084,
+265,
+28186,
+13092,
+265,
+28186
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house247",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 96,
+"box": [
+13244,
+260,
+28251,
+13246,
+260,
+28257
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house273",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 97,
+"box": [
+13374,
+252,
+28214,
+13381,
+252,
+28215
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house256",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 98,
+"box": [
+13147,
+263,
+28155,
+13153,
+263,
+28156
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house239",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 99,
+"box": [
+13210,
+263,
+28077,
+13216,
+263,
+28079
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house217",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 100,
+"box": [
+13610,
+246,
+27540,
+13611,
+246,
+27546
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house157",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 101,
+"box": [
+14556,
+168,
+27110,
+14563,
+168,
+27111
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house108",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 102,
+"box": [
+14811,
+218,
+27685,
+14811,
+218,
+27693
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "pit_wall",
+"structure": "pit",
+"why": "top of the unfinished blockwork back wall of the pit building under the first-floor slab edge: a wall, not a floor"
+},
+{
+"n": 103,
+"box": [
+14812,
+218,
+27695,
+14812,
+218,
+27703
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "pit_wall",
+"structure": "pit",
+"why": "top of the unfinished blockwork back wall of the pit building under the first-floor slab edge: a wall, not a floor"
+},
+{
+"n": 104,
+"box": [
+13238,
+260,
+28250,
+13238,
+260,
+28257
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house273",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 105,
+"box": [
+12969,
+253,
+27898,
+12975,
+253,
+27899
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house181",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 106,
+"box": [
+13043,
+267,
+28123,
+13049,
+267,
+28124
+],
+"kind": "bridge",
+"least_air": 4,
+"reason": "house",
+"structure": "house228",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 107,
+"box": [
+13558,
+243,
+28125,
+13560,
+243,
+28130
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house230",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 108,
+"box": [
+14556,
+170,
+27048,
+14563,
+170,
+27048
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house102",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 109,
+"box": [
+15167,
+215,
+27274,
+15168,
+215,
+27280
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house131",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 110,
+"box": [
+13549,
+225,
+27133,
+13554,
+225,
+27134
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house112",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 111,
+"box": [
+14557,
+168,
+27109,
+14563,
+168,
+27109
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house108",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 112,
+"box": [
+14807,
+215,
+27535,
+14807,
+215,
+27541
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "pit_wall",
+"structure": "pit",
+"why": "top of the unfinished blockwork back wall of the pit building under the first-floor slab edge: a wall, not a floor"
+},
+{
+"n": 113,
+"box": [
+15168,
+215,
+27276,
+15169,
+215,
+27281
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house131",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 114,
+"box": [
+13034,
+268,
+28333,
+13038,
+268,
+28334
+],
+"kind": "bridge",
+"least_air": 4,
+"reason": "house",
+"structure": "house288",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 115,
+"box": [
+13076,
+265,
+28185,
+13077,
+265,
+28189
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house247",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 116,
+"box": [
+13077,
+265,
+28190,
+13082,
+265,
+28190
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house247",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 117,
+"box": [
+13102,
+265,
+28229,
+13106,
+265,
+28230
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house264",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 118,
+"box": [
+13199,
+226,
+27336,
+13203,
+226,
+27337
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house142",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 119,
+"box": [
+13386,
+252,
+28208,
+13386,
+252,
+28213
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house256",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 120,
+"box": [
+13019,
+255,
+27848,
+13023,
+255,
+27849
+],
+"kind": "bridge",
+"least_air": 4,
+"reason": "house",
+"structure": "house173",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 121,
+"box": [
+13219,
+261,
+28142,
+13223,
+261,
+28143
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house236",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 122,
+"box": [
+13333,
+258,
+27977,
+13338,
+258,
+27977
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house191",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 123,
+"box": [
+14393,
+180,
+26664,
+14394,
+180,
+26668
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house64",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 124,
+"box": [
+14536,
+166,
+26627,
+14537,
+166,
+26631
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house58",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 125,
+"box": [
+14812,
+218,
+27705,
+14812,
+218,
+27710
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "pit_wall",
+"structure": "pit",
+"why": "top of the unfinished blockwork back wall of the pit building under the first-floor slab edge: a wall, not a floor"
+},
+{
+"n": 126,
+"box": [
+13079,
+265,
+28187,
+13083,
+265,
+28187
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house247",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 127,
+"box": [
+13085,
+266,
+28267,
+13089,
+266,
+28267
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house278",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 128,
+"box": [
+13089,
+265,
+28190,
+13093,
+265,
+28190
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house247",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 129,
+"box": [
+13131,
+264,
+28316,
+13131,
+264,
+28320
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house284",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 130,
+"box": [
+13181,
+263,
+28163,
+13181,
+263,
+28167
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house240",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 131,
+"box": [
+13252,
+261,
+28285,
+13256,
+261,
+28285
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house282",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 132,
+"box": [
+13182,
+226,
+27368,
+13186,
+226,
+27368
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house149",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 133,
+"box": [
+13321,
+256,
+28350,
+13321,
+256,
+28354
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house292",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 134,
+"box": [
+13380,
+252,
+28204,
+13384,
+252,
+28204
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house256",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 135,
+"box": [
+12995,
+253,
+27888,
+12999,
+253,
+27888
+],
+"kind": "bridge",
+"least_air": 4,
+"reason": "house",
+"structure": "house177",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 136,
+"box": [
+13639,
+248,
+27534,
+13639,
+248,
+27538
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house156",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 137,
+"box": [
+13372,
+257,
+28064,
+13372,
+257,
+28068
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house215",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 138,
+"box": [
+13408,
+258,
+27782,
+13408,
+258,
+27786
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house170",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 139,
+"box": [
+13548,
+255,
+27866,
+13548,
+255,
+27870
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house175",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 140,
+"box": [
+13551,
+255,
+27873,
+13555,
+255,
+27873
+],
+"kind": "bridge",
+"least_air": 4,
+"reason": "house",
+"structure": "house175",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 141,
+"box": [
+13553,
+243,
+28124,
+13557,
+243,
+28124
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house230",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 142,
+"box": [
+14287,
+166,
+26347,
+14291,
+166,
+26347
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house11",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 143,
+"box": [
+14655,
+166,
+26962,
+14655,
+166,
+26966
+],
+"kind": "bridge",
+"least_air": 4,
+"reason": "pavilion",
+"structure": "pavilions",
+"why": "round thatched pavilion by the lake arm: its 1-block thatch eave ring outside the wall and the room inside it"
+},
+{
+"n": 144,
+"box": [
+14655,
+166,
+26994,
+14655,
+166,
+26998
+],
+"kind": "bridge",
+"least_air": 4,
+"reason": "pavilion",
+"structure": "pavilions",
+"why": "round thatched pavilion by the lake arm: its 1-block thatch eave ring outside the wall and the room inside it"
+},
+{
+"n": 145,
+"box": [
+14658,
+166,
+26959,
+14662,
+166,
+26959
+],
+"kind": "bridge",
+"least_air": 4,
+"reason": "pavilion",
+"structure": "pavilions",
+"why": "round thatched pavilion by the lake arm: its 1-block thatch eave ring outside the wall and the room inside it"
+},
+{
+"n": 146,
+"box": [
+14665,
+166,
+26962,
+14665,
+166,
+26966
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "pavilion",
+"structure": "pavilions",
+"why": "round thatched pavilion by the lake arm: its 1-block thatch eave ring outside the wall and the room inside it"
+},
+{
+"n": 147,
+"box": [
+14658,
+166,
+26969,
+14662,
+166,
+26969
+],
+"kind": "bridge",
+"least_air": 4,
+"reason": "pavilion",
+"structure": "pavilions",
+"why": "round thatched pavilion by the lake arm: its 1-block thatch eave ring outside the wall and the room inside it"
+},
+{
+"n": 148,
+"box": [
+14667,
+168,
+26978,
+14667,
+168,
+26982
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "pavilion",
+"structure": "pavilions",
+"why": "round thatched pavilion by the lake arm: its 1-block thatch eave ring outside the wall and the room inside it"
+},
+{
+"n": 149,
+"box": [
+14658,
+166,
+26991,
+14662,
+166,
+26991
+],
+"kind": "bridge",
+"least_air": 4,
+"reason": "pavilion",
+"structure": "pavilions",
+"why": "round thatched pavilion by the lake arm: its 1-block thatch eave ring outside the wall and the room inside it"
+},
+{
+"n": 150,
+"box": [
+14665,
+166,
+26994,
+14665,
+166,
+26998
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "pavilion",
+"structure": "pavilions",
+"why": "round thatched pavilion by the lake arm: its 1-block thatch eave ring outside the wall and the room inside it"
+},
+{
+"n": 151,
+"box": [
+14658,
+166,
+27001,
+14662,
+166,
+27001
+],
+"kind": "bridge",
+"least_air": 4,
+"reason": "pavilion",
+"structure": "pavilions",
+"why": "round thatched pavilion by the lake arm: its 1-block thatch eave ring outside the wall and the room inside it"
+},
+{
+"n": 152,
+"box": [
+14673,
+168,
+26972,
+14677,
+168,
+26972
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "pavilion",
+"structure": "pavilions",
+"why": "round thatched pavilion by the lake arm: its 1-block thatch eave ring outside the wall and the room inside it"
+},
+{
+"n": 153,
+"box": [
+14683,
+168,
+26978,
+14683,
+168,
+26982
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "pavilion",
+"structure": "pavilions",
+"why": "round thatched pavilion by the lake arm: its 1-block thatch eave ring outside the wall and the room inside it"
+},
+{
+"n": 154,
+"box": [
+14673,
+168,
+26988,
+14677,
+168,
+26988
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "pavilion",
+"structure": "pavilions",
+"why": "round thatched pavilion by the lake arm: its 1-block thatch eave ring outside the wall and the room inside it"
+},
+{
+"n": 155,
+"box": [
+13031,
+268,
+28328,
+13031,
+268,
+28331
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house288",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 156,
+"box": [
+13102,
+265,
+28211,
+13102,
+265,
+28214
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house258",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 157,
+"box": [
+13113,
+265,
+28212,
+13116,
+265,
+28212
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house258",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 158,
+"box": [
+13109,
+265,
+28226,
+13112,
+265,
+28226
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house264",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 159,
+"box": [
+13125,
+264,
+28321,
+13125,
+264,
+28324
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house284",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 160,
+"box": [
+13197,
+262,
+28276,
+13200,
+262,
+28276
+],
+"kind": "bridge",
+"least_air": 4,
+"reason": "house",
+"structure": "house280",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 161,
+"box": [
+13238,
+260,
+28248,
+13241,
+260,
+28248
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house273",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 162,
+"box": [
+13254,
+261,
+28289,
+13254,
+261,
+28292
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house282",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 163,
+"box": [
+13250,
+261,
+28293,
+13253,
+261,
+28293
+],
+"kind": "bridge",
+"least_air": 4,
+"reason": "house",
+"structure": "house282",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 164,
+"box": [
+13168,
+222,
+27344,
+13171,
+222,
+27344
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house145",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 165,
+"box": [
+13357,
+252,
+28231,
+13358,
+252,
+28233
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "house",
+"structure": "house265",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 166,
+"box": [
+13407,
+253,
+28366,
+13410,
+253,
+28366
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house296",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 167,
+"box": [
+13043,
+254,
+27832,
+13046,
+254,
+27832
+],
+"kind": "bridge",
+"least_air": 4,
+"reason": "house",
+"structure": "house171",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 168,
+"box": [
+13043,
+267,
+28122,
+13046,
+267,
+28122
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house228",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 169,
+"box": [
+13148,
+263,
+28157,
+13151,
+263,
+28157
+],
+"kind": "bridge",
+"least_air": 4,
+"reason": "house",
+"structure": "house239",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 170,
+"box": [
+13543,
+225,
+27145,
+13546,
+225,
+27145
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house113",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 171,
+"box": [
+13642,
+248,
+27536,
+13642,
+248,
+27539
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house156",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 172,
+"box": [
+13643,
+248,
+27540,
+13643,
+248,
+27543
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house156",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 173,
+"box": [
+13371,
+257,
+28069,
+13371,
+257,
+28072
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house215",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 174,
+"box": [
+13407,
+258,
+27779,
+13410,
+258,
+27779
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house170",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 175,
+"box": [
+13551,
+255,
+27866,
+13554,
+255,
+27866
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house175",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 176,
+"box": [
+13556,
+255,
+27869,
+13556,
+255,
+27872
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house175",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 177,
+"box": [
+13553,
+243,
+28130,
+13556,
+243,
+28130
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house230",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 178,
+"box": [
+14486,
+167,
+26519,
+14489,
+167,
+26519
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house44",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 179,
+"box": [
+14219,
+198,
+26685,
+14219,
+198,
+26688
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house68",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 180,
+"box": [
+14806,
+214,
+27515,
+14806,
+214,
+27518
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "pit_wall",
+"structure": "pit",
+"why": "top of the unfinished blockwork back wall of the pit building under the first-floor slab edge: a wall, not a floor"
+},
+{
+"n": 181,
+"box": [
+15059,
+213,
+27264,
+15059,
+213,
+27267
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house129",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 182,
+"box": [
+15107,
+216,
+27310,
+15110,
+216,
+27310
+],
+"kind": "tunnel",
+"least_air": 4,
+"reason": "house",
+"structure": "house139",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 183,
+"box": [
+13084,
+265,
+28192,
+13086,
+265,
+28192
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "house",
+"structure": "house247",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 184,
+"box": [
+13114,
+265,
+28227,
+13116,
+265,
+28227
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "house",
+"structure": "house264",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 185,
+"box": [
+13136,
+262,
+28344,
+13138,
+262,
+28344
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "house",
+"structure": "house290",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 186,
+"box": [
+13240,
+260,
+28259,
+13242,
+260,
+28259
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "house",
+"structure": "house273",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 187,
+"box": [
+13188,
+262,
+28083,
+13190,
+262,
+28083
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "house",
+"structure": "house216",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 188,
+"box": [
+13516,
+256,
+27911,
+13518,
+256,
+27911
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "house",
+"structure": "house183",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 189,
+"box": [
+14807,
+215,
+27531,
+14807,
+215,
+27533
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "pit_wall",
+"structure": "pit",
+"why": "top of the unfinished blockwork back wall of the pit building under the first-floor slab edge: a wall, not a floor"
+},
+{
+"n": 190,
+"box": [
+15051,
+214,
+27389,
+15053,
+214,
+27389
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "house",
+"structure": "house152",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 191,
+"box": [
+15098,
+211,
+27241,
+15100,
+211,
+27241
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "house",
+"structure": "house123",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+},
+{
+"n": 192,
+"box": [
+15125,
+212,
+27223,
+15127,
+212,
+27223
+],
+"kind": "gantry",
+"least_air": 4,
+"reason": "house",
+"structure": "house120",
+"why": "room inside one of the village houses already on the land (packed-mud floor, walls 3 high, hipped roof 3 to 5 over the floor); every low cell is inside the house footprint"
+}
+]

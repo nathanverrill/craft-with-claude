@@ -1,0 +1,28 @@
+{
+  "version": "mead LIGHTING.md, part for synn0 (2026-12-12)",
+  "source": "app/builds/marina_bay/LIGHTING.md, 'Part for synn0: ground and water'",
+  "keep_off_lap": 15,
+  "posts": [
+    {"where": "promenade", "spacing": 8, "inset": 0, "keep_off_lap": 15,
+     "stack": ["polished_deepslate_wall", "lantern"],
+     "under": {"block": "sea_lantern", "y": 63}},
+    {"where": "street", "spacing": 25, "inset": 1, "keep_off_lap": 15,
+     "roads": ["trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "trunk_link", "primary_link", "secondary_link", "tertiary_link"],
+     "stack": ["polished_deepslate_wall", "polished_deepslate_wall", "polished_deepslate_wall", "polished_deepslate_wall", "polished_deepslate_wall", "polished_deepslate_wall"],
+     "arm": "polished_deepslate_slab[type=top]", "hang": "lantern[hanging=true]",
+     "zones": [
+       {"name": "Marina Centre (cool)", "box": [40900, 20700, 41850, 21750], "top": "end_rod[facing=up]", "arm": null, "hang": null},
+       {"name": "Marina Bay Sands and Marina South (cool)", "box": [40950, 21800, 42900, 23100], "top": "end_rod[facing=up]", "arm": null, "hang": null}
+     ]},
+    {"where": "park_path", "spacing": 10, "inset": 1, "keep_off_lap": 15, "covers": "gGFS",
+     "flush": "verdant_froglight", "cap": "moss_carpet"}
+  ],
+  "canopy_uplight": {"block": "shroomlight", "trees": ["rain", "angsana", "tembusu"], "chance": 0.33, "keep_off_lap": 25},
+  "quay_glow": null,
+  "reflections": [
+    {"name": "Marina Bay Sands", "centre": [41250, 22000], "radius": 260, "glass": ["light_blue_stained_glass", "cyan_stained_glass"], "light": "sea_lantern", "length": [6, 15], "every": 3, "keep": 0.33, "y": [60, 61]},
+    {"name": "Singapore Flyer", "centre": [41660, 21480], "radius": 150, "glass": ["light_blue_stained_glass", "cyan_stained_glass"], "light": "sea_lantern", "length": [6, 15], "every": 3, "keep": 0.33, "y": [60, 61]},
+    {"name": "The Fullerton", "centre": [40540, 21840], "radius": 100, "glass": ["orange_stained_glass"], "light": "shroomlight", "length": [6, 15], "every": 3, "keep": 0.33, "y": [60, 61]},
+    {"name": "Esplanade", "centre": [40800, 21440], "radius": 140, "glass": ["orange_stained_glass"], "light": "shroomlight", "length": [6, 15], "every": 3, "keep": 0.33, "y": [60, 61]}
+  ]
+}

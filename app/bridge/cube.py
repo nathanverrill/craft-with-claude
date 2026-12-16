@@ -39,7 +39,7 @@ from pathlib import Path
 from . import ledger, stats, worlds
 from .common import BUILDS_DIR, flush_if_changed, shown
 from .geometry import FACINGS, cell_commands, check_command, local_to_world, world_block, world_command
-from .placing import run_with_status
+from .placing import held_loaded, run_with_status
 from .rcon import Rcon, RconError
 from .region import AIR, World, block_name, parse_nbt
 from .where import placement, player_pose, resolve_player
@@ -240,7 +240,8 @@ def compare(cells: dict, world, origin, forward) -> list[dict]:
 def cmd_cube(rcon: Rcon, args) -> None:
     """Write what a cube holds now as a grid a builder can edit and `put` back."""
     forward = dict(FACINGS)[args.facing]
-    flush_if_changed(rcon, args.flush)  # reads the save on disk
+    if not getattr(args, "offline", False):  # offline: the files are the world, nothing to flush
+        flush_if_changed(rcon, args.flush)  # reads the save on disk
     world = World(os.environ.get("WORLD_REGION_DIR") or worlds.region_dir())
     at = list(args.at)
     cells = from_world(world, at, forward, args.size)
@@ -278,7 +279,8 @@ def cmd_compare(rcon: Rcon, args) -> None:
         raise SystemExit(f"{args.file}: {e}") from e
     name = args.name or header.get("name") or Path(args.file).stem
     at, facing = put_where(args, header)
-    flush_if_changed(rcon, args.flush)  # reads the save on disk
+    if not getattr(args, "offline", False):  # offline: the files are the world, nothing to flush
+        flush_if_changed(rcon, args.flush)  # reads the save on disk
     world = World(os.environ.get("WORLD_REGION_DIR") or worlds.region_dir())
     diffs = compare(cells, world, at, dict(FACINGS)[facing])
     kinds: dict[str, int] = {}
@@ -313,10 +315,12 @@ def cmd_compare(rcon: Rcon, args) -> None:
     sys.exit(1)
 
 
-def save_build(name: str, cells: dict, at, facing: str, say: str | None) -> Path:
+def save_build(name: str, cells: dict, at, facing: str, say: str | None, by: str | None = None) -> Path:
     """Save a put as builds/<name>.nbt. A later pass of the same build (the
     same ledger entry, in the same frame) is added to what the file holds, so
-    the file is the whole build, not its last pass."""
+    the file is the whole build, not its last pass. The file carries its
+    credit tag (bridge/credit_tag.py): director, who placed it, the words, entry, time, world."""
+    from . import credit_tag
     from .structure import structure_bytes
     saved = BUILDS_DIR / f"{ledger.slug(name)}.nbt"
     entry = ledger.recent(say or name)
@@ -331,7 +335,14 @@ def save_build(name: str, cells: dict, at, facing: str, say: str | None) -> Path
     palette: dict[str, int] = {}
     blocks = [(r + half, u, f, palette.setdefault(b, len(palette))) for (r, u, f), b in cells.items()]
     BUILDS_DIR.mkdir(exist_ok=True)
-    saved.write_bytes(structure_bytes(size, list(palette), blocks))
+    crew = [c for c in (entry or {}).get("crew", []) if c != by] + ([by] if by else [])
+    try:
+        world = worlds.level()
+    except SystemExit:
+        world = None
+    tag = credit_tag.fields(by=", ".join(crew) or None, say=say or name, entry=entry and entry["id"],
+                            time=stats.now_iso(), world=world)
+    saved.write_bytes(credit_tag.with_tag(structure_bytes(size, list(palette), blocks), tag, 9))
     if entry:
         ledger.update(entry["id"], saved=saved.name)
     return saved
@@ -377,12 +388,13 @@ def cmd_put(rcon: Rcon, args) -> tuple:
         pos, _ = player_pose(rcon, resolve_player(rcon, args.player))
     except RconError:
         pos = at
-    sent, problems = run_with_status(rcon, name, cmds, args.pace, pos, args.say,
-                                     record={"origin": list(at), "facing": facing}, by=args.by)
+    with held_loaded(rcon, {(x, z) for x, _, z in world}):
+        sent, problems = run_with_status(rcon, name, cmds, args.pace, pos, args.say,
+                                         record={"origin": list(at), "facing": facing}, by=args.by)
     print(f"Put {name} ({size[0]}x{size[1]}x{size[2]}, {len(cells)} blocks) at "
           f"{at[0]} {at[1]} {at[2]} facing {facing}: {sent} commands")
     if Path(args.file).suffix != ".nbt":  # keep it as a standard structure file, to put again anywhere
-        saved = save_build(name, cells, at, facing, args.say)
+        saved = save_build(name, cells, at, facing, args.say, getattr(args, "by", None))
         print(f"Saved as {shown(saved)}: `bridge put {shown(saved)} --look` puts another one where you look")
     if problems:
         print(f"{len(problems)} distinct errors, e.g.: {min(problems)}")

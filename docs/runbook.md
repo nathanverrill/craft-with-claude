@@ -52,9 +52,11 @@ Back up before large clears, terrain changes or anything over existing builds. U
 
 ## Deploy to Apex
 
-Only when asked. Run `/deploy` in Claude Code: it works out the version from the active world, shows a dry run, asks before uploading, uploads the world as its own folder, archives it and cuts the GitHub release. To make it live, set the World field in the Apex panel to the folder name and restart. To roll back, set the previous name.
+Only when asked. Run `/deploy` in Claude Code: it makes the next numbered world release with `bridge release` (the whole world for a v1, only the changed files after that), asks before publishing, and publishes it on the private repo `nathanverrill/craft-with-claude-worlds`. Upload it yourself in the Apex panel's file manager and unzip it there, server stopped: uploads over FTPS to the current Apex server arrive cut short, so the old FTP mirror (`app/scripts/deploy.sh`) is not used. For a v1, set the World field in the panel to the world's folder name; to roll back an update, unzip the previous release over it. Details in `docs/reference.md`, World releases.
 
-If the upload fails with "530 Authentication failed", the Apex login in `app/deploy.env` is wrong or changed: update it from the Apex panel's FTP page.
+`app/scripts/apex.sh` reads the Apex server's files (listings, configs, logs) with the login in `app/deploy.env`. If it fails with "530 Authentication failed", that login is wrong or changed: update it from the Apex panel's FTP page.
+
+The Apex server needs Paper on the same Minecraft version as the world, Geyser, Floodgate and the MCXboxBroadcast extension for Bedrock players, `auth-type: floodgate` in Geyser's config, and `enable-command-block=true` for the F1 kit counter.
 
 ## Troubleshooting
 

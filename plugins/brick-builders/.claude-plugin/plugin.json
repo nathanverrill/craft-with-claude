@@ -1,6 +1,6 @@
 {
   "name": "brick-builders",
-  "description": "LEGO builders for Craft with Claude: Deepak Shenoy, Nathan Sawaya, Jamie Berard, Paweł Kmieć (Sariel), Jason Allemann, Allan Bedford and Tom Alphin. Each builds in the world so `bridge lego` turns the build into a real LEGO model and parts list. LEGO is a trademark of the LEGO Group, which does not sponsor, authorize or endorse this plugin.",
-  "version": "1.0.0",
+  "description": "LEGO builders for Craft with Claude: Deepak Shenoy, Nathan Sawaya, Jamie Berard, Paweł Kmieć (Sariel), Jason Allemann, Allan Bedford, Tom Alphin, Rok Žgalin Kobe (landmark sets to a piece budget) Tiny Brick City (shrinking to microscale) and Wayne R. Tyler (real places at microscale, with Brick Sculpt's landscaping). Each builds in the world so `bridge lego` turns the build into a real LEGO model and parts list. LEGO is a trademark of the LEGO Group, which does not sponsor, authorize or endorse this plugin.",
+  "version": "1.2.0",
   "license": "MIT"
 }

@@ -1,0 +1,98 @@
+{
+ "way/325793773": {
+  "name": "One Raffles Place Tower 1",
+  "real_height_m": 283.0,
+  "real_top_y": 350,
+  "roof_y": 315,
+  "parapet_y": 316,
+  "ground_y": 67
+ },
+ "way/335167823": {
+  "name": "UOB Plaza Tower 1",
+  "real_height_m": 255.0,
+  "real_top_y": 323,
+  "roof_y": 315,
+  "parapet_y": 316,
+  "ground_y": 68
+ },
+ "way/335167824": {
+  "name": "UOB Plaza Tower 1",
+  "real_height_m": 255.0,
+  "real_top_y": 323,
+  "roof_y": 315,
+  "parapet_y": 316,
+  "ground_y": 68
+ },
+ "way/335167825": {
+  "name": "UOB Plaza Tower 1",
+  "real_height_m": 255.0,
+  "real_top_y": 323,
+  "roof_y": 315,
+  "parapet_y": 316,
+  "ground_y": 68
+ },
+ "way/335167826": {
+  "name": "UOB Plaza Tower 1",
+  "real_height_m": 255.0,
+  "real_top_y": 323,
+  "roof_y": 315,
+  "parapet_y": 316,
+  "ground_y": 68
+ },
+ "way/335167786": {
+  "name": "UOB Plaza Tower 1",
+  "real_height_m": 260.0,
+  "real_top_y": 328,
+  "roof_y": 315,
+  "parapet_y": 316,
+  "ground_y": 68
+ },
+ "way/1157548672": {
+  "name": "CapitaSpring",
+  "real_height_m": 280.0,
+  "real_top_y": 348,
+  "roof_y": 315,
+  "parapet_y": 316,
+  "ground_y": 68
+ },
+ "way/407705532": {
+  "name": "Republic Plaza",
+  "real_height_m": 263.0,
+  "real_top_y": 331,
+  "roof_y": 315,
+  "parapet_y": 316,
+  "ground_y": 68
+ },
+ "way/407705537": {
+  "name": "Republic Plaza",
+  "real_height_m": 263.0,
+  "real_top_y": 331,
+  "roof_y": 315,
+  "parapet_y": 316,
+  "ground_y": 68
+ },
+ "way/407705571": {
+  "name": "Republic Plaza",
+  "real_height_m": 275.0,
+  "real_top_y": 343,
+  "roof_y": 315,
+  "parapet_y": 316,
+  "ground_y": 68
+ },
+ "way/407705516": {
+  "name": "Republic Plaza",
+  "real_height_m": 263.0,
+  "real_top_y": 331,
+  "roof_y": 315,
+  "parapet_y": 316,
+  "ground_y": 68
+ },
+ "way/407705560": {
+  "name": "Republic Plaza",
+  "real_height_m": 263.0,
+  "real_top_y": 331,
+  "roof_y": 315,
+  "parapet_y": 316,
+  "ground_y": 68
+ }
+}

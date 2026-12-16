@@ -20,3 +20,20 @@ def test_a_player_lands_where_two_cells_are_clear():
                 return "Test passed" if y == 67 else "Test failed"
             return "Test passed" if y >= 67 else "Test failed"
     assert standing_room(Ground(), 0, 63, 0) == 68
+
+
+def test_placement_at_works_with_nobody_online(monkeypatch):
+    import argparse
+    from bridge import where
+    from bridge.rcon import RconError
+
+    def nobody(*a, **k):
+        raise RconError("Can't tell who 'me' is (0 players online).")
+    monkeypatch.setattr(where, "resolve_player", nobody)
+    args = argparse.Namespace(player=None, on=None, at=[10, 70, -5], facing="north", look=False, distance=10)
+    player, pos, origin, facing, forward, words = where.placement(None, args)
+    assert (player, origin, facing) == ("", (10, 70, -5), "north")
+    args.at = None
+    import pytest
+    with pytest.raises(RconError):
+        where.placement(None, args)  # --distance still needs the player

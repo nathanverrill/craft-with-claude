@@ -413,21 +413,21 @@ li:has(.state.done)::before{background:var(--ok)}li:has(.state.failed)::before{b
 </style></head><body>
 <h1>Craft with Claude</h1>
 <p class="tag">Say it. Claude builds it.</p>
+<details class="more" id="menu"><summary>Player, language and help</summary><div class="tray">
+<form id="g"><label class="lang" id="online" hidden>Playing as <select id="ps"></select></label><input id="p" placeholder="Your Minecraft name" autocomplete="nickname" autocapitalize="off" spellcheck="false"><button>Save</button></form>
+<label class="lang">I'm speaking <select id="lang"><option value="">The phone's language</option><option value="auto">Any language (guess)</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option><option value="el">Ελληνικά</option><option value="he">עברית</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="pl">Polski</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="sv">Svenska</option><option value="fi">Suomi</option></select></label>
+<p>Describe anything and Claude builds it in your Minecraft world while you watch: a house, a castle, a giant statue, a painting on a wall. It picks expert builders modelled on real architects, artists and Minecraft builders.</p>
+<p>Use your Minecraft name (gamertag), and be in the game when you ask. Hold the button while you talk, or type.</p>
+<p class="try">Try saying</p>
+<div class="ex"><button type="button" data-say="Sheep">Sheep</button><button type="button" data-say="Make them bigger">Make them bigger</button><button type="button" data-say="Light them on fire">Light them on fire</button><button type="button" data-say="Blow them up">Blow them up</button><button type="button" data-say="Make a house by Frank Lloyd Wright">Make a house by Frank Lloyd Wright</button></div>
+<p>Try them in order: the first four happen at once, the house takes a few minutes. Speak in any language.</p>
+</div></details>
 <p class="note" id="who"></p>
-<form id="g" hidden><input id="p" placeholder="Your Minecraft name" autocomplete="nickname" autocapitalize="off" spellcheck="false"><button>Save</button></form>
 <button id="talk" type="button">Hold to talk</button>
 <div id="heard"></div>
 <div id="err"></div>
 <form id="f"><input id="t" dir="auto" placeholder="Or type here" enterkeyhint="send"><button>Send</button></form>
 <ul id="list"></ul>
-<details class="more"><summary>Tell me more</summary><div class="tray">
-<p>Describe anything and Claude builds it in your Minecraft world while you watch: a house, a castle, a giant statue, a painting on a wall. It picks expert builders modelled on real architects, artists and Minecraft builders.</p>
-<p>Use your Minecraft name (gamertag), and be in the game when you ask. Hold the button while you talk, or type.</p>
-<p class="try">Try saying</p>
-<div class="ex"><button type="button" data-say="Build a small stone tower in front of me">Build a small stone tower in front of me</button><button type="button" data-say="Make it night">Make it night</button><button type="button" data-say="Make a house designed by Frank Lloyd Wright">Make a house designed by Frank Lloyd Wright</button></div>
-<p>Speak in any language. Simple requests like "make it night" happen at once.</p>
-<label class="lang">I'm speaking <select id="lang"><option value="">The phone's language</option><option value="auto">Any language (guess)</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option><option value="el">Ελληνικά</option><option value="he">עברית</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="pl">Polski</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="sv">Svenska</option><option value="fi">Suomi</option></select></label>
-</div></details>
 <script>
 {
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -439,12 +439,20 @@ $('lang').addEventListener('change',()=>{speech=$('lang').value;try{localStorage
 if(q.get('t'))history.replaceState(null,'',location.pathname);
 if(!tok)$('err').textContent='Open the address in app/PHONE.txt once on this phone to pair it.';
 let talkLabel='Hold to talk';
-function who(){$('g').hidden=!!player;$('f').hidden=!player;$('talk').disabled=!player;$('talk').classList.toggle('wait',!player);
- $('talk').textContent=player?talkLabel:'Enter your name to start';
+function who(){$('f').hidden=!player;$('talk').disabled=!player;$('talk').classList.toggle('wait',!player);
+ $('talk').textContent=player?talkLabel:'Choose your player in the menu above';
  $('who').hidden=!player;
- $('who').innerHTML=player?`Playing as <b>${esc(player)}</b> · <a href="#" id="chg">change</a>`:'';
- if(player)$('chg').onclick=e=>{e.preventDefault();$('p').value=player;player='';who()}}
-$('g').addEventListener('submit',e=>{e.preventDefault();player=$('p').value.trim();try{localStorage.setItem('cwc-player',player)}catch(e){}who()});
+ $('who').innerHTML=player?`Playing as <b>${esc(player)}</b>`:'';
+ if(!player)$('menu').open=true;
+ online()}
+function pick(name){player=name;try{localStorage.setItem('cwc-player',player)}catch(e){}$('menu').open=false;who()}
+async function online(){const box=$('online'),sel=$('ps');
+ const typed=on=>{box.hidden=!on;$('p').hidden=on};
+ try{const r=await fetch('/players',{headers:{'X-Token':tok||''}});const j=await r.json();const ps=j.players||[];
+  if(!ps.length){typed(false);return}
+  sel.innerHTML=ps.map(n=>`<option${n===player?' selected':''}>${esc(n)}</option>`).join('');typed(true);
+ }catch(e){typed(false)}}
+$('g').addEventListener('submit',e=>{e.preventDefault();const n=$('online').hidden?$('p').value.trim():$('ps').value;if(n)pick(n)});
 who();
 const micOK=window.isSecureContext&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia;
 if(!micOK){talkLabel='Set up the microphone';if(player)$('talk').textContent=talkLabel;$('talk').onclick=()=>{location.href='/setup'}}
@@ -524,7 +532,7 @@ def home_page(page: str = None) -> str:
              "<p>Scan with your phone's camera, on the same Wi-Fi as this computer. "
              "The first time, the phone warns the connection isn't private: tap continue.</p></aside>")
     page = page.replace("</style>", css + "</style>", 1)
-    page = page.replace('</details>', '</details>\n' + aside, 1)
+    page = page.replace('<script>', aside + '\n<script>', 1)
     page = page.replace("let tok=q.get('t'),player='';", "let tok='local',player='';", 1)
     return page
 
@@ -573,6 +581,17 @@ def language_code(value: str) -> str:
     """"es-ES,es;q=0.9" -> "es"; "" for anything that isn't a language code."""
     code = (value or "").split(",")[0].split(";")[0].strip().lower().replace("_", "-").split("-")[0]
     return code if re.fullmatch(r"[a-z]{2,3}", code) else ""
+
+
+def players_online() -> list[str]:
+    """The players in the game now (Bedrock names start with a dot); none if the server is down."""
+    try:
+        from .common import connect
+        from .where import online_players
+        with connect() as rcon:
+            return sorted(online_players(rcon), key=str.lower)
+    except Exception:  # noqa: BLE001  (a down server just means nobody to pick)
+        return []
 
 
 def speech_language(browser: str = "", chosen: str = "") -> str:
@@ -657,6 +676,10 @@ def make_handler(token: str, route, replies: Replies, listen=transcribe, ca: Pat
                 return self._send(200, SETUP, "text/html")
             if path == "/ca.pem" and ca and ca.exists():  # the public certificate only
                 return self._send(200, ca.read_bytes(), "application/x-x509-ca-cert")
+            if path == "/players":  # who is online, to pick a name from
+                if not home and not token_ok(self._token(), token):
+                    return self._send(403, {"ok": False, "error": "Not paired."})
+                return self._send(200, {"ok": True, "players": players_online()})
             if path == "/replies":
                 if not home and not token_ok(self._token(), token):
                     return self._send(403, {"ok": False, "error": "Not paired."})

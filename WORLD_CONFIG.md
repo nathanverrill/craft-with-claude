@@ -33,12 +33,22 @@ knows (`chain` to `iron_chain`). The rest are kept by whoever builds; the
   the last two are refused *(enforced)*).
   When unsure a block or state shows the same through Geyser, pick a
   plainer one and note it.
-- **No written text, except the credit book.** Generated commands cannot
-  carry sign or book text. A sign made of blocks is fine. The one exception
-  is the bridge's own credit lectern: when a build is finished, the bridge
-  places a lectern beside it holding a written book of what was asked, who
-  asked, who built it and whose techniques were used. Builders never write
-  it themselves. *(enforced: only the bridge's credit lectern carries text)*
+- **Write only the surface and what holds it up.** Place the blocks people
+  see and walk on, and the few beneath that a surface feature needs (a
+  filler under the surface block, foundations, a bridge's piers, the walls
+  and roof of a tunnel). Never fill solid rock down to bedrock or under
+  hollow ground just to make it solid: it is billions of blocks nobody sees.
+  Where an offline-written chunk would leave a void below the surface, let
+  the server generate the chunk first, or close it with one thin layer, not
+  a deep fill.
+- **Written text where it is accurate.** Real places carry real words: names
+  painted on the ground (a geoglyph, a track's name), sponsor boards, signs
+  and lettering on buildings. Build them where the real place has them, true
+  to their words, script and colours, not invented. Lettering made of blocks
+  is always fine. Generated commands still cannot carry sign or book text
+  (a sign block's own text needs bridge support not yet built). The bridge's
+  credit lectern is its own: builders never write it. *(enforced: sign and
+  book text in commands is refused)*
 - **Fire and fluids.** Fire spread is off in this world
   (`fire_spread_radius_around_player 0`), so fire is decoration. Water
   and lava flow when placed: contain every source, and never let lava
@@ -47,6 +57,18 @@ knows (`chain` to `iron_chain`). The rest are kept by whoever builds; the
   *(enforced: added if missing)*
 - **What stands on what.** No carpet or flowers on a vertical face; no
   plants on water except `lily_pad`.
+- **Room to ride under.** Anything a person would expect to pass under must
+  clear a player on a horse: at least **5 blocks of air** over the surface
+  below, across the whole width that is used. That covers gantries, bridges,
+  footbridges and overpasses over a track, road, path or pit lane; tunnels
+  and culverts that carry a path or road; arches; gateways; and the openings
+  of garages, stables and barns. Where the real thing is higher, use its real
+  height. Check it in the saved world (`bridge column` under the structure),
+  not by eye.
+- **Beacons cleared when a build is done.** A finished build leaves no
+  status beacon behind: no `beacon`, the iron base under it or the stained
+  glass over it. After the last pass, look for any in the build's box and
+  remove them.
 - **Build where asked.** Underground, behind the player, over or into other
   builds: wherever the request says. Keep to the cube the build was given.
   Backups and `bridge undo` make mistakes cheap, so don't stop to ask.

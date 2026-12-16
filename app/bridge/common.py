@@ -17,6 +17,10 @@ START = Path.cwd()  # where the command was run, for the paths it is given and s
 BUILDS_DIR = Path("builds")  # saved builds, gitignored
 
 
+# The person who directs the work: first in every credit (reports, .nbt credit tags, `whomade`).
+DIRECTOR = "Nathan Verrill"
+
+
 OK_REPLIES = ("Successfully filled", "No blocks were filled", "Changed the block",
               "Could not set the block")
 
@@ -54,12 +58,38 @@ def mark_changed() -> None:
     DIRTY.touch()
 
 
+FLUSHED = Path("out/.world-flushed")  # when the latest flush began, and a lock to take turns
+
+
+def flush(rcon: Rcon) -> bool:
+    """`save-all flush`, shared between every bridge command running at once. A
+    flush that began after this call began has already saved everything this
+    caller changed before calling, so it is not repeated: six builders asking
+    together cost one or two flushes, not six. Returns whether it flushed."""
+    import fcntl
+    import time
+    asked = time.time()
+    FLUSHED.parent.mkdir(exist_ok=True)
+    with open(FLUSHED.with_suffix(".lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            began = float(FLUSHED.read_text())
+        except (OSError, ValueError):
+            began = 0.0
+        if began >= asked:
+            return False
+        began = time.time()
+        rcon.command("save-all flush")
+        FLUSHED.write_text(repr(began))
+        return True
+
+
 def flush_if_changed(rcon: Rcon, force: bool = False) -> None:
     """`save-all flush` so the region files are current, but only if the bridge
     changed the world since the last flush: every flush prints a message to
     operators in chat. Edits made by hand in the game are not seen: pass --flush."""
     if force or DIRTY.exists() or not any(DIRTY.parent.glob("*.json")):
-        rcon.command("save-all flush")
+        flush(rcon)
         DIRTY.unlink(missing_ok=True)
 
 

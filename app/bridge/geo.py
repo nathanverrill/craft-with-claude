@@ -26,8 +26,10 @@ east is +x, north is −z, and the frame's centre lands on a chosen block.
 import hashlib
 import json
 import math
+import os
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -35,7 +37,8 @@ from pathlib import Path
 CACHE = Path("out/geo")
 AGENT = "minecraft-build-helper/1.0 (map data for a private game world)"  # generic, nothing personal
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
-OVERPASS = "https://overpass-api.de/api/interpreter"
+# BRIDGE_OVERPASS points at another public Overpass server (same OpenStreetMap data) when the main one is down.
+OVERPASS = os.environ.get("BRIDGE_OVERPASS", "https://overpass-api.de/api/interpreter")
 TERRARIUM = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 M_PER_DEG = 111_320.0  # metres per degree of latitude (and of longitude at the equator)
 LEVEL = 3.0  # metres per building storey when only `building:levels` is known
@@ -64,9 +67,21 @@ def fetch(url: str, data: bytes | None = None, online: bool = False, pause: floa
     if wait > 0:
         time.sleep(wait)  # the services ask for at most one request a second
     request = urllib.request.Request(url, data=data, headers={"User-Agent": AGENT})
-    with urllib.request.urlopen(request, timeout=180) as reply:
-        body = reply.read()
+    for attempt in range(4):  # a slow or busy service: wait longer and try again
+        try:
+            with urllib.request.urlopen(request, timeout=180) as reply:
+                body = reply.read()
+            break
+        except (OSError, urllib.error.URLError):
+            if attempt == 3:
+                raise
+            time.sleep(5 * (attempt + 1))
     _last[0] = time.time()
+    if data is not None and b"runtime error" in body[:2000]:
+        # an Overpass error page (database offline, timeout): never cache it, or every
+        # retry would read the error back instead of asking the server again
+        raise OSError(f"{urllib.parse.urlparse(url).netloc} answered with an error: "
+                      + body[:300].decode("utf-8", "replace"))
     CACHE.mkdir(parents=True, exist_ok=True)
     path.write_bytes(body)
     return body
@@ -103,7 +118,7 @@ def overpass_query(bbox, kinds=FEATURES, timeout: int = 60) -> str:
     s, w, n, e = bbox
     box = f"({s},{w},{n},{e})"
     body = "".join(f"{k}{box};" for k in kinds)
-    return f"[out:json][timeout:{timeout}];({body});out geom tags;"
+    return f"[out:json][timeout:{timeout}];({body});out geom;"
 
 
 def features(bbox, kinds=FEATURES, online: bool = False) -> list[dict]:
@@ -320,6 +335,18 @@ def cmd_geo(args) -> None:
               f"Credit: {SOURCES[args.source]['credit']}. Terms: {SOURCES[args.source]['terms']}.")
         return
     bbox = [float(v) for v in args.bbox] if args.bbox else None
+    if args.what == "ign":
+        if bbox is None:
+            raise SystemExit("Give --bbox SOUTH WEST NORTH EAST")
+        for kind in ("surface", "ground"):
+            grid = ign_heights(bbox, kind, args.scale, online=args.online)
+            out = CACHE / f"{args.name or 'place'}.ign_{kind}.json"
+            out.write_text(json.dumps(grid))
+            flat = [h for row in grid["heights"] for h in row if h is not None]
+            print(f"Wrote {out}: {grid['size'][0]}x{grid['size'][1]} samples every {args.scale} m, "
+                  f"{min(flat):.0f} to {max(flat):.0f} m ({kind})")
+        print("Heights: " + IGN_CREDIT)
+        return
     if bbox is None and args.at:
         bbox = around(float(args.at[0]), float(args.at[1]), args.size)
     if bbox is None:
@@ -460,3 +487,44 @@ def picture_at(index_file: str, lat: float | None = None, lon: float | None = No
             if wx <= x <= ex and nz <= z <= sz:
                 out.append(t["file"])
     return out
+
+
+# -- laser-scan height maps (France and Monaco) -----------------------------------
+
+IGN_WMS = ("https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES="
+           "&LAYERS={layer}&CRS=EPSG:4326&BBOX={s},{w},{n},{e}&WIDTH={cols}&HEIGHT={rows}"
+           "&FORMAT=image%2Fx-bil%3Bbits%3D32")
+IGN_LAYERS = {  # IGN LiDAR HD, 50 cm, flown 2021 (covers all of France and Monaco); Etalab Open Licence 2.0
+    "surface": "IGNF_LIDAR-HD_MNS_ELEVATION.ELEVATIONGRIDCOVERAGE.LAMB93",  # tops: roofs, trees, bridges
+    "ground": "IGNF_LIDAR-HD_MNT_ELEVATION.ELEVATIONGRIDCOVERAGE.LAMB93",  # bare ground
+}
+IGN_CREDIT = "IGN LiDAR HD (Etalab Open Licence 2.0)"
+PIECE = 250  # samples a side per request (a bigger piece can time out)
+
+
+def ign_heights(bbox, kind: str = "surface", scale: float = 1.0, online: bool = False) -> dict:
+    """A laser-scan height map over a box, one sample every `scale` metres, in the same
+    shape as `elevation`: {"bbox", "scale", "size", "heights" (rows north to south)}.
+    "surface" is the top of everything (so roofs and trees); "ground" is the bare
+    ground; their difference is each building's or tree's height."""
+    import struct
+    s, w, n, e = bbox
+    lat0 = (s + n) / 2
+    cols = max(1, round((e - w) * M_PER_DEG * math.cos(math.radians(lat0)) / scale))
+    rows = max(1, round((n - s) * M_PER_DEG / scale))
+    heights = [[0.0] * cols for _ in range(rows)]
+    for r0 in range(0, rows, PIECE):
+        for c0 in range(0, cols, PIECE):
+            r1, c1 = min(rows, r0 + PIECE), min(cols, c0 + PIECE)
+            pn, ps = n - r0 * (n - s) / rows, n - r1 * (n - s) / rows
+            pw, pe = w + c0 * (e - w) / cols, w + c1 * (e - w) / cols
+            url = IGN_WMS.format(layer=IGN_LAYERS[kind], s=ps, w=pw, n=pn, e=pe, cols=c1 - c0, rows=r1 - r0)
+            raw = fetch(url, online=online)
+            values = struct.unpack(f"<{(r1 - r0) * (c1 - c0)}f", raw[:4 * (r1 - r0) * (c1 - c0)])
+            for j in range(r1 - r0):
+                row = heights[r0 + j]
+                for i in range(c1 - c0):
+                    v = values[j * (c1 - c0) + i]
+                    row[c0 + i] = round(v, 2) if -100 < v < 9000 else None  # no data
+    return {"bbox": list(bbox), "scale": scale, "size": [cols, rows], "heights": heights,
+            "source": IGN_CREDIT, "kind": kind}

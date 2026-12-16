@@ -16,6 +16,34 @@ description: Use when a build should match a real place - its layout, buildings,
 
 `--at LAT LON --size METRES` can stand in for `--bbox`.
 
+## Choose the best source first
+
+Before building a real place, check what data exists for it and use the most
+authoritative source that is also efficient: official, measured, openly
+licensed, and served whole (a tile or grid service fetched once and kept)
+rather than guessed piece by piece. The defaults above are the fallback, not
+the first choice.
+
+- **Heights:** a national laser scan (LiDAR) beats global terrain tiles. Monaco
+  and France use IGN LiDAR HD (`geo.ign_heights`, 50 cm): its "surface" layer
+  minus its "ground" layer gives every building's and tree's real height in one
+  pass, with no per-building guessing. Candidates to check elsewhere include
+  USGS 3DEP (United States), the Environment Agency's national LiDAR (England),
+  AHN (Netherlands), swisstopo swissALTI3D (Switzerland), GSI elevation
+  (Japan) and Spain's PNOA LiDAR; confirm each one's coverage, resolution and
+  licence before use.
+- **Buildings:** official footprints with heights (a national cadastre or
+  building register) beat outlines with guessed heights; OpenStreetMap is the
+  fallback, and a laser-scan surface can supply the heights it lacks.
+- **Detail:** aerial photographs (`bridge geo pictures`) settle kerbs, paint,
+  roof colours and tree lines.
+- **Efficiency:** one grid or tile request over the whole area, cached in
+  `app/out/geo/`, and a script that turns it into blocks. Never an agent
+  sampling heights or tracing outlines by hand.
+- **Asking and credit:** each new source is a new service, so it needs the
+  person's go like any fetch (below), and its licence and credit line go in
+  the reply and the build's credit (as `IGN_CREDIT` does).
+
 ## The go comes first
 
 This project contacts nothing but Anthropic unless the person says yes. So:

@@ -1,0 +1,57 @@
+{
+ "lat0": 21.63772855,
+ "lon0": 39.10370025,
+ "scale": 1.0,
+ "x0": 17464,
+ "z0": 17542,
+ "y0": 63,
+ "base": 0.0,
+ "area": [
+  21.622666466475025,
+  39.09795616890576,
+  21.652790633524976,
+  39.10944433109424
+ ],
+ "blend": 200,
+ "tile": 128,
+ "sea_y": 62,
+ "height_rule": "y = 63 + f(base) + (h - base); f(a) = 120*(1 - e^(-a/800)); base 0 m (lowest ground in the area, clamped to sea level 0), f = 0, so y = 63 + (metres - 0)",
+ "world_box": [
+  16869,
+  15866,
+  18058,
+  19219
+ ],
+ "main_straight_start": [
+  17705,
+  71,
+  18632
+ ],
+ "f1_frame": {
+  "a": [
+   0.10047358181666073,
+   0.00010415581446484977
+  ],
+  "b": [
+   17752.59106733817,
+   18352.141446826157
+  ],
+  "flip_y": true,
+  "height_offset": 55.64,
+  "units_per_metre": 9.953,
+  "rotation_deg": 0.059,
+  "fitted_from_sessions": [
+   10022,
+   11269
+  ],
+  "cars": 5,
+  "residual_m": {
+   "median": 2.42,
+   "p95": 5.45,
+   "height_median": 1.6,
+   "height_p95": 3.7
+  },
+  "covered_left_out_m": 0,
+  "source": "OpenF1 (openf1.org), CC BY-NC-SA 4.0; positions are F1's reference path, not each car's line"
+ }
+}

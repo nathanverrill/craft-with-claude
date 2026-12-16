@@ -55,6 +55,20 @@ Phone (Claude app, voice) ──Remote Control──▶ Claude Code (local machi
 - Pre-approve the bridge tools and build scripts in `.claude/settings.json` so voice commands don't stall on permission prompts. Keep deploy approval-gated.
 - Have Claude reply with short confirmations, such as "Built a 120-block Eiffel Tower 20 blocks north of you."
 
+## To do
+
+Done 2026-12-14: credit tags in saved builds and `bridge whomade`, each LEGO model's source in its `.brick`, the person first in every credit chain with the models named, each agent's full brief kept, per-brick LEGO credit, the Tyler LEGO builder.
+
+- **Shared circuit generators, so agents only design** (from the F1 numbers: builder agents spent 50.8 M of 59.4 M agent tokens, Rage 17.6 M over 46 runs on track alone, and about 97% of blocks written were rock under the surface). Build, test and document in `app/generators/`, each run with no agent:
+  - **Track:** from the OpenStreetMap centre line and the circuit's plan: asphalt at the right width, kerbs on the corners, run-off, the pit lane and its lines.
+  - **Ground:** from elevation data, surface only (the surface block and a filler beneath; `WORLD_CONFIG.md`), with each builder's look as a small config (palette, trees, cliffs, shorelines) chosen once per circuit.
+  - **Buildings:** map footprints extruded with a style per circuit; agents design only the landmarks people come for (the Grand Hotel, pit buildings, signature stands).
+  - **Checks:** `compare` with a pass/fail threshold and a one-line summary.
+  - **Best data first:** for each place, the most authoritative efficient source before the global defaults: national LiDAR (as IGN LiDAR HD did for Monaco; candidates such as USGS 3DEP, England's national LiDAR, AHN, swissALTI3D, GSI), official building footprints and heights, aerial photos for detail. A `geo` fetcher per source, each with its credit line (see the `real-world-data` skill).
+  - **Cheaper models** for any mechanical agent work left over; the most capable model for design.
+- **An F1 simulation from the rules.** Use the `f1-rules` and `f1-commentary` skills for an interactive race on the circuits: start lights, flags, safety car, pit stops, timing.
+- **F1 detail passes:** Monaco landmarks and yachts, Marina Bay's 50 lost lights, the 10 low spots left over the lap (`app/builds/f1_issues.md`, gitignored, lists them).
+
 ## Open questions
 - Java Edition or Bedrock? This plan assumes Java with Paper.
 - Which Minecraft version does your Apex server run? Local should match it.

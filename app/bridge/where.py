@@ -95,15 +95,23 @@ def look_target(rcon: Rcon, pos, yaw: float, pitch: float, reach: int | None = N
 def placement(rcon: Rcon, args):
     """Where a build goes and which way it faces, from --on, --at, --look or
     --distance. Returns (player, pos, origin, facing, forward, words for it)."""
-    player = resolve_player(rcon, args.player)
-    pos, yaw, pitch = player_view(rcon, player)
+    try:
+        player = resolve_player(rcon, args.player)
+        pos, yaw, pitch = player_view(rcon, player)
+    except RconError:
+        # --at and --on name the spot themselves: build there with nobody online
+        # (long builds keep going when the player leaves or the server restarts).
+        if not (args.at or args.on):
+            raise
+        player, yaw, pitch = "", 0.0, 0.0
+        pos = tuple(args.at) if args.at else None
     facing, forward = facing_from_yaw(yaw)
     if args.on:  # in the frame of something built before
         entry = ledger.find(args.on)
         if not entry or not entry.get("origin"):
             raise SystemExit(f"No build called '{args.on}' with a known origin. Try: bridge list")
         origin, facing = tuple(entry["origin"]), entry["facing"]
-        return player, pos, origin, facing, dict(FACINGS)[facing], f"on {entry['name']}"
+        return player, pos or origin, origin, facing, dict(FACINGS)[facing], f"on {entry['name']}"
     if args.facing:
         facing, forward = args.facing, dict(FACINGS)[args.facing]
     if args.at:

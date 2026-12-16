@@ -298,3 +298,12 @@ def test_the_home_page_shows_the_qr_code_needs_no_pairing_and_refuses_other_site
 def test_the_phone_page_still_needs_pairing_and_has_no_qr(tmp_path):
     assert "qr.png" not in web.PAGE
     assert "qr.png" in web.home_page()
+
+
+def test_players_online_is_empty_when_the_server_is_down(monkeypatch):
+    from bridge import common, web
+
+    def down():
+        raise OSError("refused")
+    monkeypatch.setattr(common, "connect", down)
+    assert web.players_online() == []

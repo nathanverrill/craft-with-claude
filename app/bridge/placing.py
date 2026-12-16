@@ -2,8 +2,10 @@
 connection or RCON, and the beacon and bars around a build.
 """
 
+import contextlib
 import math
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -207,6 +209,8 @@ def credit(entry_id: int | None, by: str | None, agents: dict, index: Path | Non
     who = by or (helpers[0] if len(helpers) == 1 else None)
     if not entry_id or not who:
         return
+    # The build list keeps only the newest entries; this record of who placed what is kept for good.
+    stats.log_event("credit", entry=entry_id, by=who, signed=bool(by))
     entry = next((e for e in ledger.entries(index) if e["id"] == entry_id), None)
     if entry is not None and who not in entry.get("crew", []):
         ledger.update(entry_id, index, crew=entry.get("crew", []) + [who])
@@ -232,3 +236,36 @@ def place_boxes(rcon: Rcon, args, name: str, boxes: list[Box], spec: str,
     if problems:
         print(f"{len(problems)} distinct errors, e.g.: {min(problems)}")
         sys.exit(1)
+
+
+FORCED = re.compile(r"\[(-?\d+), (-?\d+)\]")
+
+
+def forced_chunks(rcon) -> set[tuple[int, int]]:
+    """The chunks force-loaded right now (anyone's: a builder's loop may hold some)."""
+    return {(int(a), int(b)) for a, b in FORCED.findall(rcon.command("forceload query"))}
+
+
+@contextlib.contextmanager
+def held_loaded(rcon, xz_cells, tries: int = 100):
+    """Keep every chunk under `xz_cells` loaded while blocks go in, so none is
+    refused with "That position is not loaded" when it unloads part way. Only
+    the chunks this added are released after; ones already forced stay."""
+    chunks = {(x >> 4, z >> 4) for x, z in xz_cells}
+    if not chunks:
+        yield
+        return
+    before = forced_chunks(rcon)
+    added = sorted(chunks - before)
+    for cx, cz in added:
+        rcon.command(f"forceload add {cx * 16} {cz * 16}")
+    for _ in range(tries):
+        if all(rcon.command(f"execute if loaded {cx * 16} 64 {cz * 16}").startswith("Test passed")
+               for cx, cz in sorted(chunks)[:: max(1, len(chunks) // 8)]):
+            break
+        time.sleep(0.1)
+    try:
+        yield
+    finally:
+        for cx, cz in added:
+            rcon.command(f"forceload remove {cx * 16} {cz * 16}")

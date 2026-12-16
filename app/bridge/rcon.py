@@ -1,5 +1,6 @@
 """Minimal Source RCON client (the protocol Minecraft servers speak)."""
 
+import os
 import socket
 import struct
 
@@ -12,8 +13,42 @@ class RconError(Exception):
     pass
 
 
+# BRIDGE_OFFLINE=1: an offline build window, the server stopped. Builders' programs that talk
+# RCON themselves run unchanged: the chunk-loading and save commands they send are answered as
+# done (the region files are the world), "list" says nobody is online (so a wait for the server
+# ends at once), and anything that would change the world over RCON is refused, never dropped.
+OFFLINE_REPLIES = (
+    ("forceload query", "No force loaded chunks were found in minecraft:overworld"),
+    ("forceload", "Marked chunks for force loading (offline: the region files are always loaded)"),
+    ("execute if loaded", "Test passed"), ("execute unless loaded", "Test failed"),
+    ("save-all", "Saved the game"), ("save-off", "Automatic saving is now disabled"),
+    ("save-on", "Automatic saving is now enabled"),
+    ("list", "There are 0 of a max of 20 players online: "),
+    ("tps", "TPS from last 1m, 5m, 15m: offline"), ("time query", "The time is 0"),
+    ("bossbar", ""), ("title", ""), ("tellraw", ""), ("say", ""), ("playsound", ""), ("particle", ""),
+    ("scoreboard", ""), ("gamerule", ""), ("tell ", ""), ("msg ", ""),
+)
+
+
+class _NoSocket:
+    """Stands in for the connection during an offline window: settings and closing do nothing."""
+    def settimeout(self, *_):
+        pass
+
+    def close(self):
+        pass
+
+
+def offline() -> bool:
+    return os.environ.get("BRIDGE_OFFLINE", "").strip().lower() in ("1", "true", "yes")
+
+
 class Rcon:
     def __init__(self, host: str, port: int, password: str, timeout: float = 10):
+        self.offline = offline()
+        if self.offline:
+            self.sock = _NoSocket()
+            return
         try:
             self.sock = socket.create_connection((host, port), timeout=timeout)
         except OSError as e:
@@ -31,6 +66,13 @@ class Rcon:
         The server splits long replies into pieces and never says how many: a
         short piece is the last; after a full one, wait briefly for another.
         """
+        if self.offline:
+            c = cmd.strip().lstrip("/")
+            for start, reply in OFFLINE_REPLIES:
+                if c.startswith(start):
+                    return reply
+            raise RconError(f"offline build window (BRIDGE_OFFLINE=1): the server is stopped, so "
+                            f"'{c[:60]}' was not run")
         self._send(COMMAND, cmd)
         parts = []
         while True:
@@ -47,7 +89,8 @@ class Rcon:
         return reply
 
     def close(self) -> None:
-        self.sock.close()
+        if self.sock:
+            self.sock.close()
 
     def __enter__(self):
         return self

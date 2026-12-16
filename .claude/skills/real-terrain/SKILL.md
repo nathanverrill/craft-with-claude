@@ -55,6 +55,8 @@ python3 -m bridge geo terrain --bbox S W N E --scale 4 --name spa [--online]
 ## Passes
 
 Ground goes first, tile by tile, filled from 4 blocks below the surface up to
-the surface: the surface block, then a filler beneath. Every later pass (roads,
+the surface: the surface block, then a filler beneath. Nothing deeper: no fill
+to bedrock and no filling under hollow ground (see `WORLD_CONFIG.md`, "Write
+only the surface and what holds it up"). Every later pass (roads,
 buildings) builds on it. Check each tile with `compare`, and run `column` across
 a few spots to confirm the heights match the data.

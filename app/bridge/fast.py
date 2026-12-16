@@ -12,7 +12,7 @@ Phrases (after lower-casing and dropping punctuation and "please"):
     <mob>                                   just the name: a bunch of them
     turn (the|those) <mobs> into <mobs>
     set (them|those <mobs>) on fire
-    make (them|those <mobs>) giant|tiny|normal
+    make (them|those <mobs>) giant|bigger|tiny|smaller|normal
     make one rainbow
     lightning
     make it explode | explode | boom        blows up "them" if there are some, else TNT there
@@ -160,7 +160,7 @@ def fire(ctx: Ctx, word):
 
 def scale(ctx: Ctx, word, size: str):
     sel, what = ctx.target(word)
-    value = {"giant": 5, "huge": 5, "big": 2, "tiny": 0.3, "small": 0.5, "normal": 1}[size]
+    value = {"giant": 5, "huge": 5, "big": 2, "bigger": 2, "tiny": 0.3, "small": 0.5, "smaller": 0.5, "normal": 1}[size]
     ctx.cmd(f"execute as {sel} run attribute @s minecraft:scale base set {value}")
     ctx.done.append(f"made {what} {size} (scale {value})")
 
@@ -194,7 +194,7 @@ def me(ctx: Ctx, effect: str, level: int = 1):
 
 
 def me_size(ctx: Ctx, size: str):
-    value = {"giant": 4, "huge": 4, "big": 2, "tiny": 0.25, "small": 0.5, "normal": 1}[size]
+    value = {"giant": 4, "huge": 4, "big": 2, "bigger": 2, "tiny": 0.25, "small": 0.5, "smaller": 0.5, "normal": 1}[size]
     ctx.cmd(f"attribute {ctx.player} minecraft:scale base set {value}")
     if size == "normal":
         ctx.cmd(f"effect clear {ctx.player}")
@@ -359,8 +359,8 @@ RULES = [
     (r"turn (?:the |those |these |all the |all )?([a-z ]+?) into (?:a |an )?([a-z ]+)",
      lambda c, m: convert(c, mob(m[1]), mob(m[2])) if mob(m[1]) and mob(m[2]) else None),
     (r"(?:set|settle|light) (?:them|(?:the |those |these |all the )?([a-z ]+?)) on fire", lambda c, m: fire(c, m[1])),
-    (r"make me (giant|huge|big|tiny|small|normal)(?: size)?", lambda c, m: me_size(c, m[1])),
-    (r"make (?:them|(?:the |those |these )?([a-z ]+?)) (giant|huge|big|tiny|small|normal)(?: size)?",
+    (r"make me (giant|huge|bigger|big|tiny|smaller|small|normal)(?: size)?", lambda c, m: me_size(c, m[1])),
+    (r"make (?:them|(?:the |those |these )?([a-z ]+?)) (giant|huge|bigger|big|tiny|smaller|small|normal)(?: size)?",
      lambda c, m: scale(c, m[1], m[2])),
     (r"make (?:one|a|a sheep|one sheep) rainbow", lambda c, m: rainbow(c)),
     (r"lightning(?: strike)?", lambda c, m: lightning(c)),

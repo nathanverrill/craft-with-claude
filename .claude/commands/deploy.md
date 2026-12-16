@@ -1,17 +1,14 @@
 ---
-description: Deploy the local world to Apex MC Hosting (dry run first, then confirm)
+description: Release the local world for Apex MC Hosting (a numbered world release, confirmed first, uploaded by hand)
 ---
 
-Every deploy is a numbered release: the active world goes to Apex as its own folder, is archived locally, and the same number is tagged and released on GitHub.
+Every deploy is a numbered world release made with `bridge release` (docs/reference.md, World releases): the first of a line is the whole world, later ones only the files changed since. The person uploads it through the Apex panel: uploads to the current Apex server over FTPS arrive cut short, so `app/scripts/deploy.sh` (an FTPS mirror) is not used there, and a truncated region file would damage the world.
 
-1. Work out the version from the active world (`python3 -m bridge world`): `world-v<number>` is release `v<number>`. If the active world is not named that way, or the tag `v<number>` already exists (`git tag --list 'v*'`), stop and say so: the user picks the world (`bridge world load`) or the number.
-2. Run `app/scripts/deploy.sh --dry-run --as world-v<number>` and summarize what would be uploaded or deleted.
-3. Say that the upload goes to a new folder, so the live world keeps running and the Apex server does not need to be stopped. Ask for explicit confirmation. Only after a clear yes, run `app/scripts/deploy.sh --as world-v<number>`.
-4. If the upload succeeded, archive the world locally: `python3 -m bridge world save` (it writes `app/backups/world-v<number>.tar.gz` with the build list). Then cut the release. If `git status` shows uncommitted changes, say so first: the tag marks the last commit, not the working tree.
-   - `git tag -a v<number> -m "World release v<number>"` and `git push origin v<number>`.
-   - `gh release create v<number> --title "v<number>" --notes "<notes>"`. The notes give the world folder name (`world-v<number>`), the date, the Minecraft version, and the builds in the world (`python3 -m bridge list`), each in a line.
-   - Never attach world files or backups to the release: the repository is public and they hold player data.
-5. Report the result, the release link and where the remote backup was saved (there is none for a folder that did not exist before).
-6. Offer to start the next world fresh: `python3 -m bridge world new v<number + 1>`. Do it only on a yes: it restarts the local server. The released world stays in `app/server/` and can be loaded again with `bridge world load v<number>`.
-7. Tell the user how to make it live: stop the Apex server, set the World field in the Apex panel to `world-v<number>`, and start it. To roll back, set the field to the previous folder.
-8. Tell the user which Xbox account console players add to join production: the `APEX_GAMERTAG` line the script prints. It is a different account from the dev one (`DEV_GAMERTAG`). The deploy uploads only world files, so it never changes which account either server is signed in as.
+1. Work out the release line and version: `ls app/releases/` shows the earlier ones (e.g. `f1-v1.json`); the next update is the next minor number (`f1 v1.1`). A new world or line starts at `v1`. If unsure, ask which line it belongs to.
+2. Say what the release will hold, then ask for explicit confirmation before publishing: it uploads to GitHub.
+3. On a clear yes: `python3 -m bridge release <line> <version> --publish`. It takes a backup (saving paused), zips the world (or only what changed), records the file list in `app/releases/`, and publishes a GitHub Release on the private repo `nathanverrill/craft-with-claude-worlds`, in parts under 2 GB. Never attach world files or backups to a release of the public repo: they belong only on the private one, and releases never include player data.
+4. Report the zip's size and checksum (printed) and the release, and offer to commit the new `app/releases/<line>-<version>.json`.
+5. Tell the user how to load it: download the parts and join them (`cat <zip>.part* > <zip>`), stop the Apex server, upload the zip in the panel's file manager and unzip it in the server folder, delete the files its RELEASE text lists under "delete", and start the server. For a v1, set the World field in the Apex panel to the world's folder name first. To roll back an update, unzip the previous release's files over it.
+6. Offer to start the next world fresh only for a new line: `python3 -m bridge world new v<number + 1>`. Do it only on a yes: it restarts the local server.
+7. Remind them of the server settings the world relies on: `enable-command-block=true` (the F1 kit counter), and the Bedrock plugins (Geyser, Floodgate, the Xbox extension) on the same Minecraft version.
+8. Tell the user which Xbox account console players add to join production: `APEX_GAMERTAG` (the production one, `craftwithclaude` unless changed). It is a different account from the dev one (`DEV_GAMERTAG`). A release holds only world files, so it never changes which account either server is signed in as.

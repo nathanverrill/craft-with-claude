@@ -383,27 +383,26 @@ The library, a search over every agent's research, skills and instructions serve
 
 Only for putting a finished world on a hosted server for others.
 
-You need `lftp` (`brew install lftp`), an Apex plan with SFTP or FTPS, and the Apex login in `app/deploy.env` (copy `app/deploy.env.example`). Only the deploy script reads it.
+You need the `gh` command signed in to GitHub, a private repo for world releases, and an Apex plan whose panel has a file manager. `app/deploy.env` (copy `app/deploy.env.example`) holds the Apex login for reading the server's files with `app/scripts/apex.sh`; only scripts read it.
 
 ```mermaid
 flowchart LR
     subgraph dev["Your computer (dev)"]
         build["Build with Claude<br/>and any build tools you like"] --> world["World files<br/>server/world-v*"]
     end
-    world -->|"/deploy<br/>dry run, confirm, upload"| apex["Apex MC Hosting (production)<br/>Paper + Geyser + Floodgate"]
+    world -->|"/deploy<br/>a numbered release"| repo["Private GitHub repo<br/>world releases"]
+    repo -->|"you upload it<br/>in the Apex panel"| apex["Apex MC Hosting (production)<br/>Paper + Geyser + Floodgate"]
     apex --> players["Java and Bedrock players"]
 ```
 
-Only world files are deployed, so what goes up is ordinary blocks. `/deploy` shows what would change, backs up the remote world, asks before uploading, and tells you which Xbox account console players should add.
-
-Each deploy is a numbered release. Each local world is its own folder (`world-v1`, `world-v2`, ...). Say "start a fresh world" for the next one; old ones stay. The active world uploads as a folder of the same name and gets a matching GitHub release. To go live or roll back, set the folder name in the Apex panel's World field and restart. World files are never attached to releases.
+Only world files go up, so what goes up is ordinary blocks, and never players' own data. Each release is numbered: `f1 v1` is the whole world, and `f1 v1.1`, `v1.2` ... hold only the files changed since, so an update after a new circuit or a fix is tens of megabytes rather than the whole world. `/deploy` makes the release, asks before publishing it to the private repo, and tells you how to load it and which Xbox account console players should add.
 
 ```sh
-app/scripts/deploy.sh --dry-run --as world-v2   # list what would be uploaded, upload nothing
-app/scripts/deploy.sh --as world-v2             # upload the active world as its own folder
+python3 -m bridge release f1 v1.1            # zip only what changed since the last f1 release (app/out/release/)
+python3 -m bridge release f1 v1.1 --publish  # and publish it as a GitHub Release on the private repo
 ```
 
-`/deploy` runs these, picks the version number and cuts the release.
+Upload the zip in the Apex panel and unzip it there with the server stopped. Uploading over FTP is avoided: on the current Apex server, uploads arrive cut short. World files are never attached to releases of this public repo.
 
 ## Sources and citations
 
@@ -527,6 +526,13 @@ Anyone who joins should know their gamertag and actions pass through an AI servi
 - **Independent project.** An independent, open-source educational project, not associated with, endorsed by or supported by Anthropic, Microsoft or Mojang. Claude is a trademark of Anthropic; Minecraft is a trademark of Mojang and Microsoft.
 - **Provided as is.** A proof of concept. No warranty, no support.
 - **Your responsibility.** You're responsible for how you use Claude Code, Minecraft and your computer, including what Claude Code may run, your accounts, your network and anything you deploy.
+- **Data from others.** Real places and circuits are built from others' data, credited here and fetched only on request into gitignored folders (none of it is in this repo):
+  - map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL); terrain from the Tilezen joerd sources via AWS Open Data; aerial imagery © Esri, Maxar, Earthstar Geographics and the GIS user community, used only as a guide to look at;
+  - Formula 1 timing positions and car data from [OpenF1](https://openf1.org) (unofficial, CC BY-NC-SA 4.0: non-commercial use);
+  - corners, marshal posts and pit loss from [MultiViewer](https://multiviewer.app)'s circuit data (unofficial);
+  - centre lines and track widths from the [TUMFTM racetrack-database](https://github.com/TUMFTM/racetrack-database) (LGPL-3.0) and circuit outlines from [bacinger/f1-circuits](https://github.com/bacinger/f1-circuits) (MIT);
+  - official circuit figures (lengths, sectors, speed trap, zones) read from the FIA's circuit maps at [fia.com](https://www.fia.com/documents), © Formula One World Championship Limited.
+  Formula 1 and related marks belong to Formula One Licensing BV; this project is not affiliated with Formula 1, the FIA or any team.
 - **No liability.** The author and this code aren't accountable for what happens when you use it. See the [license](../LICENSE).
 
 ## License

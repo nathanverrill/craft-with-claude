@@ -32,7 +32,7 @@ def run(prompt, tmp_path, monkeypatch):
     "Set those sheep on fire.", "set them on fire", "Make them giant.", "make the cows tiny", "Make one rainbow",
     "Lightning", "make it explode", "blow up those spiders", "blow them up", "ok, now set them on fire", "Okay now make them huge.", "and then lightning", "Alright, make it night now.", "Make them blow up.", "make the sheep explode", "Make it night.", "make it nighttime.", "daytime", "make it stormy", "stop time", "Make my player go a lot faster",
     "jump higher", "night vision", "make me giant", "Make me normal", "take me to the castle",
-    "put another one over there", "Undo that."])
+    "put another one over there", "Undo that.", "Make them bigger.", "make the pigs smaller", "Light them on fire.", "make me bigger"])
 def test_demo_phrases_are_fast(prompt):
     assert fast.match(prompt), prompt
 

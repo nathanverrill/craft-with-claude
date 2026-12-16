@@ -57,6 +57,16 @@ Scan your room with [Scaniverse](https://scaniverse.com) on an iPhone, export it
 
 > "Bring in my whiteboard scan, over there."
 
+It built every Formula 1 circuit of the 2027 season, plus Rwanda's proposed track, at real size from open map data. Ride them on horseback, or take a portal from the F1 atlas in the sky to any starting grid.
+
+Then turn any of it into real LEGO, at the piece count you choose, designed the way LEGO's own set designers work:
+
+> "Make the Monaco hairpin and tunnel as a 1,500-piece LEGO set."
+
+Or as a modular set that joins up like LEGO's Modular Buildings, section by section. See any model the way a LEGO viewer shows it, and any view of the world rendered like a photograph.
+
+Every block and every brick knows who made it. Point at one and Claude names the agent, its model, the skills it used, the person whose technique it practised and their sources, and you, who asked for it ([how](docs/reference.md#credits)). There's an essay about why that matters: [The economics of hijacked expertise](https://claude.ai/artifact/Y9yqhiTSraVD8EK2zRccGf).
+
 Every agent is based on a real person's technique and written from public sources, with citations ([sources](docs/guide.md#sources-and-citations)).
 
 See **[the full guide](docs/guide.md)**, and the **[runbook](docs/runbook.md)** for running, checking and fixing it.
@@ -67,6 +77,6 @@ Use /remote-control with this session and then say what you want: everyone in th
 
 ## License
 
-[MIT](LICENSE). Provided as is, with no warranty or support. See [the fine print](docs/guide.md#the-fine-print).
+[MIT](LICENSE). Provided as is, with no warranty or support. See [the fine print](docs/guide.md#the-fine-print), which also credits the map, aerial and Formula 1 data the real places are built from.
 
 © 2026 Nathan Verrill · [MIT License](LICENSE) · [github.com/nathanverrill/craft-with-claude](https://github.com/nathanverrill/craft-with-claude)

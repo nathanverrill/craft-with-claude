@@ -412,7 +412,13 @@ def cmd_import(args) -> None:
         cells = relief(cells)
     out = Path("builds") / f"{name}.nbt"
     out.parent.mkdir(exist_ok=True)
-    out.write_bytes(nbt_bytes(cells))
+    from . import credit_tag, stats, worlds
+    try:
+        world = worlds.level()
+    except SystemExit:
+        world = None
+    out.write_bytes(credit_tag.with_tag(nbt_bytes(cells), credit_tag.fields(
+        by="claude (import)", say=f"import of {path.name}", time=stats.now_iso(), world=world), 9))
     w, h, d = (max(p[i] for p in cells) + 1 for i in range(3))
     kinds = len(set(cells.values()))
     turn_note = f", turned {turn:g}°" if turn else ""

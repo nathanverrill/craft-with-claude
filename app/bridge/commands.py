@@ -17,6 +17,7 @@ from .common import (
     OK_REPLIES,
     PLAYER_NAME,
     connect,
+    flush,
     flush_if_changed,
     mark_changed,
     set_env,
@@ -153,7 +154,7 @@ def column_runs(block, x: int, z: int, top: int, bottom: int) -> list[str]:
 def cmd_column(rcon: Rcon, args) -> None:
     """What stands in a column of the world, from the saved world: no chunk
     needs loading and no block is tested one by one over RCON."""
-    rcon.command("save-all flush")
+    flush(rcon)
     world = World(os.environ.get("WORLD_REGION_DIR") or worlds.region_dir())
     for x, z in zip(args.xz[0::2], args.xz[1::2], strict=True):
         print(f"{x} {z}: " + "; ".join(column_runs(world.block, x, z, args.top, args.bottom)))
@@ -216,6 +217,10 @@ def go_spot(rcon: Rcon, entry) -> str:
 
 def cmd_atlas(rcon: Rcon, args) -> None:
     """The sky atlas: the world as a relief map in a hall up high, with a portal to every build."""
+    if getattr(args, "f1", False):  # the F1 atlas: a subway map of the circuits
+        from . import f1_atlas
+        print(f1_atlas.run(rcon))
+        return
     from . import atlas
     skip = {int(v.lstrip("#")) for v in (args.skip or "").split(",") if v.strip().lstrip("#").isdigit()}
     print(atlas.run(rcon, skip))
@@ -228,6 +233,14 @@ def cmd_compass(rcon: Rcon, args) -> None:
     player = resolve_player(rcon, args.player)
     if not PLAYER_NAME.fullmatch(player):
         raise RconError(f"'{player}' is not a valid player name")
+    if getattr(args, "f1", False):  # the F1 atlas compass
+        from . import f1_atlas
+        pad = f1_atlas.landing()
+        if not pad:
+            raise SystemExit("There is no F1 atlas yet. Make it with: bridge atlas --f1")
+        compass.setup(rcon)
+        print(rcon.command(f"give {player} {compass.f1_atlas_item(pad)} 1"))
+        return
     if not args.names:  # the one compass: to the atlas
         from . import atlas
         pad = atlas.landing()
@@ -411,7 +424,17 @@ def cmd_report(args) -> None:
     """Collect the latest session statistics, then write logs/report-<date>.md."""
     stats.collect()
     since = (time.mktime(time.strptime(args.since, "%Y-%m-%d")) if args.since
-             else time.time() - args.days * 86400)
+             else time.time() - args.days * 86400 if args.days is not None
+             else 0 if args.credits else time.time() - 7 * 86400)
+    if args.credits:
+        from . import credit_report
+        if args.circuit and args.circuit not in credit_report.f1_credits().CIRCUITS:
+            raise SystemExit(f"No circuit {args.circuit!r}: use a slug from generators/f1_credits.py")
+        text = credit_report.report([t for t in stats.read(stats.TURNS) if t["start"] >= since], args.circuit)
+        out = Path(args.md) if args.md else stats.LOGS / f"credits-{time.strftime('%Y%m%d-%H%M')}.md"
+        out.write_text(text)
+        print(f"Wrote {shown(out)}")
+        return
     text, data = stats.report(since)
     out = stats.LOGS / f"report-{time.strftime('%Y%m%d-%H%M')}.md"
     out.write_text(text)

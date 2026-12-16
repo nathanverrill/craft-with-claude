@@ -1,0 +1,57 @@
+{
+ "lat0": -37.84590695,
+ "lon0": 144.9703945,
+ "scale": 1.0,
+ "x0": 57277,
+ "z0": 34939,
+ "y0": 63,
+ "base": 0.0,
+ "area": [
+  -37.85659073352497,
+  144.95872053885842,
+  -37.83522316647503,
+  144.98206846114158
+ ],
+ "blend": 200,
+ "tile": 128,
+ "sea_y": 62,
+ "height_rule": "y = 63 + f(base) + (h - base), f(a) = 120*(1 - e^(-a/800)); base 0 m, f(base) = 0, so y = 63 + (metres - 0)",
+ "world_box": [
+  56250,
+  33750,
+  58303,
+  36129
+ ],
+ "main_straight_start": [
+  57588,
+  69,
+  35633
+ ],
+ "f1_frame": {
+  "a": [
+   0.10025941321237626,
+   0.002318528300845557
+  ],
+  "b": [
+   57258.00810317609,
+   35254.97110675593
+  ],
+  "flip_y": true,
+  "height_offset": 62.17,
+  "units_per_metre": 9.971,
+  "rotation_deg": 1.325,
+  "fitted_from_sessions": [
+   9693,
+   11234
+  ],
+  "cars": 10,
+  "residual_m": {
+   "median": 2.66,
+   "p95": 10.16,
+   "height_median": 1.5,
+   "height_p95": 4.4
+  },
+  "covered_left_out_m": 243,
+  "source": "OpenF1 (openf1.org), CC BY-NC-SA 4.0; positions are F1's reference path, not each car's line"
+ }
+}

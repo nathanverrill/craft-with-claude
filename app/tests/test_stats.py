@@ -82,6 +82,27 @@ def test_a_session_becomes_turns_with_tokens_tools_and_agents(tmp_path):
     assert second["kind"] == "notification"
 
 
+def test_each_agent_keeps_the_full_prompt_it_was_given(tmp_path):
+    brief = "Build a lighthouse.\n" + "Cube at 10 64 -5 facing north. " * 200 + "Mail me@example.com"
+    launch = {"type": "tool_use", "id": "t1", "name": "Agent",
+              "input": {"subagent_type": "pearl", "description": "lighthouse", "prompt": brief}}
+    (tmp_path / "s1.jsonl").write_text("\n".join([
+        row("user", 0, uuid="u1", message={"role": "user", "content": "a lighthouse"}),
+        row("assistant", 1, message={"id": "m1", "model": "opus", "content": [launch]})]))
+    sub = tmp_path / "s1" / "subagents"
+    sub.mkdir(parents=True)
+    for name, tool_use in (("a1", "t1"), ("a2", "gone")):  # a2: its launching call is not found
+        (sub / f"agent-{name}.meta.json").write_text(json.dumps({"agentType": "pearl", "toolUseId": tool_use}))
+        (sub / f"agent-{name}.jsonl").write_text(row("user", 2, message={"role": "user", "content": "as received"}))
+    (turn,) = stats.parse_session(tmp_path / "s1.jsonl")
+    by_id = {a["id"]: a for a in turn["agents"]}
+    full = by_id["a1"]["prompt"]
+    assert full.startswith("Build a lighthouse.\n") and len(full) > 2000  # whole, not cut short
+    assert "me@example.com" not in full and by_id["a1"]["subagent_type"] == "pearl"
+    assert by_id["a2"]["prompt"] == "as received"
+    assert turn["prompt"] == "a lighthouse"
+
+
 def test_collect_keeps_turns_after_the_transcript_is_gone(app, tmp_path):
     src = tmp_path / "src"
     src.mkdir()

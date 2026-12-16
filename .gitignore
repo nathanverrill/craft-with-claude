@@ -30,7 +30,7 @@ app/library/library.env
 
 # Game commands that act outside the game: off unless copied from app/actions.example.json
 app/actions.json
-.DS_Store
+**/.DS_Store
 
 # Any copy of the library settings holds the embeddings key
 app/library/*env*
@@ -38,3 +38,9 @@ app/library/*env*
 
 # The Fabric trial server (its jar, libraries, logs and world) stays local
 app/fabric-test/
+
+# third-party downloads waiting to be installed (never committed)
+app/downloads/
+
+# a native (non-Docker) test server on a copy of a world (never committed)
+app/native/

@@ -9,7 +9,10 @@
   while, so they are copied here): the prompt, start and end, time to first
   reply, tokens per model (input, cache writes, cache reads, output, thinking),
   tool calls, files written or edited, and every agent it started with that
-  agent's own time, model, tokens and tools.
+  agent's own time, model, tokens and tools; and for the turn and each agent,
+  the skills it used (preloaded from its definition, invoked with the Skill
+  tool, or read as files), the research docs (docs/) it read, and its `--say`
+  words (digits folded), for `bridge report --credits` (bridge/credit_report.py).
 - logs/blocks.jsonl: every block command the bridge sends to the world, one line
   each (fill, setblock, place template), with what it was for and any error;
   CRAFT_LOG_BLOCKS=0 turns it off.
@@ -36,6 +39,7 @@ TURNS = LOGS / "turns.jsonl"
 WORLDS = LOGS / "worlds.jsonl"
 BLOCKS = LOGS / "blocks.jsonl"
 STATE = LOGS / ".collected.json"
+VERSION = 3  # what parse_session records (3: each agent's full prompt); a new version reads every transcript still on disk again
 
 # What is masked in the logs, whatever was said: email addresses, network
 # addresses, and anything given as a password, token or key.
@@ -219,11 +223,127 @@ def _file_change(block) -> dict | None:
     return None
 
 
+# ---- skills, research docs and --say words (for credit) -------------------------
+
+REPO = Path(__file__).resolve().parents[2]
+SKILL_PATH = re.compile(r"(?:\.claude/skills|plugins/[^/]+/skills)/([^/]+)/")
+SKILL_LOADED = re.compile(r"<command-name>/?([\w:.-]+)</command-name>\s*<skill-format>true")
+SAY = re.compile(r"""--say\s+(?:"((?:[^"\\]|\\.)*)"|'([^']*)'|(\S+))""")
+COMMAND = re.compile(r"<command-name>/?([\w:.-]+)</command-name>")
+
+
+def bare_skill(name: str) -> str:
+    """A skill's own name: `formula-1:f1-rules` and `f1-rules` are the same skill."""
+    return name.rsplit(":", 1)[-1]
+
+
+def skill_names() -> set[str]:
+    """Every skill this project and its plugins hold."""
+    return {p.parent.name for p in list(REPO.glob(".claude/skills/*/SKILL.md"))
+            + list(REPO.glob("plugins/*/skills/*/SKILL.md"))}
+
+
+def agent_definition(agent_type: str | None) -> Path | None:
+    """The file defining an agent type (`scar`, `formula-1:f1`), if this project has it."""
+    if not agent_type:
+        return None
+    plugin, _, name = agent_type.rpartition(":")
+    path = (REPO / "plugins" / plugin / "agents" / f"{name}.md" if plugin
+            else REPO / ".claude" / "agents" / f"{name}.md")
+    if not path.exists() and not plugin:
+        path = next(iter(REPO.glob(f"plugins/*/agents/{name}.md")), path)
+    return path if path.exists() else None
+
+
+def defined_skills(agent_type: str | None) -> list[str]:
+    """The `skills:` an agent's definition preloads."""
+    path = agent_definition(agent_type)
+    if not path:
+        return []
+    out, inside = [], False
+    for line in path.read_text().splitlines()[1:]:
+        if line.strip() == "---":
+            break
+        if re.match(r"skills:\s*$", line):
+            inside = True
+        elif inside and (m := re.match(r"\s+-\s*([\w:.-]+)", line)):
+            out.append(bare_skill(m.group(1)))
+        elif inside and line and not line[0].isspace():
+            inside = False
+    return out
+
+
+def repo_path(path: str) -> str | None:
+    """A path as the repo names it (`docs/builders/scar.md`), from the main checkout, a
+    worktree or relative to app/; None for a file outside this project."""
+    if path.startswith("/"):
+        root = str(REPO).split("/.claude/worktrees/")[0] + "/"
+        if not path.startswith(root):
+            return None
+        path = re.sub(r"^\.claude/worktrees/[^/]+/", "", path[len(root):])
+    while path.startswith(("./", "../")):
+        path = path.split("/", 1)[1]
+    return path
+
+
+class Credit:
+    """What one turn or agent drew on: skills preloaded, invoked and read, research docs
+    read, and the --say words of its puts (digits folded, so tile 3,4 and 5,6 are one)."""
+
+    def __init__(self):
+        self.preloaded: list[str] = []
+        self.invoked: Counter = Counter()
+        self.read: Counter = Counter()
+        self.docs: Counter = Counter()
+        self.says: list[str] = []
+        self.started = False  # the first reply: skills loaded before it were preloaded
+
+    def row(self, row) -> None:
+        """A transcript row other than a tool call: preloaded skills arrive as meta rows."""
+        if row.get("type") == "assistant":
+            self.started = True
+            return
+        if self.started or row.get("type") != "user" or not row.get("isMeta"):
+            return
+        content = (row.get("message") or {}).get("content")
+        texts = [content] if isinstance(content, str) else \
+            [b.get("text", "") for b in content or [] if isinstance(b, dict)]
+        for text in texts:
+            for name in SKILL_LOADED.findall(text or ""):
+                if bare_skill(name) not in self.preloaded:
+                    self.preloaded.append(bare_skill(name))
+
+    def tool(self, block) -> None:
+        name, inp = block.get("name"), block.get("input") or {}
+        if name == "Skill" and inp.get("skill"):
+            self.invoked[bare_skill(str(inp["skill"]))] += 1
+        elif name == "Read" and isinstance(inp.get("file_path"), str) and (rel := repo_path(inp["file_path"])):
+            if m := SKILL_PATH.match(rel):
+                self.read[m.group(1)] += 1
+            elif rel.startswith("docs/"):
+                self.docs[rel] += 1
+        elif name == "Bash" and "--say" in str(inp.get("command", "")):
+            for m in SAY.finditer(str(inp["command"])):
+                say = private(" ".join(re.sub(r"\d+", "#", next(g for g in m.groups() if g is not None)).split()))[:120]
+                if say and say not in self.says and len(self.says) < 40:
+                    self.says.append(say)
+
+    def as_dict(self, preloaded_fallback: list[str] | None = None) -> dict:
+        pre, source = self.preloaded, "transcript"
+        if not pre and preloaded_fallback:
+            pre, source = preloaded_fallback, "definition"
+        out = {"skills": {"preloaded": pre, "invoked": dict(self.invoked), "read": dict(self.read)},
+               "docs_read": dict(self.docs), "says": self.says}
+        if pre:
+            out["skills"]["preloaded_from"] = source
+        return out
+
+
 def _agent(path: Path) -> dict:
     meta_path = path.with_suffix(".meta.json")
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
-    usage, times = Usage(), []
-    files = []
+    usage, times, credit = Usage(), [], Credit()
+    files, prompt = [], None
     for line in path.open():
         try:
             row = json.loads(line)
@@ -231,16 +351,22 @@ def _agent(path: Path) -> dict:
             continue
         if (t := _ts(row)) is not None:
             times.append(t)
+        if prompt is None and row.get("type") == "user" and not row.get("isMeta"):
+            prompt = _text((row.get("message") or {}).get("content"))  # the brief as the agent got it
+        credit.row(row)
         if row.get("type") == "assistant":
             for block in usage.add(row):
+                credit.tool(block)
                 if change := _file_change(block):
                     files.append(change)
     return {"id": path.stem.removeprefix("agent-"), "type": meta.get("agentType"),
             "description": meta.get("description"), "model": meta.get("model"),
-            "tool_use_id": meta.get("toolUseId"),
+            "tool_use_id": meta.get("toolUseId"), "subagent_type": meta.get("agentType"),
+            "prompt": private(prompt) if prompt else None,
             "start": min(times) if times else None, "end": max(times) if times else None,
             "seconds": round(max(times) - min(times), 1) if times else None,
-            "files_changed": files, **usage.as_dict()}
+            "files_changed": files, **usage.as_dict(),
+            **credit.as_dict(defined_skills(meta.get("agentType")))}
 
 
 def parse_session(path: Path) -> list[dict]:
@@ -252,11 +378,12 @@ def parse_session(path: Path) -> list[dict]:
         for p in sub.glob("agent-*.jsonl"):
             a = _agent(p)
             agents[a.get("tool_use_id") or a["id"]] = a
-    turns, cur = [], None
+    turns, cur, known_skills = [], None, skill_names()
 
     def close():
         if cur:
             cur.update(cur.pop("_usage").as_dict())
+            cur.update(cur.pop("_credit").as_dict())
             times = cur.pop("_times")
             cur["end"] = max(times) if times else cur["start"]
             cur["seconds"] = round(cur["end"] - cur["start"], 1)
@@ -278,7 +405,10 @@ def parse_session(path: Path) -> list[dict]:
                     cur = {"session": session, "turn": row.get("uuid"), "start": t,
                            "kind": _kind(text), "prompt": private(" ".join(text.split())[:2000]),
                            "first_reply_seconds": None, "files_changed": [], "agents": [],
-                           "denied": 0, "_usage": Usage(), "_times": [t]}
+                           "denied": 0, "_usage": Usage(), "_credit": Credit(), "_times": [t]}
+                    if cur["kind"] == "command" and (m := COMMAND.search(text)) \
+                            and bare_skill(m.group(1)) in known_skills:  # a skill typed as /name
+                        cur["_credit"].invoked[bare_skill(m.group(1))] += 1
                     continue
         if cur is None:
             continue
@@ -288,10 +418,17 @@ def parse_session(path: Path) -> list[dict]:
             if cur["first_reply_seconds"] is None and t is not None:
                 cur["first_reply_seconds"] = round(t - cur["start"], 1)
             for block in cur["_usage"].add(row):
+                cur["_credit"].tool(block)
                 if change := _file_change(block):
                     cur["files_changed"].append(change)
                 if block.get("id") in agents:
-                    cur["agents"].append(agents.pop(block["id"]))
+                    agent = agents.pop(block["id"])
+                    inp = block.get("input") or {}
+                    if isinstance(inp.get("prompt"), str):  # the full brief, as Claude wrote it
+                        agent["prompt"] = private(inp["prompt"])
+                    if inp.get("subagent_type"):
+                        agent["subagent_type"] = inp["subagent_type"]
+                    cur["agents"].append(agent)
         result = row.get("toolUseResult")
         if isinstance(result, str) and "denied" in result.lower() or row.get("toolDenialKind"):
             cur["denied"] += 1
@@ -307,6 +444,8 @@ def collect(source: Path | None = None) -> int:
     source = source or projects_dir()
     LOGS.mkdir(exist_ok=True)
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
+    if state.get("_version") != VERSION:  # backfill: read again whatever is still on disk
+        state = {"_version": VERSION}
     stored = {}
     if TURNS.exists():
         for line in TURNS.open():
@@ -327,7 +466,7 @@ def collect(source: Path | None = None) -> int:
             stored[turn["session"], turn["turn"]] = turn
         state[path.name] = stamp
         changed = True
-    if changed:
+    if changed or not STATE.exists():
         rows = sorted(stored.values(), key=lambda r: r["start"])
         tmp = TURNS.with_suffix(".tmp")
         tmp.write_text("".join(json.dumps(r) + "\n" for r in rows))
@@ -518,6 +657,27 @@ def achievement(s: dict) -> str:
             f"{', then '.join(z)}. Why it matters: ")
 
 
+def by_transport(events: list[dict]) -> dict:
+    """Cells and seconds of every batch of blocks, split by how it went in:
+    mcpq (the live connection), rcon (commands) or region (written to the files, server stopped)."""
+    out: dict = {}
+    for e in events:
+        if e.get("kind") != "blocks":
+            continue
+        t = out.setdefault(e.get("transport") or "rcon", {"puts": 0, "cells": 0, "seconds": 0.0, "commands": 0,
+                                                           "errors": 0})
+        t["puts"] += 1
+        t["cells"] += e.get("cell_count") or sum((e.get("cells") or {}).values())
+        t["seconds"] += e.get("seconds") or 0
+        t["commands"] += e.get("commands") or 0
+        t["errors"] += e.get("errors") or 0
+    for t in out.values():
+        t["seconds"] = round(t["seconds"], 1)
+        t["cells_per_second"] = round(t["cells"] / t["seconds"]) if t["seconds"] else None
+        t["seconds_per_put"] = round(t["seconds"] / t["puts"], 2) if t["puts"] else None
+    return out
+
+
 PAUSE = 600  # seconds between activity that still count as working time
 
 
@@ -565,7 +725,7 @@ def report(since: float, until: float | None = None) -> tuple[str, dict]:
     total_in = tok["input"] + tok["cache_write"] + tok["cache_read"]
     working, busy = working_seconds(turns)
     data = {"since": _when(since), "until": _when(until), "requests": reqs,
-            "worlds": snaps, "git": git,
+            "worlds": snaps, "git": git, "transport": by_transport(events),
             "totals": {"requests": len(reqs),
                        "active_seconds": sum(s["seconds"] for s in reqs),
                        "working_hours": round(working / 3600, 1),
@@ -604,6 +764,15 @@ def report(since: float, until: float | None = None) -> tuple[str, dict]:
                  f"{T['cells_cleared']:,} cleared, {T['undos']} undone")
     lines.append(f"- Code: {len(git['commits'])} commits, +{git['added']} / -{git['removed']} lines")
     lines.append(f"- Permission denials: {T['denied']}")
+    if data["transport"]:
+        lines += ["", "## Blocks by transport", "",
+                  "Cells are grid cells (air included); seconds are time spent putting them in.", "",
+                  "| Transport | Puts | Cells | Seconds | Cells/s | Seconds a put | Commands | Errors |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for name, t in sorted(data["transport"].items(), key=lambda kv: -kv[1]["cells"]):
+            rate = f"{t['cells_per_second']:,}" if t["cells_per_second"] is not None else "n/a"
+            lines.append(f"| {name} | {t['puts']:,} | {t['cells']:,} | {t['seconds']:,} | {rate} | "
+                         f"{t['seconds_per_put']} | {t['commands']:,} | {t['errors']:,} |")
     lines += ["", "## Worlds", ""]
     for s in snaps:
         lines.append(f"- {s['world']}: {s['region_files']} region files "

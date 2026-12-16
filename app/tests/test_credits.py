@@ -238,3 +238,14 @@ def test_text_is_still_refused_everywhere_else(tmp_path, monkeypatch):
         else:
             raise AssertionError(f"not refused: {cmd}")
     assert not rcon.sent
+
+
+def test_who_placed_it_is_logged_for_good(tmp_path, monkeypatch):
+    from bridge import placing
+    got = []
+    monkeypatch.setattr(placing.stats, "log_event", lambda kind, **d: got.append((kind, d)))
+    e, index = entry(tmp_path)
+    placing.credit(e["id"], "scar-spa", {}, index)
+    placing.credit(e["id"], None, {"grian": ""}, index)
+    assert ("credit", {"entry": e["id"], "by": "scar-spa", "signed": True}) in got
+    assert ("credit", {"entry": e["id"], "by": "grian", "signed": False}) in got

@@ -1,0 +1,1449 @@
+# name: Monaco modular, section A: Mirabeau and the wooded hill
+# Craft with Claude · © 2026 Nathan Verrill · github.com/nathanverrill/craft-with-claude · MIT License ·
+# Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang. Not a LEGO product.
+# source: box 2140 63 10840 2232 163 10995
+# world: world-v10
+# directed by: Nathan Verrill
+# designed by: kobe (Rok Žgalin Kobe's technique); ground by Wayne R. Tyler's technique
+#   (tyler-places, tyler-terrain: one plate a contour, hollow platforms, groves as canopy)
+# budget: PARTS=1400  TOL=1260..1540  COLOURS<=12  SIZE=L of 48 x 32 + 32 x 40 studs
+# scale 1:250 as the hairpin set (1 stud = 2 m, 1 plate = 0.8 m). Plan: monaco_modular_plan.md.
+# Seams: hairpin set front edge (track x 2..5 here, top 13 plates) and its right edge (top 13).
+# Track leaves the front edge at x 13..16, top 15 plates, for a later Casino-side section.
+# Joints: Technic bricks 1x2 with hole and friction pins at the seams, listed as extras.
+
+# --- pass 1: base, two crossed plate layers
+part 92438 Dark Bluish Gray 0 0 0
+part 92438 Dark Bluish Gray 16 0 0
+part 92438 Dark Bluish Gray 32 0 0
+part 92438 Dark Bluish Gray 0 0 8
+part 92438 Dark Bluish Gray 16 0 8
+part 92438 Dark Bluish Gray 32 0 8
+part 92438 Dark Bluish Gray 0 0 16
+part 92438 Dark Bluish Gray 16 0 16
+part 92438 Dark Bluish Gray 32 0 16
+part 92438 Dark Bluish Gray 0 0 24
+part 92438 Dark Bluish Gray 16 0 24
+part 92438 Dark Bluish Gray 32 0 24
+part 92438 Dark Bluish Gray 16 0 32
+part 92438 Dark Bluish Gray 32 0 32
+part 92438 Dark Bluish Gray 16 0 40
+part 92438 Dark Bluish Gray 32 0 40
+part 92438 Dark Bluish Gray 16 0 48
+part 92438 Dark Bluish Gray 32 0 48
+part 92438 Dark Bluish Gray 16 0 56
+part 92438 Dark Bluish Gray 32 0 56
+part 92438 Dark Bluish Gray 16 0 64
+part 92438 Dark Bluish Gray 32 0 64
+part 92438 Dark Bluish Gray 40 1 56 left
+part 92438 Dark Bluish Gray 40 1 40 left
+part 92438 Dark Bluish Gray 40 1 24 left
+part 92438 Dark Bluish Gray 40 1 8 left
+part 92438 Dark Bluish Gray 32 1 0
+part 92438 Dark Bluish Gray 32 1 56 left
+part 92438 Dark Bluish Gray 32 1 40 left
+part 92438 Dark Bluish Gray 32 1 24 left
+part 92438 Dark Bluish Gray 32 1 8 left
+part 92438 Dark Bluish Gray 24 1 56 left
+part 92438 Dark Bluish Gray 24 1 40 left
+part 92438 Dark Bluish Gray 24 1 24 left
+part 92438 Dark Bluish Gray 24 1 8 left
+part 92438 Dark Bluish Gray 16 1 0
+part 92438 Dark Bluish Gray 16 1 56 left
+part 92438 Dark Bluish Gray 16 1 40 left
+part 92438 Dark Bluish Gray 16 1 24 left
+part 92438 Dark Bluish Gray 16 1 8 left
+part 92438 Dark Bluish Gray 8 1 16 left
+part 92438 Dark Bluish Gray 8 1 0 left
+part 92438 Dark Bluish Gray 0 1 16 left
+part 92438 Dark Bluish Gray 0 1 0 left
+# --- pass 2: hollow terrain, a platform per contour band, retaining walls in two tans
+part 2465 Dark Tan 0 2 0
+part 2465 Dark Tan 16 2 0
+part 2465 Dark Tan 32 2 0
+part 2465 Dark Tan 0 2 1 left
+part 6111 Dark Tan 18 2 1 left
+part 2465 Dark Tan 26 2 1 left
+part 3004 Dark Tan 34 2 1 left
+part 2465 Dark Tan 42 2 1 left
+part 2465 Dark Tan 47 2 1 left
+part 3004 Dark Tan 35 2 2
+part 6111 Dark Tan 37 2 3 left
+part 3005 Dark Tan 18 2 11
+part 3005 Dark Tan 17 2 12
+part 3005 Dark Tan 16 2 13
+part 2465 Dark Tan 34 2 13 left
+part 3004 Dark Tan 35 2 13
+part 3005 Dark Tan 15 2 14
+part 3005 Dark Tan 14 2 15
+part 3004 Dark Tan 12 2 16
+part 6112 Dark Tan 0 2 17 left
+part 3005 Dark Tan 11 2 17
+part 2465 Dark Tan 26 2 17 left
+part 2465 Dark Tan 42 2 17 left
+part 2465 Dark Tan 47 2 17 left
+part 3005 Dark Tan 10 2 18
+part 3004 Dark Tan 9 2 19 left
+part 3005 Dark Tan 8 2 21
+part 3010 Dark Tan 7 2 22 left
+part 6112 Dark Tan 8 2 25
+part 2465 Dark Tan 20 2 26 left
+part 3622 Dark Tan 0 2 29 left
+part 2465 Dark Tan 34 2 29 left
+part 6112 Dark Tan 1 2 31
+part 3622 Dark Tan 13 2 31
+part 2465 Dark Tan 16 2 32 left
+part 6112 Dark Tan 26 2 33 left
+part 2465 Dark Tan 42 2 33 left
+part 2465 Dark Tan 47 2 33 left
+part 2465 Dark Tan 20 2 42 left
+part 3009 Dark Tan 26 2 45
+part 2465 Dark Tan 34 2 45 left
+part 6112 Dark Tan 32 2 46 left
+part 2465 Dark Tan 16 2 48 left
+part 2465 Dark Tan 42 2 49 left
+part 2465 Dark Tan 47 2 49 left
+part 6112 Dark Tan 20 2 58 left
+part 6112 Dark Tan 26 2 58 left
+part 3010 Dark Tan 27 2 58
+part 3005 Dark Tan 31 2 58
+part 6111 Dark Tan 34 2 61 left
+part 3008 Dark Tan 16 2 64 left
+part 3009 Dark Tan 42 2 65 left
+part 3009 Dark Tan 47 2 65 left
+part 3004 Dark Tan 20 2 70 left
+part 3004 Dark Tan 26 2 70 left
+part 3622 Dark Tan 17 2 71
+part 3010 Dark Tan 21 2 71
+part 3005 Dark Tan 25 2 71
+part 2465 Dark Tan 27 2 71
+part 3010 Dark Tan 43 2 71
+part 3005 Dark Tan 47 2 71
+part 3003 Dark Tan 3 2 3
+part 3003 Dark Tan 11 2 3
+part 3003 Dark Tan 19 2 3
+part 3003 Dark Tan 27 2 3
+part 3003 Dark Tan 35 2 3
+part 3003 Dark Tan 38 2 3
+part 3003 Dark Tan 43 2 3
+part 3003 Dark Tan 3 2 11
+part 3003 Dark Tan 11 2 11
+part 3003 Dark Tan 19 2 11
+part 3003 Dark Tan 27 2 11
+part 3003 Dark Tan 35 2 11
+part 3003 Dark Tan 38 2 11
+part 3003 Dark Tan 43 2 11
+part 3003 Dark Tan 3 2 19
+part 3003 Dark Tan 11 2 19
+part 3003 Dark Tan 19 2 19
+part 3003 Dark Tan 27 2 19
+part 3003 Dark Tan 35 2 19
+part 3003 Dark Tan 38 2 19
+part 3003 Dark Tan 43 2 19
+part 3003 Dark Tan 3 2 27
+part 3003 Dark Tan 11 2 27
+part 3004 Dark Tan 19 2 27 left
+part 3003 Dark Tan 27 2 27
+part 3003 Dark Tan 35 2 27
+part 3003 Dark Tan 38 2 27
+part 3003 Dark Tan 43 2 27
+part 3004 Dark Tan 19 2 35 left
+part 3003 Dark Tan 27 2 35
+part 3003 Dark Tan 35 2 35
+part 3003 Dark Tan 38 2 35
+part 3003 Dark Tan 43 2 35
+part 3004 Dark Tan 19 2 43 left
+part 3003 Dark Tan 27 2 43
+part 3003 Dark Tan 35 2 43
+part 3003 Dark Tan 38 2 43
+part 3003 Dark Tan 43 2 43
+part 3004 Dark Tan 19 2 51 left
+part 3003 Dark Tan 27 2 51
+part 3003 Dark Tan 35 2 51
+part 3003 Dark Tan 38 2 51
+part 3003 Dark Tan 43 2 51
+part 3004 Dark Tan 19 2 59 left
+part 3003 Dark Tan 27 2 59
+part 3003 Dark Tan 35 2 59
+part 3003 Dark Tan 38 2 59
+part 3003 Dark Tan 43 2 59
+part 3004 Dark Tan 19 2 67 left
+part 3003 Dark Tan 27 2 67
+part 3003 Dark Tan 35 2 67
+part 3003 Dark Tan 38 2 67
+part 3003 Dark Tan 43 2 67
+part 2465 Tan 47 5 56 left
+part 2465 Tan 47 5 40 left
+part 2465 Tan 47 5 24 left
+part 2465 Tan 47 5 8 left
+part 3008 Tan 47 5 0 left
+part 2465 Tan 31 5 71
+part 2465 Tan 31 5 0
+part 2465 Tan 42 5 55 left
+part 2465 Tan 42 5 39 left
+part 2465 Tan 42 5 23 left
+part 2465 Tan 42 5 7 left
+part 3009 Tan 42 5 1 left
+part 6111 Tan 37 5 3 left
+part 3622 Tan 34 5 13
+part 3622 Tan 34 5 2
+part 2465 Tan 34 5 55 left
+part 2465 Tan 34 5 39 left
+part 2465 Tan 34 5 23 left
+part 3008 Tan 34 5 15 left
+part 3005 Tan 34 5 14
+part 3005 Tan 34 5 1
+part 6112 Tan 32 5 46 left
+part 3009 Tan 26 5 58
+part 3009 Tan 26 5 45
+part 6112 Tan 19 5 71
+part 2465 Tan 15 5 0
+part 6112 Tan 26 5 59 left
+part 2465 Tan 26 5 29 left
+part 2465 Tan 26 5 13 left
+part 6112 Tan 26 5 1 left
+part 2465 Tan 20 5 55 left
+part 2465 Tan 20 5 39 left
+part 6112 Tan 20 5 27 left
+part 3005 Tan 20 5 26
+part 6112 Tan 8 5 25
+part 3622 Tan 16 5 71
+part 6111 Tan 18 5 2 left
+part 3005 Tan 18 5 1
+part 3005 Tan 17 5 12
+part 2465 Tan 16 5 55 left
+part 2465 Tan 16 5 39 left
+part 3009 Tan 16 5 33 left
+part 3005 Tan 16 5 32
+part 3005 Tan 16 5 13
+part 2465 Tan 0 5 31
+part 3005 Tan 15 5 14
+part 3005 Tan 14 5 15
+part 6112 Tan 3 5 0
+part 3004 Tan 12 5 16
+part 3005 Tan 11 5 17
+part 3005 Tan 10 5 18
+part 3004 Tan 9 5 19 left
+part 3005 Tan 8 5 21
+part 3010 Tan 7 5 22 left
+part 3622 Tan 0 5 0
+part 2465 Tan 0 5 15 left
+part 6112 Tan 0 5 3 left
+part 3004 Tan 0 5 1 left
+part 3003 Dark Tan 43 5 67
+part 3003 Dark Tan 43 5 59
+part 3003 Dark Tan 43 5 51
+part 3003 Dark Tan 43 5 43
+part 3003 Dark Tan 43 5 35
+part 3003 Dark Tan 43 5 27
+part 3003 Dark Tan 43 5 19
+part 3003 Dark Tan 43 5 11
+part 3003 Dark Tan 43 5 3
+part 3003 Dark Tan 38 5 67
+part 3003 Dark Tan 38 5 59
+part 3003 Dark Tan 38 5 51
+part 3003 Dark Tan 38 5 43
+part 3003 Dark Tan 38 5 35
+part 3003 Dark Tan 38 5 27
+part 3003 Dark Tan 38 5 19
+part 3003 Dark Tan 38 5 11
+part 3003 Dark Tan 38 5 3
+part 3003 Dark Tan 35 5 67
+part 3003 Dark Tan 35 5 59
+part 3003 Dark Tan 35 5 51
+part 3003 Dark Tan 35 5 43
+part 3003 Dark Tan 35 5 35
+part 3003 Dark Tan 35 5 27
+part 3003 Dark Tan 35 5 19
+part 3003 Dark Tan 35 5 11
+part 3003 Dark Tan 35 5 3
+part 3003 Dark Tan 27 5 67
+part 3003 Dark Tan 27 5 59
+part 3003 Dark Tan 27 5 51
+part 3003 Dark Tan 27 5 43
+part 3003 Dark Tan 27 5 35
+part 3003 Dark Tan 27 5 27
+part 3003 Dark Tan 27 5 19
+part 3003 Dark Tan 27 5 11
+part 3003 Dark Tan 27 5 3
+part 3003 Dark Tan 19 5 19
+part 3003 Dark Tan 19 5 11
+part 3003 Dark Tan 19 5 3
+part 3004 Dark Tan 19 5 67 left
+part 3004 Dark Tan 19 5 59 left
+part 3004 Dark Tan 19 5 51 left
+part 3004 Dark Tan 19 5 43 left
+part 3004 Dark Tan 19 5 35 left
+part 3004 Dark Tan 19 5 27 left
+part 3003 Dark Tan 11 5 27
+part 3003 Dark Tan 11 5 19
+part 3003 Dark Tan 11 5 11
+part 3003 Dark Tan 11 5 3
+part 3003 Dark Tan 3 5 27
+part 3003 Dark Tan 3 5 19
+part 3003 Dark Tan 3 5 11
+part 3003 Dark Tan 3 5 3
+part 2465 Dark Tan 0 8 0
+part 2465 Dark Tan 16 8 0
+part 2465 Dark Tan 32 8 0
+part 2465 Dark Tan 0 8 1 left
+part 6111 Dark Tan 18 8 1 left
+part 2465 Dark Tan 26 8 1 left
+part 3004 Dark Tan 34 8 1 left
+part 2465 Dark Tan 42 8 1 left
+part 2465 Dark Tan 47 8 1 left
+part 3004 Dark Tan 35 8 2
+part 6111 Dark Tan 37 8 3 left
+part 3005 Dark Tan 18 8 11
+part 3005 Dark Tan 17 8 12
+part 3005 Dark Tan 16 8 13
+part 2465 Dark Tan 34 8 13 left
+part 3004 Dark Tan 35 8 13
+part 3005 Dark Tan 15 8 14
+part 3005 Dark Tan 14 8 15
+part 3004 Dark Tan 12 8 16
+part 6112 Dark Tan 0 8 17 left
+part 3005 Dark Tan 11 8 17
+part 2465 Dark Tan 26 8 17 left
+part 2465 Dark Tan 42 8 17 left
+part 2465 Dark Tan 47 8 17 left
+part 3005 Dark Tan 10 8 18
+part 3004 Dark Tan 9 8 19 left
+part 3005 Dark Tan 8 8 21
+part 3010 Dark Tan 7 8 22 left
+part 6112 Dark Tan 8 8 25
+part 2465 Dark Tan 20 8 26 left
+part 3622 Dark Tan 0 8 29 left
+part 2465 Dark Tan 34 8 29 left
+part 6112 Dark Tan 1 8 31
+part 3622 Dark Tan 13 8 31
+part 2465 Dark Tan 16 8 32 left
+part 6112 Dark Tan 26 8 33 left
+part 2465 Dark Tan 42 8 33 left
+part 2465 Dark Tan 47 8 33 left
+part 2465 Dark Tan 20 8 42 left
+part 3009 Dark Tan 26 8 45
+part 2465 Dark Tan 34 8 45 left
+part 6112 Dark Tan 32 8 46 left
+part 2465 Dark Tan 16 8 48 left
+part 2465 Dark Tan 42 8 49 left
+part 2465 Dark Tan 47 8 49 left
+part 6112 Dark Tan 20 8 58 left
+part 6112 Dark Tan 26 8 58 left
+part 3010 Dark Tan 27 8 58
+part 3005 Dark Tan 31 8 58
+part 6111 Dark Tan 34 8 61 left
+part 3008 Dark Tan 16 8 64 left
+part 3009 Dark Tan 42 8 65 left
+part 3009 Dark Tan 47 8 65 left
+part 3004 Dark Tan 20 8 70 left
+part 3004 Dark Tan 26 8 70 left
+part 3622 Dark Tan 17 8 71
+part 3010 Dark Tan 21 8 71
+part 3005 Dark Tan 25 8 71
+part 2465 Dark Tan 27 8 71
+part 3010 Dark Tan 43 8 71
+part 3005 Dark Tan 47 8 71
+part 3003 Dark Tan 3 8 3
+part 3003 Dark Tan 11 8 3
+part 3003 Dark Tan 19 8 3
+part 3003 Dark Tan 27 8 3
+part 3003 Dark Tan 35 8 3
+part 3003 Dark Tan 38 8 3
+part 3003 Dark Tan 43 8 3
+part 3003 Dark Tan 3 8 11
+part 3003 Dark Tan 11 8 11
+part 3003 Dark Tan 19 8 11
+part 3003 Dark Tan 27 8 11
+part 3003 Dark Tan 35 8 11
+part 3003 Dark Tan 38 8 11
+part 3003 Dark Tan 43 8 11
+part 3003 Dark Tan 3 8 19
+part 3003 Dark Tan 11 8 19
+part 3003 Dark Tan 19 8 19
+part 3003 Dark Tan 27 8 19
+part 3003 Dark Tan 35 8 19
+part 3003 Dark Tan 38 8 19
+part 3003 Dark Tan 43 8 19
+part 3003 Dark Tan 3 8 27
+part 3003 Dark Tan 11 8 27
+part 3004 Dark Tan 19 8 27 left
+part 3003 Dark Tan 27 8 27
+part 3003 Dark Tan 35 8 27
+part 3003 Dark Tan 38 8 27
+part 3003 Dark Tan 43 8 27
+part 3004 Dark Tan 19 8 35 left
+part 3003 Dark Tan 27 8 35
+part 3003 Dark Tan 35 8 35
+part 3003 Dark Tan 38 8 35
+part 3003 Dark Tan 43 8 35
+part 3004 Dark Tan 19 8 43 left
+part 3003 Dark Tan 27 8 43
+part 3003 Dark Tan 35 8 43
+part 3003 Dark Tan 38 8 43
+part 3003 Dark Tan 43 8 43
+part 3004 Dark Tan 19 8 51 left
+part 3003 Dark Tan 27 8 51
+part 3003 Dark Tan 35 8 51
+part 3003 Dark Tan 38 8 51
+part 3003 Dark Tan 43 8 51
+part 3004 Dark Tan 19 8 59 left
+part 3003 Dark Tan 27 8 59
+part 3003 Dark Tan 35 8 59
+part 3003 Dark Tan 38 8 59
+part 3003 Dark Tan 43 8 59
+part 3004 Dark Tan 19 8 67 left
+part 3003 Dark Tan 27 8 67
+part 3003 Dark Tan 35 8 67
+part 3003 Dark Tan 38 8 67
+part 3003 Dark Tan 43 8 67
+part 2465 Dark Tan 47 11 56 left
+part 2465 Dark Tan 47 11 40 left
+part 2465 Dark Tan 47 11 24 left
+part 2465 Dark Tan 47 11 8 left
+part 3008 Dark Tan 47 11 0 left
+part 2465 Dark Tan 31 11 71
+part 2465 Dark Tan 31 11 0
+part 2465 Dark Tan 42 11 55 left
+part 2465 Dark Tan 42 11 39 left
+part 2465 Dark Tan 42 11 23 left
+part 2465 Dark Tan 42 11 7 left
+part 3009 Dark Tan 42 11 1 left
+part 6111 Dark Tan 37 11 3 left
+part 3622 Dark Tan 34 11 13
+part 3622 Dark Tan 34 11 2
+part 2465 Dark Tan 34 11 55 left
+part 2465 Dark Tan 34 11 39 left
+part 2465 Dark Tan 34 11 23 left
+part 3008 Dark Tan 34 11 15 left
+part 3005 Dark Tan 34 11 14
+part 3005 Dark Tan 34 11 1
+part 6112 Dark Tan 32 11 46 left
+part 3009 Dark Tan 26 11 58
+part 3009 Dark Tan 26 11 45
+part 6111 Dark Tan 21 11 71
+part 6112 Dark Tan 19 11 0
+part 6112 Dark Tan 26 11 59 left
+part 2465 Dark Tan 26 11 29 left
+part 2465 Dark Tan 26 11 13 left
+part 6112 Dark Tan 26 11 1 left
+part 2465 Dark Tan 20 11 56 left
+part 2465 Dark Tan 20 11 40 left
+part 6112 Dark Tan 20 11 28 left
+part 3004 Dark Tan 20 11 26 left
+part 6112 Dark Tan 8 11 25
+part 6112 Dark Tan 18 11 0 left
+part 3005 Dark Tan 17 11 12
+part 3005 Dark Tan 16 11 13
+part 3005 Dark Tan 15 11 14
+part 3005 Dark Tan 14 11 15
+part 3004 Dark Tan 12 11 16
+part 3005 Dark Tan 11 11 17
+part 3005 Dark Tan 10 11 18
+part 3004 Dark Tan 9 11 19 left
+part 3005 Dark Tan 8 11 21
+part 3010 Dark Tan 7 11 22 left
+part 3003 Dark Tan 43 11 67
+part 3003 Dark Tan 43 11 59
+part 3003 Dark Tan 43 11 51
+part 3003 Dark Tan 43 11 43
+part 3003 Dark Tan 43 11 35
+part 3003 Dark Tan 43 11 27
+part 3003 Dark Tan 43 11 19
+part 3003 Dark Tan 43 11 11
+part 3003 Dark Tan 43 11 3
+part 3003 Dark Tan 38 11 67
+part 3003 Dark Tan 38 11 59
+part 3003 Dark Tan 38 11 51
+part 3003 Dark Tan 38 11 43
+part 3003 Dark Tan 38 11 35
+part 3003 Dark Tan 38 11 27
+part 3003 Dark Tan 38 11 19
+part 3003 Dark Tan 38 11 11
+part 3003 Dark Tan 38 11 3
+part 3003 Dark Tan 35 11 67
+part 3003 Dark Tan 35 11 59
+part 3003 Dark Tan 35 11 51
+part 3003 Dark Tan 35 11 43
+part 3003 Dark Tan 35 11 35
+part 3003 Dark Tan 35 11 27
+part 3003 Dark Tan 35 11 19
+part 3003 Dark Tan 35 11 11
+part 3003 Dark Tan 35 11 3
+part 3003 Dark Tan 27 11 67
+part 3003 Dark Tan 27 11 59
+part 3003 Dark Tan 27 11 51
+part 3003 Dark Tan 27 11 43
+part 3003 Dark Tan 27 11 35
+part 3003 Dark Tan 27 11 27
+part 3003 Dark Tan 27 11 19
+part 3003 Dark Tan 27 11 11
+part 3003 Dark Tan 27 11 3
+part 3003 Dark Tan 19 11 19
+part 3003 Dark Tan 19 11 11
+part 3003 Dark Tan 19 11 3
+part 3003 Dark Tan 11 11 19
+part 2465 Tan 26 14 0
+part 2465 Tan 42 14 0 left
+part 3010 Tan 43 14 0
+part 2465 Tan 47 14 0 left
+part 2465 Tan 26 14 1 left
+part 3004 Tan 34 14 1 left
+part 3004 Tan 35 14 2
+part 6111 Tan 37 14 3 left
+part 2465 Tan 34 14 13 left
+part 3004 Tan 35 14 13
+part 2465 Tan 42 14 16 left
+part 2465 Tan 47 14 16 left
+part 2465 Tan 26 14 17 left
+part 2465 Tan 34 14 29 left
+part 2465 Tan 42 14 32 left
+part 2465 Tan 47 14 32 left
+part 6112 Tan 26 14 33 left
+part 3009 Tan 26 14 45
+part 2465 Tan 34 14 45 left
+part 6112 Tan 32 14 46 left
+part 2465 Tan 42 14 48 left
+part 2465 Tan 47 14 48 left
+part 6112 Tan 26 14 58 left
+part 3010 Tan 27 14 58
+part 3005 Tan 31 14 58
+part 6111 Tan 34 14 61 left
+part 3008 Tan 42 14 64 left
+part 3008 Tan 47 14 64 left
+part 3004 Tan 26 14 70 left
+part 6112 Tan 27 14 71
+part 3622 Tan 39 14 71
+part 3010 Tan 43 14 71
+part 3003 Dark Tan 27 14 3
+part 3003 Dark Tan 35 14 3
+part 3003 Dark Tan 38 14 3
+part 3003 Dark Tan 43 14 3
+part 3003 Dark Tan 27 14 11
+part 3003 Dark Tan 35 14 11
+part 3003 Dark Tan 38 14 11
+part 3003 Dark Tan 43 14 11
+part 3003 Dark Tan 27 14 19
+part 3003 Dark Tan 35 14 19
+part 3003 Dark Tan 38 14 19
+part 3003 Dark Tan 43 14 19
+part 3003 Dark Tan 27 14 27
+part 3003 Dark Tan 35 14 27
+part 3003 Dark Tan 38 14 27
+part 3003 Dark Tan 43 14 27
+part 3003 Dark Tan 27 14 35
+part 3003 Dark Tan 35 14 35
+part 3003 Dark Tan 38 14 35
+part 3003 Dark Tan 43 14 35
+part 3003 Dark Tan 27 14 43
+part 3003 Dark Tan 35 14 43
+part 3003 Dark Tan 38 14 43
+part 3003 Dark Tan 43 14 43
+part 3003 Dark Tan 35 14 51
+part 3003 Dark Tan 38 14 51
+part 3003 Dark Tan 43 14 51
+part 3003 Dark Tan 27 14 59
+part 3003 Dark Tan 35 14 59
+part 3003 Dark Tan 38 14 59
+part 3003 Dark Tan 43 14 59
+part 3003 Dark Tan 27 14 67
+part 3003 Dark Tan 35 14 67
+part 3003 Dark Tan 38 14 67
+part 3003 Dark Tan 43 14 67
+part 2465 Dark Tan 47 17 56 left
+part 2465 Dark Tan 47 17 40 left
+part 2465 Dark Tan 47 17 24 left
+part 2465 Dark Tan 47 17 8 left
+part 3008 Dark Tan 47 17 0 left
+part 6112 Dark Tan 35 17 71
+part 6112 Dark Tan 35 17 0
+part 2465 Dark Tan 42 17 55 left
+part 2465 Dark Tan 42 17 39 left
+part 2465 Dark Tan 42 17 23 left
+part 2465 Dark Tan 42 17 7 left
+part 3009 Dark Tan 42 17 1 left
+part 6111 Dark Tan 37 17 3 left
+part 3622 Dark Tan 34 17 13
+part 3622 Dark Tan 34 17 2
+part 2465 Dark Tan 34 17 56 left
+part 2465 Dark Tan 34 17 40 left
+part 2465 Dark Tan 34 17 24 left
+part 6111 Dark Tan 34 17 14 left
+part 3004 Dark Tan 34 17 0 left
+part 3003 Dark Tan 43 17 67
+part 3003 Dark Tan 43 17 59
+part 3003 Dark Tan 43 17 51
+part 3003 Dark Tan 43 17 43
+part 3003 Dark Tan 43 17 35
+part 3003 Dark Tan 43 17 27
+part 3003 Dark Tan 43 17 19
+part 3003 Dark Tan 43 17 11
+part 3003 Dark Tan 43 17 3
+part 3003 Dark Tan 38 17 67
+part 3003 Dark Tan 38 17 59
+part 3003 Dark Tan 38 17 51
+part 3003 Dark Tan 38 17 43
+part 3003 Dark Tan 38 17 35
+part 3003 Dark Tan 38 17 27
+part 3003 Dark Tan 38 17 19
+part 3003 Dark Tan 38 17 11
+part 3003 Dark Tan 38 17 3
+part 3003 Dark Tan 35 17 67
+part 3003 Dark Tan 35 17 59
+part 3003 Dark Tan 35 17 51
+part 3003 Dark Tan 35 17 43
+part 3003 Dark Tan 35 17 35
+part 3003 Dark Tan 35 17 27
+part 3003 Dark Tan 35 17 19
+part 2465 Dark Tan 42 20 0 left
+part 3010 Dark Tan 43 20 0
+part 2465 Dark Tan 47 20 0 left
+part 2465 Dark Tan 42 20 16 left
+part 2465 Dark Tan 47 20 16 left
+part 2465 Dark Tan 42 20 32 left
+part 2465 Dark Tan 47 20 32 left
+part 2465 Dark Tan 42 20 48 left
+part 2465 Dark Tan 47 20 48 left
+part 3008 Dark Tan 42 20 64 left
+part 3008 Dark Tan 47 20 64 left
+part 3010 Dark Tan 43 20 71
+part 3003 Dark Tan 43 20 3
+part 3003 Dark Tan 43 20 11
+part 3003 Dark Tan 43 20 19
+part 3003 Dark Tan 43 20 27
+part 3003 Dark Tan 43 20 35
+part 3003 Dark Tan 43 20 43
+part 3003 Dark Tan 43 20 51
+part 3003 Dark Tan 43 20 59
+part 3003 Dark Tan 43 20 67
+part 3029 Dark Tan 16 11 60 left
+part 3029 Dark Tan 16 11 48 left
+part 3029 Dark Tan 16 11 36 left
+part 3030 Dark Tan 16 11 26 left
+part 92438 Dark Tan 2 11 4
+part 3029 Dark Tan 6 11 0
+part 3460 Dark Tan 9 11 12
+part 3027 Dark Tan 0 11 26
+part 3460 Dark Tan 8 11 13
+part 3460 Dark Tan 7 11 14
+part 3460 Dark Tan 6 11 15
+part 3460 Dark Tan 4 11 16
+part 3460 Dark Tan 3 11 17
+part 3460 Dark Tan 2 11 18
+part 3034 Dark Tan 1 11 19
+part 3460 Dark Tan 1 11 12
+part 3460 Dark Tan 0 11 21
+part 3460 Dark Tan 0 11 13
+part 3032 Dark Tan 1 11 22
+part 3666 Dark Tan 1 11 14
+part 3666 Dark Tan 0 11 15
+part 3032 Dark Tan 0 11 0
+part 3710 Dark Tan 0 11 16
+part 3623 Dark Tan 0 11 17
+part 3023 Dark Tan 0 11 18
+part 3034 Dark Tan 0 11 4 left
+part 3710 Dark Tan 0 11 22 left
+part 3023 Dark Tan 0 11 19 left
+part 3024 Dark Tan 0 11 14
+part 3024 Dark Tan 0 11 12
+part 3028 Dark Tan 26 14 46 left
+part 3027 Dark Tan 20 14 56 left
+part 3027 Dark Tan 20 14 40 left
+part 3027 Dark Tan 20 14 24 left
+part 92438 Dark Tan 18 14 8 left
+part 41539 Dark Tan 18 14 0
+part 3034 Dark Tan 12 14 24
+part 3036 Dark Tan 12 14 16 left
+part 3021 Dark Tan 16 14 13 left
+part 3024 Dark Tan 17 14 12
+part 3023 Dark Tan 15 14 14 left
+part 3024 Dark Tan 14 14 15
+part 3034 Dark Tan 10 14 18 left
+part 3024 Dark Tan 11 14 17
+part 11212 Dark Tan 7 14 23
+part 3710 Dark Tan 9 14 19 left
+part 3023 Dark Tan 8 14 21 left
+part 3024 Dark Tan 7 14 22
+part 41539 Dark Tan 29 17 5
+part 3034 Dark Tan 29 17 3
+part 3028 Dark Tan 28 17 60 left
+part 3034 Dark Tan 32 17 52 left
+part 3034 Dark Tan 32 17 44 left
+part 92438 Dark Tan 26 17 28 left
+part 3028 Dark Tan 28 17 16 left
+part 3034 Dark Tan 26 17 14
+part 3460 Dark Tan 26 17 13
+part 3034 Dark Tan 26 17 1
+part 3460 Dark Tan 26 17 0
+part 3795 Dark Tan 26 17 58
+part 3795 Dark Tan 26 17 44
+part 3034 Dark Tan 27 17 5 left
+part 3021 Dark Tan 26 17 3
+part 3034 Dark Tan 26 17 64 left
+part 3020 Dark Tan 26 17 60 left
+part 3034 Dark Tan 26 17 20 left
+part 3020 Dark Tan 26 17 16 left
+part 3460 Dark Tan 26 17 5 left
+part 92438 Dark Tan 34 20 56 left
+part 92438 Dark Tan 34 20 40 left
+part 92438 Dark Tan 34 20 24 left
+part 41539 Dark Tan 34 20 16
+part 3029 Dark Tan 38 20 4 left
+part 3031 Dark Tan 38 20 0
+part 11212 Dark Tan 35 20 13
+part 3460 Dark Tan 37 20 5 left
+part 3710 Dark Tan 37 20 1 left
+part 3710 Dark Tan 34 20 0
+part 3021 Dark Tan 34 20 1
+part 3623 Dark Tan 34 20 13 left
+part 3027 Dark Tan 42 23 56 left
+part 3027 Dark Tan 42 23 40 left
+part 3027 Dark Tan 42 23 24 left
+part 3027 Dark Tan 42 23 8 left
+part 3036 Dark Tan 42 23 0 left
+part 92438 Dark Tan 2 12 4
+part 3029 Dark Tan 6 12 0
+part 3460 Dark Tan 9 12 12
+part 3460 Dark Tan 8 12 13
+part 3460 Dark Tan 7 12 14
+part 3460 Dark Tan 6 12 15
+part 3460 Dark Tan 4 12 16
+part 3460 Dark Tan 3 12 17
+part 3460 Dark Tan 2 12 18
+part 3034 Dark Tan 1 12 19
+part 3460 Dark Tan 1 12 12
+part 3460 Dark Tan 0 12 21
+part 3460 Dark Tan 0 12 13
+part 3666 Dark Tan 1 12 14
+part 3666 Dark Tan 0 12 15
+part 3032 Dark Tan 0 12 0
+part 3710 Dark Tan 0 12 16
+part 3623 Dark Tan 0 12 17
+part 3023 Dark Tan 0 12 18
+part 3034 Dark Tan 0 12 4 left
+part 3023 Dark Tan 0 12 19 left
+part 3024 Dark Tan 0 12 14
+part 3024 Dark Tan 0 12 12
+part 92438 Dark Tan 0 13 0
+part 3034 Dark Tan 16 13 0 left
+part 3034 Dark Tan 0 13 8
+part 3034 Dark Tan 8 13 8
+part 3021 Dark Tan 16 13 8 left
+part 3460 Dark Tan 0 13 10
+part 3460 Dark Tan 8 13 10
+# --- pass 3: surface: the descent and the Mirabeau bend, forecourt, gardens, woodland floor
+part 4162 Dark Bluish Gray 2 12 22 left
+part 4162 Dark Bluish Gray 3 12 22 left
+part 4162 Dark Bluish Gray 4 12 22 left
+part 4162 Dark Bluish Gray 5 12 22 left
+part 87079 Dark Bluish Gray 2 12 30
+part 3020 Tan 0 12 22 left
+part 3460 Tan 6 12 22 left
+part 3666 Tan 1 12 26 left
+part 3023 Tan 6 12 30 left
+part 3666 Green 0 12 26 left
+part 3028 Green 7 12 26
+part 3460 Green 19 12 26 left
+part 3034 Green 16 12 32 left
+part 3460 Green 18 12 32 left
+part 3460 Green 19 12 34 left
+part 3034 Green 16 12 40 left
+part 3460 Green 18 12 40 left
+part 3460 Green 19 12 42 left
+part 3034 Green 16 12 48 left
+part 3460 Green 18 12 48 left
+part 3460 Green 19 12 50 left
+part 3034 Green 16 12 56 left
+part 3460 Green 18 12 56 left
+part 3460 Green 19 12 58 left
+part 3034 Green 16 12 64 left
+part 3460 Green 18 12 64 left
+part 3666 Green 19 12 66 left
+part 87079 Dark Bluish Gray 10 13 11
+part 3069b Dark Bluish Gray 14 13 11
+part 87079 Dark Bluish Gray 8 13 12 left
+part 3070b Dark Bluish Gray 14 13 12
+part 6636 Dark Bluish Gray 7 13 13 left
+part 2431 Dark Bluish Gray 10 13 13
+part 6636 Dark Bluish Gray 6 13 14 left
+part 3069b Dark Bluish Gray 10 13 14
+part 6636 Dark Bluish Gray 5 13 15 left
+part 3070b Dark Bluish Gray 10 13 15
+part 6636 Dark Bluish Gray 4 13 16 left
+part 3069b Dark Bluish Gray 8 13 16
+part 2431 Dark Bluish Gray 3 13 17 left
+part 3069b Dark Bluish Gray 2 13 20 left
+part 3070b Dark Bluish Gray 6 13 20
+part 3070b Dark Bluish Gray 3 13 21
+part 3070b Dark Bluish Gray 5 13 21
+part 3034 Tan 0 13 11 left
+part 11212 Tan 2 13 11
+part 3022 Tan 5 13 11
+part 3024 Tan 7 13 11
+part 3024 Tan 17 13 11
+part 3024 Tan 16 13 12
+part 3024 Tan 5 13 13
+part 3024 Tan 15 13 13
+part 3022 Tan 2 13 14
+part 3024 Tan 4 13 14
+part 3024 Tan 14 13 14
+part 3023 Tan 12 13 15
+part 3024 Tan 2 13 16
+part 3024 Tan 11 13 16
+part 3024 Tan 10 13 17
+part 3024 Tan 9 13 18
+part 3623 Tan 0 13 19 left
+part 3024 Tan 1 13 19
+part 3023 Tan 8 13 19 left
+part 3024 Tan 7 13 21
+part 4162 Dark Bluish Gray 13 14 0 left
+part 3068b Dark Bluish Gray 14 14 0
+part 4162 Dark Bluish Gray 16 14 0 left
+part 3069b Dark Bluish Gray 14 14 2
+part 4162 Dark Bluish Gray 15 14 3 left
+part 2431 Dark Bluish Gray 14 14 6 left
+part 63864 Dark Bluish Gray 13 14 8 left
+part 3069b Dark Bluish Gray 16 14 8 left
+part 3069b Dark Bluish Gray 12 14 9 left
+part 3070b Dark Bluish Gray 11 14 10
+part 3070b Dark Bluish Gray 14 14 10
+part 3028 Tan 0 14 0
+part 3460 Tan 12 14 0 left
+part 3460 Tan 17 14 0 left
+part 3029 Tan 0 14 6
+part 3024 Tan 12 14 8
+part 3623 Tan 17 14 8 left
+part 3460 Tan 0 14 10
+part 3023 Tan 8 14 10
+part 3034 Tan 18 15 0 left
+part 3034 Tan 18 15 8 left
+part 3460 Tan 17 15 12 left
+part 3460 Tan 16 15 13 left
+part 3460 Tan 15 15 14 left
+part 3460 Tan 14 15 15 left
+part 3034 Tan 12 15 16 left
+part 3034 Tan 18 15 16 left
+part 3460 Tan 11 15 17 left
+part 3460 Tan 10 15 18 left
+part 3666 Tan 9 15 19 left
+part 3666 Tan 17 15 20 left
+part 3710 Tan 8 15 21 left
+part 3710 Tan 16 15 21 left
+part 3710 Tan 7 15 22 left
+part 3710 Tan 15 15 22 left
+part 3623 Tan 14 15 23 left
+part 3022 Tan 12 15 24
+part 3022 Tan 18 15 24
+part 3023 Tan 8 15 25
+part 3024 Tan 11 15 25
+part 3024 Tan 16 15 25
+part 3027 Green 20 15 0 left
+part 3027 Green 20 15 16 left
+part 3028 Green 20 15 32 left
+part 3029 Green 20 15 44 left
+part 3022 Green 24 15 44
+part 3029 Green 20 15 56 left
+part 3034 Green 24 15 58 left
+part 3795 Green 24 15 66 left
+part 3031 Green 20 15 68
+part 3028 Dark Green 28 18 60 left
+part 3034 Dark Green 32 18 52 left
+part 3034 Dark Green 32 18 44 left
+part 92438 Dark Green 26 18 28 left
+part 3028 Dark Green 28 18 16 left
+part 3034 Dark Green 26 18 14
+part 3460 Dark Green 26 18 13
+part 3034 Dark Green 26 18 1
+part 3460 Dark Green 26 18 0
+part 3795 Dark Green 26 18 58
+part 3795 Dark Green 26 18 44
+part 3034 Dark Green 26 18 64 left
+part 3020 Dark Green 26 18 60 left
+part 3034 Dark Green 26 18 20 left
+part 3020 Dark Green 26 18 16 left
+part 3460 Dark Green 26 18 5 left
+part 3023 Dark Green 26 18 3 left
+part 92438 Dark Green 34 21 56 left
+part 92438 Dark Green 34 21 40 left
+part 92438 Dark Green 34 21 24 left
+part 41539 Dark Green 34 21 16
+part 3029 Dark Green 38 21 4 left
+part 3031 Dark Green 38 21 0
+part 11212 Dark Green 35 21 13
+part 3460 Dark Green 37 21 5 left
+part 3710 Dark Green 37 21 1 left
+part 3710 Dark Green 34 21 0
+part 3021 Dark Green 34 21 1
+part 3623 Dark Green 34 21 13 left
+part 3027 Dark Green 42 24 56 left
+part 3027 Dark Green 42 24 40 left
+part 3027 Dark Green 42 24 24 left
+part 3027 Dark Green 42 24 8 left
+part 3036 Dark Green 42 24 0 left
+# --- pass 4: kerbs through the bend (one 1x1 tile a stripe), armco, a car on the descent
+part tile 1x1 Red 8 13 11
+part tile 1x1 White 7 13 12
+part tile 1x1 Red 6 13 13
+part tile 1x1 White 5 13 14
+part tile 1x1 Red 4 13 15
+part tile 1x1 White 3 13 16
+part tile 1x1 Red 2 13 17
+part tile 1x1 White 8 13 17
+part tile 1x1 Red 2 13 18
+part tile 1x1 White 8 13 18
+part tile 1x1 Red 2 13 19
+part tile 1x1 White 7 13 19
+part tile 1x1 Red 1 13 20
+part tile 1x1 White 7 13 20
+part tile 1x1 Red 1 13 21
+part tile 1x1 White 6 13 21
+part tile 1x1 Red 10 14 10
+part tile 1x1 White 16 14 10
+part tile 1x1 Red 9 13 11
+part tile 1x1 White 16 13 11
+part tile 1x1 Red 15 13 12
+part tile 1x1 White 14 13 13
+part tile 1x1 Red 12 13 14
+part tile 1x1 White 13 13 14
+part tile 1x1 Red 11 13 15
+part tile 1x1 White 10 13 16
+part tile 1x1 Red 9 13 17
+part 4162 Light Bluish Gray 1 13 22 left
+part 4162 Light Bluish Gray 6 13 22 left
+part 3069b Light Bluish Gray 1 13 30 left
+part 3069b Light Bluish Gray 6 13 30 left
+part 3070b Light Bluish Gray 7 14 11
+part 3070b Light Bluish Gray 17 14 11
+part 3070b Light Bluish Gray 6 14 12
+part 3070b Light Bluish Gray 16 14 12
+part 3070b Light Bluish Gray 5 14 13
+part 3070b Light Bluish Gray 15 14 13
+part 3070b Light Bluish Gray 4 14 14
+part 3070b Light Bluish Gray 14 14 14
+part 3070b Light Bluish Gray 3 14 15
+part 3069b Light Bluish Gray 12 14 15
+part 3070b Light Bluish Gray 2 14 16
+part 3070b Light Bluish Gray 11 14 16
+part 3070b Light Bluish Gray 1 14 17
+part 3070b Light Bluish Gray 10 14 17
+part 3070b Light Bluish Gray 9 14 18
+part 3070b Light Bluish Gray 1 14 19
+part 3069b Light Bluish Gray 8 14 19 left
+part 3069b Light Bluish Gray 0 14 20 left
+part 3070b Light Bluish Gray 7 14 21
+part 4162 Light Bluish Gray 12 15 0 left
+part 4162 Light Bluish Gray 17 15 0 left
+part 3070b Light Bluish Gray 12 15 8
+part 63864 Light Bluish Gray 17 15 8 left
+part 3070b Light Bluish Gray 11 15 9
+part 3069b Light Bluish Gray 8 15 10
+part plate 1x3 Dark Bluish Gray 14 14 3 left
+part tile 1x3 Red 14 15 3 left
+# --- pass 5: the cream apartment block in the woods: four storeys, balconies to the hairpin
+part 3005 Black 25 15 46
+part 3005 Black 28 15 46
+part 3005 Black 24 15 47
+part 3005 Black 24 15 50
+part 3005 Black 24 15 53
+part 3005 Black 24 15 56
+part 3005 Black 25 15 57
+part 3005 Black 28 15 57
+part 3005 Tan 24 15 46
+part 3004 Tan 26 15 46
+part 3622 Tan 29 15 46
+part 6111 Tan 31 15 47 left
+part 3004 Tan 24 15 48 left
+part 3004 Tan 24 15 51 left
+part 3004 Tan 24 15 54 left
+part 3005 Tan 24 15 57
+part 3004 Tan 26 15 57
+part 3622 Tan 29 15 57
+part 3028 White 26 18 46 left
+part 3034 White 24 18 50 left
+part 3020 White 24 18 46 left
+part 3005 Black 28 19 57
+part 3005 Black 28 19 46
+part 3005 Black 25 19 57
+part 3005 Black 25 19 46
+part 3005 Black 24 19 56
+part 3005 Black 24 19 53
+part 3005 Black 24 19 50
+part 3005 Black 24 19 47
+part 6112 Tan 31 19 46 left
+part 3004 Tan 29 19 57
+part 3004 Tan 29 19 46
+part 3004 Tan 26 19 57
+part 3004 Tan 26 19 46
+part 3005 Tan 24 19 57
+part 3004 Tan 24 19 54 left
+part 3004 Tan 24 19 51 left
+part 3004 Tan 24 19 48 left
+part 3005 Tan 24 19 46
+part 3028 White 24 22 46 left
+part 3034 White 30 22 46 left
+part 3020 White 30 22 54 left
+part 3005 Black 25 23 46
+part 3005 Black 28 23 46
+part 3005 Black 24 23 47
+part 3005 Black 24 23 50
+part 3005 Black 24 23 53
+part 3005 Black 24 23 56
+part 3005 Black 25 23 57
+part 3005 Black 28 23 57
+part 3005 Tan 24 23 46
+part 3004 Tan 26 23 46
+part 3622 Tan 29 23 46
+part 6111 Tan 31 23 47 left
+part 3004 Tan 24 23 48 left
+part 3004 Tan 24 23 51 left
+part 3004 Tan 24 23 54 left
+part 3005 Tan 24 23 57
+part 3004 Tan 26 23 57
+part 3622 Tan 29 23 57
+part 3028 White 26 26 46 left
+part 3034 White 24 26 50 left
+part 3020 White 24 26 46 left
+part 3005 Black 28 27 57
+part 3005 Black 28 27 46
+part 3005 Black 25 27 57
+part 3005 Black 25 27 46
+part 3005 Black 24 27 56
+part 3005 Black 24 27 53
+part 3005 Black 24 27 50
+part 3005 Black 24 27 47
+part 6112 Tan 31 27 46 left
+part 3004 Tan 29 27 57
+part 3004 Tan 29 27 46
+part 3004 Tan 26 27 57
+part 3004 Tan 26 27 46
+part 3005 Tan 24 27 57
+part 3004 Tan 24 27 54 left
+part 3004 Tan 24 27 51 left
+part 3004 Tan 24 27 48 left
+part 3005 Tan 24 27 46
+part 3028 White 24 30 46 left
+part 3034 White 30 30 46 left
+part 3020 White 30 30 54 left
+part 4162 Dark Tan 24 31 46
+part 4162 Dark Tan 24 31 47
+part 4162 Dark Tan 24 31 48
+part 4162 Dark Tan 24 31 49
+part 4162 Dark Tan 24 31 50
+part 4162 Dark Tan 24 31 51
+part 4162 Dark Tan 24 31 52
+part 4162 Dark Tan 24 31 53
+part 4162 Dark Tan 24 31 54
+part 4162 Dark Tan 24 31 55
+part 4162 Dark Tan 24 31 56
+part 4162 Dark Tan 24 31 57
+# --- pass 6: the white block on the Mirabeau forecourt: six storeys
+part 3004 Black 28 18 3
+part 3004 Black 31 18 3
+part 3004 Black 34 18 3
+part 3004 Black 27 18 4 left
+part 3004 Black 36 18 4 left
+part 3004 Black 27 18 7 left
+part 3004 Black 36 18 7 left
+part 3004 Black 27 18 10 left
+part 3004 Black 36 18 10 left
+part 3004 Black 28 18 12
+part 3004 Black 31 18 12
+part 3004 Black 34 18 12
+part 3005 White 27 18 3
+part 3005 White 30 18 3
+part 3005 White 33 18 3
+part 3005 White 36 18 3
+part 3005 White 27 18 6
+part 3005 White 36 18 6
+part 3005 White 27 18 9
+part 3005 White 36 18 9
+part 3005 White 27 18 12
+part 3005 White 30 18 12
+part 3005 White 33 18 12
+part 3005 White 36 18 12
+part 41539 White 29 21 5
+part 3034 White 29 21 3
+part 3034 White 27 21 5 left
+part 3022 White 27 21 3
+part 3004 Black 36 22 10 left
+part 3004 Black 36 22 7 left
+part 3004 Black 36 22 4 left
+part 3004 Black 34 22 12
+part 3004 Black 34 22 3
+part 3004 Black 31 22 12
+part 3004 Black 31 22 3
+part 3004 Black 28 22 12
+part 3004 Black 28 22 3
+part 3004 Black 27 22 10 left
+part 3004 Black 27 22 7 left
+part 3004 Black 27 22 4 left
+part 3005 White 36 22 12
+part 3005 White 36 22 9
+part 3005 White 36 22 6
+part 3005 White 36 22 3
+part 3005 White 33 22 12
+part 3005 White 33 22 3
+part 3005 White 30 22 12
+part 3005 White 30 22 3
+part 3005 White 27 22 12
+part 3005 White 27 22 9
+part 3005 White 27 22 6
+part 3005 White 27 22 3
+part 41539 White 27 25 3
+part 3034 White 35 25 3 left
+part 3034 White 27 25 11
+part 3022 White 35 25 11
+part 3004 Black 28 26 3
+part 3004 Black 31 26 3
+part 3004 Black 34 26 3
+part 3004 Black 27 26 4 left
+part 3004 Black 36 26 4 left
+part 3004 Black 27 26 7 left
+part 3004 Black 36 26 7 left
+part 3004 Black 27 26 10 left
+part 3004 Black 36 26 10 left
+part 3004 Black 28 26 12
+part 3004 Black 31 26 12
+part 3004 Black 34 26 12
+part 3005 White 27 26 3
+part 3005 White 30 26 3
+part 3005 White 33 26 3
+part 3005 White 36 26 3
+part 3005 White 27 26 6
+part 3005 White 36 26 6
+part 3005 White 27 26 9
+part 3005 White 36 26 9
+part 3005 White 27 26 12
+part 3005 White 30 26 12
+part 3005 White 33 26 12
+part 3005 White 36 26 12
+part 41539 White 29 29 5
+part 3034 White 29 29 3
+part 3034 White 27 29 5 left
+part 3022 White 27 29 3
+part 3004 Black 36 30 10 left
+part 3004 Black 36 30 7 left
+part 3004 Black 36 30 4 left
+part 3004 Black 34 30 12
+part 3004 Black 34 30 3
+part 3004 Black 31 30 12
+part 3004 Black 31 30 3
+part 3004 Black 28 30 12
+part 3004 Black 28 30 3
+part 3004 Black 27 30 10 left
+part 3004 Black 27 30 7 left
+part 3004 Black 27 30 4 left
+part 3005 White 36 30 12
+part 3005 White 36 30 9
+part 3005 White 36 30 6
+part 3005 White 36 30 3
+part 3005 White 33 30 12
+part 3005 White 33 30 3
+part 3005 White 30 30 12
+part 3005 White 30 30 3
+part 3005 White 27 30 12
+part 3005 White 27 30 9
+part 3005 White 27 30 6
+part 3005 White 27 30 3
+part 41539 White 27 33 3
+part 3034 White 35 33 3 left
+part 3034 White 27 33 11
+part 3022 White 35 33 11
+part 3004 Black 28 34 3
+part 3004 Black 31 34 3
+part 3004 Black 34 34 3
+part 3004 Black 27 34 4 left
+part 3004 Black 36 34 4 left
+part 3004 Black 27 34 7 left
+part 3004 Black 36 34 7 left
+part 3004 Black 27 34 10 left
+part 3004 Black 36 34 10 left
+part 3004 Black 28 34 12
+part 3004 Black 31 34 12
+part 3004 Black 34 34 12
+part 3005 White 27 34 3
+part 3005 White 30 34 3
+part 3005 White 33 34 3
+part 3005 White 36 34 3
+part 3005 White 27 34 6
+part 3005 White 36 34 6
+part 3005 White 27 34 9
+part 3005 White 36 34 9
+part 3005 White 27 34 12
+part 3005 White 30 34 12
+part 3005 White 33 34 12
+part 3005 White 36 34 12
+part 41539 White 29 37 5
+part 3034 White 29 37 3
+part 3034 White 27 37 5 left
+part 3022 White 27 37 3
+part 3004 Black 36 38 10 left
+part 3004 Black 36 38 7 left
+part 3004 Black 36 38 4 left
+part 3004 Black 34 38 12
+part 3004 Black 34 38 3
+part 3004 Black 31 38 12
+part 3004 Black 31 38 3
+part 3004 Black 28 38 12
+part 3004 Black 28 38 3
+part 3004 Black 27 38 10 left
+part 3004 Black 27 38 7 left
+part 3004 Black 27 38 4 left
+part 3005 White 36 38 12
+part 3005 White 36 38 9
+part 3005 White 36 38 6
+part 3005 White 36 38 3
+part 3005 White 33 38 12
+part 3005 White 33 38 3
+part 3005 White 30 38 12
+part 3005 White 30 38 3
+part 3005 White 27 38 12
+part 3005 White 27 38 9
+part 3005 White 27 38 6
+part 3005 White 27 38 3
+part 41539 White 27 41 3
+part 3034 White 35 41 3 left
+part 3034 White 27 41 11
+part 3022 White 35 41 11
+part 4162 Light Bluish Gray 27 42 3
+part 4162 Light Bluish Gray 35 42 3 left
+part 4162 Light Bluish Gray 36 42 3 left
+part 4162 Light Bluish Gray 27 42 4
+part 4162 Light Bluish Gray 27 42 5
+part 4162 Light Bluish Gray 27 42 6
+part 4162 Light Bluish Gray 27 42 7
+part 4162 Light Bluish Gray 27 42 8
+part 4162 Light Bluish Gray 27 42 9
+part 4162 Light Bluish Gray 27 42 10
+part 4162 Light Bluish Gray 27 42 11
+part 3068b Light Bluish Gray 35 42 11
+part 4162 Light Bluish Gray 27 42 12
+# --- pass 7: the wooded hill: clumps whose 4 x 4 canopies close into one wood; palms below
+part brick 1x1 round Reddish Brown 29 19 17
+part plate 4x4 Dark Green 28 22 16
+part plate 2x2 Olive Green 29 23 17
+part plate 1x1 round Olive Green 29 24 17
+part brick 1x1 round Reddish Brown 29 19 21
+part brick 1x1 round Reddish Brown 29 22 21
+part plate 4x4 Dark Green 28 25 20
+part plate 2x2 Green 29 26 21
+part plate 1x1 round Green 29 27 21
+part brick 1x1 round Reddish Brown 29 19 25
+part plate 4x4 Dark Green 28 22 24
+part plate 2x2 Green 29 23 25
+part plate 1x1 round Green 29 24 25
+part brick 1x1 round Reddish Brown 29 19 29
+part plate 4x4 Dark Green 28 22 28
+part plate 2x2 Olive Green 29 23 29
+part plate 1x1 round Olive Green 29 24 29
+part brick 1x1 round Reddish Brown 29 19 33
+part plate 4x4 Dark Green 28 22 32
+part plate 2x2 Green 29 23 33
+part plate 1x1 round Green 29 24 33
+part brick 1x1 round Reddish Brown 29 19 37
+part brick 1x1 round Reddish Brown 29 22 37
+part plate 4x4 Dark Green 28 25 36
+part plate 2x2 Green 29 26 37
+part plate 1x1 round Green 29 27 37
+part brick 1x1 round Reddish Brown 29 19 41
+part plate 4x4 Dark Green 28 22 40
+part plate 2x2 Olive Green 29 23 41
+part plate 1x1 round Olive Green 29 24 41
+part brick 1x1 round Reddish Brown 29 19 61
+part plate 4x4 Dark Green 28 22 60
+part plate 2x2 Green 29 23 61
+part plate 1x1 round Green 29 24 61
+part brick 1x1 round Reddish Brown 29 19 65
+part plate 4x4 Dark Green 28 22 64
+part plate 2x2 Green 29 23 65
+part plate 1x1 round Green 29 24 65
+part brick 1x1 round Reddish Brown 29 19 69
+part brick 1x1 round Reddish Brown 29 22 69
+part plate 4x4 Dark Green 28 25 68
+part plate 2x2 Olive Green 29 26 69
+part plate 1x1 round Olive Green 29 27 69
+part brick 1x1 round Reddish Brown 37 22 17
+part plate 4x4 Dark Green 36 25 16
+part plate 2x2 Green 37 26 17
+part plate 1x1 round Green 37 27 17
+part brick 1x1 round Reddish Brown 37 22 21
+part plate 4x4 Dark Green 36 25 20
+part plate 2x2 Green 37 26 21
+part plate 1x1 round Green 37 27 21
+part brick 1x1 round Reddish Brown 37 22 25
+part plate 4x4 Dark Green 36 25 24
+part plate 2x2 Olive Green 37 26 25
+part plate 1x1 round Olive Green 37 27 25
+part brick 1x1 round Reddish Brown 37 22 29
+part brick 1x1 round Reddish Brown 37 25 29
+part plate 4x4 Dark Green 36 28 28
+part plate 2x2 Green 37 29 29
+part plate 1x1 round Green 37 30 29
+part brick 1x1 round Reddish Brown 37 22 33
+part plate 4x4 Dark Green 36 25 32
+part plate 2x2 Green 37 26 33
+part plate 1x1 round Green 37 27 33
+part brick 1x1 round Reddish Brown 37 22 37
+part plate 4x4 Dark Green 36 25 36
+part plate 2x2 Olive Green 37 26 37
+part plate 1x1 round Olive Green 37 27 37
+part brick 1x1 round Reddish Brown 37 22 41
+part plate 4x4 Dark Green 36 25 40
+part plate 2x2 Green 37 26 41
+part plate 1x1 round Green 37 27 41
+part brick 1x1 round Reddish Brown 37 22 45
+part brick 1x1 round Reddish Brown 37 25 45
+part plate 4x4 Dark Green 36 28 44
+part plate 2x2 Green 37 29 45
+part plate 1x1 round Green 37 30 45
+part brick 1x1 round Reddish Brown 37 22 49
+part plate 4x4 Dark Green 36 25 48
+part plate 2x2 Olive Green 37 26 49
+part plate 1x1 round Olive Green 37 27 49
+part brick 1x1 round Reddish Brown 37 22 53
+part plate 4x4 Dark Green 36 25 52
+part plate 2x2 Green 37 26 53
+part plate 1x1 round Green 37 27 53
+part brick 1x1 round Reddish Brown 37 22 57
+part plate 4x4 Dark Green 36 25 56
+part plate 2x2 Green 37 26 57
+part plate 1x1 round Green 37 27 57
+part brick 1x1 round Reddish Brown 37 22 61
+part brick 1x1 round Reddish Brown 37 25 61
+part plate 4x4 Dark Green 36 28 60
+part plate 2x2 Olive Green 37 29 61
+part plate 1x1 round Olive Green 37 30 61
+part brick 1x1 round Reddish Brown 37 22 65
+part plate 4x4 Dark Green 36 25 64
+part plate 2x2 Green 37 26 65
+part plate 1x1 round Green 37 27 65
+part brick 1x1 round Reddish Brown 37 22 69
+part plate 4x4 Dark Green 36 25 68
+part plate 2x2 Green 37 26 69
+part plate 1x1 round Green 37 27 69
+part brick 1x1 round Reddish Brown 45 25 1
+part plate 4x4 Dark Green 44 28 0
+part plate 2x2 Olive Green 45 29 1
+part plate 1x1 round Olive Green 45 30 1
+part brick 1x1 round Reddish Brown 45 25 5
+part brick 1x1 round Reddish Brown 45 28 5
+part plate 4x4 Dark Green 44 31 4
+part plate 2x2 Green 45 32 5
+part plate 1x1 round Green 45 33 5
+part brick 1x1 round Reddish Brown 45 25 9
+part plate 4x4 Dark Green 44 28 8
+part plate 2x2 Green 45 29 9
+part plate 1x1 round Green 45 30 9
+part brick 1x1 round Reddish Brown 45 25 13
+part plate 4x4 Dark Green 44 28 12
+part plate 2x2 Olive Green 45 29 13
+part plate 1x1 round Olive Green 45 30 13
+part brick 1x1 round Reddish Brown 45 25 17
+part plate 4x4 Dark Green 44 28 16
+part plate 2x2 Green 45 29 17
+part plate 1x1 round Green 45 30 17
+part brick 1x1 round Reddish Brown 45 25 21
+part brick 1x1 round Reddish Brown 45 28 21
+part plate 4x4 Dark Green 44 31 20
+part plate 2x2 Green 45 32 21
+part plate 1x1 round Green 45 33 21
+part brick 1x1 round Reddish Brown 45 25 25
+part plate 4x4 Dark Green 44 28 24
+part plate 2x2 Olive Green 45 29 25
+part plate 1x1 round Olive Green 45 30 25
+part brick 1x1 round Reddish Brown 45 25 29
+part plate 4x4 Dark Green 44 28 28
+part plate 2x2 Green 45 29 29
+part plate 1x1 round Green 45 30 29
+part brick 1x1 round Reddish Brown 45 25 33
+part plate 4x4 Dark Green 44 28 32
+part plate 2x2 Green 45 29 33
+part plate 1x1 round Green 45 30 33
+part brick 1x1 round Reddish Brown 45 25 37
+part brick 1x1 round Reddish Brown 45 28 37
+part plate 4x4 Dark Green 44 31 36
+part plate 2x2 Olive Green 45 32 37
+part plate 1x1 round Olive Green 45 33 37
+part brick 1x1 round Reddish Brown 45 25 41
+part plate 4x4 Dark Green 44 28 40
+part plate 2x2 Green 45 29 41
+part plate 1x1 round Green 45 30 41
+part brick 1x1 round Reddish Brown 45 25 45
+part plate 4x4 Dark Green 44 28 44
+part plate 2x2 Green 45 29 45
+part plate 1x1 round Green 45 30 45
+part brick 1x1 round Reddish Brown 45 25 49
+part plate 4x4 Dark Green 44 28 48
+part plate 2x2 Olive Green 45 29 49
+part plate 1x1 round Olive Green 45 30 49
+part brick 1x1 round Reddish Brown 45 25 53
+part brick 1x1 round Reddish Brown 45 28 53
+part plate 4x4 Dark Green 44 31 52
+part plate 2x2 Green 45 32 53
+part plate 1x1 round Green 45 33 53
+part brick 1x1 round Reddish Brown 45 25 57
+part plate 4x4 Dark Green 44 28 56
+part plate 2x2 Green 45 29 57
+part plate 1x1 round Green 45 30 57
+part brick 1x1 round Reddish Brown 45 25 61
+part plate 4x4 Dark Green 44 28 60
+part plate 2x2 Olive Green 45 29 61
+part plate 1x1 round Olive Green 45 30 61
+part brick 1x1 round Reddish Brown 45 25 65
+part plate 4x4 Dark Green 44 28 64
+part plate 2x2 Green 45 29 65
+part plate 1x1 round Green 45 30 65
+part brick 1x1 round Reddish Brown 45 25 69
+part brick 1x1 round Reddish Brown 45 28 69
+part plate 4x4 Dark Green 44 31 68
+part plate 2x2 Green 45 32 69
+part plate 1x1 round Green 45 33 69
+part brick 1x1 round Reddish Brown 9 13 27
+part plate 2x2 Green 8.5 16 26.5
+part jumper 2x2 Green 8.5 17 26.5
+part brick 1x1 round Reddish Brown 13 13 28
+part brick 1x1 round Reddish Brown 13 16 28
+part jumper 2x2 Green 12.5 19 27.5
+part plate 1x1 round Green 13 20 28
+part brick 1x1 round Reddish Brown 18 16 22
+part plate 2x2 Green 17.5 19 21.5
+part jumper 2x2 Green 17.5 20 21.5
+part brick 1x1 round Reddish Brown 18 16 16
+part plate 2x2 Green 17.5 19 15.5
+part jumper 2x2 Green 17.5 20 15.5
+part brick 1x1 round Reddish Brown 21 16 18
+part brick 1x1 round Reddish Brown 21 19 18
+part jumper 2x2 Green 20.5 22 17.5
+part plate 1x1 round Green 21 23 18
+part brick 1x1 round Reddish Brown 23 16 9
+part plate 2x2 Green 22.5 19 8.5
+part jumper 2x2 Green 22.5 20 8.5
+part brick 1x1 round Reddish Brown 18 13 34
+part plate 2x2 Green 17.5 16 33.5
+part jumper 2x2 Green 17.5 17 33.5
+part brick 1x1 round Reddish Brown 18 13 44
+part plate 2x2 Green 17.5 16 43.5
+part jumper 2x2 Green 17.5 17 43.5
+part brick 1x1 round Reddish Brown 18 13 54
+part plate 2x2 Green 17.5 16 53.5
+part jumper 2x2 Green 17.5 17 53.5
+part brick 1x1 round Reddish Brown 18 13 64
+part plate 2x2 Green 17.5 16 63.5
+part jumper 2x2 Green 17.5 17 63.5
+part brick 1x1 round Reddish Brown 22 16 36
+part plate 2x2 Green 21.5 19 35.5
+part jumper 2x2 Green 21.5 20 35.5
+part brick 1x1 round Reddish Brown 22 16 62
+part plate 2x2 Green 21.5 19 61.5
+part jumper 2x2 Green 21.5 20 61.5
+part brick 1x1 round Reddish Brown 1 15 8
+part brick 1x1 round Reddish Brown 1 18 8
+part jumper 2x2 Green 0.5 21 7.5
+part plate 1x1 round Green 1 22 8
+part brick 1x1 round Reddish Brown 1 14 18
+part brick 1x1 round Reddish Brown 1 17 18
+part jumper 2x2 Green 0.5 20 17.5
+part plate 1x1 round Green 1 21 18
+# --- pass 8: joints to the hairpin set (LEGO Modular Buildings style)
+extra 3700 Dark Tan 4  # Technic brick 1x2 with hole: at local (0,2,31),(8,2,31) front seam, (16,2,40),(16,2,62) side seam; pins go through into the hairpin set's matching bricks
+extra 2780 Black 4  # Technic pin with friction, one per joint above

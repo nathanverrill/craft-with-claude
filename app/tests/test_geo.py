@@ -59,7 +59,7 @@ def test_overpass_outlines_and_heights_are_read():
     assert geo.height(rel["tags"]) == (10.0, 40.0)
     assert geo.height({}) == (0.0, geo.DEFAULT_HEIGHT)
     assert geo.metres("100'") == pytest.approx(30.48)
-    assert "out geom" in geo.overpass_query([1, 2, 3, 4]) and "(1,2,3,4)" in geo.overpass_query([1, 2, 3, 4])
+    assert "out geom;" in geo.overpass_query([1, 2, 3, 4]) and "(1,2,3,4)" in geo.overpass_query([1, 2, 3, 4])
 
 
 def test_a_frame_puts_north_at_minus_z_and_east_at_plus_x():
@@ -136,3 +136,34 @@ def test_pictures_refuse_without_the_go_and_index_with_world_boxes(tmp_path, mon
     assert index["credit"].startswith("Imagery © Esri") and index["tiles"][0]["world"]
     assert geo.picture_at(got["index"], 50.437, 5.969)
     assert geo.picture_at(got["index"], x=2600, z=0)
+
+
+def test_ign_height_maps_are_read_in_pieces_little_endian(tmp_path, monkeypatch):
+    import struct
+    monkeypatch.setattr(geo, "CACHE", tmp_path)
+    monkeypatch.setattr(geo, "PIECE", 3)
+    asked = []
+
+    def fetch(url, online=False, **k):
+        asked.append(url)
+        cols = int(url.split("WIDTH=")[1].split("&")[0]); rows = int(url.split("HEIGHT=")[1].split("&")[0])
+        return struct.pack(f"<{rows * cols}f", *([42.5] * (rows * cols - 1) + [-99999.0]))
+    monkeypatch.setattr(geo, "fetch", fetch)
+    grid = geo.ign_heights(geo.around(43.739, 7.427, 5), "ground", 1.0)
+    assert grid["size"] == [5, 5] and len(asked) == 4  # 5 x 5 in pieces of 3
+    assert grid["heights"][0][0] == 42.5 and grid["heights"][2][2] is None  # a piece's last sample: no data
+    assert "LIDAR-HD_MNT" in asked[0] and "x-bil" in asked[0]
+
+
+def test_an_overpass_error_page_is_not_cached(tmp_path, monkeypatch):
+    import io
+    monkeypatch.setattr(geo, "CACHE", tmp_path)
+
+    class Reply(io.BytesIO):
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+    monkeypatch.setattr(geo.urllib.request, "urlopen",
+                        lambda *a, **k: Reply(b"<p>runtime error: open64: 2 No such file</p>"))
+    with pytest.raises(OSError):
+        geo.fetch("https://example.invalid/api/interpreter", data=b"q", online=True, pause=0)
+    assert not any(tmp_path.iterdir())

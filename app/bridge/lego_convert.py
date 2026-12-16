@@ -104,8 +104,11 @@ def visible(cells: dict) -> dict:
     return {p: c for p, c in cells.items() if not shut(p)}
 
 
-def blocks_to_parts(cells: dict, scale: str = "brick", hollow: bool = False, base: bool = True):
-    """{(right, up, forward): block} -> (placed parts, {left-out block: count}, hidden cells)."""
+def blocks_to_parts(cells: dict, scale: str = "brick", hollow: bool = False, base: bool = True,
+                    covers: list | None = None):
+    """{(right, up, forward): block} -> (placed parts, {left-out block: count}, hidden cells).
+    `covers`, when given, gets one {cell: studs} per part: which of `cells` the part stands for
+    and with how many of its studs (the base plates stand for the bottom layer's cells)."""
     per, kinds = {"brick": (1, ["brick"]), "cube": (2, ["brick", "plate", "plate"])}[scale]
     colours, left_out = {}, {}
     for pos, block in cells.items():
@@ -122,30 +125,43 @@ def blocks_to_parts(cells: dict, scale: str = "brick", hollow: bool = False, bas
     top = max(p[1] for p in shown)
     parts, y, layer = [], 0, 0
     for u in range(u0, top + 1):
-        studs = {}
+        studs, owner = {}, {}
         for (r, uu, f), col in shown.items():
             if uu == u:
                 for i in range(per):
                     for j in range(per):
                         studs[((r - r0) * per + i, (f - f0) * per + j)] = col
+                        owner[((r - r0) * per + i, (f - f0) * per + j)] = (r, uu, f)
+
+        def cover(x, z, dx, dz):
+            if covers is not None:
+                got: dict = {}
+                for i in range(dx):
+                    for j in range(dz):
+                        c = owner[(x + i, z + j)]
+                        got[c] = got.get(c, 0) + 1
+                covers.append(got)
         if base and not parts and studs:
             for p, x, z, dx, dz in merge(set(studs), "plate"):
                 parts.append(placed_from(p, max(set(studs.values()), key=list(studs.values()).count), x, y, z, dx, dz))
+                cover(x, z, dx, dz)
             y += 1
         for kind in kinds:
             for col in sorted(set(studs.values())):
                 mine = {s for s, c in studs.items() if c == col}
                 for p, x, z, dx, dz in merge(mine, kind, cross=layer % 2 == 1):
                     parts.append(placed_from(p, col, x, y, z, dx, dz))
+                    cover(x, z, dx, dz)
             y += 3 if kind == "brick" else 1
             layer += 1
     return parts, left_out, len(colours) - len(shown)
 
 
-def read_cells(args) -> tuple[str, dict, str, bool]:
-    """(name, {position: block}, note, local) from a grid or .nbt file, --build
-    or --box. local: positions are (right, up, forward) of a cube, not world
-    x y z from the box's low corner."""
+def read_source(args) -> dict:
+    """What a conversion starts from: {name, cells, note, local, source, world, lo, file}. cells are
+    {position: block}; local: positions are (right, up, forward) of a cube, not world x y z from
+    the box's low corner `lo`. source: how a `.brick` names it (`box X1 Y1 Z1 X2 Y2 Z2`,
+    `build #N`, `file <path>`)."""
     from . import cube, ledger, worlds
     from .common import connect, flush_if_changed, shown as show
     from .rcon import RconError
@@ -153,34 +169,96 @@ def read_cells(args) -> tuple[str, dict, str, bool]:
     if args.file:
         header, _, cells = cube.load(args.file)
         name = args.name or header.get("name") or Path(args.file).stem
-        note = f"from {show(Path(args.file))}"
+        where = show(Path(args.file))
+        return {"name": name, "cells": cells, "note": f"from {where}", "local": True, "source": f"file {where}",
+                "world": None, "lo": None, "file": str(Path(args.file).resolve())}
+    if args.build:
+        entry = ledger.find(args.build)
+        if not entry or not entry.get("lo"):
+            raise SystemExit(f"No build {args.build} in the list: see `python3 -m bridge list`")
+        lo, hi, name = entry["lo"], entry["hi"], args.name or entry["name"]
+        source = f"build #{entry['id']}" if entry.get("id") else f"build {args.build}"
+    elif args.box:
+        lo, hi, name = args.box[:3], args.box[3:], args.name or "box"
+        source = None
     else:
-        if args.build:
-            entry = ledger.find(args.build)
-            if not entry or not entry.get("lo"):
-                raise SystemExit(f"No build {args.build} in the list: see `python3 -m bridge list`")
-            lo, hi, name = entry["lo"], entry["hi"], args.name or entry["name"]
-        elif args.box:
-            lo, hi, name = args.box[:3], args.box[3:], args.name or "box"
-        else:
-            raise SystemExit("Give a .brick, grid or .nbt file, --build \"#N\", or --box X1 Y1 Z1 X2 Y2 Z2.")
-        lo, hi = [min(a, b) for a, b in zip(lo, hi)], [max(a, b) for a, b in zip(lo, hi)]
-        try:
-            with connect() as rcon:
-                flush_if_changed(rcon, args.flush)
-        except (RconError, OSError):
-            print("The server isn't answering: reading the world as it was last saved.")
-        world = World(os.environ.get("WORLD_REGION_DIR") or worlds.region_dir())
-        cells = {(x - lo[0], y - lo[1], z - lo[2]): world.block(x, y, z) for x in range(lo[0], hi[0] + 1)
-                 for y in range(lo[1], hi[1] + 1) for z in range(lo[2], hi[2] + 1)}
-        note = "from the world, {} {} {} to {} {} {}".format(*lo, *hi)
-    return name, cells, note, bool(args.file)
+        raise SystemExit("Give a .brick, grid or .nbt file, --build \"#N\", or --box X1 Y1 Z1 X2 Y2 Z2.")
+    lo, hi = [min(a, b) for a, b in zip(lo, hi)], [max(a, b) for a, b in zip(lo, hi)]
+    try:
+        with connect() as rcon:
+            flush_if_changed(rcon, args.flush)
+    except (RconError, OSError):
+        print("The server isn't answering: reading the world as it was last saved.")
+    world = World(os.environ.get("WORLD_REGION_DIR") or worlds.region_dir())
+    cells = {(x - lo[0], y - lo[1], z - lo[2]): world.block(x, y, z) for x in range(lo[0], hi[0] + 1)
+             for y in range(lo[1], hi[1] + 1) for z in range(lo[2], hi[2] + 1)}
+    box = "{} {} {} {} {} {}".format(*lo, *hi)
+    return {"name": name, "cells": cells, "note": "from the world, {} {} {} to {} {} {}".format(*lo, *hi),
+            "local": False, "source": f"{source}, box {box}" if source else f"box {box}",
+            "world": worlds.level(), "lo": lo, "file": None}
 
 
-def from_minecraft(args) -> tuple[str, list[Placed], str, list[str]]:
-    """(name, parts, note, problems) from a grid or .nbt file, --build or --box."""
-    name, cells, note, _ = read_cells(args)
-    parts, left_out, hidden = blocks_to_parts(cells, args.scale, args.hollow, not args.no_base)
+def read_cells(args) -> tuple[str, dict, str, bool]:
+    """(name, {position: block}, note, local) from a grid or .nbt file, --build or --box (see read_source)."""
+    got = read_source(args)
+    return got["name"], got["cells"], got["note"], got["local"]
+
+
+def shrink(cells: dict, k: int) -> dict:
+    """The build k times smaller each way: each k x k x k group of blocks becomes one, if at least
+    a quarter of it is solid, taking the block of its highest solid cell (what shows from above:
+    a track's surface over its ground, a roof over its walls)."""
+    if k == 1:
+        return cells
+    groups: dict = {}
+    for (r, u, f), block in cells.items():
+        if block.partition("[")[0].removeprefix("minecraft:") in AIR:
+            continue
+        groups.setdefault((r // k, u // k, f // k), []).append((u, block))
+    need = max(1, (k ** 3) // 4)
+    return {g: max(members)[1] for g, members in groups.items() if len(members) >= need}
+
+
+def groups(cells: dict, k: int) -> dict:
+    """{shrunk cell: [the solid cells of the build it stands for]} for `shrink(cells, k)`."""
+    out: dict = {}
+    for (r, u, f), block in cells.items():
+        if block.partition("[")[0].removeprefix("minecraft:") not in AIR:
+            out.setdefault((r // k, u // k, f // k), []).append((r, u, f))
+    return out
+
+
+def fit_budget(cells: dict, budget: int, scale: str, hollow: bool, base: bool, covers: list | None = None):
+    """(k, parts, left_out, hidden): the smallest shrink that brings the model to `budget` parts or fewer
+    (k = 1 is full size; k up to 16). `covers`: as blocks_to_parts, for the shrink chosen."""
+    for k in range(1, 17):
+        if covers is not None:
+            covers.clear()
+        parts, left_out, hidden = blocks_to_parts(shrink(cells, k), scale, hollow, base, covers)
+        if len(parts) <= budget:
+            return k, parts, left_out, hidden
+    return k, parts, left_out, hidden
+
+
+def from_minecraft(args, info: dict | None = None) -> tuple[str, list[Placed], str, list[str]]:
+    """(name, parts, note, problems) from a grid or .nbt file, --build or --box. `info`, when given,
+    gets what a `.brick` records and credits need: the source, world, shrink, the cells read,
+    and for each part the cells it stands for ({cell: studs}) and each shrunk cell's members."""
+    src = read_source(args)
+    name, cells, note = src["name"], src["cells"], src["note"]
+    budget = getattr(args, "budget", None)
+    covers: list = []
+    k = 1
+    if budget:
+        k, parts, left_out, hidden = fit_budget(cells, budget, args.scale, args.hollow, not args.no_base, covers)
+        note += f", shrunk {k}x each way to fit {budget:,} parts" if k > 1 else f", fits {budget:,} parts at full size"
+        if len(parts) > budget:
+            note += f" (still {len(parts):,} parts at the smallest shrink tried)"
+    else:
+        parts, left_out, hidden = blocks_to_parts(cells, args.scale, args.hollow, not args.no_base, covers)
+    if info is not None:
+        info.update(src, k=k, budget=budget, covers=covers, groups=groups(cells, k) if k > 1 else None,
+                    scale=args.scale, hollow=args.hollow)
     problems = []
     if hidden:
         problems.append(f"{hidden:,} cells hidden on every side were left out (--hollow).")

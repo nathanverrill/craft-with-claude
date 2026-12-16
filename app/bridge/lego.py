@@ -24,8 +24,11 @@ deep, each layer starting from the other end so the joints overlap.
 `bridge lego <file.brick>` checks it (parts and colours known, nothing
 overlapping, every part held by studs to the rest) and writes, in app/out/:
 `<name>.ldr` (LDraw: BrickLink Studio, LeoCAD and LDView open it, one step a
-layer), `<name>.bricklink.xml` (a BrickLink wanted list), `<name>.parts.csv`,
-and front, side and top pictures (`<name>.front.png` ...). Not every part is
+layer, a `0 // credit:` comment before each part), `<name>.bricklink.xml` (a
+BrickLink wanted list), `<name>.parts.csv`, `<name>.credits.json` (who made
+each part: see `lego_credit.py`, which also reads the `# source:` lines that
+say what a model was made from) and front, side and top pictures
+(`<name>.front.png` ...). Not every part is
 made in every colour: BrickLink shows what sellers have.
 
 Part numbers, sizes and slope directions are from the LDraw parts library's
@@ -41,6 +44,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from .common import DIRECTOR
 from .image import _lab
 
 # (BrickLink name, LDraw code, BrickLink id, RGB) - solid colours in production
@@ -185,6 +189,7 @@ class Placed:
     turn: int
     line: int = 0
     section: str = ""
+    credit: str = ""  # who made it, from its line's `# credit:` comment (see lego_credit)
 
     @property
     def size(self) -> tuple[int, int]:
@@ -253,9 +258,9 @@ def merge(studs: set, kind: str, reverse: bool = False, cross: bool = False) -> 
 
 
 def placed_from(part: Part, colour: str, x: float, y: int, z: float, dx: int, dz: int, line: int = 0,
-                section: str = "") -> Placed:
+                section: str = "", credit: str = "") -> Placed:
     turn = 0 if (dx, dz) == (part.wide, part.deep) else 90
-    return Placed(part, colour, x, y, z, turn, line, section)
+    return Placed(part, colour, x, y, z, turn, line, section, credit)
 
 
 class BrickError(ValueError):
@@ -277,9 +282,11 @@ def parse(text: str, extras: list | None = None) -> tuple[str | None, list[Place
         if raw.lstrip().startswith("# name:"):
             name = raw.split(":", 1)[1].strip()
             continue
-        line = raw.split("#", 1)[0].strip()
+        line, _, comment = raw.partition("#")
+        line = line.strip()
         if not line:
             continue
+        credit = comment.strip()[len("credit:"):].strip() if comment.strip().lower().startswith("credit:") else ""
         words = line.split()
         try:
             if words[0] == "extra":
@@ -310,7 +317,7 @@ def parse(text: str, extras: list | None = None) -> tuple[str | None, list[Place
                 turn = TURNS.get(rest[0].lower()) if rest else 0
                 if turn is None:
                     raise BrickError(f"'{rest[0]}' is not front, right, back, left, 0, 90, 180 or 270")
-                out.append(Placed(part, colour, x, int(y), z, turn, n, section))
+                out.append(Placed(part, colour, x, int(y), z, turn, n, section, credit))
             elif words[0] == "fill":
                 kind = words[1].lower()
                 if kind not in FILLS:
@@ -332,7 +339,8 @@ def parse(text: str, extras: list | None = None) -> tuple[str | None, list[Place
                 for k in range(layers):
                     odd = (fill_count + k) % 2 == 1
                     for part, x, z, dx, dz in merge(studs, kind, reverse=odd, cross=odd):
-                        out.append(placed_from(part, colour, x1 + x, int(y) + k * h, z1 + z, dx, dz, n, section))
+                        out.append(placed_from(part, colour, x1 + x, int(y) + k * h, z1 + z, dx, dz, n, section,
+                                               credit))
                 fill_count += layers
             else:
                 raise BrickError(f"a line starts with part, fill, section or extra, not '{words[0]}'")
@@ -411,14 +419,20 @@ def check(parts: list[Placed]) -> tuple[list[str], list[list[Placed]]]:
     return overlaps, sorted(groups.values(), key=len, reverse=True)
 
 
-def ldraw(parts: list[Placed], name: str, note: str = "") -> str:
-    """The model as LDraw, one step for each plate level a part starts at."""
+def ldraw(parts: list[Placed], name: str, note: str = "", credits: list[str] | None = None,
+          head: list[str] = ()) -> str:
+    """The model as LDraw, one step for each plate level a part starts at. `credits`, one per
+    part: a `0 // credit: ...` comment before it; `head`: comment lines at the top (source, director)."""
     lines = [f"0 {name}", f"0 Name: {name}.ldr", "0 Author: Craft with Claude (bridge lego)"]
     if note:
         lines.append(f"0 // {note}")
+    lines += [f"0 // {h}" for h in head]
     lines.append("")
+    who = {id(p): c for p, c in zip(parts, credits)} if credits else {}
     for y in sorted({p.y for p in parts}):
         for p in sorted((p for p in parts if p.y == y), key=lambda p: (p.z, p.x)):
+            if who.get(id(p)):
+                lines.append(f"0 // credit: {who[id(p)]}")
             dx, dz = p.size
             cx, cz = (p.x + dx / 2) * STUD, (p.z + dz / 2) * STUD
             if p.part.shift:  # the origin sits off the footprint's centre, along the part's own z
@@ -483,12 +497,12 @@ def pictures(parts: list[Placed]) -> dict[str, list]:
     return views
 
 
-def write(parts: list[Placed], stem: str, out: Path, note: str = "", extras=()) -> dict:
+def write(parts: list[Placed], stem: str, out: Path, note: str = "", extras=(), credits=None, head=()) -> dict:
     """Write the model, its lists and pictures; return the figures."""
     from .survey import png
     out.mkdir(parents=True, exist_ok=True)
     rows = parts_list(parts, extras)
-    (out / f"{stem}.ldr").write_text(ldraw(parts, stem, note))
+    (out / f"{stem}.ldr").write_text(ldraw(parts, stem, note, credits, head))
     (out / f"{stem}.bricklink.xml").write_text(bricklink_xml(rows))
     with (out / f"{stem}.parts.csv").open("w", newline="") as fh:
         table = csv.writer(fh)
@@ -522,24 +536,45 @@ def report(name: str, figures: dict, overlaps: list[str], groups: list[list[Plac
 
 def cmd_lego(args) -> None:
     """Check a brick file and write its model, parts lists and pictures; or turn
-    a Minecraft build into a brick file first (see lego_convert)."""
-    from . import ledger
+    a Minecraft build into a brick file first (see lego_convert). Either way, write
+    who made each part (lego_credit): <name>.credits.json and credit lines in the .ldr."""
+    from . import ledger, lego_credit
     from .common import shown
     path = Path(args.file) if args.file else None
     extras: list = []
     if path and path.suffix == ".brick":
-        name, parts, problems = parse(path.read_text(encoding="utf-8"), extras)
+        text = path.read_text(encoding="utf-8")
+        name, parts, problems = parse(text, extras)
+        head, bad = lego_credit.header(text)
+        problems += bad
         name = args.name or name or path.stem
         note = f"from {shown(path)}"
+        per, chains = lego_credit.designed(head, parts)
+        extra = {"file": str(shown(path))}
     else:
         from .lego_convert import from_minecraft
-        name, parts, note, notes = from_minecraft(args)
+        info: dict = {}
+        name, parts, note, notes = from_minecraft(args, info)
         if notes:
             print("\n".join(notes))
         problems = []
+        per, chains = lego_credit.conversion(info, parts) if parts else ([], {})
+        k, budget = info.get("k", 1), info.get("budget")
+        made = {}
+        for d in per:
+            for m, n in d.items():
+                made[m] = made.get(m, 0) + n
+        head = {"source": info["source"], "world": info.get("world"),
+                "shrink": (f"{k}x each way, to fit {budget:,} parts" if k > 1 else
+                           f"none (fits {budget:,} parts at full size)" if budget else "none"),
+                "directed by": DIRECTOR,
+                "built by": ", ".join(m for m, _ in sorted(made.items(), key=lambda kv: -kv[1]))}
+        head = {k: v for k, v in head.items() if v}
+        extra = {"scale": info.get("scale"), "hollow": bool(info.get("hollow")), "shrink_k": k, "budget": budget,
+                 "converted_by": "bridge lego (no designer: a part per block's worth of studs)"}
         brick = Path("out") / f"{ledger.slug(name)}.brick"
         brick.parent.mkdir(exist_ok=True)
-        brick.write_text(brick_text(name, parts, note))
+        brick.write_text(brick_text(name, parts, note, head, [lego_credit.credit_text(d) for d in per]))
         print(f"Wrote {shown(brick)}: the parts as a brick file, to refine")
     if problems:
         print("\n".join(problems))
@@ -547,19 +582,35 @@ def cmd_lego(args) -> None:
         raise SystemExit("No parts to build.")
     stem = ledger.slug(name)
     overlaps, groups = check(parts)
-    figures = write(parts, stem, Path("out"), note, extras)
+    figures = write(parts, stem, Path("out"), note, extras, [lego_credit.credit_text(d) for d in per],
+                    [f"{k}: {v}" for k, v in head.items()])
+    rec = lego_credit.record(name, parts, per, chains, head, extra)
+    lego_credit.write(Path("out") / f"{stem}.credits.json", rec)
     print("\n".join(report(name, figures, overlaps, groups)))
+    print(lego_credit.summary(rec))
     print(f"Wrote {shown(Path('out') / (stem + '.ldr'))} (open in BrickLink Studio or LeoCAD), the BrickLink "
-          f"wanted list {stem}.bricklink.xml, {stem}.parts.csv, and pictures {stem}.front.png, .side.png, "
-          ".top.png. Check each part is made in its colour before ordering.")
+          f"wanted list {stem}.bricklink.xml, {stem}.parts.csv, who made each part {stem}.credits.json, and "
+          f"pictures {stem}.front.png, .side.png, .top.png. Check each part is made in its colour before ordering.")
+    if getattr(args, "credentials", False):
+        from . import credentials
+        done = credentials.sign(stem)
+        if done:
+            print(f"Content Credentials on the {len(done)} pictures (read one with `c2patool {shown(done[0])}`). "
+                  + credentials.UNTRUSTED)
     if problems or overlaps:
         raise SystemExit(1)
 
 
-def brick_text(name: str, parts: list[Placed], note: str = "") -> str:
-    """A brick file that places these parts."""
+def brick_text(name: str, parts: list[Placed], note: str = "", head: dict | None = None,
+               credits: list[str] | None = None) -> str:
+    """A brick file that places these parts: its source lines (`# source:` ...) at the top, and
+    each part's `# credit:` when given."""
+    from .credit_report import HEADER
     turn = {0: "front", 90: "left", 180: "back", 270: "right"}
-    lines = [f"# name: {name}"] + ([f"# {note}"] if note else [])
+    lines = [f"# name: {name}"] + ([f"# {HEADER}"] if head else []) + ([f"# {note}"] if note else [])
+    lines += [f"# {k}: {v}" for k, v in (head or {}).items()]
+    who = {id(p): c for p, c in zip(parts, credits)} if credits else {}
     for p in sorted(parts, key=lambda p: (p.y, p.z, p.x)):
-        lines.append(f"part {p.part.number} {p.colour} {p.x:g} {p.y} {p.z:g}" + (f" {turn[p.turn]}" if p.turn else ""))
+        line = f"part {p.part.number} {p.colour} {p.x:g} {p.y} {p.z:g}" + (f" {turn[p.turn]}" if p.turn else "")
+        lines.append(line + (f"  # credit: {who[id(p)]}" if who.get(id(p)) else ""))
     return "\n".join(lines) + "\n"

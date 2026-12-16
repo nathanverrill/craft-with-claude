@@ -1,0 +1,151 @@
+# name: Williams F1
+# Scale about 1:30, set by the width over the tyres: 1.9 m -> 8 studs (64 mm), the width of
+# current minifig-scale racing cars. Tyre 18977 is 24 mm = 0.72 m at 1:30, the real F1 tyre.
+# Length 22 studs (176 mm = 5.3 m); wheelbase 14 studs (112 mm = 3.36 m, rules: 3.4 m max).
+# Nose at z = 0 (towards the viewer), tail at z = 21. x 0..7 across. y 0 = floor; the ground is
+# one plate below it (tyre bottom), so ground clearance is one plate (3.2 mm, about 10 cm).
+# Axle lines: front at z = 4, rear at z = 18. Studs rows 3-4 and 17-18, x 2-5, plates 1-3 are
+# left empty for the Technic bricks with axle holes (extras); the wheels sit in x 0-1.5 and 6.5-8.
+
+# --- pass 1: floor and chassis ---
+part plate 2x8 Black 0 0 0                   # front wing main plane, full width
+part plate 4x4 Black 2 0 2                   # floor between the front wheels
+part plate 6x10 Black 1 0 6 left             # floor under sidepods and cockpit, 6 wide
+part plate 4x6 Black 2 0 16 left             # floor between the rear wheels to the tail
+
+part plate 2x4 Blue 2 1 1                    # nose base: ties front wing to the floor
+part plate 4x4 Black 2 1 5                   # ties front floor to the main floor (seam z = 6)
+part plate 1x4 Black 2 1 12                  # behind the seat
+part plate 4x4 Black 2 1 13                  # ties main floor to the rear floor (seam z = 16)
+fill plate Black 2 1 19 5 21                 # diffuser
+# front: nose block over the front axle
+part plate 1x4 Blue 2 2 2
+part plate 1x4 Blue 2 3 2
+fill plate Black 2 2 5 5 8 2                 # scuttle core, rows 5-8
+part plate 4x4 Blue 2 4 2                    # deck over the front axle bricks
+part plate 2x4 Blue 2 4 6
+part plate 1x4 Blue 2 4 8
+# rear: engine and gearbox block
+fill plate Black 2 2 12 5 16 2
+part plate 4x4 Black 2 4 12
+fill plate Black 2 2 19 5 19 2               # behind the rear axle bricks
+part plate 4x4 Black 2 4 16                  # deck over the rear axle bricks
+part plate 2x2 Black 3 2 20                  # gearbox
+part plate 1x2 Black 3 3 20
+part plate 1x2 Trans-Red 3 3 21              # rear light, low on the centre line
+part plate 2x2 Black 3 4 20                  # rear wing pylon base
+# cockpit tub sides (the minifigure sits on the floor studs at x 3-4, row 11)
+part brick 1x3 Blue 2 1 9 left
+part brick 1x3 Blue 5 1 9 left
+
+# --- pass 2: sidepods and body ---
+# Sidepods x 1 and x 6, rows 7-14, on the floor. Flank front to back: black inlet, white panel
+# (Komatsu: a dark blue bar on white), light cyan panel (Barclays), black (start of the sweep).
+part brick 1x1 Black 1 1 7
+part plate 1x3 White 1 1 8 left
+part plate 1x1 White 1 2 8
+part plate 1x2 Dark Blue 1 2 9 left
+part plate 1x3 White 1 3 8 left
+part brick 1x2 Medium Azure 1 1 11 left
+part brick 1x2 Black 1 1 13 left
+part tile 1x8 Blue 1 4 7 left                # sidepod top binds the flank
+part brick 1x1 Black 6 1 7
+part plate 1x3 White 6 1 8 left
+part plate 1x1 White 6 2 8
+part plate 1x2 Dark Blue 6 2 9 left
+part plate 1x3 White 6 3 8 left
+part brick 1x2 Medium Azure 6 1 11 left
+part brick 1x2 Black 6 1 13 left
+part tile 1x8 Blue 6 4 7 left
+part tile 1x1 Black 1 1 6                    # floor edge ahead of the sidepods
+part tile 1x1 Black 6 1 6
+part tile 1x1 Black 1 1 15                   # floor edge behind them
+part tile 1x1 Black 6 1 15
+
+# --- pass 3: nose, cockpit and halo ---
+part slope 30 1x2 Blue 3 2 1 front           # nose rising from the tip
+part tile 1x1 Black 2 2 1
+part tile 1x1 Black 5 2 1
+part tile 1x2 White 3 5 2                    # the Forward W on the nose (white on blue)
+part tile 2x2 Blue 3 5 3
+part tile 1x2 Blue 3 5 5
+part tile 1x4 Black 2 5 2 left               # front suspension line beside the nose
+part tile 1x4 Black 5 5 2 left
+part slope 30 1x2 Blue 2 5 6 front           # scuttle ahead of the cockpit
+part slope 30 1x2 Blue 4 5 6 front
+part plate 2x4 Blue 2 5 7
+part tile 1x2 Blue 2 6 7 left
+part tile 1x2 Blue 5 6 7 left
+part tile 1x2 Blue 3 6 7
+part tile 1x1 Orange 2 4 9                   # Claude: a small burnt orange patch on the cockpit side
+part tile 1x1 Orange 5 4 9
+part tile 1x2 Blue 3 5 12                    # headrest behind the driver
+# halo: a central pillar from the scuttle, two rear legs beside the head, a 4-wide hoop
+part jumper 1x2 Black 3 6 8
+part brick 1x1 round Black 3.5 7 8           # centre strut, on the jumper's stud
+part brick 1x2 Black 2 5 12 left             # rear legs
+part brick 1x2 Black 5 5 12 left
+part plate 1x2 Black 2 8 12 left
+part plate 1x2 Black 5 8 12 left
+part plate 1x6 Black 2 9 8 left              # hoop sides
+part plate 1x6 Black 5 9 8 left
+part plate 1x4 Black 2 10 8                  # hoop front, on the strut and both sides
+part tile 1x4 Black 2 10 10 left
+part tile 1x1 Black 2 10 9
+part tile 1x4 Black 5 10 10 left
+part tile 1x1 Black 5 10 9
+
+# --- pass 4: engine cover, airbox and wings ---
+# Black sweep down the body sides (x 2 and x 5, rows 14-19, plates 0-4), edged on top by the
+# keyline: one white plate under one red tile, the only red on the car.
+part plate 1x6 White 2 5 14 left
+part tile 1x6 Red 2 6 14 left
+part plate 1x6 White 5 5 14 left
+part tile 1x6 Red 5 6 14 left
+# engine cover and airbox, blue, in the middle 2 studs
+part plate 2x4 Blue 3 5 13 left
+part brick 2x2 Blue 3 6 13
+part plate 2x2 Blue 3 9 13
+part tile 1x2 Black 3 10 13                  # airbox inlet over the driver's head
+part slope 30 1x2 Blue 3 10 14 back
+part plate 2x2 Blue 3 6 15
+part slope 30 1x2 Blue 3 7 15 back
+part tile 1x2 Blue 3 7 16
+part plate 2x3 Blue 3 5 17 left
+part tile 1x2 White 3 6 17                   # Atlassian on the engine cover: white on blue
+part tile 1x2 Blue 3 6 18
+part tile 1x2 Blue 3 6 19
+# rear wing: pylon, white main plane, white endplates, black upper flap
+part brick 2x2 Black 3 5 20
+part plate 2x6 White 1 8 20
+part brick 1x2 White 1 5 20 left             # endplates, hanging from the main plane
+part brick 1x2 White 6 5 20 left
+part tile 1x1 White 1 9 20
+part tile 1x4 Blue 2 9 20                    # Atlassian on the rear wing main plane
+part tile 1x1 White 6 9 20
+part tile 1x6 Black 1 9 21                   # upper flap
+# front wing top: black leading edge, white flaps, Kraken purple at the tips
+part tile 1x1 Medium Lavender 0 1 0
+part tile 1x2 Black 1 1 0
+part tile 1x2 Blue 3 1 0                     # nose tip
+part tile 1x2 Black 5 1 0
+part tile 1x1 Medium Lavender 7 1 0
+part tile 1x2 White 0 1 1
+part tile 1x2 White 6 1 1
+
+# --- pass 5: parts the bridge cannot place (all numbers read on BrickLink, 2026-12-07) ---
+# Wheels: each axle line holds four Technic bricks 1 x 2 with axle hole, standing in the empty
+# slot (rows 3-4 and 17-18, x 2-5, plates 1-3) between the floor and the deck, hole across the car.
+# A 7-long axle runs through all four and sticks out 1 stud each side; a rim pushes on each end.
+extra 32064 Black 8              # Technic - Brick 1 x 2 with Axle Hole: 4 per axle line - in the slots
+extra 44294 Light Bluish Gray 2  # Technic - Axle 7L: one per axle line - x 0.5 to 7.5
+extra 18976 Black 4              # Wheel 18mm D. x 12mm with Axle Hole and Stud (brake-rotor rim); axle hole 1 stud deep (LDraw file)
+extra 18977 Black 4              # Tire 24 x 12 Low: 24 mm = 0.72 m at 1:30 - the real F1 tyre height
+# Driver, in Williams race-suit blue, sitting on the floor studs at x 3-4, row 11, legs forward
+extra 970c00 Dark Blue 1         # Hips and Legs Plain
+extra 973 Dark Blue 1            # Torso Plain (no arms; arms and hands below)
+extra 982 Dark Blue 1            # Arm - Right
+extra 981 Dark Blue 1            # Arm - Left
+extra 983 Black 2                # Hand (gloves)
+extra 3626 Yellow 1              # Minifigure - Head (Plain)
+extra 2446 White 1               # Minifigure - Headgear Helmet Motorcycle (Standard); fit inside the 2-stud halo hoop not checked

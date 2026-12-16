@@ -18,9 +18,10 @@ passes between them, and how to add one.
 | Formula 1 | | 5 (`formula-1`) | `docs/designers/` | A look brief for the Rwanda circuit, a team's look and sponsors, or a display of sponsored organizations |
 | `anatomy` | 1 | | `docs/designers/` | A check of a figure's proportions, pose, balance and joints, or a short pose spec |
 | `world-check` | 1 | | `WORLD_CONFIG.md` | A check of the build against this world's rules |
+| Critics | 5 | | `docs/critics/` | A review of a made build in the `critique-format` form: verdict, score with reasons, ranked fixes. Technique critics: `rowann` (houses and small buildings), `fwhip` (towns and streets), `alpine1` (layout, flow and function). Audience raters: `drdonut` (first impression, 0 to 10), `crave` (survival bases, 0 to 10) |
 
 Always-loaded agents are in `.claude/agents/` with their skills in
-`.claude/skills/` (88 skills). Each plugin is a folder,
+`.claude/skills/` (99 skills). Each plugin is a folder,
 `plugins/<plugin>/`, with its own `agents/` and `skills/` (118 skills
 across the six) and a manifest in `.claude-plugin/plugin.json`;
 `.claude-plugin/marketplace.json` at the repo root lists them. A plugin's
@@ -242,6 +243,11 @@ flowchart LR
    yt-dlp --flat-playlist --print "%(id)s %(title)s" "https://www.youtube.com/@<channel>/videos"
    yt-dlp --skip-download --write-auto-subs --sub-langs en --sub-format vtt "https://youtu.be/<id>"
    ```
+
+   Or, simplest and closest to YouTube's own use: open the video's "Show transcript" panel in a
+   browser and copy it. Transcripts belong to the creator: keep them outside the repo only while
+   the research is written, then delete them; the research keeps ideas in your own words, quotes of
+   a few words and the video id and minute of each.
 
    Fetch slowly. YouTube rate-limits caption requests; record any video
    that could not be read.

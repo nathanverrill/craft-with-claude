@@ -61,6 +61,28 @@ part tile 2x2 White 2 13 2                     # a smooth top
   checked numbers, and say in the comment what the part is and where it goes.
 - `#` starts a comment. One `# name:` line names the model.
 
+## Where it came from
+
+A model studied from something in the world says so in comment lines at the
+top, so the credit runs from the person who directed it to everyone whose
+work it shows:
+
+```
+# source: box 2165 63 10847 2292 163 10974     # or: build #12 (several: build #12, #13), or: file app/builds/x.nbt
+# world: world-v10
+# directed by: Nathan Verrill
+# designed by: kobe (Rok Žgalin Kobe's technique)
+# built by: scar, rage, keralis, grian         # who made the source: `bridge whomade` on it
+```
+
+`designed by` is the LEGO agent that designed the model in parts, by its
+name; every part is credited to it. A part line may end with its own credit,
+`# credit: scar 4 studs, rage 2 studs`, which wins over the designer's. The
+check refuses a `source:` it cannot read. A converted model
+(`bridge lego --box`, `--build`, a grid or `.nbt`) is written with these lines
+and a credit on every part, worked out from who placed each block; a
+`--budget` shrink is recorded as `# shrink:`.
+
 ## Parts the bridge knows
 
 | Kind | Sizes (studs) | Height | Studs on top |
@@ -121,7 +143,8 @@ python3 -m bridge lego app/builds/lego/<name>.brick
 ```
 
 It prints the part count, lots, colours and size in studs, plates and
-centimetres, lists every overlap and every part that is not held to the main
+centimetres, who made the parts (also written to `app/out/<name>.credits.json`
+and as a `0 // credit:` line before each part in the `.ldr`), lists every overlap and every part that is not held to the main
 piece (with its line), and fails on unknown parts, colours or overlaps. Then
 read the pictures it writes, `app/out/<name>.front.png`, `.side.png` and
 `.top.png` (a stud 10 pixels wide, a plate 4 high, half studs drawn, slopes
