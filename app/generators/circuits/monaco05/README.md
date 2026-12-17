@@ -11,16 +11,18 @@ at `tp @me 2272 -8 363`.
 
 | Source | What it gave | Licence, credit | Where it is |
 |---|---|---|---|
-| **IGN LiDAR HD**, ground (MNT) and surface (MNS) at 50 cm, fetched 2026-12-16 | the height of every block of ground, road and roof; surface minus ground gives each roof's shape and finds buildings the map lacks | Etalab Open Licence 2.0, "IGN LiDAR HD" | `app/out/geo/monaco05.ign_{ground,surface}.json`, as rasters in `app/out/circuit/monaco05/*.f32` |
+| **IGN LiDAR HD**, ground (MNT) and surface (MNS) on a 50 cm grid, fetched 2026-12-16 (a 50 cm grid is the sample spacing, not a stated 50 cm accuracy) | the height of every block of ground, road and roof; surface minus ground gives each roof's shape and finds buildings the map lacks | Etalab Open Licence 2.0, "IGN LiDAR HD" | `app/out/geo/monaco05.ign_{ground,surface}.json`, as rasters in `app/out/circuit/monaco05/*.f32` |
 | **IGN aerial photos**, zoom 19 (about 0.22 m a pixel), 121 tiles along the lap, fetched 2026-12-16 | road widths, kerbs, barriers, run-off, tunnel mouths, roof colours; looked at, never pasted | Etalab Open Licence, "© IGN-F / Géoportail" | `app/out/geo/tiles/ign/19/`, index `monaco05.ign.z19.json` |
-| **OpenStreetMap** (already kept) | the roads the lap runs on, their names, tunnel tags, widths and lanes; 677 building footprints in the area; parks, piers, pools, footways, roads | ODbL, "© OpenStreetMap contributors" | `app/out/geo/monaco.osm.json` |
+| **OpenStreetMap** (already kept) | the georeferenced road geometry (volunteer-mapped, not survey-grade) of the roads the lap runs on, their names, tunnel tags, widths and lanes; 677 building footprints in the area; parks, piers, pools, footways, roads | ODbL, "© OpenStreetMap contributors" | `app/out/geo/monaco.osm.json` |
 | **MultiViewer** (F1 live timing, already kept) | F1's lap trace (which roads, which way, where the lap starts) and the 19 numbered corners | F1 live-timing data via api.multiviewer.app; private use | `app/out/sources/multiviewer/monaco.json` |
-| **OpenF1** (already kept) | the 2026 qualifying pole lap (session 11295, car 12, 72.051 s): braking points, timing lines, slowest corners; the positions of 24 cars over three earlier sessions (9094, 9523, 9979) fitted F1's coordinates to the map | CC BY-NC-SA 4.0, "openf1.org"; non-commercial | `app/data/openf1/`; the fit is `f1_frame` in `circuits/monaco/frame.json` |
+| **OpenF1** (already kept) | the 2026 qualifying pole lap (session 11295, car 12, 72.051 s): braking points, timing lines, slowest corners; the positions of 24 cars, counted across three earlier Monaco sessions (9094, 9523, 9979; the last is the 2025 race) registered F1's coordinates to the map. OpenF1 describes its location data as approximate, weakest across the track | CC BY-NC-SA 4.0, "openf1.org"; non-commercial | `app/data/openf1/`; the fit is `f1_frame` in `circuits/monaco/frame.json` |
 | **Official facts** (FIA, F1) | lap 3.337 km, 19 corners, direction | cited | `centre.py: OFFICIAL_M` |
-| **bacinger/f1-circuits** `mc-1929.geojson` | a check only: an independent outline | MIT, Tomislav Bacinger | `app/out/sources/bacinger/` |
+| **bacinger/f1-circuits** `mc-1929.geojson` | a check only: an outline hand-drawn in Google My Maps (its README), so independent of OpenStreetMap but not a survey | MIT, Tomislav Bacinger | `app/out/sources/bacinger/` |
 
 Not used: TUMFTM's racetrack database (it has no Monaco), Google Maps or its 3D view, game or sim
-models, other leagues' builds, FIA homologation drawings (not public).
+models, other leagues' builds, FIA homologation drawings (not public). Not yet consulted: the FIA's
+public Monaco event documents (circuit map, pit lane and race-director notes), worth checking for the
+start line, pit lane and run-off.
 
 ## How the circuit was drawn
 
@@ -36,8 +38,8 @@ The scripts are shared and work at any scale (`app/generators/circuit/`, tests i
 3. **Centre line** (`centre.py`). MultiViewer's lap trace was map-matched onto OpenStreetMap's
    drivable roads with a Viterbi walk (`track_model.skeleton`). The road may not jump between
    roads that don't meet. 100% of the lap matched. So F1 decides the route, its direction and its
-   start (station 0 is where F1's trace starts, the finish line), and OpenStreetMap supplies the
-   exact line. The line is resampled every metre (3,323 stations), with each metre's road name and
+   start (station 0 is where F1's trace starts, the finish line), and OpenStreetMap provides the
+   georeferenced road geometry (not survey-grade). The line is resampled every metre (3,323 stations), with each metre's road name and
    tunnel tag.
 4. **Track design** (agent **adamsapple**, the `adamsapple-build` and `adamsapple-convert`
    skills: 112k tokens, 44 tool calls, about 6 minutes). The track config
@@ -103,19 +105,59 @@ sources logged.
 | At least 5 blocks of air over the road (sampled) | 0 short |
 | Corners within 10 m of MultiViewer's | 19 of 19 (worst T4, 5.7 m) |
 
-Cross-checks run afterwards (not yet in `checks.py`):
+## Validation against independent data (`validate.py`)
 
-- **bacinger's outline:** the built line is 0.4 m from it typically, 4.0 m at the 95th percentile and 8.8 m at most.
-- **The 2026 pole lap's 292 positions:**
-  - Typically 1.3 m from the built centre line, 5.5 m at the 95th percentile, 16.7 m at most.
-  - 20 positions fall outside the built edges. 11 are in the tunnel, up to 11 m out, where F1's positions drift.
-  - The other 9 are each within 1 m of an edge: Casino Square (s 860, 875), Mirabeau Bas (s 1270–1278), Portier (s 1371–1391) and the Swimming Pool (s 2563).
+`PYTHONPATH=app python3 app/generators/circuit/validate.py monaco05 --guide monaco --lap 'app/data/openf1/pole_location_*.json' --bacinger 'app/out/sources/bacinger/*/circuits/mc-1929.geojson'`.
+These figures measure agreement between datasets, none of them survey-grade. They are not an
+independently established absolute accuracy.
+
+| Measure | Result |
+|---|---|
+| Lap length, flat / along the road in 3D | 3,322.5 m (−0.43%) / 3,325.4 m (−0.35%) of 3,337 m |
+| F1-to-map registration residual (24 cars across sessions 9094, 9523, 9979) | median 1.38 m, 95th percentile 5.13 m; heights 0.41 / 1.22 m |
+| Pole lap used in the registration? | no: session 11295 (2026 qualifying, car 12) is independent of the fit |
+| Pole-lap samples | 292 (281 outside the tunnel) |
+| Horizontal distance to the built centre line | median 1.31 m, 95th percentile 5.44 m, max 16.71 m (in the tunnel) |
+| Inside the built edges | 93.2% of all samples; 96.7% outside the tunnel |
+| Inside or within 1 m of the edges | 96.6% of all; 99.6% outside the tunnel (all but one, at 1.0 m, Portier) |
+| Vertical: telemetry height vs built road (outside the tunnel) | median offset +0.11 m; after removing it, median 0.09 m, 95th percentile 0.44 m |
+| Built centre line vs bacinger's outline | median 0.35 m, 95th percentile 3.96 m, max 8.76 m |
+
+Independence:
+- **The pole lap** was not used in the registration. It still passes through that registration,
+  so the registration's own error (median 1.4 m) is part of every horizontal figure.
+- **bacinger** was drawn by hand on a web map, not from OpenStreetMap, so it is independent of the
+  centre line's geometry. It is not a survey either.
+- **MultiViewer's trace** chose the roads and also supplies the corner check. That check (19 of 19
+  within 10 m) is therefore not independent.
+
+Not measured yet:
+- **Widths:** there is no independent per-corner measurement against the photos. The widths are
+  AdamsApple's own photo measurements at 14 stations.
+- **Lateral line:** OpenF1's lateral position is its weakest axis, so "inside the edges" tests the
+  registration and the road together, not the driver's line.
+
+## Fidelity, part by part
+
+| Part | Evidence |
+|---|---|
+| Circuit geometry (route, centre line) | strong: OSM road geometry on F1's route; agrees with bacinger and the pole lap as above |
+| Road elevation | measured outside the tunnel (the scan; the pole lap agrees to 0.1 m); graded inside it |
+| Track width | partly measured: photos at 14 stations; four race layouts from knowledge |
+| Surrounding buildings | scan heights on OSM or scan footprints; facades procedural |
+| Kerb geometry | not established: placed by corner, 1 m wide, not measured |
+| Barrier placement and type | not established: by knowledge, not surveyed race-day positions |
+| Road camber | not established: every cross-section is level |
+| Surface friction | not established (blocks) |
+| Race-day infrastructure | not built |
+| Vehicle dynamics | not validated |
 
 ## Known issues
 
 **Track**
-- **The lap is 15 m short** (−0.43%). It follows OpenStreetMap's road centre lines, not the
-  racing surface. This is within the plan's 0.5%, but it is the main source of length error.
+- **The lap is 12 m short** along the road in 3D (−0.35%; 15 m, −0.43%, measured flat). It follows
+  OpenStreetMap's road centre lines, not the racing line or F1's measured line. This is within the
+  plan's 0.5%.
 - **The start line** is put at station 0, where F1's trace starts (the finish line). Monaco's
   real start line may sit a little apart from it.
 - **Measured and not measured.** Widths were measured on the photos at 14 stations. At
@@ -126,13 +168,15 @@ Cross-checks run afterwards (not yet in `checks.py`):
 - **The tunnel:**
   - its road is a straight grade (the scan sees the hotel, not the road inside);
   - its 7 m height is from knowledge, not measurement;
-  - OpenStreetMap's short tunnel at Portier (s 1390–1407) was dropped because the photos show open road.
+  - OpenStreetMap's short tunnel at Portier (s 1390–1407) was dropped because the photos show open road;
+  - pole-lap positions run up to 11 m outside the tunnel's edges: a suspected positioning error with no
+    satellite signal, not established.
 - **The pit lane** is a parallel band with smooth tapers, not OpenStreetMap's own pit road. Its
   entry and exit are approximate.
 - **Braking markers** come from speed integrated over time and scaled to the lap, good to
   about ±15 m.
-- **Not drawn:** the DRS zone (data only; the 2026 lap shows no DRS), sector boards, grandstands,
-  gantries.
+- **Not drawn:** sector boards, grandstands, gantries, race-day infrastructure. There is no DRS in
+  2026; the config's `drs` entry is unused.
 - **Steps:** the road climbs in whole 0.5 m blocks, with no slabs.
 - **The racing line** reports a tightest radius of 3.5 m. The designer's own check puts the
   tightest spots at about 6 m (hairpin, chicane).
