@@ -443,6 +443,60 @@
    "width": 1.0,
    "corner": 2,
    "where": "apex"
+  },
+  {
+   "from": 2502,
+   "to": 2522,
+   "side": "left",
+   "width": 2.0,
+   "corner": 13,
+   "where": "apex",
+   "by": "adamsapple review"
+  },
+  {
+   "from": 2532,
+   "to": 2552,
+   "side": "right",
+   "width": 2.0,
+   "corner": 14,
+   "where": "apex",
+   "by": "adamsapple review"
+  },
+  {
+   "from": 2671,
+   "to": 2691,
+   "side": "right",
+   "width": 2.0,
+   "corner": 15,
+   "where": "apex",
+   "by": "adamsapple review"
+  },
+  {
+   "from": 2694,
+   "to": 2721,
+   "side": "left",
+   "width": 2.0,
+   "corner": 16,
+   "where": "apex",
+   "by": "adamsapple review"
+  },
+  {
+   "from": 1228,
+   "to": 1273,
+   "side": "left",
+   "width": 2.0,
+   "corner": 6,
+   "where": "hairpin island",
+   "by": "adamsapple review"
+  },
+  {
+   "from": 2984,
+   "to": 3004,
+   "side": "right",
+   "width": 1.0,
+   "corner": 19,
+   "where": "apex",
+   "by": "adamsapple review"
   }
  ],
  "runoff": [
@@ -600,6 +654,13 @@
    "kind": "tecpro",
    "gap": 0.5,
    "why": "La Rascasse outside"
+  },
+  {
+   "from": 2980,
+   "to": 3010,
+   "side": "left",
+   "kind": "tecpro",
+   "by": "adamsapple review: Noghes outside"
   }
  ],
  "default_barrier": {
@@ -615,26 +676,88 @@
   }
  ],
  "pit": {
-  "from": 2935,
+  "from": 2940,
   "to": 260,
   "side": "right",
-  "offset": 6.0,
-  "width": 7.0,
+  "offset": 6.5,
+  "width": 9.0,
   "taper": 40,
   "wall": "pit_wall",
-  "why": "pit entry after La Rascasse before Antony Noghes, lane on the harbour side of Boulevard Albert 1er (the southbound carriageway under the plane trees, photos s50/s3200), exit past Sainte-Devote onto Beau Rivage"
+  "osm": {
+   "file": "monaco.osm.json",
+   "names": [
+    "Voie des stands",
+    "Sortie des stands"
+   ],
+   "follow": [
+    [
+     2952,
+     3295
+    ],
+    [
+     155,
+     246
+    ]
+   ],
+   "blend": 25
+  },
+  "lanes": {
+   "fast_m": 3.5,
+   "inner_m": 5.5,
+   "divider": "white dashed, 1 m on, 1 m off"
+  },
+  "outer_wall_off": [
+   {
+    "from": 3030,
+    "to": 3290,
+    "why": "garage doors open onto the inner lane (f1)"
+   }
+  ],
+  "lines": [
+   {
+    "s": 2945,
+    "what": "safety car line 1"
+   },
+   {
+    "s": 2980,
+    "what": "pit entry: speed limit starts"
+   },
+   {
+    "s": 150,
+    "what": "pit exit: speed limit ends"
+   },
+   {
+    "s": 255,
+    "what": "safety car line 2"
+   }
+  ],
+  "why": "2026-12-17 reviews: OSM ways 'Voie des stands' (850261588) and 'Sortie des stands' (1388331347), followed where the IGN z19 photo shows the race garages lining them (adamsapple); 9 m with a 3.5 m fast lane and dashed divider, no fence at the garages, lines across the lane (f1, App. B1 / B1.6.3, positions working); followed to s 3295, where the map's lane comes back to the 12 m parallel band (alpine1)",
+  "boxes": {
+   "from": 3050,
+   "to": 3250,
+   "count": 11,
+   "w": 3.0,
+   "l": 7.0,
+   "why": "f1: one 3 x 7 m box in front of each of the eleven garages [B1.6.1]"
+  }
  },
  "lines": {
   "start": 0,
   "grid": {
    "first": 3314,
-   "slots": 20,
-   "spacing": 8
+   "slots": 22,
+   "spacing": 8,
+   "box": {
+    "width": 2.9,
+    "side_len": 6.0,
+    "centre": {
+     "left": 3.85,
+     "right": 2.35
+    },
+    "front": "yellow_concrete"
+   },
+   "why": "22 cars in 2026 (11 teams); staggered, 8 m; yellow front line and white side lines (f1 review)"
   },
-  "timing": [
-   1056,
-   2470
-  ],
   "braking": [
    {
     "s": 185,
@@ -719,12 +842,14 @@
      50
     ],
     "corner": 18
-   }
-  ],
-  "drs": [
+   },
    {
-    "from": 3040,
-    "to": 80
+    "s": 2990,
+    "side": "left",
+    "at": [
+     50
+    ],
+    "corner": 19
    }
   ]
  },
@@ -742,7 +867,7 @@
   "drs": "Historic DRS zone on the start-finish straight (after Antony Noghes to Sainte-Devote braking). The 2026 cars have no DRS (telemetry drs is null); data only, the strip script draws nothing for it."
  },
  "sources": [
-  "IGN aerial photos, zoom 19 (© IGN-F / Géoportail, Etalab Open Licence 2.0)",
+  "IGN aerial photos, zoom 19 (\u00a9 IGN-F / G\u00e9oportail, Etalab Open Licence 2.0)",
   "OpenF1, openf1.org (CC BY-NC-SA 4.0): 2026 Monaco qualifying, session 11295, pole lap car data, location and laps",
   "MultiViewer (circuit corner numbers and positions)",
   "OpenStreetMap contributors (ODbL): the centre line and road names in track.json",

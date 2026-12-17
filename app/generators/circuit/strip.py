@@ -276,44 +276,7 @@ def plan(tr: Track) -> dict:
                 d += step
         s += step
 
-    # the pit lane: a band beside the track, tapering into the track's edge at both ends
-    pit_cells = {}
-    if pit:
-        a, b = pit["from"], pit["to"]
-        span = (b - a) % tr.n
-        sign = 1 if pit.get("side", "right") == "left" else -1
-        wall = tr.kinds.get(pit.get("wall", "pit_wall"))
-        taper = pit.get("taper", 60)
-        u = 0.0
-        while u <= span:
-            s = (a + u) % tr.n
-            p, nrm = interp_c(tr.P, s), interp_c(tr.N, s)
-            nrm = nrm / abs(nrm)
-            l, r = tr.widths(s)
-            half = l if sign > 0 else r
-            ramp = min(1.0, u / taper, (span - u) / taper)
-            ramp = ramp * ramp * (3 - 2 * ramp)
-            off = half + ramp * pit["offset"]
-            pw = pit["width"] / 2
-            d = off - pw
-            while d <= off + pw + 1.0:
-                q = p + nrm * f.blocks(sign * d)
-                key = (math.floor(q.real), math.floor(q.imag))
-                if d > off + pw:
-                    zone = "pitwall_out"
-                elif d < half + 0.5:
-                    zone = None
-                else:
-                    zone = "pit"
-                if zone and key not in pit_cells:
-                    pit_cells[key] = (s, zone, abs(d - off) > pw - f.scale)
-                d += step
-            # the wall between track and pit lane, once the lane is clear of the track
-            if ramp > 0.6 and wall:
-                dw = half + (off - pw - half) / 2
-                q = p + nrm * f.blocks(sign * dw)
-                pit_cells[(math.floor(q.real), math.floor(q.imag))] = (s, "pitwall", False)
-            u += step
+    pit_cells = pit_lane(tr, best) if pit else {}
 
     cells: dict[tuple[int, int, int], str] = {}
     tr.tunnel_cols = {k for k, v in best.items() if tr.tunnel(v[2])}
@@ -336,6 +299,24 @@ def plan(tr: Track) -> dict:
         for dist in bk.get("at", [150, 100, 50]):
             braking.append(((bk["s"] - dist) % tr.n, bk.get("side", "right")))
 
+    box = (grid or {}).get("box")
+
+    def grid_box(gs, gside, s, d):
+        """A slot's paint at (s, d): a yellow front line across the box, white side lines running back
+        `side_len` from it, the back open. Without a `box`, a white bar across the slot's half."""
+        if not box:
+            return BLOCKS["paint"] if gside == side and near(s, [gs], f.scale / 2) and abs(d) > 1.0 else None
+        cd = box["centre"][gside] * (1 if gside == "left" else -1)
+        hw = box["width"] / 2
+        back = (gs - s) % tr.n
+        if back > box.get("side_len", 6.0) + f.scale and back < tr.n - f.scale:
+            return None
+        if near(s, [gs], f.scale / 2) and abs(d - cd) <= hw + f.scale / 2:
+            return box.get("front", "yellow_concrete")
+        if back <= box.get("side_len", 6.0) and abs(abs(d - cd) - hw) < f.scale / 2:
+            return BLOCKS["paint"]
+        return None
+
     def near(s, targets, tol):
         return any(abs((s - t + tr.n / 2) % tr.n - tr.n / 2) <= tol for t in targets)
 
@@ -353,9 +334,9 @@ def plan(tr: Track) -> dict:
             if near(s, [start] + timing, f.scale / 2):
                 block = BLOCKS["paint"]
             for gs, gside in grid_marks:
-                l, r = tr.widths(s)
-                if gside == side and near(s, [gs], f.scale / 2) and abs(d) > 1.0:
-                    block = BLOCKS["paint"]
+                gb = grid_box(gs, gside, s, d)
+                if gb:
+                    block = gb
             for bs, bside in braking:
                 if bside == side and near(s, [bs], 0.75) and zone == "paint":
                     block = "black_concrete"
@@ -392,12 +373,11 @@ def plan(tr: Track) -> dict:
         if (x, z) in lodestone_at and zone in ("road", "paint"):
             cells[(x, y - 1, z)] = BLOCKS["centre_marker"]
 
-    for (x, z), (s, zone, edge) in pit_cells.items():
+    for (x, z), (s, zone, edge, y) in pit_cells.items():
         if (x, z) in best and best[(x, z)][4] in ("road", "paint", "kerb"):
             continue
-        y = f.y(interp(Y, s))
-        if zone == "pit":
-            cells[(x, y, z)] = BLOCKS["paint"] if edge else BLOCKS["asphalt"]
+        if zone in ("pit", "pitpaint"):
+            cells[(x, y, z)] = BLOCKS["paint"] if (edge or zone == "pitpaint") else BLOCKS["asphalt"]
             for k in range(1, fill + 1):
                 cells[(x, y - k, z)] = "stone"
             cells[(x, y - 1, z)] = BLOCKS["pit_lane"]
@@ -406,11 +386,150 @@ def plan(tr: Track) -> dict:
         elif zone in ("pitwall", "pitwall_out") and pit:
             kind = tr.kinds.get(pit.get("wall", "pit_wall"))
             cells[(x, y, z)] = "stone"
+            for k in range(1, fill + 1):
+                cells[(x, y - k, z)] = "stone"
             for k, b in enumerate(kind["stack"]):
                 cells[(x, y + 1 + k, z)] = b
             for k in range(round(kind.get("fence", 0) / f.vscale)):
                 cells[(x, y + 1 + len(kind["stack"]) + k, z)] = "iron_bars"
     return cells
+
+
+def osm_offsets(tr: Track, pit: dict) -> dict[int, float]:
+    """Station -> metres from the centre line (positive on the pit's side) of the map's own pit lane,
+    for the stations inside the config's `follow` ranges: the map's ways (by name) are walked every
+    half metre and each point is put on its nearest station."""
+    from generators.circuit.common import GEO
+    from generators.circuit.rasterize import features, ring_xz
+    o = pit.get("osm") or {}
+    if not o:
+        return {}
+    f, sign = tr.f, (1 if pit.get("side", "right") == "left" else -1)
+    rng = [(r[0], r[1]) for r in o.get("follow", [])]
+    stations = [i for i in range(tr.n) if any(in_range(i, a, b, tr.n) for a, b in rng)]
+    sums: dict[int, list[float]] = {}
+    for ft in features(GEO / o["file"]):
+        t = ft.get("tags", {})
+        if ft["kind"] != "way" or t.get("name") not in o.get("names", []) or not ft.get("points"):
+            continue
+        pts = [complex(x, z) for x, z in ring_xz(f, ft["points"])]
+        for a, b in zip(pts, pts[1:]):
+            k = max(1, int(abs(b - a) / f.blocks(0.5)))
+            for j in range(k + 1):
+                q = a + (b - a) * j / k
+                i = min(stations, key=lambda i: abs(tr.P[i] - q), default=None)
+                if i is None or abs(tr.P[i] - q) * f.scale > 60:
+                    continue
+                d = ((q - tr.P[i]) * tr.N[i].conjugate()).real * sign * f.scale
+                sums.setdefault(i, []).append(d)
+    return {i: sum(v) / len(v) for i, v in sums.items()}
+
+
+def pit_lane(tr: Track, best: dict) -> dict:
+    """The pit lane's cells: (x, z) -> (s, zone, edge, y). The lane's centre is `offset` metres
+    outside the track's edge, tapering into it at both ends, or the map's own pit lane where the config
+    says to follow it (`osm.follow`), blended in over `blend` metres. The lane is swept along its own
+    centre line (not the track's), so it stays whole however far it strays from the track. Its height
+    is the track's where it joins it and the scan's ground under it where it is clear. The wall stands
+    right beside the lane on the track side once it is clear; a fence on the other side except where
+    `outer_wall_off` opens it to the garages; `lanes` marks a fast lane by the wall with a dashed
+    divider; `lines` paints lines across the lane at stations. The centre line is saved as pit.json."""
+    f = tr.f
+    pit = tr.cfg["pit"]
+    Y = tr.t["y_m"]
+    a, b = pit["from"], pit["to"]
+    span = int((b - a) % tr.n)
+    sign = 1 if pit.get("side", "right") == "left" else -1
+    taper = pit.get("taper", 60)
+    pw = pit["width"] / 2
+    osm = osm_offsets(tr, pit)
+    blend = (pit.get("osm") or {}).get("blend", 25)
+    G = Raster.load(f, "ground")
+    base, offs = [], []
+    for u in range(span + 1):
+        s = (a + u) % tr.n
+        l, r = tr.widths(s)
+        half = l if sign > 0 else r
+        ramp = min(1.0, u / taper, (span - u) / taper)
+        ramp = ramp * ramp * (3 - 2 * ramp)
+        base.append(half)
+        offs.append(half + ramp * pit["offset"])
+    # follow the map: its offset where known, blended in from the parallel lane at each end
+    have = [u for u in range(span + 1) if (a + u) % tr.n in osm]
+    if have:
+        target = list(offs)
+        for u in range(span + 1):
+            near = min(have, key=lambda h: abs(h - u))
+            gap = abs(near - u)
+            if gap < blend:
+                w = 1 - gap / blend
+                w = w * w * (3 - 2 * w)
+                target[u] = offs[u] * (1 - w) + max(osm[(a + near) % tr.n], base[u] + pw) * w
+        offs = smooth(target, 6, closed=False)
+    # the lane's own centre line and heights
+    C = [tr.P[(a + u) % tr.n] + tr.N[(a + u) % tr.n] * f.blocks(sign * offs[u]) for u in range(span + 1)]
+    ys = []
+    for u in range(span + 1):
+        s = (a + u) % tr.n
+        clear = offs[u] - pw - base[u]
+        w = max(0.0, min(1.0, (clear - 1.0) / 6.0))
+        g = G.at(math.floor(C[u].real), math.floor(C[u].imag))
+        ys.append(Y[s] if (w == 0 or math.isnan(g)) else (1 - w) * Y[s] + w * g)
+    ys = smooth(ys, 8, closed=False)
+    (out_dir(tr.slug) / "pit.json").write_text(json.dumps({
+        "from": a, "to": b, "s": [(a + u) % tr.n for u in range(span + 1)], "offset_m": [round(v, 2) for v in offs],
+        "centre": [[round(c.real, 2), round(c.imag, 2)] for c in C], "y_m": [round(v, 2) for v in ys],
+        "half_width_m": pw, "side": pit.get("side", "right")}))
+    lanes = pit.get("lanes") or {}
+    fast = lanes.get("fast_m")
+    open_out = pit.get("outer_wall_off", [])
+    across = [ln["s"] if isinstance(ln, dict) else ln for ln in pit.get("lines", [])]
+    bx = pit.get("boxes")   # a painted box in the inner lane in front of each garage
+
+    def in_box(s, d):
+        if not bx or not fast or not in_range(s, bx["from"], bx["to"], tr.n):
+            return False
+        bay = ((s - bx["from"]) % tr.n) / ((bx["to"] - bx["from"]) % tr.n / bx["count"])
+        along = (bay - math.floor(bay) - 0.5) * ((bx["to"] - bx["from"]) % tr.n / bx["count"])
+        across_c = (-pw + fast + pw) / 2
+        hw, hl = bx.get("w", 3.0) / 2, bx.get("l", 7.0) / 2
+        dd = abs(d - across_c)
+        if dd > hw or abs(along) > hl:
+            return False
+        return dd > hw - f.scale or abs(along) > hl - f.scale
+    out: dict = {}
+    step = 0.25 if f.scale <= 0.5 else 0.5
+    u = 0.0
+    while u <= span:
+        i = min(span - 1, int(u))
+        t = u - i
+        c = C[i] * (1 - t) + C[i + 1] * t
+        dirn = C[min(span, i + 2)] - C[max(0, i - 1)]
+        dirn = dirn / abs(dirn) if abs(dirn) else 1
+        nl = dirn * -1j if sign > 0 else dirn * 1j     # the lane's own normal, away from the track
+        s = (a + u) % tr.n
+        y = f.y(ys[i] * (1 - t) + ys[i + 1] * t)
+        clear = offs[i] - pw - base[i]
+        on_line = any(abs((s - L + tr.n / 2) % tr.n - tr.n / 2) <= f.scale / 2 for L in across)
+        dashed = fast and (int(u) % 2 == 0)
+        d = -pw - 1.0
+        while d <= pw + 1.0:
+            q = c + nl * f.blocks(d)
+            key = (math.floor(q.real), math.floor(q.imag))
+            if -pw <= d <= pw:
+                zone = "pit"
+                if on_line or (dashed and clear > 1.0 and abs(d - (-pw + fast)) < f.scale / 2) or in_box(s, d):
+                    zone = "pitpaint"
+                cand = (s, zone, abs(d) > pw - f.scale, y)
+                if key not in out or out[key][1] in ("pitwall", "pitwall_out"):
+                    out[key] = cand
+            elif d < -pw and clear > 1.0 and d >= -pw - f.scale:
+                out.setdefault(key, (s, "pitwall", False, y))
+            elif d > pw and d <= pw + f.scale and clear > 1.0 and not any(in_range(s, r["from"], r["to"], tr.n) for r in open_out):
+                out.setdefault(key, (s, "pitwall_out", False, y))
+            d += step
+        u += step
+    return out
 
 
 def save_mask(tr: Track, cells: dict) -> dict:

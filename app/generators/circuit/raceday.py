@@ -1,0 +1,524 @@
+"""Stage 11: the race-day kit, from a config, at any scale.
+
+    PYTHONPATH=app python3 app/generators/circuit/raceday.py <slug> plan --osm <map>
+    PYTHONPATH=app python3 app/generators/circuit/raceday.py <slug> write --osm <map> --server-stopped
+
+Reads `circuits/<slug>/raceday.json` (the reviewers' designs: grandstands, garages, pit boxes' booms,
+pit wall stands, the start gantry, pit exit lights, marshal posts, footbridges) and places them by
+station along the lap (`track.json`) and along the pit lane (`out/circuit/<slug>/pit.json`, written by
+`strip.py plan`). A grandstand marked `convert` replaces the scanned structures it stands on (the scan
+was flown with the race-time stands up, and the buildings pass raised them as houses); garages
+replace the scanned race tents along the lane. Nothing goes into the strip's columns below the top
+of its planned air, into another building, the sea, or a `keep` box. Every size is in metres.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+APP = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(APP), str(APP / "generators")]
+from generators.circuit.common import GEO, Raster, circuit_dir, out_dir, say, write_pass  # noqa: E402
+from generators.circuit.rasterize import features, fill, ring_xz, rings_of  # noqa: E402
+from generators.circuit.strip import Track, at, in_range, interp, interp_c, load_mask  # noqa: E402
+
+SEATS = ["red_concrete", "smooth_quartz"]   # Monaco's red and white, a colour a section
+STEEL = "light_gray_concrete"
+CONVERT_SHARE = 0.3   # a scanned structure this much inside a stand's or garages' footprint is replaced
+
+
+class Kit:
+    def __init__(self, slug: str, osm: str):
+        self.tr = tr = Track(slug)
+        self.f = f = tr.f
+        self.cfg = json.loads((circuit_dir(slug) / "raceday.json").read_text())
+        self.pit = json.loads((out_dir(slug) / "pit.json").read_text())
+        self.mask = load_mask(slug)
+        self.G = Raster.load(f, "ground")
+        self.Y = tr.t["y_m"]
+        self.keep = [tuple(k) for k in self.cfg.get("keep", [])]
+        from generators.circuit.buildings import Buildings
+        self.town = Buildings(slug, osm)
+        self.items = self.town.items
+        self.cell_item = {}
+        for n, (_, _, cells, _) in enumerate(self.items):
+            for c in cells:
+                self.cell_item[c] = n
+        self.shells = set()
+        for ft in features(GEO / osm):
+            t = ft.get("tags", {})
+            if rings_of(ft) and ("building" in t or "building:part" in t):
+                self.shells |= fill([ring_xz(f, r) for r in rings_of(ft)], clip=f.box)
+        self.out: dict = {}
+        self.cleared: set = set()
+        self.log: dict = {}
+
+    # ---- where things are -------------------------------------------------------------------
+    def kept(self, x, z) -> bool:
+        return any(x1 <= x <= x2 and z1 <= z <= z2 for x1, z1, x2, z2 in self.keep)
+
+    def road_y(self, s: float) -> int:
+        return self.f.y(interp(self.Y, s % self.tr.n))
+
+    def ground_y(self, x, z) -> int:
+        g = self.G.at(x, z)
+        return self.f.y(g) if g == g else self.f.sea_y
+
+    def at_lat(self, s: float, d: float) -> tuple[int, int]:
+        """The block at station s, d metres left (+) or right (-) of the centre line."""
+        p = interp_c(self.tr.P, s % self.tr.n)
+        n = interp_c(self.tr.N, s % self.tr.n)
+        q = p + n / abs(n) * self.f.blocks(d)
+        return math.floor(q.real), math.floor(q.imag)
+
+    def barrier_d(self, s: float, side: str) -> float:
+        """Metres from the centre line to the barrier on a side."""
+        tr = self.tr
+        l, r = tr.widths(s)
+        half = l if side == "left" else r
+        kerb = at(tr.cfg.get("kerbs"), s, tr.n, side)
+        ro = at(tr.cfg.get("runoff"), s, tr.n, side)
+        bar = at(tr.cfg.get("barriers"), s, tr.n, side) or tr.cfg.get("default_barrier", {"gap": 0.5})
+        return half + (kerb["width"] if kerb else 0) + (ro["width"] if ro else 0) + bar.get("gap", 0.5)
+
+    def clear_of_strip(self, s: float, side: str, d: float, limit: float = 8.0) -> float:
+        """The first distance from d outward (metres from the centre line) whose column the strip
+        does not own: where a post or a tower can stand on the ground."""
+        sign = 1 if side == "left" else -1
+        k = 0.0
+        while k <= limit and self.at_lat(s, sign * (d + k)) in self.mask:
+            k += self.f.scale / 2
+        return d + k + self.f.scale
+
+    def free(self, x, z, *, buildings=True) -> bool:
+        if (x, z) in self.mask or self.kept(x, z):
+            return False
+        g = self.G.at(x, z)
+        if g != g or g <= 0.3:
+            return False
+        if buildings and ((x, z) in self.shells or (x, z) in self.cell_item) and (x, z) not in self.cleared:
+            return False
+        return True
+
+    def put(self, x, y, z, block, span: bool = False) -> None:
+        """Place a cell. Over the strip only what is made to span the road (a deck, a beam, a boom,
+        a stand on the pit wall) goes in, and only above the strip's air; anything else is refused
+        whole rather than cut off at the bottom and left floating."""
+        m = self.mask.get((x, z))
+        if m and (y <= m[1] or not span):
+            return
+        if self.kept(x, z):
+            return
+        self.out[(x, y, z)] = block
+
+    # ---- clearing scanned structures ----------------------------------------------------------
+    def clear_items(self, footprint: set, why: str) -> int:
+        """Replace the scanned structures (buildings found in the scan alone) that stand mostly in a
+        footprint: the race-time stands and tents."""
+        hits: dict[int, int] = {}
+        for c in footprint:
+            n = self.cell_item.get(c)
+            if n is not None:
+                hits[n] = hits.get(n, 0) + 1
+        done = 0
+        for n, k in hits.items():
+            bid, district, cells, tags = self.items[n]
+            if not str(bid).startswith("scan-") or k < CONVERT_SHARE * len(cells):
+                continue
+            for (x, y, z) in self.town.building(bid, district, cells, tags):
+                if self.kept(x, z):
+                    continue
+                gy = self.ground_y(x, z)
+                self.out[(x, y, z)] = "air" if y > gy else ("polished_andesite" if y == gy else "stone")
+            self.cleared |= cells
+            done += 1
+        self.log.setdefault("cleared", {})[why] = done
+        return done
+
+    # ---- grandstands --------------------------------------------------------------------------
+    def grandstand(self, g: dict) -> None:
+        f, tr = self.f, self.tr
+        sign = 1 if g["side"] == "left" else -1
+        cells: dict = {}   # (x, z) -> (s, t): t metres back from the front row
+        span = (g["to"] - g["from"]) % tr.n
+        u = 0.0
+        while u <= span:
+            s = (g["from"] + u) % tr.n
+            l, r = tr.widths(s)
+            edge = (l if sign > 0 else r) + g["setback_m"]
+            t = 0.0
+            while t <= g["depth_m"]:
+                key = self.at_lat(s, sign * (edge + t))
+                if key not in cells:
+                    cells[key] = (u, t, s)
+                t += f.scale / 2
+            u += f.scale / 2
+        if g.get("convert"):
+            self.clear_items(set(cells), g["name"])
+        placed = 0
+        depth, rows = g["depth_m"], g["rows"]
+        row_d = depth / rows
+        aisle = max(8.0, span / 6)
+        for (x, z), (u, t, s) in cells.items():
+            if not self.free(x, z):
+                continue
+            base = self.road_y(s)
+            gy = self.ground_y(x, z)
+            row = min(rows - 1, int(t / row_d))
+            h = g["front_h_m"] + (g["back_h_m"] - g["front_h_m"]) * row / max(1, rows - 1)
+            tread = base + round(h / f.vscale)
+            in_row = (t - row * row_d) / row_d
+            end = u < 1.0 or u > span - 1.0
+            back = t > depth - 1.0
+            front = t < f.scale
+            post = (int(u / 3.0) != int((u - f.scale) / 3.0)) or (int(t / 3.0) != int((t - f.scale) / 3.0))
+            # what stands under the seating: the frame, open, with posts every 3 m; ends and back closed
+            for y in range(gy + 1, tread):
+                self.put(x, y, z, "white_terracotta" if (end or back) else (STEEL if post else "air"))
+            self.put(x, gy, z, "polished_andesite")
+            if front:
+                for k in range(1, 3):
+                    self.put(x, tread + k, z, "white_terracotta" if k == 1 else "iron_bars")
+                self.put(x, tread, z, STEEL)
+                continue
+            if back:
+                for k in range(0, round(1.2 / f.vscale) + 1):
+                    self.put(x, tread + k, z, "white_terracotta")
+                continue
+            if end:
+                self.put(x, tread, z, STEEL)
+                self.put(x, tread + 1, z, "iron_bars")
+                continue
+            self.put(x, tread, z, STEEL)
+            on_aisle = (u % aisle) < 1.2
+            if not on_aisle and in_row < 0.55:
+                section = int(u / 10.0) % len(SEATS)
+                self.put(x, tread + 1, z, SEATS[section])
+            placed += 1
+            if g.get("roof") and t > depth * 2 / 3:
+                top = base + round((g["back_h_m"] + 3.5) / f.vscale)
+                self.put(x, top, z, "smooth_quartz" if int(u) % 6 else "red_concrete")
+                if t > depth - 1.5 and int(u) % 6 == 0:
+                    for y in range(tread + 1, top):
+                        self.put(x, y, z, STEEL)
+        self.log.setdefault("grandstands", {})[g["name"]] = placed
+
+    # ---- the pit lane: garages, booms, pit wall stands, exit lights ----------------------------
+    def lane(self):
+        P = self.pit
+        sign = 1 if P["side"] == "left" else -1
+        C = [complex(*c) for c in P["centre"]]
+        return P, sign, C
+
+    def lane_at(self, s: float):
+        """(centre, normal away from the track, y) on the pit lane at station s, or None."""
+        P, sign, C = self.lane()
+        n = self.tr.n
+        u = (s - P["from"]) % n
+        if u > len(C) - 2:
+            return None
+        i = int(u)
+        t = u - i
+        c = C[i] * (1 - t) + C[i + 1] * t
+        dirn = C[min(len(C) - 1, i + 2)] - C[max(0, i - 1)]
+        dirn = dirn / abs(dirn)
+        nl = dirn * -1j if sign > 0 else dirn * 1j
+        y = self.f.y(P["y_m"][i] * (1 - t) + P["y_m"][i + 1] * t)
+        return c, nl, y
+
+    def garages(self) -> None:
+        g, f = self.cfg["garages"], self.f
+        pw = self.pit["half_width_m"]
+        L = (g["to"] - g["from"]) / g["count"]
+        cols = self.cfg["team_colours"]
+        foot: dict = {}
+        s = g["from"]
+        while s <= g["to"]:
+            got = self.lane_at(s)
+            if got:
+                c, nl, y = got
+                # as deep as the room behind the lane allows: up to 1 m short of the track's own strip
+                room, t = g["depth_m"], 0.0
+                while t <= g["depth_m"] + 1.0:
+                    q = c + nl * f.blocks(pw + 0.5 + t)
+                    if (math.floor(q.real), math.floor(q.imag)) in self.mask and t > 1.0:
+                        room = max(0.0, t - 1.0)
+                        break
+                    t += f.scale / 2
+                t = 0.0
+                while t <= room:
+                    q = c + nl * f.blocks(pw + 0.5 + t)
+                    key = (math.floor(q.real), math.floor(q.imag))
+                    foot.setdefault(key, (s, t, y, room))
+                    t += f.scale / 2
+            s += f.scale / 2
+        self.clear_items(set(foot), "garages")
+        H = round(g["height_m"] / f.vscale)
+        door = round(g["door_h_m"] / f.vscale)
+        built = 0
+        for (x, z), (s, t, y, room) in foot.items():
+            if not self.free(x, z) or room < 4.0:
+                continue
+            i = min(g["count"] - 1, int((s - g["from"]) / L))
+            a = (s - g["from"]) - i * L
+            team = g["teams"][i]
+            main, second = cols.get(team, [STEEL, "smooth_quartz"])
+            front, back = t < f.scale, t > room - f.scale
+            side = a < f.scale or a > L - f.scale
+            pier = a < 1.0 or a > L - 1.0 or abs(a - L / 2) < 0.5
+            gy = self.ground_y(x, z)
+            for yy in range(min(gy, y) - 1, y):
+                self.put(x, yy, z, "stone")
+            self.put(x, y, z, "smooth_stone")   # the pale floor
+            for k in range(1, H):
+                yy = y + k
+                if side or back:
+                    b = main if (back and k <= door and not side) else "smooth_quartz"
+                elif front:
+                    if k <= door and not pier:
+                        b = "air"           # the doors, open onto the inner lane
+                    elif k <= door + 2:
+                        b = main            # the team's fascia
+                    elif k == door + 3:
+                        b = second
+                    elif k < H - 1:
+                        b = "black_stained_glass"   # hospitality windows over the garage
+                    else:
+                        b = "smooth_quartz"
+                elif t < 1.0 and k > door + 2:
+                    b = "air"
+                else:
+                    b = "air"
+                self.put(x, yy, z, b)
+            self.put(x, y + H, z, STEEL if not front else second)
+            built += 1
+        # a boom over each box, from the garage front out over the inner lane, above the lane's air
+        bx = self.cfg["pit_boxes"]
+        for i in range(g["count"]):
+            s = g["from"] + (i + 0.5) * L
+            got = self.lane_at(s)
+            if not got:
+                continue
+            c, nl, y = got
+            team = g["teams"][i]
+            main = cols.get(team, [STEEL])[0]
+            t = pw + 0.5
+            while t > -0.5:
+                q = c + nl * f.blocks(t)
+                self.put(math.floor(q.real), y + 12, math.floor(q.imag), main if t > 0.5 else "redstone_lamp", span=True)
+                t -= f.scale / 2
+        self.log["garages"] = built
+
+    def pit_wall_stands(self) -> None:
+        g, f, st = self.cfg["garages"], self.f, self.cfg["pit_wall_stands"]
+        pw = self.pit["half_width_m"]
+        L = (g["to"] - g["from"]) / g["count"]
+        made = 0
+        for i in range(g["count"]):
+            mid = g["from"] + (i + 0.5) * L
+            main, second = self.cfg["team_colours"].get(g["teams"][i], [STEEL, "smooth_quartz"])
+            s = mid - st["len_m"] / 2
+            while s <= mid + st["len_m"] / 2:
+                got = self.lane_at(s)
+                if got:
+                    c, nl, y = got
+                    wall_top = y + 7
+                    end = abs(s - mid) > st["len_m"] / 2 - f.scale
+                    for t in (pw + 0.25, pw + 0.75, pw + 1.25):     # on the wall and toward the track
+                        q = c - nl * f.blocks(t)
+                        x, z = math.floor(q.real), math.floor(q.imag)
+                        if (x, z) in self.mask and t > pw + 0.5:
+                            continue
+                        floor = wall_top + 1
+                        top = floor + round(st["h_m"] / f.vscale)
+                        if not (x, z) in self.mask:
+                            for yy in range(self.ground_y(x, z) + 1, floor):
+                                if end:
+                                    self.put(x, yy, z, STEEL)
+                        m = self.mask.get((x, z))
+                        lift = max(0, m[1] + 1 - floor) if m else 0   # stand on the strip's top, never in it
+                        self.put(x, floor + lift, z, STEEL, span=True)
+                        for yy in range(floor + 1, top):
+                            self.put(x, yy + lift, z, STEEL if end else ("black_stained_glass" if t > pw + 1.0 and yy < floor + 4 else "air"), span=True)
+                        self.put(x, top + lift, z, main, span=True)
+                    made += 1
+                s += f.scale / 2
+        self.log["pit_wall_stands"] = g["count"]
+
+    def exit_lights(self) -> None:
+        e, f = self.cfg["pit_exit_lights"], self.f
+        pw = self.pit["half_width_m"]
+        got = self.lane_at(e["s"])
+        if not got:
+            return
+        c, nl, y = got
+        q = c + nl * f.blocks(pw + 1.25)
+        x, z = math.floor(q.real), math.floor(q.imag)
+        pole = round(e["pole_m"] / f.vscale)
+        for k in range(1, pole + 1):
+            self.put(x, y + k, z, "polished_andesite")
+        self.put(x, y + pole + 1, z, "green_terracotta")   # green, off
+        self.put(x, y + pole + 2, z, "redstone_lamp[lit=true]")   # red, lit: the lane is closed
+        self.put(x, y + pole + 3, z, "black_concrete")
+        self.log["exit_lights"] = [x, y, z]
+
+    # ---- the start gantry ----------------------------------------------------------------------
+    def gantry(self) -> None:
+        gc, f = self.cfg["gantry"], self.f
+        s = gc["s"]
+        y = self.road_y(s)
+        under = y + round(gc["underside_m"] / f.vscale)
+        dl = self.clear_of_strip(s, "left", self.barrier_d(s, "left"))
+        dr = self.clear_of_strip(s, "right", self.barrier_d(s, "right"))
+        l, r = self.tr.widths(s)
+        mid = (l - r) / 2
+        d = -dr
+        while d <= dl:
+            x, z = self.at_lat(s, d)
+            post = d < -dr + 1.0 or d > dl - 1.0
+            if post:
+                for yy in range(self.ground_y(x, z) + 1, under + 7):
+                    self.put(x, yy, z, "black_concrete")
+            self.put(x, under + 5, z, "black_concrete", span=True)
+            self.put(x, under + 6, z, "black_concrete", span=True)
+            # the lights: five columns of three, a black panel round them, lit for nothing yet
+            k = (d - mid) / f.scale
+            if abs(k) <= 5.5:
+                for j in range(0, 5):
+                    lamp = abs(k) <= 4.5 and round(k) % 2 == 0
+                    if j in (0, 4) or not lamp:
+                        b = "black_concrete"
+                    else:
+                        b = "redstone_lamp" if j >= 2 else "green_stained_glass"
+                    self.put(x, under + j, z, b, span=True)
+            d += f.scale / 2
+        self.log["gantry"] = {"s": s, "underside_blocks": under - y}
+
+    # ---- marshal posts -------------------------------------------------------------------------
+    def marshal_posts(self) -> None:
+        f = self.f
+        made = []
+        for p in self.cfg["marshal_posts"]:
+            if p.get("tunnel"):
+                continue
+            side, s = p["side"], p["s"]
+            sign = 1 if side == "left" else -1
+            base_d = self.barrier_d(s, side) + 1.0
+            spot = None
+            for extra in [0.5 * k for k in range(0, 9)]:
+                cells = {self.at_lat(s + a, sign * (base_d + extra + b)) for a in (0, 0.5, 1.0, 1.5) for b in (0, 0.5, 1.0)}
+                if all(self.free(x, z) for x, z in cells):
+                    spot = (cells, extra)
+                    break
+            if not spot:
+                continue
+            cells, extra = spot
+            gy = max(self.ground_y(x, z) for x, z in cells)
+            front = {self.at_lat(s + a, sign * (base_d + extra)) for a in (0, 0.5, 1.0, 1.5)}
+            for (x, z) in cells:
+                for k in range(1, 5):
+                    b = "orange_terracotta"
+                    if (x, z) in front and k in (2, 3):
+                        b = "black_stained_glass"
+                    self.put(x, gy + k, z, b)
+                self.put(x, gy + 5, z, "smooth_quartz")
+                for yy in range(self.ground_y(x, z), gy + 1):
+                    self.put(x, yy, z, "stone")
+            # the light panel on a pole at the upstream front corner, facing oncoming cars, dark
+            x, z = self.at_lat(s - 0.5, sign * (base_d + extra))
+            if self.free(x, z):
+                for k in range(1, 5):
+                    self.put(x, gy + k, z, "polished_andesite")
+                self.put(x, gy + 5, z, "black_concrete")
+                self.put(x, gy + 6, z, "black_concrete")
+            made.append(p["post"])
+        self.log["marshal_posts"] = made
+
+    # ---- footbridges ---------------------------------------------------------------------------
+    def footbridges(self) -> None:
+        fb, f = self.cfg["footbridge"], self.f
+        made = []
+        for b in self.cfg["footbridges"]:
+            s0 = b["s"]
+            y = self.road_y(s0)
+            deck = y + round(fb["clear_m"] / f.vscale)
+            dl = self.clear_of_strip(s0, "left", self.barrier_d(s0, "left")) + 1.5
+            dr = self.clear_of_strip(s0, "right", self.barrier_d(s0, "right")) + 1.5
+            w = fb["width_m"] / 2
+            a = -w
+            while a <= w:
+                s = s0 + a
+                edge = abs(a) > w - f.scale
+                d = -dr
+                while d <= dl:
+                    x, z = self.at_lat(s, d)
+                    tower = d < -dr + 2.0 or d > dl - 2.0
+                    if tower:
+                        for yy in range(self.ground_y(x, z) + 1, deck):
+                            self.put(x, yy, z, STEEL)
+                    self.put(x, deck, z, "red_concrete" if edge else "smooth_stone", span=True)
+                    if edge:
+                        self.put(x, deck + 1, z, "smooth_quartz", span=True)
+                        self.put(x, deck + 2, z, "iron_bars", span=True)
+                    self.put(x, deck - 1, z, "red_concrete" if edge else STEEL, span=True)
+                    d += f.scale / 2
+                a += f.scale / 2
+            made.append(s0)
+        self.log["footbridges"] = made
+
+    def build(self) -> dict:
+        for g in self.cfg.get("grandstands", []):
+            self.grandstand(g)
+        self.garages()
+        self.pit_wall_stands()
+        self.exit_lights()
+        self.gantry()
+        self.marshal_posts()
+        self.footbridges()
+        return self.out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("slug")
+    ap.add_argument("what", choices=["plan", "write"])
+    ap.add_argument("--osm", required=True)
+    ap.add_argument("--server-stopped", action="store_true")
+    ap.add_argument("--say")
+    ap.add_argument("--clear-over-strip", type=float, default=0.0, metavar="M",
+                    help="also clear this many metres over the strip's open columns of anything but the kit")
+    a = ap.parse_args()
+    k = Kit(a.slug, a.osm)
+    cells = k.build()
+    if a.what == "plan":
+        say(f"race-day kit: {len(cells):,} cells; {json.dumps(k.log)[:400]}", a.slug, k.log, "raceday_plan")
+        return
+
+    over = {}
+    if a.clear_over_strip:
+        h = round(a.clear_over_strip / k.f.vscale)
+        for (x, z), (lo, hi, tun) in k.mask.items():
+            if tun or k.kept(x, z):
+                continue
+            for y in range(hi + 1, hi + 1 + h):
+                over[(x, y, z)] = "air"
+
+    def cells_for(box):
+        x1, z1, x2, z2 = box
+        out = {c: b for c, b in over.items() if x1 <= c[0] <= x2 and z1 <= c[2] <= z2}
+        out.update({c: b for c, b in cells.items() if x1 <= c[0] <= x2 and z1 <= c[2] <= z2})
+        return out
+
+    fig = write_pass(a.slug, f"{a.slug}-raceday", a.say or f"{a.slug}: the race-day kit", "claude", cells_for, k.f.box,
+                     skills=["f1-review", "f1-rules", "alpine1-critique", "adamsapple-review"],
+                     sources=["the f1, alpine1 and adamsapple reviews (2026-12-17)", "FIA 2026 regulations as read by f1",
+                              "IGN LiDAR HD (Etalab Open Licence 2.0)", "OpenStreetMap (ODbL)"],
+                     server_stopped=a.server_stopped)
+    say(f"race-day kit written: {fig['cells']:,} cells", a.slug, {**k.log, **fig}, "raceday_write")
+
+
+if __name__ == "__main__":
+    main()

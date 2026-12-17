@@ -1,0 +1,314 @@
+{
+ "about": "Race-day kit for Monaco at 0.5 m, built by circuit/raceday.py. Moment (f1): Sunday race morning, the grid laid out and empty, gantry dark, pit exit red, panels dark, no people or cars. Designs from the 2026-12-17 reviews in app/out/circuit/monaco05/reviews/: f1 (rules: gantry, garages, posts, exit lights), alpine1 (grandstands, footbridges, crowd access), adamsapple (garages along OSM's pit lane, from the IGN photo's race tents). 'from knowledge' marks what no data confirms.",
+ "keep": [
+  [
+   3322,
+   -739,
+   3570,
+   -430
+  ]
+ ],
+ "grandstands": [
+  {
+   "name": "Harbour stand, Tabac to Piscine (K, from knowledge)",
+   "from": 2400,
+   "to": 2510,
+   "side": "right",
+   "setback_m": 6.0,
+   "depth_m": 30.0,
+   "front_h_m": 2.0,
+   "back_h_m": 15.0,
+   "rows": 37,
+   "roof": "back third",
+   "convert": true,
+   "source": "IGN LiDAR surface (alpine1 profiles)"
+  },
+  {
+   "name": "Piscine stand, T15-T16 inside",
+   "from": 2685,
+   "to": 2715,
+   "side": "right",
+   "setback_m": 8.0,
+   "depth_m": 24.0,
+   "front_h_m": 3.0,
+   "back_h_m": 10.0,
+   "rows": 30,
+   "roof": null,
+   "convert": true,
+   "source": "IGN LiDAR surface (alpine1)"
+  },
+  {
+   "name": "Harbour stand, Piscine to Rascasse",
+   "from": 2735,
+   "to": 2850,
+   "side": "left",
+   "setback_m": 3.0,
+   "depth_m": 11.0,
+   "front_h_m": 2.0,
+   "back_h_m": 6.0,
+   "rows": 14,
+   "roof": null,
+   "convert": true,
+   "source": "IGN LiDAR surface (alpine1); front pulled back to 3 m"
+  },
+  {
+   "name": "Sainte-Devote (A, from knowledge)",
+   "from": 165,
+   "to": 215,
+   "side": "left",
+   "setback_m": 9.0,
+   "depth_m": 12.0,
+   "front_h_m": 1.0,
+   "back_h_m": 6.0,
+   "rows": 15,
+   "roof": null,
+   "convert": false,
+   "source": "from knowledge, position unverified (alpine1)"
+  },
+  {
+   "name": "Casino Square (B, from knowledge)",
+   "from": 865,
+   "to": 905,
+   "side": "left",
+   "setback_m": 4.0,
+   "depth_m": 12.0,
+   "front_h_m": 1.0,
+   "back_h_m": 6.0,
+   "rows": 15,
+   "roof": null,
+   "convert": false,
+   "source": "from knowledge, position unverified (alpine1)"
+  }
+ ],
+ "garages": {
+  "from": 3050,
+  "to": 3250,
+  "count": 11,
+  "depth_m": 12.0,
+  "height_m": 8.0,
+  "door_h_m": 4.5,
+  "teams": [
+   "McLaren",
+   "Mercedes",
+   "Red Bull",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Aston Martin",
+   "Haas",
+   "Audi",
+   "Alpine",
+   "Cadillac"
+  ],
+  "source": "f1 (eleven, 2025 order from the pit entry, working) and adamsapple (one row on the harbour side of OSM's lane, where the IGN photo shows the race tents)"
+ },
+ "team_colours": {
+  "McLaren": [
+   "orange_concrete",
+   "black_concrete"
+  ],
+  "Mercedes": [
+   "black_concrete",
+   "light_gray_concrete"
+  ],
+  "Red Bull": [
+   "blue_concrete",
+   "red_concrete"
+  ],
+  "Ferrari": [
+   "red_concrete",
+   "smooth_quartz"
+  ],
+  "Williams": [
+   "blue_concrete",
+   "smooth_quartz"
+  ],
+  "Racing Bulls": [
+   "smooth_quartz",
+   "blue_concrete"
+  ],
+  "Aston Martin": [
+   "green_concrete",
+   "lime_concrete"
+  ],
+  "Haas": [
+   "smooth_quartz",
+   "red_concrete"
+  ],
+  "Audi": [
+   "light_gray_concrete",
+   "red_concrete"
+  ],
+  "Alpine": [
+   "light_blue_concrete",
+   "pink_concrete"
+  ],
+  "Cadillac": [
+   "smooth_quartz",
+   "black_concrete"
+  ]
+ },
+ "pit_boxes": {
+  "w_m": 3.0,
+  "l_m": 7.0,
+  "boom_h_m": 4.5,
+  "source": "f1 [B1.6.1]"
+ },
+ "pit_wall_stands": {
+  "len_m": 6.0,
+  "h_m": 3.0,
+  "depth_m": 1.5,
+  "source": "f1"
+ },
+ "gantry": {
+  "s": 15,
+  "underside_m": 6.0,
+  "lights": 5,
+  "source": "f1 [B5.7.2], lamps >= 4 m [H 2.5.6]; adamsapple asked >= 6 m clear"
+ },
+ "pit_exit_lights": {
+  "s": 150,
+  "pole_m": 2.0,
+  "source": "f1 [B1.6.3]"
+ },
+ "marshal_posts": [
+  {
+   "post": "MP1",
+   "s": 165,
+   "side": "left",
+   "tunnel": false
+  },
+  {
+   "post": "MP2",
+   "s": 558,
+   "side": "right",
+   "tunnel": false
+  },
+  {
+   "post": "MP3",
+   "s": 723,
+   "side": "right",
+   "tunnel": false
+  },
+  {
+   "post": "MP4",
+   "s": 853,
+   "side": "left",
+   "tunnel": false
+  },
+  {
+   "post": "MP5",
+   "s": 1084,
+   "side": "left",
+   "tunnel": false
+  },
+  {
+   "post": "MP6",
+   "s": 1213,
+   "side": "right",
+   "tunnel": false
+  },
+  {
+   "post": "MP7",
+   "s": 1296,
+   "side": "left",
+   "tunnel": false
+  },
+  {
+   "post": "MP8",
+   "s": 1382,
+   "side": "left",
+   "tunnel": false
+  },
+  {
+   "post": "MP9",
+   "s": 1715,
+   "side": "left",
+   "tunnel": true
+  },
+  {
+   "post": "MP10",
+   "s": 2042,
+   "side": "right",
+   "tunnel": false
+  },
+  {
+   "post": "MP11",
+   "s": 2102,
+   "side": "right",
+   "tunnel": false
+  },
+  {
+   "post": "MP12",
+   "s": 2331,
+   "side": "right",
+   "tunnel": false
+  },
+  {
+   "post": "MP13",
+   "s": 2487,
+   "side": "right",
+   "tunnel": false
+  },
+  {
+   "post": "MP14",
+   "s": 2517,
+   "side": "left",
+   "tunnel": false
+  },
+  {
+   "post": "MP15",
+   "s": 2656,
+   "side": "left",
+   "tunnel": false
+  },
+  {
+   "post": "MP16",
+   "s": 2679,
+   "side": "right",
+   "tunnel": false
+  },
+  {
+   "post": "MP17",
+   "s": 2754,
+   "side": "right",
+   "tunnel": false
+  },
+  {
+   "post": "MP18",
+   "s": 2874,
+   "side": "left",
+   "tunnel": false
+  },
+  {
+   "post": "MP19",
+   "s": 2964,
+   "side": "left",
+   "tunnel": false
+  },
+  {
+   "post": "MP-start",
+   "s": 3300,
+   "side": "right",
+   "tunnel": false
+  }
+ ],
+ "footbridges": [
+  {
+   "s": 3040,
+   "source": "OSM footway bridge (alpine1)"
+  },
+  {
+   "s": 3250,
+   "source": "alpine1: crowd access, new"
+  },
+  {
+   "s": 2300,
+   "source": "alpine1: crowd access, new"
+  }
+ ],
+ "footbridge": {
+  "clear_m": 6.5,
+  "width_m": 3.0
+ }
+}

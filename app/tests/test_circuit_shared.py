@@ -68,7 +68,10 @@ def test_ground_shell_holds_the_sea(monkeypatch):
     G.top = array("h", [0]) * n
     G.chunks = {((f.x0 + c) >> 4, (f.z0 + r) >> 4) for c in range(4) for r in range(4)}
     G.G = type("R", (), {"v": array("f", [2.0]) * n})()
+    G.false = bytearray(n)
+    G.area = bytearray([1]) * n
     j = 1 * f.cols + 1
+    G.false[j] = 1  # a moored boat the scan called ground, 2 m over the sea: cleared
     G.kind[j], G.top[j] = g.SEA, -30
     for k in (j - 1, j + 1, j - f.cols, j + f.cols):
         G.top[k] = 4
@@ -76,6 +79,7 @@ def test_ground_shell_holds_the_sea(monkeypatch):
     x, z = f.x0 + 1, f.z0 + 1
     water = [y for (cx, y, cz), b in cells.items() if (cx, cz) == (x, z) and b == "water"]
     assert water and max(water) == f.sea_y
+    assert cells[(x, f.sea_y + 1, z)] == "air" and cells[(x, f.y(2.0) + 1, z)] == "air"
     for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
         col = [y for (cx, y, cz) in cells if (cx, cz) == (x + dx, z + dz)]
         assert min(col) <= -30 and max(col) == 4  # a wall from the floor up to the quay
@@ -122,3 +126,86 @@ def test_racing_line_stays_inside_its_edges():
     a = racing_line(centre, normal, [5.0] * n, [5.0] * n, margin=1.0, iters=50)
     assert all(-4.0 - 1e-9 <= v <= 4.0 + 1e-9 for v in a)
     assert sum(a) / n > 3.0   # a circle's shortest line hugs the inside
+
+
+def test_sea_flood_stops_at_walls_and_outside_the_marina():
+    from generators.circuit.sea import flood
+    # 6 x 3: a marina of the first 5 columns; a wall at column 2 (a quay); ground 0 at the seed, 1 m elsewhere
+    cols = 6
+    G = [1.0] * 18
+    G[0] = 0.0
+    inside = bytearray([1, 1, 1, 1, 1, 0] * 3)
+    wall = bytearray([0, 0, 1, 0, 0, 0] * 3)
+    sea = flood(inside, wall, G, cols)
+    assert [j for j in range(18) if sea[j]] == [0, 1, 6, 7, 12, 13]   # stops at the quay
+    assert not sea[5]                                                 # never outside the marina
+
+
+def test_boats_moored_side_by_side_are_split_at_their_join():
+    from generators.circuit.boats import split
+    cols = 9
+    # two 3 x 3 boats joined by one cell
+    rows = ["111000111",
+            "111111111",
+            "111000111"]
+    tall = bytearray(int(ch) for r in rows for ch in r)
+    lab = split(tall, cols)
+    left, right = {lab[j] for j in (0, 10, 20)}, {lab[j] for j in (6, 16, 26)}
+    assert len(left) == 1 and len(right) == 1 and left != right
+    assert all(lab[j] >= 0 for j in range(27) if tall[j]) and all(lab[j] < 0 for j in range(27) if not tall[j])
+
+
+def test_building_over_a_tunnel_stays_above_its_roof():
+    """Inner faces of a building go down to the lowest neighbouring roof, but never into a tunnel under it,
+    even where the scan sees the road at the tunnel's mouth."""
+    from array import array
+    from generators.circuit import buildings as bmod
+    f = make_frame()
+    b = bmod.Buildings.__new__(bmod.Buildings)
+    b.f, b.cfg = f, {}
+    n = f.cols * f.rows
+    ground = array("f", [0.0]) * n
+    surface = array("f", [20.0]) * n
+    cells = {(f.x0 + 10 + dx, f.z0 + 10 + dz) for dx in range(5) for dz in range(5)}
+    for dx in range(5):   # the scan sees the road at the mouth: two rows low, which the median keeps
+        for dz in (3, 4):
+            surface[(10 + dz) * f.cols + 10 + dx] = 2.0
+    b.G = type("R", (), {"at": lambda self, x, z: ground[(z - f.z0) * f.cols + x - f.x0]})()
+    b.S = type("R", (), {"at": lambda self, x, z: surface[(z - f.z0) * f.cols + x - f.x0]})()
+    roof_y = f.y(5.0)
+    b.mask = {c: (f.y(0.0), roof_y, 1) for c in cells}   # a tunnel under the whole building
+    out = b.building("t", "default", cells, {})
+    assert out and min(y for (_, y, _) in out) > roof_y
+
+
+def test_restrip_frees_only_what_the_new_strip_leaves():
+    from generators.circuit.restrip import columns
+    old = {(0, 0): (0, 5, 0), (1, 0): (0, 5, 0), (2, 0): (0, 5, 0)}
+    new = {(1, 0): (0, 5, 0), (2, 0): (0, 5, 0), (3, 0): (0, 5, 0)}
+    assert columns(old, new) == ({(0, 0)}, {(3, 0)})
+
+
+def test_raceday_never_writes_into_the_strip_or_a_kept_box():
+    from generators.circuit.raceday import Kit
+    k = Kit.__new__(Kit)
+    k.mask = {(0, 0): (-5, 10, 0)}
+    k.keep = [(100, 100, 110, 110)]
+    k.out = {}
+    k.put(0, 10, 0, "stone")      # the strip's air: refused
+    k.put(0, 12, 0, "stone")      # above it, but not made to span the road: refused, never left floating
+    k.put(0, 11, 0, "stone", span=True)   # a gantry beam, a footbridge deck: allowed
+    k.put(105, 5, 105, "stone")   # a landmark built by hand: refused
+    k.put(1, 0, 0, "stone")
+    assert k.out == {(0, 11, 0): "stone", (1, 0, 0): "stone"}
+
+
+def test_photo_vegetation_classes():
+    """IGN's dark blue-grey canopy and bright green lawns are vegetation; asphalt, white tents, red
+    roofs and shadows are not, or not judged."""
+    from generators.circuit.vegetation import classify
+    assert classify(50, 59, 58) == 1      # plane tree canopy, Boulevard Albert 1er
+    assert classify(90, 150, 70) == 1     # a lawn
+    assert classify(90, 88, 89) == 2      # asphalt
+    assert classify(214, 219, 213) == 2   # a white race tent
+    assert classify(160, 90, 70) == 2     # terracotta roof
+    assert classify(20, 25, 30) == 0      # shadow: no judgement

@@ -97,7 +97,57 @@ other, and read no other circuit's files. Agents made the design choices; script
    tokens, 17 tool calls, about 3 minutes): Monte-Carlo 487, La Condamine 364, Monaco-Ville 236,
    Fontvieille 34. Nine landmark footprints are left empty for their own builders.
 
-The world was backed up first (`app/backups/world-v11-20261216-215033.tar.gz`). The passes went in
+11. **The harbours** (`sea.py`, `ground.py --harbour`, 2.0 M cells, 2026-12-17). The scan's bare
+   ground kept tightly moored boats as land, so the ground pass had laid 267,073 columns of paving
+   islands (with air under them) in Port Hercule and Fontvieille. Inside OpenStreetMap's marinas the
+   sea is now flooded out from the water the scan sees, held back by the coastline, piers (widened to
+   2 m), buildings and roads; flooded cells whose ground stands 0.3 to 3 m over the sea are boats, and
+   are sea again.
+12. **Trees** (`trees.py`, 3.1 M cells). Canopy is the scan's surface over its ground (2 to 25 m)
+   away from buildings, the track, the sea and the moored boats; patches thinner than 2 m (eaves,
+   towers and terraces the footprints miss) and smaller than 2 m² are left out, and so is any canopy
+   within 2 m of a building's roof height near it. Every canopy cell is leaves from the crown's
+   underside (0.45 of its height) up to the scan's canopy top, so crowns keep their real outlines;
+   under 3.5 m it is a bush from the ground. Trunks stand at canopy peaks (4,326); a peak 6 to 22 m
+   tall with at most 20 m² of crown near its top, standing apart, is a palm (1,951), built as a
+   leaning trunk with arching fronds instead of the scan's blob. Leaf kinds (oak, dark oak, jungle,
+   azalea, spruce) are spread over the crowns from their trunks: the scan does not tell species.
+13. **Boats** (`boats.py`, 488 k cells). The sea's surface standing 1 m or more over the water is a
+   boat (319, 6 to 2,500 m²), as moored when the scan was flown; boats touching in the scan are cut
+   apart at narrow joins. Each is a hull from 1 m under the water to its low deck (portholes in the
+   top course), a teak deck, and superstructure decks stepped to the scan's heights with window
+   bands every 2.5 m; spikes 3 m over their neighbours are masts.
+14. **Landmarks.** The Casino and the Salle Garnier by agent **grian** (see its own section below).
+   The other eight landmarks are plain shells from the scan in their district's style
+   (`buildings.py --landmarks Casino`, 483 k cells) until their builders make them.
+15. **The real pit lane** (`strip.py`, `restrip.py`, 2026-12-17). Three critics reviewed the circuit
+   from aerial renders (`app/out/circuit/monaco05/reviews/`): **f1** (4/10 for accuracy),
+   **adamsapple** (7/10) and **alpine1** (5.5/10). Two of the three put the pit lane where it really is:
+   on the quay, along OpenStreetMap's *Voie des stands* and *Sortie des stands*. The lane now follows
+   those ways (blended into the track over 25 m), with a fast lane, a dashed divider, an inner lane,
+   11 painted boxes, a pit wall and entry/exit lines. The grid has 22 slots with a yellow front line
+   and white sides. `restrip.py` gave the columns the old parallel lane no longer needs back to the
+   boulevard (ground, buildings, trees: 10,330 columns) and cleared buildings out of the columns the
+   new lane takes (14,048). Kerbs and a TecPro barrier were added at T13–T16, the hairpin and T19.
+16. **Race-day kit** (`raceday.py`, `raceday.json`, 248 k cells). alpine1 saw that the scan was flown
+   with the race-time stands up, so the scan's structures at the five stand sites are taken down and
+   rebuilt as grandstands (seating rows, frames, roofs, red and white sections). Also: 11 team garages
+   on the pit lane (team colours, doors, hospitality glass, lit booms), pit-wall stands, the start
+   gantry with its five light columns, the pit-exit lights, marshal posts behind the barriers (11 of 20
+   fit; the rest have no room) and three footbridges. Nothing goes into the strip or its air. Over the
+   road, only spans go in (gantry beam, footbridge decks, booms, pit-wall stands), and the write first
+   clears 30 m over the open road of anything else (`--clear-over-strip 30`; 11.6 M cells all told).
+17. **Trees, not buildings** (`vegetation.py`, `regreen.py`, 679 k cells). A row of dense plane trees
+   is as smooth in the scan as a roof, so step 10 had raised some as scan-only buildings (Boulevard
+   Albert 1er beside the pit straight was a 300 m terracotta wall). The IGN photos now settle it:
+   a scan-only building leaves out every cell the photo shows as vegetation (green, or IGN's dark,
+   blue-grey canopy). `regreen.py` cleared those columns (46,714) and gave them their ground and trees.
+18. **The outside sea** (`ground.py --outside-sea`, 41.3 M cells). The sea now runs on past the
+   scan's box instead of stopping at a wall, so a view out to sea has a horizon.
+
+The world was backed up first (`app/backups/world-v11-20261216-215033.tar.gz`; before steps 11 to
+14, `app/backups/world-v11-20261217-132608.tar.gz`; before the last race-day write,
+`app/backups/world-v11-20261217-142858.tar.gz`, and one before each pass in between). The passes went in
 with the server stopped. Each pass is one entry in the build list, with its credit, skills and
 sources logged.
 
@@ -107,7 +157,7 @@ sources logged.
 |---|---|
 | Lap length within 0.5% of 3,337 m | 3,322 m, −0.43% |
 | Road within 1 block of the scan (open stations) | 99.8% |
-| Strip in the world as planned (every 3rd cell) | 1,031,008 of 1,031,008 |
+| Strip in the world as planned (sampled) | 451,720 of 451,721 |
 | Reserved track blocks off the track (sampled beside it) | 0 |
 | At least 5 blocks of air over the road (sampled) | 0 short |
 | Corners within 10 m of MultiViewer's | 19 of 19 (worst T4, 5.7 m) |
@@ -186,12 +236,16 @@ Not measured yet:
   - OpenStreetMap's short tunnel at Portier (s 1390–1407) was dropped because the photos show open road;
   - pole-lap positions run up to 11 m outside the tunnel's edges: a suspected positioning error with no
     satellite signal, not established.
-- **The pit lane** is a parallel band with smooth tapers, not OpenStreetMap's own pit road. Its
-  entry and exit are approximate.
+- **The pit lane** follows OpenStreetMap's pit ways between s 2952–3295 and 155–246, and a band
+  parallel to the track elsewhere. Garage depth is cut short where the track runs close behind
+  (Piscine–Rascasse), to at least 4 m.
 - **Braking markers** come from speed integrated over time and scaled to the lap, good to
   about ±15 m.
-- **Not drawn:** sector boards, grandstands, gantries, race-day infrastructure. There is no DRS in
-  2026; the config's `drs` entry is unused.
+- **Not drawn:** sector boards, the timing tower, TV cranes, advertising boards, the Nouvelle
+  chicane's escape road and sausage kerbs. There is no DRS in 2026.
+- **Race-day kit** is from knowledge and the critics' kit list, placed by the track's stations: the
+  stands' seat counts, the garages' team order and the footbridges' exact spots are not measured.
+  9 of 20 marshal posts were left out for want of room behind the barrier.
 - **Steps:** the road climbs in whole 0.5 m blocks, with no slabs.
 - **The racing line** reports a tightest radius of 3.5 m. The designer's own check puts the
   tightest spots at about 6 m (hairpin, chicane).
@@ -211,9 +265,14 @@ Not measured yet:
 - **Where the scan has no data** (4% of the box, mostly open sea) the column is treated as sea.
 - **Road surfaces** off the track are bands of OpenStreetMap lines at a width set by road type,
   not their real outlines.
-- **Trees.** Vegetation is found in the scan but laid only as grass: no trees yet. Some rough
-  roof edges may have been read as vegetation, and some trees over pavements as nothing.
-- **Yachts** in the harbour are left out; boats would need a build of their own.
+- **Trees** are the scan's canopy: species are not known (leaf kinds are spread by trunk), palms are
+  told only by shape, and canopy within 2 m of a building or over the track is left out. Some
+  street-side tree crowns are therefore clipped, and some building parts the map misses may still
+  stand as foliage.
+- **Boats** are those moored on the day of the scan, shaped from its heights; yachts moored side by
+  side may still be one hull where the scan shows no gap. The sea under them is invented, as above.
+- **The harbour fix** relies on OpenStreetMap's marina outlines; a false island outside a marina
+  would remain.
 
 **Buildings**
 - **Interiors:** they are shells with no floors or rooms inside.
@@ -223,9 +282,9 @@ Not measured yet:
 - **Scan-only buildings** (444) may include large walls, sheds or other structures that are not
   buildings. Their outlines are the scan's, so their walls are rougher than mapped buildings'.
 - **The 3 x 3 roof median** removes antennas and masts along with real small features.
-- **The nine landmarks are empty footprints** until their builders make them: Casino and Opéra,
-  Hôtel de Paris, Fairmont, Sainte-Dévote chapel, Prince's Palace, Oceanographic Museum, Yacht
-  Club, Stade Nautique Rainier III (its diving tower).
+- **Eight landmarks are plain shells** until their builders make them: Hôtel de Paris, Fairmont,
+  Sainte-Dévote chapel, Prince's Palace, Oceanographic Museum, Yacht Club, Stade Nautique
+  Rainier III (its diving tower). The Casino is built in detail.
 
 **Process**
 - **No undo.** Each pass is one build-list entry without an undo snapshot (tens of millions of
@@ -234,5 +293,5 @@ Not measured yet:
   rare fault can slip through.
 - **The old F1 line overlay fails.** `app/generators/f1_reference.py monaco` stops with an error:
   it needs lap files from the earlier real-size build that are no longer there.
-- **Plan steps still to do:** landmarks, trees and gardens, cars, the pole-lap playback, the
-  telemetry checks, and the four reviews (adamsapple-review, alpine1, fwhip, world-check).
+- **Plan steps still to do:** seven landmarks in detail, gardens (flower beds), cars, the pole-lap
+  playback, the telemetry checks, and the four reviews (adamsapple-review, alpine1, fwhip, world-check).

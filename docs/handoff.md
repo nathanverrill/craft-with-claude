@@ -30,14 +30,27 @@ every known issue: `app/generators/circuits/monaco05/README.md`; read it before 
   only `bridge` and itself, and never reads or adapts another circuit's files or the older
   generators (`track_model.py`, `openf1_align.py`, older `frame.json`s). There is no cross-circuit
   report through adapters: older circuits get the new method by being rebuilt through these scripts.
-  - **Modules:** `common`, `frame`, `feasibility`, `f1fit`, `matching`, `centre`, `photos`, `strip`, `racing`, `rasterize`, `ground`, `buildings`, `checks`, `validate`.
+  - **Modules:** `common`, `frame`, `feasibility`, `f1fit`, `matching`, `centre`, `photos`, `strip`, `racing`, `rasterize`, `ground`, `buildings`, `sea`, `trees`, `boats`, `vegetation`, `regreen`, `restrip`, `raceday`, `checks`, `validate`. The renderer `app/generators/voxel_render.py` (standard library, reads the region files) makes review shots without Chunky.
   - **The F1 registration** (`f1fit.py`) fits MultiViewer's trace to the roads: a rotation search, iterative closest points, then a pattern search. Plain iterative closest points settled about 3 degrees wrong among parallel streets.
   - **`track.json` is kept as built.** The built line came from the earlier Monaco fit, and a rebuild with the new registration lands within 0.31 m at the 95th percentile (`centre.py --compare`).
+- **Done 17 December** (README steps 11–14): the harbours cleared of false islands (the scan's
+  bare ground kept moored boats as land: `sea.py`, `ground.py --harbour`); 4,326 trees and palms
+  from the scan's canopy (`trees.py`); 319 yachts from the scan (`boats.py`); the Casino and Salle
+  Garnier in detail by grian (generator `circuits/monaco05/landmarks/casino.py`); the other eight
+  landmarks as plain shells (`buildings.py --landmarks Casino`). Fixed: building shells over a
+  tunnel no longer reach into it (the Fairmont's did), palms no longer lean or reach over the track.
+  - Later the same day (README steps 15–18), after reviews by f1, adamsapple and alpine1 (`app/out/circuit/monaco05/reviews/`):
+    - the real pit lane on the quay, a 22-slot grid and new kerbs (`strip.py`, `restrip.py`);
+    - race-day kit: stands converted from the scan's race-time structures, garages, gantry, lights, marshal posts, footbridges (`raceday.py`, `raceday.json`);
+    - plane trees raised as buildings made trees again, using the photos (`vegetation.py`, `regreen.py`);
+    - the sea run on past the scan's box (`ground.py --outside-sea`).
+
+    Renders are in `app/out/render/m05_*.png`. Checks pass 6 of 6.
 - **Not done:**
-  1. The nine landmarks: their footprints are empty. Keralis's picks of builder, with OSM ids, are in `styles.json: landmarks`. alpine1 was named for the swimming pool stadium but is a critic, so choose a builder.
-  2. Trees and gardens (scar); cars (`f1-car`).
+  1. Seven landmarks in detail (now plain shells). Keralis's picks of builder, with OSM ids, are in `styles.json: landmarks`. alpine1 was named for the swimming pool stadium but is a critic, so choose a builder.
+  2. Gardens and flower beds; cars (`f1-car`); the Nouvelle chicane's escape road, sausage kerbs, the timing tower, advertising boards; the Casino's roofline reads crenellated, where the real one has balustrades.
   3. The pole-lap playback (step 11a).
-  4. The four reviews (adamsapple-review, alpine1, fwhip, world-check).
+  4. Reviews still to run: fwhip (the town) and world-check. The f1, adamsapple and alpine1 reviews were run, and their fixes are in.
   5. Keralis's script asks: a tower sub-style for roofs over 30 m, and balconies.
   6. Per-corner widths checked against measurements independent of AdamsApple's.
 - **To rerun any pass:** from the repo root, `PYTHONPATH=app python3 app/generators/circuit/<script>.py monaco05 ...`; each script's `--help` and docstring give its arguments (`--osm app/out/geo/monaco.osm.json`, `--multiviewer app/out/sources/multiviewer/monaco.json`, `--say "<request>"`).
@@ -48,10 +61,11 @@ every known issue: `app/generators/circuits/monaco05/README.md`; read it before 
 
 ## State
 
-- **Branches:** `main`; `monaco-half-metre` (the Monaco work, pushed). 565 tests pass (`cd app && .venv/bin/python -m pytest -q`). Not pushed since the F1 work began: push when Nathan asks.
+- **Branches:** `main`; `monaco-half-metre` (the Monaco work, pushed). 571 tests pass (`cd app && .venv/bin/python -m pytest -q`). Not pushed since the F1 work began: push when Nathan asks.
 - **Worlds:** `world-v11` (active, superflat: Monaco at 0.5 m). `world-v10` is the F1 world: all 25 circuits of the 2027 calendar plus Rwanda's proposed Bugesera circuit, at real size. The local server runs in Docker (`python3 -m bridge play`; stop with `docker compose --project-directory app down`). Command blocks are on (the F1 kit counter at the atlas).
 - **Apex (production):** a new server, Paper 26.3 build 277 with Geyser 2.12.2, Floodgate 2.2.5 and the MCXboxBroadcast extension (production Xbox account `craftwithclaude`), `auth-type: floodgate`, `enable-command-block=true`. The world release **F1 v1** is on the private repo `nathanverrill/craft-with-claude-worlds` as a GitHub Release (in two parts) with its credit fingerprint. **Upload to Apex through the panel or FileZilla, never the old FTP mirror:** FTPS uploads from this computer arrive cut short. `app/scripts/apex.sh` reads Apex's files (listings, configs, logs) safely.
 - **Running services:** the Minecraft server (world-v11) and the library container; no agents or background jobs.
+- **Chunky is not installed** any more (`app/downloads/` is gone, and Java here is 11; Chunky needs 17+). Renders need it fetched again, with Nathan's go.
 
 ## What was built recently (10 to 15 December)
 

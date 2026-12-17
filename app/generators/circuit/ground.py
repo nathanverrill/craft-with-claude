@@ -6,7 +6,7 @@
 Every column of the area gets the scan's bare ground as a shell: its top block, and filler down to
 where its lowest neighbour's top is (so steps and cliffs have faces), at least two blocks: the
 surface and what holds it up, never down to bedrock (WORLD_CONFIG.md). The sea is wherever the
-scan's ground is at or under sea level (or missing): a floor that deepens away from the shore, and
+scan's ground is at or under sea level (or missing), or moored boats it called ground (`sea.py`): a floor that deepens away from the shore, and
 water up to sea level, held in by the land. Swimming pools are basins of water. The track strip's
 columns are left to the strip (over a tunnel, the ground goes on above its roof).
 
@@ -27,6 +27,7 @@ APP = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(APP), str(APP / "generators")]
 from generators.circuit.common import GEO, Frame, Raster, area_mask, say, write_pass  # noqa: E402
 from generators.circuit.rasterize import band, features, fill, rings_of, ring_xz  # noqa: E402
+from generators.circuit.sea import false_land  # noqa: E402
 from generators.circuit.strip import load_mask  # noqa: E402
 
 SEA_AT_M = 0.3          # scan ground at or under this is sea
@@ -57,12 +58,16 @@ class Ground:
         self.f = f = Frame.load(slug)
         self.area = area_mask(f, AREA_M)
         self.chunks = {((f.x0 + j % f.cols) >> 4, (f.z0 + j // f.cols) >> 4) for j in range(0, f.cols * f.rows) if self.area[j]}
+        self.G0 = Raster.load(f, "ground").v
+        self.chunks |= {((f.x0 + j % f.cols) >> 4, (f.z0 + j // f.cols) >> 4) for j in range(0, f.cols * f.rows)
+                        if not self.area[j] and (self.G0[j] != self.G0[j] or self.G0[j] <= SEA_AT_M)}
         self.G = Raster.load(f, "ground")
         self.S = Raster.load(f, "surface")
         self.cols, self.rows = f.cols, f.rows
         self.mask = load_mask(slug)
         self.kind = array("b", [PAVED]) * (self.cols * self.rows)
         self.top = array("h", [0]) * (self.cols * self.rows)
+        self.false = false_land(f, osm)
         self._classify(osm)
 
     def i(self, x: int, z: int) -> int:
@@ -109,7 +114,7 @@ class Ground:
         for j in range(n):
             g = G[j]
             k = self.kind[j]
-            if math.isnan(g) or (g <= SEA_AT_M and k not in (PIER, BUILT)):
+            if math.isnan(g) or (g <= SEA_AT_M and k not in (PIER, BUILT)) or (self.false[j] and k not in (PIER, BUILT)):
                 self.kind[j] = SEA
                 continue
             if k == PAVED and S[j] - g > 2.5:
@@ -127,10 +132,12 @@ class Ground:
                     rise = max(rise, abs(G[q] - g))
             if rise >= STEEP * f.scale:
                 self.kind[j] = STEEP_K
-        # outside the area, the flat world's own ground (grass at y 0), in the chunks the area touches
+        # outside the area: the sea goes on where the scan has sea (so the view out to sea has no edge);
+        # elsewhere the flat world's own ground (grass at y 0), in the chunks the area touches
         for j in range(n):
             if not self.area[j]:
-                self.kind[j] = FLAT
+                g = G[j]
+                self.kind[j] = SEA if (math.isnan(g) or g <= SEA_AT_M) else FLAT
         # tops: the scan's ground; the sea floor deepens with distance from the shore
         dist = self._shore_distance()
         for j in range(n):
@@ -200,6 +207,12 @@ class Ground:
                     out[(x, top - 1, z)] = "stone"
                     for y in range(top + 1, sea_y + 1):
                         out[(x, y, z)] = "water"
+                    if self.false[j]:  # a boat the scan called ground: clear the island a first pass laid
+                        for y in range(sea_y + 1, f.y(self.G.v[j]) + 2):
+                            out[(x, y, z)] = "air"
+                    if not self.area[j]:  # past the area: the flat world's land above the sea goes
+                        for y in range(sea_y + 1, 1):
+                            out[(x, y, z)] = "air"
                     continue
                 if k == POOL:
                     rim = f.y(self.G.v[j])
@@ -222,8 +235,33 @@ def main() -> None:
     ap.add_argument("--osm", required=True, help="the map file in app/out/geo")
     ap.add_argument("--server-stopped", action="store_true")
     ap.add_argument("--say", help="the request in the person's words, for the build list")
+    ap.add_argument("--outside-sea", action="store_true",
+                    help="rewrite only the sea past the circuit's area, out to the frame's edge")
+    ap.add_argument("--harbour", action="store_true",
+                    help="rewrite only the moored boats the scan called ground (sea.py), as sea")
     a = ap.parse_args()
     g = Ground(a.slug, a.osm)
+    if a.outside_sea:
+        f, cols = g.f, g.cols
+        def only_outside(box):
+            return {k: v for k, v in g.cells_for(box).items()
+                    if not g.area[(k[2] - f.z0) * cols + (k[0] - f.x0)] and g.kind[(k[2] - f.z0) * cols + (k[0] - f.x0)] == SEA}
+        fig = write_pass(a.slug, f"{a.slug}-outside-sea", a.say or f"{a.slug}: the sea out to the frame's edge", "claude",
+                         only_outside, g.f.box, skills=["real-terrain"], sources=["IGN LiDAR HD (Etalab Open Licence 2.0)"],
+                         server_stopped=a.server_stopped, dry_run=a.what == "plan")
+        say(f"outside sea {'planned' if a.what == 'plan' else 'written'}: {fig['cells']:,} cells", a.slug, fig, f"outside_sea_{a.what}")
+        return
+    if a.harbour:
+        f, cols = g.f, g.cols
+        def only_false(box):
+            return {k: v for k, v in g.cells_for(box).items() if g.false[(k[2] - f.z0) * cols + (k[0] - f.x0)]}
+        fig = write_pass(a.slug, f"{a.slug}-harbour", a.say or f"{a.slug}: the harbours cleared of false islands", "claude",
+                         only_false, g.f.box, skills=["real-terrain"],
+                         sources=["IGN LiDAR HD (Etalab Open Licence 2.0)", "OpenStreetMap (ODbL)"],
+                         server_stopped=a.server_stopped, dry_run=a.what == "plan")
+        say(f"harbour {'planned' if a.what == 'plan' else 'written'}: {sum(g.false):,} columns back to sea, {fig['cells']:,} cells",
+            a.slug, fig, f"harbour_{a.what}")
+        return
     kinds = Counter(g.kind)
     names = {PAVED: "paved", ROAD: "road", FOOT: "footway", GREEN: "green", STEEP_K: "steep", PIER: "pier",
              BUILT: "under buildings", SEA: "sea", POOL: "pool", FLAT: "outside the area"}

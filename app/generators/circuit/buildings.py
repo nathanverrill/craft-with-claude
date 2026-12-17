@@ -59,7 +59,9 @@ def inside(poly, lat, lon) -> bool:
 
 
 class Buildings:
-    def __init__(self, slug: str, osm: str):
+    def __init__(self, slug: str, osm: str, landmarks: list[str] | None = None):
+        """landmarks: None for the town; else only the landmarks whose names contain none of these
+        words, raised as plain shells in their district's style until their builders make them."""
         self.slug = slug
         self.f = f = Frame.load(slug)
         self.G, self.S = Raster.load(f, "ground"), Raster.load(f, "surface")
@@ -67,11 +69,15 @@ class Buildings:
         self.mask = load_mask(slug)
         sp = circuit_dir(slug) / "styles.json"
         self.cfg = json.loads(sp.read_text()) if sp.exists() else {}
-        skip = {i for lm in self.cfg.get("landmarks", []) for i in lm.get("osm_ids", [])}
+        lms = self.cfg.get("landmarks", [])
+        skip = {i for lm in lms for i in lm.get("osm_ids", [])}
+        only = None
+        if landmarks is not None:
+            only = {i for lm in lms if not any(w.lower() in lm["name"].lower() for w in landmarks) for i in lm.get("osm_ids", [])}
         self.items = []   # (id, district, cells)
         owned: set = set()
         feats = [ft for ft in features(GEO / osm) if ("building" in ft.get("tags", {}) or "building:part" in ft.get("tags", {}))
-                 and rings_of(ft) and ft["id"] not in skip]
+                 and rings_of(ft) and (ft["id"] in only if only is not None else ft["id"] not in skip)]
         # parts first (they carry their own heights), then whole buildings fill what parts leave
         feats.sort(key=lambda ft: 0 if "building:part" in ft["tags"] else 1)
         for ft in feats:
@@ -83,12 +89,15 @@ class Buildings:
             lat, lon = f.latlon(*next(iter(cells)))
             self.items.append((ft["id"], self.district(lat, lon), cells, ft["tags"]))
         self.skipped = len(skip)
-        self.from_scan = self._scan_buildings(owned)
+        self.from_scan = self._scan_buildings(owned) if only is None else 0
 
     def _scan_buildings(self, owned: set) -> int:
         """Buildings the map lacks: connected patches of smooth roof standing well over the ground
         (trees are rough, the sea is left to the sea), at least SCAN_MIN_M2 in plan."""
         f, G, S, cols, rows = self.f, self.G.v, self.S.v, self.f.cols, self.f.rows
+        from generators.circuit.vegetation import green_mask
+        idx = self.cfg.get("photos", "")
+        green = green_mask(f, idx) if idx else bytearray(cols * rows)   # a dense canopy can be smooth
         tall = bytearray(cols * rows)  # 1 tall, 2 tall and smooth
         for r in range(1, rows - 1):
             for c in range(1, cols - 1):
@@ -98,7 +107,7 @@ class Buildings:
                 g, s = G[j], S[j]
                 if g != g or s != s or g <= 0.3 or s - g < 3.0:
                     continue
-                if (f.x0 + c, f.z0 + r) in owned:
+                if (f.x0 + c, f.z0 + r) in owned or green[j] == 1:
                     continue
                 rough = max(abs(S[j + d] - s) for d in (-1, 1, -cols, cols, -cols - 1, -cols + 1, cols - 1, cols + 1))
                 tall[j] = 2 if rough <= 0.6 else 1
@@ -206,9 +215,10 @@ class Buildings:
                     out[(x, top + 1, z)] = st["parapet"]
             else:
                 # inside: the roof, and a face down to the lowest neighbouring roof
-                for y in range(min(nb) , top):
+                for y in range(max(min(nb), start if m else min(nb)), top):  # never down into a tunnel
                     out[(x, y, z)] = wall
-                out.setdefault((x, top - 1, z), st["roof_flat"])
+                if not m or top - 1 > start:
+                    out.setdefault((x, top - 1, z), st["roof_flat"])
         return out
 
     def cells_for(self, box) -> dict:
@@ -229,8 +239,10 @@ def main() -> None:
     ap.add_argument("--osm", required=True, help="the map file in app/out/geo")
     ap.add_argument("--server-stopped", action="store_true")
     ap.add_argument("--say", help="the request in the person's words, for the build list")
+    ap.add_argument("--landmarks", nargs="*", metavar="EXCEPT",
+                    help="only the landmarks, as plain shells, leaving out those whose names contain these words")
     a = ap.parse_args()
-    b = Buildings(a.slug, a.osm)
+    b = Buildings(a.slug, a.osm, a.landmarks)
     by_d = Counter(d for _, d, _, _ in b.items)
     if a.what == "plan":
         sample = 0
@@ -241,7 +253,8 @@ def main() -> None:
             f"{b.skipped} landmarks left to their builders; "
             f"about {est / 1e6:.1f} M cells", a.slug, {"districts": dict(by_d), "estimate_cells": est}, "buildings_plan")
         return
-    fig = write_pass(a.slug, f"{a.slug}-buildings", a.say or f"{a.slug}: the town's buildings", "keralis",
+    name = f"{a.slug}-landmark-shells" if a.landmarks is not None else f"{a.slug}-buildings"
+    fig = write_pass(a.slug, name, a.say or f"{a.slug}: the town's buildings", "keralis",
                      b.cells_for, b.f.box, skills=["keralis-build", "keralis-modular", "osm-structures"],
                      sources=["OpenStreetMap (ODbL)", "IGN LiDAR HD (Etalab Open Licence 2.0)"],
                      server_stopped=a.server_stopped)
