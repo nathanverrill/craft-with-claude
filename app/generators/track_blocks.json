@@ -1,0 +1,10 @@
+{
+  "about": "Blocks kept for F1 track surfaces only (WORLD_CONFIG.md, 'Track blocks'). generators/track_paint.py lays them inside each circuit's track model; nothing else on the surface of the world may use them, so a track can be found, measured and replayed from its blocks alone. white_concrete: a flat white that never forms naturally (snow_block does, on mountains); builders use quartz, calcite, white terracotta or white wool instead. Change a block here and lay again to change it everywhere; set racing_line to \"off\" to lay the line as asphalt.",
+  "asphalt": "smooth_basalt",
+  "racing_line": "polished_basalt",
+  "paint": "white_concrete",
+  "kerb": "nether_wart_block",
+  "centre_marker": "lodestone",
+  "centre_marker_every_m": 10,
+  "pit_lane": "chiseled_tuff"
+}

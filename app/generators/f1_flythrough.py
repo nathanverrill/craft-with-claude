@@ -1,29 +1,26 @@
-"""A fly-through of a real F1 lap: the camera rides the lap at its real speed, in the game.
+"""A fly-through of a real F1 lap: the camera rides the lap at its real pace, in the game.
 
-The fastest lap of a session (pole, for qualifying) comes from OpenF1 (openf1.org, unofficial,
-CC BY-NC-SA 4.0: non-commercial use, credit openf1.org; fetched with the person's go and cached in
-gitignored app/out/openf1/). Its positions go into world blocks through the circuit's f1_frame
-(bridge/f1frame.py) and are interpolated to one point per game tick (Catmull-Rom in time).
-
-F1's positions are F1's reference path placed by progress round the lap, not the car's own line,
-and they leave the built track in places (through Monaco's tunnel walls, across Casino Square's
-island). So every point is put on the built track as the saved world has it (`on_road`): on the
-track's own surface, learnt from the lap; one side of an island for a whole stretch; the eye clear
-of walls, fences and barriers. Then the whole path is checked (`verify`) and nothing is written if
-the camera would be inside a block anywhere, unless --force.
+The path is the circuit's track model (generators/track_model.py, generators/circuits/<slug>/
+track_model.json): the racing line inside the built track's measured edges, already checked clear of
+every block. F1's data gives only the timing. The fastest lap of a session (pole, for qualifying)
+comes from OpenF1 (openf1.org, unofficial, CC BY-NC-SA 4.0: non-commercial use; fetched with the
+person's go and cached in gitignored app/out/openf1/). Its car speed, summed over time, is distance
+driven; the moments it passes the start line and each numbered corner (MultiViewer's corners,
+found on F1's own position trace) are pinned to the same places on the model's racing line, and
+the distance between is shared out in proportion. So the camera brakes, turns and accelerates where
+the car did, and never leaves the track: it is on the racing line by construction.
 
     PYTHONPATH=app python3 app/generators/f1_flythrough.py monaco 2026 "Monte Carlo" Qualifying \
         [--driver N] [--view onboard|chase] [--name monaco_pole] [--force]
 
-writes the path to app/out/flythrough/<name>.json and a datapack, flythrough:<name>. Play it:
+checks the camera path once more against the world (nothing is written if it would be inside a
+block, unless --force), then writes app/out/flythrough/<name>.json and a datapack, flythrough:<name>.
 
     PYTHONPATH=app python3 app/generators/f1_flythrough.py play monaco_pole [--player NAME] [--from SECONDS]
 
-from this computer, paced by the clock, so the lap takes its real time even when the server lags
-(frames are dropped, never slowed); or in the game, with no computer, paced by the server's ticks:
-
-    /execute as <player> run function flythrough:<name>          # play it
-    /function flythrough:stop                                      # stop any
+plays it from this computer, paced by the clock (server lag drops frames, never slows the lap); in
+the game, `/execute as <player> run function flythrough:<name>` plays it at the server's tick rate and
+`/function flythrough:stop` stops any.
 """
 from __future__ import annotations
 
@@ -32,6 +29,7 @@ import bisect
 import json
 import math
 import os
+import re
 import shutil
 import sys
 from datetime import datetime, timedelta
@@ -43,31 +41,19 @@ sys.path[:0] = [str(APP), str(APP / "generators")]
 import openf1  # noqa: E402
 from bridge.f1frame import F1Frame  # noqa: E402
 
-TICK = 0.05  # seconds
-CHUNK = 100  # ticks per function file, so each tick checks few lines
+TICK = 0.05    # seconds
+CHUNK = 100    # ticks per function file, so each tick checks few lines
+EYE = 1.62     # a player's eye over their feet
+RIDE = 0.4     # the feet over the road's top: the eye is 2 m over the road
+AIR = ("air", "cave_air", "void_air", "light")
+AIR_END = ("_carpet", "_button", "_torch", "short_grass", "tall_grass", "_flower", "_sapling")
+MARGIN = 0.4   # clear air the eye keeps around it, in metres
+CIRCUITS = APP / "generators" / "circuits"
 
 
 def parse_t(s: str) -> float:
     return datetime.fromisoformat(s).timestamp()
 
-
-def catmull(p0, p1, p2, p3, u):
-    u2, u3 = u * u, u * u * u
-    return tuple(0.5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u2 + (-a + 3 * b - 3 * c + d) * u3)
-                 for a, b, c, d in zip(p0, p1, p2, p3))
-
-
-class Path3:
-    """Positions over time, interpolated smoothly between samples."""
-
-    def __init__(self, times: list[float], points: list[tuple[float, float, float]]):
-        self.t, self.p = times, points
-
-    def at(self, t: float) -> tuple[float, float, float]:
-        i = max(1, min(len(self.t) - 3, bisect.bisect_right(self.t, t) - 1))
-        t1, t2 = self.t[i], self.t[i + 1]
-        u = 0.0 if t2 == t1 else max(0.0, min(1.0, (t - t1) / (t2 - t1)))
-        return catmull(self.p[i - 1], self.p[i], self.p[i + 1], self.p[i + 2], u)
 
 
 def look(frm, to) -> tuple[float, float]:
@@ -78,12 +64,14 @@ def look(frm, to) -> tuple[float, float]:
     return yaw, pitch
 
 
+
 def unwrap(angles: list[float]) -> list[float]:
     out = [angles[0]]
     for a in angles[1:]:
         prev = out[-1]
         out.append(a + 360 * round((prev - a) / 360))
     return out
+
 
 
 def smooth(values: list[float], k: int) -> list[float]:
@@ -94,249 +82,22 @@ def smooth(values: list[float], k: int) -> list[float]:
     return out
 
 
-CLEAR = 4      # open blocks a camera needs over the road (the eye is in the third)
-REACH = 2.5    # how far the road's top may be from F1's height
-ROOF = 14      # the tallest covered space that still counts as a road (a tunnel)
-SIDE = 30      # how far sideways to look for the road where F1's line runs into a building or a wall
-OPEN = ("air", "cave_air", "void_air", "light", "water", "barrier", "structure_void")
-OPEN_END = ("_carpet", "_button", "_torch", "_sign", "_banner", "rail", "_pressure_plate", "_flower",
-            "_sapling", "_bars", "_pane", "_fence", "_wall", "_lantern", "short_grass", "tall_grass")
 
-
-def is_open(block: str) -> bool:
-    name = block.split("[")[0]
-    return name in OPEN or name.endswith(OPEN_END)
-
-
-def columns(xz: list[tuple[int, int]]) -> dict[tuple[int, int], list[tuple[int, int, str]]]:
-    """Each column's runs (top, bottom, block), read from the saved world with `bridge column`."""
-    import re
-    import subprocess
-    out = {}
-    todo = sorted(set(xz))
-    for k in range(0, len(todo), 400):
-        batch = todo[k:k + 400]
-        r = subprocess.run([sys.executable, "-m", "bridge", "column", *[str(v) for c in batch for v in c],
-                            "--top", "330", "--bottom", "-60"], cwd=APP.parent, capture_output=True, text=True,
-                           env={**os.environ, "PYTHONPATH": str(APP)})
-        if r.returncode:
-            raise SystemExit("bridge column failed: " + r.stderr.strip().splitlines()[-1])
-        for ln in r.stdout.splitlines():
-            m = re.match(r"^(-?\d+) (-?\d+): (.*)$", ln)
-            if not m:
-                continue
-            runs = []
-            for part in m.group(3).split("; "):
-                q = re.match(r"^(-?\d+)(?:-(-?\d+))? (.+)$", part)
-                if q:
-                    hi = int(q.group(1))
-                    runs.append((hi, int(q.group(2)) if q.group(2) else hi, q.group(3)))
-            out[(int(m.group(1)), int(m.group(2)))] = runs
-    return out
-
-
-def road_top(runs: list[tuple[int, int, str]], h: float) -> int | None:
-    """The y of the solid top nearest height h with CLEAR open blocks over it, or None. Under cover
-    the space must be road-like, no taller than ROOF: a tall hollow under the land is not a tunnel."""
-    best, open_above, covered = None, 10 ** 6, False  # the column's top is open sky
-    for hi, lo, block in runs:  # from the top down
-        if is_open(block):
-            open_above += hi - lo + 1
-            continue
-        if open_above >= CLEAR and abs(hi + 1 - h) <= REACH and not (covered and open_above > ROOF) \
-                and (best is None or abs(hi + 1 - h) < abs(best + 1 - h)):
-            best = hi
-        open_above, covered = 0, True
-    return best
-
-
-MAIN_SHARE = 0.10   # a surface under this share of F1's line is the track's own
-TRACK_SHARE = 0.05  # a surface between track surfaces in this share of cross-sections is track too (painted lines)
-TRACK_WIDTH = 14    # metres either side of F1's line to look across the road
-RAMP = 10      # ticks over which a sideways shift eases in before a blocked stretch and out after it
-JOIN = 12      # blocked stretches this close (in ticks) are one stretch
-
-
-def stretches_of(bad) -> list[list[int]]:
-    """Runs of blocked ticks, those JOIN ticks or closer counted as one run."""
+def stretches_of(bad, join: int = 12) -> list[list[int]]:
+    """Runs of ticks, those `join` ticks or closer counted as one run."""
     out: list[list[int]] = []
     for i in sorted(bad):
-        if out and i - out[-1][-1] <= JOIN:
+        if out and i - out[-1][-1] <= join:
             out[-1].extend(range(out[-1][-1] + 1, i + 1))
         else:
             out.append([i])
     return out
 
 
-def ease(side: list[float], bad: set[int]) -> list[float]:
-    """Sideways shifts that hold through each blocked stretch (smoothed within it, never pulled back
-    toward F1's line by the open road around it) and ease in and out over RAMP ticks at its ends."""
-    n = len(side)
-    out = [0.0] * n
-    for s in stretches_of(bad):
-        a, b = s[0], s[-1]
-        known = {i: side[i] for i in s if side[i]}
-        if not known:
-            continue
-        ks = sorted(known)
-        inner = []
-        for i in range(a, b + 1):  # the nearest found shift, for ticks in the stretch that found none
-            j = bisect.bisect_left(ks, i)
-            k = min((ks[x] for x in (j - 1, j) if 0 <= x < len(ks)), key=lambda k: abs(k - i))
-            inner.append(known[k])
-        inner = smooth(inner, 4)
-        for i in range(a, b + 1):
-            out[i] = inner[i - a]
-        for d in range(1, RAMP + 1):
-            w = 1 - d / (RAMP + 1)
-            if a - d >= 0 and abs(inner[0] * w) > abs(out[a - d]):
-                out[a - d] = inner[0] * w
-            if b + d < n and abs(inner[-1] * w) > abs(out[b + d]):
-                out[b + d] = inner[-1] * w
-    return out
-
-
-def learn_track(pts, head, col, surface) -> set[str]:
-    """The track's own materials. The main ones are what a good share (MAIN_SHARE) of F1's line
-    stands on - Monaco's gray and black concrete. A material beside them joins only when it lies
-    between track surfaces with no barrier, track again beyond it: the lines painted on the road.
-    Pavement, an island or a kerb sits at the edge, with a barrier, a building or grass beyond, and
-    is not track, however much of F1's line crosses it."""
-    cell = lambda x, z: (math.floor(x), math.floor(z))  # noqa: E731
-    counts: dict[str, int] = {}
-    for p in pts:
-        b = surface(cell(p[0], p[2]), p[1])
-        if b:
-            counts[b] = counts.get(b, 0) + 1
-    if not counts:
-        return set()
-    top = max(counts, key=counts.get)
-    # Another surface under much of the line is the track's own too, if the line passes onto it from
-    # the top one with no barrier between (Monaco's black concrete), not over a fence (an island).
-    mids = [((pts[i][0] + pts[i + 1][0]) / 2, (pts[i][2] + pts[i + 1][2]) / 2) for i in range(len(pts) - 1)]
-    col.update(columns([cell(*m) for m in mids]))
-    joined = {top}
-    for i in range(len(pts) - 1):
-        a, b = surface(cell(pts[i][0], pts[i][2]), pts[i][1]), surface(cell(pts[i + 1][0], pts[i + 1][2]), pts[i + 1][1])
-        if a != b and top in (a, b) and None not in (a, b):
-            y = road_top(col[cell(pts[i][0], pts[i][2])], pts[i][1])
-            if all(clear_air(block_at(col.get(c, []), y + k)) for k in (1, 2, 3)
-                   for c in (cell(pts[i][0], pts[i][2]), cell(*mids[i]), cell(pts[i + 1][0], pts[i + 1][2]))):
-                joined.add(a if b == top else b)
-    main = {b for b in joined if counts.get(b, 0) >= MAIN_SHARE * len(pts)} | {top}
-    probes = [i for i in range(0, len(pts), 5) if surface(cell(pts[i][0], pts[i][2]), pts[i][1]) in main]
-    at = lambda i, o: cell(pts[i][0] - head[i][1] * o, pts[i][2] + head[i][0] * o)  # noqa: E731
-    col.update(columns([at(i, o) for i in probes for o in range(-TRACK_WIDTH, TRACK_WIDTH + 1)]))
-    between: dict[str, int] = {}
-    seen = 0
-    for i in probes:
-        y = road_top(col[at(i, 0)], pts[i][1])
-        for step in (1, -1):
-            walk = []
-            for o in range(step, step * (TRACK_WIDTH + 1), step):
-                runs = col.get(at(i, o), [])
-                if not all(clear_air(block_at(runs, y + k)) for k in (1, 2, 3)):
-                    break  # a barrier, a wall, a catch-fence: the track ends here
-                b = surface(at(i, o), y + 1)
-                if b is None:
-                    break
-                walk.append(b)
-            seen += len(walk)
-            last_main = max((k for k, b in enumerate(walk) if b in main), default=-1)
-            for b in set(walk[:last_main]) - main:
-                between[b] = between.get(b, 0) + 1
-    track = main | {b for b, k in between.items() if k >= TRACK_SHARE * len(probes)}
-    if os.environ.get("FLY_DEBUG"):
-        print("under the line", {b: round(k / len(pts), 3) for b, k in sorted(counts.items(), key=lambda x: -x[1])})
-        print("between", {b: round(k / len(probes), 3) for b, k in sorted(between.items(), key=lambda x: -x[1])})
-    print("Track surface: " + ", ".join(sorted(track)))
-    return track
-
-
-def on_road(pts: list[tuple[float, float, float]]) -> list[tuple[float, float, float]]:
-    """F1's positions put on the built road: where a point's column has no open track surface near
-    F1's height (the line runs through a wall or a building, as in Monaco's tunnel, or across a
-    pavement or island beside the track, as at Monaco's Casino Square), it moves sideways to the
-    nearest column that has one; then the side shifts and the heights are smoothed. Each returned
-    point stands on the road's top (y = top block + 1)."""
-    n = len(pts)
-    head = []
-    for i in range(n):
-        a, b = pts[max(0, i - 2)], pts[min(n - 1, i + 2)]
-        dx, dz = b[0] - a[0], b[2] - a[2]
-        d = math.hypot(dx, dz) or 1.0
-        head.append((dx / d, dz / d))
-    cell = lambda x, z: (math.floor(x), math.floor(z))  # noqa: E731
-    col = columns([cell(p[0], p[2]) for p in pts])
-    side, top = [0.0] * n, [None] * n
-
-    def surface(c: tuple[int, int], h: float) -> str | None:
-        y = road_top(col.get(c, []), h)
-        return None if y is None else block_at(col[c], y).split("[")[0]
-
-    track = learn_track(pts, head, col, surface)
-    bad = [i for i, p in enumerate(pts) if surface(cell(p[0], p[2]), p[1]) not in track]
-    if bad:
-        offs = [o for k in range(1, SIDE + 1) for o in (k, -k)]
-        col.update(columns([cell(pts[i][0] - head[i][1] * o, pts[i][2] + head[i][0] * o) for i in bad for o in offs]))
-
-        def ok(i: int, o: int) -> bool:
-            return surface(cell(pts[i][0] - head[i][1] * o, pts[i][2] + head[i][0] * o), pts[i][1]) in track
-
-        def shift(i: int, step: int) -> tuple[int, int] | None:
-            """The nearest track on one side, then toward its middle (of a tunnel, say), at most 6 m
-            in; and how wide the track found is."""
-            first = next((o for o in range(step, step * (SIDE + 1), step) if ok(i, o)), None)
-            if first is None:
-                return None
-            far = first
-            while abs(far + step) <= SIDE and ok(i, far + step):
-                far += step
-            return first + step * min(6, abs(far - first) // 2), abs(far - first) + 1
-
-        # One side for each off-track stretch: with track on both sides (an island, a divided road),
-        # taking the nearer side frame by frame flips the camera across the island.
-        is_bad = set(bad)
-        for stretch in stretches_of(bad):
-            stretch = [i for i in stretch if i in is_bad]  # the frames between are on the track already
-            # the near side, unless the far one is the wider road: a race track is wider than the
-            # service road or pavement strip beside it
-            found = {step: [shift(i, step) for i in stretch] for step in (1, -1)}
-            cost = {step: sum(SIDE * 2 if f is None else abs(f[0]) - 2 * min(f[1], 12) for f in v)
-                    for step, v in found.items()}
-            step = min(cost, key=cost.get)
-            for i, f in zip(stretch, found[step]):
-                side[i] = f[0] if f else 0
-    side = ease(side, set(bad))
-    moved = [(p[0] - head[i][1] * side[i], p[1], p[2] + head[i][0] * side[i]) for i, p in enumerate(pts)]
-    col.update(columns([cell(p[0], p[2]) for p in moved]))
-    for i, p in enumerate(moved):
-        y = road_top(col.get(cell(p[0], p[2]), []), p[1])
-        top[i] = None if y is None else y + 1
-    known = [i for i in range(n) if top[i] is not None]
-    if not known:
-        return moved
-    ys = []
-    for i in range(n):  # unknown heights from their neighbours, else F1's
-        j = bisect.bisect_left(known, i)
-        a, b = known[max(0, j - 1)], known[min(len(known) - 1, j)]
-        ya, yb = top[a], top[b]
-        ys.append(float(ya if a == b else ya + (yb - ya) * (i - a) / (b - a)) if abs(a - i) < 40 or abs(b - i) < 40
-                  else moved[i][1])
-    ys = smooth(ys, 4)
-    still = sum(1 for i, p in enumerate(moved) if top[i] is None)
-    print(f"Road: {len(bad)} of {n} points were off the open road (up to {max(map(abs, side)):.1f} m sideways); "
-          f"{still} without a road under them, heights taken from their neighbours.")
-    return clear_eye([(p[0], ys[i], p[2]) for i, p in enumerate(moved)], head)
-
 
 def block_at(runs: list[tuple[int, int, str]], y: int) -> str:
     return next((b for hi, lo, b in runs if lo <= y <= hi), "air")
 
-
-AIR = ("air", "cave_air", "void_air", "light")
-AIR_END = ("_carpet", "_button", "_torch", "short_grass", "tall_grass", "_flower", "_sapling")
-MARGIN = 0.4   # clear air the eye keeps around it, in metres
 
 
 def clear_air(block: str) -> bool:
@@ -345,40 +106,125 @@ def clear_air(block: str) -> bool:
     return name in AIR or name.endswith(AIR_END)
 
 
-def clear_eye(pts: list[tuple[float, float, float]], head: list[tuple[float, float]], rounds: int = 8):
-    """Last pass: where the onboard eye would be in or within MARGIN of a block (a tunnel wall on a
-    bend, a barrier or catch-fence on a kerb), nudge the point sideways, up to 8 m, to clear air.
-    Points halfway between ticks are checked too."""
-    cells = lambda x, z: [(math.floor(x + dx), math.floor(z + dz))  # noqa: E731
-                          for dx in (-MARGIN, 0, MARGIN) for dz in (-MARGIN, 0, MARGIN)]
 
-    def clear(x: float, y: float, z: float, col) -> bool:
-        e = math.floor(y + 0.4 + 1.62)
-        return all(c in col and clear_air(block_at(col[c], e)) and clear_air(block_at(col[c], e - 1))
-                   for c in cells(x, z))
+_WORLD = []
 
-    def mid(i: int):
-        q = pts[min(len(pts) - 1, i + 1)]
-        return [(pts[i][k] + q[k]) / 2 for k in range(3)]
 
-    n = len(pts)
-    for _ in range(rounds):
-        col = columns([c for i, p in enumerate(pts) for q in (p, mid(i)) for c in cells(q[0], q[2])])
-        blocked = [i for i, p in enumerate(pts) if not clear(*p, col) or not clear(*mid(i), col)]
-        if not blocked:
-            break
-        offs = [o / 2 for k in range(1, 17) for o in (k, -k)]
-        at = lambda i, o: (pts[i][0] - head[i][1] * o, pts[i][1], pts[i][2] + head[i][0] * o)  # noqa: E731
-        col.update(columns([c for i in blocked for o in offs for c in cells(at(i, o)[0], at(i, o)[2])]))
-        side = [0.0] * n
-        for i in blocked:
-            o = next((o for o in offs if clear(*at(i, o), col)), None)
-            if o is not None:
-                side[i] = o + (0.5 if o > 0 else -0.5)  # a little further in, for the points between
-        side = ease(side, set(blocked))
-        pts = [(p[0] - head[i][1] * side[i], p[1], p[2] + head[i][0] * side[i]) for i, p in enumerate(pts)]
-        print(f"Eye: {len(blocked)} points nudged clear of walls and barriers.")
-    return pts
+def world():
+    """The saved world, read in this process (flushed once first, when the server is up)."""
+    if not _WORLD:
+        from bridge import worlds
+        from bridge.common import connect, load_env
+        from bridge.region import World
+        os.chdir(APP)
+        load_env(Path(".env"))
+        try:
+            with connect() as rcon:
+                rcon.command("save-all flush")
+        except Exception:  # noqa: BLE001 - the server is down: the saved world is current
+            pass
+        _WORLD.append(World(os.environ.get("WORLD_REGION_DIR") or worlds.region_dir()))
+    return _WORLD[0]
+
+
+def columns(xz: list[tuple[int, int]], top: int = 330, bottom: int = -60) -> dict[tuple[int, int], list[tuple[int, int, str]]]:
+    """Each column's runs (top, bottom, block), read from the saved world."""
+    from bridge.commands import column_runs
+    w = world()
+    out = {}
+    for x, z in set(xz):
+        runs = []
+        for part in column_runs(w.block, x, z, top, bottom):
+            q = re.match(r"^(-?\d+)(?:-(-?\d+))? (.+)$", part)
+            if q:
+                hi = int(q.group(1))
+                runs.append((hi, int(q.group(2)) if q.group(2) else hi, q.group(3)))
+        out[(x, z)] = runs
+    return out
+
+
+class RacingLine:
+    """A circuit's racing line from its track model: (x, y, z) by distance round the lap, where y is
+    the road's top block + 1 (a player standing on it)."""
+
+    def __init__(self, slug: str):
+        p = CIRCUITS / slug / "track_model.json"
+        if not p.exists():
+            raise SystemExit(f"{slug} has no track model yet: PYTHONPATH=app python3 app/generators/track_model.py {slug}")
+        st = json.loads(p.read_text())["stations"]
+        n = len(st)
+        centre = [complex(r[0], r[2]) for r in st]
+        pts = []
+        for k, r in enumerate(st):
+            t = centre[(k + 1) % n] - centre[k - 1]
+            q = centre[k] + t / abs(t) * 1j * r[4]
+            pts.append((q.real, r[1] + 1, q.imag))
+        self.pts = pts
+        self.s = [0.0]
+        for k in range(1, n + 1):
+            a, b = pts[k - 1], pts[k % n]
+            self.s.append(self.s[-1] + math.hypot(b[0] - a[0], b[2] - a[2]))
+        self.length = self.s[-1]
+
+    def at(self, s: float) -> tuple[float, float, float]:
+        s %= self.length
+        k = max(0, bisect.bisect_right(self.s, s) - 1)
+        a, b = self.pts[k % len(self.pts)], self.pts[(k + 1) % len(self.pts)]
+        u = (s - self.s[k]) / ((self.s[k + 1] - self.s[k]) or 1)
+        return tuple(a[j] + (b[j] - a[j]) * u for j in range(3))
+
+    def s_of(self, x: float, z: float) -> float:
+        """Distance round the lap of the racing line's point nearest (x, z)."""
+        k = min(range(len(self.pts)), key=lambda k: (self.pts[k][0] - x) ** 2 + (self.pts[k][2] - z) ** 2)
+        return self.s[k]
+
+
+def timing(t0: float, t1: float, loc: list[dict], car: list[dict], frame: F1Frame, line: RacingLine,
+           corners: list[dict]) -> tuple:
+    """s(t): where on the racing line the car is at time t. Distance driven (car speed summed over time)
+    is pinned to the racing line at the start, at each numbered corner (the moment F1's position
+    trace passes it) and at the finish, and shared out in proportion between them."""
+    ct = [parse_t(c["date"]) for c in car]
+    d = [0.0]
+    for k in range(1, len(car)):
+        d.append(d[-1] + (car[k - 1]["speed"] + car[k]["speed"]) / 2 / 3.6 * (ct[k] - ct[k - 1]))
+
+    def dist(t: float) -> float:
+        k = max(0, min(len(ct) - 2, bisect.bisect_right(ct, t) - 1))
+        u = (t - ct[k]) / ((ct[k + 1] - ct[k]) or 1)
+        return d[k] + (d[k + 1] - d[k]) * u
+
+    anchors = [(t0, 0.0)]
+    lt = [parse_t(r["date"]) for r in loc]
+    in_lap = [k for k in range(len(loc)) if t0 <= lt[k] <= t1]
+    for cnr in corners:
+        cx, cy = cnr["trackPosition"]["x"], cnr["trackPosition"]["y"]
+        k = min(in_lap, key=lambda k: (loc[k]["x"] - cx) ** 2 + (loc[k]["y"] - cy) ** 2, default=None)
+        if k is None:
+            continue
+        wx, _, wz = frame.to_world(cx, cy, 0)
+        anchors.append((lt[k], line.s_of(wx, wz)))
+    anchors.append((t1, line.length))
+    anchors.sort()
+    kept = [anchors[0]]  # keep them in order round the lap: a corner matched out of turn is dropped
+    for a in anchors[1:]:
+        if a[1] > kept[-1][1] + 5 and a[0] > kept[-1][0]:
+            kept.append(a)
+    if kept[-1][0] != t1:
+        kept[-1] = (t1, line.length)
+    at = [a[0] for a in kept]
+
+    def s_of_t(t: float) -> float:
+        if t <= t0:
+            return (t - t0) * (car[0]["speed"] / 3.6 if car else 0)
+        if t >= t1:
+            return line.length + (t - t1) * (car[-1]["speed"] / 3.6 if car else 0)
+        j = max(0, min(len(kept) - 2, bisect.bisect_right(at, t) - 1))
+        (ta, sa), (tb, sb) = kept[j], kept[j + 1]
+        da, db = dist(ta), dist(tb)
+        u = (dist(t) - da) / ((db - da) or 1)
+        return sa + (sb - sa) * u
+    return s_of_t, kept
 
 
 def verify(cams: list[tuple[float, float, float]]) -> tuple[list[int], list[int]]:
@@ -394,7 +240,7 @@ def verify(cams: list[tuple[float, float, float]]) -> tuple[list[int], list[int]
     col = columns([c for _, p in probes for c in cells(p[0], p[2], MARGIN)])
 
     def hit(p, m) -> bool:
-        e = math.floor(p[1] + 1.62)
+        e = math.floor(p[1] + EYE)
         return any(not (c in col and clear_air(block_at(col[c], e)) and clear_air(block_at(col[c], e - 1)))
                    for c in cells(p[0], p[2], m))
     inside = sorted({i for i, p in probes if hit(p, 0)})
@@ -461,41 +307,37 @@ def main() -> None:
     if len(loc) < 20:
         raise SystemExit("too few positions for that lap")
 
-    frame = F1Frame.load(APP / "generators" / "circuits" / args.slug / "frame.json")
-    times, pts = [], []
-    for r in loc:
-        t = parse_t(r["date"])
-        if times and t <= times[-1]:
-            continue
-        times.append(t)
-        pts.append(frame.to_world(r["x"], r["y"], r["z"]))
-    path = Path3(times, pts)
+    frame = F1Frame.load(CIRCUITS / args.slug / "frame.json")
+    line = RacingLine(args.slug)
+    mv = APP / "out" / "sources" / "multiviewer" / f"{args.slug}.json"
+    corners = json.loads(mv.read_text())["corners"] if mv.exists() else []
+    s_of_t, anchors = timing(t0, t1, loc, car, frame, line, corners)
+    print(f"Timing: {len(anchors) - 2} corners pinned to the racing line ({line.length:.0f} m)")
     car_t = [parse_t(c["date"]) for c in car]
 
     n = int(round((t1 - t0) / TICK)) + 1
-    PAD = 20  # ticks before and after the lap, for the chase camera and the look ahead
-    road = on_road([path.at(t0 + (i - PAD) * TICK) for i in range(n + 2 * PAD)])
 
-    def at(i: int) -> tuple[float, float, float]:
-        return road[max(0, min(len(road) - 1, i + PAD))]
+    def at(i: int, ahead: float = 0.0) -> tuple[float, float, float]:
+        return line.at(s_of_t(t0 + i * TICK) + ahead)
 
     cams, targets, info = [], [], []
     for i in range(n):
         t = t0 + i * TICK
         p = at(i)
+        v = max(15.0, (s_of_t(t + 0.25) - s_of_t(t - 0.25)) * 2)  # metres a second
         if args.view == "onboard":
-            cams.append((p[0], p[1] + 0.4, p[2]))  # p is the road's top; the eye is 1.62 above this: 2 m over the road
-            q = at(i + 9)
-            targets.append((q[0], q[1] + 1.6, q[2]))
+            cams.append((p[0], p[1] + RIDE, p[2]))
+            q = at(i, max(8.0, v * 0.45))
+            targets.append((q[0], q[1] + RIDE + EYE - 0.4, q[2]))
         else:
-            c = at(i - 10)
+            c = at(i, -12.0)
             cams.append((c[0], c[1] + 3.5, c[2]))
-            q = at(i + 6)
+            q = at(i, max(6.0, v * 0.3))
             targets.append((q[0], q[1] + 1.0, q[2]))
         j = max(0, min(len(car) - 1, bisect.bisect_left(car_t, t)))
         info.append(car[j] if car else {})
     if args.view == "chase":
-        cams = pull_in(cams, [(p[0], p[1] + 0.4, p[2]) for p in (at(i) for i in range(n))])
+        cams = pull_in(cams, [(p[0], p[1] + RIDE, p[2]) for p in (at(i) for i in range(n))])
     yaws, pitches = zip(*(look(c, q) for c, q in zip(cams, targets)))
     yaws = smooth(unwrap(list(yaws)), 2)
     pitches = smooth(list(pitches), 3)
@@ -580,7 +422,7 @@ def main() -> None:
         "time": f"{int(secs // 60)}:{secs % 60:06.3f}", "tick": TICK, "source": "OpenF1 (openf1.org), CC BY-NC-SA 4.0",
         "frames": [[round(c[0], 2), round(c[1], 2), round(c[2], 2), round(yw, 1), round(pt, 1), bar]
                    for c, yw, pt, bar in zip(cams, yaws, pitches, bars)]}))
-    print(f"{label}: {n} ticks, {len(loc)} positions; wrote flythrough:{name} ({args.view})")
+    print(f"{label}: {n} ticks; wrote flythrough:{name} ({args.view})")
     print(f"Play from this computer, at real speed: PYTHONPATH=app python3 app/generators/f1_flythrough.py play {name}")
     print(f"Or in the game: execute as <player> run function flythrough:{name}   Stop: function flythrough:stop")
     print("Data: OpenF1 (openf1.org), CC BY-NC-SA 4.0, non-commercial.")

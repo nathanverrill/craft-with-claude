@@ -65,6 +65,15 @@ knows (`chain` to `iron_chain`). The rest are kept by whoever builds; the
   of garages, stables and barns. Where the real thing is higher, use its real
   height. Check it in the saved world (`bridge column` under the structure),
   not by eye.
+- **Track blocks are for tracks only.** The blocks named in
+  `app/generators/track_blocks.json` (asphalt, racing line, white paint,
+  red kerb, the buried centre-line marker, pit lane) are laid only on a
+  race track's surface, by `app/generators/track_paint.py` from the
+  circuit's measured track model. Nothing else uses them: not ground,
+  car parks, roads, buildings or aerial-photo colours. A track can then be
+  found, measured and replayed from its blocks alone. To change one, change
+  the file and paint again; `"racing_line": "off"` lays the line as asphalt.
+  *(checked: `app/generators/block_census.py` lists where each is used)*
 - **Beacons cleared when a build is done.** A finished build leaves no
   status beacon behind: no `beacon`, the iron base under it or the stained
   glass over it. After the last pass, look for any in the build's box and
