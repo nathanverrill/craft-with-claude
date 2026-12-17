@@ -30,7 +30,7 @@ every known issue: `app/generators/circuits/monaco05/README.md`; read it before 
   only `bridge` and itself, and never reads or adapts another circuit's files or the older
   generators (`track_model.py`, `openf1_align.py`, older `frame.json`s). There is no cross-circuit
   report through adapters: older circuits get the new method by being rebuilt through these scripts.
-  - **Modules:** `common`, `frame`, `feasibility`, `f1fit`, `matching`, `centre`, `photos`, `strip`, `racing`, `rasterize`, `ground`, `buildings`, `sea`, `trees`, `boats`, `vegetation`, `regreen`, `restrip`, `raceday`, `checks`, `validate`. The renderer `app/generators/voxel_render.py` (standard library, reads the region files) makes review shots without Chunky.
+  - **Modules:** `common`, `frame`, `feasibility`, `f1fit`, `matching`, `centre`, `photos`, `strip`, `racing`, `rasterize`, `ground`, `buildings`, `sea`, `trees`, `boats`, `vegetation`, `regreen`, `restrip`, `raceday`, `tunnel`, `skirt`, `playback`, `checks`, `validate`. The renderer `app/generators/voxel_render.py` (standard library, reads the region files) makes review shots without Chunky.
   - **The F1 registration** (`f1fit.py`) fits MultiViewer's trace to the roads: a rotation search, iterative closest points, then a pattern search. Plain iterative closest points settled about 3 degrees wrong among parallel streets.
   - **`track.json` is kept as built.** The built line came from the earlier Monaco fit, and a rebuild with the new registration lands within 0.31 m at the 95th percentile (`centre.py --compare`).
 - **Done 17 December** (README steps 11–14): the harbours cleared of false islands (the scan's
@@ -45,11 +45,13 @@ every known issue: `app/generators/circuits/monaco05/README.md`; read it before 
     - plane trees raised as buildings made trees again, using the photos (`vegetation.py`, `regreen.py`);
     - the sea run on past the scan's box (`ground.py --outside-sea`).
 
+    - then: the Casino's roofline redone by grian (one cornice and balustrade per block, squared plan); the Nouvelle chicane's straight escape road and sausage kerbs; the tunnel's sea-side openings, inside hoardings and lamps (`tunnel.py`); cliff faces beside the track closed (`skirt.py`); the pole-lap playback (`playback.py build|check|play`).
+
     Renders are in `app/out/render/m05_*.png`. Checks pass 6 of 6.
 - **Not done:**
   1. Seven landmarks in detail (now plain shells). Keralis's picks of builder, with OSM ids, are in `styles.json: landmarks`. alpine1 was named for the swimming pool stadium but is a critic, so choose a builder.
-  2. Gardens and flower beds; cars (`f1-car`); the Nouvelle chicane's escape road, sausage kerbs, the timing tower, advertising boards; the Casino's roofline reads crenellated, where the real one has balustrades.
-  3. The pole-lap playback (step 11a).
+  2. Gardens and flower beds; cars (`f1-car`); the timing tower and advertising boards outside the tunnel. On the Casino's diagonal walls the cornice has a small sawtooth, and the sea front has no arcade.
+  3. Playing the pole lap with a player online (`playback.py monaco05 play --player <name>`; built and checked, timing tested without a player). Chase and trackside views are still to do.
   4. Reviews still to run: fwhip (the town) and world-check. The f1, adamsapple and alpine1 reviews were run, and their fixes are in.
   5. Keralis's script asks: a tower sub-style for roofs over 30 m, and balconies.
   6. Per-corner widths checked against measurements independent of AdamsApple's.

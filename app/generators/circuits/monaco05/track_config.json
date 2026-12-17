@@ -288,7 +288,7 @@
    "from": 2057,
    "to": 2084,
    "side": "left",
-   "width": 1.0,
+   "width": 1.5,
    "corner": 10,
    "where": "apex"
   },
@@ -304,7 +304,7 @@
    "from": 2117,
    "to": 2144,
    "side": "right",
-   "width": 1.0,
+   "width": 1.5,
    "corner": 11,
    "where": "apex"
   },
@@ -515,14 +515,6 @@
    "width": 5.0,
    "surface": "asphalt",
    "why": "Mirabeau Haute escape road"
-  },
-  {
-   "from": 2055,
-   "to": 2100,
-   "side": "right",
-   "width": 12.0,
-   "surface": "asphalt",
-   "why": "Nouvelle chicane escape road straight on"
   }
  ],
  "barrier_kinds": {
@@ -864,7 +856,8 @@
   "barriers": "Armco with debris fence round almost the whole lap (default); TecPro/tyre blocks on the outside of each heavy corner and the escape roads; concrete walls in the tunnel; the pit wall replaces the trackside barrier on the right from Noghes to Sainte-Devote (knowledge, photos for the pit side).",
   "pit": "Pit lane is the harbour-side carriageway of Boulevard Albert 1er, behind the tree-lined pit wall; garages beyond (photos s50, s3200: race-time tents on the quay).",
   "start": "Start line set on the finish line (s 0) and pole 8 m behind it; Monaco's real start line may sit slightly apart from the finish line.",
-  "drs": "Historic DRS zone on the start-finish straight (after Antony Noghes to Sainte-Devote braking). The 2026 cars have no DRS (telemetry drs is null); data only, the strip script draws nothing for it."
+  "drs": "Historic DRS zone on the start-finish straight (after Antony Noghes to Sainte-Devote braking). The 2026 cars have no DRS (telemetry drs is null); data only, the strip script draws nothing for it.",
+  "escape": "Nouvelle chicane escape road straight on (adamsapple F5); sausage kerbs behind both chicane apexes, apex kerbs 1.5 m (adamsapple F4)."
  },
  "sources": [
   "IGN aerial photos, zoom 19 (\u00a9 IGN-F / G\u00e9oportail, Etalab Open Licence 2.0)",
@@ -873,5 +866,30 @@
   "OpenStreetMap contributors (ODbL): the centre line and road names in track.json",
   "Knowledge of the Circuit de Monaco race layout"
  ],
- "by": "adamsapple (AdamsApple's track-building technique, docs/builders/adamsapple.md)"
+ "by": "adamsapple (AdamsApple's track-building technique, docs/builders/adamsapple.md)",
+ "escape_roads": [
+  {
+   "from": 2050,
+   "length": 95.0,
+   "left": -5.0,
+   "right": 4.0,
+   "barrier": "armco",
+   "surface": "asphalt",
+   "why": "Nouvelle chicane escape road straight on from the braking zone, rejoining after T11 (adamsapple review F5; knowledge)"
+  }
+ ],
+ "sausages": [
+  {
+   "from": 2062,
+   "to": 2080,
+   "side": "left",
+   "width": 0.5
+  },
+  {
+   "from": 2122,
+   "to": 2140,
+   "side": "right",
+   "width": 0.5
+  }
+ ]
 }

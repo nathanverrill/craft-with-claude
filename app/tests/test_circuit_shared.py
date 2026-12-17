@@ -209,3 +209,15 @@ def test_photo_vegetation_classes():
     assert classify(214, 219, 213) == 2   # a white race tent
     assert classify(160, 90, 70) == 2     # terracotta roof
     assert classify(20, 25, 30) == 0      # shadow: no judgement
+
+
+def test_playback_distance_is_pinned_to_every_sector_line():
+    """Speed summed over time drifts; the lap must still reach each sector line at its sector time."""
+    from generators.circuit.playback import interp_t, pin
+    times = [i * 0.25 for i in range(401)]            # 100 s
+    dist = [t * 30.0 * 1.03 for t in times]           # 3% long, like a speed trace
+    marks = [(0.0, 0.0), (30.0, 1000.0), (70.0, 2400.0), (100.0, 3323.0)]
+    out = pin(times, dist, marks)
+    for t, s in marks:
+        assert abs(interp_t(times, out, t) - s) < 1e-6
+    assert all(b >= a for a, b in zip(out, out[1:]))  # never runs backwards

@@ -8,11 +8,17 @@ the IGN aerial photo tiles it names, and writes four grids to app/out/, one per 
 
     python3 -m bridge put app/out/casino_<n>_<pass>.grid.json --at 3445 44 -740 --facing south
 
-1 shell     walls and roofs extruded from the scan's surface cell by cell (the massing is the real roof),
-            roof colour from the photo (verdigris copper, glazed roofs, stone terraces, grey zinc), and
-            leftovers of earlier passes inside the Casino's extent cleared (from the --before cube)
-2 facades   storeys hung from each cornice: rusticated ground storey, arched windows recessed a block
-            behind pilasters, string courses with a ledge, chiseled frieze, cornice overhang, balustrade
+1 shell     the massing squared up: the scan's plan snapped to 2-block cells in the building's own frame
+            (so every wall is a straight line along Garnier's axes), roof levels snapped and grouped
+            into blocks of the building, each block with ONE cornice height all round (the median
+            scan just inside its edge), a walkway behind it and a hipped roof rising one a block to
+            its own level; roof colour from the photo (verdigris copper, glazed roofs, stone
+            terraces, grey zinc); leftovers of earlier passes and of the previous version
+            (casino_prev.grid.json: copy casino_all.grid.json there before regenerating) cleared
+2 facades   storeys hung from each cornice, so windows line up along a face: rusticated ground storey,
+            arched windows recessed a block with sills, pilasters on the bays, string courses with a
+            ledge, chiseled frieze, a continuous cornice lip and a balustrade with pedestals on every
+            roof edge
 3 towers    the Place du Casino towers and the Salle Garnier's sea towers: shafts with centred arches,
             ribbed verdigris domes, lanterns, gilt finials; the clock group over the entrance; the
             finial on the Salle Garnier's hipped roof
@@ -42,10 +48,16 @@ sys.path[:0] = [str(APP), str(APP / "generators")]
 SCAN = APP / "out/circuit/monaco05/casino_scan.json"
 PHOTO = APP / "out/circuit/monaco05/casino_photo"
 OUT = APP / "out"
+PREVIOUS = OUT / "casino_prev.grid.json"   # the version in the world now (copy of casino_all), cleared first
 
 # The build's box (world): x 3318..3572 (255 wide, odd), y 44..147, z -740..-428.
 XMIN, XMAX, YMIN, YMAX, ZMIN, ZMAX = 3318, 3572, 44, 147, -740, -428
 AT = ((XMIN + XMAX) // 2, YMIN, ZMIN)
+# the Casino's own extent inside it: nothing is written outside this
+BX0, BX1, BZ0, BZ1 = 3322, 3570, -739, -430
+# the track's strip: no block in these columns, at any height ("x,z" -> [low y, high y, tunnel])
+STRIP = {tuple(map(int, k.split(","))) for k in
+         json.loads((APP / "out/circuit/monaco05/strip_mask.json").read_text())}
 
 # The building's own frame: O is the main entrance on the Place du Casino (under the clock group),
 # A points from the Place front to the sea front, B along the Place front towards the north-east.
@@ -55,6 +67,13 @@ STOREY = 13          # 6.5 m a storey
 BAY = 8              # 4 m a bay: pilaster 2, wall 1, window 4, wall 1
 MIN_RUN = 6          # a facade shorter than this gets no windows
 UPPER_STEP = 6       # an inner drop this tall is a wall; less is a roof face
+COARSE = 2           # the plan is squared up on cells this wide in the building's frame
+LEVEL_STEP = 3       # roof levels snap to this many blocks
+MIN_REGION = 12      # a roof region smaller than this many coarse cells joins its neighbour
+GROUP_SPAN = 9       # one block of the building spans at most this many blocks of roof level
+MIN_GROUP = 40       # a block of the building smaller than this many columns joins its neighbour
+BLUR = 4             # roof levels are averaged over this radius so roof faces are planes
+CLOCK_TOP = 106      # the clock attic's cornice
 
 # Towers (world centre, half width of the shaft, shaft top y, dome radius, dome rise), from the scan's
 # peaks and the photos' tower shadows: the two Place du Casino towers flanking the entrance and the
@@ -69,10 +88,16 @@ TOWERS = [
 CLOCK = (3348.0, -541.0)       # the clock and statue group over the entrance, on the facade
 OPERA_APEX = (3419, -488)      # the Salle Garnier's hipped roof
 
-WALL_LO, WALL_HI = "cut_sandstone", "smooth_sandstone"
-PLINTH = "birch_planks"
+# dressed stone, value graded dark at the base to light at the cornice; a block per part
+WALL = WALL_HI = "smooth_sandstone"         # the ashlar of the upper storeys
+RUSTIC = PILASTER = "cut_sandstone"         # rusticated ground storey, quoins and the order's pilasters
+PLINTH = "sandstone"
 FRIEZE = KEY = "chiseled_sandstone"
+SILL = "smooth_sandstone_slab[type=top]"
+LEDGE = "smooth_sandstone_slab[type=top]"   # string course, one block out
+CORNICE_LIP = "smooth_sandstone_slab[type=top]"
 BALUSTRADE = "sandstone_wall"
+PEDESTAL = "smooth_sandstone"
 GLASS = "gray_stained_glass"
 ROOF = {
     "copper": ("waxed_oxidized_cut_copper", "waxed_oxidized_cut_copper_stairs"),
@@ -229,9 +254,9 @@ class Casino:
         return px * self.a[0] + pz * self.a[1], px * self.b[0] + pz * self.b[1]
 
     def set(self, x, y, z, block):
-        if not (XMIN <= x <= XMAX and YMIN <= y <= YMAX and ZMIN <= z <= ZMAX):
+        if not (BX0 <= x <= BX1 and YMIN <= y <= YMAX and BZ0 <= z <= BZ1):
             return
-        if self.sc.t(x, z):
+        if self.sc.t(x, z) or (x, z) in STRIP:
             return                       # never on the track
         self.cells[(x, y, z)] = block
         self.stage[(x, y, z)] = self.passno
@@ -287,22 +312,25 @@ class Casino:
                     m.add(q)
                     nxt.append(q)
             frontier = nxt
-        self.mask = m
         # roof heightfield: median of the scan over the building's own 3x3, at least 4 over the ground
         R = {}
         for x, z in m:
             vals = sorted(sc.s(x + dx, z + dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1) if (x + dx, z + dz) in m)
             R[(x, z)] = max(vals[len(vals) // 2], sc.g(x, z) + 4)
+        self.Rscan = R
+        # the scan is noisy: square the plan up in the building's own frame and find its roof regions
+        m = self.regularise(m, R)
+        self.mask = m
         # towers: a flat-topped square shaft under each dome
         self.tower_of = {}
+        self.fixed = {}
         for i, t in enumerate(TOWERS):
             tu, tv = self.uv(*t["c"])
             for x, z in m:
                 u, v = self.uv(x, z)
                 if abs(u - tu) <= t["hw"] + 0.5 and abs(v - tv) <= t["hw"] + 0.5:
-                    R[(x, z)] = t["top"]
+                    self.fixed[(x, z)] = (f"tower{i}", t["top"])
                     self.tower_of[(x, z)] = i
-        self.R = R
         # facade layers: d1 touches the outside, d2 is the next one in
         out = lambda x, z: (x, z) not in m
         self.d1 = {p for p in m if any(out(p[0] + dx, p[1] + dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1))}
@@ -316,9 +344,10 @@ class Casino:
         self.clock = set()
         for x, z in m:
             u, v = self.uv(x, z)
-            if -0.5 <= u - self.clock_uf <= 4.0 and abs(v - cv) <= 4.5:
-                R[(x, z)] = max(R[(x, z)], 106)
+            if -0.5 <= u - self.clock_uf <= 4.0 and abs(v - cv) <= 4.5 and (x, z) not in self.fixed:
+                self.fixed[(x, z)] = ("clock", CLOCK_TOP)
                 self.clock.add((x, z))
+        self.R = self.heights()
         # roof colour from the photo, 3x3 mean
         P = photo_rgb(sc)
         self.cls = {}
@@ -343,6 +372,222 @@ class Casino:
             sm[(x, z)] = max(votes, key=votes.get)
         self.cls = sm
 
+    def regularise(self, m, R):
+        """The plan squared up on a coarse grid in the building's frame, and its roof regions.
+
+        Each world column falls in one COARSE x COARSE cell of the (u, v) frame; a cell is inside when
+        most of its columns are, then spurs and notches are filled, so every wall is a straight line in
+        the building's frame. Each coarse cell's level is the median scan in it, snapped to LEVEL_STEP;
+        regions of one level smaller than MIN_REGION coarse cells join their nearest neighbour."""
+        sc = self.sc
+        cells = {}
+        for x in range(BX0, BX1 + 1):
+            for z in range(BZ0, BZ1 + 1):
+                if not sc.ok(x, z):
+                    continue
+                u, v = self.uv(x, z)
+                cells.setdefault((math.floor(u / COARSE), math.floor(v / COARSE)), []).append((x, z))
+        self.ckey = {p: k for k, l in cells.items() for p in l}
+        inside = {k for k, l in cells.items() if 2 * sum(p in m for p in l) >= len(l)}
+        n4 = lambda k: [(k[0] + 1, k[1]), (k[0] - 1, k[1]), (k[0], k[1] + 1), (k[0], k[1] - 1)]
+        for _ in range(4):
+            new = set(inside)
+            for k in cells:
+                c = sum(q in inside for q in n4(k))
+                if k in inside and c <= 1:
+                    new.discard(k)
+                elif k not in inside and c >= 3:
+                    new.add(k)
+            inside = new
+        m2 = {p for k in inside for p in cells[k]
+              if p not in self.marq and not sc.t(*p) and p not in STRIP}
+        # coarse levels
+        h = {}
+        for k in inside:
+            vals = sorted(R[p] for p in cells[k] if p in R)
+            if vals:
+                h[k] = vals[len(vals) // 2]
+        todo = [k for k in inside if k not in h]
+        while todo:
+            left = []
+            for k in todo:
+                nb = [h[q] for q in n4(k) if q in h]
+                if nb:
+                    h[k] = sorted(nb)[len(nb) // 2]
+                else:
+                    left.append(k)
+            if len(left) == len(todo):
+                for k in left:
+                    h[k] = 80
+                break
+            todo = left
+        q = {k: round(v / LEVEL_STEP) for k, v in h.items()}
+        # regions: connected cells of one level; small ones merge into the neighbour nearest in level
+        while True:
+            lab, regs = {}, []
+            for k in q:
+                if k in lab:
+                    continue
+                lab[k] = len(regs)
+                reg, st = [k], [k]
+                while st:
+                    a = st.pop()
+                    for b in n4(a):
+                        if b in q and b not in lab and q[b] == q[k]:
+                            lab[b] = lab[k]
+                            reg.append(b)
+                            st.append(b)
+                regs.append(reg)
+            changed = False
+            for reg in sorted(regs, key=len):
+                if len(reg) >= MIN_REGION:
+                    break
+                lv = q[reg[0]]
+                if any(q[k] != lv for k in reg):
+                    continue
+                border = {}
+                for a in reg:
+                    for b in n4(a):
+                        if b in q and q[b] != lv:
+                            border[q[b]] = border.get(q[b], 0) + 1
+                if not border:
+                    continue
+                best = min(border, key=lambda L: (abs(L - lv), -border[L]))
+                for a in reg:
+                    q[a] = best
+                changed = True
+            if not changed:
+                break
+        self.creg = lab
+        self.clev = {}
+        for i, reg in enumerate(regs):
+            vals = sorted(h[k] for k in reg)
+            self.clev[i] = vals[len(vals) // 2]
+        return m2
+
+    def heights(self):
+        """Roof heights: one cornice per group of regions, a hipped roof behind a walkway.
+
+        Regions whose levels differ by less than UPPER_STEP form a group (one block of the building);
+        the group's cornice is the median scan just inside its edge, the same all round it. Behind the
+        cornice a one-block walkway, then the roof rises one a block (hipped) up to the regions' own
+        levels, blurred so the roof surfaces are planes, not steps."""
+        m = self.mask
+        reg = {}
+        for p in m:
+            reg[p] = self.fixed[p][0] if p in self.fixed else self.creg[self.ckey[p]]
+        lev = dict(self.clev)
+        for p, (name, top) in self.fixed.items():
+            lev[name] = top
+        parent = {r: r for r in set(reg.values())}
+
+        def find(a):
+            while parent[a] != a:
+                parent[a] = parent[parent[a]]
+                a = parent[a]
+            return a
+        pairs = set()
+        for (x, z), r in reg.items():
+            if isinstance(r, str):
+                continue
+            for dx, dz in ((1, 0), (0, 1), (1, 1), (1, -1)):
+                r2 = reg.get((x + dx, z + dz))
+                if r2 is None or isinstance(r2, str) or r2 == r:
+                    continue
+                pairs.add((min(r, r2), max(r, r2)))
+        lo = {r: lev[r] for r in parent}
+        hi = dict(lo)
+        for a, b in sorted(pairs, key=lambda e: abs(lev[e[0]] - lev[e[1]])):
+            fa, fb = find(a), find(b)
+            if fa == fb or abs(lev[a] - lev[b]) >= UPPER_STEP:
+                continue
+            if max(hi[fa], hi[fb]) - min(lo[fa], lo[fb]) > GROUP_SPAN:
+                continue
+            parent[fa] = fb
+            lo[fb], hi[fb] = min(lo[fa], lo[fb]), max(hi[fa], hi[fb])
+        # a raised group wholly inside another is its roof (a skylight hall, the opera's hip), not an attic
+        while True:
+            grp = {p: find(r) for p, r in reg.items()}
+            nbrs = {}
+            for (x, z), g in grp.items():
+                if isinstance(g, str):
+                    continue
+                for dx in (-1, 0, 1):
+                    for dz in (-1, 0, 1):
+                        g2 = grp.get((x + dx, z + dz), "outside")
+                        if g2 != g:
+                            nbrs.setdefault(g, set()).add(g2)
+            merged = False
+            size = {}
+            for g in grp.values():
+                size[g] = size.get(g, 0) + 1
+            for g, ns in nbrs.items():
+                real = [n for n in ns if not isinstance(n, str)]
+                if size[g] < MIN_GROUP and real:
+                    g2 = min(real, key=lambda n: abs(lev[n] - lev[g]))
+                    parent[g] = g2
+                    lo[g2], hi[g2] = min(lo[g], lo[g2]), max(hi[g], hi[g2])
+                    merged = True
+                    break
+                ns = {n for n in ns if not (isinstance(n, str) and n != "outside")}
+                if len(ns) == 1 and "outside" not in ns:
+                    (g2,) = ns
+                    if lev[g] > lev[g2] and hi[g] > hi[g2]:
+                        parent[g] = g2
+                        lo[g2], hi[g2] = min(lo[g], lo[g2]), max(hi[g], hi[g2])
+                        merged = True
+                if merged:
+                    break
+            if not merged:
+                break
+        self.grp = grp
+        # distance to the group's own edge (8-connected)
+        d = {}
+        front = []
+        for (x, z), g in grp.items():
+            if any(grp.get((x + dx, z + dz)) != g for dx in (-1, 0, 1) for dz in (-1, 0, 1)):
+                d[(x, z)] = 0
+                front.append((x, z))
+        while front:
+            nxt = []
+            for x, z in front:
+                for dx in (-1, 0, 1):
+                    for dz in (-1, 0, 1):
+                        q = (x + dx, z + dz)
+                        if q in grp and q not in d and grp[q] == grp[(x, z)]:
+                            d[q] = d[(x, z)] + 1
+                            nxt.append(q)
+            front = nxt
+        self.dist = d
+        # cornice per group: the median scan one to three blocks inside the edge
+        rim = {}
+        for p, g in grp.items():
+            if 1 <= d[p] <= 3:
+                rim.setdefault(g, []).append(self.Rscan.get(p, lev[reg[p]]))
+        C = {}
+        for g in set(grp.values()):
+            if isinstance(g, str):
+                C[g] = lev[g]
+                continue
+            vals = sorted(rim.get(g) or [lev[g]])
+            C[g] = vals[len(vals) // 2]
+        self.cornice = C
+        H = {}
+        for (x, z), g in grp.items():
+            if isinstance(g, str):
+                H[(x, z)] = lev[g]
+                continue
+            acc, n = 0, 0
+            for dx in range(-BLUR, BLUR + 1):
+                for dz in range(-BLUR, BLUR + 1):
+                    q = (x + dx, z + dz)
+                    if grp.get(q) == g:
+                        acc += lev[reg[q]]
+                        n += 1
+            cap = max(C[g], round(acc / n))
+            H[(x, z)] = min(C[g] + max(0, d[(x, z)] - 1), cap)
+        return H
+
     def top(self, x, z):
         """What stands highest in a column: the roof inside the building, the ground outside it."""
         if (x, z) in self.R:
@@ -362,24 +607,28 @@ class Casino:
         corner = (min(abs(na), abs(nb)) > 0.6 * max(abs(na), abs(nb), 1e-9))
         return along_b, s, corner, (nx, nz)
 
-    def role(self, s, y, top, base, corner, run_ok=True):
-        if y >= top - 3:
-            if y >= top:
-                return "balustrade"
-            return "cornice" if y >= top - 2 else "frieze"
-        t0 = top - 4
+    def role(self, s, y, top, base, corner, inner=False):
+        """What a wall cell is, from the cornice down: storeys hang from the cornice, so every window
+        on a face lines up however the ground falls under it."""
+        if y >= top:
+            return "cornice"
+        if y == top - 1:
+            return "frieze"
+        t0 = top - 3
         r = STOREY - 1 - (t0 - y) % STOREY
         sb = y - r
-        if y <= base + 1:
+        if y <= base + 1 and not inner:
             return "plinth"
+        g0 = base + 2
+        ground = sb <= g0 < sb + STOREY
         if r == 0 and sb > base + 1:
             return "string"
         if corner:
             return "quoin"
         q = math.floor(s + 2) % BAY
         lo, hi = max(sb + 3, base + 2), sb + 10
-        if not run_ok or hi - lo < 4:
-            return "pilaster" if q in (5, 6) else "wall"
+        if hi - lo < 4 or y > t0:
+            return "pilaster" if q in (5, 6) else ("rustic" if ground else "wall")
         if q in (5, 6):
             return "pilaster"
         if lo <= y < hi and q in (0, 1, 2, 3):
@@ -388,149 +637,105 @@ class Casino:
             return "open"
         if y == hi + 1 and q in (1, 2):
             return "key"
-        return "wall"
+        if y == lo - 1 and q in (0, 1, 2, 3):
+            return "sill"
+        return "rustic" if ground else "wall"
 
-    def block_for(self, role, x, y, z, base, top):
-        f = (y - base) / max(1, top - base)
-        j = (noise(x + z, y, 7, 3.0) - 0.5) * 0.12
-        low = f + j < 0.38
-        if role == "plinth":
-            return PLINTH if noise(x, z, 3, 2.5) < 0.8 or y == base else WALL_LO
-        if role in ("wall", "open"):
-            return WALL_LO if low else WALL_HI
-        if role in ("pilaster", "quoin"):
-            return WALL_HI if low else WALL_LO
-        if role == "string":
-            return WALL_HI
-        if role in ("frieze", "key"):
-            return FRIEZE
-        if role == "cornice":
-            return WALL_HI
-        if role == "balustrade":
-            return BALUSTRADE
-        return WALL_HI
+    def block_for(self, role):
+        return {"plinth": PLINTH, "rustic": RUSTIC, "quoin": RUSTIC, "pilaster": PILASTER,
+                "string": WALL, "frieze": FRIEZE, "key": KEY, "cornice": WALL, "sill": SILL}.get(role, WALL)
 
     # ---- pass 1 and 2: walls and roofs
     def shell(self, detail: bool):
-        sc, R, m = self.sc, self.R, self.mask
-        lower_out = lambda x, z: (x, z) not in m
-        # cornice line along each facade: the outer layer's roof, smoothed over 4 blocks
-        R1 = {}
-        for x, z in self.d1:
-            votes = {}
-            for dx in range(-6, 7):
-                for dz in range(-6, 7):
-                    q = (x + dx, z + dz)
-                    if q in self.d1 and abs(R[q] - R[(x, z)]) <= 6 and self.tower_of.get(q) == self.tower_of.get((x, z)):
-                        votes[R[q]] = votes.get(R[q], 0) + 1
-            R1[(x, z)] = max(votes, key=lambda k: (votes[k], k))
+        sc, H, m = self.sc, self.R, self.mask
+        top = self.top
+        tow, d = self.tower_of, self.dist
         # facade base: one above the lowest outside ground it faces
         base = {}
         for x, z in self.d1:
             gs = [sc.g(x + dx, z + dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1)
                   if (x + dx, z + dz) not in m and sc.ok(x + dx, z + dz)]
             base[(x, z)] = min(gs + [sc.g(x, z)]) + 1 if gs else sc.g(x, z)
-        # length of each facade run (cells of the outer layer facing the same way), for MIN_RUN
-        info = {p: self.face(*p, lower_out) for p in self.d1}
+        self.base_d1 = base
+        # every wall column: the block's edge where something next to it is lower
+        walls = {}
+        for (x, z), Hc in H.items():
+            low = min(top(x + dx, z + dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1) if dx or dz)
+            if d[(x, z)] == 0 and low < Hc:
+                walls[(x, z)] = low
+        info = {p: self.face(*p, lambda xx, zz, Hc=H[p]: top(xx, zz) < Hc - 1) for p in walls}
         corner_zone = set()
-        for p, (ab, s, corner, _) in info.items():
+        for p, (ab, sv, corner, _) in info.items():
             if corner:
                 corner_zone.add(p)
                 continue
             for dx in range(-2, 3):
                 for dz in range(-2, 3):
                     q = (p[0] + dx, p[1] + dz)
-                    if q in info and info[q][0] != ab:
+                    if q in info and info[q][0] != ab and H[q] == H[p]:
                         corner_zone.add(p)
         self.open_d1 = set()
-        self.base_d1 = base
-        tow = self.tower_of
-        for x, z in self.d1:
-            ab, s, _, n = info[(x, z)]
-            corner = (x, z) in corner_zone
-            top, b0 = R1[(x, z)], base[(x, z)]
+        for (x, z), Hc in H.items():
+            kind = self.cls[(x, z)]
+            body = ROOF[kind][0] if kind != "glass" else "waxed_oxidized_cut_copper"
+            if kind == "stone":
+                body = WALL
+            if (x, z) not in walls:
+                # a roof face: the step's side in the roof's own block, then the roof cell
+                low = min(top(x + dx, z + dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1) if dx or dz)
+                for y in range(low + 1, Hc):
+                    self.set(x, y, z, body)
+                self.set(x, Hc, z, WALL if d[(x, z)] == 0 else self.roof_block(x, z, kind))
+                continue
+            inner = (x, z) not in self.d1
+            b0 = walls[(x, z)] + 1 if inner else base[(x, z)]
+            ab, sv, _, _ = info[(x, z)]
             if (x, z) in tow:            # a tower's face: one opening centred on it
                 t = TOWERS[tow[(x, z)]]
                 tu, tv = self.uv(*t["c"])
-                s = s - (tv if ab else tu)
-            for y in range(b0, R[(x, z)] + 1):
+                sv = sv - (tv if ab else tu) - 2.5
+            corner = (x, z) in corner_zone
+            for y in range(b0, Hc + 1):
                 if not detail:
-                    blk = self.block_for("wall", x, y, z, b0, top) if y < R[(x, z)] else WALL_HI
-                    self.set(x, y, z, blk)
+                    self.set(x, y, z, WALL)
                     continue
-                if y > top:
-                    rl = "balustrade" if y == R[(x, z)] else "wall"
-                else:
-                    rl = self.role(s, y, top, b0, corner)
+                rl = self.role(sv, y, Hc, b0, corner, inner)
                 if rl == "open":
+                    if inner:
+                        self.set(x, y, z, GLASS)
+                        continue
                     self.open_d1.add((x, y, z))
                     self.set(x, y, z, "air")
-                else:
-                    self.set(x, y, z, self.block_for(rl, x, y, z, b0, top))
-                # depth: the cornice overhang and the string-course ledge, one block out
-                if rl in ("cornice", "string") and (y == top - 1 or rl == "string"):
-                    for dx, dz, facing in DIRS4:
+                    for dx, dz, _ in DIRS4:
                         q = (x + dx, z + dz)
-                        if q in m or q in self.marq or not sc.ok(*q) or sc.t(*q) or sc.g(*q) >= y:
+                        if q in m and q not in self.d1 and H[q] >= y:
+                            self.set(q[0], y, q[1], GLASS)
+                    continue
+                self.set(x, y, z, WALL if rl == "sill" else self.block_for(rl))
+                # the string-course ledge and the window sills, one block out
+                if rl in ("string", "sill") and not inner:
+                    for dx, dz, _ in DIRS4:
+                        q = (x + dx, z + dz)
+                        if q in m or q in self.marq or not sc.ok(*q) or sc.g(*q) >= y:
                             continue
-                        if (q[0], y, q[1]) in self.cells and self.stage.get((q[0], y, q[1])) == self.passno:
+                        if self.stage.get((q[0], y, q[1])) == self.passno:
                             continue
-                        blk = (f"smooth_sandstone_stairs[half=top,facing={OPP[facing]}]" if rl == "cornice"
-                               else "smooth_sandstone_slab[type=top]")
-                        self.set(q[0], y, q[1], blk)
-        # the inner layer: glass behind every opening, wall elsewhere, roof on top
-        for x, z in self.d2:
-            nb = [(x + dx, z + dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1) if (x + dx, z + dz) in self.d1]
-            b0 = min(base[p] for p in nb)
-            top = max(R1[p] for p in nb)
-            for y in range(b0, min(top, R[(x, z)]) + 1):
-                if y == R[(x, z)]:
-                    break
-                if detail and y < top - 3 and any((p[0], y, p[1]) in self.open_d1 for p in nb
-                                                  if abs(p[0] - x) + abs(p[1] - z) == 1):
-                    self.set(x, y, z, GLASS)
-                else:
-                    self.set(x, y, z, self.block_for("wall", x, y, z, b0, top) if y < top - 3 else WALL_HI)
-        # everything else: inner walls (tall drops) and roof faces (short ones), then the roof itself
-        for x, z in m:
-            Rc = R[(x, z)]
-            nbr = [self.top(x + dx, z + dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1) if dx or dz]
-            lo = min(nbr) + 1
-            if (x, z) in self.d1:
-                lo = Rc
-            elif (x, z) in self.d2:
-                lo = min(lo, Rc)
-            drop = Rc - min(nbr)
-            kind = self.cls[(x, z)]
-            body, stairs = ROOF[kind]
-            if kind == "glass":
-                body = "waxed_oxidized_cut_copper"
-            for y in range(lo, Rc):
-                if drop >= UPPER_STEP and (x, z) not in self.d1:
-                    b0 = min(nbr) + 1
-                    if detail:
-                        ab, s, corner, _ = self.face(x, z, lambda xx, zz: self.top(xx, zz) < y)
-                        if (x, z) in tow:
-                            t = TOWERS[tow[(x, z)]]
-                            tu, tv = self.uv(*t["c"])
-                            s = s - (tv if ab else tu)
-                        rl = self.role(s, y, Rc, b0, corner)
-                        blk = GLASS if rl == "open" else self.block_for(rl, x, y, z, b0, Rc)
-                    else:
-                        blk = self.block_for("wall", x, y, z, b0, Rc)
-                else:
-                    blk = body if kind != "glass" else "waxed_oxidized_cut_copper"
-                    if kind in ("stone",):
-                        blk = WALL_HI
-                self.set(x, y, z, blk)
-            # the roof cell
-            if (x, z) in self.d1:
-                self.set(x, Rc, z, BALUSTRADE if detail else WALL_HI)
+                        self.set(q[0], y, q[1], LEDGE)
+            if not detail or (x, z) in self.fixed:
                 continue
-            if drop >= UPPER_STEP and detail:
-                self.set(x, Rc, z, BALUSTRADE)
-                continue
-            self.set(x, Rc, z, self.roof_block(x, z, kind))
+            # cornice overhang one out all round, and the balustrade on the edge
+            for dx in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    q = (x + dx, z + dz)
+                    if q in self.marq or not sc.ok(*q) or top(*q) >= Hc - 1:
+                        continue
+                    if (q[0], Hc, q[1]) in self.cells and self.stage.get((q[0], Hc, q[1])) == self.passno:
+                        continue
+                    self.set(q[0], Hc, q[1], CORNICE_LIP)
+            # one row of balustrade on the cells that face the drop square on, pedestals on the bays
+            if any(top(x + dx, z + dz) < Hc - 1 for dx, dz, _ in DIRS4):
+                qq = math.floor(sv + 2) % BAY
+                self.set(x, Hc + 1, z, PEDESTAL if (corner or qq == 5) else BALUSTRADE)
 
     def roof_block(self, x, z, kind):
         R = self.R
@@ -720,7 +925,7 @@ class Casino:
                     if ch in (" ", "."):
                         continue
                     x = XMAX - i
-                    if (x, z) not in cols or y <= self.sc.g(x, z) or (x, y, z) in self.cells:
+                    if (x, z) not in cols or y <= self.sc.g(x, z) or (x, y, z) in self.final_cells:
                         continue
                     if pal.get(ch, "air") in ("air", "cave_air"):
                         continue
@@ -729,15 +934,41 @@ class Casino:
         assert W == XMAX - XMIN + 1
         return n
 
+    def clear_previous(self):
+        """Clear what the last version of this design put that this one does not."""
+        if not PREVIOUS.exists():
+            return 0
+        g = json.loads(PREVIOUS.read_text())
+        pal = g["palette"]
+        n = 0
+        mine = self.final_cells
+        for l, layer in enumerate(g["layers"]):
+            y = YMIN + l
+            for f, row in enumerate(layer):
+                z = ZMIN + f
+                for i, ch in enumerate(row):
+                    if ch in (" ", ".") or pal.get(ch, "air") in ("air", "cave_air"):
+                        continue
+                    x = XMAX - i
+                    if (x, y, z) in mine or (self.sc.ok(x, z) and y <= self.sc.g(x, z)):
+                        continue
+                    self.set(x, y, z, "air")
+                    n += 1
+        return n
+
     # ---- writing passes
     def snapshot(self):
         return dict(self.cells)
 
     def run(self):
         self.plan()
+        # design once to know the final cells, then again in passes with the old version cleared first
+        self.shell(False); self.shell(True); self.towers(); self.entrance()
+        self.final_cells = dict(self.cells)
+        self.cells, self.stage = {}, {}
         passes = []
         self.passno = 1
-        cleared = self.clear_leftovers()
+        cleared = self.clear_leftovers() + self.clear_previous()
         self.shell(detail=False)
         passes.append(("shell", self.snapshot()))
         self.passno = 2

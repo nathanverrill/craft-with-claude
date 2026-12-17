@@ -144,6 +144,35 @@ other, and read no other circuit's files. Agents made the design choices; script
    blue-grey canopy). `regreen.py` cleared those columns (46,714) and gave them their ground and trees.
 18. **The outside sea** (`ground.py --outside-sea`, 41.3 M cells). The sea now runs on past the
    scan's box instead of stopping at a wall, so a view out to sea has a horizon.
+19. **The Nouvelle chicane** (`strip.py`: `escape_roads`, `sausages`). The escape road now runs straight
+   on from the braking zone on the approach heading for 95 m, from 5 m left to 4 m right of that
+   line, leaving out what the scan shows as buildings, and meets the track again after T11 (adamsapple
+   F5). The old curving run-off was given back (`restrip.py`). Raised yellow sausage kerbs, 0.5 m, stand
+   behind both apex kerbs, which are now 1.5 m wide (adamsapple F4).
+20. **The tunnel** (`tunnel.py`, 9,157 cells). Every wall column the strip plans is dressed.
+   - **The outer (sea-side) wall:** where the world just outside is open from 1.5 to 5.5 m over the
+     road, for runs of at least 10 m (165 m in all, s 1507–1825), it becomes a colonnade of openings
+     with views out: a 1 m parapet, pillars every 7 m and a beam under the roof.
+   - **The inner wall:** a continuous run of framed advertising hoardings (generic colours, no brands),
+     6 m panels from 1.5 to 3.5 m, lit from above.
+   - **Lamps** stand on the outer wall where there are no openings.
+
+   `checks.py` reads the dressed cells from `tunnel_cells.json`.
+21. **Cliff faces** (`skirt.py`, 993 k cells). Beside the road the ground pass's shells stopped high on
+   the banks the road is cut into, leaving open faces (and, from above, a view into the void). Within
+   30 blocks of the strip's edge, but not within 40 of the tunnel, banks standing over the road are filled
+   with stone down to the road's foundations. Only air is filled.
+22. **Playback** (`playback.py`). The 2026 pole lap is turned into a 20-a-second path on the built
+   circuit: Antonelli, lap 27, 72.051 s.
+   - **Timing:** distance comes from the speed, pinned to the sector lines (s 1058 and 2470) at the
+     real sector times.
+   - **Line:** the sideways line comes from OpenF1's positions, inside the edges less half the car,
+     and follows the racing line in the tunnel.
+   - **`check`:** a 2 m car with its eye at 0.9 m meets no block, no ceiling under 2.5 m and no
+     off-road cell over the whole lap.
+   - **`play`:** moves a spectator player every tick, with speed, gear, throttle, brake and the lap
+     time on the action bar. A 15 s test held real time (300 ticks in 15.01 s, one late). It needs a
+     player online to be seen.
 
 The world was backed up first (`app/backups/world-v11-20261216-215033.tar.gz`; before steps 11 to
 14, `app/backups/world-v11-20261217-132608.tar.gz`; before the last race-day write,
@@ -241,8 +270,8 @@ Not measured yet:
   (Piscine–Rascasse), to at least 4 m.
 - **Braking markers** come from speed integrated over time and scaled to the lap, good to
   about ±15 m.
-- **Not drawn:** sector boards, the timing tower, TV cranes, advertising boards, the Nouvelle
-  chicane's escape road and sausage kerbs. There is no DRS in 2026.
+- **Not drawn:** sector boards, the timing tower, TV cranes and advertising boards outside the tunnel.
+  There is no DRS in 2026.
 - **Race-day kit** is from knowledge and the critics' kit list, placed by the track's stations: the
   stands' seat counts, the garages' team order and the footbridges' exact spots are not measured.
   9 of 20 marshal posts were left out for want of room behind the barrier.
@@ -284,7 +313,8 @@ Not measured yet:
 - **The 3 x 3 roof median** removes antennas and masts along with real small features.
 - **Eight landmarks are plain shells** until their builders make them: Hôtel de Paris, Fairmont,
   Sainte-Dévote chapel, Prince's Palace, Oceanographic Museum, Yacht Club, Stade Nautique
-  Rainier III (its diving tower). The Casino is built in detail.
+  Rainier III (its diving tower). The Casino is built in detail; grian's second pass squared its plan,
+  gave every block of it one cornice with a balustrade, and dressed the facades in regular bays.
 
 **Process**
 - **No undo.** Each pass is one build-list entry without an undo snapshot (tens of millions of

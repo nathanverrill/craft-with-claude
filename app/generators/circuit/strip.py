@@ -13,6 +13,8 @@ along the lap in metres (`s`, station 0 the finish line):
     shift:     [{"from", "to", "m"}]                             move the centre line left (+) or right
     kerbs:     [{"from", "to", "side": "left|right", "width": m}]   outside the white line
     runoff:    [{"from", "to", "side", "width": m, "surface": "asphalt|gravel|grass"}]
+    escape_roads: [{"from", "length": m, "left": m, "right": m, "barrier"}]  straight on, approach heading
+    sausages:  [{"from", "to", "side", "width": m}]  a raised yellow kerb just beyond the kerb
     barriers:  [{"from", "to", "side", "kind": "<a key of barrier_kinds>", "gap": m}]
     barrier_kinds: {"armco": {"stack": ["stone_brick_wall", ...], "fence": m}}
     default_barrier: {"kind": "armco", "gap": 0.5}
@@ -53,6 +55,7 @@ DEFAULT_KINDS = {
 }
 SURFACES = {"asphalt": BLOCKS["asphalt"], "gravel": "gravel", "grass": "grass_block", "pavement": "stone_bricks"}
 KERB_WHITE = BLOCKS["paint"]
+SAUSAGE = "yellow_concrete"   # a raised kerb behind a chicane's apex, one block over the road
 KERB_RED = BLOCKS["kerb"]
 
 
@@ -239,7 +242,7 @@ def plan(tr: Track) -> dict:
     def offer(x, z, d, s, zone, side, extra=None):
         key = (math.floor(x), math.floor(z))
         prev = best.get(key)
-        rank = 0 if zone in ("road", "paint", "kerb") else 1 if zone in ("runoff", "pit") else 2
+        rank = 0 if zone in ("road", "paint", "kerb", "sausage") else 1 if zone in ("runoff", "pit") else 2
         cand = (rank, abs(d), s, d, zone, side, extra)
         if prev is None or cand[:2] < prev[:2]:
             best[key] = cand
@@ -275,6 +278,23 @@ def plan(tr: Track) -> dict:
                     offer(q.real, q.imag, sign * d, s, "barrier", side, kind)
                 d += step
         s += step
+
+    for e in tr.cfg.get("escape_roads", []):
+        escape_road(tr, e, offer, step)
+    for sg in tr.cfg.get("sausages", []):
+        s = float(sg["from"])
+        while in_range(s, sg["from"], sg["to"], tr.n):
+            side = sg["side"]
+            sign = 1 if side == "left" else -1
+            half = tr.widths(s)[0 if side == "left" else 1]
+            kerb = at(tr.cfg.get("kerbs"), s, tr.n, side)
+            d0 = half + (kerb["width"] if kerb else 0.0)
+            d = d0
+            while d < d0 + sg.get("width", 0.5):
+                q = interp_c(tr.P, s) + interp_c(tr.N, s) * f.blocks(sign * d)
+                offer(q.real, q.imag, sign * d, s % tr.n, "sausage", side)
+                d += step
+            s = (s + step) % tr.n
 
     pit_cells = pit_lane(tr, best) if pit else {}
 
@@ -345,6 +365,8 @@ def plan(tr: Track) -> dict:
             block = KERB_RED if stripe else KERB_WHITE
         elif zone == "runoff":
             block = SURFACES.get(extra, BLOCKS["asphalt"])
+        elif zone == "sausage":
+            block = BLOCKS["asphalt"]
         elif zone == "gap":
             block = "stone_bricks"  # the pavement strip between the last line and the barrier
         if block:
@@ -353,6 +375,8 @@ def plan(tr: Track) -> dict:
                 cells[(x, y - k, z)] = "stone"
             for k in range(y + 1, top):
                 cells[(x, k, z)] = "air"
+            if zone == "sausage":
+                cells[(x, y + 1, z)] = SAUSAGE
             if tun:
                 cells[(x, top, z)] = "smooth_stone"
                 if near(s, [v for v in range(0, tr.n, 6)], 0.3) and abs(d) < 1.0:
@@ -393,6 +417,39 @@ def plan(tr: Track) -> dict:
             for k in range(round(kind.get("fence", 0) / f.vscale)):
                 cells[(x, y + 1 + len(kind["stack"]) + k, z)] = "iron_bars"
     return cells
+
+
+def escape_road(tr: Track, e: dict, offer, step: float) -> None:
+    """A straight escape road: from station `from` on the approach's heading for `length` m, from
+    `left` to `right` metres across (+ right of the heading), its own height from the nearest station,
+    leaving out what the scan shows as a building (surface over ground by more than 3 m); armco on its
+    outer (right) edge. It is run-off: the road and kerbs win where they meet."""
+    from generators.circuit.common import Raster
+    f = tr.f
+    G, S = Raster.load(f, "ground"), Raster.load(f, "surface")
+    a = int(e["from"])
+    h = tr.P[a] - tr.P[(a - 40) % tr.n]
+    h /= abs(h)
+    R = h * 1j                       # right of the heading (x east, z south)
+    lo, hi = e.get("left", -5.0), e.get("right", 4.0)
+    kind = tr.kinds.get(e.get("barrier", "armco"), tr.kinds["armco"])
+    k = a
+    m = 0.0
+    while m <= e["length"]:
+        c = tr.P[a] + h * f.blocks(m)
+        k = min(range(k - 5, k + 40), key=lambda i: abs(tr.P[i % tr.n] - c)) % tr.n
+        lat = lo
+        while lat <= hi + 0.5 + 1e-9:
+            q = c + R * f.blocks(lat)
+            x, z = math.floor(q.real), math.floor(q.imag)
+            if not (S.at(x, z) - G.at(x, z) > 3.0):
+                d = ((q - tr.P[k]) * tr.N[k].conjugate()).real * f.scale
+                if lat <= hi:
+                    offer(q.real, q.imag, d, k, "runoff", "right", e.get("surface", "asphalt"))
+                else:
+                    offer(q.real, q.imag, d, k, "barrier", "right", kind)
+            lat += step
+        m += step
 
 
 def osm_offsets(tr: Track, pit: dict) -> dict[int, float]:

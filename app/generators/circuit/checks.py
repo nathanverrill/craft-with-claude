@@ -22,6 +22,7 @@ from pathlib import Path
 APP = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(APP), str(APP / "generators")]
 from generators.circuit.common import Raster, say  # noqa: E402
+from generators.circuit.common import out_dir  # noqa: E402
 from generators.circuit.strip import BLOCKS, Track, interp, plan  # noqa: E402
 
 
@@ -57,6 +58,12 @@ def main() -> None:
     results["height"] = (bad / max(n, 1) <= 0.05, f"road within 1 block of the scan at {100 * (1 - bad / max(n, 1)):.1f}% of open stations")
 
     cells = plan(tr)
+    dressed = out_dir(a.slug) / "tunnel_cells.json"   # the tunnel pass dresses the strip's walls
+    if dressed.exists():
+        for k, b in json.loads(dressed.read_text()).items():
+            x, y, z = map(int, k.split(","))
+            if (x, y, z) in cells:
+                cells[(x, y, z)] = b
     keys = sorted(cells)[:: a.sample]
     wrong = [k for k in keys if world.block(*k).split("[")[0].removeprefix("minecraft:") != cells[k].split("[")[0]]
     results["strip"] = (len(wrong) <= 0.001 * len(keys), f"{len(keys) - len(wrong):,} of {len(keys):,} sampled strip cells as planned")
@@ -82,7 +89,9 @@ def main() -> None:
     for (x, y, z) in road[:: a.sample * 3]:
         s_air = 0
         for k in range(1, 6):
-            if world.block(x, y + k, z).removeprefix("minecraft:").split("[")[0] in ("air", "cave_air"):
+            if cells.get((x, y + k, z), "air") != "air":
+                s_air += 1      # planned there (a raised sausage kerb, a tunnel roof's lamp)
+            elif world.block(x, y + k, z).removeprefix("minecraft:").split("[")[0] in ("air", "cave_air"):
                 s_air += 1
         if s_air < 5:
             low.append((x, y, z))
