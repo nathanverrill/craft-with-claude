@@ -278,3 +278,6 @@ height in OpenStreetMap, every building technique the agents practise and every 
 - the cars themselves.
 
 There, the detail matters more than the size or the load. The stages don't care either way: `scale` in `frame.json` is a setting, so a showpiece is the same stages run with `scale: 2` in its own place.
+
+The exception planned so far is a whole circuit at 0.5 m: Monaco, in its own world
+(`monaco-circuit-plan.md`).
