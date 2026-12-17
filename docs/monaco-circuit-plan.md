@@ -74,38 +74,80 @@ other leagues' builds.
 Every pass goes in with `--by`, `--skills` and `--sources`, so every block's credit tag names the
 agent, its technique and the data behind it.
 
-## Race telemetry: the real laps
+## Race telemetry: playing a real lap on the built circuit
 
-The real cars' laps are part of the build, not an extra. They are used four ways, all by script
-(`openf1_align.py`, `f1_flythrough.py`), never traced by hand.
+The goal: pick a real lap (the 2026 pole lap first) and play it back on the circuit as built,
+with the car where the real car was, at the real speed, arriving at every timing line at the real
+time, and its telemetry on screen. This is designed fresh: earlier fly-through scripts and the
+way they used the data are not the basis.
 
-1. **Fitted to the world.** F1's position trace has its own frame. It is fitted to the built
-   centre line by a least-squares rotation, scale and shift (`openf1_align.py`), then kept in
-   world blocks. The positions run up to 18 m off the road (the tunnel), so they never set the
-   track's shape: they time it and check it.
-2. **Design input for the track.** adamsapple's track config takes from the pole lap:
-   - the braking points (brake on), so the braking markers stand where the real cars brake;
-   - the slowest speeds and gears, which mark the corners that need room for the line (the
-     hairpin, about 50 km/h);
-   - the kerbs the cars use, from the fitted positions at each apex;
-   - the DRS zone and the timing lines.
-3. **Checks** (step 12), each a number against a threshold:
-   - **distance:** the car's speed summed over the lap equals the built lap's length, within
-     0.5%;
-   - **corners:** each speed minimum falls within 5 m (10 blocks) of its built corner;
-   - **racing line:** the built line is close to the fitted positions at the apexes;
-   - **climb:** the trace's height, once fitted, matches the built road's rise between the
-     harbour and Casino Square;
-   - **lap time:** a replay along the built racing line, at the real speeds, finishes within
-     1% of the real lap time. A lap that is too long or too short shows up here first.
-4. **Replays and fly-throughs.** The camera rides the checked racing line at the real lap's
-   speed, pinned to the start, every numbered corner and the finish (`circuit-build-plan.md`,
-   stage 9). At 0.5 m a block, 300 km/h is 166 blocks a second, twice the chunk loading of a
-   real-size circuit, so chunks along the line are loaded before the camera arrives. Later:
-   several cars at once, each on its own fitted line, and a pit stop through the pit lane.
+### What a lap gives (OpenF1)
 
-The scripts read the frame's scale (metres per block), so the same telemetry plays at real size
-or at 0.5 m without a change.
+- **Car data**, about 4 samples a second: speed, throttle, brake, gear, rpm, DRS.
+- **Positions**, about 4 a second: x, y, z in F1's own frame (not latitude and longitude). They
+  can be several metres off the road, most of all in the tunnel.
+- **Laps**: the lap time and the three sector times, which are exact.
+
+### From telemetry to a path on the built track (one script, no agent)
+
+1. **Read the track from its blocks.** The built circuit is measured from the world itself:
+   the centre-line marker and the edges, every block (0.5 m). So the playback runs on what was
+   actually built, not on the plan's data (`WORLD_CONFIG.md`: a track can be found, measured and
+   replayed from its blocks alone).
+2. **Time to distance.** Distance along the lap at each moment is the speed summed over time,
+   then pinned so the car crosses each sector line at its exact sector time and the finish at
+   the exact lap time. The small difference is spread along each sector in proportion.
+3. **Where across the road.** F1's positions are fitted to the built centre line once (a
+   rotation, scale and shift). After that, only their sideways offset from the centre line is
+   used, smoothed, and kept inside the built edges, less half the car's width. The car keeps
+   the real driver's line (wide on entry, the apex, the kerb on exit) without ever leaving
+   the road.
+4. **Height and heading** come from the built road under the car and the path's own direction,
+   not from the telemetry.
+5. **Resampled to 20 a second**, the game's tick rate, with a smooth curve between samples.
+
+The result is a playback file in world blocks, 20 rows a second: time, x, y, z, heading, speed,
+gear, throttle, brake, DRS, lap time so far. It records its source and credit ("openf1.org", the
+session and driver) and the circuit build it was measured from. Because it is in blocks, the same
+lap plays at any scale.
+
+### Playing it
+
+The playback is run from this computer over the server connection, as a show, and leaves nothing
+in the world file.
+
+- **Camera:** the player, in spectator mode, is moved along the path every tick. There are three
+  views: onboard (at the driver's eye height), chase (behind and above), and trackside (fixed
+  points that switch as the car passes).
+- **On screen:** speed in km/h, gear, throttle and brake bars, DRS, the lap time and the gap to
+  the real time at each timing line (zero when the path is right).
+- **Speed:** real time by default; slow motion and pause for corners.
+- **Chunks:** at 0.5 m a block, 300 km/h is 166 blocks a second. The chunks ahead are loaded
+  before the car arrives and released behind it.
+- **A visible car:** a block-built car (`f1-car`, 4 × 11 blocks) cannot move at that speed, and
+  the rules keep entities out of the world. The camera is the car by default. A moving model,
+  shown only during playback and removed afterwards, is a later decision: it would work only for
+  Java players and never be saved into the world.
+- **Later:** several cars from the same session at once, each on its own line, and a lap through
+  the pit lane.
+
+### Telemetry in the build itself
+
+adamsapple's track config takes from the real laps:
+- braking markers where the cars brake;
+- room on the slowest corners (the hairpin, about 50 km/h);
+- the kerbs the cars use at each apex;
+- the DRS zone and the timing lines at their real places.
+
+### Checks (step 12), each a number against a threshold
+
+- **Distance:** the speed summed over the lap matches the built lap's length within 0.5% before
+  pinning; a bigger gap means the track is the wrong length.
+- **Corners:** each speed minimum falls within 10 blocks of its built corner.
+- **On the road:** every sample of the path is inside the built edges.
+- **Timing lines:** the car crosses each sector line within 0.05 s of the real sector time.
+- **Climb:** the fitted height trace matches the built road's rise from the harbour to Casino
+  Square.
 
 ## Who does what
 
@@ -134,9 +176,9 @@ capable.
 4. **Measure first:** the main straight (Boulevard Albert 1er) from the scan, against its real
    length. Correct the frame before going on.
 5. **Centre line and edges every metre**, from OpenStreetMap's lap, the photos and the scan's
-   kerb steps. Fit the OpenF1 pole lap to it. adamsapple decides kerbs, barriers, debris fences,
+   kerb steps. adamsapple decides kerbs, barriers, debris fences,
    braking markers and the pit lane from the photos and the telemetry, as a config.
-5a. **Racing line** inside the edges, by minimum curvature (`track_model.py racing_line`),
+5a. **Racing line** inside the edges, by minimum curvature (a shared script),
     checked against the fitted positions at the apexes.
 6. **Track strip by script:** asphalt, kerbs 2 blocks wide, paint, gutters, run-off, barriers, the
    pit lane, written offline with the server stopped (`bridge offline-put`). RCON is too slow at
@@ -150,8 +192,8 @@ capable.
 10. **Landmarks** by their builders, in passes, each put as it is written and checked with
     `bridge compare`.
 11. **Trees, gardens and cars.**
-11a. **Replay** the pole lap along the built racing line (`f1_flythrough.py`), onboard and chase,
-     at real speed.
+11a. **Playback:** build the playback file for the pole lap from the circuit's blocks and play it,
+     onboard, chase and trackside, at real speed.
 12. **Checks**, each printing one pass/fail line:
     - lap length within 0.5% of 3.337 km;
     - road width within 1 block of the photos at 95% of stations;
@@ -160,7 +202,7 @@ capable.
     - corners where MultiViewer puts them;
     - reserved track blocks only on the track;
     - clearance under the tunnel and every bridge;
-    - the telemetry checks above: distance, corners, racing line, climb and lap time.
+    - the telemetry checks above: distance, corners, on the road, timing lines and climb.
 
     Then the four reviews; only real failures go back to an agent.
 
@@ -170,6 +212,6 @@ capable.
   reviews. Everything else is scripts.
 - **The heaviest step** is writing about 4× the chunks offline, and the buildings at about 8× the
   blocks.
-- **Playing it:** fly-throughs load chunks twice as fast, and a view distance of 12 shows half as
+- **Playing it:** a playback loads chunks twice as fast, and a view distance of 12 shows half as
   far in metres. It is heavier for Bedrock phones.
 - **No deploy** unless asked.
