@@ -8,7 +8,12 @@ resolution: 1 block = 0.5 m. A rebuild from scratch: the earlier real-size Monac
 data already downloaded is. The general method is `circuit-build-plan.md`; this plan is where
 Monaco differs from it.
 
-Status: planned. Nothing fetched or built yet.
+Status (2026-12-16): steps 0-9 and 12's scripted checks done in world-v11 (the flat world), centred
+on x 3000, z 0. Scan and photos fetched; the area is the lap plus 300 m (the box's corners beyond, up
+to 234 m, left out); track config by adamsapple, district styles by keralis; ground and sea (22.6 M
+blocks), track strip (3.1 M) and 1,121 buildings (8.8 M) written offline; six checks pass. Still to
+do: the 9 landmarks (footprints left empty), trees and gardens, cars, the playback, the four reviews.
+Scripts: `app/generators/circuit/`.
 
 ## The principle
 

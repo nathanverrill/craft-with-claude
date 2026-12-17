@@ -2,14 +2,50 @@
 
 > Craft with Claude · © 2026 Nathan Verrill · [github.com/nathanverrill/craft-with-claude](https://github.com/nathanverrill/craft-with-claude) · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
-Where things stand on 15 December 2026, for a new session starting with no context. Read `CLAUDE.md` first: it holds the working rules (credit everyone, efficiency before brute force, scripts over agents for mechanical work). Running and fixing the stack is in `docs/runbook.md`; what everything does is in `docs/guide.md`; every command and setting is in `docs/reference.md`; what is left to do is in `docs/PLAN.md` ("To do").
+Where things stand on 16 December 2026, for a new session starting with no context. Read `CLAUDE.md` first: it holds the working rules (credit everyone, efficiency before brute force, scripts over agents for mechanical work). Running and fixing the stack is in `docs/runbook.md`; what everything does is in `docs/guide.md`; every command and setting is in `docs/reference.md`; what is left to do is in `docs/PLAN.md` ("To do").
+
+## Now: Monaco at 1 block = 0.5 m (16 December)
+
+The work in progress. Plan: `docs/monaco-circuit-plan.md` (its Status line). Sources, method,
+checks and every known issue: `app/generators/circuits/monaco05/README.md`; read it before going on.
+
+- **Where:** `world-v11`, the superflat world (grass at y 0), now the active world. The circuit's
+  area is the lap plus 300 m, centred on x 3000, z 0 (box x 1664..4336, z -1574..1573), sea at
+  y -16, 0.5 m a block across and up. Pole position: `tp @me 2272 -8 363`.
+- **Done (plan steps 0-9 and the scripted part of 12):**
+  - IGN LiDAR (50 cm) and IGN photos fetched, taking Nathan's "build ... per the plan" as the go;
+  - frame and feasibility;
+  - centre line: MultiViewer's trace map-matched onto OpenStreetMap, 3,322 m, -0.43%;
+  - track config by adamsapple;
+  - heights, with 41.9 m of climb;
+  - racing line;
+  - track strip (3.1 M blocks);
+  - ground and sea (22.6 M);
+  - 1,121 buildings (8.8 M) in four district styles by keralis.
+
+  All six checks in `checks.py` pass.
+- **Not done:**
+  1. The nine landmarks: their footprints are empty. Keralis's picks of builder, with OSM ids, are in `styles.json: landmarks`. alpine1 was named for the swimming pool stadium but is a critic, so choose a builder.
+  2. Trees and gardens (scar); cars (`f1-car`).
+  3. The pole-lap playback (step 11a) and the telemetry checks: fit the pole lap to the built line. Outside the tunnel, 9 samples are up to 1 m beyond the edges.
+  4. The four reviews (adamsapple-review, alpine1, fwhip, world-check).
+  5. Keralis's script asks: a tower sub-style for roofs over 30 m, and balconies.
+- **Nathan's open questions:** whether to start the landmark builders (about eight design agents: the biggest token cost left), and whether to run the pole-lap check.
+- **Uncommitted:**
+  - `app/generators/circuit/` (shared, scale-aware scripts: `frame`, `feasibility`, `centre`, `photos`, `strip`, `ground`, `buildings`, `checks`, `rasterize`, `common`);
+  - `app/generators/circuits/monaco05/` (`frame.json`, `track.json`, `track_config.json`, `styles.json`, `README.md`);
+  - `app/tests/test_circuit_shared.py`;
+  - the plan's status line and this file.
+
+  Commit when Nathan asks.
+- **To rerun any pass:** `PYTHONPATH=app python3 app/generators/circuit/<script>.py monaco05 plan|write --server-stopped`, from the repo root. Writes need the server stopped (`docker compose --project-directory app stop mc`, then `start mc`). Back up first with `app/scripts/backup.sh`, while the server runs. The backup before the first writes is `app/backups/world-v11-20261216-215033.tar.gz`. Passes have no undo snapshot: the backup is the undo. Order: `strip.py plan` (writes the strip mask the others keep out of), then ground, strip, buildings; then `checks.py`. Working files are in `app/out/circuit/monaco05/` (gitignored): the scan rasters (`*.f32`), the area mask, `stations.csv` (station to photo tile and pixel), and every pass's figures.
 
 ## State
 
-- **Branch:** `main`, 515 tests pass (`cd app && .venv/bin/python -m pytest -q`). Not pushed since the F1 work began: push when Nathan asks.
-- **World:** `world-v10`, the F1 world: all 25 circuits of the 2027 calendar plus Rwanda's proposed Bugesera circuit, at real size. The local server runs in Docker (`python3 -m bridge play`; stop with `docker compose --project-directory app down`). Command blocks are on (the F1 kit counter at the atlas).
+- **Branch:** `main`, 561 tests pass (`cd app && .venv/bin/python -m pytest -q`). Not pushed since the F1 work began: push when Nathan asks.
+- **Worlds:** `world-v11` (active, superflat: Monaco at 0.5 m). `world-v10` is the F1 world: all 25 circuits of the 2027 calendar plus Rwanda's proposed Bugesera circuit, at real size. The local server runs in Docker (`python3 -m bridge play`; stop with `docker compose --project-directory app down`). Command blocks are on (the F1 kit counter at the atlas).
 - **Apex (production):** a new server, Paper 26.3 build 277 with Geyser 2.12.2, Floodgate 2.2.5 and the MCXboxBroadcast extension (production Xbox account `craftwithclaude`), `auth-type: floodgate`, `enable-command-block=true`. The world release **F1 v1** is on the private repo `nathanverrill/craft-with-claude-worlds` as a GitHub Release (in two parts) with its credit fingerprint. **Upload to Apex through the panel or FileZilla, never the old FTP mirror:** FTPS uploads from this computer arrive cut short. `app/scripts/apex.sh` reads Apex's files (listings, configs, logs) safely.
-- **Running services:** none left running by the last session (the LEGO viewer, the phone page and every render were stopped).
+- **Running services:** the Minecraft server (world-v11) and the library container; no agents or background jobs.
 
 ## What was built recently (10 to 15 December)
 
@@ -36,3 +72,8 @@ Where things stand on 15 December 2026, for a new session starting with no conte
 - **Live puts leave a status open:** close it (`bridge status done ... --force` if old agent bars linger) and clear the beacon (`bridge beacons X1 Z1 X2 Z2 --clear`).
 - **The build list keeps only 200 entries;** the permanent record of who placed what is the `credit` events and `app/logs/credits_backfill.jsonl`.
 - **Spend limits:** heavy multi-agent passes hit the account's limit. Prefer scripts for mechanical passes.
+- **Scripts outside the bridge** must `os.chdir(app/)` and call `bridge.common.load_env()` before writing: without them `worlds.region_dir()` points at a world called "world" that does not exist, and the anvil writer cannot find the game version ("No chunk or level.dat says which game version"). `circuit/common.py: write_pass` does both.
+- **The formula-1 plugin is not installed** as a plugin, so `subagent_type: adamsapple` does not exist. Run it as a general-purpose agent that first reads `plugins/formula-1/agents/adamsapple.md` and its skills.
+- **Stopping the server for offline writes kicks players:** warn in chat a minute before (`bridge cmd "say ..."`).
+- **F1's positions drift in Monaco's tunnel** by up to about 18 m: never use them for the road's shape there.
+

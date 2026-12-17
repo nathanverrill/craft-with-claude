@@ -1,0 +1,473 @@
+"""Stages 4-7: the road's heights, the racing line and the track strip, from track.json and the
+designer's track config, at any scale.
+
+    PYTHONPATH=app python3 app/generators/circuit/strip.py <slug> heights     # track.json: y_m
+    PYTHONPATH=app python3 app/generators/circuit/strip.py <slug> racing      # track.json: racing
+    PYTHONPATH=app python3 app/generators/circuit/strip.py <slug> plan        # the strip's cells, counted
+    PYTHONPATH=app python3 app/generators/circuit/strip.py <slug> write --server-stopped
+
+The track config (`circuits/<slug>/track_config.json`, the track designer's) gives, by distance
+along the lap in metres (`s`, station 0 the finish line):
+
+    width:     [{"from": s, "to": s, "left": m, "right": m}]    half widths from the centre line
+    shift:     [{"from", "to", "m"}]                             move the centre line left (+) or right
+    kerbs:     [{"from", "to", "side": "left|right", "width": m}]   outside the white line
+    runoff:    [{"from", "to", "side", "width": m, "surface": "asphalt|gravel|grass"}]
+    barriers:  [{"from", "to", "side", "kind": "<a key of barrier_kinds>", "gap": m}]
+    barrier_kinds: {"armco": {"stack": ["stone_brick_wall", ...], "fence": m}}
+    default_barrier: {"kind": "armco", "gap": 0.5}
+    tunnels:   [{"from", "to", "height": m}]                    road on a straight grade, walls and roof
+    pit:       {"from", "to", "side", "offset": m, "width": m, "taper": m, "wall": "<kind>"}
+    lines:     {"start": s, "grid": {"first": s, "slots": n, "spacing": m}, "timing": [s, ...],
+                "braking": [{"s": corner s, "side", "at": [150, 100, 50]}], "drs": [{"from", "to"}]}
+    racing_line: true | false
+
+Ranges may wrap past the finish (from > to). Anything missing has a default.
+"""
+from __future__ import annotations
+
+import argparse
+import bisect
+import json
+import math
+import sys
+from pathlib import Path
+
+APP = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(APP), str(APP / "generators")]
+from generators.circuit.common import Frame, Raster, circuit_dir, out_dir, say, write_pass  # noqa: E402
+
+BLOCKS = json.loads((APP / "generators" / "track_blocks.json").read_text())
+CAR_HALF_M = 1.0
+OPEN_AIR_M = 6.0        # air cleared over the open road
+FILL_M = 1.5            # filler under the road surface
+DEFAULT_KINDS = {
+    # stacks bottom up, on the road's own level; "fence" metres of iron bars above (debris fence)
+    "armco": {"stack": ["polished_andesite", "stone_brick_wall"], "fence": 0},
+    "armco_fence": {"stack": ["polished_andesite", "stone_brick_wall"], "fence": 3.0},
+    "concrete": {"stack": ["smooth_stone", "smooth_stone"], "fence": 0},
+    "concrete_fence": {"stack": ["smooth_stone", "smooth_stone"], "fence": 3.0},
+    "tyres": {"stack": ["black_wool", "black_wool"], "fence": 0},
+    "pit_wall": {"stack": ["smooth_stone", "smooth_stone", "smooth_stone"], "fence": 2.0},
+    "none": {"stack": [], "fence": 0},
+}
+SURFACES = {"asphalt": BLOCKS["asphalt"], "gravel": "gravel", "grass": "grass_block", "pavement": "stone_bricks"}
+KERB_WHITE = BLOCKS["paint"]
+KERB_RED = BLOCKS["kerb"]
+
+
+# ------------------------------------------------------------------ config by distance
+
+def in_range(s: float, a: float, b: float, n: float) -> bool:
+    return a <= s <= b if a <= b else (s >= a or s <= b)
+
+
+def at(items, s: float, n: float, side: str | None = None):
+    """The last item whose range holds s (and side, if given)."""
+    hit = None
+    for it in items or ():
+        if side and it.get("side", side) != side:
+            continue
+        if in_range(s, it["from"], it["to"], n):
+            hit = it
+    return hit
+
+
+class Track:
+    def __init__(self, slug: str):
+        self.slug = slug
+        self.f = Frame.load(slug)
+        self.path = circuit_dir(slug) / "track.json"
+        self.t = json.loads(self.path.read_text())
+        cp = circuit_dir(slug) / "track_config.json"
+        self.cfg = json.loads(cp.read_text()) if cp.exists() else {}
+        self.C = [complex(x, z) for x, z in self.t["centre"]]
+        self.n = len(self.C)            # stations, one a metre
+        self.L = float(self.n)          # lap in metres (station spacing 1 m)
+        self.kinds = {**DEFAULT_KINDS, **self.cfg.get("barrier_kinds", {})}
+        self._shifted()
+
+    def save(self) -> None:
+        self.path.write_text(json.dumps(self.t, separators=(",", ":")) + "\n")
+
+    def _shifted(self) -> None:
+        """The centre with the config's shifts applied, smoothed where a shift starts and ends."""
+        sh = [0.0] * self.n
+        for i in range(self.n):
+            it = at(self.cfg.get("shift"), i, self.n)
+            sh[i] = it["m"] if it else 0.0
+        sh = smooth(sh, 15)
+        N = self.normals(self.C)
+        self.P = [self.C[i] + N[i] * self.f.blocks(sh[i]) for i in range(self.n)]
+        self.N = self.normals(self.P)
+
+    def normals(self, P):
+        n = len(P)
+        out = []
+        for i in range(n):
+            d = P[(i + 2) % n] - P[i - 2]
+            d = d / abs(d) if abs(d) else 1
+            out.append(d * -1j)  # left of the direction of travel (x east, z south)
+        return out
+
+    def widths(self, i: float) -> tuple[float, float]:
+        it = at(self.cfg.get("width"), i, self.n)
+        if it:
+            return it["left"], it["right"]
+        m = self.t["map"][int(i) % self.n]
+        w = None
+        try:
+            w = float(str(m.get("width") or "0").split()[0])
+        except (ValueError, IndexError):
+            pass
+        if not w:
+            lanes = int(m.get("lanes") or 3) if str(m.get("lanes") or "").isdigit() else 3
+            w = max(9.0, min(16.0, lanes * 3.5))
+        return w / 2, w / 2
+
+    def tunnel(self, i: float):
+        return at(self.cfg.get("tunnels"), i, self.n)
+
+
+def smooth(v: list[float], k: int, closed: bool = True) -> list[float]:
+    n = len(v)
+    h = k // 2
+    if closed:
+        ext = v[-h:] + v + v[:h]
+    else:
+        ext = [v[0]] * h + v + [v[-1]] * h
+    acc = [0.0]
+    for x in ext:
+        acc.append(acc[-1] + x)
+    return [(acc[i + k] - acc[i]) / k for i in range(n)]
+
+
+def median_filter(v: list[float], k: int) -> list[float]:
+    n, h = len(v), k // 2
+    return [sorted(v[(i + j) % n] for j in range(-h, h + 1))[h] for i in range(n)]
+
+
+def interp(v: list[float], s: float) -> float:
+    n = len(v)
+    i = math.floor(s)
+    u = s - i
+    return v[i % n] * (1 - u) + v[(i + 1) % n] * u
+
+
+def interp_c(v: list[complex], s: float) -> complex:
+    n = len(v)
+    i = math.floor(s)
+    u = s - i
+    return v[i % n] * (1 - u) + v[(i + 1) % n] * u
+
+
+# ------------------------------------------------------------------ heights
+
+def heights(tr: Track) -> dict:
+    """The road's height every metre, in metres above sea: the scan's ground across the road at each
+    station (median of five points), with tunnels on a straight grade between their ends, then
+    smoothed along the lap."""
+    g = Raster.load(tr.f, "ground")
+    raw = []
+    for i in range(tr.n):
+        p, nrm = tr.P[i], tr.N[i]
+        vals = [g.bilinear((p + nrm * tr.f.blocks(d)).real, (p + nrm * tr.f.blocks(d)).imag) for d in (-3, -1.5, 0, 1.5, 3)]
+        vals = [v for v in vals if not math.isnan(v)]
+        raw.append(sorted(vals)[len(vals) // 2] if vals else math.nan)
+    inside = [bool(tr.tunnel(i)) or math.isnan(raw[i]) for i in range(tr.n)]
+    y = list(raw)
+    # straight grade across every run of tunnel (or missing) stations
+    i = 0
+    while i < tr.n:
+        if not inside[i]:
+            i += 1
+            continue
+        j = i
+        while j < tr.n + i and inside[j % tr.n]:
+            j += 1
+        a, b = raw[(i - 1) % tr.n], raw[j % tr.n]
+        span = j - i + 1
+        for k in range(i, j):
+            y[k % tr.n] = a + (b - a) * (k - i + 1) / span
+        i = j
+    y = smooth(median_filter(y, 9), 15)
+    grades = [abs(y[(i + 4) % tr.n] - y[i]) / 4 for i in range(tr.n)]
+    tr.t["y_m"] = [round(v, 2) for v in y]
+    tr.t["heights_source"] = "IGN LiDAR HD ground (Etalab Open Licence 2.0), median across the road, tunnels graded"
+    tr.save()
+    climb = max(y) - min(y)
+    dev = sorted(abs(y[i] - raw[i]) for i in range(tr.n) if not inside[i])
+    p95 = dev[int(0.95 * len(dev))] if dev else 0
+    return {"climb_m": round(climb, 1), "max_grade": round(max(grades), 3), "p95_off_scan_m": round(p95, 2),
+            "tunnel_m": sum(inside), "low_m": round(min(y), 1), "high_m": round(max(y), 1)}
+
+
+# ------------------------------------------------------------------ racing line
+
+def racing(tr: Track) -> dict:
+    import track_model as tm
+    left, right = [], []
+    for i in range(tr.n):
+        l, r = tr.widths(i)
+        left.append(tr.f.blocks(l))
+        right.append(tr.f.blocks(r))
+    tm.CAR_HALF = tr.f.blocks(CAR_HALF_M) + 0.5
+    a = tm.racing_line(tr.P, tr.N, left, right, iters=200)
+    tr.t["racing"] = [round(tr.f.scale * v, 2) for v in a]  # metres, + left of the shifted centre
+    tr.save()
+    P = [tr.P[i] + tr.N[i] * a[i] for i in range(tr.n)]
+    k = tm.curvature(P)
+    return {"max_offset_m": round(max(abs(v) for v in tr.t["racing"]), 1),
+            "min_radius_m": round(tr.f.scale / max(abs(x) for x in k), 1)}
+
+
+# ------------------------------------------------------------------ the strip
+
+def plan(tr: Track) -> dict:
+    """Every cell of the strip: {(x, y, z): block}. Swept every quarter metre along and across; a
+    cell takes the sample nearest the centre line."""
+    f = tr.f
+    if "y_m" not in tr.t:
+        raise SystemExit("No heights yet: run `strip.py <slug> heights` first.")
+    Y = tr.t["y_m"]
+    A = tr.t.get("racing") if tr.cfg.get("racing_line", True) else None
+    dflt = tr.cfg.get("default_barrier", {"kind": "armco_fence", "gap": 0.5})
+    lines = tr.cfg.get("lines", {})
+    pit = tr.cfg.get("pit")
+    step = 0.25 if f.scale <= 0.5 else 0.5
+    best: dict[tuple[int, int], tuple] = {}
+
+    def offer(x, z, d, s, zone, side, extra=None):
+        key = (math.floor(x), math.floor(z))
+        prev = best.get(key)
+        rank = 0 if zone in ("road", "paint", "kerb") else 1 if zone in ("runoff", "pit") else 2
+        cand = (rank, abs(d), s, d, zone, side, extra)
+        if prev is None or cand[:2] < prev[:2]:
+            best[key] = cand
+
+    s = 0.0
+    while s < tr.n:
+        p = interp_c(tr.P, s)
+        nrm = interp_c(tr.N, s)
+        nrm = nrm / abs(nrm)
+        l, r = tr.widths(s)
+        for side, half, sign in (("left", l, 1), ("right", r, -1)):
+            kerb = at(tr.cfg.get("kerbs"), s, tr.n, side)
+            kw = kerb["width"] if kerb else 0.0
+            ro = at(tr.cfg.get("runoff"), s, tr.n, side)
+            rw = ro["width"] if ro else 0.0
+            bar = at(tr.cfg.get("barriers"), s, tr.n, side) or dflt
+            gap = bar.get("gap", 0.5)
+            kind = tr.kinds.get(bar.get("kind", "armco"), tr.kinds["armco"])
+            outer = half + kw + rw + gap
+            d = 0.0
+            while d <= outer + f.scale + 1e-9:
+                q = p + nrm * f.blocks(sign * d)
+                if d <= half:
+                    zone = "paint" if d > half - f.scale else "road"
+                    offer(q.real, q.imag, sign * d, s, zone, side)
+                elif d <= half + kw:
+                    offer(q.real, q.imag, sign * d, s, "kerb", side, d - half)
+                elif d <= half + kw + rw:
+                    offer(q.real, q.imag, sign * d, s, "runoff", side, ro.get("surface", "asphalt"))
+                elif d <= outer:
+                    offer(q.real, q.imag, sign * d, s, "gap", side)
+                else:
+                    offer(q.real, q.imag, sign * d, s, "barrier", side, kind)
+                d += step
+        s += step
+
+    # the pit lane: a band beside the track, tapering into the track's edge at both ends
+    pit_cells = {}
+    if pit:
+        a, b = pit["from"], pit["to"]
+        span = (b - a) % tr.n
+        sign = 1 if pit.get("side", "right") == "left" else -1
+        wall = tr.kinds.get(pit.get("wall", "pit_wall"))
+        taper = pit.get("taper", 60)
+        u = 0.0
+        while u <= span:
+            s = (a + u) % tr.n
+            p, nrm = interp_c(tr.P, s), interp_c(tr.N, s)
+            nrm = nrm / abs(nrm)
+            l, r = tr.widths(s)
+            half = l if sign > 0 else r
+            ramp = min(1.0, u / taper, (span - u) / taper)
+            ramp = ramp * ramp * (3 - 2 * ramp)
+            off = half + ramp * pit["offset"]
+            pw = pit["width"] / 2
+            d = off - pw
+            while d <= off + pw + 1.0:
+                q = p + nrm * f.blocks(sign * d)
+                key = (math.floor(q.real), math.floor(q.imag))
+                if d > off + pw:
+                    zone = "pitwall_out"
+                elif d < half + 0.5:
+                    zone = None
+                else:
+                    zone = "pit"
+                if zone and key not in pit_cells:
+                    pit_cells[key] = (s, zone, abs(d - off) > pw - f.scale)
+                d += step
+            # the wall between track and pit lane, once the lane is clear of the track
+            if ramp > 0.6 and wall:
+                dw = half + (off - pw - half) / 2
+                q = p + nrm * f.blocks(sign * dw)
+                pit_cells[(math.floor(q.real), math.floor(q.imag))] = (s, "pitwall", False)
+            u += step
+
+    cells: dict[tuple[int, int, int], str] = {}
+    tr.tunnel_cols = {k for k, v in best.items() if tr.tunnel(v[2])}
+    open_air = round(OPEN_AIR_M / f.vscale)
+    fill = max(1, round(FILL_M / f.vscale))
+    lodestone_at = {}
+    every = BLOCKS.get("centre_marker_every_m", 10)
+    for i in range(0, tr.n, every):
+        p = tr.P[i]
+        lodestone_at[(math.floor(p.real), math.floor(p.imag))] = i
+    start = lines.get("start", 0.0)
+    timing = lines.get("timing", [])
+    grid = lines.get("grid")
+    grid_marks = []
+    if grid:
+        for k in range(grid.get("slots", 20)):
+            grid_marks.append(((grid["first"] - k * grid.get("spacing", 8)) % tr.n, "left" if k % 2 == 0 else "right"))
+    braking = []
+    for bk in lines.get("braking", []):
+        for dist in bk.get("at", [150, 100, 50]):
+            braking.append(((bk["s"] - dist) % tr.n, bk.get("side", "right")))
+
+    def near(s, targets, tol):
+        return any(abs((s - t + tr.n / 2) % tr.n - tr.n / 2) <= tol for t in targets)
+
+    for (x, z), (_, _, s, d, zone, side, extra) in best.items():
+        y = f.y(interp(Y, s))
+        tun = tr.tunnel(s)
+        top = y + (round(tun["height"] / f.vscale) if tun else open_air)
+        block = None
+        if zone in ("road", "paint"):
+            block = BLOCKS["asphalt"]
+            if zone == "paint":
+                block = BLOCKS["paint"]
+            elif A and abs(d - interp(A, s)) < f.scale:
+                block = BLOCKS["racing_line"] if BLOCKS["racing_line"] != "off" else BLOCKS["asphalt"]
+            if near(s, [start] + timing, f.scale / 2):
+                block = BLOCKS["paint"]
+            for gs, gside in grid_marks:
+                l, r = tr.widths(s)
+                if gside == side and near(s, [gs], f.scale / 2) and abs(d) > 1.0:
+                    block = BLOCKS["paint"]
+            for bs, bside in braking:
+                if bside == side and near(s, [bs], 0.75) and zone == "paint":
+                    block = "black_concrete"
+        elif zone == "kerb":
+            stripe = math.floor(s / 1.0) % 2  # 1 m stripes
+            block = KERB_RED if stripe else KERB_WHITE
+        elif zone == "runoff":
+            block = SURFACES.get(extra, BLOCKS["asphalt"])
+        elif zone == "gap":
+            block = "stone_bricks"  # the pavement strip between the last line and the barrier
+        if block:
+            cells[(x, y, z)] = block
+            for k in range(1, fill + 1):
+                cells[(x, y - k, z)] = "stone"
+            for k in range(y + 1, top):
+                cells[(x, k, z)] = "air"
+            if tun:
+                cells[(x, top, z)] = "smooth_stone"
+                if near(s, [v for v in range(0, tr.n, 6)], 0.3) and abs(d) < 1.0:
+                    cells[(x, top, z)] = "sea_lantern"
+        elif zone == "barrier":
+            cells[(x, y, z)] = "stone"
+            for k in range(1, fill + 1):
+                cells[(x, y - k, z)] = "stone"
+            stack = extra["stack"]
+            for k, b in enumerate(stack):
+                cells[(x, y + 1 + k, z)] = b
+            fence = round(extra.get("fence", 0) / f.vscale)
+            for k in range(fence):
+                cells[(x, y + 1 + len(stack) + k, z)] = "iron_bars"
+            if tun:  # the tunnel's walls rise from the barrier to its roof
+                for k in range(y + 1 + len(stack), top + 1):
+                    cells[(x, k, z)] = "smooth_stone"
+        if (x, z) in lodestone_at and zone in ("road", "paint"):
+            cells[(x, y - 1, z)] = BLOCKS["centre_marker"]
+
+    for (x, z), (s, zone, edge) in pit_cells.items():
+        if (x, z) in best and best[(x, z)][4] in ("road", "paint", "kerb"):
+            continue
+        y = f.y(interp(Y, s))
+        if zone == "pit":
+            cells[(x, y, z)] = BLOCKS["paint"] if edge else BLOCKS["asphalt"]
+            for k in range(1, fill + 1):
+                cells[(x, y - k, z)] = "stone"
+            cells[(x, y - 1, z)] = BLOCKS["pit_lane"]
+            for k in range(y + 1, y + open_air):
+                cells[(x, k, z)] = "air"  # the lane wins over a track barrier where it tapers in
+        elif zone in ("pitwall", "pitwall_out") and pit:
+            kind = tr.kinds.get(pit.get("wall", "pit_wall"))
+            cells[(x, y, z)] = "stone"
+            for k, b in enumerate(kind["stack"]):
+                cells[(x, y + 1 + k, z)] = b
+            for k in range(round(kind.get("fence", 0) / f.vscale)):
+                cells[(x, y + 1 + len(kind["stack"]) + k, z)] = "iron_bars"
+    return cells
+
+
+def save_mask(tr: Track, cells: dict) -> dict:
+    """The columns the strip owns, "x,z" -> [lowest y, highest y, 1 if under a tunnel roof], saved
+    for the other passes: they keep out of these columns (over a tunnel, out of them up to its roof)."""
+    mask: dict[str, list[int]] = {}
+    for (x, y, z) in cells:
+        m = mask.setdefault(f"{x},{z}", [y, y, int((x, z) in tr.tunnel_cols)])
+        m[0], m[1] = min(m[0], y), max(m[1], y)
+    (out_dir(tr.slug) / "strip_mask.json").write_text(json.dumps(mask))
+    return mask
+
+
+def load_mask(slug: str) -> dict[tuple[int, int], tuple[int, int, int]]:
+    p = out_dir(slug) / "strip_mask.json"
+    if not p.exists():
+        return {}
+    return {tuple(map(int, k.split(","))): tuple(v) for k, v in json.loads(p.read_text()).items()}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("slug")
+    ap.add_argument("what", choices=["heights", "racing", "plan", "write", "mask"])
+    ap.add_argument("--server-stopped", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+    tr = Track(a.slug)
+    if a.what == "heights":
+        h = heights(tr)
+        ok = h["max_grade"] < 0.20
+        say(f"{'PASS' if ok else 'FAIL'} heights: climb {h['climb_m']} m ({h['low_m']}..{h['high_m']} m), max grade "
+            f"{100 * h['max_grade']:.1f}%, 95% within {h['p95_off_scan_m']} m of the scan, {h['tunnel_m']} m graded", a.slug, h, "heights")
+    elif a.what == "racing":
+        r = racing(tr)
+        say(f"racing line: furthest {r['max_offset_m']} m from centre, tightest radius {r['min_radius_m']} m", a.slug, r, "racing")
+    elif a.what in ("plan", "mask"):
+        cells = plan(tr)
+        from collections import Counter
+        c = Counter(cells.values())
+        mask = save_mask(tr, cells)
+        say(f"strip: {len(cells):,} cells over {len(mask):,} columns", a.slug, dict(c.most_common()), "strip_plan")
+    else:
+        cells = plan(tr)
+        save_mask(tr, cells)
+
+        def cells_for(box):
+            x1, z1, x2, z2 = box
+            return {k: v for k, v in cells.items() if x1 <= k[0] <= x2 and z1 <= k[2] <= z2}
+        fig = write_pass(a.slug, "monaco05-track-strip" if a.slug == "monaco05" else f"{a.slug}-track-strip",
+                         "Monaco circuit per the plan: the track strip", "adamsapple", cells_for, tr.f.box,
+                         skills=["adamsapple-build", "adamsapple-convert"],
+                         sources=["OpenStreetMap", "MultiViewer", "IGN LiDAR HD", "IGN aerial photos"],
+                         server_stopped=a.server_stopped, dry_run=a.dry_run)
+        say(f"strip written: {fig['cells']:,} cells, {fig['chunks']} chunks in {fig['seconds']}s", a.slug, fig, "strip_write")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,251 @@
+"""Stage 9: every building footprint raised to the scan's own roof, in its district's style, at any
+scale.
+
+    PYTHONPATH=app python3 app/generators/circuit/buildings.py <slug> plan
+    PYTHONPATH=app python3 app/generators/circuit/buildings.py <slug> write --server-stopped
+
+Footprints are OpenStreetMap's buildings. Each cell's roof is the scan's surface there (capped at the
+build limit); the roof's own shape (pitches, setbacks, penthouses) comes from the scan cell by cell.
+Outer walls go from the ground to the roof; inside, only the roof and the faces between roof heights:
+a building is a shell, as the world's rules ask. Landmarks named in the style config's `landmarks`
+are left out: their builders make them.
+
+The style config (`circuits/<slug>/styles.json`, the district designer's):
+
+    {"districts": [{"name": "...", "polygon": [[lat, lon], ...]}, ...],   first match wins
+     "default": "<district name>",
+     "styles": {"<district name>": {
+         "walls": ["white_terracotta", ...],      one per building, chosen by its id
+         "trim": "smooth_quartz",                 floor bands and corners
+         "window": "light_gray_stained_glass_pane" or a block, "shopfront": "glass" (ground floor),
+         "roof_flat": "smooth_stone", "roof_pitched": "terracotta", "parapet": "smooth_quartz_slab",
+         "floor_m": 3.0, "bay_m": 3.5, "window_w_m": 1.5, "window_h_m": 1.5, "sill_m": 0.9,
+         "shutters": "green_terracotta" or null, "balcony": "iron_bars" or null}},
+     "landmarks": [{"name": "...", "osm_ids": [..], "builder": "..."}]}
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+import zlib
+from collections import Counter
+from pathlib import Path
+
+APP = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(APP), str(APP / "generators")]
+from generators.circuit.common import GEO, TOP_Y, Frame, Raster, area_mask, circuit_dir, say, write_pass  # noqa: E402
+from generators.circuit.rasterize import fill, features, rings_of, ring_xz  # noqa: E402
+from generators.circuit.strip import load_mask  # noqa: E402
+
+AREA_M = 300.0
+MIN_HEIGHT_M = 2.0      # a footprint whose roof the scan puts lower than this over the ground is a shelter
+SCAN_MIN_M2 = 40.0      # the smallest building found in the scan alone
+PITCHED = 0.35          # roof rise per block across that reads as a pitched roof
+
+DEFAULT_STYLE = {"walls": ["white_terracotta", "smooth_sandstone", "light_gray_terracotta"], "trim": "smooth_quartz",
+                 "window": "light_gray_stained_glass_pane", "shopfront": "glass", "roof_flat": "smooth_stone",
+                 "roof_pitched": "terracotta", "parapet": "smooth_quartz", "floor_m": 3.0, "bay_m": 3.5,
+                 "window_w_m": 1.5, "window_h_m": 1.5, "sill_m": 0.9, "shutters": None, "balcony": None}
+
+
+def inside(poly, lat, lon) -> bool:
+    hit = False
+    for (a1, o1), (a2, o2) in zip(poly, poly[1:] + poly[:1]):
+        if (a1 > lat) != (a2 > lat) and lon < o1 + (lat - a1) * (o2 - o1) / (a2 - a1):
+            hit = not hit
+    return hit
+
+
+class Buildings:
+    def __init__(self, slug: str, osm: str):
+        self.slug = slug
+        self.f = f = Frame.load(slug)
+        self.G, self.S = Raster.load(f, "ground"), Raster.load(f, "surface")
+        self.area = area_mask(f, AREA_M)
+        self.mask = load_mask(slug)
+        sp = circuit_dir(slug) / "styles.json"
+        self.cfg = json.loads(sp.read_text()) if sp.exists() else {}
+        skip = {i for lm in self.cfg.get("landmarks", []) for i in lm.get("osm_ids", [])}
+        self.items = []   # (id, district, cells)
+        owned: set = set()
+        feats = [ft for ft in features(GEO / osm) if ("building" in ft.get("tags", {}) or "building:part" in ft.get("tags", {}))
+                 and rings_of(ft) and ft["id"] not in skip]
+        # parts first (they carry their own heights), then whole buildings fill what parts leave
+        feats.sort(key=lambda ft: 0 if "building:part" in ft["tags"] else 1)
+        for ft in feats:
+            cells = fill([ring_xz(f, r) for r in rings_of(ft)], clip=f.box) - owned
+            cells = {c for c in cells if self._in_area(c)}
+            if not cells:
+                continue
+            owned |= cells
+            lat, lon = f.latlon(*next(iter(cells)))
+            self.items.append((ft["id"], self.district(lat, lon), cells, ft["tags"]))
+        self.skipped = len(skip)
+        self.from_scan = self._scan_buildings(owned)
+
+    def _scan_buildings(self, owned: set) -> int:
+        """Buildings the map lacks: connected patches of smooth roof standing well over the ground
+        (trees are rough, the sea is left to the sea), at least SCAN_MIN_M2 in plan."""
+        f, G, S, cols, rows = self.f, self.G.v, self.S.v, self.f.cols, self.f.rows
+        tall = bytearray(cols * rows)  # 1 tall, 2 tall and smooth
+        for r in range(1, rows - 1):
+            for c in range(1, cols - 1):
+                j = r * cols + c
+                if not self.area[j]:
+                    continue
+                g, s = G[j], S[j]
+                if g != g or s != s or g <= 0.3 or s - g < 3.0:
+                    continue
+                if (f.x0 + c, f.z0 + r) in owned:
+                    continue
+                rough = max(abs(S[j + d] - s) for d in (-1, 1, -cols, cols, -cols - 1, -cols + 1, cols - 1, cols + 1))
+                tall[j] = 2 if rough <= 0.6 else 1
+        seen = bytearray(cols * rows)
+        found = 0
+        min_cells = SCAN_MIN_M2 / (f.scale * f.scale)
+        for j0 in range(cols * rows):
+            if tall[j0] != 2 or seen[j0]:
+                continue
+            comp, stack = [], [j0]
+            seen[j0] = 1
+            while stack:
+                j = stack.pop()
+                comp.append(j)
+                for d in (-1, 1, -cols, cols):
+                    k = j + d
+                    if 0 <= k < cols * rows and not seen[k] and (tall[k] == 2 or (tall[k] == 1 and tall[j] == 2)):
+                        seen[k] = 1
+                        stack.append(k)
+            if len(comp) < min_cells:
+                continue
+            cells = {(f.x0 + j % cols, f.z0 + j // cols) for j in comp}
+            lat, lon = f.latlon(*min(cells))
+            found += 1
+            self.items.append((f"scan-{found}", self.district(lat, lon), cells, {}))
+        return found
+
+    def _in_area(self, c) -> bool:
+        cc, rr = c[0] - self.f.x0, c[1] - self.f.z0
+        return 0 <= cc < self.f.cols and 0 <= rr < self.f.rows and self.area[rr * self.f.cols + cc]
+
+    def district(self, lat, lon) -> str:
+        for d in self.cfg.get("districts", []):
+            if inside(d["polygon"], lat, lon):
+                return d["name"]
+        return self.cfg.get("default", "default")
+
+    def style(self, district: str) -> dict:
+        return {**DEFAULT_STYLE, **self.cfg.get("styles", {}).get(district, {})}
+
+    def building(self, bid, district, cells, tags) -> dict:
+        f = self.f
+        st = self.style(district)
+        wall = st["walls"][zlib.crc32(str(bid).encode()) % len(st["walls"])]
+        ground = {c: self.G.at(*c) for c in cells}
+        gvals = sorted(v for v in ground.values() if not math.isnan(v))
+        if not gvals:
+            return {}
+        base_m = gvals[len(gvals) // 10]  # the low side of the plot: the building stands on it
+        base = f.y(base_m)
+        roof = {}
+        for c in cells:
+            s = self.S.at(*c)
+            g = ground[c] if not math.isnan(ground[c]) else base_m
+            if math.isnan(s) or s - g < MIN_HEIGHT_M:
+                s = g + MIN_HEIGHT_M if math.isnan(s) else max(s, g + MIN_HEIGHT_M)
+            roof[c] = min(TOP_Y - 1, f.y(s))
+        # smooth single-cell spikes (antennas, trees overhanging): a median of the 3x3
+        sm = {}
+        for (x, z), y in roof.items():
+            ring = sorted(roof.get((x + dx, z + dz), y) for dx in (-1, 0, 1) for dz in (-1, 0, 1))
+            sm[(x, z)] = ring[4]
+        roof = sm
+        floor = max(2, round(st["floor_m"] / f.vscale))
+        bay = max(3, round(st["bay_m"] / f.scale))
+        win_w = max(1, round(st["window_w_m"] / f.scale))
+        win_h = max(1, min(round(st["window_h_m"] / f.vscale), floor - 1 - max(1, round(st["sill_m"] / f.vscale))))
+        sill = max(1, round(st["sill_m"] / f.vscale))
+        out = {}
+        for (x, z), top in roof.items():
+            m = self.mask.get((x, z))
+            low_ground = f.y(ground[(x, z)]) if not math.isnan(ground[(x, z)]) else base
+            start = min(base, low_ground)
+            if m:
+                if not m[2]:
+                    continue
+                start = max(start, m[1] + 1)  # over a tunnel: from its roof up
+                if top <= start:
+                    continue
+            outside = [(dx, dz) for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (x + dx, z + dz) not in roof]
+            nb = [roof.get((x + dx, z + dz), top) for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+            slope = max(abs(top - v) for v in nb)
+            pitched = 0 < slope * f.vscale / f.scale <= PITCHED * 4 and slope <= 2
+            out[(x, top, z)] = st["roof_pitched"] if pitched else st["roof_flat"]
+            if outside:
+                # an outer wall: ground to roof, windows in bays, trim bands at each floor
+                u = z if outside[0][0] else x  # along the facade
+                corner = len(outside) > 1
+                for y in range(start, top):
+                    h = y - base
+                    if corner:
+                        b = st["trim"]
+                    elif h >= 0 and h % floor == 0 and h > 0:
+                        b = st["trim"]
+                    elif 1 <= h < floor - 1 and 1 <= (u % bay) < bay - 1:
+                        b = st["shopfront"]  # piers either side of each bay
+                    elif h > 0 and (u % bay) < win_w and sill <= (h % floor) < sill + win_h:
+                        b = st["window"]
+                    elif h > 0 and st.get("shutters") and (u % bay) in (win_w, bay - 1) and sill <= (h % floor) < sill + win_h:
+                        b = st["shutters"]
+                    else:
+                        b = wall
+                    out[(x, y, z)] = b
+                if not pitched and st.get("parapet") and top + 1 <= TOP_Y:
+                    out[(x, top + 1, z)] = st["parapet"]
+            else:
+                # inside: the roof, and a face down to the lowest neighbouring roof
+                for y in range(min(nb) , top):
+                    out[(x, y, z)] = wall
+                out.setdefault((x, top - 1, z), st["roof_flat"])
+        return out
+
+    def cells_for(self, box) -> dict:
+        x1, z1, x2, z2 = box
+        out = {}
+        for bid, district, cells, tags in self.items:
+            # a building belongs to the box holding its first cell, so each is written once, whole
+            x, z = min(cells)
+            if x1 <= x <= x2 and z1 <= z <= z2:
+                out.update(self.building(bid, district, cells, tags))
+        return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("slug")
+    ap.add_argument("what", choices=["plan", "write"])
+    ap.add_argument("--osm", default="monaco.osm.json")
+    ap.add_argument("--server-stopped", action="store_true")
+    a = ap.parse_args()
+    b = Buildings(a.slug, a.osm)
+    by_d = Counter(d for _, d, _, _ in b.items)
+    if a.what == "plan":
+        sample = 0
+        for item in b.items[:100]:
+            sample += len(b.building(*item))
+        est = sample * len(b.items) / max(1, min(100, len(b.items)))
+        say(f"buildings: {len(b.items)} footprints, {b.from_scan} of them from the scan alone ({dict(by_d)}), "
+            f"{b.skipped} landmarks left to their builders; "
+            f"about {est / 1e6:.1f} M cells", a.slug, {"districts": dict(by_d), "estimate_cells": est}, "buildings_plan")
+        return
+    fig = write_pass(a.slug, f"{a.slug}-buildings", "Monaco circuit per the plan: the town's buildings", "keralis",
+                     b.cells_for, b.f.box, skills=["keralis-build", "keralis-modular", "osm-structures"],
+                     sources=["OpenStreetMap (ODbL)", "IGN LiDAR HD (Etalab Open Licence 2.0)"],
+                     server_stopped=a.server_stopped)
+    say(f"buildings written: {len(b.items)} footprints, {fig['cells']:,} cells in {fig['seconds']}s", a.slug, fig, "buildings_write")
+
+
+if __name__ == "__main__":
+    main()

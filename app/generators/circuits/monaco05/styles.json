@@ -1,0 +1,279 @@
+{
+ "_about": "District styles for the Monaco circuit at 1 block = 0.5 m, by the keralis agent. Polygons are [lat, lon]; first match wins. Roof colours checked on IGN aerial tiles (credit: IGN-F / Geoportail).",
+ "districts": [
+  {
+   "name": "Monaco-Ville",
+   "polygon": [
+    [
+     43.7331,
+     7.4188
+    ],
+    [
+     43.7334,
+     7.4225
+    ],
+    [
+     43.7331,
+     7.4262
+    ],
+    [
+     43.732,
+     7.43
+    ],
+    [
+     43.728,
+     7.43
+    ],
+    [
+     43.728,
+     7.4188
+    ]
+   ]
+  },
+  {
+   "name": "Fontvieille",
+   "polygon": [
+    [
+     43.7345,
+     7.41
+    ],
+    [
+     43.7345,
+     7.4182
+    ],
+    [
+     43.7331,
+     7.4188
+    ],
+    [
+     43.725,
+     7.4188
+    ],
+    [
+     43.725,
+     7.41
+    ]
+   ]
+  },
+  {
+   "name": "La Condamine",
+   "polygon": [
+    [
+     43.7335,
+     7.41
+    ],
+    [
+     43.7425,
+     7.41
+    ],
+    [
+     43.7425,
+     7.4165
+    ],
+    [
+     43.7405,
+     7.4195
+    ],
+    [
+     43.7387,
+     7.4215
+    ],
+    [
+     43.7378,
+     7.424
+    ],
+    [
+     43.737,
+     7.4262
+    ],
+    [
+     43.7334,
+     7.4264
+    ],
+    [
+     43.7334,
+     7.4225
+    ],
+    [
+     43.7331,
+     7.418
+    ]
+   ]
+  },
+  {
+   "name": "Monte-Carlo",
+   "polygon": [
+    [
+     43.73,
+     7.4262
+    ],
+    [
+     43.75,
+     7.41
+    ],
+    [
+     43.75,
+     7.44
+    ],
+    [
+     43.73,
+     7.44
+    ]
+   ]
+  }
+ ],
+ "default": "Monte-Carlo",
+ "styles": {
+  "Monte-Carlo": {
+   "walls": [
+    "smooth_sandstone",
+    "white_terracotta",
+    "calcite",
+    "cut_sandstone",
+    "smooth_sandstone",
+    "light_gray_concrete"
+   ],
+   "trim": "smooth_quartz",
+   "window": "light_gray_stained_glass_pane",
+   "shopfront": "glass",
+   "roof_flat": "smooth_stone",
+   "roof_pitched": "deepslate_tiles",
+   "parapet": "smooth_quartz_slab",
+   "floor_m": 3.5,
+   "bay_m": 3.5,
+   "window_w_m": 2.0,
+   "window_h_m": 2.0,
+   "sill_m": 0.9,
+   "shutters": null,
+   "balcony": "white_stained_glass_pane"
+  },
+  "La Condamine": {
+   "walls": [
+    "pink_terracotta",
+    "yellow_terracotta",
+    "white_terracotta",
+    "smooth_sandstone",
+    "terracotta",
+    "pink_terracotta",
+    "smooth_red_sandstone"
+   ],
+   "trim": "smooth_quartz",
+   "window": "light_gray_stained_glass_pane",
+   "shopfront": "glass",
+   "roof_flat": "smooth_stone",
+   "roof_pitched": "orange_terracotta",
+   "parapet": "smooth_sandstone_slab",
+   "floor_m": 3.2,
+   "bay_m": 3.2,
+   "window_w_m": 1.2,
+   "window_h_m": 1.5,
+   "sill_m": 0.9,
+   "shutters": "green_terracotta",
+   "balcony": "iron_bars"
+  },
+  "Monaco-Ville": {
+   "walls": [
+    "pink_terracotta",
+    "yellow_terracotta",
+    "white_terracotta",
+    "light_gray_terracotta",
+    "terracotta",
+    "pink_terracotta"
+   ],
+   "trim": "smooth_sandstone",
+   "window": "light_gray_stained_glass_pane",
+   "shopfront": "spruce_planks",
+   "roof_flat": "smooth_stone",
+   "roof_pitched": "orange_terracotta",
+   "parapet": "smooth_sandstone_slab",
+   "floor_m": 3.0,
+   "bay_m": 3.2,
+   "window_w_m": 1.2,
+   "window_h_m": 1.5,
+   "sill_m": 0.9,
+   "shutters": "green_terracotta",
+   "balcony": "iron_bars"
+  },
+  "Fontvieille": {
+   "walls": [
+    "white_terracotta",
+    "pink_terracotta",
+    "smooth_sandstone",
+    "calcite",
+    "white_terracotta"
+   ],
+   "trim": "smooth_quartz",
+   "window": "light_gray_stained_glass_pane",
+   "shopfront": "glass",
+   "roof_flat": "smooth_stone",
+   "roof_pitched": "orange_terracotta",
+   "parapet": "smooth_quartz_slab",
+   "floor_m": 3.0,
+   "bay_m": 3.5,
+   "window_w_m": 2.0,
+   "window_h_m": 1.5,
+   "sill_m": 0.9,
+   "shutters": null,
+   "balcony": "white_stained_glass_pane"
+  }
+ },
+ "landmarks": [
+  {
+   "name": "Casino de Monte-Carlo with the Opera (Salle Garnier)",
+   "osm_ids": [
+    161769674
+   ],
+   "builder": "gehry"
+  },
+  {
+   "name": "Hotel de Paris Monte-Carlo",
+   "osm_ids": [
+    8280869,
+    1290111288
+   ],
+   "builder": "keralis"
+  },
+  {
+   "name": "Fairmont Monte Carlo (over the tunnel)",
+   "osm_ids": [
+    2093796
+   ],
+   "builder": "keralis"
+  },
+  {
+   "name": "Chapelle Sainte-Devote",
+   "osm_ids": [
+    94399398
+   ],
+   "builder": "rizzial"
+  },
+  {
+   "name": "Prince's Palace (Palais princier)",
+   "osm_ids": [
+    393226
+   ],
+   "builder": "zonex"
+  },
+  {
+   "name": "Oceanographic Museum",
+   "osm_ids": [
+    23715051
+   ],
+   "builder": "bdubs"
+  },
+  {
+   "name": "Yacht Club de Monaco",
+   "osm_ids": [
+    8269572
+   ],
+   "builder": "wright"
+  },
+  {
+   "name": "Stade Nautique Rainier III (diving tower; the basin is not a building)",
+   "osm_ids": [
+    952067351
+   ],
+   "builder": "alpine1"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "slug": "monaco05",
+ "bbox": [
+  43.729667,
+  7.417478,
+  43.743807,
+  7.434094
+ ],
+ "scale": 0.5,
+ "vscale": 0.5,
+ "cols": 2673,
+ "rows": 3148,
+ "x0": 1664,
+ "z0": -1574,
+ "sea_y": -16,
+ "height_rule": "y = -16 + round(metres above sea / 0.5)",
+ "alignment": "block (x, z) is scan column x - x0, row z - z0 (row 0 north); north is -z"
+}

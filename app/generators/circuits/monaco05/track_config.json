@@ -1,0 +1,752 @@
+{
+ "about": "Circuit de Monaco at 1 block = 0.5 m: track design by the adamsapple agent (AdamsApple's track technique). Distances in metres along the lap, s 0 = finish line on Boulevard Albert 1er.",
+ "width": [
+  {
+   "from": 3020,
+   "to": 150,
+   "left": 7.0,
+   "right": 5.5,
+   "why": "Boulevard Albert 1er, northbound carriageway incl. kerbside lane; photo s50/s120/s3200: kerb 6-9 m left of OSM line, lanes under the plane trees to ~5.5 m right"
+  },
+  {
+   "from": 150,
+   "to": 260,
+   "left": 5.5,
+   "right": 5.5,
+   "why": "Sainte-Devote; a roundabout on non-race days, race road ~11 m (knowledge)"
+  },
+  {
+   "from": 260,
+   "to": 620,
+   "left": 6.0,
+   "right": 5.5,
+   "why": "Avenue d'Ostende / Beau Rivage climb; photo s300, s450: 11.5-12.5 m kerb to kerb"
+  },
+  {
+   "from": 620,
+   "to": 860,
+   "left": 6.0,
+   "right": 5.5,
+   "why": "Avenue de Monte-Carlo, Massenet; photo s750: ~11.5 m"
+  },
+  {
+   "from": 860,
+   "to": 930,
+   "left": 5.5,
+   "right": 5.5,
+   "why": "Casino Square; open plaza in photo, race road ~11 m (knowledge)"
+  },
+  {
+   "from": 930,
+   "to": 1100,
+   "left": 4.5,
+   "right": 4.5,
+   "why": "Avenue des Spelugues descent; photo s1050 (under trees) ~9 m"
+  },
+  {
+   "from": 1100,
+   "to": 1140,
+   "left": 5.0,
+   "right": 4.5,
+   "why": "Mirabeau Haute; photo s1110"
+  },
+  {
+   "from": 1140,
+   "to": 1215,
+   "left": 4.5,
+   "right": 4.5,
+   "why": "down to the hairpin, ~9 m"
+  },
+  {
+   "from": 1215,
+   "to": 1275,
+   "left": 4.5,
+   "right": 4.0,
+   "why": "Grand Hotel (Fairmont) hairpin; photo s1240: ~8.5 m island kerb to outer kerb, OSM line on the outer edge (shift)"
+  },
+  {
+   "from": 1275,
+   "to": 1300,
+   "left": 4.5,
+   "right": 4.5,
+   "why": "hairpin exit"
+  },
+  {
+   "from": 1300,
+   "to": 1345,
+   "left": 6.0,
+   "right": 4.5,
+   "why": "Mirabeau Bas; photo s1320: kerb ~7 m left, painted kerb ~4.5 m right"
+  },
+  {
+   "from": 1345,
+   "to": 1440,
+   "left": 4.5,
+   "right": 4.5,
+   "why": "Portier; photo s1400 ~9 m"
+  },
+  {
+   "from": 1440,
+   "to": 1493,
+   "left": 5.0,
+   "right": 5.5,
+   "why": "Boulevard Louis II along the sea; photo s1440: ~11 m"
+  },
+  {
+   "from": 1493,
+   "to": 1866,
+   "left": 5.5,
+   "right": 5.5,
+   "why": "the tunnel under the Fairmont; entry/exit widths from photos s1490/s1870, interior from knowledge (~11 m)"
+  },
+  {
+   "from": 1866,
+   "to": 2050,
+   "left": 5.5,
+   "right": 5.5,
+   "why": "tunnel exit down to the chicane (knowledge; photo s2070 shows a non-race layout)"
+  },
+  {
+   "from": 2050,
+   "to": 2160,
+   "left": 5.0,
+   "right": 5.0,
+   "why": "Nouvelle chicane; temporary race layout over the quay, photos show a car park (knowledge)"
+  },
+  {
+   "from": 2160,
+   "to": 2340,
+   "left": 5.5,
+   "right": 5.5,
+   "why": "Quai des Etats-Unis"
+  },
+  {
+   "from": 2340,
+   "to": 2390,
+   "left": 5.0,
+   "right": 5.5,
+   "why": "Tabac; photo s2360"
+  },
+  {
+   "from": 2390,
+   "to": 2500,
+   "left": 5.5,
+   "right": 5.5,
+   "why": "along the harbour to Piscine"
+  },
+  {
+   "from": 2500,
+   "to": 2730,
+   "left": 5.0,
+   "right": 5.0,
+   "why": "Swimming Pool complex; temporary race layout over the quay (OSM raceway way), photos s2520/s2690 non-race"
+  },
+  {
+   "from": 2730,
+   "to": 2880,
+   "left": 5.0,
+   "right": 5.0,
+   "why": "to La Rascasse"
+  },
+  {
+   "from": 2880,
+   "to": 2930,
+   "left": 5.0,
+   "right": 5.5,
+   "why": "La Rascasse; photo s2900 ~10.5 m"
+  },
+  {
+   "from": 2930,
+   "to": 3020,
+   "left": 5.0,
+   "right": 5.0,
+   "why": "Antony Noghes"
+  }
+ ],
+ "shift": [
+  {
+   "from": 1220,
+   "to": 1265,
+   "m": 2.0,
+   "why": "photo s1240: OSM line runs on the hairpin's outer edge; move 2 m toward the island"
+  }
+ ],
+ "kerbs": [
+  {
+   "from": 180,
+   "to": 207,
+   "side": "right",
+   "width": 1.0,
+   "corner": 1,
+   "where": "apex"
+  },
+  {
+   "from": 203,
+   "to": 225,
+   "side": "left",
+   "width": 1.0,
+   "corner": 1,
+   "where": "exit"
+  },
+  {
+   "from": 738,
+   "to": 765,
+   "side": "left",
+   "width": 1.0,
+   "corner": 3,
+   "where": "apex"
+  },
+  {
+   "from": 761,
+   "to": 783,
+   "side": "right",
+   "width": 1.0,
+   "corner": 3,
+   "where": "exit"
+  },
+  {
+   "from": 868,
+   "to": 895,
+   "side": "right",
+   "width": 1.0,
+   "corner": 4,
+   "where": "apex"
+  },
+  {
+   "from": 891,
+   "to": 913,
+   "side": "left",
+   "width": 1.0,
+   "corner": 4,
+   "where": "exit"
+  },
+  {
+   "from": 1099,
+   "to": 1126,
+   "side": "right",
+   "width": 1.0,
+   "corner": 5,
+   "where": "apex"
+  },
+  {
+   "from": 1122,
+   "to": 1144,
+   "side": "left",
+   "width": 1.0,
+   "corner": 5,
+   "where": "exit"
+  },
+  {
+   "from": 1228,
+   "to": 1255,
+   "side": "left",
+   "width": 1.0,
+   "corner": 6,
+   "where": "apex"
+  },
+  {
+   "from": 1251,
+   "to": 1273,
+   "side": "right",
+   "width": 1.0,
+   "corner": 6,
+   "where": "exit"
+  },
+  {
+   "from": 1311,
+   "to": 1338,
+   "side": "right",
+   "width": 1.0,
+   "corner": 7,
+   "where": "apex"
+  },
+  {
+   "from": 1334,
+   "to": 1356,
+   "side": "left",
+   "width": 1.0,
+   "corner": 7,
+   "where": "exit"
+  },
+  {
+   "from": 1397,
+   "to": 1424,
+   "side": "right",
+   "width": 1.0,
+   "corner": 8,
+   "where": "apex"
+  },
+  {
+   "from": 1420,
+   "to": 1442,
+   "side": "left",
+   "width": 1.0,
+   "corner": 8,
+   "where": "exit"
+  },
+  {
+   "from": 2057,
+   "to": 2084,
+   "side": "left",
+   "width": 1.0,
+   "corner": 10,
+   "where": "apex"
+  },
+  {
+   "from": 2080,
+   "to": 2102,
+   "side": "right",
+   "width": 1.0,
+   "corner": 10,
+   "where": "exit"
+  },
+  {
+   "from": 2117,
+   "to": 2144,
+   "side": "right",
+   "width": 1.0,
+   "corner": 11,
+   "where": "apex"
+  },
+  {
+   "from": 2140,
+   "to": 2162,
+   "side": "left",
+   "width": 1.0,
+   "corner": 11,
+   "where": "exit"
+  },
+  {
+   "from": 2346,
+   "to": 2373,
+   "side": "left",
+   "width": 1.0,
+   "corner": 12,
+   "where": "apex"
+  },
+  {
+   "from": 2369,
+   "to": 2391,
+   "side": "right",
+   "width": 1.0,
+   "corner": 12,
+   "where": "exit"
+  },
+  {
+   "from": 2502,
+   "to": 2529,
+   "side": "left",
+   "width": 1.0,
+   "corner": 13,
+   "where": "apex"
+  },
+  {
+   "from": 2525,
+   "to": 2547,
+   "side": "right",
+   "width": 1.0,
+   "corner": 13,
+   "where": "exit"
+  },
+  {
+   "from": 2532,
+   "to": 2559,
+   "side": "right",
+   "width": 1.0,
+   "corner": 14,
+   "where": "apex"
+  },
+  {
+   "from": 2555,
+   "to": 2577,
+   "side": "left",
+   "width": 1.0,
+   "corner": 14,
+   "where": "exit"
+  },
+  {
+   "from": 2671,
+   "to": 2698,
+   "side": "right",
+   "width": 1.0,
+   "corner": 15,
+   "where": "apex"
+  },
+  {
+   "from": 2694,
+   "to": 2716,
+   "side": "left",
+   "width": 1.0,
+   "corner": 15,
+   "where": "exit"
+  },
+  {
+   "from": 2694,
+   "to": 2721,
+   "side": "left",
+   "width": 1.0,
+   "corner": 16,
+   "where": "apex"
+  },
+  {
+   "from": 2717,
+   "to": 2739,
+   "side": "right",
+   "width": 1.0,
+   "corner": 16,
+   "where": "exit"
+  },
+  {
+   "from": 2769,
+   "to": 2796,
+   "side": "left",
+   "width": 1.0,
+   "corner": 17,
+   "where": "apex"
+  },
+  {
+   "from": 2889,
+   "to": 2916,
+   "side": "right",
+   "width": 1.0,
+   "corner": 18,
+   "where": "apex"
+  },
+  {
+   "from": 2912,
+   "to": 2934,
+   "side": "left",
+   "width": 1.0,
+   "corner": 18,
+   "where": "exit"
+  },
+  {
+   "from": 2979,
+   "to": 3006,
+   "side": "right",
+   "width": 1.0,
+   "corner": 19,
+   "where": "apex"
+  },
+  {
+   "from": 3002,
+   "to": 3024,
+   "side": "left",
+   "width": 1.0,
+   "corner": 19,
+   "where": "exit"
+  },
+  {
+   "from": 580,
+   "to": 600,
+   "side": "left",
+   "width": 1.0,
+   "corner": 2,
+   "where": "apex"
+  }
+ ],
+ "runoff": [
+  {
+   "from": 160,
+   "to": 215,
+   "side": "left",
+   "width": 8.0,
+   "surface": "asphalt",
+   "why": "Sainte-Devote escape area straight on"
+  },
+  {
+   "from": 1100,
+   "to": 1125,
+   "side": "left",
+   "width": 5.0,
+   "surface": "asphalt",
+   "why": "Mirabeau Haute escape road"
+  },
+  {
+   "from": 2055,
+   "to": 2100,
+   "side": "right",
+   "width": 12.0,
+   "surface": "asphalt",
+   "why": "Nouvelle chicane escape road straight on"
+  }
+ ],
+ "barrier_kinds": {
+  "tecpro": {
+   "stack": [
+    "red_concrete",
+    "blue_concrete"
+   ],
+   "fence": 3.0
+  }
+ },
+ "barriers": [
+  {
+   "from": 2965,
+   "to": 235,
+   "side": "right",
+   "kind": "none",
+   "gap": 0.5,
+   "why": "pit wall stands between track and pit lane (pit)"
+  },
+  {
+   "from": 150,
+   "to": 225,
+   "side": "left",
+   "kind": "tecpro",
+   "gap": 0.5,
+   "why": "Sainte-Devote outside, behind the run-off"
+  },
+  {
+   "from": 735,
+   "to": 775,
+   "side": "right",
+   "kind": "tecpro",
+   "gap": 0.5,
+   "why": "Massenet outside"
+  },
+  {
+   "from": 1095,
+   "to": 1135,
+   "side": "left",
+   "kind": "tecpro",
+   "gap": 0.5,
+   "why": "Mirabeau Haute outside, behind the escape road"
+  },
+  {
+   "from": 1225,
+   "to": 1265,
+   "side": "right",
+   "kind": "tecpro",
+   "gap": 0.5,
+   "why": "hairpin outside"
+  },
+  {
+   "from": 1310,
+   "to": 1340,
+   "side": "left",
+   "kind": "tecpro",
+   "gap": 0.5,
+   "why": "Mirabeau Bas outside"
+  },
+  {
+   "from": 1400,
+   "to": 1430,
+   "side": "left",
+   "kind": "tecpro",
+   "gap": 0.5,
+   "why": "Portier outside"
+  },
+  {
+   "from": 1493,
+   "to": 1866,
+   "side": "left",
+   "kind": "concrete",
+   "gap": 0.5,
+   "why": "tunnel wall (sea side has openings; walls as concrete)"
+  },
+  {
+   "from": 1493,
+   "to": 1866,
+   "side": "right",
+   "kind": "concrete",
+   "gap": 0.5,
+   "why": "tunnel wall"
+  },
+  {
+   "from": 2050,
+   "to": 2110,
+   "side": "right",
+   "kind": "tecpro",
+   "gap": 0.5,
+   "why": "Nouvelle chicane escape road end"
+  },
+  {
+   "from": 2110,
+   "to": 2150,
+   "side": "left",
+   "kind": "tecpro",
+   "gap": 0.5,
+   "why": "chicane exit"
+  },
+  {
+   "from": 2345,
+   "to": 2380,
+   "side": "right",
+   "kind": "tecpro",
+   "gap": 0.5,
+   "why": "Tabac outside"
+  },
+  {
+   "from": 2505,
+   "to": 2535,
+   "side": "right",
+   "kind": "tecpro",
+   "gap": 0.5,
+   "why": "Piscine T13 outside"
+  },
+  {
+   "from": 2675,
+   "to": 2700,
+   "side": "left",
+   "kind": "tecpro",
+   "gap": 0.5,
+   "why": "Piscine T15 outside"
+  },
+  {
+   "from": 2890,
+   "to": 2925,
+   "side": "left",
+   "kind": "tecpro",
+   "gap": 0.5,
+   "why": "La Rascasse outside"
+  }
+ ],
+ "default_barrier": {
+  "kind": "armco_fence",
+  "gap": 0.5
+ },
+ "tunnels": [
+  {
+   "from": 1493,
+   "to": 1866,
+   "height": 7.0,
+   "why": "tunnel under the Fairmont; OSM 1493-1866, roof edge seen in photos s1490 and s1870; interior clearance ~7 m (knowledge)"
+  }
+ ],
+ "pit": {
+  "from": 2935,
+  "to": 260,
+  "side": "right",
+  "offset": 6.0,
+  "width": 7.0,
+  "taper": 40,
+  "wall": "pit_wall",
+  "why": "pit entry after La Rascasse before Antony Noghes, lane on the harbour side of Boulevard Albert 1er (the southbound carriageway under the plane trees, photos s50/s3200), exit past Sainte-Devote onto Beau Rivage"
+ },
+ "lines": {
+  "start": 0,
+  "grid": {
+   "first": 3314,
+   "slots": 20,
+   "spacing": 8
+  },
+  "timing": [
+   1056,
+   2470
+  ],
+  "braking": [
+   {
+    "s": 185,
+    "side": "left",
+    "at": [
+     150,
+     100,
+     50
+    ],
+    "corner": 1
+   },
+   {
+    "s": 745,
+    "side": "right",
+    "at": [
+     100,
+     50
+    ],
+    "corner": 3
+   },
+   {
+    "s": 1105,
+    "side": "left",
+    "at": [
+     150,
+     100,
+     50
+    ],
+    "corner": 5
+   },
+   {
+    "s": 1235,
+    "side": "right",
+    "at": [
+     100,
+     50
+    ],
+    "corner": 6
+   },
+   {
+    "s": 1405,
+    "side": "left",
+    "at": [
+     50
+    ],
+    "corner": 8
+   },
+   {
+    "s": 2065,
+    "side": "right",
+    "at": [
+     150,
+     100,
+     50
+    ],
+    "corner": 10
+   },
+   {
+    "s": 2355,
+    "side": "right",
+    "at": [
+     150,
+     100,
+     50
+    ],
+    "corner": 12
+   },
+   {
+    "s": 2680,
+    "side": "left",
+    "at": [
+     100,
+     50
+    ],
+    "corner": 15
+   },
+   {
+    "s": 2895,
+    "side": "left",
+    "at": [
+     100,
+     50
+    ],
+    "corner": 18
+   }
+  ],
+  "drs": [
+   {
+    "from": 3040,
+    "to": 80
+   }
+  ]
+ },
+ "racing_line": true,
+ "notes": {
+  "widths": "Measured on IGN zoom-19 photos (0.216 m/px) along the perpendicular at s 50, 120, 300, 450, 750, 1050, 1110, 1240, 1320, 1400, 1440, 2360, 2900, 3200; the photos are non-race days, so Sainte-Devote (roundabout), Casino Square, the Nouvelle chicane and the Swimming Pool (temporary layouts over the quay) are from knowledge of the race layout, ~10-11 m.",
+  "shift": "Only the Fairmont hairpin, where the photo shows OSM's line on the outer edge.",
+  "tunnel": "OSM tunnel 1493-1866 confirmed by the Fairmont's roof edge in photos s1490 and s1870; height 7 m from knowledge of the interior. OSM's short tunnel at s 1390-1407 (Portier) left out: the photo shows open road there. The plan's 'about 40 blocks' (20 m) reads as the hotel's height over the road, not the tunnel's clearance.",
+  "braking": "OpenF1 2026 qualifying pole lap (driver 12, lap 27, 72.051 s), speed integrated to distance and scaled to 3,322 m (factor 1.012, +-15 m at 4 Hz). Brake onsets: s92 (268->112 km/h, T1), 646 (268->176, T3), 1016 (222->75, T5), 1179 (143->44, T6), 1297 (T7), 1358 (127->82, T8), 1969 (289->69, T10), 2281 (238->169, T12), 2596 (238->132, T15), 2807 (207->60, T18), 2939 (117->83, T19). Boards on the outside of each approach, at 150/100/50 m where the approach is long enough.",
+  "timing": "Sector lines at s 1056 and 2470, from the lap's sector times (18.934 s, 33.989 s) mapped onto the integrated distance.",
+  "kerbs": "Flat red/white kerbs 1 m (2 blocks) at the inside of every numbered corner and the outside of each exit except the T17 kink, plus Beau Rivage (T2); T9 in the tunnel has none (knowledge of the circuit).",
+  "barriers": "Armco with debris fence round almost the whole lap (default); TecPro/tyre blocks on the outside of each heavy corner and the escape roads; concrete walls in the tunnel; the pit wall replaces the trackside barrier on the right from Noghes to Sainte-Devote (knowledge, photos for the pit side).",
+  "pit": "Pit lane is the harbour-side carriageway of Boulevard Albert 1er, behind the tree-lined pit wall; garages beyond (photos s50, s3200: race-time tents on the quay).",
+  "start": "Start line set on the finish line (s 0) and pole 8 m behind it; Monaco's real start line may sit slightly apart from the finish line.",
+  "drs": "Historic DRS zone on the start-finish straight (after Antony Noghes to Sainte-Devote braking). The 2026 cars have no DRS (telemetry drs is null); data only, the strip script draws nothing for it."
+ },
+ "sources": [
+  "IGN aerial photos, zoom 19 (© IGN-F / Géoportail, Etalab Open Licence 2.0)",
+  "OpenF1, openf1.org (CC BY-NC-SA 4.0): 2026 Monaco qualifying, session 11295, pole lap car data, location and laps",
+  "MultiViewer (circuit corner numbers and positions)",
+  "OpenStreetMap contributors (ODbL): the centre line and road names in track.json",
+  "Knowledge of the Circuit de Monaco race layout"
+ ],
+ "by": "adamsapple (AdamsApple's track-building technique, docs/builders/adamsapple.md)"
+}
