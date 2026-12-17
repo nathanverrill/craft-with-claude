@@ -377,7 +377,8 @@ def cmd_world(args) -> None:
         if not args.name:
             raise SystemExit(f"Which world? e.g. bridge world {args.step} v3")
         before = worlds.level()
-        print(worlds.switch(worlds.world_name(args.name), set_env, new=args.step == "new"))
+        print(worlds.switch(worlds.world_name(args.name), set_env, new=args.step == "new",
+                            flat=getattr(args, "flat", False)))
         stats.log_event("world", step=args.step, name=worlds.level(), previous=before)
         stats.snapshot_worlds()
 

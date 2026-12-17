@@ -16,6 +16,9 @@ services:
       MODE: creative
       # The active world's folder in server/ (`bridge world` switches it).
       LEVEL: ${LEVEL:-world}
+      # Only read when a world is first generated (`bridge world new vN --flat` sets them for that start).
+      LEVEL_TYPE: ${LEVEL_TYPE:-minecraft:normal}
+      GENERATOR_SETTINGS: ${GENERATOR_SETTINGS:-}
       SIMULATION_DISTANCE: 6
       VIEW_DISTANCE: 12 # chunks players can see (default 10); 32 made fast flights (fly-throughs) drop the server to 5 TPS; simulation stays 6 to keep the load down
       ENABLE_RCON: "true"

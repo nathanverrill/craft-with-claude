@@ -12,6 +12,7 @@ beside it, its build list (index.json and .undo/).
     python3 -m bridge world save         # archive the active world to backups/
 """
 
+import json
 import os
 import re
 import subprocess
@@ -96,8 +97,19 @@ def restart_server() -> None:
                          "docker compose --project-directory app up -d")
 
 
-def switch(name: str, set_env, *, new: bool, restart=restart_server) -> str:
-    """Point LEVEL at `name` and restart. `new` must not exist yet; a load must."""
+# A superflat world: bedrock, 60 stone, 3 dirt, grass (top at y=0), plains, no features or lakes.
+FLAT_SETTINGS = json.dumps({
+    "layers": [{"block": "minecraft:bedrock", "height": 1}, {"block": "minecraft:stone", "height": 60},
+               {"block": "minecraft:dirt", "height": 3}, {"block": "minecraft:grass_block", "height": 1}],
+    "biome": "minecraft:plains", "features": False, "lakes": False}, separators=(",", ":"))
+
+
+def switch(name: str, set_env, *, new: bool, restart=restart_server, flat: bool = False) -> str:
+    """Point LEVEL at `name` and restart. `new` must not exist yet; a load must.
+    `flat` generates the new world as superflat; the settings go only to this
+    start (not .env), since an existing world keeps the generator it was made with."""
+    if flat and not new:
+        raise SystemExit("--flat is only for a new world")
     exists = is_world(SERVER / name)
     if new and exists:
         raise SystemExit(f"{name} already exists: use `bridge world load {name}`, "
@@ -111,10 +123,13 @@ def switch(name: str, set_env, *, new: bool, restart=restart_server) -> str:
         return f"{name} is already the active world."
     set_env("LEVEL", name)
     os.environ["LEVEL"] = name
+    if flat:
+        os.environ["LEVEL_TYPE"] = "minecraft:flat"
+        os.environ["GENERATOR_SETTINGS"] = FLAT_SETTINGS
     restart()
     if new:
         return (f"Switched to a new world, {name}: the server is restarting and generating "
-                "fresh terrain. Its build list starts empty.")
+                f"{'flat' if flat else 'fresh'} terrain. Its build list starts empty.")
     return f"Switched to {name}: the server is restarting with it."
 
 

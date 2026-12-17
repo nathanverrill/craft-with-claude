@@ -89,4 +89,5 @@ Voice mishears names: "Falling water" is Fallingwater; "Sid Meier"/"Sid Mead" is
 ## Development
 
 - Tests: `cd app && python3 -m pytest` (no server needed). Requirements are declared in `app/pyproject.toml`.
+- Test only what is consequential: logic that could quietly break a world, a build, a credit or a secret, or that has broken before. Passing a setting through, a new flag, a message or other plumbing needs no test of its own.
 - The bridge is standard library only, except the optional live-connection client (mcpq) in `app/.deps`. Don't add dependencies without a reason.

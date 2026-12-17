@@ -44,6 +44,7 @@ are there. A spec or command file is found from where you ran the command.
 
     python3 -m bridge world                                # which world is active, and the others
     python3 -m bridge world new v3                         # switch to a fresh world-v3
+    python3 -m bridge world new v4 --flat                  # ... a superflat one
     python3 -m bridge world load v2                        # switch back to world-v2
     python3 -m bridge world save [--as world-v2]           # archive the active world to backups/
 
@@ -466,6 +467,8 @@ def main() -> None:
     p.add_argument("name", nargs="?", help="new/load: v3 or world-v3")
     p.add_argument("--as", dest="as_name", metavar="NAME",
                    help="save: the archive's name (default: the active world's)")
+    p.add_argument("--flat", action="store_true",
+                   help="new: a superflat world (bedrock, 60 stone, 3 dirt, grass; plains, no features)")
     p = sub.add_parser("mural", help="reproduce a picture in blocks, one block a pixel")
     p.add_argument("image", help="a picture file (jpg, png, ...)")
     p.add_argument("--width", type=int, default=96, help="blocks wide (default 96)")
