@@ -228,6 +228,10 @@ fix the palette (WCrQ8-V6qkI 0:08 to 1:54).
 
 ## Fit to Craft with Claude
 
+Here his conversion and track technique is the focus: tracks are built for
+cars, as the real ones are. His ice-boat racing is used only when a request
+asks for it (`iceboat-circuit`), and never changes a circuit by default.
+
 His outside tools map onto this repo's own:
 
 | He uses | Here |

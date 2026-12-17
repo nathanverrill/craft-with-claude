@@ -1,11 +1,14 @@
 ---
 name: iceboat-circuit
-description: Use when a circuit, track or pit lane is built or checked so that players can race ice boats on it - the surface, width, corners, run-off, pit lane, timing marks and elevation - or when deciding whether a track here is raceable.
+description: Use only when the request asks for ice-boat racing - when a circuit, track or pit lane is built or checked so that players can race ice boats on it - the surface, width, corners, run-off, pit lane, timing marks and elevation - or when deciding whether a track here is raceable.
 research:
   - docs/f1/iceboat-racing.md
 ---
 
 # A circuit raceable in ice boats
+
+Only when the person asks for ice-boat racing. It is never the default: circuits are built for
+cars, as the real ones are, and nothing here changes a circuit that was not asked to be one.
 
 Checkable rules for a builder or a script. Where a number is marked *working*, no video gives it
 (the research says so) and it is a starting size. Rules from `WORLD_CONFIG.md` still win.

@@ -1,6 +1,6 @@
 ---
 name: adamsapple-review
-description: Use when a race track, circuit, mountain pass or ice-boat course is checked in AdamsApple's manner - is it at the real scale, does it read as the real place, and does it race - before it is called done.
+description: Use when a race track, circuit or mountain pass (or, when asked, an ice-boat course) is checked in AdamsApple's manner - is it at the real scale, does it read as the real place, and does it race - before it is called done.
 research:
   - docs/builders/adamsapple.md
 ---
@@ -20,16 +20,17 @@ or block position) and the fix as an outcome.
    ground; no dithered noise; no floating or falling blocks; no spikes or
    steps at tile seams; no reserved track blocks off a track's strip
    (`block_census.py`).
-4. **Drivable.** No bend or slant a boat cannot follow; the road level
-   across its width; no drop or crest that puts a boat in the air (Bedrock
-   boats cannot steer airborne).
+4. **Drivable.** No bend or slant a car could not follow; the road level
+   across its width; no drop or crest that throws a car in the air. On an
+   ice-boat course asked for, the same for boats (Bedrock boats cannot
+   steer airborne).
 5. **Races like the real one.** Room on the outside of corner entries and
    exits for the line; overtaking hard where the real track is hard
    (Monaco) and possible where it is easy. A track that is too easy to
    pass on, at a place famous for the opposite, has missed.
 6. **What lines the road.** Guardrails and edges are continuous, with no
-   gap a boat falls through; what sits at the foot of a barrier is
-   intended (grass there slows a boat); braking markers stand before the
+   gap to fall through; what sits at the foot of a barrier is
+   intended; braking markers stand before the
    heavy corners; the view into each corner is open.
 7. **The pit lane** is drivable end to end, with entry and exit joined to
    the track.
