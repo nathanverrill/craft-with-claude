@@ -15,7 +15,7 @@ along the lap in metres (`s`, station 0 the finish line):
     runoff:    [{"from", "to", "side", "width": m, "surface": "asphalt|gravel|grass"}]
     escape_roads: [{"from", "length": m, "left": m, "right": m, "barrier"}]  straight on, approach heading
     sausages:  [{"from", "to", "side", "width": m}]  a raised yellow kerb just beyond the kerb
-    barriers:  [{"from", "to", "side", "kind": "<a key of barrier_kinds>", "gap": m}]
+    barriers:  [{"from", "to", "side", "kind": "<a key of barrier_kinds>", "gap": m}]  ("kind": "open": no barrier, the edge ends at the kerb)
     barrier_kinds: {"armco": {"stack": ["stone_brick_wall", ...], "fence": m}}
     default_barrier: {"kind": "armco", "gap": 0.5}
     tunnels:   [{"from", "to", "height": m}]                    road on a straight grade, walls and roof
@@ -262,6 +262,8 @@ def plan(tr: Track) -> dict:
             gap = bar.get("gap", 0.5)
             kind = tr.kinds.get(bar.get("kind", "armco"), tr.kinds["armco"])
             outer = half + kw + rw + gap
+            if bar.get("kind") == "open":   # open edge: the strip ends at the kerb (or run-off)
+                outer = half + kw + rw
             d = 0.0
             while d <= outer + f.scale + 1e-9:
                 q = p + nrm * f.blocks(sign * d)
@@ -274,7 +276,7 @@ def plan(tr: Track) -> dict:
                     offer(q.real, q.imag, sign * d, s, "runoff", side, ro.get("surface", "asphalt"))
                 elif d <= outer:
                     offer(q.real, q.imag, sign * d, s, "gap", side)
-                else:
+                elif bar.get("kind") != "open":
                     offer(q.real, q.imag, sign * d, s, "barrier", side, kind)
                 d += step
         s += step
@@ -423,7 +425,8 @@ def escape_road(tr: Track, e: dict, offer, step: float) -> None:
     """A straight escape road: from station `from` on the approach's heading for `length` m, from
     `left` to `right` metres across (+ right of the heading), its own height from the nearest station,
     leaving out what the scan shows as a building (surface over ground by more than 3 m); armco on its
-    outer (right) edge. It is run-off: the road and kerbs win where they meet."""
+    outer (right) edge. It is run-off: the road and kerbs win where they meet. With `"join": "right"`
+    the island between the track's right edge and the escape road is run-off too (an open chicane)."""
     from generators.circuit.common import Raster
     f = tr.f
     G, S = Raster.load(f, "ground"), Raster.load(f, "surface")
@@ -433,15 +436,24 @@ def escape_road(tr: Track, e: dict, offer, step: float) -> None:
     R = h * 1j                       # right of the heading (x east, z south)
     lo, hi = e.get("left", -5.0), e.get("right", 4.0)
     kind = tr.kinds.get(e.get("barrier", "armco"), tr.kinds["armco"])
+    join = e.get("join") == "right"
+    reach = e.get("join_reach", 30.0)
     k = a
     m = 0.0
     while m <= e["length"]:
         c = tr.P[a] + h * f.blocks(m)
         k = min(range(k - 5, k + 40), key=lambda i: abs(tr.P[i % tr.n] - c)) % tr.n
-        lat = lo
+        lat = lo - reach if join else lo
         while lat <= hi + 0.5 + 1e-9:
             q = c + R * f.blocks(lat)
             x, z = math.floor(q.real), math.floor(q.imag)
+            if lat < lo:   # the island: only right of the track's own right edge (kerb included)
+                kq = min(range(k - 60, k + 60), key=lambda i: abs(tr.P[i % tr.n] - q)) % tr.n
+                dq = ((q - tr.P[kq]) * tr.N[kq].conjugate()).real * f.scale
+                kerb = at(tr.cfg.get("kerbs"), kq, tr.n, "right")
+                if dq > -(tr.widths(kq)[1] + (kerb["width"] if kerb else 0.0)):
+                    lat += step
+                    continue
             if not (S.at(x, z) - G.at(x, z) > 3.0):
                 d = ((q - tr.P[k]) * tr.N[k].conjugate()).real * f.scale
                 if lat <= hi:

@@ -148,7 +148,8 @@ other, and read no other circuit's files. Agents made the design choices; script
    on from the braking zone on the approach heading for 95 m, from 5 m left to 4 m right of that
    line, leaving out what the scan shows as buildings, and meets the track again after T11 (adamsapple
    F5). The old curving run-off was given back (`restrip.py`). Raised yellow sausage kerbs, 0.5 m, stand
-   behind both apex kerbs, which are now 1.5 m wide (adamsapple F4).
+   behind both apex kerbs, which are now 1.5 m wide (adamsapple F4). The inside of the chicane has no barrier (`"kind": "open"`, stations
+   2074–2152): kerb, then run-off that runs into the escape road (`"join": "right"`).
 20. **The tunnel** (`tunnel.py`, 9,157 cells). Every wall column the strip plans is dressed.
    - **The outer (sea-side) wall:** where the world just outside is open from 1.5 to 5.5 m over the
      road, for runs of at least 10 m (165 m in all, s 1507–1825), it becomes a colonnade of openings

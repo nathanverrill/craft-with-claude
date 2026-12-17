@@ -601,11 +601,18 @@
   },
   {
    "from": 2050,
-   "to": 2110,
+   "to": 2074,
    "side": "right",
    "kind": "tecpro",
    "gap": 0.5,
    "why": "Nouvelle chicane escape road end"
+  },
+  {
+   "from": 2074,
+   "to": 2152,
+   "side": "right",
+   "kind": "open",
+   "why": "inside of the Nouvelle chicane: kerb, then open run-off to the escape road; no barrier (user)"
   },
   {
    "from": 2110,
@@ -875,6 +882,7 @@
    "right": 4.0,
    "barrier": "armco",
    "surface": "asphalt",
+   "join": "right",
    "why": "Nouvelle chicane escape road straight on from the braking zone, rejoining after T11 (adamsapple review F5; knowledge)"
   }
  ],
