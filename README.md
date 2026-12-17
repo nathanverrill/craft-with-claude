@@ -57,7 +57,11 @@ Scan your room with [Scaniverse](https://scaniverse.com) on an iPhone, export it
 
 > "Bring in my whiteboard scan, over there."
 
-It built every Formula 1 circuit of the 2027 season, plus Rwanda's proposed track, at real size from open map data. Ride them on horseback, or take a portal from the F1 atlas in the sky to any starting grid.
+It built every Formula 1 circuit of the 2027 season, plus Rwanda's proposed track, at real size from open map data. Ride them on horseback, or take a portal from the F1 atlas in the sky to any starting grid. Or ride a real lap: a fly-through follows each circuit's racing line at the pace of a real car, from F1's own timing data, never through a wall:
+
+> "Fly me round Monaco on the 2026 pole lap."
+
+How to build a circuit from scratch, data first, in any world: [the circuit plan](docs/circuit-build-plan.md).
 
 Then turn any of it into real LEGO, at the piece count you choose, designed the way LEGO's own set designers work:
 
