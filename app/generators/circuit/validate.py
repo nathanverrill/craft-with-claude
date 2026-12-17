@@ -69,6 +69,7 @@ def main() -> None:
         grid[(int(c.real // 20), int(c.imag // 20))].append(i)
     horiz, horiz_open, vert = [], [], []
     inside = within1 = inside_open = within1_open = n_open = 0
+    worst_open = (0.0, None)
     for r in lap:
         wx, wh, wz = ff.to_world(r["x"], r["y"], r["z"])
         p = complex(*f.xz(*old_to_latlon(old, wx, wz)))
@@ -89,12 +90,19 @@ def main() -> None:
             n_open += 1
             horiz_open.append(dist)
             inside_open += beyond == 0
+            if beyond > worst_open[0]:
+                worst_open = (beyond, i)
             within1_open += beyond <= 1.0
             if wh is not None:
                 vert.append((wh - old["y0"]) * old["scale"] - Y[i])
     n = len(horiz)
     med = st.median(vert) if vert else 0.0
-    out["lap"] = {"samples": n, "outside_tunnels": n_open,
+    out["lap"] = {"samples": n, "outside_tunnels": n_open, "in_tunnels": n - n_open,
+                  "inside_edges": inside, "within_1m": within1, "inside_edges_open": inside_open,
+                  "within_1m_open": within1_open,
+                  "worst_open_beyond_edge_m": round(worst_open[0], 3),
+                  "worst_open_at_s": worst_open[1],
+                  "worst_open_road": worst_open[1] is not None and tr.t["map"][worst_open[1]].get("name"),
                   "horizontal_to_centre_m": spread(horiz), "horizontal_to_centre_open_m": spread(horiz_open),
                   "inside_edges_pct": round(100 * inside / n, 1), "within_1m_pct": round(100 * within1 / n, 1),
                   "inside_edges_open_pct": round(100 * inside_open / n_open, 1),
@@ -125,8 +133,12 @@ def main() -> None:
     L = out["lap"]
     say(f"lap {session} ({'not ' if not out['registration']['lap_used_in_fit'] else ''}used in the registration): {L['samples']} samples; "
         f"centre distance median {L['horizontal_to_centre_m']['median']} m, p95 {L['horizontal_to_centre_m']['p95']} m, "
-        f"max {L['horizontal_to_centre_m']['max']} m; inside edges {L['inside_edges_pct']}% (outside tunnels "
-        f"{L['inside_edges_open_pct']}%), within 1 m {L['within_1m_pct']}% ({L['within_1m_open_pct']}%)", a.slug)
+        f"max {L['horizontal_to_centre_m']['max']} m", a.slug)
+    say(f"inside edges {L['inside_edges']}/{n} ({L['inside_edges_pct']}%), within 1 m {L['within_1m']}/{n} "
+        f"({L['within_1m_pct']}%); outside tunnels ({n_open} samples, {n - n_open} in tunnels): inside "
+        f"{L['inside_edges_open']}/{n_open} ({L['inside_edges_open_pct']}%), within 1 m {L['within_1m_open']}/{n_open} "
+        f"({L['within_1m_open_pct']}%); furthest outside an edge {L['worst_open_beyond_edge_m']} m at s {L['worst_open_at_s']} "
+        f"({L['worst_open_road']})", a.slug)
     say(f"vertical (outside tunnels): median offset {L['vertical_median_offset_m']} m, then median "
         f"{L['vertical_after_offset_m'].get('median')} m, p95 {L['vertical_after_offset_m'].get('p95')} m", a.slug)
     if "bacinger" in out:

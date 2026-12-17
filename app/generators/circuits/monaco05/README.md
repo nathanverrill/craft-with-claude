@@ -116,18 +116,23 @@ independently established absolute accuracy.
 | Lap length, flat / along the road in 3D | 3,322.5 m (−0.43%) / 3,325.4 m (−0.35%) of 3,337 m |
 | F1-to-map registration residual (24 cars across sessions 9094, 9523, 9979) | median 1.38 m, 95th percentile 5.13 m; heights 0.41 / 1.22 m |
 | Pole lap used in the registration? | no: session 11295 (2026 qualifying, car 12) is independent of the fit |
-| Pole-lap samples | 292 (281 outside the tunnel) |
+| Pole-lap samples | 292: 272 outside the tunnel, 20 in it |
 | Horizontal distance to the built centre line | median 1.31 m, 95th percentile 5.44 m, max 16.71 m (in the tunnel) |
-| Inside the built edges | 93.2% of all samples; 96.7% outside the tunnel |
-| Inside or within 1 m of the edges | 96.6% of all; 99.6% outside the tunnel (all but one, at 1.0 m, Portier) |
+| Inside the built edges | 272 of 292 (93.2%); outside the tunnel 263 of 272 (96.7%) |
+| Inside or within 1 m of the edges | 282 of 292 (96.6%); outside the tunnel 271 of 272 (99.6%). The one beyond is 1.02 m out at Portier (s 1371) |
 | Vertical: telemetry height vs built road (outside the tunnel) | median offset +0.11 m; after removing it, median 0.09 m, 95th percentile 0.44 m |
 | Built centre line vs bacinger's outline | median 0.35 m, 95th percentile 3.96 m, max 8.76 m |
 
 Independence:
 - **The pole lap** was not used in the registration. It still passes through that registration,
-  so the registration's own error (median 1.4 m) is part of every horizontal figure.
+  and the registration's own error (median 1.38 m) is about the same size as the pole lap's median
+  distance from the centre line (1.31 m). So the horizontal figures cannot be blamed on the
+  reconstruction alone: they bound the reconstruction and the registration together. The vertical
+  figure is less affected (the registration's height residual is 0.41 m).
 - **bacinger** was drawn by hand on a web map, not from OpenStreetMap, so it is independent of the
-  centre line's geometry. It is not a survey either.
+  centre line's geometry. It is not a survey either. Its MIT licence covers the repository, but it
+  was traced in Google My Maps, so its upstream terms are unclear. It is used only as a check and is
+  kept out of anything generated.
 - **MultiViewer's trace** chose the roads and also supplies the corner check. That check (19 of 19
   within 10 m) is therefore not independent.
 
