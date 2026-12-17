@@ -1,14 +1,14 @@
 """Validation figures for a built circuit against independent data, printed as a few lines with the
 detail in app/out/circuit/<slug>/validation.json.
 
-    PYTHONPATH=app python3 app/generators/circuit/validate.py <slug> --guide <slug with f1_frame> \
+    PYTHONPATH=app python3 app/generators/circuit/validate.py <slug> \
         --lap app/data/openf1/pole_location_*.json --bacinger <geojson>
 
 - lap length along the centre line, flat and in 3D (with the road's heights);
-- the F1-to-map registration's own residuals, and which sessions it was fitted from;
-- a lap's positions (OpenF1, not used in the registration): horizontal distance to the centre line,
+- the circuit's own F1 registration (`f1fit.py`): its residuals and what it was fitted from;
+- a lap's positions (OpenF1; the registration uses none): horizontal distance to the centre line,
   share inside the built edges and within 1 m of them, all and outside tunnels; vertical difference
-  from the built road, raw and after removing the median offset;
+  from the built road after removing the median offset (F1's heights have their own datum);
 - an independent outline (bacinger/f1-circuits): distance from the built centre line.
 """
 from __future__ import annotations
@@ -24,8 +24,8 @@ from pathlib import Path
 
 APP = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(APP), str(APP / "generators")]
-from generators.circuit.centre import old_to_latlon  # noqa: E402
-from generators.circuit.common import circuit_dir, say  # noqa: E402
+from generators.circuit.common import say  # noqa: E402
+from generators.circuit.f1fit import height_m, to_blocks  # noqa: E402
 from generators.circuit.strip import Track  # noqa: E402
 
 
@@ -40,11 +40,9 @@ def spread(v: list[float]) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("slug")
-    ap.add_argument("--guide", required=True)
     ap.add_argument("--lap", required=True)
     ap.add_argument("--bacinger")
     a = ap.parse_args()
-    from bridge.f1frame import F1Frame
     tr = Track(a.slug)
     f, C, Y = tr.f, tr.C, tr.t["y_m"]
     out: dict = {}
@@ -55,14 +53,14 @@ def main() -> None:
     out["length"] = {"flat_m": round(flat, 1), "3d_m": round(d3, 1), "official_m": official,
                      "flat_off_pct": round(100 * (flat / official - 1), 2), "3d_off_pct": round(100 * (d3 / official - 1), 2)}
 
-    old = json.loads((circuit_dir(a.guide) / "frame.json").read_text())
-    ff = F1Frame.from_dict(old["f1_frame"])
-    reg = old["f1_frame"]
+    reg = f.d.get("f1")
+    if not reg:
+        raise SystemExit("No F1 registration in frame.json: run f1fit.py first.")
     lap = json.loads(Path(glob.glob(a.lap)[0]).read_text())
     session = lap[0]["session_key"]
-    out["registration"] = {"fitted_from_sessions": reg.get("fitted_from_sessions"), "car_laps": reg.get("cars"),
-                           "residual_m": reg.get("residual_m"),
-                           "lap_session": session, "lap_used_in_fit": session in (reg.get("fitted_from_sessions") or [])}
+    out["registration"] = {"fitted_from": reg.get("fitted_from"), "residual_m": reg.get("residual_m"),
+                           "units_per_metre": reg.get("units_per_metre"), "rotation_deg": reg.get("rotation_deg"),
+                           "lap_session": session, "lap_used_in_fit": False}
 
     grid = defaultdict(list)
     for i, c in enumerate(C):
@@ -71,8 +69,8 @@ def main() -> None:
     inside = within1 = inside_open = within1_open = n_open = 0
     worst_open = (0.0, None)
     for r in lap:
-        wx, wh, wz = ff.to_world(r["x"], r["y"], r["z"])
-        p = complex(*f.xz(*old_to_latlon(old, wx, wz)))
+        p = to_blocks(reg, r["x"], r["y"])
+        wh = height_m(reg, f, r["z"]) if r.get("z") is not None else None
         cand = [i for dx in (-2, -1, 0, 1, 2) for dz in (-2, -1, 0, 1, 2)
                 for i in grid[(int(p.real // 20) + dx, int(p.imag // 20) + dz)]]
         if not cand:
@@ -94,7 +92,7 @@ def main() -> None:
                 worst_open = (beyond, i)
             within1_open += beyond <= 1.0
             if wh is not None:
-                vert.append((wh - old["y0"]) * old["scale"] - Y[i])
+                vert.append(wh - Y[i])
     n = len(horiz)
     med = st.median(vert) if vert else 0.0
     out["lap"] = {"samples": n, "outside_tunnels": n_open, "in_tunnels": n - n_open,
@@ -107,7 +105,7 @@ def main() -> None:
                   "inside_edges_pct": round(100 * inside / n, 1), "within_1m_pct": round(100 * within1 / n, 1),
                   "inside_edges_open_pct": round(100 * inside_open / n_open, 1),
                   "within_1m_open_pct": round(100 * within1_open / n_open, 1),
-                  "vertical_raw_m": spread([abs(v) for v in vert]), "vertical_median_offset_m": round(med, 2),
+                  "vertical_median_offset_m": round(med, 2),
                   "vertical_after_offset_m": spread([abs(v - med) for v in vert])}
 
     if a.bacinger:
@@ -139,7 +137,7 @@ def main() -> None:
         f"{L['inside_edges_open']}/{n_open} ({L['inside_edges_open_pct']}%), within 1 m {L['within_1m_open']}/{n_open} "
         f"({L['within_1m_open_pct']}%); furthest outside an edge {L['worst_open_beyond_edge_m']} m at s {L['worst_open_at_s']} "
         f"({L['worst_open_road']})", a.slug)
-    say(f"vertical (outside tunnels): median offset {L['vertical_median_offset_m']} m, then median "
+    say(f"vertical (outside tunnels): F1's height datum is {L['vertical_median_offset_m']} m off sea level; after removing it, median "
         f"{L['vertical_after_offset_m'].get('median')} m, p95 {L['vertical_after_offset_m'].get('p95')} m", a.slug)
     if "bacinger" in out:
         b = out["bacinger"]

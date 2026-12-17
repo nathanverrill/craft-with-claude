@@ -15,7 +15,7 @@ at `tp @me 2272 -8 363`.
 | **IGN aerial photos**, zoom 19 (about 0.22 m a pixel), 121 tiles along the lap, fetched 2026-12-16 | road widths, kerbs, barriers, run-off, tunnel mouths, roof colours; looked at, never pasted | Etalab Open Licence, "© IGN-F / Géoportail" | `app/out/geo/tiles/ign/19/`, index `monaco05.ign.z19.json` |
 | **OpenStreetMap** (already kept) | the georeferenced road geometry (volunteer-mapped, not survey-grade) of the roads the lap runs on, their names, tunnel tags, widths and lanes; 677 building footprints in the area; parks, piers, pools, footways, roads | ODbL, "© OpenStreetMap contributors" | `app/out/geo/monaco.osm.json` |
 | **MultiViewer** (F1 live timing, already kept) | F1's lap trace (which roads, which way, where the lap starts) and the 19 numbered corners | F1 live-timing data via api.multiviewer.app; private use | `app/out/sources/multiviewer/monaco.json` |
-| **OpenF1** (already kept) | the 2026 qualifying pole lap (session 11295, car 12, 72.051 s): braking points, timing lines, slowest corners; the positions of 24 cars, counted across three earlier Monaco sessions (9094, 9523, 9979; the last is the 2025 race) registered F1's coordinates to the map. OpenF1 describes its location data as approximate, weakest across the track | CC BY-NC-SA 4.0, "openf1.org"; non-commercial | `app/data/openf1/`; the fit is `f1_frame` in `circuits/monaco/frame.json` |
+| **OpenF1** (already kept) | the 2026 qualifying pole lap (session 11295, car 12, 72.051 s): braking points, timing lines, slowest corners; the pole lap's positions are the independent check below. OpenF1 describes its location data as approximate, weakest across the track. None of it goes into the F1 registration | CC BY-NC-SA 4.0, "openf1.org"; non-commercial | `app/data/openf1/` |
 | **Official facts** (FIA, F1) | lap 3.337 km, 19 corners, direction | cited | `centre.py: OFFICIAL_M` |
 | **bacinger/f1-circuits** `mc-1929.geojson` | a check only: an outline hand-drawn in Google My Maps (its README), so independent of OpenStreetMap but not a survey | MIT, Tomislav Bacinger | `app/out/sources/bacinger/` |
 
@@ -27,7 +27,8 @@ start line, pit lane and run-off.
 ## How the circuit was drawn
 
 The scripts are shared and work at any scale (`app/generators/circuit/`, tests in
-`app/tests/test_circuit_shared.py`). Agents made the design choices; scripts placed every block.
+`app/tests/test_circuit_shared.py`). They are self-contained: they import only the bridge and each
+other, and read no other circuit's files. Agents made the design choices; scripts placed every block.
 
 1. **Frame** (`frame.py`). The world's blocks line up one to one with the scan's 50 cm raster:
    block (x, z) is scan column x − 1664, row z + 1574. Height is y = −16 + metres ÷ 0.5.
@@ -35,13 +36,19 @@ The scripts are shared and work at any scale (`app/generators/circuit/`, tests i
    300 m of the lap the ground reaches 94 m and the roofs 125 m, so it fits. The box's corners
    rise to 234 m (the heights above Monte-Carlo), so the area is the lap plus 300 m
    (5.08 M columns) and the corners are left out, not capped.
-3. **Centre line** (`centre.py`). MultiViewer's lap trace was map-matched onto OpenStreetMap's
-   drivable roads with a Viterbi walk (`track_model.skeleton`). The road may not jump between
+3. **F1 registration** (`f1fit.py`). One similarity (scale, rotation, shift; F1's y flipped)
+   places F1's coordinates in the frame. It is fitted from MultiViewer's 2022 lap trace to
+   OpenStreetMap's drivable roads: a search over rotations, iterative closest points, then a
+   pattern search on the mean distance to the roads. Result: 9.987 F1 units a metre, rotation
+   −1.27°, the trace typically 1.41 m from a road, 5.46 m at the 95th percentile (all 683 points
+   within 30 m). It is stored as `f1` in `frame.json`, and no OpenF1 data is used in it.
+4. **Centre line** (`centre.py`, `matching.py`). MultiViewer's lap trace, placed by that
+   registration, is map-matched onto OpenStreetMap's drivable roads with a Viterbi walk. The road may not jump between
    roads that don't meet. 100% of the lap matched. So F1 decides the route, its direction and its
    start (station 0 is where F1's trace starts, the finish line), and OpenStreetMap provides the
    georeferenced road geometry (not survey-grade). The line is resampled every metre (3,323 stations), with each metre's road name and
    tunnel tag.
-4. **Track design** (agent **adamsapple**, the `adamsapple-build` and `adamsapple-convert`
+5. **Track design** (agent **adamsapple**, the `adamsapple-build` and `adamsapple-convert`
    skills: 112k tokens, 44 tool calls, about 6 minutes). The track config
    (`track_config.json`) comes from the photos at 14 measured stations, the pole lap's telemetry
    and knowledge of the circuit:
@@ -53,12 +60,12 @@ The scripts are shared and work at any scale (`app/generators/circuit/`, tests i
    - **tunnel:** s 1493–1866, 7 m high;
    - **pit lane:** harbour side, s 2935 to s 260, its middle 6 m off the edge, 7 m wide, 40 m taper;
    - **lines:** a 20-slot grid 8 m apart from s 3314; timing lines at s 1056 and s 2470; 21 braking markers at 150/100/50 m before T1, T3, T5, T6, T8, T10, T12, T15 and T18.
-5. **Heights** (`strip.py heights`). The road's height every metre is the median of the scan's
+6. **Heights** (`strip.py heights`). The road's height every metre is the median of the scan's
    ground at five points across it. The tunnel is on a straight grade between its scanned ends.
    The result is smoothed along the lap: 41.9 m of climb (1.1 to 43.1 m above the sea), steepest
    grade 11.8%.
-6. **Racing line** (`strip.py racing`): minimum curvature inside the edges, less half a car.
-7. **Track strip** (`strip.py write`, 3.09 M cells, written offline). It is swept every 0.25 m
+7. **Racing line** (`strip.py racing`): minimum curvature inside the edges, less half a car.
+8. **Track strip** (`strip.py write`, 3.09 M cells, written offline). It is swept every 0.25 m
    along and across, and each column goes to the sample nearest the centre line. It holds:
    - the asphalt, white edge lines, kerbs in 1 m red/white stripes, the racing line, start line, grid, timing lines and braking markers;
    - 1.5 m of fill under the road and 6 m of air over it;
@@ -68,7 +75,7 @@ The scripts are shared and work at any scale (`app/generators/circuit/`, tests i
    - buried lodestone markers every 10 m (chiseled tuff under the pit lane).
 
    It uses only the blocks reserved for tracks (`app/generators/track_blocks.json`).
-8. **Ground and sea** (`ground.py`, 22.6 M cells). Every column gets the scan's ground as a shell:
+9. **Ground and sea** (`ground.py`, 22.6 M cells). Every column gets the scan's ground as a shell:
    its top block, plus filler down to its lowest neighbour's top, at least two blocks. Top blocks
    by OpenStreetMap and the scan:
    - roads `gray_concrete`;
@@ -79,7 +86,7 @@ The scripts are shared and work at any scale (`app/generators/circuit/`, tests i
 
    The sea is where the scan's ground is at or under 0.3 m. Swimming pools are 2 m basins. Outside
    the area, in the chunks it touches, the flat world's grass at y 0 meets it.
-9. **Buildings** (`buildings.py`, 8.83 M cells). There are 1,121 buildings: 677 from
+10. **Buildings** (`buildings.py`, 8.83 M cells). There are 1,121 buildings: 677 from
    OpenStreetMap footprints, and 444 more found in the scan alone (smooth roofs 3 m or more over
    the ground, at least 40 m², not over the sea). Each is a shell:
    - outer walls from the ground to the scan's roof, cell by cell, with a 3 x 3 median against spikes;
@@ -107,28 +114,31 @@ sources logged.
 
 ## Validation against independent data (`validate.py`)
 
-`PYTHONPATH=app python3 app/generators/circuit/validate.py monaco05 --guide monaco --lap 'app/data/openf1/pole_location_*.json' --bacinger 'app/out/sources/bacinger/*/circuits/mc-1929.geojson'`.
+`PYTHONPATH=app python3 app/generators/circuit/validate.py monaco05 --lap 'app/data/openf1/pole_location_*.json' --bacinger 'app/out/sources/bacinger/*/circuits/mc-1929.geojson'`.
 These figures measure agreement between datasets, none of them survey-grade. They are not an
 independently established absolute accuracy.
 
 | Measure | Result |
 |---|---|
 | Lap length, flat / along the road in 3D | 3,322.5 m (−0.43%) / 3,325.4 m (−0.35%) of 3,337 m |
-| F1-to-map registration residual (24 cars across sessions 9094, 9523, 9979) | median 1.38 m, 95th percentile 5.13 m; heights 0.41 / 1.22 m |
-| Pole lap used in the registration? | no: session 11295 (2026 qualifying, car 12) is independent of the fit |
+| F1 registration (MultiViewer's 2022 trace to the roads) | trace to roads median 1.41 m, 95th percentile 5.46 m |
+| Pole lap used in the registration? | no: the registration uses no OpenF1 data at all |
 | Pole-lap samples | 292: 272 outside the tunnel, 20 in it |
-| Horizontal distance to the built centre line | median 1.31 m, 95th percentile 5.44 m, max 16.71 m (in the tunnel) |
-| Inside the built edges | 272 of 292 (93.2%); outside the tunnel 263 of 272 (96.7%) |
-| Inside or within 1 m of the edges | 282 of 292 (96.6%); outside the tunnel 271 of 272 (99.6%). The one beyond is 1.02 m out at Portier (s 1371) |
-| Vertical: telemetry height vs built road (outside the tunnel) | median offset +0.11 m; after removing it, median 0.09 m, 95th percentile 0.44 m |
+| Horizontal distance to the built centre line | median 1.31 m, 95th percentile 5.13 m, max 15.24 m (in the tunnel) |
+| Inside the built edges | 275 of 292 (94.2%); outside the tunnel 264 of 272 (97.1%) |
+| Inside or within 1 m of the edges | 283 of 292 (96.9%); outside the tunnel 269 of 272 (98.9%). The furthest is 2.20 m out at Portier (s 1369) |
+| Vertical: telemetry height vs built road (outside the tunnel) | F1's heights sit on their own datum, 46.65 m from sea level; after removing that offset, median 0.09 m, 95th percentile 0.45 m |
 | Built centre line vs bacinger's outline | median 0.35 m, 95th percentile 3.96 m, max 8.76 m |
 
 Independence:
-- **The pole lap** was not used in the registration. It still passes through that registration,
-  and the registration's own error (median 1.38 m) is about the same size as the pole lap's median
-  distance from the centre line (1.31 m). So the horizontal figures cannot be blamed on the
-  reconstruction alone: they bound the reconstruction and the registration together. The vertical
-  figure is less affected (the registration's height residual is 0.41 m).
+- **The pole lap** was not used in the registration, which uses no OpenF1 data. It still passes
+  through that registration, and the registration's own error (the trace typically 1.41 m from a
+  road) is about the same size as the pole lap's median distance from the centre line (1.31 m). So
+  the horizontal figures cannot be blamed on the reconstruction alone: they bound the
+  reconstruction and the registration together. The vertical figure only uses F1's height
+  differences: its datum is removed as one offset.
+- **The registration and the centre line share a source.** Both use OpenStreetMap's roads and
+  MultiViewer's trace, so the pole lap and bacinger are the only independent checks.
 - **bacinger** was drawn by hand on a web map, not from OpenStreetMap, so it is independent of the
   centre line's geometry. It is not a survey either. Its MIT licence covers the repository, but it
   was traced in Google My Maps, so its upstream terms are unclear. It is used only as a check and is
@@ -185,9 +195,12 @@ Not measured yet:
 - **Steps:** the road climbs in whole 0.5 m blocks, with no slabs.
 - **The racing line** reports a tightest radius of 3.5 m. The designer's own check puts the
   tightest spots at about 6 m (hairpin, chicane).
-- **The F1 coordinate fit is reused** (`f1_frame`, from 2022–2024 sessions, typically 1.4 m off,
-  5.1 m at the 95th percentile), from the earlier real-size Monaco's frame. The pole lap has not
-  been refitted to the built line (plan step 11a and the telemetry checks of step 12).
+- **The built line came from the earlier fit.** The world was built from a centre line placed
+  with the earlier real-size Monaco's F1 fit, before these scripts had their own. Rebuilt with
+  the circuit's own registration (`centre.py --compare`), the line lands on it: median 0.22 m,
+  95th percentile 0.31 m, max 2.85 m; length 3,323.8 m against 3,322.5 m; the start 0.25 m away;
+  corners within 2 m. So `track.json` is kept as built. The pole lap has not been refitted to
+  the built line (plan step 11a and the telemetry checks of step 12).
 
 **Ground and sea**
 - **The sea floor is invented.** The laser scan does not see under water, so the floor is 1.5 m

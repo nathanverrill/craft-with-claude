@@ -79,3 +79,46 @@ def test_ground_shell_holds_the_sea(monkeypatch):
     for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
         col = [y for (cx, y, cz) in cells if (cx, cz) == (x + dx, z + dz)]
         assert min(col) <= -30 and max(col) == 4  # a wall from the floor up to the quay
+
+
+def test_similarity_recovers_a_known_transform():
+    import cmath
+    from generators.circuit.f1fit import similarity
+    a, b = cmath.rect(0.1, 0.3), complex(500, -200)
+    src = [complex(x, y) for x, y in ((0, 0), (1000, 0), (0, 800), (700, 300))]
+    a2, b2 = similarity(src, [a * p + b for p in src])
+    assert abs(a2 - a) < 1e-9 and abs(b2 - b) < 1e-6
+
+
+def test_polish_finds_the_roads_from_a_rotated_start():
+    """A square lap of roads, the trace rotated 2 degrees and shifted 6 m: the pattern search puts it back."""
+    import cmath
+    from generators.circuit.f1fit import Nearest, polish, score
+    corners = [0, 400, 400 + 300j, 300j]
+    segs = list(zip(corners, corners[1:] + corners[:1]))
+    near = Nearest(segs)
+    trace = [a + (b - a) * k / 40 for a, b in segs for k in range(40)]
+    a, b = cmath.rect(1, 0.035), complex(6, -4)
+    assert score(trace, near, a, b) > 3
+    a2, b2 = polish(trace, near, a, b)
+    assert score(trace, near, a2, b2) < 0.3
+
+
+def test_matching_follows_the_road_not_the_noise():
+    from generators.circuit.matching import match
+    road = [(1, complex(0, 0), complex(200, 0), {"highway": "primary"}),
+            (2, complex(0, 25), complex(200, 25), {"highway": "primary"})]  # a parallel street 25 m off
+    guide = [complex(x, 6 if x % 20 == 0 else -3) for x in range(4, 200, 4)]
+    m = match(guide, road)
+    assert all(q is not None and abs(q.imag) < 1e-9 for q in m)  # every point on the first road
+
+
+def test_racing_line_stays_inside_its_edges():
+    import cmath
+    from generators.circuit.racing import racing_line
+    n = 400
+    centre = [cmath.rect(100, 2 * cmath.pi * k / n) for k in range(n)]
+    normal = [-c / abs(c) for c in centre]   # left of anticlockwise travel points inwards
+    a = racing_line(centre, normal, [5.0] * n, [5.0] * n, margin=1.0, iters=50)
+    assert all(-4.0 - 1e-9 <= v <= 4.0 + 1e-9 for v in a)
+    assert sum(a) / n > 3.0   # a circle's shortest line hugs the inside

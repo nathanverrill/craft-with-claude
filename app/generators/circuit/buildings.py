@@ -226,8 +226,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("slug")
     ap.add_argument("what", choices=["plan", "write"])
-    ap.add_argument("--osm", default="monaco.osm.json")
+    ap.add_argument("--osm", required=True, help="the map file in app/out/geo")
     ap.add_argument("--server-stopped", action="store_true")
+    ap.add_argument("--say", help="the request in the person's words, for the build list")
     a = ap.parse_args()
     b = Buildings(a.slug, a.osm)
     by_d = Counter(d for _, d, _, _ in b.items)
@@ -240,7 +241,7 @@ def main() -> None:
             f"{b.skipped} landmarks left to their builders; "
             f"about {est / 1e6:.1f} M cells", a.slug, {"districts": dict(by_d), "estimate_cells": est}, "buildings_plan")
         return
-    fig = write_pass(a.slug, f"{a.slug}-buildings", "Monaco circuit per the plan: the town's buildings", "keralis",
+    fig = write_pass(a.slug, f"{a.slug}-buildings", a.say or f"{a.slug}: the town's buildings", "keralis",
                      b.cells_for, b.f.box, skills=["keralis-build", "keralis-modular", "osm-structures"],
                      sources=["OpenStreetMap (ODbL)", "IGN LiDAR HD (Etalab Open Licence 2.0)"],
                      server_stopped=a.server_stopped)

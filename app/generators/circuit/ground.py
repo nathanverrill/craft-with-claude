@@ -219,8 +219,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("slug")
     ap.add_argument("what", choices=["plan", "write"])
-    ap.add_argument("--osm", default="monaco.osm.json")
+    ap.add_argument("--osm", required=True, help="the map file in app/out/geo")
     ap.add_argument("--server-stopped", action="store_true")
+    ap.add_argument("--say", help="the request in the person's words, for the build list")
     a = ap.parse_args()
     g = Ground(a.slug, a.osm)
     kinds = Counter(g.kind)
@@ -232,7 +233,7 @@ def main() -> None:
         say(f"ground: {share}; a 256 x 256 sample is {len(sample):,} cells", a.slug,
             {"share": {names[k]: v for k, v in kinds.items()}, "sample_cells": len(sample)}, "ground_plan")
         return
-    fig = write_pass(a.slug, f"{a.slug}-ground", "Monaco circuit per the plan: ground and sea", "claude", g.cells_for,
+    fig = write_pass(a.slug, f"{a.slug}-ground", a.say or f"{a.slug}: ground and sea", "claude", g.cells_for,
                      g.f.box, skills=["real-terrain", "scar-terraform"],
                      sources=["IGN LiDAR HD (Etalab Open Licence 2.0)", "OpenStreetMap (ODbL)"],
                      server_stopped=a.server_stopped)

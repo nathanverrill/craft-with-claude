@@ -6,16 +6,17 @@ Where things stand on 16 December 2026, for a new session starting with no conte
 
 ## Now: Monaco at 1 block = 0.5 m (16 December)
 
-The work in progress. Plan: `docs/monaco-circuit-plan.md` (its Status line). Sources, method,
-checks and every known issue: `app/generators/circuits/monaco05/README.md`; read it before going on.
+The work in progress, on branch `monaco-half-metre` (pushed; not merged into `main`). Plan:
+`docs/monaco-circuit-plan.md` (its Status line). Sources, method, validation, a fidelity table and
+every known issue: `app/generators/circuits/monaco05/README.md`; read it before going on.
 
-- **Where:** `world-v11`, the superflat world (grass at y 0), now the active world. The circuit's
-  area is the lap plus 300 m, centred on x 3000, z 0 (box x 1664..4336, z -1574..1573), sea at
-  y -16, 0.5 m a block across and up. Pole position: `tp @me 2272 -8 363`.
+- **Where:** `world-v11`, the superflat world (grass at y 0), the active world. The circuit's area is
+  the lap plus 300 m, centred on x 3000, z 0 (box x 1664..4336, z -1574..1573), sea at y -16, 0.5 m a
+  block across and up. Pole position: `tp @me 2272 -8 363`.
 - **Done (plan steps 0-9 and the scripted part of 12):**
   - IGN LiDAR (50 cm) and IGN photos fetched, taking Nathan's "build ... per the plan" as the go;
-  - frame and feasibility;
-  - centre line: MultiViewer's trace map-matched onto OpenStreetMap, 3,322 m, -0.43%;
+  - frame, feasibility and the circuit's own F1 registration;
+  - centre line: MultiViewer's trace map-matched onto OpenStreetMap, 3,322.5 m flat, 3,325.4 m in 3D (-0.35%);
   - track config by adamsapple;
   - heights, with 41.9 m of climb;
   - racing line;
@@ -23,26 +24,31 @@ checks and every known issue: `app/generators/circuits/monaco05/README.md`; read
   - ground and sea (22.6 M);
   - 1,121 buildings (8.8 M) in four district styles by keralis.
 
-  All six checks in `checks.py` pass.
+  `checks.py` passes 6 of 6. `validate.py` measures the build against the independent 2026 pole lap
+  and bacinger's outline (figures in the README).
+- **The scripts are self-contained** (Nathan's rule, 2026-12-16): `app/generators/circuit/` imports
+  only `bridge` and itself, and never reads or adapts another circuit's files or the older
+  generators (`track_model.py`, `openf1_align.py`, older `frame.json`s). There is no cross-circuit
+  report through adapters: older circuits get the new method by being rebuilt through these scripts.
+  - **Modules:** `common`, `frame`, `feasibility`, `f1fit`, `matching`, `centre`, `photos`, `strip`, `racing`, `rasterize`, `ground`, `buildings`, `checks`, `validate`.
+  - **The F1 registration** (`f1fit.py`) fits MultiViewer's trace to the roads: a rotation search, iterative closest points, then a pattern search. Plain iterative closest points settled about 3 degrees wrong among parallel streets.
+  - **`track.json` is kept as built.** The built line came from the earlier Monaco fit, and a rebuild with the new registration lands within 0.31 m at the 95th percentile (`centre.py --compare`).
 - **Not done:**
   1. The nine landmarks: their footprints are empty. Keralis's picks of builder, with OSM ids, are in `styles.json: landmarks`. alpine1 was named for the swimming pool stadium but is a critic, so choose a builder.
   2. Trees and gardens (scar); cars (`f1-car`).
-  3. The pole-lap playback (step 11a) and the telemetry checks: fit the pole lap to the built line. Outside the tunnel, 9 samples are up to 1 m beyond the edges.
+  3. The pole-lap playback (step 11a).
   4. The four reviews (adamsapple-review, alpine1, fwhip, world-check).
   5. Keralis's script asks: a tower sub-style for roofs over 30 m, and balconies.
-- **Nathan's open questions:** whether to start the landmark builders (about eight design agents: the biggest token cost left), and whether to run the pole-lap check.
-- **Uncommitted:**
-  - `app/generators/circuit/` (shared, scale-aware scripts: `frame`, `feasibility`, `centre`, `photos`, `strip`, `ground`, `buildings`, `checks`, `rasterize`, `common`);
-  - `app/generators/circuits/monaco05/` (`frame.json`, `track.json`, `track_config.json`, `styles.json`, `README.md`);
-  - `app/tests/test_circuit_shared.py`;
-  - the plan's status line and this file.
-
-  Commit when Nathan asks.
-- **To rerun any pass:** `PYTHONPATH=app python3 app/generators/circuit/<script>.py monaco05 plan|write --server-stopped`, from the repo root. Writes need the server stopped (`docker compose --project-directory app stop mc`, then `start mc`). Back up first with `app/scripts/backup.sh`, while the server runs. The backup before the first writes is `app/backups/world-v11-20261216-215033.tar.gz`. Passes have no undo snapshot: the backup is the undo. Order: `strip.py plan` (writes the strip mask the others keep out of), then ground, strip, buildings; then `checks.py`. Working files are in `app/out/circuit/monaco05/` (gitignored): the scan rasters (`*.f32`), the area mask, `stations.csv` (station to photo tile and pixel), and every pass's figures.
+  6. Per-corner widths checked against measurements independent of AdamsApple's.
+- **To rerun any pass:** from the repo root, `PYTHONPATH=app python3 app/generators/circuit/<script>.py monaco05 ...`; each script's `--help` and docstring give its arguments (`--osm app/out/geo/monaco.osm.json`, `--multiviewer app/out/sources/multiviewer/monaco.json`, `--say "<request>"`).
+  - Writes need the server stopped: `docker compose --project-directory app stop mc`, then `start mc`. Warn players in chat first.
+  - Back up first with `app/scripts/backup.sh`, while the server runs. The backup before the first writes is `app/backups/world-v11-20261216-215033.tar.gz`. Passes have no undo snapshot: the backup is the undo.
+  - Order: `strip.py plan` (writes the strip mask the others keep out of), then ground, strip, buildings; then `checks.py` and `validate.py`.
+  - Working files are in `app/out/circuit/monaco05/` (gitignored): the scan rasters, the area mask, `stations.csv` (station to photo tile and pixel), and every pass's figures.
 
 ## State
 
-- **Branch:** `main`, 561 tests pass (`cd app && .venv/bin/python -m pytest -q`). Not pushed since the F1 work began: push when Nathan asks.
+- **Branches:** `main`; `monaco-half-metre` (the Monaco work, pushed). 565 tests pass (`cd app && .venv/bin/python -m pytest -q`). Not pushed since the F1 work began: push when Nathan asks.
 - **Worlds:** `world-v11` (active, superflat: Monaco at 0.5 m). `world-v10` is the F1 world: all 25 circuits of the 2027 calendar plus Rwanda's proposed Bugesera circuit, at real size. The local server runs in Docker (`python3 -m bridge play`; stop with `docker compose --project-directory app down`). Command blocks are on (the F1 kit counter at the atlas).
 - **Apex (production):** a new server, Paper 26.3 build 277 with Geyser 2.12.2, Floodgate 2.2.5 and the MCXboxBroadcast extension (production Xbox account `craftwithclaude`), `auth-type: floodgate`, `enable-command-block=true`. The world release **F1 v1** is on the private repo `nathanverrill/craft-with-claude-worlds` as a GitHub Release (in two parts) with its credit fingerprint. **Upload to Apex through the panel or FileZilla, never the old FTP mirror:** FTPS uploads from this computer arrive cut short. `app/scripts/apex.sh` reads Apex's files (listings, configs, logs) safely.
 - **Running services:** the Minecraft server (world-v11) and the library container; no agents or background jobs.

@@ -14,5 +14,26 @@
  "z0": -1574,
  "sea_y": -16,
  "height_rule": "y = -16 + round(metres above sea / 0.5)",
- "alignment": "block (x, z) is scan column x - x0, row z - z0 (row 0 north); north is -z"
+ "alignment": "block (x, z) is scan column x - x0, row z - z0 (row 0 north); north is -z",
+ "f1": {
+  "a": [
+   0.20021140772545723,
+   -0.004434899026844409
+  ],
+  "b": [
+   3774.2264989668024,
+   -1013.3498163358353
+  ],
+  "flip_y": true,
+  "units_per_metre": 9.987,
+  "rotation_deg": -1.269,
+  "residual_m": {
+   "median": 1.41,
+   "p95": 5.46,
+   "points": 683,
+   "of": 683
+  },
+  "fitted_from": "MultiViewer lap trace (2022 FP1) to OpenStreetMap drivable roads: iterative closest points, then a pattern search on the mean distance to the roads",
+  "source": "F1 live-timing data via api.multiviewer.app; \u00a9 OpenStreetMap contributors (ODbL)"
+ }
 }

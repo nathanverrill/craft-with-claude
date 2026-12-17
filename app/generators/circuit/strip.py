@@ -205,18 +205,17 @@ def heights(tr: Track) -> dict:
 # ------------------------------------------------------------------ racing line
 
 def racing(tr: Track) -> dict:
-    import track_model as tm
+    from generators.circuit.racing import curvature, racing_line
     left, right = [], []
     for i in range(tr.n):
         l, r = tr.widths(i)
         left.append(tr.f.blocks(l))
         right.append(tr.f.blocks(r))
-    tm.CAR_HALF = tr.f.blocks(CAR_HALF_M) + 0.5
-    a = tm.racing_line(tr.P, tr.N, left, right, iters=200)
+    a = racing_line(tr.P, tr.N, left, right, margin=tr.f.blocks(CAR_HALF_M) + 0.5, iters=200)
     tr.t["racing"] = [round(tr.f.scale * v, 2) for v in a]  # metres, + left of the shifted centre
     tr.save()
     P = [tr.P[i] + tr.N[i] * a[i] for i in range(tr.n)]
-    k = tm.curvature(P)
+    k = curvature(P)
     return {"max_offset_m": round(max(abs(v) for v in tr.t["racing"]), 1),
             "min_radius_m": round(tr.f.scale / max(abs(x) for x in k), 1)}
 
@@ -437,6 +436,7 @@ def main() -> None:
     ap.add_argument("slug")
     ap.add_argument("what", choices=["heights", "racing", "plan", "write", "mask"])
     ap.add_argument("--server-stopped", action="store_true")
+    ap.add_argument("--say", help="the request in the person's words, for the build list")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     tr = Track(a.slug)
@@ -461,8 +461,8 @@ def main() -> None:
         def cells_for(box):
             x1, z1, x2, z2 = box
             return {k: v for k, v in cells.items() if x1 <= k[0] <= x2 and z1 <= k[2] <= z2}
-        fig = write_pass(a.slug, "monaco05-track-strip" if a.slug == "monaco05" else f"{a.slug}-track-strip",
-                         "Monaco circuit per the plan: the track strip", "adamsapple", cells_for, tr.f.box,
+        fig = write_pass(a.slug, f"{a.slug}-track-strip",
+                         a.say or f"{a.slug}: the track strip", "adamsapple", cells_for, tr.f.box,
                          skills=["adamsapple-build", "adamsapple-convert"],
                          sources=["OpenStreetMap", "MultiViewer", "IGN LiDAR HD", "IGN aerial photos"],
                          server_stopped=a.server_stopped, dry_run=a.dry_run)
