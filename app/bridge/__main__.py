@@ -325,6 +325,10 @@ def main() -> None:
         p.add_argument("--player")
         p.add_argument("--say", help="what was asked, shown on the status bar")
         p.add_argument("--by", metavar="AGENT", help="the agent placing it, named in the build's credit book")
+        p.add_argument("--skills", nargs="+", metavar="SKILL",
+                       help="skills whose technique went in, beyond the --by agent's own (a script names its own)")
+        p.add_argument("--sources", nargs="+", metavar="SOURCE",
+                       help="research docs or data the build drew on, for its credit tag")
         p.add_argument("--pace", type=float, default=0, metavar="SECONDS",
                        help="build up layer by layer over this many seconds (for recording)")
 
@@ -498,6 +502,8 @@ def main() -> None:
     p.add_argument("--name", help="the build's name (one file only)")
     p.add_argument("--say", help="what was asked (joins the build list entry asked for in these words)")
     p.add_argument("--by", metavar="AGENT", help="the agent placing it, named in the build's credit book")
+    p.add_argument("--skills", nargs="+", metavar="SKILL", help="skills whose technique went in, beyond the agent's own")
+    p.add_argument("--sources", nargs="+", metavar="SOURCE", help="research docs or data the build drew on")
     p.add_argument("--region-dir", help="the region folder to write (default: WORLD_REGION_DIR or the active world's)")
     p.add_argument("--server-stopped", action="store_true", help="you stopped the server (needed for its own world)")
     p.add_argument("--no-nbt", action="store_true",

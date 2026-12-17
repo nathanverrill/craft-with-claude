@@ -43,6 +43,11 @@ the first choice.
 - **Asking and credit:** each new source is a new service, so it needs the
   person's go like any fetch (below), and its licence and credit line go in
   the reply and the build's credit (as `IGN_CREDIT` does).
+- **Not these:** Google Maps' 3D view captured with a graphics debugger,
+  models ripped from games, and other people's builds or track mods without
+  their permission and licence. `docs/circuit-build-plan.md` ("Sources seen in
+  Minecraft F1 videos") lists what the circuit-building creators use and what
+  replaces each here.
 
 ## The go comes first
 

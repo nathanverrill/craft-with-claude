@@ -120,3 +120,23 @@ def test_a_saved_put_carries_its_tag(tmp_path, monkeypatch):
     tag = credit_tag.read(saved)
     assert tag["director"] == DIRECTOR and tag["by"] == "grian" and tag["say"] == "a stone hut"
     assert read_nbt(saved.read_bytes())[1] == {(0, 0, 0): "stone", (1, 0, 0): "oak_planks"}
+
+
+def test_a_saved_put_names_the_skills_and_sources_behind_it(tmp_path, monkeypatch):
+    """Every block traces to its technique: the agent's own skills and their research, plus what
+    a script names, kept when a later pass extends the same file."""
+    from bridge.cube import save_build
+    monkeypatch.chdir(tmp_path)
+    saved = save_build("Stone hut", {(0, 0, 0): "stone"}, [0, 64, 0], "south", "a stone hut", by="grian",
+                       skills=["formula-1:f1-rules"], sources=["OpenStreetMap (ODbL)"])
+    tag = credit_tag.read(saved)
+    skills, sources = tag["skills"].split(", "), tag["sources"].split(", ")
+    assert skills[0] == "f1-rules" and "grian-palette" in skills and "mc-generator" in skills
+    assert "OpenStreetMap (ODbL)" in sources and "docs/builders/grian.md" in sources
+    assert set(credit_tag.skill_research("f1-rules")) <= set(sources)
+
+
+def test_skill_research_reads_both_list_forms():
+    assert credit_tag.skill_research("grian-palette") == ["docs/builders/grian.md"]
+    assert credit_tag.skill_research("allemann-build") == ["docs/lego/allemann.md"]
+    assert credit_tag.skill_research("no-such-skill") == []

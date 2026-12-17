@@ -206,7 +206,7 @@ For anything more than a simple shape, name who should design and build it, in a
 
 > "Build Fallingwater on a lake that looks like Monet's water lilies. Have Trixie Mattel decorate the inside, and hang paintings by famous artists on the walls."
 
-Or name no one: Claude picks the builder whose style fits best. There are 62 agents, two of them reviewers (`anatomy` and `world-check`). Their skills are in `.claude/skills/` and their research in `docs/`. [docs/README.md](README.md) explains how they fit together and how to add one.
+Or name no one: Claude picks the builder whose style fits best. There are 63 agents, two of them reviewers (`anatomy` and `world-check`). Their skills are in `.claude/skills/` and their research in `docs/`. [docs/README.md](README.md) explains how they fit together and how to add one.
 
 | Kind                           | Agents                                                                                                             | What they do                                                                                  |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
@@ -228,7 +228,7 @@ How it fits together, briefly:
 
 ### More agents, as plugins
 
-22 agents are always loaded. 40 more are optional. Add this repo as a plugin source once, then install any of the six:
+22 agents are always loaded. 41 more are optional. Add this repo as a plugin source once, then install any of the six:
 
 ```
 /plugin marketplace add nathanverrill/craft-with-claude
@@ -241,7 +241,7 @@ How it fits together, briefly:
 | `film-design` (4)    | `carter`, `cole`, `vermette`, `fraser`: production design, invented worlds, light                                                                |
 | `makeup-artists` (1) | `kimchi` (Kim Chi)                                                                                                                               |
 | `painters` (3)       | `dali`, `lichtenstein`, `mondrian`                                                                                                               |
-| `formula-1` (5)      | `f1` checks the 2026 rules; `rwanda`, `mclaren`, `williams` and `partners` style the Rwanda circuit, team looks and partner displays             |
+| `formula-1` (6)      | `f1` checks the 2026 rules; `rwanda`, `mclaren`, `williams` and `partners` style the Rwanda circuit, team looks and partner displays; `adamsapple` (AdamsApple) converts real and game tracks to blocks at one to one and makes them race. Shared skills: `iceboat-circuit` (an ice-boat course) and `f1-car` (an F1 car in blocks) |
 | `clockmakers` (12)   | Clocks with gears: `harrison`, `clickspring`; tower clocks: `grimthorpe`, `pugin`; watches: `breguet`, `philippe`, `lange`, `daniels`, `dufour`, `journe`, `voutilainen`, `smith` |
 
 From your own copy, use `/plugin marketplace add ./`. Plugin agents carry the plugin's name (`architects:hadid`), but asking for "Zaha Hadid" still works.
@@ -412,6 +412,7 @@ Every agent is written from public material (videos, interviews, books, official
 
 | Agent      | Studied from             | Research and citations                            | Sources                                      |
 | ---------- | ------------------------ | ------------------------------------------------- | -------------------------------------------- |
+| `adamsapple` | AdamsApple (plugin `formula-1`) | [docs/builders/adamsapple.md](builders/adamsapple.md) | YouTube videos, cited by video id and minute |
 | `bdubs`    | BdoubleO100              | [docs/builders/bdubs.md](builders/bdubs.md)       | YouTube videos, cited by video id and minute |
 | `cortez`   | Cortezerino              | [docs/builders/cortez.md](builders/cortez.md)     | YouTube videos, cited by video id and minute |
 | `grian`    | Grian                    | [docs/builders/grian.md](builders/grian.md)       | YouTube videos, cited by video id and minute |

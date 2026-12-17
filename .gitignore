@@ -44,3 +44,6 @@ app/downloads/
 
 # a native (non-Docker) test server on a copy of a world (never committed)
 app/native/
+
+# YouTube transcripts read for research: the creators own them (never committed)
+app/research/transcripts/

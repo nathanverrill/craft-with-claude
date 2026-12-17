@@ -315,11 +315,14 @@ def cmd_compare(rcon: Rcon, args) -> None:
     sys.exit(1)
 
 
-def save_build(name: str, cells: dict, at, facing: str, say: str | None, by: str | None = None) -> Path:
+def save_build(name: str, cells: dict, at, facing: str, say: str | None, by: str | None = None,
+               skills=(), sources=()) -> Path:
     """Save a put as builds/<name>.nbt. A later pass of the same build (the
     same ledger entry, in the same frame) is added to what the file holds, so
     the file is the whole build, not its last pass. The file carries its
-    credit tag (bridge/credit_tag.py): director, who placed it, the words, entry, time, world."""
+    credit tag (bridge/credit_tag.py): director, who placed it, the words, entry, time, world,
+    and the skills and sources behind it (those of each agent in the crew, those named, and
+    those an earlier pass of the same file recorded)."""
     from . import credit_tag
     from .structure import structure_bytes
     saved = BUILDS_DIR / f"{ledger.slug(name)}.nbt"
@@ -328,6 +331,9 @@ def save_build(name: str, cells: dict, at, facing: str, say: str | None, by: str
             and entry.get("origin") == list(at) and entry.get("facing") == facing):
         _, earlier = read_nbt(saved.read_bytes())
         cells = {**earlier, **cells}
+        before = credit_tag.read(saved) or {}
+        skills = [*(s for s in str(before.get("skills") or "").split(", ") if s), *skills]
+        sources = [*(s for s in str(before.get("sources") or "").split(", ") if s), *sources]
     if not cells:
         return saved
     half = max(max(-r, r + 1) for r, _, _ in cells)
@@ -340,8 +346,9 @@ def save_build(name: str, cells: dict, at, facing: str, say: str | None, by: str
         world = worlds.level()
     except SystemExit:
         world = None
+    skills, sources = credit_tag.provenance(crew, skills, sources)
     tag = credit_tag.fields(by=", ".join(crew) or None, say=say or name, entry=entry and entry["id"],
-                            time=stats.now_iso(), world=world)
+                            time=stats.now_iso(), world=world, skills=skills, sources=sources)
     saved.write_bytes(credit_tag.with_tag(structure_bytes(size, list(palette), blocks), tag, 9))
     if entry:
         ledger.update(entry["id"], saved=saved.name)
@@ -394,7 +401,8 @@ def cmd_put(rcon: Rcon, args) -> tuple:
     print(f"Put {name} ({size[0]}x{size[1]}x{size[2]}, {len(cells)} blocks) at "
           f"{at[0]} {at[1]} {at[2]} facing {facing}: {sent} commands")
     if Path(args.file).suffix != ".nbt":  # keep it as a standard structure file, to put again anywhere
-        saved = save_build(name, cells, at, facing, args.say, getattr(args, "by", None))
+        saved = save_build(name, cells, at, facing, args.say, getattr(args, "by", None),
+                           getattr(args, "skills", None) or (), getattr(args, "sources", None) or ())
         print(f"Saved as {shown(saved)}: `bridge put {shown(saved)} --look` puts another one where you look")
     if problems:
         print(f"{len(problems)} distinct errors, e.g.: {min(problems)}")

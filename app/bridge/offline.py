@@ -153,7 +153,7 @@ def put_files(args) -> list[dict]:
         t = time.time()
         if d["file"].suffix != ".nbt" and not getattr(args, "no_nbt", False):
             save_build(d["name"], d["local"], d["at"], d["facing"], args.say or (d["name"] if len(done) > 1 else None),
-                       args.by)
+                       args.by, getattr(args, "skills", None) or (), getattr(args, "sources", None) or ())
         log_put(d["name"], d["world_cells"], seconds, say=args.say or (d["name"] if len(done) > 1 else None),
                 entry=d["entry"], file=shown(d["file"]), at=list(d["at"]), facing=d["facing"], chunks_written=chunks, created_chunks=writer.created,
                 promoted_chunks=writer.promoted, edge_chunks=writer.edges(),

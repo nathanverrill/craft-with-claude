@@ -76,6 +76,24 @@ Fetch them only with the person's go (`CLAUDE.md`), cache them under `app/out/so
 Nothing here is sold, so data marked non-commercial may be used for building and research. Its
 credit is kept beside every use.
 
+### Sources seen in Minecraft F1 videos
+
+The circuit builders studied for the formula-1 plugin (`docs/builders/adamsapple.md`,
+`docs/f1/iceboat-racing.md`, `docs/f1/f1-car.md`) use these. Each is keyed to video id and minute.
+None goes in the table above without a licence that allows it and the person's go.
+
+| Source | Seen in | Status here |
+|---|---|---|
+| Google Maps 3D view captured with RenderDoc into Blender | AdamsApples dOZrExpF_HE 0:07-0:47, WCrQ8-V6qkI 0:33 | **Not used.** Google's terms forbid extracting its map content. OpenStreetMap, open elevation and open aerial photos above cover the same ground. |
+| Google Maps measure tool, to check a model's scale | dOZrExpF_HE 17:04, 20:35; UVkY9dn9LMc 16:08 | Done here from OpenStreetMap lengths and the official circuit length (checks). |
+| Sim-racing track mods (Assetto Corsa, rFactor) from Race Department, which needs a login | UVkY9dn9LMc 2:32, WCrQ8-V6qkI 0:48 | **Approved (2026-12-16)** where the track author's terms allow reuse. Each download names the track, file and size first; the person signs in to Race Department themselves. Brought in through `bridge import`, with the author credited. The program trial workaround in UVkY9dn9LMc 5:21-6:34 is not used. |
+| Game maps (a Mario Kart course) | WCrQ8-V6qkI 8:49 | **Not used:** someone else's game assets, and this project does not recreate existing games. |
+| Build the Earth: real terrain at 1:1 | pn-gRr92ARQ 0:39, moPjqLGlNQ8 1:20 | Its terrain comes from open elevation data. `bridge geo terrain` gets the same from the source. |
+| Build the Earth team builds, shared with permission (Silverstone from the UK team) | 3ht1rvXKQjM 0:24 | **Approved (2026-12-16)** once the builders have given permission. Their names go in the credits and `track.json: sources`. |
+| Another league's circuit build, shared with permission (Monaco from the German boat racing championship) | 9kanV2SAGyo 0:32 | **Approved (2026-12-16)** on the same terms: the league's permission, then credit. |
+| 32Nova's lap videos of nearly every circuit | channel (music only, no captions) | **Approved (2026-12-16)** as visual reference only (looked at, never copied), named in `track.json: sources`. |
+| Frosthex's list of over 500 ice-boat tracks | Bluleader64 J04PGj_I6W4 0:34 | Reference for how raceable tracks are laid out. Nothing downloaded. |
+
 What to watch for:
 - OpenF1's positions are F1's reference path, not the road. They run up to 18 m off it (Monaco's tunnel). They give timing, and a check where fitted, never the track's shape.
 - A source with no georeference (TUMFTM, MultiViewer) is fitted to OpenStreetMap through the frame before use.

@@ -20,7 +20,7 @@
     {
       "name": "formula-1",
       "source": "./plugins/formula-1",
-      "description": "Formula 1 agents for Craft with Claude: McLaren, Williams, the Rwanda circuit, Anthropic's partner organizations, and an accuracy reviewer for 2026 rules."
+      "description": "Formula 1 agents for Craft with Claude: McLaren, Williams, the Rwanda circuit, Anthropic's partner organizations, an accuracy reviewer for 2026 rules, and AdamsApple, who converts real and game tracks to blocks and makes them race. Shared skills for an ice-boat course (iceboat-circuit) and an F1 car in blocks (f1-car)."
     },
     {
       "name": "makeup-artists",

@@ -3,7 +3,10 @@
 A structure file is one root compound. Minecraft reads the keys it knows (size, palette,
 blocks, entities, DataVersion) and ignores the rest, so a root-level compound
 
-    craft_with_claude: {director, by, say, entry, time, world}
+    craft_with_claude: {director, by, say, entry, time, world, skills, sources}
+
+`skills` and `sources` (comma-separated) make every block traceable to the technique and the
+research behind it: block -> build -> agent or script -> skills -> research doc -> video or data.
 
 travels with the file wherever it is put or shared. `append` adds it (or replaces an earlier
 one) by inserting it before the root compound's final TAG_End, without decoding the blocks;
@@ -11,6 +14,7 @@ one) by inserting it before the root compound's final TAG_End, without decoding 
 """
 
 import gzip
+import re
 import struct
 from pathlib import Path
 
@@ -40,9 +44,58 @@ def tag_bytes(fields: dict) -> bytes:
     return MARK + body + bytes([END])
 
 
-def fields(by=None, say=None, entry=None, time=None, world=None, director: str = DIRECTOR) -> dict:
-    """The tag's fields, director first."""
-    return {"director": director, "by": by, "say": say, "entry": entry, "time": time, "world": world}
+def fields(by=None, say=None, entry=None, time=None, world=None, director: str = DIRECTOR,
+           skills=None, sources=None) -> dict:
+    """The tag's fields, director first. `skills` and `sources` (lists) carry the provenance:
+    the skills whose technique went in and the research docs and data those skills cite."""
+    return {"director": director, "by": by, "say": say, "entry": entry, "time": time, "world": world,
+            "skills": skills, "sources": sources}
+
+
+def skill_file(skill: str) -> Path | None:
+    """A skill's SKILL.md, in the project or a plugin."""
+    from .stats import REPO, bare_skill
+    name = bare_skill(skill)
+    return next(iter([*REPO.glob(f".claude/skills/{name}/SKILL.md"), *REPO.glob(f"plugins/*/skills/{name}/SKILL.md")]),
+                None)
+
+
+def skill_research(skill: str) -> list[str]:
+    """The research docs a skill's front matter names (`research:` as a list or `[a, b]`)."""
+    path = skill_file(skill)
+    if not path:
+        return []
+    out, inside = [], False
+    for line in path.read_text(encoding="utf-8").splitlines()[1:]:
+        if line.strip() == "---":
+            break
+        if m := re.match(r"research:\s*(.*)$", line):
+            inside = not m.group(1).strip()
+            out += [s.strip() for s in m.group(1).strip("[] ").split(",") if s.strip()]
+        elif inside and (m := re.match(r"\s+-\s*(\S+)", line)):
+            out.append(m.group(1))
+        elif inside and line and not line[0].isspace():
+            inside = False
+    return out
+
+
+def provenance(crew, skills=(), sources=()) -> tuple[list[str], list[str]]:
+    """(skills, sources) of a build: the skills named plus those each agent in `crew` loads,
+    and the sources named plus each agent's research doc and every skill's `research:`.
+    A script names its own with --skills/--sources; nothing is lost when no agent placed it."""
+    from . import stats
+    from .credit_report import research_doc
+    from .whomade import agent_type
+    sk = [stats.bare_skill(s) for s in skills or ()]
+    src = list(sources or ())
+    for member in crew or ():
+        kind = agent_type(member)
+        sk += stats.defined_skills(kind)
+        if doc := research_doc(kind.rpartition(":")[2]):
+            src.append(str(doc.relative_to(stats.REPO)))
+    for s in sk:
+        src += skill_research(s)
+    return list(dict.fromkeys(sk)), list(dict.fromkeys(src))
 
 
 def _split(raw: bytes) -> tuple[bytes, dict | None]:
