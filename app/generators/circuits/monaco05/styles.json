@@ -223,10 +223,11 @@
   "Tower": {
    "walls": [
     "smooth_quartz",
-    "light_gray_concrete",
-    "calcite"
+    "calcite",
+    "white_terracotta",
+    "smooth_sandstone"
    ],
-   "trim": "smooth_stone",
+   "trim": "smooth_sandstone",
    "window": "light_blue_stained_glass_pane",
    "shopfront": "glass",
    "roof_flat": "smooth_stone",
