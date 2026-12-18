@@ -241,7 +241,7 @@ class Pool:
             fy = D - depth
             if (x, z) in self.edge:
                 for y in range(fy - 1, D):
-                    self.set(x, y, z, "white_concrete")
+                    self.set(x, y, z, "calcite")
                 self.set(x, D, z, "smooth_quartz")
                 # underwater lights every 4 m along the long walls
                 if 0 < u < LEN and round(u) % 8 == 4 and (v < 1.5 or v > WID - 1.5):
@@ -253,7 +253,7 @@ class Pool:
             centre = abs(k - math.floor(k) - 0.5) * lane_w
             line = centre < 0.55 and 5 <= u <= LEN - 5
             tee = centre < 1.6 and (5 <= u <= 6.2 or LEN - 6.2 <= u <= LEN - 5)
-            self.set(x, fy, z, "blue_concrete" if (line or tee) else "white_concrete")
+            self.set(x, fy, z, "blue_concrete" if (line or tee) else "calcite")
             for y in range(fy + 1, D + 1):
                 self.set(x, y, z, "water")
             # lane ropes floating on the surface between lanes: red over the last 5 m, blue and white between
@@ -283,7 +283,7 @@ class Pool:
                     if shell:
                         slit = (x in (X - 3, X + 3) and z in (533, 534) and (y - D) % 5 in (2, 3)) or \
                                (z == 536 and x == X and (y - D) % 5 in (2, 3))
-                        self.set(x, y, z, "light_gray_stained_glass" if slit else "white_concrete")
+                        self.set(x, y, z, "light_gray_stained_glass" if slit else "calcite")
                     elif (y - D) % 5 == 0:
                         self.set(x, y, z, "smooth_quartz")       # landings
                     else:
@@ -292,7 +292,7 @@ class Pool:
         for x in range(X - 1, X + 2):
             for z in range(WALL_Z + 1, 531):
                 for y in range(D + 1, top):
-                    self.set(x, y, z, "white_concrete")
+                    self.set(x, y, z, "calcite")
         # platforms: (height above the water in blocks, x from, x to, front z)
         boards = [(6, X - 7, X - 3, WALL_Z - 1),      # 3 m, west
                   (10, X + 3, X + 7, WALL_Z - 2),     # 5 m, east
@@ -302,7 +302,7 @@ class Pool:
             y = D + h
             for x in range(x0, x1 + 1):
                 for z in range(zf, 531):
-                    self.set(x, y, z, "smooth_quartz" if z > zf else "white_concrete")
+                    self.set(x, y, z, "smooth_quartz" if z > zf else "calcite")
                 self.set(x, y - 1, zf, "light_blue_concrete")      # a pool-blue lip under each board
             for z in range(zf + 1, 531):
                 for x in (x0, x1):
@@ -313,7 +313,7 @@ class Pool:
                 px = x0 if x0 < X else x1
                 for z in (529, 530):
                     for y2 in range(D + 1, y):
-                        self.set(px, y2, z, "white_concrete")
+                        self.set(px, y2, z, "calcite")
                 # a door from the core to the board
                 dx = X - 3 if x0 < X else X + 3
                 for y2 in (y + 1, y + 2, y + 3):
@@ -353,7 +353,7 @@ class Pool:
         x0, x1, z0, z1 = PAVILION
         cols = {(x, z) for x in range(x0, x1 + 1) for z in range(z0, z1 + 1)
                 if (x, z) in self.writable and (x, z) not in self.basin}
-        edge = self.box(cols, D + 1, PAVILION_TOP - 1, "white_concrete")
+        edge = self.box(cols, D + 1, PAVILION_TOP - 1, "calcite")
         for (x, z) in cols:
             self.set(x, PAVILION_TOP, z, "smooth_quartz")
             self.set(x, D, z, "polished_diorite")
@@ -363,8 +363,8 @@ class Pool:
             if south and x not in (x0, x1):
                 pier = (x - x0) % 5 == 0
                 for y in range(D + 1, PAVILION_TOP - 1):
-                    self.set(x, y, z, "white_concrete" if pier else "glass_pane")
-                self.set(x, PAVILION_TOP - 1, z, "white_concrete")
+                    self.set(x, y, z, "calcite" if pier else "glass_pane")
+                self.set(x, PAVILION_TOP - 1, z, "calcite")
             elif not south and (x, z - 1) not in cols and (x - x0) % 4 in (1, 2):
                 self.set(x, D + 4, z, "glass_pane")       # a high band on the street side
                 self.set(x, D + 5, z, "glass_pane")
@@ -406,7 +406,7 @@ class Pool:
         cols = {(x, z) for (x, z) in self.writable for _ in [0] if z0 <= z <= z1 and (x, z) not in self.basin}
         xs = sorted({x for x, z in cols})
         self.podium_cols = cols
-        edge = self.box(cols, D + 1, PODIUM_TOP - 1, "white_concrete")
+        edge = self.box(cols, D + 1, PODIUM_TOP - 1, "calcite")
         for (x, z) in cols:
             self.set(x, PODIUM_TOP, z, "smooth_quartz")
         # podium faces: piers every 5 with recessed dark glass between; a quartz lip over them
@@ -425,7 +425,7 @@ class Pool:
         ux1 = max(xs) - 10
         ucols = {(x, z) for (x, z) in cols if uz0 <= z <= uz1 and x <= ux1 and (x - 1, z) in cols}
         self.upper_cols = ucols
-        uedge = self.box(ucols, PODIUM_TOP + 1, UPPER_TOP - 1, "white_concrete")
+        uedge = self.box(ucols, PODIUM_TOP + 1, UPPER_TOP - 1, "calcite")
         floors = [PODIUM_TOP + 5]           # the slab between the two storeys
         for (x, z) in ucols:
             self.set(x, UPPER_TOP, z, "smooth_quartz")
@@ -488,7 +488,7 @@ class Pool:
                 if any((x, z - j) in self.basin for j in (1, 2)):
                     continue
                 for y in range(D + 1, D + k):
-                    self.set(x, y, z, "white_concrete")
+                    self.set(x, y, z, "calcite")
                 self.set(x, D + k, z, "quartz_stairs[facing=south]" if k < 7 else "smooth_quartz")
 
     def slide(self):
@@ -498,18 +498,18 @@ class Pool:
             return
         ytop, ybot = PODIUM_TOP + 9, D + 2
         for y in range(D + 1, ytop + 1):
-            self.set(cx, y, cz, "white_concrete")
+            self.set(cx, y, cz, "calcite")
         # the chute from the upper block's roof across the terrace to the spiral's head
         ux = max((x for x, z in getattr(self, "upper_cols", set())), default=cx)
         sx = min(cx + r, ux)
         for z in range(UPPER_Z[0], cz):
             y = max(UPPER_TOP + 1 - (UPPER_Z[0] - z) // 3, ytop)
             self.set(sx, y, z, "lime_concrete")
-            self.set(sx - 1, y + 1, z, "white_concrete")
-            self.set(sx + 1, y + 1, z, "white_concrete")
+            self.set(sx - 1, y + 1, z, "calcite")
+            self.set(sx + 1, y + 1, z, "calcite")
             if (z - cz) % 5 == 0:
                 for y2 in range(PODIUM_TOP + 1 if (sx, z) in self.podium_cols else D + 1, y):
-                    self.set(sx, y2, z, "white_concrete")
+                    self.set(sx, y2, z, "calcite")
         # two and a half turns down, starting east of the column
         turns = 2.25
         steps = int(2 * math.pi * r * turns * 2)
@@ -525,7 +525,7 @@ class Pool:
                 ox = cx + round((r + 1) * math.cos(a))
                 oz = cz + round((r + 1) * math.sin(a))
                 if (ox, oz) != (x, z):
-                    self.set(ox, y + 1, oz, "white_concrete")
+                    self.set(ox, y + 1, oz, "calcite")
                 last = (x, y, z)
         # the run-out west into the corner of the basin
         x, z = last[0], last[2]
@@ -539,7 +539,7 @@ class Pool:
         cols = {(x, z) for x in range(x0, x1 + 1) for z in range(z0, z1 + 1) if (x, z) in self.writable}
         if len(cols) < 30:
             return
-        edge = self.box(cols, D + 1, D + 5, "white_concrete")
+        edge = self.box(cols, D + 1, D + 5, "calcite")
         for (x, z) in cols:
             self.set(x, D + 6, z, "smooth_quartz")
         for z in range(z0 + 1, z1):
@@ -562,11 +562,11 @@ class Pool:
             if n > 5:
                 if n == 6:
                     for y in range(D + 1, D + 7):
-                        self.set(x, y, z, "white_concrete")
+                        self.set(x, y, z, "calcite")
                     self.set(x, D + 7, z, "glass_pane")
                 continue
             for y in range(D + 1, D + n):
-                self.set(x, y, z, "white_concrete")
+                self.set(x, y, z, "calcite")
             front = math.ceil((-v - 3 - 1) / 2) < n     # the tier's front row: the seat
             self.set(x, D + n, z, "light_gray_concrete" if front and n % 2 == 1 else "smooth_quartz")
 
