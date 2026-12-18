@@ -221,3 +221,14 @@ def test_playback_distance_is_pinned_to_every_sector_line():
     for t, s in marks:
         assert abs(interp_t(times, out, t) - s) < 1e-6
     assert all(b >= a for a, b in zip(out, out[1:]))  # never runs backwards
+
+
+def test_landmark_scan_tile_corners_round_trip():
+    """A photo tile's corners map back to the same tile, so a landmark's tiles line up with its blocks."""
+    from generators.circuit.landmark_scan import tile_corner, tile_of
+    for lat, lon in ((43.7347, 7.4206), (43.7396, 7.4277)):
+        tx, ty = tile_of(lat, lon)
+        nw_lat, nw_lon = tile_corner(tx, ty)
+        se_lat, se_lon = tile_corner(tx + 1, ty + 1)
+        assert nw_lat >= lat >= se_lat and nw_lon <= lon <= se_lon
+        assert tile_of(nw_lat - 1e-7, nw_lon + 1e-7) == (tx, ty)
