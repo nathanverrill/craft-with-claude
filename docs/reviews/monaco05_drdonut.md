@@ -42,3 +42,16 @@ Looked at these renders: crit_casino_district and crit_condamine (new), m05_fair
 1. **Fairmont** (m05_fairmont_sea). A flat, stepped grey wall with loose rock patches in the water in front of it. Give it the real curved white tiers with planted terraces and a dark glass band. Clear the rocks out of the water. (+0.5)
 2. **Oceanographic Museum** (m05_oceanographic_town). The stone is blotchy with grey patches, and the windows are slots. Use one clean palette, with columns and arched windows on the front and a clear cornice. (+0.3)
 3. **Swimming Pool** (m05_pool_aerial_nw, right of centre). A grey slab blocks the pit side, and the pool water is striped. Cut the slab back to the real building height, and make the water level and even. (+0.3)
+
+## Round 4
+
+Looked at these new renders: m05_fairmont_sea, m05_oceanographic_town, m05_pool_aerial_nw and m05_hotel_de_paris_aerial.
+
+**Score: 8.2/10. The whole place lands: the harbour, the town and the track. The Fairmont and the Hotel de Paris roof are still the frames that pull it down.**
+
+The water in front of the Fairmont is mostly clear, and the museum's colour is better. I accept that the grey block by the pool is the grandstand.
+
+### Remaining fixes
+1. **Fairmont** (m05_fairmont_sea). Whatever the light, it reads as a flat grey striped wall with no tiers. Step each floor back 1 or 2 blocks, put planters along each edge, and add a top band of white quartz. Clear the last 3 or 4 stubs in the water in the middle of the frame. (+0.4)
+2. **Hotel de Paris roof** (m05_hotel_de_paris_aerial, lower left). It still has the scan's contour rings and patches of grey. Put flat copper planes on 2 or 3 levels, with grey only along the ridges. (+0.3)
+3. **Museum front** (m05_oceanographic_town). Grey streaks remain in the upper bays, and the long dark slots read as cuts in the wall. Clear the remaining grey, and replace the slots with paired arched windows. (+0.2)
