@@ -1,0 +1,615 @@
+#!/usr/bin/env python3
+"""Hotel de Paris Monte-Carlo (1864, wings rebuilt 2014-19) at 1 block = 0.5 m, from the IGN LiDAR scan.
+
+    PYTHONPATH=app python3 app/generators/circuits/monaco05/landmarks/hotel_de_paris.py
+
+Reads app/out/circuit/monaco05/landmarks/hotel_de_paris_scan.json (ground and LiDAR surface per column,
+the OSM outline, the track strip), the cube of the site as it stood (app/out/hotel_de_paris_before.grid.json,
+from `bridge cube --at 3192 62 -611 --facing south --size 259 104 285 --name hotel_de_paris_before`) and
+the columns the race-day kit holds (generators/circuit/raceday.py's own plan, cached in
+app/out/hotel_de_paris_kit_cols.json), and writes four grids to app/out/, one per pass, and
+hotel_de_paris_all (the whole build; a later version clears what the last one held and this one does not:
+put it as `bridge compare`'s fix grid to update the world), all for
+
+    python3 -m bridge put app/out/hotel_de_paris_<n>_<pass>.grid.json --at 3192 62 -611 --facing south \
+        --say "Hotel de Paris: <pass>" --by keralis
+
+1 massing    the plan in the hotel's own frame (36.7 degrees, the Place du Casino front), squared on
+             2-block cells so every wall is a straight line; roof levels from the scan snapped to
+             3 blocks and smoothed; the curved Rotonde wing kept on OSM's circle; a hollow shell
+             (walls three deep, roof slab), the old extruded shells inside the outline cleared
+2 facades    floor lines shared by the whole block (a 4.5 m ground storey, 3.5 m above), 4 m bays:
+             the historic Place front in rusticated cut sandstone with arched ground-floor openings,
+             a wrought-iron balcony along the piano nobile, iron rails in every upper window and a
+             cornice lip; the 2014-19 wings in smooth stone with wide windows; the Rotonde with
+             floor-to-ceiling glass and a balcony ring on every floor; dark window backs, one in six lit
+3 roofs      verdigris copper mansards with sandstone dormers on the historic wing, its pavilions
+             rising steeper with a gilt finial each, the low front annex as a balustraded terrace,
+             roof gardens on the new wings' flat roofs (moss beds, azalea bushes in offset groups),
+             rooftop plant, and the Rotonde's copper dome with a lantern where the scan peaks
+4 frontage   the square side: the glass-and-iron marquise over the entrance, red carpet, candelabra
+             lamps and box planters in offset groups on the forecourt
+
+Nothing is written in a column of the track strip (at any height), of the race-day kit, or inside the
+Casino's box (x >= 3322). Grid columns run east to west (x = 3321 - column), rows north to south
+(z = -611 + row), layers up from y 62.
+Technique: Keralis's (plan first: one frame, one floor-line list and one bay rhythm for the whole block;
+street fronts first; a few modules - historic bay, modern bay, Rotonde bay - repeated and recoloured;
+then street life and green), applied to the hotel as the scan and photos show it.
+Sources: IGN LiDAR HD (Etalab Open Licence 2.0), IGN aerial photos (IGN-F / Geoportail, Etalab),
+OpenStreetMap outline (ODbL).
+"""
+from __future__ import annotations
+
+import json
+import math
+import statistics
+import sys
+from collections import Counter, deque
+from pathlib import Path
+
+APP = Path(__file__).resolve().parents[4]
+SCAN = APP / "out/circuit/monaco05/landmarks/hotel_de_paris_scan.json"
+BEFORE = APP / "out/hotel_de_paris_before.grid.json"
+KITCACHE = APP / "out/hotel_de_paris_kit_cols.json"
+OUT = APP / "out"
+
+XMIN, XMAX, YMIN, YMAX, ZMIN, ZMAX = 3063, 3321, 62, 165, -611, -327
+AT = ((XMIN + XMAX) // 2, YMIN, ZMIN)
+CASINO_X0, CASINO_Z1 = 3322, -430        # the Casino's box starts here: never written
+
+ANG = math.radians(36.67)                # the hotel's frame (mean of the OSM edges, mod 90)
+U = (math.cos(ANG), math.sin(ANG))       # along the Place front, north-west to south-east
+V = (-U[1], U[0])                        # across it, Place side (negative) to the back
+O = (3200.0, -470.0)
+ROT_C, ROT_R = (3263.7, -416.3), 43.4    # the Rotonde wing's circle (OSM)
+
+COARSE = 2          # plan cells in the frame
+LSTEP = 3           # roof levels snap to this
+FLOOR0 = 71         # the ground floor along the Place front
+GROUND_STOREY = 9   # 4.5 m
+STOREY = 7          # 3.5 m
+BAY = 8             # 4 m
+HIST_V = -44        # the historic Place wing: frame v below this
+ANNEX_V = -78.5     # its low front annex (lobby) beyond this
+LIT = 6             # one window in LIT lit
+SHELL = {"smooth_quartz", "smooth_sandstone", "smooth_stone", "calcite", "light_gray_stained_glass_pane",
+         "deepslate_tiles", "cut_sandstone", "glass", "smooth_quartz_slab", "light_gray_concrete", "iron_bars"}
+FLOORS = [FLOOR0] + [FLOOR0 + GROUND_STOREY + STOREY * k for k in range(12)]
+FACING = {(1, 0): "east", (-1, 0): "west", (0, 1): "south", (0, -1): "north"}
+N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+
+def h32(*a) -> float:
+    n = 2166136261
+    for v in a:
+        n = ((n ^ (int(v) & 0xFFFFFFFF)) * 16777619) & 0xFFFFFFFF
+    n = ((n ^ (n >> 13)) * 1274126177) & 0xFFFFFFFF
+    return (n & 0xFFFF) / 65536
+
+
+def noise(x, y, seed, scale):
+    fx, fy = x / scale, y / scale
+    ix, iy = math.floor(fx), math.floor(fy)
+    tx, ty = fx - ix, fy - iy
+    sx, sy = tx * tx * (3 - 2 * tx), ty * ty * (3 - 2 * ty)
+    a, b, c, d = h32(ix, iy, seed), h32(ix + 1, iy, seed), h32(ix, iy + 1, seed), h32(ix + 1, iy + 1, seed)
+    return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy
+
+
+def uv(x, z):
+    px, pz = x + 0.5 - O[0], z + 0.5 - O[1]
+    return px * U[0] + pz * U[1], px * V[0] + pz * V[1]
+
+
+def storey(y):
+    """(storey index, offset in it) for a y, or (-1, y - FLOOR0) below the ground floor."""
+    if y < FLOOR0:
+        return -1, y - FLOOR0
+    k = 0
+    while k + 1 < len(FLOORS) and y >= FLOORS[k + 1]:
+        k += 1
+    return k, y - FLOORS[k]
+
+
+def read_grid(path: Path) -> dict:
+    g = json.loads(path.read_text())
+    pal, W = g["palette"], g["size"][0]
+    x0 = AT[0] + (W - 1) // 2
+    out: dict = {}
+    for l, layer in enumerate(g["layers"]):
+        for f, row in enumerate(layer):
+            for i, ch in enumerate(row):
+                if ch == " ":
+                    continue
+                b = pal.get(ch, "air")
+                if b not in ("air", "cave_air", "void_air"):
+                    out[(x0 - i, YMIN + l, ZMIN + f)] = b
+    return out
+
+
+class Hotel:
+    def __init__(self):
+        d = json.loads(SCAN.read_text())
+        self.x1, self.z1 = d["x1"], d["z1"]
+        self.S, self.G, self.F, self.T = d["surface_y"], d["ground_y"], d["footprint"], d["track"]
+        self.kit = {tuple(c) for c in json.loads(KITCACHE.read_text())}
+        self.cells: dict = {}
+        self.plan()
+
+    # ------------------------------------------------------------ the plan
+    def inbox(self, x, z):
+        return XMIN <= x <= XMAX and ZMIN <= z <= ZMAX and 0 <= z - self.z1 < len(self.S) \
+            and 0 <= x - self.x1 < len(self.S[0])
+
+    def free(self, x, z):
+        """A column this build may write at all."""
+        return (self.inbox(x, z) and not self.T[z - self.z1][x - self.x1] and (x, z) not in self.kit
+                and not (x >= CASINO_X0 and z <= CASINO_Z1))
+
+    def g(self, x, z):
+        return self.G[z - self.z1][x - self.x1]
+
+    def plan(self):
+        """Square the outline on 2-block cells in the frame, snap and smooth the roof levels."""
+        members: dict = {}
+        self.uvs = {}
+        for z in range(ZMIN, ZMAX + 1):
+            for x in range(XMIN, XMAX + 1):
+                if not self.inbox(x, z):
+                    continue
+                u, v = uv(x, z)
+                self.uvs[(x, z)] = (u, v)
+                members.setdefault((math.floor(u / COARSE), math.floor(v / COARSE)), []).append((x, z))
+        lev = {}
+        for k, cols in members.items():
+            inside = [c for c in cols if self.F[c[1] - self.z1][c[0] - self.x1]]
+            if len(inside) * 2 >= len(cols):
+                med = statistics.median(self.S[z - self.z1][x - self.x1] for x, z in inside)
+                lev[k] = FLOOR0 + round((med - FLOOR0) / LSTEP) * LSTEP
+        for _ in range(2):   # 3x3 mode filter: roof faces become planes
+            new = {}
+            for (a, b), l in lev.items():
+                c = Counter(lev[n] for n in ((a + i, b + j) for i in (-1, 0, 1) for j in (-1, 0, 1)) if n in lev)
+                top, cnt = c.most_common(1)[0]
+                new[(a, b)] = top if cnt >= 5 else l
+            lev = new
+        self.top = {}
+        for k, l in lev.items():
+            for x, z in members[k]:
+                if self.rotonde(x, z):
+                    continue
+                if self.free(x, z) and l - self.g(x, z) >= 6:
+                    self.top[(x, z)] = l
+        # the Rotonde keeps OSM's circle: its columns take the level of their plan cell
+        for (x, z), (u, v) in self.uvs.items():
+            if self.rotonde(x, z) and self.F[z - self.z1][x - self.x1] and self.free(x, z):
+                l = lev.get((math.floor(u / COARSE), math.floor(v / COARSE)))
+                if l and l - self.g(x, z) >= 6:
+                    self.top[(x, z)] = l
+        self.zone = {}
+        for (x, z) in self.top:
+            u, v = self.uvs[(x, z)]
+            if self.rotonde(x, z):
+                self.zone[(x, z)] = "rot"
+            elif v < ANNEX_V:
+                self.zone[(x, z)] = "annex"
+            elif v < HIST_V and u < 76 and self.top[(x, z)] <= 124:
+                self.zone[(x, z)] = "hist"
+            else:
+                self.zone[(x, z)] = "new"
+        hist = [self.top[c] for c, zn in self.zone.items() if zn == "hist"]
+        hmed = statistics.median(hist)
+        # cornice on a floor line, about 4.5 m under the mansard's top
+        self.cornice = min((f - 1 for f in FLOORS), key=lambda c: abs(c - (hmed - 9)))
+        rot = [c for c, zn in self.zone.items() if zn == "rot"]
+        rtop = max(self.S[z - self.z1][x - self.x1] for x, z in rot)
+        peak = [(x, z) for x, z in rot if self.S[z - self.z1][x - self.x1] >= rtop - 4]
+        self.dome_c = (sum(p[0] for p in peak) / len(peak) + 0.5, sum(p[1] for p in peak) / len(peak) + 0.5)
+        self.dome_top = rtop
+
+    def rotonde(self, x, z):
+        return math.hypot(x + 0.5 - ROT_C[0], z + 0.5 - ROT_C[1]) <= ROT_R + 1.5 and \
+            x + 0.5 >= ROT_C[0] - 8 and z + 0.5 >= ROT_C[1] - 40
+
+    # ------------------------------------------------------------ helpers
+    def put(self, x, y, z, b):
+        if self.free(x, z) and YMIN <= y <= YMAX:
+            self.cells[(x, y, z)] = b
+
+    def solid(self, x, y, z):
+        t = self.top.get((x, z))
+        return t is not None and self.g(x, z) < y <= t
+
+    def exposed(self, x, y, z):
+        """The directions this building cell shows a face to."""
+        out = []
+        for dx, dz in N4:
+            n = (x + dx, z + dz)
+            t = self.top.get(n)
+            if t is None:
+                if not self.inbox(*n) or y > self.g(*n):
+                    out.append((dx, dz))
+            elif y > t:
+                out.append((dx, dz))
+        return out
+
+    def face_t(self, x, z, d):
+        """The position along the face a cell shows to direction d (for the bay rhythm)."""
+        if self.zone[(x, z)] == "rot":
+            return ROT_R * math.atan2(z + 0.5 - ROT_C[1], x + 0.5 - ROT_C[0])
+        u, v = self.uvs[(x, z)]
+        nu, nv = d[0] * U[0] + d[1] * U[1], d[0] * V[0] + d[1] * V[1]
+        return u if abs(nv) >= abs(nu) else v
+
+    # ------------------------------------------------------------ passes
+    def massing(self):
+        """Walls three deep and the roof slab: the shell, layer by layer."""
+        self.layer = {}
+        for (x, z), t in self.top.items():
+            for y in range(self.g(x, z) + 1, t + 1):
+                e = self.exposed(x, y, z)
+                if e:
+                    self.layer[(x, y, z)] = (1, e)
+        for depth in (2, 3):
+            for (x, z), t in self.top.items():
+                for y in range(self.g(x, z) + 1, t + 1):
+                    if (x, y, z) in self.layer:
+                        continue
+                    for dx, dz in N4:
+                        q = self.layer.get((x + dx, y, z + dz))
+                        if q and q[0] == depth - 1:
+                            self.layer[(x, y, z)] = (depth, q[1])
+                            break
+        for (x, y, z), (depth, _) in self.layer.items():
+            if depth < 3:
+                self.put(x, y, z, self.wall(x, y, z))
+        for (x, z), t in self.top.items():
+            self.put(x, t, z, "smooth_sandstone")
+            self.put(x, t - 1, z, "smooth_sandstone")
+
+    def wall(self, x, y, z):
+        zn = self.zone[(x, z)]
+        k, o = storey(y)
+        if zn in ("hist", "annex"):
+            if k <= 0:   # rusticated: alternate courses
+                return "cut_sandstone" if (y // 2) % 2 else "smooth_sandstone"
+            return "smooth_sandstone"
+        return "smooth_sandstone" if zn == "rot" else ("sandstone" if k <= 0 else "smooth_sandstone")
+
+    def facades(self):
+        for (x, y, z), (depth, e) in self.layer.items():
+            zn = self.zone[(x, z)]
+            top = self.top[(x, z)]
+            if zn == "hist" and y > self.cornice:
+                continue                     # the mansard's, in the roof pass
+            if y >= top - 1:
+                continue
+            d = e[0]
+            t = self.face_t(x, z, d)
+            k, o = storey(y)
+            if k < 0 or y <= self.g(x, z) + 1:
+                continue
+            m = t % BAY
+            bay = math.floor(t / BAY)
+            lit = h32(bay, k, round(self.uvs[(x, z)][1] / 9), 7) < 1 / LIT
+            win = None    # None: wall; "open": recessed opening
+            if zn in ("hist", "annex"):
+                if k == 0:
+                    if 1.5 <= m < 6.5 and 1 <= o <= 6 or 2.5 <= m < 5.5 and o == 7:
+                        win = "open"
+                    elif o == GROUND_STOREY - 1:
+                        self.put(x, y, z, "cut_sandstone")
+                elif 2 <= m < 6 and 2 <= o <= 5:
+                    win = "open"
+                elif (1 <= m < 2 or 6 <= m < 7) and 1 <= o <= 6 and depth == 1:
+                    self.put(x, y, z, "cut_sandstone")          # the window surround
+                elif o == 1 and 1.5 <= m < 6.5 and depth == 1:
+                    self.put(x, y, z, "cut_sandstone")              # the sill
+                if y == self.cornice - 1 and depth == 1:
+                    self.put(x, y, z, "chiseled_sandstone" if 3 <= m < 5 else "cut_sandstone")
+            elif zn == "rot":
+                if not (m < 1.2) and 1 <= o <= 5:
+                    win = "open"
+                elif o == 0 and depth == 1:
+                    self.put(x, y, z, "cut_sandstone")
+            else:
+                if 1.5 <= m < 6.5 and 1 <= o <= 5 and k >= 0:
+                    win = "open"
+                elif o == 0 and depth == 1:
+                    self.put(x, y, z, "cut_sandstone")
+            if not win:
+                continue
+            glass = "light_blue_stained_glass" if zn in ("rot", "new") else "light_gray_stained_glass"
+            # flush glass: on a face at 36.7 degrees a recess turns into a sawtooth
+            if depth == 1:
+                self.put(x, y, z, glass)
+            elif depth == 2:   # (black_concrete is the track's: never off it)
+                self.put(x, y, z, "shroomlight" if lit else "black_terracotta")
+            else:
+                self.put(x, y, z, "air")   # the first version's window backs sat here
+        # balconies: the piano nobile of the Place front, every floor of the Rotonde
+        for (x, y, z), (depth, e) in self.layer.items():
+            if depth != 1:
+                continue
+            zn = self.zone[(x, z)]
+            k, o = storey(y)
+            if y >= self.top[(x, z)] - 1:
+                continue
+            if zn == "hist" and k in (1, 3) and o in (1, 2) or zn == "rot" and k >= 1 and o in (0, 1):
+                for dx, dz in e:
+                    n = (x + dx, z + dz)
+                    if n in self.top or not self.inbox(*n) or y <= self.g(*n) + 2:
+                        continue
+                    if o == (1 if zn == "hist" else 0):
+                        self.put(n[0], y, n[1], "smooth_sandstone_slab[type=top]")
+                    else:
+                        self.put(n[0], y, n[1], "iron_bars" if zn == "hist" else "white_stained_glass_pane")
+        # the cornice lip of the historic wing and the annex's terrace edge
+        for (x, y, z), (depth, e) in self.layer.items():
+            zn = self.zone[(x, z)]
+            if depth != 1 or not (zn == "hist" and y == self.cornice):
+                continue
+            for dx, dz in e:
+                n = (x + dx, z + dz)
+                if n not in self.top and self.inbox(*n) and y > self.g(*n) + 3:
+                    self.put(n[0], y, n[1], f"smooth_sandstone_stairs[facing={FACING[(-dx, -dz)]},half=top]")
+
+    def roofs(self):
+        hist = {c for c, zn in self.zone.items() if zn == "hist" and self.top[c] > self.cornice + 2}
+        # distance in from the mansard's eaves (8-connected), from columns with a lower side
+        dist, q = {}, deque()
+        for (x, z) in hist:
+            for dx, dz in N4:
+                n = (x + dx, z + dz)
+                if n not in hist and self.top.get(n, 0) <= self.cornice + 1:
+                    dist[(x, z)] = 0
+                    q.append((x, z))
+                    break
+        while q:
+            x, z = q.popleft()
+            for dx in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    n = (x + dx, z + dz)
+                    if n in hist and n not in dist:
+                        dist[n] = dist[(x, z)] + 1
+                        q.append(n)
+        C = self.cornice
+        for (x, z) in hist:
+            t = self.top[(x, z)]
+            for y in range(C + 1, t + 1):      # the shell above the cornice: mansard instead
+                if (x, y, z) in self.cells:
+                    self.cells[(x, y, z)] = "air"
+            dd = dist.get((x, z), 9)
+            mh = C + min(t - C, 3 + 4 * dd)
+            pav = t >= 114
+            if dd <= 2 or mh < t:
+                for y in range(C + 1, mh + 1):
+                    shade = noise(x, y, 3, 4)
+                    b = "waxed_oxidized_cut_copper" if shade < 0.55 else "waxed_weathered_cut_copper"
+                    self.put(x, y, z, b)
+            self.put(x, mh, z, "waxed_oxidized_cut_copper" if mh < t else ("smooth_stone" if not pav else "waxed_oxidized_cut_copper"))
+            self.put(x, C, z, "smooth_sandstone")
+            if mh >= t and not pav and dist.get((x, z), 0) >= 3 and h32(x, z, 11) < 0.02:
+                for y in range(t + 1, t + 3):        # chimney stacks on the ridge
+                    self.put(x, y, z, "bricks" if y < t + 2 else "smooth_stone_slab")
+        # dormers on the eaves row, one per bay, and a gilt finial on each pavilion
+        for (x, z) in hist:
+            if dist.get((x, z)) != 0 or self.top[(x, z)] >= 114:
+                continue
+            outs = [d for d in N4 if (x + d[0], z + d[1]) not in hist
+                    and self.top.get((x + d[0], z + d[1]), 0) <= C + 1]
+            if not outs:
+                continue
+            m = self.face_t(x, z, outs[0]) % BAY
+            if 2.5 <= m < 5.5:
+                for y in range(C + 1, C + 6):
+                    self.put(x, y, z, "light_gray_stained_glass" if 3.5 <= m < 4.5 and C + 2 <= y <= C + 4
+                             else "smooth_sandstone")
+                self.put(x, C + 6, z, "smooth_sandstone_slab")
+                ins = (x - outs[0][0], z - outs[0][1])
+                for y in range(C + 1, C + 6):
+                    self.put(ins[0], y, ins[1], "waxed_oxidized_cut_copper")
+        pav = {}
+        for c in hist:
+            if self.top[c] >= 114:
+                pav.setdefault((round(self.uvs[c][0] / 20)), []).append(c)
+        for group in pav.values():
+            if len(group) < 6:
+                continue
+            best = max(group, key=lambda c: (dist.get(c, 0), -abs(self.uvs[c][1] + 62)))
+            tt = self.top[best]
+            self.put(best[0], tt + 1, best[1], "end_rod")
+            self.put(best[0], tt + 2, best[1], "gold_block")
+        # the annex: a terrace with a balustrade
+        for (x, z), zn in self.zone.items():
+            if zn != "annex":
+                continue
+            t = self.top[(x, z)]
+            self.put(x, t, z, "smooth_sandstone")
+            if any(self.top.get((x + dx, z + dz), -1) < t for dx, dz in N4):
+                self.put(x, t + 1, z, "sandstone_wall" if (x + z) % 3 else "smooth_sandstone")
+                self.put(x, t + 2, z, "smooth_sandstone_slab" if (x + z) % 3 == 0 else "air")
+        # the new wings: parapet, roof gardens and rooftop plant
+        for (x, z), zn in self.zone.items():
+            if zn not in ("new", "rot"):
+                continue
+            t = self.top[(x, z)]
+            edge = any(self.top.get((x + dx, z + dz), -1) < t for dx, dz in N4)
+            if edge:
+                self.put(x, t + 1, z, "smooth_sandstone_slab")
+                continue
+            inner = all(self.top.get((x + dx, z + dz), -1) >= t for dx in (-2, 0, 2) for dz in (-2, 0, 2))
+            if not inner:
+                continue
+            n = noise(x, z, 5, 5)
+            if n > 0.6:
+                self.put(x, t, z, "moss_block")
+                leaf = "flowering_azalea_leaves[persistent=true]" if h32(x, z, 9) < 0.3 \
+                    else "azalea_leaves[persistent=true]"
+                self.put(x, t + 1, z, leaf)
+                if n > 0.72:
+                    self.put(x, t + 2, z, "azalea_leaves[persistent=true]")
+                if n > 0.8 and h32(x, z, 4) < 0.08:   # a small tree in the bed
+                    for y in range(t + 1, t + 4):
+                        self.put(x, y, z, "oak_log")
+                    for dx in (-1, 0, 1):
+                        for dz in (-1, 0, 1):
+                            self.put(x + dx, t + 4, z + dz, "oak_leaves[persistent=true]")
+                    self.put(x, t + 5, z, "oak_leaves[persistent=true]")
+            elif n < 0.25 and zn == "new" and h32(x // 3, z // 3, 13) < 0.08 and (x % 3, z % 3) != (2, 2):
+                self.put(x, t + 1, z, "light_gray_concrete" if (x + z) % 2 else "iron_block")
+                self.put(x, t + 2, z, "iron_trapdoor[half=bottom]")
+            elif 0.48 < n < 0.5:
+                self.put(x, t, z, "smooth_stone")   # a paved walk between the beds
+        self.dome()
+
+    def dome(self):
+        """The Rotonde's copper dome, on a drum, where the scan peaks."""
+        cx, cz = self.dome_c
+        base = max(self.top.get((math.floor(cx), math.floor(cz)), 0),
+                   statistics.median(t for c, t in self.top.items() if self.zone[c] == "rot"))
+        R, rise = 9, max(6, self.dome_top - base + 2)
+        for x in range(math.floor(cx) - R - 1, math.floor(cx) + R + 2):
+            for z in range(math.floor(cz) - R - 1, math.floor(cz) + R + 2):
+                r = math.hypot(x + 0.5 - cx, z + 0.5 - cz)
+                if r > R + 0.5 or (x, z) not in self.top:
+                    continue
+                if r > R - 1.5:   # the drum: piers and windows
+                    a = math.atan2(z + 0.5 - cz, x + 0.5 - cx)
+                    for y in range(base + 1, base + 5):
+                        win = (round(a * 12 / math.pi) % 2 == 0) and base + 2 <= y <= base + 3
+                        self.put(x, y, z, "light_gray_stained_glass" if win else "smooth_sandstone")
+                    self.put(x, base + 5, z, "cut_sandstone")
+                h = base + 5 + rise * math.sqrt(max(0.0, 1 - (r / R) ** 2))
+                hi = math.floor(h)
+                ring = round(math.atan2(z + 0.5 - cz, x + 0.5 - cx) * 8 / math.pi) % 2 == 0 and r > 2
+                for y in range(max(base + 6, hi - 1), hi + 1):
+                    self.put(x, y, z, "waxed_weathered_cut_copper" if ring and r > 3 else "waxed_oxidized_cut_copper")
+        hx, hz = math.floor(cx), math.floor(cz)
+        topy = base + 5 + rise
+        for y in range(topy + 1, topy + 4):
+            self.put(hx, y, hz, "smooth_sandstone" if y < topy + 3 else "lantern")
+        self.put(hx, topy + 4, hz, "gold_block")
+        self.put(hx, topy + 5, hz, "end_rod")
+
+    def frontage(self):
+        """The Place du Casino side: marquise, carpet, lamps and planters on the forecourt."""
+        front = []
+        for z in range(ZMIN, ZMAX + 1):
+            for x in range(XMIN, XMAX + 1):
+                if not self.free(x, z) or (x, z) in self.top:
+                    continue
+                u, v = self.uvs[(x, z)]
+                if v > ANNEX_V + 1 or u > 76:
+                    continue
+                nb = min((abs(dx) + abs(dz) for dx in range(-6, 7) for dz in range(-6, 7)
+                          if self.zone.get((x + dx, z + dz)) in ("annex", "hist")), default=99)
+                if nb <= 6:
+                    front.append((x, z, nb, u, v))
+        annex = [self.top[c] for c, zn in self.zone.items() if zn == "annex"]
+        if not annex:
+            return
+        mu = statistics.median(self.uvs[c][0] for c, zn in self.zone.items() if zn == "annex")
+        for x, z, nb, u, v in front:
+            g = self.g(x, z)
+            under = abs(u - mu) <= 11 and nb <= 5
+            if under:
+                y = g + 10
+                edge = nb == 5 or abs(u - mu) > 10
+                self.put(x, y, z, "polished_blackstone_slab[type=top]" if edge else "light_gray_stained_glass")
+                if edge:
+                    self.put(x, y + 1, z, "iron_bars")
+                    if nb == 5 and round(u) % 6 == 0:
+                        for yy in range(g + 1, y):
+                            self.put(x, yy, z, "iron_bars")
+                        self.put(x, y + 2, z, "lantern")
+                if abs(u - mu) <= 2:
+                    self.put(x, g + 1, z, "red_carpet")
+                continue
+            if nb == 3 and round(u) % 10 == 0:          # candelabra lamps
+                for yy in range(g + 1, g + 6):
+                    self.put(x, yy, z, "polished_blackstone_wall")
+                self.put(x, g + 6, z, "lantern")
+            elif nb == 2 and noise(u, v, 21, 3) > 0.62:  # box planters, offset groups
+                self.put(x, g + 1, z, "spruce_planks")
+                self.put(x, g + 2, z, "azalea_leaves[persistent=true]" if h32(x, z, 2) < 0.6
+                         else "flowering_azalea_leaves[persistent=true]")
+                if noise(u, v, 22, 2) > 0.6:
+                    self.put(x, g + 3, z, "azalea_leaves[persistent=true]")
+
+    def run(self):
+        before = read_grid(BEFORE)
+        cleared = 0
+        for (x, y, z), b in before.items():
+            if not self.free(x, z) or y <= self.g(x, z):
+                continue
+            inside = self.F[z - self.z1][x - self.x1]
+            edge = b in SHELL and any(self.inbox(x + dx, z + dz) and self.F[z + dz - self.z1][x + dx - self.x1]
+                                      for dx, dz in N4)
+            if inside or edge:   # the old extruded shell (and its one-block overhang)
+                self.cells[(x, y, z)] = "air"
+                cleared += 1
+        prev = OUT / "hotel_de_paris_all.grid.json"
+        if prev.exists():   # the last version in the world: whatever it held that this one doesn't, cleared
+            for c in read_grid(prev):
+                if self.free(c[0], c[2]):
+                    self.cells.setdefault(c, "air")
+        passes = []
+        self.massing()
+        passes.append(("massing", dict(self.cells)))
+        self.facades()
+        passes.append(("facades", dict(self.cells)))
+        self.roofs()
+        passes.append(("roofs", dict(self.cells)))
+        self.frontage()
+        passes.append(("frontage", dict(self.cells)))
+        return passes, self.cells, cleared
+
+
+def write_grid(name: str, cells: dict, title: str) -> Path:
+    W, H, D_ = XMAX - XMIN + 1, YMAX - YMIN + 1, ZMAX - ZMIN + 1
+    kinds = sorted(set(cells.values()))
+    chars = [c for c in "abcefhijklmnopqrtuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789*+=-_/|<>^%&@$?;,'`()[]{}"]
+    pal, rev = {}, {}
+    for k in kinds:
+        ch = "." if k == "air" else chars.pop(0)
+        pal[ch], rev[k] = k, ch
+    layers = []
+    for l in range(H):
+        y = YMIN + l
+        rows = []
+        for f in range(D_):
+            z = ZMIN + f
+            row = "".join(rev[cells[(XMAX - i, y, z)]] if (XMAX - i, y, z) in cells else " " for i in range(W))
+            rows.append(row.rstrip())
+        while rows and not rows[-1]:
+            rows.pop()
+        layers.append(rows)
+    while layers and not layers[-1]:
+        layers.pop()
+    p = OUT / f"{name}.grid.json"
+    p.write_text(json.dumps({"name": title, "origin": list(AT), "facing": "south",
+                             "size": [W, H, D_], "palette": pal, "layers": layers}, separators=(",", ":")))
+    return p
+
+
+def main():
+    h = Hotel()
+    passes, final, cleared = h.run()
+    prev: dict = {}
+    lines = []
+    for n, (name, snap) in enumerate(passes, 1):
+        diff = {k: v for k, v in snap.items() if prev.get(k) != v}
+        p = write_grid(f"hotel_de_paris_{n}_{name}", diff, f"Hotel de Paris: {name}")
+        lines.append(f"{p.name} {len(diff)}")
+        prev = snap
+    allp = write_grid("hotel_de_paris_all", final, "Hotel de Paris")
+    lines.append(f"{allp.name} {len(final)}")
+    zones = Counter(h.zone.values())
+    print(f"hotel_de_paris: {len(h.top)} columns ({dict(zones)}), cornice y {h.cornice}, cleared {cleared}; "
+          + ", ".join(lines) + f"; put --at {AT[0]} {AT[1]} {AT[2]} --facing south")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
