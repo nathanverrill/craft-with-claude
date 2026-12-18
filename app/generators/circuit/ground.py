@@ -35,7 +35,8 @@ from generators.circuit.strip import load_mask  # noqa: E402
 SEA_AT_M = 0.3          # scan ground at or under this is sea
 SHORE_DEPTH_M = 1.5     # water depth at the shore
 SLOPE = 0.12            # metres deeper for each metre from the shore
-MAX_DEPTH_M = 10.0
+MAX_DEPTH_M = 4.0       # then flat: a stepped floor deeper down shows through clear water as contour bands
+DEEP_MIX = ["gravel", "mud", "gravel", "clay", "mud", "gravel", "tuff", "mud"]   # the deep floor, dark
 POOL_DEPTH_M = 2.0
 STEEP = 1.5             # metres of rise in one block: a face of rock
 
@@ -218,9 +219,11 @@ class Ground:
                         continue
                     bottom = max(bottom, m[1] + 1)
                 if k == SEA:
-                    if self.area[j] and top < sea_y - 2 and zlib.crc32(f"{x // 3},{z // 3}".encode()) % 4 == 0:
-                        top -= 1   # the floor's steps broken up: a patch a block deeper
-                    out[(x, top, z)] = pick(SEABED_MIX, x // 2, z // 2)
+                    deep = top <= sea_y - round(MAX_DEPTH_M / f.vscale)
+                    if self.area[j] and sea_y - 2 > top and not deep \
+                            and zlib.crc32(f"{x // 3},{z // 3}".encode()) % 4 == 0:
+                        top -= 1   # the shallow floor's steps broken up: a patch a block deeper
+                    out[(x, top, z)] = pick(DEEP_MIX if deep else SEABED_MIX, x // 2, z // 2)
                     out[(x, top - 1, z)] = "stone"
                     for y in range(top + 1, sea_y + 1):
                         out[(x, y, z)] = "water"

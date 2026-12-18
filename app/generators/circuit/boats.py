@@ -109,7 +109,7 @@ class Boats:
             g, s = G[j], S[j]
             if (g != g or g <= SEA_M or false[j]) and s == s and s > BOAT_M and (f.x0 + j % cols, f.z0 + j // cols) not in keep_out:
                 tall[j] = 1
-        self.S = S
+        self.S, self.G = S, G
         self.items = []
         lo, hi = MIN_BOAT_M2 / f.scale ** 2, MAX_BOAT_M2 / f.scale ** 2
         self.dropped = 0
@@ -124,46 +124,103 @@ class Boats:
                 self.dropped += 1
 
     def boat(self, comp: list[int]) -> dict:
+        """The patch drawn as yachts: its long axis and size from the scan (principal axes), split into
+        hulls side by side where it is wider than one beam (yachts moor stern-to, abreast), each a
+        clean hull with a pointed bow away from the land, a teak deck and stepped white decks over it,
+        as many as the scan's height shows."""
         f, S, cols = self.f, self.S, self.f.cols
-        cells = {(f.x0 + j % cols, f.z0 + j // cols): S[j] for j in comp}
-        # 3 x 3 median for the decks; what stands well over it is a mast
-        med, mast = {}, set()
-        for (x, z), s in cells.items():
-            ring = sorted(cells.get((x + dx, z + dz), s) for dx in (-1, 0, 1) for dz in (-1, 0, 1))
-            med[(x, z)] = ring[4]
-            if s - ring[4] > MAST_M:
-                mast.add((x, z))
-        vals = sorted(med.values())
-        hull_m = max(BOAT_M, vals[len(vals) // 4])
+        pts = [complex(f.x0 + j % cols + 0.5, f.z0 + j // cols + 0.5) for j in comp]
+        hs = sorted(S[j] for j in comp if S[j] == S[j])
+        if not hs:
+            return {}
+        c0 = sum(pts) / len(pts)
+        sxx = sum((p - c0).real ** 2 for p in pts)
+        szz = sum((p - c0).imag ** 2 for p in pts)
+        sxz = sum((p - c0).real * (p - c0).imag for p in pts)
+        ang = 0.5 * math.atan2(2 * sxz, sxx - szz)
+        u = complex(math.cos(ang), math.sin(ang))   # the long axis
+        v = u * 1j
+        us = [((p - c0) / u).real for p in pts]
+        vs = [((p - c0) / u).imag for p in pts]
+        u_lo, u_hi, v_lo, v_hi = min(us), max(us), min(vs), max(vs)
+        length = u_hi - u_lo
+        width = v_hi - v_lo
+        if length < 4 / f.scale:
+            return {}
+        # the bow points away from the land: the end with more land near it is the stern
+        G = self.G
+
+        def landish(q):
+            x, z = math.floor(q.real), math.floor(q.imag)
+            c, r = x - f.x0, z - f.z0
+            if not (0 <= c < cols and 0 <= r < f.rows):
+                return 0
+            g = G[r * cols + c]
+            return 1 if g == g and g > SEA_M else 0
+        reach = 6 / f.scale
+        a_end = sum(landish(c0 + u * (u_lo - reach * k / 3) + v * dv) for k in range(1, 4) for dv in (v_lo, 0, v_hi))
+        b_end = sum(landish(c0 + u * (u_hi + reach * k / 3) + v * dv) for k in range(1, 4) for dv in (v_lo, 0, v_hi))
+        if a_end < b_end:   # land past u_hi: flip so the stern is at u_lo
+            u, v = -u, -v
+            u_lo, u_hi, v_lo, v_hi = -u_hi, -u_lo, -v_hi, -v_lo
+        beam = max(3 / f.scale, min(12 / f.scale, length / 3.6))
+        n = max(1, round(width / beam))
+        beam = width / n
+        hull_m = max(BOAT_M, hs[len(hs) // 4])
         hull_y = f.y(hull_m)
         bottom = f.y(-DRAUGHT_M)
-        seed = zlib.crc32(str(min(cells)).encode())
-        hull = HULLS[seed % len(HULLS)]
-        glass = GLASS[(seed >> 8) % len(GLASS)]
+        levels = max(0, min(3, round((hs[int(len(hs) * 0.9)] - hull_m) / LEVEL_M)))
         level = max(2, round(LEVEL_M / f.vscale))
-        top = {c: max(hull_y, f.y(v)) for c, v in med.items()}
         out = {}
-        for (x, z), t in top.items():
-            nb4 = [(x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)]
-            edge = any(c not in top for c in nb4)
-            u = x + z
-            if edge:
-                for y in range(bottom, hull_y + 1):
-                    out[(x, y, z)] = glass if (y == hull_y - 1 and u % 3 == 0 and hull_y - bottom > 3) else hull
-                if t == hull_y:
-                    continue
-            out[(x, hull_y, z)] = DECK if t == hull_y else SUPER
-            if t > hull_y + 1:
-                lower = min(top.get(c, hull_y) for c in nb4)
-                for y in range(min(lower, t - 1) + 1, t + 1):
-                    if y == t:
-                        out[(x, y, z)] = SUPER
-                    elif y > lower:   # a face of the superstructure
-                        h = (y - hull_y - 1) % level
-                        out[(x, y, z)] = glass if 1 <= h <= level - 2 else SUPER
-        for (x, z) in mast:
-            for y in range(top[(x, z)] + 1, f.y(cells[(x, z)]) + 1):
-                out[(x, y, z)] = "iron_bars"
+        corners = [c0 + u * a + v * b for a in (u_lo, u_hi) for b in (v_lo, v_hi)]
+        x1, x2 = math.floor(min(c.real for c in corners)), math.ceil(max(c.real for c in corners))
+        z1, z2 = math.floor(min(c.imag for c in corners)), math.ceil(max(c.imag for c in corners))
+        for k in range(n):
+            seed = zlib.crc32(f"{min(comp)}:{k}".encode())
+            hull = HULLS[seed % len(HULLS)]
+            glass = GLASS[(seed >> 8) % len(GLASS)]
+            mid = v_lo + beam * (k + 0.5)
+            half = beam / 2 - 0.5 / f.scale   # a gap between hulls moored abreast
+            L = length * (0.85 + 0.15 * ((seed >> 4) % 4) / 3)   # not every yacht the same length
+            top_of = {}
+
+            def width_at(a):   # half-width a along the hull from the stern
+                if a < 0 or a > L:
+                    return -1
+                if a < 0.62 * L:
+                    return half * (0.9 + 0.1 * min(1, a / (0.1 * L)))
+                return half * max(0.0, (L - a) / (0.38 * L)) ** 0.8
+            for x in range(x1, x2 + 1):
+                for z in range(z1, z2 + 1):
+                    q = complex(x + 0.5, z + 0.5) - c0
+                    a = (q / u).real - u_lo
+                    b = (q / u).imag - mid
+                    w = width_at(a)
+                    if w < 0 or abs(b) > w:
+                        continue
+                    lv = 0   # how many decks of superstructure stand here
+                    for i in range(levels):
+                        lo_a, hi_a = (0.12 + 0.06 * i) * L, (0.62 - 0.07 * i) * L
+                        if lo_a <= a <= hi_a and abs(b) <= w - (1 + i) / f.scale * 0.5 - 1:
+                            lv = i + 1
+                    top_of[(x, z)] = (a, abs(b), w, lv)
+            for (x, z), (a, b, w, lv) in top_of.items():
+                edge = any(c not in top_of for c in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)))
+                for y in range(bottom, hull_y):
+                    out[(x, y, z)] = (glass if edge and y == hull_y - 2 and hull_y - bottom > 3
+                                      and 0.15 * L < a < 0.6 * L else hull)
+                out[(x, hull_y, z)] = hull if edge else DECK
+                if edge:
+                    out[(x, hull_y + 1, z)] = "white_stained_glass_pane" if hull != "black_concrete" else "iron_bars"
+                for i in range(lv):
+                    base_y = hull_y + 1 + i * level
+                    ring = any(top_of.get(c, (0, 0, 0, 0))[3] <= i for c in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)))
+                    for y in range(base_y, base_y + level):
+                        if ring:
+                            out[(x, y, z)] = glass if 0 < y - base_y < level - 0 else SUPER
+                        else:
+                            out[(x, y, z)] = "air" if y < base_y + level - 1 else SUPER
+                    out[(x, base_y + level - 1, z)] = SUPER
         return out
 
     def cells_for(self, box) -> dict:

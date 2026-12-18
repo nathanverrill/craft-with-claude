@@ -259,3 +259,28 @@ def test_rework_writes_only_where_the_old_design_still_stands(monkeypatch, tmp_p
     assert out[(0, 2, 0)] == "lantern"                 # new-only, air, column intact
     assert (5, 2, 0) not in out                        # new-only with no old column: left alone
     assert out[(3, 1, 0)] == "air"                     # only the old design had it, still there: cleared
+
+
+def test_rework_fills_under_a_lowered_floor_and_lets_hulls_into_water(monkeypatch, tmp_path):
+    """A floor laid lower leaves no air pocket where the old one stood (it is filled), and a pass
+    allowed into water (boats) replaces water but nothing else."""
+    import bridge.region
+    from generators.circuit import rework
+    world = {(0, 5, 0): "sand", (0, 4, 0): "stone", (1, 3, 0): "water", (2, 3, 0): "oak_planks"}
+
+    class FakeWorld:
+        def __init__(self, *_):
+            pass
+
+        def block(self, x, y, z):
+            return world.get((x, y, z), "air")
+    monkeypatch.setattr(bridge.region, "World", FakeWorld)
+    old = {(0, 5, 0): "sand", (0, 4, 0): "stone"}
+    new = {(0, 2, 0): "sand"}
+    fig = {"changed": 0, "kept": 0}
+    out = rework.changed(lambda b: old, lambda b: new, tmp_path, fig, lambda x, z: 5, "stone")((0, 0, 9, 9))
+    assert out[(0, 5, 0)] == "stone" and out[(0, 4, 0)] == "stone"   # filled, never air
+    hull = {(1, 3, 0): "smooth_quartz", (2, 3, 0): "smooth_quartz"}
+    out = rework.changed(lambda b: {}, lambda b: hull, tmp_path, fig, None, "keep", ("air", "water"), False)(
+        (0, 0, 9, 9))
+    assert out == {(1, 3, 0): "smooth_quartz"}                        # into water, not over planks

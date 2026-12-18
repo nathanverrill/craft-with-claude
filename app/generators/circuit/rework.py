@@ -26,7 +26,8 @@ REPO = APP.parent
 sys.path[:0] = [str(APP), str(APP / "generators")]
 from generators.circuit.common import Frame, circuit_dir, out_dir, say, write_pass  # noqa: E402
 
-SCRIPTS = {"buildings": "app/generators/circuit/buildings.py", "ground": "app/generators/circuit/ground.py"}
+SCRIPTS = {"buildings": "app/generators/circuit/buildings.py", "ground": "app/generators/circuit/ground.py",
+           "boats": "app/generators/circuit/boats.py"}
 
 
 def base(b: str | None) -> str:
@@ -57,11 +58,15 @@ def make(slug: str, what: str, osm: str, rev: str):
         old = old_module(slug, what, rev).Buildings(slug, osm)
         old.cfg = old_styles(slug, rev)
         return old, Buildings(slug, osm)
+    if what == "boats":
+        from generators.circuit.boats import Boats
+        return old_module(slug, what, rev).Boats(slug, osm), Boats(slug, osm)
     from generators.circuit.ground import Ground
     return old_module(slug, what, rev).Ground(slug, osm), Ground(slug, osm)
 
 
-def changed(old_for, new_for, region_dir: Path, fig: dict, ground_y=None):
+def changed(old_for, new_for, region_dir: Path, fig: dict, ground_y=None, below="keep", free=("air",),
+            need_column=True):
     """ground_y(x, z): with it, a cell only the old design had is cleared only above that height (a
     building taken away leaves the ground it stood on)."""
     from bridge.region import World
@@ -90,13 +95,15 @@ def changed(old_for, new_for, region_dir: Path, fig: dict, ground_y=None):
                     out[c] = b
                 else:
                     fig["kept"] += 1
-            elif cur == "air" and column_intact(c[0], c[2]):
+            elif cur in free and (not need_column or column_intact(c[0], c[2])):
                 out[c] = b
             else:
                 fig["kept"] += 1
         for c, o in old.items():
             if c not in new and base(w.block(*c)) == base(o):
                 if ground_y is not None and c[1] <= ground_y(c[0], c[2]):
+                    if below != "keep":
+                        out[c] = below   # under the new ground: filled, never a pocket of air
                     continue
                 out[c] = "air"
         fig["changed"] += len(out)
@@ -182,7 +189,17 @@ def main() -> None:
     if a.what == "buildings":
         G = new.G
         gy = lambda x, z: f.y(G.at(x, z)) if G.at(x, z) == G.at(x, z) else -10 ** 6   # noqa: E731
-    cells_for = changed(old.cells_for, new.cells_for, rdir, fig, gy)
+    below = "keep"
+    if a.what == "boats":
+        gy = lambda x, z: f.sea_y   # noqa: E731
+        below = "water"   # an old hull under the water line goes back to sea
+    if a.what == "ground":
+        top, cols, x0, z0 = new.top, new.cols, f.x0, f.z0
+        gy = lambda x, z: top[(z - z0) * cols + (x - x0)]   # noqa: E731
+        below = "stone"
+    loose = a.what == "boats"   # a hull goes into open water or air, wherever the old one lay
+    cells_for = changed(old.cells_for, new.cells_for, rdir, fig, gy, below,
+                        ("air", "water") if loose else ("air",), not loose)
     if a.action.startswith("repair"):
         if a.what != "buildings":
             raise SystemExit("repair is for buildings")

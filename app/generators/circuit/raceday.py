@@ -27,6 +27,7 @@ from generators.circuit.strip import Track, at, in_range, interp, interp_c, load
 
 SEATS = ["red_concrete", "smooth_quartz"]   # Monaco's red and white, a colour a section
 STEEL = "light_gray_concrete"
+STAIRS = "andesite_stairs"
 CONVERT_SHARE = 0.3   # a scanned structure this much inside a stand's or garages' footprint is replaced
 
 
@@ -192,7 +193,7 @@ class Kit:
                 continue
             if end:
                 self.put(x, tread, z, STEEL)
-                self.put(x, tread + 1, z, "iron_bars")
+                self.put(x, tread + 1, z, "air")   # an exit: the treads at each end are the stair down
                 continue
             self.put(x, tread, z, STEEL)
             on_aisle = (u % aisle) < 1.2
@@ -462,14 +463,66 @@ class Kit:
                         for yy in range(self.ground_y(x, z) + 1, deck):
                             self.put(x, yy, z, STEEL)
                     self.put(x, deck, z, "red_concrete" if edge else "smooth_stone", span=True)
-                    if edge:
+                    if edge and tower:
+                        pass   # a stair may come up here: no rail
+                    elif edge:
                         self.put(x, deck + 1, z, "smooth_quartz", span=True)
                         self.put(x, deck + 2, z, "iron_bars", span=True)
                     self.put(x, deck - 1, z, "red_concrete" if edge else STEEL, span=True)
                     d += f.scale / 2
                 a += f.scale / 2
-            made.append(s0)
+            stairs = 0
+            for side, d_end in ((1, dl), (-1, -dr)):
+                stairs += (self._stair(lambda k, a: [(s0 + u, d_end + side * (k - 0.5) * f.scale)
+                                                      for u in self._span(-w, w)], deck, s0, side, "out")
+                           or self._stair(lambda k, a: [(s0 + w + (k - 0.5) * f.scale, d)
+                                                         for d in self._span(*sorted((d_end, d_end - side * 2.0)))],
+                                          deck, s0, 1, "along")
+                           or self._stair(lambda k, a: [(s0 - w - (k - 0.5) * f.scale, d)
+                                                         for d in self._span(*sorted((d_end, d_end - side * 2.0)))],
+                                          deck, s0, -1, "along"))
+            made.append({"s": s0, "stairs": stairs})
         self.log["footbridges"] = made
+
+    def _span(self, lo: float, hi: float):
+        d = lo
+        while d <= hi:
+            yield d
+            d += self.f.scale / 2
+
+    def _stair(self, row_at, deck: int, s0: float, way: int, kind: str) -> int:
+        """A flight from a bridge deck down to the ground: row_at(k, _) gives the (s, d) points of the
+        k-th step, a block lower each; "out" runs on across the lap away from the track (way: which
+        side), "along" beside it (way: up or down the lap). 1 if it reached the ground."""
+        tr = self.tr
+        i = int(s0) % tr.n
+        v = tr.P[(i + 1) % tr.n] - tr.P[i]
+        v = v / abs(v)
+        nl = tr.N[i] / abs(tr.N[i])
+        if kind == "out":
+            n = nl * way
+        else:
+            n = v * way
+        up = -n
+        facing = (("east" if up.real > 0 else "west") if abs(up.real) > abs(up.imag)
+                  else ("south" if up.imag > 0 else "north"))
+        cells = {}
+        k = 0
+        while True:
+            k += 1
+            y = deck - k
+            row = {self.at_lat(s, d) for s, d in row_at(k, None)}
+            if any(not self.free(x, z) for x, z in row) or k > 60:
+                return 0
+            if all(self.ground_y(x, z) >= y for x, z in row):
+                break
+            for x, z in row:
+                cells[(x, y, z)] = f"{STAIRS}[facing={facing}]"
+                for yy in range(self.ground_y(x, z) + 1, y):
+                    cells[(x, yy, z)] = STEEL
+        for (x, y, z), b in cells.items():
+            self.put(x, y, z, b)
+        return 1
 
     # ---- the cars in their garages, and the timing tower ------------------------------------------
     # a car at 0.5 m a block, nose first (rows) and left to right (4 across), two layers over the floor:
@@ -597,9 +650,30 @@ class Kit:
         return self.out
 
 
+PARTS = {"pits": ["garages", "pit_wall_stands", "cars"], "footbridges": ["footbridges"],
+         "grandstands": ["grandstands"], "marshal_posts": ["marshal_posts"]}
+
+
 def stand_only(k: Kit, name: str, previous: str | None) -> dict:
     """One grandstand's cells under the current config; with `previous`, plus air where the stand of
     that name under the old config had a cell the new one doesn't (a lowered or reshaped stand)."""
+    if name in PARTS:
+        def part(cfg: dict) -> dict:
+            k.cfg, k.out = cfg, {}
+            for m in PARTS[name]:
+                if m == "grandstands":
+                    for g in cfg.get("grandstands", []):
+                        k.grandstand(g)
+                else:
+                    getattr(k, m)()
+            return dict(k.out)
+        cur = k.cfg
+        old = part(json.loads(Path(previous).read_text())) if previous else {}
+        new = part(cur)
+        for (x, y, z) in old:   # what only the old design had goes, down to the ground it stood on
+            if (x, y, z) not in new and y > k.ground_y(x, z) and not k.kept(x, z) and (x, z) not in k.mask:
+                new[(x, y, z)] = "air"
+        return new
     if name in ("cars", "tower"):
         k.out = {}
         before = set()

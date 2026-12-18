@@ -47,6 +47,7 @@ PITCHED_SHARE = 0.4     # a building is pitched if this share of its roof slopes
 TOWER_M = 30.0          # a building this tall from its base takes the Tower style, where there is one
 PLINTH_H = 2            # blocks of plinth at the foot of every wall
 SEG_MIN, SEG_MAX = 24, 36   # a long facade's wall block changes every this many blocks, at a trim pier
+ROOF_LEVELS, ROOF_STEP = 3, 7   # a roof: at most this many levels, this many blocks apart
 SPIKE_R = 3             # roof spikes narrower than 7 cells (3.5 m) are smoothed away
 OPEN_R = 2              # footprint parts this many cells wide or less are dropped (an opening)
 PENCIL_W_M, PENCIL_RATIO = 6.0, 3.0   # a scan-only item narrower than this and this many times taller goes
@@ -206,6 +207,16 @@ class Buildings:
             ring = sorted(roof[q] for q in ((x + dx, z + dz) for dx in span for dz in span) if q in roof)
             sm[(x, z)] = ring[len(ring) // 2]
         roof = sm
+        # at most ROOF_LEVELS roof levels, ROOF_STEP blocks apart: the scan's surface steps a block at a
+        # time, which reads as contour lines; a real roof is a few flat levels
+        counts = Counter(roof.values())
+        levels = []
+        for y, _ in counts.most_common():
+            if all(abs(y - l) >= ROOF_STEP for l in levels):
+                levels.append(y)
+                if len(levels) == ROOF_LEVELS:
+                    break
+        roof = {c: min(levels, key=lambda l: (abs(l - y), -l)) for c, y in roof.items()}
         # a tower: over TOWER_M from its base to its highest roof takes the Tower style, if there is one
         if (max(roof.values()) - base) * f.vscale > TOWER_M and "Tower" in self.cfg.get("styles", {}):
             st = {**st, **self.cfg["styles"]["Tower"]}

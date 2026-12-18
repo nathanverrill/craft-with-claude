@@ -35,10 +35,10 @@
    "to": 2715,
    "side": "right",
    "setback_m": 8.0,
-   "depth_m": 24.0,
-   "front_h_m": 3.0,
+   "depth_m": 11.0,
+   "front_h_m": 0.5,
    "back_h_m": 6.0,
-   "rows": 30,
+   "rows": 11,
    "roof": null,
    "open_back": true,
    "why_low": "kept under the 10 m diving tower, open frame at the back so the pool reads from the track (keralis, 2026-12-17)",
@@ -89,8 +89,8 @@
   }
  ],
  "garages": {
-  "from": 3050,
-  "to": 3250,
+  "from": 3160,
+  "to": 3290,
   "count": 11,
   "depth_m": 12.0,
   "height_m": 8.0,
@@ -307,7 +307,7 @@
    "source": "OSM footway bridge (alpine1)"
   },
   {
-   "s": 3250,
+   "s": 3300,
    "source": "alpine1: crowd access, new"
   },
   {
