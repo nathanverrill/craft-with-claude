@@ -169,6 +169,44 @@ def shoals(g, rdir: Path, out: dict, fig: dict) -> None:
     fig["tree_cells_on_water"] = n_trees
 
 
+BED = {"sand", "gravel", "clay", "mud", "tuff", "stone", "dirt", "water", "air", "seagrass", "tall_seagrass",
+       "kelp", "kelp_plant"}
+
+
+def bed(slug: str, osm: str, rdir: Path) -> tuple[dict, dict]:
+    """Every sea column's floor set to the ground design as it is now, whatever earlier designs left:
+    only sea-bed blocks, water and air are touched (never a hull, a pier or a wall)."""
+    from bridge.region import World
+    from generators.circuit.ground import DEEP_MIX, MAX_DEPTH_M, SEABED_MIX, pick
+    g = Ground(slug, osm)
+    f, cols, sea_y = g.f, g.cols, g.f.sea_y
+    deep_y = sea_y - round(MAX_DEPTH_M / f.vscale)
+    out, n = {}, 0
+    w = World(rdir)
+    for r in range(g.rows):
+        if r % 256 == 0:
+            w = World(rdir)
+        z = f.z0 + r
+        for c in range(cols):
+            j = r * cols + c
+            if g.kind[j] != SEA or not g.area[j]:
+                continue
+            x, top = f.x0 + c, g.top[j]
+            want = {(x, top, z): pick(DEEP_MIX if top <= deep_y else SEABED_MIX, x // 2, z // 2)}
+            for y in range(top + 1, sea_y + 1):
+                want[(x, y, z)] = "water"
+            for y in range(top - 6, top):
+                want[(x, y, z)] = "stone"
+            ch = False
+            for cell, b in want.items():
+                cur = base(w.block(*cell))
+                if cur != b and cur in BED and not (cell[1] < top and cur not in ("air", "water")):
+                    out[cell] = b
+                    ch = True
+            n += ch
+    return out, {"bed_columns": n, "bed_cells": len(out)}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("slug")
@@ -176,6 +214,7 @@ def main() -> None:
     ap.add_argument("--osm", required=True)
     ap.add_argument("--server-stopped", action="store_true")
     ap.add_argument("--say")
+    ap.add_argument("--bed", action="store_true", help="instead: set the sea floor to the ground design")
     a = ap.parse_args()
     here = os.getcwd()
     os.chdir(APP)
@@ -184,7 +223,13 @@ def main() -> None:
     from bridge.offline import region_dir
     rdir = Path(region_dir()).resolve()
     os.chdir(here)
-    out, fig = find(a.slug, a.osm, rdir)
+    if a.bed:
+        out, fig = bed(a.slug, a.osm, rdir)
+    else:
+        out, fig = find(a.slug, a.osm, rdir)
+    if a.bed and a.what == "plan":
+        say(f"sea bed: {fig['bed_columns']:,} columns, {fig['bed_cells']:,} cells", a.slug, fig, "seabed_plan")
+        return
     if a.what == "plan":
         say(f"sea clean: {fig['cleared']:,} patches, {fig['shoal_columns']:,} sand-bank columns, "
             f"{fig['tree_cells_on_water']:,} tree cells on the water ({len(out):,} cells); kept {fig['moored']:,} moored, "
@@ -198,7 +243,7 @@ def main() -> None:
                                           if b[0] <= k[0] <= b[2] and b[1] <= k[2] <= b[3]}, box,
                      sources=["IGN LiDAR HD (Etalab Open Licence 2.0)", "DrDonut review docs/reviews/monaco05_drdonut.md"],
                      server_stopped=a.server_stopped)
-    say(f"sea clean written: {fig['cleared']:,} patches, {got['cells']:,} cells", a.slug, {**fig, **got},
+    say(f"sea clean written: {fig.get('cleared', fig.get('bed_columns', 0)):,} patches or columns, {got['cells']:,} cells", a.slug, {**fig, **got},
         "seaclean_write")
 
 

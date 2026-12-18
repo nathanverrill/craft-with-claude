@@ -34,7 +34,7 @@ from generators.circuit.strip import load_mask  # noqa: E402
 
 SEA_AT_M = 0.3          # scan ground at or under this is sea
 SHORE_DEPTH_M = 1.5     # water depth at the shore
-SLOPE = 0.12            # metres deeper for each metre from the shore
+SLOPE = 0.5             # metres deeper for each metre from the shore: a short ramp, then the flat bed
 MAX_DEPTH_M = 4.0       # then flat: a stepped floor deeper down shows through clear water as contour bands
 DEEP_MIX = ["gravel", "mud", "gravel", "clay", "mud", "gravel", "tuff", "mud"]   # the deep floor, dark
 POOL_DEPTH_M = 2.0

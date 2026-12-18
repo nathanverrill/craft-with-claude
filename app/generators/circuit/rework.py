@@ -198,8 +198,10 @@ def main() -> None:
         gy = lambda x, z: top[(z - z0) * cols + (x - x0)]   # noqa: E731
         below = "stone"
     loose = a.what == "boats"   # a hull goes into open water or air, wherever the old one lay
-    cells_for = changed(old.cells_for, new.cells_for, rdir, fig, gy, below,
-                        ("air", "water") if loose else ("air",), not loose)
+    free = ("air", "water") if loose else ("air",)
+    if a.what == "ground":   # the ground's own fill (stone, the sea bed's blocks, water) may be reshaped
+        free = ("air", "water", "stone", "sand", "gravel", "clay", "mud", "tuff", "dirt")
+    cells_for = changed(old.cells_for, new.cells_for, rdir, fig, gy, below, free, not loose)
     if a.action.startswith("repair"):
         if a.what != "buildings":
             raise SystemExit("repair is for buildings")

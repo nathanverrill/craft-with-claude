@@ -33,7 +33,8 @@ DRAUGHT_M = 1.0
 LEVEL_M = 2.5          # one deck of superstructure
 MAST_M = 3.0           # a spike this far over its neighbours is a mast
 HULLS = ["smooth_quartz"] * 7 + ["blue_terracotta", "black_concrete", "light_gray_concrete"]
-DECK = "birch_planks"
+DECK = "birch_planks"          # the teak aft deck
+FOREDECK = "smooth_quartz"     # white forward
 SUPER = "quartz_block"   # white_concrete is kept for track paint (WORLD_CONFIG.md)
 GLASS = ["black_stained_glass", "gray_stained_glass", "light_blue_stained_glass"]
 
@@ -170,6 +171,8 @@ class Boats:
         hull_y = f.y(hull_m)
         bottom = f.y(-DRAUGHT_M)
         levels = max(0, min(3, round((hs[int(len(hs) * 0.9)] - hull_m) / LEVEL_M)))
+        if length * f.scale > 12:
+            levels = max(1, levels)   # a yacht this long has a deckhouse, whatever the scan caught
         level = max(2, round(LEVEL_M / f.vscale))
         out = {}
         corners = [c0 + u * a + v * b for a in (u_lo, u_hi) for b in (v_lo, v_hi)]
@@ -209,7 +212,7 @@ class Boats:
                 for y in range(bottom, hull_y):
                     out[(x, y, z)] = (glass if edge and y == hull_y - 2 and hull_y - bottom > 3
                                       and 0.15 * L < a < 0.6 * L else hull)
-                out[(x, hull_y, z)] = hull if edge else DECK
+                out[(x, hull_y, z)] = hull if edge else (DECK if a < 0.12 * L else FOREDECK)
                 if edge:
                     out[(x, hull_y + 1, z)] = "white_stained_glass_pane" if hull != "black_concrete" else "iron_bars"
                 for i in range(lv):
