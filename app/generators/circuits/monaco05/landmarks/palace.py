@@ -480,9 +480,158 @@ class Palace:
                         self.set(x, top - 4, z, "smooth_quartz")
                         self.set(x, top - 5, z, "calcite" if math.floor(a + b) % 2 else "air")
 
+    def additions(self):
+        """Harbour ramparts, Place facade plinth and pilasters, filled zig-zag notches, chimneys,
+        roof terraces and the battered feet of the two keeps."""
+        N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
+        harbour = {k for k in self.cren_edges if k != self.facade_edge}
+        # distance outward from the footprint, up to 6
+        out, q = {}, deque()
+        for c, dd in self.depth.items():
+            if dd == 1:
+                q.append((c, 0))
+        seen = set(self.FP)
+        while q:
+            (x, z), k = q.popleft()
+            if k >= 6:
+                continue
+            for dx, dz in N4:
+                c = (x + dx, z + dz)
+                if c not in seen and c not in self.HOLE:
+                    seen.add(c)
+                    out[c] = k + 1
+                    q.append((c, k + 1))
+
+        def free(c):        # nothing of another build stands in this column
+            g = self.gtop.get(c)
+            return g is not None and not any((c[0], y, c[1]) in self.before for y in range(g + 1, g + 40))
+
+        def owner(c):
+            for dx, dz in N4:
+                o = (c[0] + dx, c[1] + dz)
+                if o in self.region and o not in self.tower_of:
+                    return o
+            return None
+
+        # 1 the harbour front: three crenellated terraces stepping down toward the cliff
+        for c, k in out.items():
+            ek, s, L = self.nearest_edge(*c)
+            if ek not in harbour or not free(c) or not 2 < s < L - 2:
+                continue
+            e = 129 if self.region.get(self.nearest_fp(c)) is None else max(self.eave[self.region[self.nearest_fp(c)]] - 2, 127)
+            step = (k - 1) // 2
+            top = e - 2 - 6 * step
+            g = self.gtop[c]
+            if top < g + 3:
+                continue
+            for y in range(g + 1, top + 1):
+                self.set(c[0], y, c[1], self.wall_block(c[0], y, c[1], g))
+            front = k % 2 == 0
+            self.set(c[0], top, c[1], "smooth_quartz" if front else "polished_andesite")
+            if front:
+                self.set(c[0], top - 1, c[1], "calcite")
+                if (s // 2) % 2 == 0:
+                    self.set(c[0], top + 1, c[1], "stone_bricks")
+                    self.set(c[0], top + 2, c[1], "smooth_quartz")
+                else:
+                    self.set(c[0], top + 1, c[1], "stone_brick_slab")
+        # 2 the Place facade: plinth and pilasters one block proud; zig-zag notches filled everywhere
+        for c, k in out.items():
+            o = owner(c)
+            if o is None:
+                continue
+            nfp = sum((c[0] + dx, c[1] + dz) in self.FP for dx, dz in N4)
+            ek, s, L = self.edge_at.get(o, self.nearest_edge(*o))
+            e = self.eave[self.region[o]]
+            g = self.gt(*c)
+            if ek == self.facade_edge and k == 1:
+                ds = s - self.gate_s
+                if abs(ds) < 7 or not 1 < s < L - 1:
+                    continue
+                for y in range(g + 1, g + 4):
+                    self.set(c[0], y, c[1], "polished_andesite" if y < g + 3 else "smooth_stone")
+                if (s - self.gate_s) % BAY < 1.2 or (s - self.gate_s) % BAY > BAY - .2:
+                    for y in range(g + 4, e - 1):
+                        self.set(c[0], y, c[1], "cut_sandstone")
+                    self.set(c[0], e - 1, c[1], "calcite")
+                elif nfp >= 2:
+                    for y in range(g + 4, e - 1):
+                        self.set(c[0], y, c[1], self.wall_block(c[0], y, c[1], g))
+            elif k == 1 and nfp >= 2 and ek not in (self.gallery_edge, self.stair_edge) and free(c) and g < e - 4:
+                for y in range(g + 1, e - 1):
+                    self.set(c[0], y, c[1], self.wall_block(c[0], y, c[1], g))
+        for c in self.HOLE:
+            nfp = [(c[0] + dx, c[1] + dz) for dx, dz in N4 if (c[0] + dx, c[1] + dz) in self.region]
+            if len(nfp) >= 2 and all(o not in self.tower_of for o in nfp):
+                ek = self.edge_at.get(nfp[0], (None,))[0]
+                if ek in (self.gallery_edge, self.stair_edge):
+                    continue
+                e = min(self.eave[self.region[o]] for o in nfp)
+                for y in range(F0 + 1, e - 1):
+                    self.set(c[0], y, c[1], self.wall_block(c[0], y, c[1], F0))
+        # 3 chimneys on the wide roofs, and a few flat roof terraces with balustrades
+        tcount = Counter()
+        for (x, z), rd in sorted(self.rdepth.items(), key=lambda t: -t[1]):
+            r = self.region[(x, z)]
+            if rd >= 7 and tcount[r] < 1 and len(self.comps[r]) > 1500 and (x, z) not in self.tower_of:
+                tcount[r] += 1
+                e = self.eave[r]
+                for dx in range(-5, 6):
+                    for dz in range(-5, 6):
+                        c = (x + dx, z + dz)
+                        if self.region.get(c) != r or self.rdepth[c] < 3:
+                            continue
+                        for y in range(e + 3, e + 12):
+                            if (c[0], y, c[1]) in self.cells:
+                                self.set(c[0], y, c[1], "air")
+                        rim = max(abs(dx), abs(dz)) == 5
+                        self.set(c[0], e + 2, c[1], "smooth_stone" if (dx + dz) % 2 else "polished_diorite")
+                        if rim:
+                            self.set(c[0], e + 3, c[1], "diorite_wall")
+        for (x, z), rd in self.rdepth.items():
+            if x % 17 or z % 15 or rd < 4 or (x, z) in self.tower_of:
+                continue
+            r = self.region[(x, z)]
+            cs = [(x + dx, z + dz) for dx in (0, 1) for dz in (0, 1)]
+            if any(self.region.get(c) != r or c in self.tower_of for c in cs):
+                continue
+            t = max(self.roof_top(*c) for c in cs)
+            if (x, t, z) in self.cells and self.cells[(x, t, z)] == "smooth_stone":
+                continue
+            for c in cs:
+                for y in range(self.eave[r] + 1, t + 5):
+                    self.set(c[0], y, c[1], "smooth_sandstone" if y < t + 3 else "bricks")
+                self.set(c[0], t + 5, c[1], "stone_brick_slab")
+        # 4 battered feet of the two keeps: two steps out, rampart stone, a white band on top
+        for ti in (0, 1):
+            cx, cz, h, top, kind = TOWERS[ti]
+            c0 = (cx + .5, cz + .5)
+            for x in range(cx - 10, cx + 11):
+                for z in range(cz - 10, cz + 11):
+                    a, b = self.local(x, z, c0)
+                    m = max(abs(a), abs(b))
+                    if not h + .5 < m <= h + 2.5 or (x, z) in self.HOLE:
+                        continue
+                    g = self.gt(x, z)
+                    hi = g + (12 if m <= h + 1.5 else 6)
+                    for y in range(g + 1, hi + 1):
+                        if (x, y, z) not in self.cells or y < hi:
+                            self.set(x, y, z, self.wall_block(x, y, z, min(g, F0 - 12)))
+                    self.set(x, hi, z, "smooth_quartz")
+
+    def nearest_fp(self, c):
+        best = None
+        for dx in range(-7, 8):
+            for dz in range(-7, 8):
+                o = (c[0] + dx, c[1] + dz)
+                if o in self.region and (best is None or dx * dx + dz * dz < best[0]):
+                    best = (dx * dx + dz * dz, o)
+        return best[1] if best else None
+
     def roofs(self):
         self.massing(detail=True)
         self.walls()
+        self.additions()
         # the clock tower: belfry, dials toward the square, pyramid roof, flag
         cx, cz, h, top, kind = TOWERS[2]
         c0 = (cx + .5, cz + .5)
@@ -522,9 +671,9 @@ class Palace:
                         continue
                     px = cx + .5 + side[0] * (h + 1) + ra * (-side[1])
                     pz = cz + .5 + side[1] * (h + 1) + ra * side[0]
-                    blk = "gold_block" if rr > 2.7 else "white_concrete"
+                    blk = "gold_block" if rr > 2.7 else "white_wool"
                     if (abs(ra) < .4 and 0 <= dyy <= 2) or (dyy == 0 and 0 <= ra <= 1.6):
-                        blk = "black_concrete"
+                        blk = "black_wool"
                     self.set(math.floor(px), dy0 + dyy, math.floor(pz), blk)
         # flagpole and the Monaco flag (red over white) on the tallest point
         ptop = bf1 + 6 + 12
@@ -752,7 +901,7 @@ class Palace:
                 if abs(ds) <= 3.5:
                     for y in range(base + 16, base + 21):
                         if abs(ds) + abs(y - base - 18) <= 3.5:
-                            self.set(x, y, z, "red_concrete" if (math.floor(ds + 4) + y) % 2 else "white_concrete")
+                            self.set(x, y, z, "red_concrete" if (math.floor(ds + 4) + y) % 2 else "white_wool")
                     self.set(x, base + 21, z, "gold_block" if abs(ds) < 1.5 else "smooth_quartz")
         # the passage through the wing into the courtyard
         for t in range(-40, 3):
@@ -780,7 +929,7 @@ class Palace:
                             self.set(x0 + dx, y, z0 + dz, "air")
                             continue
                         stripe = (dx + dz) % 2 == 0
-                        self.set(x0 + dx, y, z0 + dz, "red_concrete" if stripe and y < gy + 7 else "white_concrete")
+                        self.set(x0 + dx, y, z0 + dz, "red_concrete" if stripe and y < gy + 7 else "white_wool")
                     self.set(x0 + dx, gy + 8, z0 + dz, "red_terracotta")
             self.set(x0, gy + 9, z0, "smooth_quartz_slab")
         # cannons in mirrored rows, pointing out of the square, with piles of shot
@@ -861,7 +1010,7 @@ class Palace:
 
     def run(self):
         self.plan()
-        stages = [("massing", lambda: self.massing(False)), ("walls", lambda: (self.massing(True), self.walls())),
+        stages = [("massing", lambda: self.massing(False)), ("walls", lambda: (self.massing(True), self.walls(), self.additions())),
                   ("roofs", self.roofs), ("courtyard", self.courtyard), ("place", self.place),
                   ("weathering", self.weathering)]
         for _, f in stages:
