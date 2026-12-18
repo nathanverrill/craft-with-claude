@@ -31,3 +31,14 @@ The harbour fix worked. The Palace seen from the harbour reads well. The Condami
 2. **Map edge** (crit_establish_harbour, the right and the bottom). Extend the sea about 300 blocks out, or frame the flythrough so the edge never shows. (+0.3)
 3. **Scan rubble in front of the camera** (m05_sainte_devote_track4, the lower half; crit_harbour_water, the Rock's cap). Noisy white and red stair cells. Rebuild these as flat roofs or plain rock. (+0.2)
 4. **Condamine** (crit_condamine). Pave the grass gaps and put a cornice on each tower top. (+0.2)
+
+## Round 3
+
+Looked at these renders: crit_casino_district and crit_condamine (new), m05_fairmont_sea, m05_pool_aerial_nw, m05_oceanographic_town and m05_yacht_club_track.
+
+**Score: 8.1/10. The harbour and the town now land, but up close the landmarks are the weak part: flat grey walls and blotchy stone, not the showpieces a flythrough stops on.** The score is lower than round 2 because this is the first time the close-ups were seen. Nothing got worse.
+
+### Remaining fixes
+1. **Fairmont** (m05_fairmont_sea). A flat, stepped grey wall with loose rock patches in the water in front of it. Give it the real curved white tiers with planted terraces and a dark glass band. Clear the rocks out of the water. (+0.5)
+2. **Oceanographic Museum** (m05_oceanographic_town). The stone is blotchy with grey patches, and the windows are slots. Use one clean palette, with columns and arched windows on the front and a clear cornice. (+0.3)
+3. **Swimming Pool** (m05_pool_aerial_nw, right of centre). A grey slab blocks the pit side, and the pool water is striped. Cut the slab back to the real building height, and make the water level and even. (+0.3)

@@ -28,6 +28,8 @@ from generators.circuit.ground import SEA, Ground  # noqa: E402
 BIG = 6000
 TOP = 60            # no patch over the sea stands higher than this
 FLUID = {"air", "cave_air", "water", "bubble_column", "kelp", "kelp_plant", "seagrass", "tall_seagrass"}
+RUBBLE = {"stone", "andesite", "cobblestone", "mossy_cobblestone", "tuff", "gravel", "diorite", "granite", "dirt",
+          "sand", "clay", "smooth_stone", "polished_andesite"}
 SIX = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))
 
 
@@ -111,7 +113,9 @@ def find(slug: str, osm: str, rdir: Path) -> tuple[dict, dict]:
         if sum(1 for p in comp if (p[0], p[2]) in boat_cols) * 2 > len(comp):
             fig["boats"] += 1
             continue
-        if any((p[0], p[2]) in mask or any(a <= p[0] <= b and cz <= p[2] <= d for a, cz, b, d in keep)
+        rubble = all(solid[p] in RUBBLE for p in comp)   # bare rock and scan grit: no one's design
+        if any((p[0], p[2]) in mask or (not rubble and any(a <= p[0] <= b and cz <= p[2] <= d
+                                                            for a, cz, b, d in keep))
                for p in comp):
             fig["kept_box"] += 1
             continue

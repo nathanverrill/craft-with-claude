@@ -82,3 +82,32 @@ Fixes 1, 2 and two of 3–6 together reach **9.0**.
 4. **Guard against this happening again (no score change).** Add a check in `checks.py` that fails when any footbridge in `raceday_plan.json` has fewer than 2 stairs.
 
 Fixes 1 and 2 bring the score to 9.5, or fix 1 and fix 3 to 9.0.
+
+## Round 3 (bridges re-sited, marshal posts searched to 8 m)
+
+**What I looked at:**
+- `bridge column` at both ends of the new bridges at s 3036 and s 2288 (end positions from `Kit`), and around the s 2288 left end.
+- The old bridge sites: (2549, −9) is now open water and (2416, 892) bare pavement, so both are cleared.
+- `raceday_plan.json`: 14 marshal posts built.
+
+No new renders.
+
+**Pass:**
+- **s 3036:** both ends are on land, at (2420, 898) and (2451, 875).
+- **s 2288:**
+  - The right flight comes down at (2568, −49).
+  - The left pier stands in the harbour at (2574, −13), next to a moored hull at (2568–2572, −7 to −13), with the deck 13 blocks above the hull.
+  - Its flight runs along the quay and lands on ground at (2580, −16), inside the debris fence at (2578, −19).
+- With three working crossings, the crowd is no longer funnelled through a single route.
+
+### Score: 9.5 / 10
+- **−0.5. Six marshal posts are still missing.** MP2, MP3 and MP4 (s 558, 723, 853) leave the run from MP1 (s 165) to MP5 (s 1084) with no post: about 900 m of the Beau Rivage climb, Massenet and Casino with no marshal in sight. MP9 (s 1715, in the tunnel), MP11 and MP20 are also missing.
+
+**Could not judge:**
+- The walk from the s 3300 landing to the harbour stand.
+- The pit entry from the air.
+- Drainage.
+
+### Remaining fixes
+1. **MP2, MP3, MP4 first, then MP11 and MP20 (+0.5).** In `marshal_posts()`, where no ground cell within 8 m behind the barrier is free, raise the post as a 2 × 2 m cabin on two legs, with its floor 2.5 m up over the pavement (or on a building's ground-floor line). That is about 30 blocks a post. MP9 stays out, since the tunnel posts are left out by design.
+2. **Guard (no score change).** A `checks.py` line that fails if any footbridge logs fewer than 2 stairs or a pier with no flight landing on ground.

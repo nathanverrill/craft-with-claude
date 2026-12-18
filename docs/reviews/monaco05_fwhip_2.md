@@ -81,3 +81,19 @@ Remaining, ranked:
    trim. Snap the landmark roof cells the same way (3 levels, 7 apart), with no trim on inner steps.
 4. **Copies and the quay block (+0.2).** `crit_condamine` centre: give the middle of the three towers `yellow_terracotta` bays
    and a parapet 3 blocks higher. `crit_rock` left: alternate pink, yellow and white per 24–36 block segment.
+
+## Round 4 (fresh renders)
+
+Looked at: `crit_establish_montecarlo`, `crit_condamine`, `crit_casino_district`, `crit_fairmont_portier`.
+
+**Score: 9 / 10.** This is 7 base, +1 skyline, +1 street life, +1 edges, −1 copies. The mixed-window deduction is gone: towers now share the
+bay grid with piers (`crit_condamine` right, `crit_fairmont_portier` back). The box trees are gone from La Condamine, and the Casino
+roof reads as a few broad copper levels, not a contour map. What holds it under 10 is the three identical towers (copies).
+
+Remaining, ranked:
+1. **Copies (+1).** `crit_condamine` centre: three identical rounded white-and-brick towers. Give the middle one
+   `yellow_terracotta` bays and a parapet 3 blocks higher. In `crit_rock` (left), alternate pink, yellow and white every 24–36 block segment.
+2. **Casino bank (+0.3).** `crit_casino_district` foreground: black stair teeth on the slope. Swap the stairs for full blocks in an
+   `andesite`/`tuff`/`mossy_stone_bricks` mix by 3x3 patch.
+3. **Topiary boxes (+0.2).** `crit_casino_district` centre: square dark-green canopies behind the palms. Round off the corners: drop
+   leaf cells where 2 or more horizontal faces are exposed on the top and bottom rows of each canopy.
