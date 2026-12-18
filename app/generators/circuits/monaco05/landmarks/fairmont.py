@@ -67,6 +67,8 @@ AT = ((XMIN + XMAX) // 2, YMIN, ZMIN)
 STOREY = 6          # 3 m floor to floor
 FLOOR0 = 2          # floor slabs at y = 2 (mod 6): ... -10, -4, 2, 8, 14, 20, 26, 32, 38, 44, 50, 56
 DECK, RING, MAIN = 26, 50, 56   # the three roof levels the scan shows (27, 48-51, 55-57)
+SETBACKS = [(38, 3), (44, 6)]   # sea-front terraces: (terrace floor y, blocks stepped back from the deck)
+TERRACES = {DECK} | {f for f, _ in SETBACKS}
 TUNNEL_SAFE = 13    # the tunnel's roof (track_top_y): nothing at or below it in a tunnel column
 SEAWALL = -14       # the sea wall's top at the water's edge (sea level y -16)
 LAMP_STEP = 12      # lamps on the forecourt, on this grid
@@ -105,6 +107,43 @@ POOL = [(3693, -728), (3698, -717), (3700, -722), (3707, -720), (3727, -745), (3
 EDGE_DEG = (4.5, 63.5, 132.5)
 NORMALS = [(-math.sin(math.radians(a)), math.cos(math.radians(a))) for a in EDGE_DEG]
 LATTICE = 7
+
+
+def star_class(hexa, x, z) -> str:
+    """The courtyard roof's pattern, drawn on its own hexagon: a planted border, a six-pointed star
+    (two triangles through the hexagon's corners) outlined in white bands with white rays from the
+    centre to its points and a small white hexagon at the centre, on light stone."""
+    cx = sum(p[0] for p in hexa) / len(hexa)
+    cz = sum(p[1] for p in hexa) / len(hexa)
+
+    def scaled(k):
+        return [(cx + (px - cx) * k, cz + (pz - cz) * k) for px, pz in hexa]
+    if not inside(scaled(STAR_BORDER), x, z):
+        return "green"
+    rad = sum(math.hypot(px - cx, pz - cz) for px, pz in hexa) / len(hexa)
+    pts = scaled(STAR_REACH)
+    k_in = STAR_REACH - STAR_LINE / rad
+    inner = scaled(k_in)
+    tri = lambda q, i: [q[i], q[(i + 2) % 6], q[(i + 4) % 6]]
+    in_star = inside(tri(pts, 0), x, z) or inside(tri(pts, 1), x, z)
+    in_core = inside(tri(inner, 0), x, z) or inside(tri(inner, 1), x, z)
+    if in_star and not in_core:
+        return "white"
+    if inside(scaled(STAR_HUB / rad), x, z):
+        return "white" if not inside(scaled((STAR_HUB - STAR_LINE) / rad), x, z) else "beige"
+    for px, pz in pts:                       # the rays
+        vx, vz = px - cx, pz - cz
+        L = math.hypot(vx, vz)
+        t = ((x - cx) * vx + (z - cz) * vz) / (L * L)
+        if 0 <= t <= 1 and abs((x - cx) * vz - (z - cz) * vx) / L < STAR_LINE / 2:
+            return "white"
+    return "beige"
+
+
+STAR_BORDER = 0.84   # the pattern fills the hexagon to this fraction; outside it, planting
+STAR_REACH = 0.78    # the star's points reach this fraction of the way to the hexagon's corners
+STAR_LINE = 2.5      # white band width, blocks
+STAR_HUB = 7         # the centre hexagon's radius, blocks
 
 
 def h32(*a) -> int:
@@ -349,6 +388,24 @@ class Fairmont:
         self.outside = (lambda c: c not in B, lambda c: c not in B or lev[c] == DECK,
                         lambda c: c not in B or lev[c] < MAIN)
         self.d0, self.d1, self.d2 = (self.dist(f) for f in self.outside)
+        # the sea front steps back as it rises: the faces that look over the sea deck (nearer the deck
+        # than the open ground) lose a strip at each setback, which becomes a terrace with a glass rail
+        for c in B:
+            if lev[c] <= DECK or self.d1.get(c, 99) >= self.d0.get(c, 99):
+                continue
+            for floor, depth in SETBACKS:
+                if self.d1.get(c, 99) <= depth and lev[c] > floor:
+                    lev[c] = floor
+                    break
+        self.levels = sorted(set(lev.values()))
+        # one distance field a band of height between two roof levels: outside = lower roof than the band
+        self.bands, self.fields = [], []
+        lo = -99
+        for L in self.levels:
+            self.bands.append((lo + 1, L))
+            self.fields.append((lambda lo_: (lambda c: c not in B or lev[c] <= lo_))(lo))
+            lo = L
+        self.dfield = [self.dist(f) for f in self.fields]
 
     @staticmethod
     def lattice(c):
@@ -411,12 +468,14 @@ class Fairmont:
                         q.append(n)
         return d
 
+    def band(self, y):
+        for i, (a, b) in enumerate(self.bands):
+            if y <= b:
+                return i
+        return len(self.bands) - 1
+
     def dist_at(self, c, y):
-        if y <= DECK:
-            return self.d0.get(c, 99)
-        if y <= RING:
-            return self.d1.get(c, 99)
-        return self.d2.get(c, 99)
+        return self.dfield[self.band(y)].get(c, 99)
 
     def outside_ground(self, c):
         """The highest open ground next to a column (what a facade cell must clear to be seen)."""
@@ -475,8 +534,8 @@ class Fairmont:
             # parapet on every roof edge
             if self.dist_at(c, top + 1) <= 1 or self.d2.get(c, 99) == 1 and top == MAIN:
                 pass
-            if self.edge_of_roof(c) or (top != DECK and self.dist_at(c, top) == 2):
-                self.put(x, top + 1, z, RAIL if top == DECK else CAP)
+            if self.edge_of_roof(c) or (top not in TERRACES and self.dist_at(c, top) == 2):
+                self.put(x, top + 1, z, RAIL if top in TERRACES else CAP)
 
     def edge_of_roof(self, c):
         x, z = c
@@ -500,7 +559,7 @@ class Fairmont:
         key = (c, field)
         if key not in self._norm:
             x, z = c
-            out = self.outside[field]
+            out = self.fields[field]
             sx = sz = 0.0
             for dx in range(-5, 6):
                 for dz in range(-5, 6):
@@ -515,7 +574,7 @@ class Fairmont:
 
     def partition(self, c, y):
         """A wall between two rooms' balconies every BAY blocks along the face."""
-        field = 0 if y <= DECK else 1 if y <= RING else 2
+        field = self.band(y)
         nx, nz = self.normal(c, field)
         along = c[0] * -nz + c[1] * nx
         return math.floor(along) % BAY == 0
@@ -552,6 +611,46 @@ class Fairmont:
             if d == 1:
                 self.put(x, top, z, BAND)
 
+    def notches(self):
+        """Where a face runs on the diagonal its outer columns form a staircase and every band top shows
+        a tooth: fill each notch (an outside column with two orthogonal neighbours on the face) with the
+        band, capped by a slab, so the bands and parapets read as one smooth line."""
+        near_strip = {(x + dx, z + dz) for (x, z) in self.strip for dx in range(-2, 3) for dz in range(-2, 3)}
+        n_put = 0
+        for i, (a, b) in enumerate(self.bands):
+            seen = set()
+            for c, d in self.dfield[i].items():
+                if d != 1:
+                    continue
+                for nx, nz in ((c[0] + 1, c[1]), (c[0] - 1, c[1]), (c[0], c[1] + 1), (c[0], c[1] - 1)):
+                    n = (nx, nz)
+                    if n in seen or n in near_strip or n in self.tun or n in self.pool:
+                        continue
+                    if not self.fields[i](n):
+                        continue
+                    ins = [m for m in ((nx + 1, nz), (nx - 1, nz), (nx, nz + 1), (nx, nz - 1))
+                           if not self.fields[i](m)]
+                    if len(ins) < 2:
+                        continue
+                    seen.add(n)
+                    tn = min(self.top[m] for m in ins)
+                    g = self.gtop.get(n, -99)
+                    if n in self.B:
+                        g = max(g, self.top[n])
+                    for y in range(max(a, g + 1), min(b, tn) + 1):
+                        p = (y - FLOOR0) % STOREY
+                        if y == tn:
+                            self.put(nx, y, nz, BAND)
+                            self.put(nx, y + 1, nz, RAIL if tn in TERRACES else CAP)
+                        elif p == 0:
+                            self.put(nx, y, nz, SLAB)
+                        elif p == 1:
+                            self.put(nx, y, nz, BAND)
+                        elif p == 2:
+                            self.put(nx, y, nz, CAP)
+                        n_put += 1
+        return n_put
+
     # ------------------------------------------------------------ pass 3: roofs
 
     def roofs(self):
@@ -576,25 +675,14 @@ class Fairmont:
         # classed by lightness inside each courtyard (the photo's planting is dark, the star light)
         cmat = {"white": "quartz_block", "beige": "smooth_sandstone", "green": "moss_block"}
         self.court_tops = {}
-        raw = {}
         for c, which in self.court.items():
             x, z = c
             g = self.gtop.get(c)
-            s = self.site.s(x, z)
-            if g is None or s is None or g <= TUNNEL_SAFE + 1 or abs(g - s) > 4:
+            sv = self.site.s(x, z)
+            if g is None or sv is None or g <= TUNNEL_SAFE + 1 or abs(g - sv) > 4:
                 continue
-            p = self.rgb.get(c, (128, 128, 128))
-            l = sum(p) / 3
-            raw[c] = (g, "white" if l > 170 else "beige" if l > 118 else "green")
-        for c, (g, k) in raw.items():
-            cnt = {}
-            for dx in (-1, 0, 1):
-                for dz in (-1, 0, 1):
-                    n = raw.get((c[0] + dx, c[1] + dz))
-                    if n:
-                        cnt[n[1]] = cnt.get(n[1], 0) + 1
-            k = max(cnt, key=lambda q: (cnt[q], q == k))
-            self.put(c[0], g, c[1], cmat[k])
+            k = star_class(N_COURT if which == "N" else S_COURT, x + 0.5, z + 0.5)
+            self.put(x, g, z, cmat[k])
             self.court_tops[c] = (g, k)
         # Nikki Beach: the pool on the main roof, its deck and loungers
         deck = self.pool_deck
@@ -830,12 +918,12 @@ class Fairmont:
         for c in self.B:
             x, z = c
             t = self.top[c]
-            if t == DECK and self.dist_at(c, t) == 2 and h32(x, z, 21) % 9 == 0:
+            if t in TERRACES and self.dist_at(c, t) == 2 and h32(x, z, 21) % 9 == 0:
                 self.put(x, t + 1, z, "spruce_trapdoor[half=bottom]" if False else "potted_azalea_bush")
             if t == RING and self.dist_at(c, t) == 2 and h32(x, z, 22) % 11 == 0:
                 self.bush(x, t + 1, z, False)
             # uplights in the parapet caps
-            if self.edge_of_roof(c) and t != DECK and h32(x, z, 23) % 17 == 0:
+            if self.edge_of_roof(c) and t not in TERRACES and h32(x, z, 23) % 17 == 0:
                 self.put(x, t + 1, z, "sea_lantern")
         return groups
 
@@ -847,6 +935,7 @@ class Fairmont:
         self.massing()
         passes.append(("massing", dict(self.cells)))
         self.facades()
+        self.notches()
         passes.append(("facades", dict(self.cells)))
         self.roofs()
         passes.append(("roofs", dict(self.cells)))
