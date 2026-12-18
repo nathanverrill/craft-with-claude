@@ -60,3 +60,24 @@ banks), −1 mixed window styles (dotted scan faces and blue-striped towers next
 ## What I could not judge
 
 Street life and plinths at eye height in La Condamine and Monte-Carlo (renders failed), the palace from the harbour, interiors, night.
+
+## Round 3 (same cameras, new renders)
+
+Looked at: `crit_establish_harbour`, `crit_harbour_water`, `crit_establish_montecarlo`, `crit_fairmont_portier`, `crit_rock`,
+`crit_condamine`. The brick column in `m05_start_tower` is the timing tower, by design; withdrawn.
+
+**Score: 8 / 10.** The water now works: one dark bed, no rings, yachts moored abreast at the quays, nothing loose on the sea
+(`crit_establish_harbour`). That earns the edges point: 7 base, +1 skyline, +1 street life, +1 edges, −1 mixed window styles
+(the tower glass bands are still there). The Portier pole tower is gone, and the flat roofs lower right of `crit_establish_montecarlo` are clean.
+
+Remaining, ranked:
+1. **Tower glass bands (+1, reaches 9).** Every `Tower`-style building in `buildings.py`: put `light_blue_stained_glass_pane`
+   only inside bays, with a wall pier of 1 block every bay (bay_m 3.5 = 7 blocks) and trim only every second floor, so towers
+   share the district's window grid.
+2. **Box trees (+0.3).** `crit_condamine`: the dark green leaf slab left of centre and the thin green columns right of centre.
+   Delete any leaf mass over 8 blocks tall and 1–4 blocks thick, and replace it with a `trees.py` tree at its base when the cell is
+   green in the photos.
+3. **Casino copper roof contours (+0.3).** `crit_establish_montecarlo` centre: the copper roof still steps in 1-block rings with
+   trim. Snap the landmark roof cells the same way (3 levels, 7 apart), with no trim on inner steps.
+4. **Copies and the quay block (+0.2).** `crit_condamine` centre: give the middle of the three towers `yellow_terracotta` bays
+   and a parapet 3 blocks higher. `crit_rock` left: alternate pink, yellow and white per 24–36 block segment.

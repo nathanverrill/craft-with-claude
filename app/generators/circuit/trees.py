@@ -13,6 +13,7 @@ or the landmark footprints.
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import sys
 import zlib
@@ -22,7 +23,7 @@ from pathlib import Path
 
 APP = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(APP), str(APP / "generators")]
-from generators.circuit.common import GEO, TOP_Y, Frame, Raster, area_mask, say, write_pass  # noqa: E402
+from generators.circuit.common import GEO, TOP_Y, Frame, Raster, area_mask, circuit_dir, say, write_pass  # noqa: E402
 from generators.circuit.rasterize import features, fill, ring_xz, rings_of  # noqa: E402
 from generators.circuit.sea import false_land  # noqa: E402
 from generators.circuit.strip import load_mask  # noqa: E402
@@ -104,13 +105,18 @@ class Trees:
             if 0 <= c < cols and 0 <= r < rows:
                 blocked[r * cols + c] = 1
         false = false_land(f, osm)
+        # the aerial photos: where they plainly show something other than vegetation (a roof, a wall,
+        # paving), the scan's tall surface is a building edge, not a tree (fwhip: "box trees")
+        from generators.circuit.vegetation import green_mask
+        photos = json.loads((circuit_dir(slug) / "styles.json").read_text()).get("photos")
+        not_green = green_mask(f, photos) if photos else bytearray(n)
         # canopy height where trees may stand
         H = array("f", bytes(4 * n))
         for j in range(n):
             if blocked[j] or not self.area[j]:
                 continue
             g, s = self.G[j], self.S[j]
-            if g != g or s != s or g <= SEA_M or false[j]:
+            if g != g or s != s or g <= SEA_M or false[j] or not_green[j] == 2:
                 continue
             h = s - g
             if near[j] == near[j] and abs(s - near[j]) < ROOF_TOL_M:

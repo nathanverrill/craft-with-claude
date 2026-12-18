@@ -33,6 +33,7 @@ CONVERT_SHARE = 0.3   # a scanned structure this much inside a stand's or garage
 
 class Kit:
     def __init__(self, slug: str, osm: str):
+        self.slug, self.osm = slug, osm
         self.tr = tr = Track(slug)
         self.f = f = tr.f
         self.cfg = json.loads((circuit_dir(slug) / "raceday.json").read_text())
@@ -411,7 +412,7 @@ class Kit:
             sign = 1 if side == "left" else -1
             base_d = self.barrier_d(s, side) + 1.0
             spot = None
-            for extra in [0.5 * k for k in range(0, 9)]:
+            for extra in [0.5 * k for k in range(0, 17)]:   # up to 8 m behind the barrier
                 cells = {self.at_lat(s + a, sign * (base_d + extra + b)) for a in (0, 0.5, 1.0, 1.5) for b in (0, 0.5, 1.0)}
                 if all(self.free(x, z) for x, z in cells):
                     spot = (cells, extra)
@@ -445,44 +446,59 @@ class Kit:
         fb, f = self.cfg["footbridge"], self.f
         made = []
         for b in self.cfg["footbridges"]:
-            s0 = b["s"]
-            y = self.road_y(s0)
-            deck = y + round(fb["clear_m"] / f.vscale)
-            dl = self.clear_of_strip(s0, "left", self.barrier_d(s0, "left")) + 1.5
-            dr = self.clear_of_strip(s0, "right", self.barrier_d(s0, "right")) + 1.5
-            w = fb["width_m"] / 2
-            a = -w
-            while a <= w:
-                s = s0 + a
-                edge = abs(a) > w - f.scale
-                d = -dr
-                while d <= dl:
-                    x, z = self.at_lat(s, d)
-                    tower = d < -dr + 2.0 or d > dl - 2.0
-                    if tower:
-                        for yy in range(self.ground_y(x, z) + 1, deck):
-                            self.put(x, yy, z, STEEL)
-                    self.put(x, deck, z, "red_concrete" if edge else "smooth_stone", span=True)
-                    if edge and tower:
-                        pass   # a stair may come up here: no rail
-                    elif edge:
-                        self.put(x, deck + 1, z, "smooth_quartz", span=True)
-                        self.put(x, deck + 2, z, "iron_bars", span=True)
-                    self.put(x, deck - 1, z, "red_concrete" if edge else STEEL, span=True)
-                    d += f.scale / 2
-                a += f.scale / 2
-            stairs = 0
-            for side, d_end in ((1, dl), (-1, -dr)):
-                stairs += (self._stair(lambda k, a: [(s0 + u, d_end + side * (k - 0.5) * f.scale)
-                                                      for u in self._span(-w, w)], deck, s0, side, "out")
-                           or self._stair(lambda k, a: [(s0 + w + (k - 0.5) * f.scale, d)
-                                                         for d in self._span(*sorted((d_end, d_end - side * 2.0)))],
-                                          deck, s0, 1, "along")
-                           or self._stair(lambda k, a: [(s0 - w - (k - 0.5) * f.scale, d)
-                                                         for d in self._span(*sorted((d_end, d_end - side * 2.0)))],
-                                          deck, s0, -1, "along"))
-            made.append({"s": s0, "stairs": stairs})
+            best = None
+            for off in [0] + [sg * k for k in range(2, 31, 2) for sg in (1, -1)]:
+                snap = dict(self.out)
+                got = self._bridge(b["s"] + off, fb)
+                if got["stairs"] == 2:
+                    best = None
+                    break
+                if best is None or got["stairs"] > best[1]["stairs"]:
+                    best = (off, got)
+                self.out = snap
+            if best is not None:   # no station had both stairs: the best one, logged as such
+                got = self._bridge(b["s"] + best[0], fb)
+            made.append({**got, "asked": b["s"]})
         self.log["footbridges"] = made
+
+    def _bridge(self, s0: float, fb: dict) -> dict:
+        f = self.f
+        y = self.road_y(s0)
+        deck = y + round(fb["clear_m"] / f.vscale)
+        dl = self.clear_of_strip(s0, "left", self.barrier_d(s0, "left")) + 1.5
+        dr = self.clear_of_strip(s0, "right", self.barrier_d(s0, "right")) + 1.5
+        w = fb["width_m"] / 2
+        a = -w
+        while a <= w:
+            s = s0 + a
+            edge = abs(a) > w - f.scale
+            d = -dr
+            while d <= dl:
+                x, z = self.at_lat(s, d)
+                tower = d < -dr + 2.0 or d > dl - 2.0
+                if tower:
+                    for yy in range(self.ground_y(x, z) + 1, deck):
+                        self.put(x, yy, z, STEEL)
+                self.put(x, deck, z, "red_concrete" if edge else "smooth_stone", span=True)
+                if edge and tower:
+                    pass   # a stair may come up here: no rail
+                elif edge:
+                    self.put(x, deck + 1, z, "smooth_quartz", span=True)
+                    self.put(x, deck + 2, z, "iron_bars", span=True)
+                self.put(x, deck - 1, z, "red_concrete" if edge else STEEL, span=True)
+                d += f.scale / 2
+            a += f.scale / 2
+        stairs = 0
+        for side, d_end in ((1, dl), (-1, -dr)):
+            stairs += (self._stair(lambda k, a: [(s0 + u, d_end + side * (k - 0.5) * f.scale)
+                                                  for u in self._span(-w, w)], deck, s0, side, "out")
+                       or self._stair(lambda k, a: [(s0 + w + (k - 0.5) * f.scale, d)
+                                                     for d in self._span(*sorted((d_end, d_end - side * 2.0)))],
+                                      deck, s0, 1, "along")
+                       or self._stair(lambda k, a: [(s0 - w - (k - 0.5) * f.scale, d)
+                                                     for d in self._span(*sorted((d_end, d_end - side * 2.0)))],
+                                      deck, s0, -1, "along"))
+        return {"s": s0, "stairs": stairs}
 
     def _span(self, lo: float, hi: float):
         d = lo
@@ -654,22 +670,38 @@ PARTS = {"pits": ["garages", "pit_wall_stands", "cars"], "footbridges": ["footbr
          "grandstands": ["grandstands"], "marshal_posts": ["marshal_posts"]}
 
 
-def stand_only(k: Kit, name: str, previous: str | None) -> dict:
+def stand_only(k: Kit, name: str, previous: str | None, previous_code: str | None = None) -> dict:
     """One grandstand's cells under the current config; with `previous`, plus air where the stand of
     that name under the old config had a cell the new one doesn't (a lowered or reshaped stand)."""
     if name in PARTS:
-        def part(cfg: dict) -> dict:
-            k.cfg, k.out = cfg, {}
+        def part(kit, cfg: dict) -> dict:
+            kit.cfg, kit.out = cfg, {}
             for m in PARTS[name]:
                 if m == "grandstands":
                     for g in cfg.get("grandstands", []):
-                        k.grandstand(g)
+                        kit.grandstand(g)
                 else:
-                    getattr(k, m)()
-            return dict(k.out)
+                    getattr(kit, m)()
+            return dict(kit.out)
         cur = k.cfg
-        old = part(json.loads(Path(previous).read_text())) if previous else {}
-        new = part(cur)
+        old = {}
+        if previous or previous_code:
+            old_kit = k
+            if previous_code:   # the part as the code at that revision built it
+                REPO = APP.parent
+                import importlib.util
+                import subprocess
+                src = subprocess.run(["git", "-C", str(REPO), "show",
+                                      f"{previous_code}:app/generators/circuit/raceday.py"],
+                                     capture_output=True, text=True, check=True).stdout
+                pth = out_dir(k.slug) / "_old_raceday.py"
+                pth.write_text(src)
+                spec = importlib.util.spec_from_file_location("_old_raceday", pth)
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                old_kit = mod.Kit(k.slug, k.osm)
+            old = part(old_kit, json.loads(Path(previous).read_text()) if previous else cur)
+        new = part(k, cur)
         for (x, y, z) in old:   # what only the old design had goes, down to the ground it stood on
             if (x, y, z) not in new and y > k.ground_y(x, z) and not k.kept(x, z) and (x, z) not in k.mask:
                 new[(x, y, z)] = "air"
@@ -709,10 +741,12 @@ def main() -> None:
     ap.add_argument("--only", help="build just this part: a grandstand (by name), cars or tower")
     ap.add_argument("--previous", help="with --only: the raceday.json it was built from; cells it had and the "
                     "new design lacks are cleared")
+    ap.add_argument("--previous-code", metavar="REV", help="with --only: the git revision whose raceday.py built "
+                    "the part now standing (to clear what it built and the new code does not)")
     a = ap.parse_args()
     k = Kit(a.slug, a.osm)
     if a.only:
-        cells = stand_only(k, a.only, a.previous)
+        cells = stand_only(k, a.only, a.previous, a.previous_code)
     else:
         cells = k.build()
     if a.what == "plan":

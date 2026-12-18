@@ -27,7 +27,7 @@ sys.path[:0] = [str(APP), str(APP / "generators")]
 from generators.circuit.common import Frame, circuit_dir, out_dir, say, write_pass  # noqa: E402
 
 SCRIPTS = {"buildings": "app/generators/circuit/buildings.py", "ground": "app/generators/circuit/ground.py",
-           "boats": "app/generators/circuit/boats.py"}
+           "boats": "app/generators/circuit/boats.py", "trees": "app/generators/circuit/trees.py"}
 
 
 def base(b: str | None) -> str:
@@ -58,6 +58,9 @@ def make(slug: str, what: str, osm: str, rev: str):
         old = old_module(slug, what, rev).Buildings(slug, osm)
         old.cfg = old_styles(slug, rev)
         return old, Buildings(slug, osm)
+    if what == "trees":
+        from generators.circuit.trees import Trees
+        return old_module(slug, what, rev).Trees(slug, osm), Trees(slug, osm)
     if what == "boats":
         from generators.circuit.boats import Boats
         return old_module(slug, what, rev).Boats(slug, osm), Boats(slug, osm)
@@ -190,6 +193,10 @@ def main() -> None:
         G = new.G
         gy = lambda x, z: f.y(G.at(x, z)) if G.at(x, z) == G.at(x, z) else -10 ** 6   # noqa: E731
     below = "keep"
+    if a.what == "trees":   # a tree taken away leaves the ground under it
+        from generators.circuit.common import Raster
+        G = Raster.load(f, "ground")
+        gy = lambda x, z: f.y(G.at(x, z)) if G.at(x, z) == G.at(x, z) else -10 ** 6   # noqa: E731
     if a.what == "boats":
         gy = lambda x, z: f.sea_y   # noqa: E731
         below = "water"   # an old hull under the water line goes back to sea

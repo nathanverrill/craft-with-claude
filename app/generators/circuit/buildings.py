@@ -240,7 +240,7 @@ class Buildings:
             """The block of an outer (or inner step) face at height h above the base, u along it."""
             if h < PLINTH_H:
                 return plinth
-            if h % floor == 0:
+            if h % floor == 0 and (h // floor) % st.get("trim_every", 1) == 0:
                 return st["trim"]
             if u % seg == 0:
                 return st["trim"]                       # a pier where the wall block changes

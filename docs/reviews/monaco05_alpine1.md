@@ -51,3 +51,34 @@ Fixes 1, 2 and two of 3–6 together reach **9.0**.
 - The lights at night.
 - Where the track and the stands drain.
 - Seat counts against the ACM seating plan. There is no number for them in the data.
+
+## Round 2 (after fixes 1–5)
+
+**What I looked at:**
+- `raceday.json` and `raceday_plan.json`, the new `footbridges()` and `_stair()` code, and `Kit` for the end positions of each bridge.
+- `bridge column` at each bridge end and across the new garage row at z 572.
+- Four renders, of which only `crit_alpine_fb3040_2` shows anything useful. `fb3300_2` was taken from inside a building, and `fb2300_2` and `crowd_route_2` were pitched into open sky or sea.
+
+**Could not judge:** the walk south from the s 3300 landing to the harbour stand.
+
+**Pass now:**
+- **Garages.** At z 572 they run from x 2375 to past 2400, more than 12 m deep, with all 22 cars placed.
+- **The Piscine stand** at 11 m deep with 11 rows: one step a row.
+- **The s 3300 bridge.** It spans the straight and the pit lane, from (2253, 393) to (2306, 387), with stairs at both ends, landing at x 2310 east of the pit lane. This removes the old pit-lane crossing.
+- **Stand ends.** The open end treads give a way down.
+
+### Score: 8.5 / 10
+- **−1.0. Two of the three bridges still connect nothing.**
+  - **s 2300:** the left tower at (2549, −9) stands in the harbour, with water at y −16 and a moored hull at (2550, −5). Only the right end has a stair.
+  - **s 3040:** the left end at (2416, 892) is still a solid steel tower with no stair, and the plan log shows `stairs: 1`.
+
+  So every spectator goes through s 3300, and a single crowd route is a fault in itself.
+- **−0.5. Nine of the 20 marshal posts are still missing.**
+
+### Remaining fixes, ranked
+1. **s 2300 bridge (+0.5).** In `footbridges()`, slide `s0` up to ±30 m until both ends have `ground_y` above the sea and both take a stair. If none does, log it as a failure and leave that bridge out rather than build it. Set the config `s` to the station found.
+2. **s 3040, left end (2416, 892) (+0.5).** When the "out" and "along" stairs both fail, add a third kind in `_stair()`: a switchback of two flights of 7 steps with a 1.5 m landing, in a 3 × 4 m footprint. Otherwise slide `s0` as in fix 1.
+3. **Marshal posts (+0.5).** For the 9 left out, build a 2 × 2 m cabin on two legs, with its floor 2.5 m up over the pavement behind the debris fence. That is about 30 blocks a post.
+4. **Guard against this happening again (no score change).** Add a check in `checks.py` that fails when any footbridge in `raceday_plan.json` has fewer than 2 stairs.
+
+Fixes 1 and 2 bring the score to 9.5, or fix 1 and fix 3 to 9.0.

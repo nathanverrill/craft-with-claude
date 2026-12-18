@@ -17,3 +17,17 @@ Size, effort and "is it what was asked" are all high. Wow and finish let it down
 6. **Clean skyline edges** (crit_harbour_water, the lower left). The rock's flat grey cap reads as unfinished. Add texture or garden there. (+0.1)
 
 Builder agents' work judged: the landmark builders as listed by the coordinator. The town and harbour come from the map and LiDAR scripts.
+
+## Round 2
+
+Looked at these renders: crit_establish_harbour and crit_condamine (both new), m05_palace_harbour, m05_hotel_de_paris_aerial and m05_sainte_devote_track4.
+
+**Score: 8.3/10. The harbour now lands, with clean moored yachts and flat dark water, but the roofs and squares still show contour bands from the scan, and the world ends at the frame.**
+
+The harbour fix worked. The Palace seen from the harbour reads well. The Condamine render looks the same as in round 1: the towers are still flat-topped and there are grass squares between them.
+
+### Remaining fixes
+1. **Contour bands on the Casino and Hotel de Paris roofs and on the square** (m05_hotel_de_paris_aerial: the green roof on the lower left and the paving on the lower right). Height steps from the scan show as rings. Lay each roof flat at one level in copper, with a parapet line along the edge. Pave the square flat in a single stone. (+0.4)
+2. **Map edge** (crit_establish_harbour, the right and the bottom). Extend the sea about 300 blocks out, or frame the flythrough so the edge never shows. (+0.3)
+3. **Scan rubble in front of the camera** (m05_sainte_devote_track4, the lower half; crit_harbour_water, the Rock's cap). Noisy white and red stair cells. Rebuild these as flat roofs or plain rock. (+0.2)
+4. **Condamine** (crit_condamine). Pave the grass gaps and put a cornice on each tower top. (+0.2)
