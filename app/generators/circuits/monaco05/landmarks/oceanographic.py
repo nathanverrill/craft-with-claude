@@ -53,7 +53,7 @@ SCAN = APP / "out/circuit/monaco05/landmarks/oceanographic_scan.json"
 OUT = APP / "out"
 BEFORE = [(OUT / "oceanographic_before.grid.json", 16), (OUT / "oceanographic_before_low.grid.json", -14)]
 
-XMIN, XMAX, YMIN, YMAX, ZMIN, ZMAX = 2858, 3062, -14, 175, 1262, 1446
+XMIN, XMAX, YMIN, YMAX, ZMIN, ZMAX = 2858, 3062, -14, 183, 1262, 1446
 AT = ((XMIN + XMAX) // 2, YMIN, ZMIN)
 SEA_Y = -16
 
@@ -73,7 +73,7 @@ TP = (78, 137, -45, -13, 151)          # town-side entrance pavilion (overlaps t
 REGIONS = {"main": MAIN, "cpl": CP_L, "cpr": CP_R, "sp": SP, "attic": ATTIC, "tp": TP}
 AXIS = 107.5                           # the composition's centre line
 DOME = (107.5, -25.0, 9.0)             # cupola centre (u, v) and radius
-DRUM_TOP, DOME_BASE = 157, 157
+DRUM_TOP, DOME_BASE = 166, 166         # a tall drum, so the dome clears the attic seen from the sea
 
 PLATEAU = 91                           # the Rock's plateau: the main floor
 FC = 92                                # the avenue's paving, and the forecourt's
@@ -221,7 +221,7 @@ def in_arch(s: float, y: int, c: float, half: float, y0: int, spring: int) -> bo
     return (y - spring) <= math.sqrt(max(0.0, (half + 0.4) ** 2 - a * a)) - 0.3
 
 
-def element(name: str, side: str, s: float, y: int, ground: int) -> str:
+def element(name: str, side: str, s: float, y: int, ground: int, kxz: int = 0) -> str:
     """What the face is at (s, y): wall, rustic, glass, column, pilaster, band, sill, cornice, frieze,
     shadow, ledge, quoin, door, none."""
     top = REGIONS[name][4]
@@ -247,6 +247,9 @@ def element(name: str, side: str, s: float, y: int, ground: int) -> str:
                 return "cartouche"
             return "frieze"
     if name == "tp" and side == "town":
+        lt = lettering(kxz - KC, y)
+        if lt:
+            return lt
         if in_arch(s, y, AXIS, 4.5, PLATEAU + 2, 102):
             return "door" if y <= 99 else "glass"
         if in_arch(s, y, AXIS, 5.6, PLATEAU + 2, 102):
@@ -333,6 +336,49 @@ def element(name: str, side: str, s: float, y: int, ground: int) -> str:
     return "wall"
 
 
+def fluted(s: float) -> str:
+    """Town-front shafts in warm sandstone, fluted: grooves of cut sandstone between sandstone ribs."""
+    return "cut_sandstone" if int(math.floor(s * 2)) % 2 else "sandstone"
+
+
+# The inscription on the entrance front, in a 3x5 block font: "MUSÉE" on the attic over
+# "OCÉANOGRAPHIQUE" along the frieze (accents left off: they would be one block over a 5-block letter).
+FONT = {
+    "M": ["X.X", "XXX", "XXX", "X.X", "X.X"], "U": ["X.X", "X.X", "X.X", "X.X", "XXX"],
+    "S": ["XXX", "X..", "XXX", "..X", "XXX"], "E": ["XXX", "X..", "XX.", "X..", "XXX"],
+    "O": ["XXX", "X.X", "X.X", "X.X", "XXX"], "C": ["XXX", "X..", "X..", "X..", "XXX"],
+    "A": [".X.", "X.X", "XXX", "X.X", "X.X"], "N": ["XX.", "X.X", "X.X", "X.X", "X.X"],
+    "G": ["XXX", "X..", "X.X", "X.X", "XXX"], "R": ["XX.", "X.X", "XX.", "X.X", "X.X"],
+    "P": ["XXX", "X.X", "XXX", "X..", "X.."], "H": ["X.X", "X.X", "XXX", "X.X", "X.X"],
+    "I": ["XXX", ".X.", ".X.", ".X.", "XXX"], "Q": ["XXX", "X.X", "X.X", "XXX", "..X"],
+}
+INSCRIPTION = [("MUSEE", 130), ("OCEANOGRAPHIQUE", 121)]   # (words, bottom y)
+PITCH = 4                                                   # a letter and its gap, in cells along the face
+KC = round(O[0] + AXIS * U[0] + TP[2] * V[0]) - round(O[1] + AXIS * U[1] + TP[2] * V[1])   # x - z at the axis
+
+
+def lettering(k: int, y: int):
+    """'letter', 'field' (the plain panel round the words) or None, on the town front at (k, y), k being
+    x - z from the axis: every cell along the 39-degree face adds one to x - z, so one letter pixel is
+    one cell and the letters stay square. The viewer faces south-east, their left is the high-k end."""
+    for words, y0 in INSCRIPTION:
+        if not (y0 - 1 <= y <= y0 + 5):
+            continue
+        width = len(words) * PITCH - (PITCH - 3)
+        kk = width // 2 - k
+        if not (-2 <= kk <= width + 1):
+            continue
+        if y in (y0 - 1, y0 + 5) or kk < 0 or kk >= width:
+            return "field"
+        i = kk // PITCH
+        col = kk - i * PITCH
+        if i >= len(words) or col > 2:
+            return "field"
+        row = FONT.get(words[i], ["..."] * 5)[4 - (y - y0)]
+        return "letter" if row[col] == "X" else "field"
+    return None
+
+
 # ---------------------------------------------------------------- painting
 
 def wall_value(name, side, s, y, ground, x, z) -> float:
@@ -369,9 +415,13 @@ def paint(el: str, name, side, s, y, ground, x, z, layer: str) -> str | None:
     damp = (y - max(ground, SEA_Y)) < 4 and side != "town"
     if layer == "proj":
         if el in ("column", "base", "capital"):
+            if el == "column" and side == "town":
+                return fluted(s)
             if el == "column":
                 return pick(COLUMN, v + 0.15)
-            return "chiseled_quartz_block" if el == "capital" else "smooth_sandstone"
+            if el == "capital":
+                return "chiseled_sandstone" if side == "town" else "chiseled_quartz_block"
+            return "smooth_sandstone"
         if el == "pier":
             return pick(RUSTIC, v - 0.05)
         if el in ("ledge", "sill", "cornice"):
@@ -383,6 +433,8 @@ def paint(el: str, name, side, s, y, ground, x, z, layer: str) -> str | None:
         return None
     if el == "parapet":
         return None
+    if el in ("letter", "field"):            # the letters themselves are cut by inscribe()
+        return "calcite" if layer == "skin" else "smooth_sandstone"
     if el in ("glass", "glass_small", "door"):
         if layer == "skin":
             return None
@@ -406,7 +458,11 @@ def paint(el: str, name, side, s, y, ground, x, z, layer: str) -> str | None:
         if el == "quoin":
             return pick(ASHLAR, v + (0.15 if (y // 2) % 2 else -0.05))
         if el == "capital":
-            return "chiseled_quartz_block"
+            return "chiseled_sandstone" if side == "town" else "chiseled_quartz_block"
+        if el == "column" and side == "town":
+            return fluted(s)
+        if el == "capital" and side == "town":
+            return "chiseled_sandstone"
         if el == "column":
             return pick(COLUMN, v - 0.1)              # the shaft's flank, in the wall plane
         return pick(COLUMN, v + 0.1)
@@ -464,7 +520,7 @@ def build(scan: Scan, before: dict):
                         put(x, y, z, "air", 1, "air")
                     continue
                 if d >= 0:
-                    el = element(name, side, s, y, ground)
+                    el = element(name, side, s, y, ground, x - z)
                     lay = "skin" if d < SKIN else "inner"
                     if el == "parapet":
                         continue
@@ -472,7 +528,7 @@ def build(scan: Scan, before: dict):
                     put(x, y, z, b, facepass, "smooth_sandstone" if b != "air" else "air")
                     continue
                 if d >= PROJ and (not inside_any or y > top):
-                    el = element(name, side, s, y, ground)
+                    el = element(name, side, s, y, ground, x - z)
                     b = paint(el, name, side, s, y, ground, x, z, "proj")
                     if b and y >= ground:
                         put(x, y, z, b, facepass, None)
@@ -544,7 +600,7 @@ def roofs(cells, put):
                 rib = min(ang % 30, 30 - ang % 30) < 3.2
                 for y in range(top, DRUM_TOP + 1):              # drum
                     if r > R - 1.3:
-                        win = (not rib) and 152 <= y <= 155 and min(ang % 30, 30 - ang % 30) > 7
+                        win = (not rib) and (155 <= y <= 158 or 161 <= y <= 164) and min(ang % 30, 30 - ang % 30) > 7
                         put(x, y, z, GLASS if win else ("chiseled_quartz_block" if y == DRUM_TOP else
                                                       ("smooth_sandstone" if rib else "calcite")), 3)
                     elif y < DRUM_TOP:
@@ -556,12 +612,14 @@ def roofs(cells, put):
                         val = 0.45 + (y - DOME_BASE) / 18 + (noise(ang, y, 71, 20, 6) - 0.5) * 0.3
                         b = "smooth_sandstone" if rib else pick(TILE, val)
                         put(x, y, z, b, 3)
+                    else:
+                        put(x, y, z, "air", 3)              # inside the dome (an earlier, lower one)
                 if r < 1.6:                                     # lantern
                     for y in range(ytop + 1, ytop + 5):
                         put(x, y, z, "chiseled_quartz_block" if y in (ytop + 1, ytop + 4) else
                             ("calcite" if r > 0.9 else GLASS), 3)
                     if r < 0.8:
-                        put(x, ytop + 5, z, "lightning_rod", 3)
+                        put(x, ytop + 5, z, "smooth_sandstone_slab[type=bottom]", 3)
 
 
 def pediment(put):
@@ -682,6 +740,76 @@ def forecourt(scan, before, put):
                         put(x, FC + 5, z, "lantern", 4)
 
 
+STAIRS = {"smooth_sandstone": "smooth_sandstone_stairs", "white_terracotta": "smooth_sandstone_stairs",
+          "light_gray_terracotta": "smooth_sandstone_stairs", "mushroom_stem": "smooth_sandstone_stairs",
+          "cut_sandstone": "smooth_sandstone_stairs", "chiseled_sandstone": "smooth_sandstone_stairs",
+          "calcite": "smooth_quartz_stairs", "smooth_quartz": "smooth_quartz_stairs",
+          "quartz_pillar[axis=y]": "smooth_quartz_stairs", "chiseled_quartz_block": "smooth_quartz_stairs",
+          "stone_bricks": "stone_brick_stairs", "mossy_stone_bricks": "mossy_stone_brick_stairs",
+          "cracked_stone_bricks": "stone_brick_stairs", "tuff": "tuff_stairs", "andesite": "andesite_stairs",
+          "polished_andesite": "polished_andesite_stairs", "diorite": "diorite_stairs",
+          "polished_deepslate": "polished_deepslate_stairs"}
+SAME = ("_slab", "_wall")          # balustrades and cornice slabs fill their notch with the same block
+
+
+def smooth_edges(cells: dict, before: dict) -> int:
+    """The walls run at 39 degrees to the grid, so every face is a staircase of notches. Fill each
+    outside notch (an empty cell with building on both its x and z sides) with a stair whose back is
+    against the wall, or with the same slab or wall for cornices and balustrades."""
+    def solid(p):
+        c = cells.get(p)
+        return c[0] if c and c[1] in (2, 3, 4) and c[0] != "air" else None
+    added = {}
+    for (x, y, z), (b, p, m) in cells.items():
+        if p not in (2, 3, 4) or b == "air":
+            continue
+        for dx in (-1, 1):
+            for dz in (-1, 1):
+                n = (x + dx, y, z + dz)
+                if n in added or (n in cells and cells[n][0] != "air") or before.get(n, "air") != "air":
+                    continue
+                bx, bz = solid((x + dx, y, z)), solid((x, y, z + dz))
+                if not bx or not bz or bx != b and bz != b:
+                    continue
+                u, v = uv(n[0], n[2])
+                dd = depth(u, v, y)
+                if dd is None or not (-1.6 <= dd[0] < 0):
+                    continue
+                if dd[1] == "tp" and dd[2] == "town" and lettering(n[0] - n[2] - KC, y):
+                    added[n] = ("air", p, None)             # keep the inscription crisp
+                    continue
+                if b.endswith(SAME) or "_slab[" in b:
+                    if bx == bz == b:
+                        added[n] = (b, p, None)
+                    continue
+                st = STAIRS.get(bx)
+                if st and STAIRS.get(bz):
+                    facing = "west" if dx == 1 else "east"     # the notch's x neighbour is x - dx
+                    added[n] = (f"{st}[facing={facing},half=bottom]", p, None)
+    cells.update(added)
+    return len(added)
+
+
+def inscribe(cells: dict) -> None:
+    """Cut the inscription into the frontmost cell of each step of the town front (one cell for each
+    x - z), so a letter pixel is one square cell and the cells behind it stay plain field."""
+    front = {}
+    for (x, y, z), (b, p, m) in cells.items():
+        if b == "air" or not (INSCRIPTION[1][1] - 1 <= y <= INSCRIPTION[0][1] + 5):
+            continue
+        u, v = uv(x, z)
+        dd = depth(u, v, y)
+        if dd is None or dd[1] != "tp" or dd[2] != "town" or not (0 <= dd[0] < INNER):
+            continue
+        k = x - z
+        if lettering(k - KC, y) and ((k, y) not in front or dd[0] < front[(k, y)][0]):
+            front[(k, y)] = (dd[0], (x, y, z))
+    for (k, y), (_, cell) in front.items():
+        if lettering(k - KC, y) == "letter":
+            b, p, m = cells[cell]
+            cells[cell] = ("polished_deepslate", p, m)
+
+
 # ---------------------------------------------------------------- grids
 
 def write_grid(name: str, cells: dict, title: str) -> tuple[Path, int]:
@@ -751,6 +879,8 @@ def main():
     pediment(put)
     cliff(before, building_cols, scan, put)
     forecourt(scan, before, put)
+    print("edge stairs and fills:", smooth_edges(cells, before))
+    inscribe(cells)
 
     # the old shell: anything built (not rock, earth or trees) above the ground in the museum's area
     clear = {}
