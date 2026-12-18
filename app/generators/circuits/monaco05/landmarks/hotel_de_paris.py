@@ -72,6 +72,7 @@ STOREY = 7          # 3.5 m
 BAY = 8             # 4 m
 HIST_V = -44        # the historic Place wing: frame v below this
 ANNEX_V = -78.5     # its low front annex (lobby) beyond this
+POOLS = ((3241, -507), (3189, -431))   # roof pools, from the IGN photo tiles 272960_191168/191169
 LIT = 6             # one window in LIT lit
 SHELL = {"smooth_quartz", "smooth_sandstone", "smooth_stone", "calcite", "light_gray_stained_glass_pane",
          "deepslate_tiles", "cut_sandstone", "glass", "smooth_quartz_slab", "light_gray_concrete", "iron_bars"}
@@ -152,6 +153,29 @@ class Hotel:
 
     def plan(self):
         """Square the outline on 2-block cells in the frame, snap and smooth the roof levels."""
+        # OSM's inner rings where the LiDAR shows a roof (the pool terraces): building too
+        self.holes = set()
+        seen, q = set(), deque()
+        for z in range(ZMIN, ZMAX + 1):
+            for x in range(XMIN, XMAX + 1):
+                if (x in (XMIN, XMAX) or z in (ZMIN, ZMAX)) and not self.F[z - self.z1][x - self.x1]:
+                    seen.add((x, z))
+                    q.append((x, z))
+        while q:
+            x, z = q.popleft()
+            for dx, dz in N4:
+                n = (x + dx, z + dz)
+                if n not in seen and self.inbox(*n) and not self.F[n[1] - self.z1][n[0] - self.x1]:
+                    seen.add(n)
+                    q.append(n)
+        for z in range(ZMIN, ZMAX + 1):
+            for x in range(XMIN, XMAX + 1):
+                r, c = z - self.z1, x - self.x1
+                if not self.F[r][c] and (x, z) not in seen and self.S[r][c] - self.G[r][c] >= 12:
+                    self.holes.add((x, z))
+        self.F = [row[:] for row in self.F]
+        for x, z in self.holes:
+            self.F[z - self.z1][x - self.x1] = 1
         members: dict = {}
         self.uvs = {}
         for z in range(ZMIN, ZMAX + 1):
@@ -192,6 +216,8 @@ class Hotel:
             u, v = self.uvs[(x, z)]
             if self.rotonde(x, z):
                 self.zone[(x, z)] = "rot"
+            elif (x, z) in self.holes:
+                self.zone[(x, z)] = "new"     # a modern roof terrace inside the old block
             elif v < ANNEX_V:
                 self.zone[(x, z)] = "annex"
             elif v < HIST_V and u < 76 and self.top[(x, z)] <= 124:
@@ -277,57 +303,134 @@ class Hotel:
             return "smooth_sandstone"
         return "smooth_sandstone" if zn == "rot" else ("sandstone" if k <= 0 else "smooth_sandstone")
 
-    def facades(self):
+    def face_key(self, x, z, d, y=None):
+        """(face class, bay) for a face cell: which way the face looks in the frame, and its bay.
+
+        The way it looks is the sum of the directions to open air around it (5x5), not the one
+        open side: on a stepped 36.7-degree face half the cells open east and half north."""
+        u, v = self.uvs[(x, z)]
+        if y is not None:
+            sx = sz = 0
+            for dx in (-2, -1, 0, 1, 2):
+                for dz in (-2, -1, 0, 1, 2):
+                    if (dx or dz) and not self.solid(x + dx, y, z + dz):
+                        sx, sz = sx + dx, sz + dz
+            if sx or sz:
+                d = (sx, sz)
+        nu, nv = d[0] * U[0] + d[1] * U[1], d[0] * V[0] + d[1] * V[1]
+        if abs(nv) >= abs(nu):
+            return ("v", nv > 0, math.floor(u / BAY)), u
+        return ("u", nu > 0, math.floor(v / BAY)), v
+
+    def bay_list(self):
+        """One list of positions per face and bay: the face's columns in a bay, ranked along it.
+
+        On a face at 36.7 degrees the columns step 0.6 or 0.8 blocks along it, so a window cut by
+        position comes out 3 or 5 wide; ranking the bay's own columns and taking the middle N makes
+        every window on a face the same width."""
+        groups: dict = {}
+        self.keys = {}
         for (x, y, z), (depth, e) in self.layer.items():
+            if depth == 1 and self.zone[(x, z)] != "rot":
+                key, t = self.face_key(x, z, e[0], y)
+                key = key + (y,)    # ranked per course: a set-back face higher up is its own run
+                groups.setdefault(key, {})[(x, z)] = t
+                self.keys[(x, y, z)] = key
+        self.rank = {}
+        for key, cols in groups.items():
+            left = set(cols)
+            while left:   # split a bay's columns into runs that touch (two faces can share a bay)
+                seed = left.pop()
+                run, q = [seed], [seed]
+                while q:
+                    cx, cz = q.pop()
+                    for dx in (-2, -1, 0, 1, 2):
+                        for dz in (-2, -1, 0, 1, 2):
+                            n = (cx + dx, cz + dz)
+                            if n in left:
+                                left.discard(n)
+                                run.append(n)
+                                q.append(n)
+                run.sort(key=lambda c: cols[c])
+                for i, c in enumerate(run):
+                    self.rank[(c, key)] = (i, len(run))
+        # columns a bay holds on each family of faces (a stepped face packs more than BAY): one
+        # window width per family, so every window on a face is the same width
+        self.dens = {}
+        for fam in ("u", "v"):
+            ns = [n for (c, key), (i, n) in self.rank.items() if key[0] == fam and BAY - 2 <= n <= 2 * BAY]
+            self.dens[fam] = statistics.median(ns) if ns else BAY
+
+    def slot(self, x, z, d, N, y):
+        """The column's place in its bay's window of N: 0..N-1 inside, -1 and N the surround."""
+        key = self.keys[(x, y, z)]
+        i, n = self.rank.get(((x, z), key), (0, 0))
+        N = max(2, round(N * self.dens[key[0]] / BAY))
+        if n < N + 2:
+            return None
+        return i - (n - N) // 2, N
+
+    def facades(self):
+        self.bay_list()
+        opened = {}
+        for (x, y, z), (depth, e) in sorted(self.layer.items(), key=lambda kv: kv[1][0]):
             zn = self.zone[(x, z)]
             top = self.top[(x, z)]
             if zn == "hist" and y > self.cornice:
                 continue                     # the mansard's, in the roof pass
             if y >= top - 1:
                 continue
-            d = e[0]
-            t = self.face_t(x, z, d)
             k, o = storey(y)
             if k < 0 or y <= self.g(x, z) + 1:
                 continue
-            m = t % BAY
-            bay = math.floor(t / BAY)
-            lit = h32(bay, k, round(self.uvs[(x, z)][1] / 9), 7) < 1 / LIT
-            win = None    # None: wall; "open": recessed opening
+            d = e[0]
+            t = self.face_t(x, z, d)
+            lit = h32(math.floor(t / BAY), k, round(self.uvs[(x, z)][1] / 9), 7) < 1 / LIT
+            if depth > 1:   # the window's back: follow the face cell in front of it
+                src = [opened[(x + dx, y, z + dz)] for dx, dz in N4 if (x + dx, y, z + dz) in opened]
+                if not src:
+                    continue
+                opened[(x, y, z)] = src[0]
+                if depth == 2:   # (black_concrete is the track's: never off it)
+                    self.put(x, y, z, "shroomlight" if src[0] else "black_terracotta")
+                else:
+                    self.put(x, y, z, "air")   # the first version's window backs sat here
+                continue
+            win = False
             if zn in ("hist", "annex"):
                 if k == 0:
-                    if 1.5 <= m < 6.5 and 1 <= o <= 6 or 2.5 <= m < 5.5 and o == 7:
-                        win = "open"
+                    p, N = self.slot(x, z, d, 5, y) or (None, 5)
+                    if p is not None and (0 <= p < N and 1 <= o <= 6 or 1 <= p < N - 1 and o == 7):
+                        win = True
                     elif o == GROUND_STOREY - 1:
                         self.put(x, y, z, "cut_sandstone")
-                elif 2 <= m < 6 and 2 <= o <= 5:
-                    win = "open"
-                elif (1 <= m < 2 or 6 <= m < 7) and 1 <= o <= 6 and depth == 1:
-                    self.put(x, y, z, "cut_sandstone")          # the window surround
-                elif o == 1 and 1.5 <= m < 6.5 and depth == 1:
-                    self.put(x, y, z, "cut_sandstone")              # the sill
-                if y == self.cornice - 1 and depth == 1:
-                    self.put(x, y, z, "chiseled_sandstone" if 3 <= m < 5 else "cut_sandstone")
+                else:
+                    p, N = self.slot(x, z, d, 4, y) or (None, 4)
+                    if p is not None and 0 <= p < N and 2 <= o <= 5:
+                        win = True
+                    elif p is not None and p in (-1, N) and 1 <= o <= 6:
+                        self.put(x, y, z, "cut_sandstone")          # the window surround
+                    elif p is not None and 0 <= p < N and o == 1:
+                        self.put(x, y, z, "cut_sandstone")          # the sill
+                    if y == self.cornice - 1:
+                        self.put(x, y, z, "chiseled_sandstone" if p is not None and 0 < p < N - 1
+                                 else "cut_sandstone")
             elif zn == "rot":
-                if not (m < 1.2) and 1 <= o <= 5:
-                    win = "open"
-                elif o == 0 and depth == 1:
+                if not (t % BAY < 1.2) and 1 <= o <= 5:
+                    win = True
+                elif o == 0:
                     self.put(x, y, z, "cut_sandstone")
             else:
-                if 1.5 <= m < 6.5 and 1 <= o <= 5 and k >= 0:
-                    win = "open"
-                elif o == 0 and depth == 1:
+                p, N = self.slot(x, z, d, 5, y) or (None, 5)
+                if p is not None and 0 <= p < N and 1 <= o <= 5:
+                    win = True
+                elif o == 0:
                     self.put(x, y, z, "cut_sandstone")
             if not win:
                 continue
-            glass = "light_blue_stained_glass" if zn in ("rot", "new") else "light_gray_stained_glass"
+            opened[(x, y, z)] = lit
             # flush glass: on a face at 36.7 degrees a recess turns into a sawtooth
-            if depth == 1:
-                self.put(x, y, z, glass)
-            elif depth == 2:   # (black_concrete is the track's: never off it)
-                self.put(x, y, z, "shroomlight" if lit else "black_terracotta")
-            else:
-                self.put(x, y, z, "air")   # the first version's window backs sat here
+            self.put(x, y, z, "light_blue_stained_glass" if zn in ("rot", "new") else "light_gray_stained_glass")
         # balconies: the piano nobile of the Place front, every floor of the Rotonde
         for (x, y, z), (depth, e) in self.layer.items():
             if depth != 1:
@@ -380,9 +483,11 @@ class Hotel:
             for y in range(C + 1, t + 1):      # the shell above the cornice: mansard instead
                 if (x, y, z) in self.cells:
                     self.cells[(x, y, z)] = "air"
+            pav = self.is_pav(x, z)
+            if pav:
+                continue                            # a domed cap, below
             dd = dist.get((x, z), 9)
             mh = C + min(t - C, 3 + 4 * dd)
-            pav = t >= 114
             if dd <= 2 or mh < t:
                 for y in range(C + 1, mh + 1):
                     shade = noise(x, y, 3, 4)
@@ -395,7 +500,7 @@ class Hotel:
                     self.put(x, y, z, "bricks" if y < t + 2 else "smooth_stone_slab")
         # dormers on the eaves row, one per bay, and a gilt finial on each pavilion
         for (x, z) in hist:
-            if dist.get((x, z)) != 0 or self.top[(x, z)] >= 114:
+            if dist.get((x, z)) != 0 or self.is_pav(x, z):
                 continue
             outs = [d for d in N4 if (x + d[0], z + d[1]) not in hist
                     and self.top.get((x + d[0], z + d[1]), 0) <= C + 1]
@@ -412,15 +517,10 @@ class Hotel:
                     self.put(ins[0], y, ins[1], "waxed_oxidized_cut_copper")
         pav = {}
         for c in hist:
-            if self.top[c] >= 114:
+            if self.is_pav(*c):
                 pav.setdefault((round(self.uvs[c][0] / 20)), []).append(c)
         for group in pav.values():
-            if len(group) < 6:
-                continue
-            best = max(group, key=lambda c: (dist.get(c, 0), -abs(self.uvs[c][1] + 62)))
-            tt = self.top[best]
-            self.put(best[0], tt + 1, best[1], "end_rod")
-            self.put(best[0], tt + 2, best[1], "gold_block")
+            self.pavilion(group, C)
         # the annex: a terrace with a balustrade
         for (x, z), zn in self.zone.items():
             if zn != "annex":
@@ -462,7 +562,83 @@ class Hotel:
                 self.put(x, t + 2, z, "iron_trapdoor[half=bottom]")
             elif 0.48 < n < 0.5:
                 self.put(x, t, z, "smooth_stone")   # a paved walk between the beds
+        self.pools()
         self.dome()
+
+    def is_pav(self, x, z):
+        """A pavilion: the taller bays of the Place front (the scan's bumps along its first 8 m)."""
+        return self.zone.get((x, z)) == "hist" and self.top[(x, z)] >= 114 and self.uvs[(x, z)][1] < -62
+
+    def pavilion(self, group, C):
+        """A pavilion's cap: a steep copper base, then a dome on its plan (squared, French), ribbed
+        at the bays, a gilt finial on top."""
+        if len(group) < 6:
+            for x, z in group:
+                self.put(x, C + 1, z, "waxed_oxidized_cut_copper")
+            return
+        us = [self.uvs[c][0] for c in group]
+        vs = [self.uvs[c][1] for c in group]
+        cu, cv = (min(us) + max(us)) / 2, (min(vs) + max(vs)) / 2
+        ru, rv = max(1.0, (max(us) - min(us)) / 2 + 0.5), max(1.0, (max(vs) - min(vs)) / 2 + 0.5)
+        base = C + 4
+        rise = max(self.top[c] for c in group) - base + 4
+        apex, ah = None, -1
+        for x, z in group:
+            u, v = self.uvs[(x, z)]
+            rn = min(1.0, max(abs(u - cu) / ru, abs(v - cv) / rv))
+            h = math.floor(base + rise * math.sqrt(max(0.0, 1 - rn ** 2.2)))
+            rib = (u - cu) % 4 < 0.9 or (v - cv) % 4 < 0.9
+            for y in range(C + 1, h + 1):
+                if y <= base:
+                    b = "waxed_oxidized_cut_copper"
+                else:
+                    b = "waxed_weathered_cut_copper" if rib and y >= h - 1 else "waxed_oxidized_cut_copper"
+                self.put(x, y, z, b)
+            for y in range(h + 1, self.top[(x, z)] + 1):
+                self.put(x, y, z, "air")
+            if h > ah or h == ah and abs(u - cu) + abs(v - cv) < abs(self.uvs[apex][0] - cu) + abs(self.uvs[apex][1] - cv):
+                apex, ah = (x, z), h
+        self.put(apex[0], ah + 1, apex[1], "gold_block")
+        self.put(apex[0], ah + 2, apex[1], "end_rod")
+
+    def pools(self):
+        """The roof pools the aerial photos show, on the new wings' flat roofs: a tub of water flush
+        with a white coping, light blue below, contained on every side."""
+        self.pool_log = []
+        for px, pz in POOLS:
+            done = False
+            for L, W in ((14, 8), (12, 7), (10, 6), (8, 5), (7, 4)):
+                for su in (0, -2, 2, -4, 4, -6, 6):
+                    for sv in (0, -2, 2, -4, 4):
+                        cu, cv = uv(px, pz)
+                        cu, cv = cu + su, cv + sv
+                        rect = {c for c, (u, v) in self.uvs.items()
+                                if abs(u - cu) <= L / 2 and abs(v - cv) <= W / 2}
+                        ring = {(x + dx, z + dz) for x, z in rect for dx in (-1, 0, 1) for dz in (-1, 0, 1)}
+                        tops = {self.top.get(c) for c in ring}
+                        if len(tops) != 1 or None in tops or any(self.zone.get(c) not in ("new", "hist")
+                                                                  or self.is_pav(*c) for c in ring):
+                            continue
+                        t = tops.pop()
+                        for x, z in ring:
+                            self.put(x, t, z, "smooth_quartz")
+                            for y in range(t + 1, t + 6):
+                                if (x, y, z) in self.cells:
+                                    self.cells[(x, y, z)] = "air"
+                        for x, z in rect:
+                            edge = any((x + dx, z + dz) not in rect for dx, dz in N4)
+                            if not edge:
+                                self.put(x, t - 1, z, "light_blue_terracotta")
+                                self.put(x, t, z, "water")
+                        self.pool_log.append(f"pool {L}x{W} at y {t}")
+                        done = True
+                        break
+                    if done:
+                        break
+                if done:
+                    break
+            if not done:
+                self.pool_log.append(f"no flat roof for a pool at {px},{pz}")
 
     def dome(self):
         """The Rotonde's copper dome, on a drum, where the scan peaks."""
@@ -607,6 +783,7 @@ def main():
     allp = write_grid("hotel_de_paris_all", final, "Hotel de Paris")
     lines.append(f"{allp.name} {len(final)}")
     zones = Counter(h.zone.values())
+    print("; ".join(h.pool_log))
     print(f"hotel_de_paris: {len(h.top)} columns ({dict(zones)}), cornice y {h.cornice}, cleared {cleared}; "
           + ", ".join(lines) + f"; put --at {AT[0]} {AT[1]} {AT[2]} --facing south")
 
