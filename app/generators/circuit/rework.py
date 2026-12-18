@@ -61,7 +61,9 @@ def make(slug: str, what: str, osm: str, rev: str):
     return old_module(slug, what, rev).Ground(slug, osm), Ground(slug, osm)
 
 
-def changed(old_for, new_for, region_dir: Path, fig: dict):
+def changed(old_for, new_for, region_dir: Path, fig: dict, ground_y=None):
+    """ground_y(x, z): with it, a cell only the old design had is cleared only above that height (a
+    building taken away leaves the ground it stood on)."""
     from bridge.region import World
 
     def cells_for(box):
@@ -94,6 +96,8 @@ def changed(old_for, new_for, region_dir: Path, fig: dict):
                 fig["kept"] += 1
         for c, o in old.items():
             if c not in new and base(w.block(*c)) == base(o):
+                if ground_y is not None and c[1] <= ground_y(c[0], c[2]):
+                    continue
                 out[c] = "air"
         fig["changed"] += len(out)
         return out
@@ -120,7 +124,11 @@ def main() -> None:
     rdir = Path(region_dir()).resolve()
     os.chdir(here)
     fig = {"changed": 0, "kept": 0}
-    cells_for = changed(old.cells_for, new.cells_for, rdir, fig)
+    gy = None
+    if a.what == "buildings":
+        G = new.G
+        gy = lambda x, z: f.y(G.at(x, z)) if G.at(x, z) == G.at(x, z) else -10 ** 6   # noqa: E731
+    cells_for = changed(old.cells_for, new.cells_for, rdir, fig, gy)
     if a.action == "plan":
         from generators.circuit.common import regions
         for box in regions(f.box):

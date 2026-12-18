@@ -47,7 +47,8 @@ PITCHED_SHARE = 0.4     # a building is pitched if this share of its roof slopes
 TOWER_M = 30.0          # a building this tall from its base takes the Tower style, where there is one
 PLINTH_H = 2            # blocks of plinth at the foot of every wall
 SEG_MIN, SEG_MAX = 24, 36   # a long facade's wall block changes every this many blocks, at a trim pier
-SLIVER_CELLS = 40       # under this many cells and no inner cell: a wall fragment, left out
+OPEN_R = 2              # footprint parts this many cells wide or less are dropped (an opening)
+PENCIL_W_M, PENCIL_RATIO = 6.0, 3.0   # a scan-only item narrower than this and this many times taller goes
 LIFT_CELLS = 400        # a flat roof this big carries a lift housing
 N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
@@ -63,6 +64,17 @@ def inside(poly, lat, lon) -> bool:
         if (a1 > lat) != (a2 > lat) and lon < o1 + (lat - a1) * (o2 - o1) / (a2 - a1):
             hit = not hit
     return hit
+
+
+def opened(cells: set, r: int) -> set:
+    """The footprint with every part r cells wide or less taken off: eroded r times, grown back r times
+    (never past the footprint)."""
+    core = set(cells)
+    for _ in range(r):
+        core = {p for p in core if all((p[0] + dx, p[1] + dz) in core for dx, dz in N4)}
+    for _ in range(r):
+        core = {(p[0] + dx, p[1] + dz) for p in core for dx, dz in N4 + ((0, 0),)} & cells
+    return core
 
 
 class Buildings:
@@ -163,9 +175,18 @@ class Buildings:
         gvals = sorted(v for v in ground.values() if not math.isnan(v))
         if not gvals:
             return {}
-        # a sliver (no cell with all four neighbours inside, and small): a wall fragment, not a building
-        if len(cells) < SLIVER_CELLS and not any(all((x + dx, z + dz) in cells for dx, dz in N4) for x, z in cells):
+        # slivers: parts of a footprint OPEN_R cells wide or less are wall fragments or the scan's edge
+        # halo, not rooms; a footprint with nothing left goes, and so does a scan-only pencil
+        cells = opened(cells, OPEN_R)
+        if not cells:
             return {}
+        ground = {c: ground[c] for c in cells}
+        if str(bid).startswith("scan-"):
+            xs, zs = [c[0] for c in cells], [c[1] for c in cells]
+            width_m = min(max(xs) - min(xs) + 1, max(zs) - min(zs) + 1) * f.scale
+            hs = sorted(v for v in (self.S.at(*c) - self.G.at(*c) for c in cells) if v == v)
+            if width_m < PENCIL_W_M and hs and hs[len(hs) // 2] > PENCIL_RATIO * width_m:
+                return {}
         base_m = gvals[len(gvals) // 10]  # the low side of the plot: the building stands on it
         base = f.y(base_m)
         roof = {}
