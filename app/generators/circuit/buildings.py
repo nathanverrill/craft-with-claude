@@ -47,6 +47,7 @@ PITCHED_SHARE = 0.4     # a building is pitched if this share of its roof slopes
 TOWER_M = 30.0          # a building this tall from its base takes the Tower style, where there is one
 PLINTH_H = 2            # blocks of plinth at the foot of every wall
 SEG_MIN, SEG_MAX = 24, 36   # a long facade's wall block changes every this many blocks, at a trim pier
+SPIKE_R = 3             # roof spikes narrower than 7 cells (3.5 m) are smoothed away
 OPEN_R = 2              # footprint parts this many cells wide or less are dropped (an opening)
 PENCIL_W_M, PENCIL_RATIO = 6.0, 3.0   # a scan-only item narrower than this and this many times taller goes
 LIFT_CELLS = 400        # a flat roof this big carries a lift housing
@@ -196,11 +197,14 @@ class Buildings:
             if math.isnan(s) or s - g < MIN_HEIGHT_M:
                 s = g + MIN_HEIGHT_M if math.isnan(s) else max(s, g + MIN_HEIGHT_M)
             roof[c] = min(TOP_Y - 1, f.y(s))
-        # smooth single-cell spikes (antennas, trees overhanging): a median of the 3x3
+        # smooth spikes (antennas, cranes, trees overhanging, the scan's noise): a median of the
+        # SPIKE_R-square around each cell, so no roof part narrower than 2 * SPIKE_R + 1 cells stands
+        # up alone as a pillar
         sm = {}
+        span = range(-SPIKE_R, SPIKE_R + 1)
         for (x, z), y in roof.items():
-            ring = sorted(roof.get((x + dx, z + dz), y) for dx in (-1, 0, 1) for dz in (-1, 0, 1))
-            sm[(x, z)] = ring[4]
+            ring = sorted(roof[q] for q in ((x + dx, z + dz) for dx in span for dz in span) if q in roof)
+            sm[(x, z)] = ring[len(ring) // 2]
         roof = sm
         # a tower: over TOWER_M from its base to its highest roof takes the Tower style, if there is one
         if (max(roof.values()) - base) * f.vscale > TOWER_M and "Tower" in self.cfg.get("styles", {}):

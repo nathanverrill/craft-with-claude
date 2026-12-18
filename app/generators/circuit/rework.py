@@ -104,11 +104,65 @@ def changed(old_for, new_for, region_dir: Path, fig: dict, ground_y=None):
     return cells_for
 
 
+REPAIR_BELOW = 0.9
+TRACK_BLOCKS = {"smooth_basalt", "polished_basalt", "white_concrete", "nether_wart_block", "lodestone",
+                "chiseled_tuff"}
+
+
+def repair(b, slug: str, region_dir: Path, fig: dict):
+    """cells_for(box): every building whose first cell is in the box and whose planned blocks the world
+    holds less than REPAIR_BELOW of, written whole; never in the strip, a keep box or a landmark's box,
+    and never over a track block."""
+    from bridge.region import World
+    from generators.circuit.common import out_dir
+    keep = [tuple(k) for k in json.loads((circuit_dir(slug) / "raceday.json").read_text()).get("keep", [])]
+    for p in (out_dir(slug) / "landmarks").glob("*_scan.json"):
+        d = json.loads(p.read_text())
+        keep.append((d["x1"], d["z1"], d["x2"], d["z2"]))
+    mask = set()
+    mp = out_dir(slug) / "strip_mask.json"
+    if mp.exists():
+        mask = {tuple(map(int, k.split(","))) for k in json.loads(mp.read_text())}
+
+    def base(s):
+        return s.removeprefix("minecraft:").split("[")[0]
+
+    def cells_for(box):
+        x1, z1, x2, z2 = box
+        w = World(region_dir)
+        out = {}
+        for bid, district, cells, tags in b.items:
+            x, z = min(cells)
+            if not (x1 <= x <= x2 and z1 <= z <= z2):
+                continue
+            plan = b.building(bid, district, cells, tags)
+            if not plan:
+                continue
+            held = sum(1 for c, v in plan.items() if base(w.block(*c)) == base(v))
+            if held >= REPAIR_BELOW * len(plan):
+                continue
+            n = 0
+            for c, v in plan.items():
+                if (c[0], c[2]) in mask or any(a <= c[0] <= bb and cz <= c[2] <= d for a, cz, bb, d in keep):
+                    continue
+                got = base(w.block(*c))
+                if got in TRACK_BLOCKS or got == base(v):
+                    continue
+                out[c] = v
+                n += 1
+            fig["repaired"] = fig.get("repaired", 0) + 1
+            fig["changed"] += n
+        return out
+    return cells_for
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("slug")
     ap.add_argument("what", choices=sorted(SCRIPTS))
-    ap.add_argument("action", choices=["plan", "write"])
+    ap.add_argument("action", choices=["plan", "write", "repair-plan", "repair"],
+                    help="repair: buildings only; rewrite whole any building the world holds less than "
+                         "REPAIR_BELOW of (a building an earlier pass left half-written reads as pillars)")
     ap.add_argument("--osm", required=True)
     ap.add_argument("--since", default="HEAD")
     ap.add_argument("--server-stopped", action="store_true")
@@ -129,10 +183,17 @@ def main() -> None:
         G = new.G
         gy = lambda x, z: f.y(G.at(x, z)) if G.at(x, z) == G.at(x, z) else -10 ** 6   # noqa: E731
     cells_for = changed(old.cells_for, new.cells_for, rdir, fig, gy)
-    if a.action == "plan":
+    if a.action.startswith("repair"):
+        if a.what != "buildings":
+            raise SystemExit("repair is for buildings")
+        cells_for = repair(new, a.slug, rdir, fig)
+    if a.action in ("plan", "repair-plan"):
         from generators.circuit.common import regions
         for box in regions(f.box):
             cells_for(box)
+        if a.action == "repair-plan":
+            say(f"repair: {fig.get('repaired', 0)} buildings, {fig['changed']:,} cells", a.slug, fig, "rework_repair")
+            return
         say(f"rework {a.what}: {fig['changed']:,} cells to change, {fig['kept']:,} left as later passes made them",
             a.slug, fig, f"rework_{a.what}")
         return
