@@ -145,7 +145,8 @@
    "window_h_m": 2.0,
    "sill_m": 0.9,
    "shutters": null,
-   "balcony": "white_stained_glass_pane"
+   "balcony": "white_stained_glass_pane",
+   "plinth": "polished_andesite"
   },
   "La Condamine": {
    "walls": [
@@ -153,7 +154,7 @@
     "yellow_terracotta",
     "white_terracotta",
     "smooth_sandstone",
-    "terracotta",
+    "orange_terracotta",
     "pink_terracotta",
     "smooth_red_sandstone"
    ],
@@ -169,7 +170,8 @@
    "window_h_m": 1.5,
    "sill_m": 0.9,
    "shutters": "green_terracotta",
-   "balcony": "iron_bars"
+   "balcony": "iron_bars",
+   "plinth": "stone_bricks"
   },
   "Monaco-Ville": {
    "walls": [
@@ -177,7 +179,7 @@
     "yellow_terracotta",
     "white_terracotta",
     "light_gray_terracotta",
-    "terracotta",
+    "orange_terracotta",
     "pink_terracotta"
    ],
    "trim": "smooth_sandstone",
@@ -192,7 +194,8 @@
    "window_h_m": 1.5,
    "sill_m": 0.9,
    "shutters": "green_terracotta",
-   "balcony": "iron_bars"
+   "balcony": "iron_bars",
+   "plinth": "stone_bricks"
   },
   "Fontvieille": {
    "walls": [
@@ -214,7 +217,30 @@
    "window_h_m": 1.5,
    "sill_m": 0.9,
    "shutters": null,
-   "balcony": "white_stained_glass_pane"
+   "balcony": "white_stained_glass_pane",
+   "plinth": "polished_andesite"
+  },
+  "Tower": {
+   "walls": [
+    "smooth_quartz",
+    "light_gray_concrete",
+    "calcite"
+   ],
+   "trim": "smooth_stone",
+   "window": "light_blue_stained_glass_pane",
+   "shopfront": "glass",
+   "roof_flat": "smooth_stone",
+   "roof_pitched": "smooth_stone",
+   "parapet": "smooth_stone_slab",
+   "floor_m": 3.2,
+   "bay_m": 2.5,
+   "window_w_m": 2.0,
+   "window_h_m": 2.0,
+   "sill_m": 0.8,
+   "shutters": null,
+   "balcony": "glass_pane",
+   "plinth": "polished_andesite",
+   "note": "any building over 30 m from its base (fwhip review, keralis's tower ask): glass and pale bands, balconies with glass rails"
   }
  },
  "landmarks": [
@@ -223,7 +249,9 @@
    "osm_ids": [
     161769674
    ],
-   "builder": "gehry"
+   "builder": "grian",
+   "generator": "landmarks/casino.py",
+   "note": "directed by gehry (first pass), built by grian in two passes"
   },
   {
    "name": "Hotel de Paris Monte-Carlo",
@@ -231,50 +259,62 @@
     8280869,
     1290111288
    ],
-   "builder": "keralis"
+   "builder": "keralis",
+   "generator": "landmarks/hotel_de_paris.py"
   },
   {
    "name": "Fairmont Monte Carlo (over the tunnel)",
    "osm_ids": [
     2093796
    ],
-   "builder": "keralis"
+   "builder": "keralis",
+   "generator": "landmarks/fairmont.py"
   },
   {
    "name": "Chapelle Sainte-Devote",
    "osm_ids": [
     94399398
    ],
-   "builder": "rizzial"
+   "builder": "rizzial",
+   "generator": "landmarks/sainte_devote.py"
   },
   {
    "name": "Prince's Palace (Palais princier)",
    "osm_ids": [
     393226
    ],
-   "builder": "zonex"
+   "builder": "zonex",
+   "generator": "landmarks/palace.py"
   },
   {
    "name": "Oceanographic Museum",
    "osm_ids": [
     23715051
    ],
-   "builder": "bdubs"
+   "builder": "bdubs",
+   "generator": "landmarks/oceanographic.py"
   },
   {
    "name": "Yacht Club de Monaco",
    "osm_ids": [
     8269572
    ],
-   "builder": "wright"
+   "builder": "grian",
+   "generator": "landmarks/yacht_club.py",
+   "note": "grian's technique with keralis's modern skill (planned for wright, an architect who directs rather than builds)"
   },
   {
    "name": "Stade Nautique Rainier III (diving tower; the basin is not a building)",
    "osm_ids": [
     952067351
    ],
-   "builder": "alpine1"
+   "builder": "keralis",
+   "generator": "landmarks/pool.py",
+   "note": "planned for alpine1, a critic; built by keralis as the whole pool complex"
   }
  ],
- "photos": "monaco05.ign.z19.json"
+ "photos": "monaco05.ign.z19.json",
+ "review_fixes": [
+  "2026-12-17 fwhip (docs/reviews/monaco05_fwhip.md): terracotta out of La Condamine and Monaco-Ville walls; plinths; Tower style"
+ ]
 }

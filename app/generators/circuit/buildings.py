@@ -43,6 +43,13 @@ AREA_M = 300.0
 MIN_HEIGHT_M = 2.0      # a footprint whose roof the scan puts lower than this over the ground is a shelter
 SCAN_MIN_M2 = 40.0      # the smallest building found in the scan alone
 PITCHED = 0.35          # roof rise per block across that reads as a pitched roof
+PITCHED_SHARE = 0.4     # a building is pitched if this share of its roof slopes like one (one roof a building)
+TOWER_M = 30.0          # a building this tall from its base takes the Tower style, where there is one
+PLINTH_H = 2            # blocks of plinth at the foot of every wall
+SEG_MIN, SEG_MAX = 24, 36   # a long facade's wall block changes every this many blocks, at a trim pier
+SLIVER_CELLS = 40       # under this many cells and no inner cell: a wall fragment, left out
+LIFT_CELLS = 400        # a flat roof this big carries a lift housing
+N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
 DEFAULT_STYLE = {"walls": ["white_terracotta", "smooth_sandstone", "light_gray_terracotta"], "trim": "smooth_quartz",
                  "window": "light_gray_stained_glass_pane", "shopfront": "glass", "roof_flat": "smooth_stone",
@@ -151,10 +158,13 @@ class Buildings:
     def building(self, bid, district, cells, tags) -> dict:
         f = self.f
         st = self.style(district)
-        wall = st["walls"][zlib.crc32(str(bid).encode()) % len(st["walls"])]
+        h32 = zlib.crc32(str(bid).encode())
         ground = {c: self.G.at(*c) for c in cells}
         gvals = sorted(v for v in ground.values() if not math.isnan(v))
         if not gvals:
+            return {}
+        # a sliver (no cell with all four neighbours inside, and small): a wall fragment, not a building
+        if len(cells) < SLIVER_CELLS and not any(all((x + dx, z + dz) in cells for dx, dz in N4) for x, z in cells):
             return {}
         base_m = gvals[len(gvals) // 10]  # the low side of the plot: the building stands on it
         base = f.y(base_m)
@@ -171,11 +181,44 @@ class Buildings:
             ring = sorted(roof.get((x + dx, z + dz), y) for dx in (-1, 0, 1) for dz in (-1, 0, 1))
             sm[(x, z)] = ring[4]
         roof = sm
+        # a tower: over TOWER_M from its base to its highest roof takes the Tower style, if there is one
+        if (max(roof.values()) - base) * f.vscale > TOWER_M and "Tower" in self.cfg.get("styles", {}):
+            st = {**st, **self.cfg["styles"]["Tower"]}
+        walls = st["walls"]
         floor = max(2, round(st["floor_m"] / f.vscale))
         bay = max(3, round(st["bay_m"] / f.scale))
         win_w = max(1, round(st["window_w_m"] / f.scale))
         win_h = max(1, min(round(st["window_h_m"] / f.vscale), floor - 1 - max(1, round(st["sill_m"] / f.vscale))))
         sill = max(1, round(st["sill_m"] / f.vscale))
+        plinth = st.get("plinth", "polished_andesite")
+        seg = SEG_MIN + h32 % (SEG_MAX - SEG_MIN + 1)   # a long facade changes wall every seg blocks
+        # one roof per building: pitched if most of it slopes like a pitched roof
+        def slope_of(x, z, top):
+            return max(abs(top - roof.get((x + dx, z + dz), top)) for dx, dz in N4)
+        sloped = sum(1 for (x, z), top in roof.items()
+                     if 0 < slope_of(x, z, top) * f.vscale / f.scale <= PITCHED * 4 and slope_of(x, z, top) <= 2)
+        pitched = sloped > PITCHED_SHARE * len(roof)
+        roof_block = st["roof_pitched"] if pitched else st["roof_flat"]
+
+        def facade(x, z, y, u, h, wall):
+            """The block of an outer (or inner step) face at height h above the base, u along it."""
+            if h < PLINTH_H:
+                return plinth
+            if h % floor == 0:
+                return st["trim"]
+            if u % seg == 0:
+                return st["trim"]                       # a pier where the wall block changes
+            if 1 <= h < floor - 1 and 1 <= (u % bay) < bay - 1:
+                return st["shopfront"]                  # piers either side of each bay
+            if (u % bay) < win_w and sill <= (h % floor) < sill + win_h:
+                return st["window"]
+            if st.get("balcony") and h >= 2 * floor and (u // bay) % 2 == 0 and (u % bay) < win_w \
+                    and (h % floor) == sill - 1:
+                return st["balcony"]                    # a rail under every second bay's window
+            if st.get("shutters") and (u % bay) in (win_w, bay - 1) and sill <= (h % floor) < sill + win_h:
+                return st["shutters"]
+            return wall
+
         out = {}
         for (x, z), top in roof.items():
             m = self.mask.get((x, z))
@@ -187,39 +230,66 @@ class Buildings:
                 start = max(start, m[1] + 1)  # over a tunnel: from its roof up
                 if top <= start:
                     continue
-            outside = [(dx, dz) for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (x + dx, z + dz) not in roof]
-            nb = [roof.get((x + dx, z + dz), top) for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))]
-            slope = max(abs(top - v) for v in nb)
-            pitched = 0 < slope * f.vscale / f.scale <= PITCHED * 4 and slope <= 2
-            out[(x, top, z)] = st["roof_pitched"] if pitched else st["roof_flat"]
+            outside = [(dx, dz) for dx, dz in N4 if (x + dx, z + dz) not in roof]
+            nb = [roof.get((x + dx, z + dz), top) for dx, dz in N4]
+            out[(x, top, z)] = roof_block
             if outside:
                 # an outer wall: ground to roof, windows in bays, trim bands at each floor
                 u = z if outside[0][0] else x  # along the facade
+                wall = walls[zlib.crc32(f"{bid}:{u // seg}".encode()) % len(walls)]
                 corner = len(outside) > 1
                 for y in range(start, top):
                     h = y - base
-                    if corner:
-                        b = st["trim"]
-                    elif h >= 0 and h % floor == 0 and h > 0:
-                        b = st["trim"]
-                    elif 1 <= h < floor - 1 and 1 <= (u % bay) < bay - 1:
-                        b = st["shopfront"]  # piers either side of each bay
-                    elif h > 0 and (u % bay) < win_w and sill <= (h % floor) < sill + win_h:
-                        b = st["window"]
-                    elif h > 0 and st.get("shutters") and (u % bay) in (win_w, bay - 1) and sill <= (h % floor) < sill + win_h:
-                        b = st["shutters"]
-                    else:
-                        b = wall
-                    out[(x, y, z)] = b
+                    out[(x, y, z)] = st["trim"] if (corner and h >= PLINTH_H) else (plinth if h < 0 else facade(x, z, y, u, h, wall))
                 if not pitched and st.get("parapet") and top + 1 <= TOP_Y:
                     out[(x, top + 1, z)] = st["parapet"]
             else:
-                # inside: the roof, and a face down to the lowest neighbouring roof
-                for y in range(max(min(nb), start if m else min(nb)), top):  # never down into a tunnel
-                    out[(x, y, z)] = wall
+                # inside: the roof, and a face down to the lowest neighbouring roof, with windows where
+                # the step is a storey or more, its top edged in trim
+                low = min(nb)
+                lo_y = max(low, start) if m else low
+                step = top - lo_y
+                down = [(dx, dz) for dx, dz in N4 if roof.get((x + dx, z + dz), top) == low]
+                u = z if down and down[0][0] else x
+                wall = walls[zlib.crc32(f"{bid}:{u // seg}".encode()) % len(walls)]
+                for y in range(lo_y, top):
+                    h = y - base
+                    out[(x, y, z)] = facade(x, z, y, u, h, wall) if step >= floor and h >= PLINTH_H else wall
+                if step >= 2:
+                    out[(x, top, z)] = st["trim"] if not pitched else roof_block
                 if not m or top - 1 > start:
                     out.setdefault((x, top - 1, z), st["roof_flat"])
+        if not pitched:
+            self._roof_clutter(out, roof, bid, h32, st)
         return out
+
+    def _roof_clutter(self, out, roof, bid, h32, st) -> None:
+        """What a flat roof carries: a lift housing on the biggest roofs, AC units and planters, placed
+        by the building's own hash so a rerun puts them in the same places."""
+        top = max(roof.values())
+        flat = [(x, z) for (x, z), y in roof.items() if y == top
+                and all(roof.get((x + dx, z + dz)) == top for dx in (-2, -1, 0, 1, 2) for dz in (-2, -1, 0, 1, 2))]
+        if not flat:
+            return
+        if len(roof) >= LIFT_CELLS:
+            cx = sum(x for x, _ in flat) / len(flat)
+            cz = sum(z for _, z in flat) / len(flat)
+            lx, lz = min(flat, key=lambda c: (c[0] - cx) ** 2 + (c[1] - cz) ** 2)
+            for dx in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    for k in range(1, 4):
+                        out[(lx + dx, top + k, lz + dz)] = st["walls"][h32 % len(st["walls"])]
+                    out[(lx + dx, top + 4, lz + dz)] = st["trim"]
+        for x, z in flat:
+            hsh = zlib.crc32(f"{x},{z}".encode())
+            if (x, top + 1, z) in out:
+                continue
+            if hsh % 61 == 0:
+                out[(x, top + 1, z)] = "light_gray_terracotta"    # an AC unit
+                out[(x, top + 2, z)] = "iron_trapdoor[half=bottom]"
+            elif hsh % 89 == 0:
+                out[(x, top + 1, z)] = "moss_block"               # a planter
+                out[(x, top + 2, z)] = "flowering_azalea"
 
     def cells_for(self, box) -> dict:
         x1, z1, x2, z2 = box

@@ -174,6 +174,28 @@ other, and read no other circuit's files. Agents made the design choices; script
    - **`play`:** moves a spectator player every tick, with speed, gear, throttle, brake and the lap
      time on the action bar. A 15 s test held real time (300 ticks in 15.01 s, one late). It needs a
      player online to be seen.
+23. **The landmarks** (`landmarks/*.py`, one generator each, from `landmark_scan.py`'s scan, outline,
+   track columns and photos). Built by builder agents in their creators' techniques and placed with
+   `bridge put`: the Fairmont over the tunnel with the hairpin frontage (Keralis), the Swimming Pool
+   (Keralis), the Hotel de Paris (Keralis), the Chapelle Sainte-Dévote (Rizzial), the Prince's Palace
+   (zOnex), the Oceanographic Museum (BdoubleO100), the Yacht Club (Grian with Keralis's modern skill),
+   beside the Casino (Grian). Each had a second pass on its builder's own list of fixes. No landmark
+   uses a track block.
+24. **The town brought up to fwhip's review** (`docs/reviews/monaco05_fwhip.md`, 6/10). `rework.py`
+   writes only what a changed pass changes, and only where the world still holds the old design (so
+   landmarks, kit and trees laid since are left): `ground.py` (grass only where the photos are green,
+   paving in mixed patches, patched rock faces, a broken-up sea floor) and `buildings.py` (one roof a
+   building, lift housings, AC units and planters on flat roofs, a plinth, the wall changing every
+   24 to 36 blocks at a pier, balconies, windows on inner steps, slivers left out, a Tower style over
+   30 m, warmer palettes). `streetlife.py` adds lamps, planters, awnings, café terraces and flags.
+25. **Race day, more** (`raceday.py`, `ads.py`). Cars in the garages (two a garage where it is deep
+   enough), a timing tower by the start with the qualifying order from OpenF1, the stand by the pool
+   lowered under the diving tower and open at the back (`--only` rebuilds one part, `--previous`
+   clears what the old design had), and generic boards on every barrier outside the tunnel (dressing
+   checked like the tunnel's: `ads_cells.json`).
+26. **Views opened** (`viewline.py`). Trees between an eye and a landmark's facing sides are taken out,
+   with any leaves cut off from their logs: Turn 1 to the Chapelle Sainte-Dévote, the harbour to the
+   Palace ramparts.
 
 The world was backed up first (`app/backups/world-v11-20261216-215033.tar.gz`; before steps 11 to
 14, `app/backups/world-v11-20261217-132608.tar.gz`; before the last race-day write,

@@ -176,8 +176,10 @@ class Kit:
             front = t < f.scale
             post = (int(u / 3.0) != int((u - f.scale) / 3.0)) or (int(t / 3.0) != int((t - f.scale) / 3.0))
             # what stands under the seating: the frame, open, with posts every 3 m; ends and back closed
+            # (or, with "open_back", the back and ends a steel frame too, so the view through stays open)
+            closed = (end or back) and not g.get("open_back")
             for y in range(gy + 1, tread):
-                self.put(x, y, z, "white_terracotta" if (end or back) else (STEEL if post else "air"))
+                self.put(x, y, z, "white_terracotta" if closed else (STEEL if post else "air"))
             self.put(x, gy, z, "polished_andesite")
             if front:
                 for k in range(1, 3):
@@ -469,6 +471,118 @@ class Kit:
             made.append(s0)
         self.log["footbridges"] = made
 
+    # ---- the cars in their garages, and the timing tower ------------------------------------------
+    # a car at 0.5 m a block, nose first (rows) and left to right (4 across), two layers over the floor:
+    # W wing (second colour), N/M body (main), S sidepod (main), T tyre, D floor, K cockpit, A airbox
+    CAR = (["WWWW", "TNNT", "TNNT", ".NN.", "SMMS", "SMMS", "SMMS", "SMMS", "TMMT", "TMMT", ".DD."],
+           ["....", "....", "....", "....", ".KK.", ".AA.", ".MM.", ".MM.", "....", "....", "WWWW"])
+
+    def cars(self) -> None:
+        """Two cars in every garage, noses to the open door, in the team's colours (the scale and
+        parts from docs/f1/f1-car.md, at 0.5 m a block: 5.5 m long, 2 m wide, 1 m high)."""
+        g, f, c = self.cfg["garages"], self.f, self.cfg.get("cars", {})
+        pw = self.pit["half_width_m"]
+        L = (g["to"] - g["from"]) / g["count"]
+        cols = self.cfg["team_colours"]
+        placed = 0
+        for i, team in enumerate(g["teams"]):
+            main, second = cols.get(team, [STEEL, "smooth_quartz"])
+            for share in c.get("at", [0.3, 0.7]):
+                s0 = g["from"] + (i + share) * L
+                got = self.lane_at(s0)
+                if not got:
+                    continue
+                _, _, y = got
+                for back in c.get("from_door_m", [1.0, 0.5, 0.0]):
+                    cells = self._car(s0, y, pw + back, main, second)
+                    if cells is not None:
+                        break
+                if cells is None:
+                    continue
+                # inside a garage the kit already owns the column, so a keep box doesn't bar a car
+                self.out.update(cells)
+                placed += 1
+        self.log["cars"] = placed
+
+    def _car(self, s0, y, out_m, main, second):
+        """The car's cells with its nose `out_m` from the lane's centre, or None where any would be on
+        the strip, over no ground, or outside the garage the kit built."""
+        f = self.f
+        cells = {}
+        for layer, rows in enumerate(self.CAR):
+                    for u, row in enumerate(rows):
+                        for v, ch in enumerate(row):
+                            if ch == ".":
+                                continue
+                            at = self.lane_at(s0 + (v - 1.5) * f.scale)
+                            if not at:
+                                continue
+                            cc, nl, _ = at
+                            q = cc + nl * f.blocks(out_m + u * f.scale)
+                            block = {"W": second, "N": main, "M": main, "S": main, "T": "black_wool",
+                                     "D": "black_terracotta", "K": "black_terracotta", "A": second}[ch]
+                            cells[(math.floor(q.real), y + 1 + layer, math.floor(q.imag))] = block
+        for x, yy, z in cells:
+            g = self.G.at(x, z)
+            if (x, z) in self.mask or g != g or g <= 0.3:
+                return None
+        return cells
+
+    def tower(self) -> None:
+        """The timing tower by the start: the qualifying order from OpenF1, a row a car, in team colours,
+        on a dark pylon facing the track."""
+        tw = self.cfg.get("timing_tower")
+        if not tw:
+            return
+        for s in range(tw["s_range"][0], tw["s_range"][1] + 1, 5):
+            for side in tw.get("sides", ["left", "right"]):
+                if self._tower_at(tw, s, side):
+                    return
+        self.log["timing_tower"] = "no room in s_range on either side"
+
+    def _tower_at(self, tw: dict, s: float, side: str) -> bool:
+        f, tr = self.f, self.tr
+        order = tw["order"]
+        cols = self.cfg["team_colours"]
+        p = interp_c(tr.P, s)
+        nrm = interp_c(tr.N, s)
+        nrm /= abs(nrm)
+        h = nrm * -1j                           # along the lap (N is the left normal)
+        sign = 1 if side == "left" else -1
+        W, Dp = 7, 3                             # 3.5 m wide, 1.5 m deep
+        base = round(2.0 / f.vscale)
+        rows = len(order)
+        d0 = self.clear_of_strip(s, side, self.barrier_d(s, side)) + tw.get("setback_m", 2.0)
+        y0 = self.road_y(s)
+        cells = {}
+        for w in range(W):
+            for k in range(Dp):
+                q = p + nrm * f.blocks(sign * d0) + nrm * (sign * k) + h * (w - W // 2)
+                x, z = math.floor(q.real), math.floor(q.imag)
+                gy = self.ground_y(x, z)
+                for y in range(min(gy, y0), y0 + base):
+                    cells[(x, y, z)] = "polished_andesite"
+                for r in range(rows):
+                    team = order[r]
+                    main, second = cols.get(team, [STEEL, "smooth_quartz"])
+                    yb = y0 + base + 2 * (rows - 1 - r)
+                    face = k in (0, Dp - 1)
+                    if not face:
+                        cells[(x, yb, z)] = cells[(x, yb + 1, z)] = "black_terracotta"
+                        continue
+                    cells[(x, yb, z)] = ("sea_lantern" if w == 0 else second if w == W - 1 else main)
+                    cells[(x, yb + 1, z)] = "black_terracotta"
+                top = y0 + base + 2 * rows
+                for j in range(4):
+                    cells[(x, top + j, z)] = "red_concrete" if j < 2 else "smooth_quartz"   # Monaco's colours
+                cells[(x, top + 4, z)] = "black_terracotta"
+        if not all(self.free(x, z, buildings=True) for x, _, z in cells):
+            return False
+        for (x, y, z), b in cells.items():
+            self.put(x, y, z, b)
+        self.log["timing_tower"] = {"s": s, "side": side, "cells": len(cells)}
+        return True
+
     def build(self) -> dict:
         for g in self.cfg.get("grandstands", []):
             self.grandstand(g)
@@ -478,7 +592,35 @@ class Kit:
         self.gantry()
         self.marshal_posts()
         self.footbridges()
+        self.cars()
+        self.tower()
         return self.out
+
+
+def stand_only(k: Kit, name: str, previous: str | None) -> dict:
+    """One grandstand's cells under the current config; with `previous`, plus air where the stand of
+    that name under the old config had a cell the new one doesn't (a lowered or reshaped stand)."""
+    if name in ("cars", "tower"):
+        k.out = {}
+        before = set()
+        if name == "cars":
+            k.garages()
+            before = dict(k.out)
+        getattr(k, name)()
+        return {c: b for c, b in k.out.items() if c not in before or before[c] != b}
+
+    def one(cfg: dict) -> dict:
+        g = next((g for g in cfg.get("grandstands", []) if g["name"] == name), None)
+        if g is None:
+            raise SystemExit(f"no grandstand named {name!r}")
+        k.out = {}
+        k.grandstand(g)
+        return dict(k.out)
+    new = one(k.cfg)
+    if previous:
+        for c in one(json.loads(Path(previous).read_text())):
+            new.setdefault(c, "air")
+    return new
 
 
 def main() -> None:
@@ -490,9 +632,15 @@ def main() -> None:
     ap.add_argument("--say")
     ap.add_argument("--clear-over-strip", type=float, default=0.0, metavar="M",
                     help="also clear this many metres over the strip's open columns of anything but the kit")
+    ap.add_argument("--only", help="build just this part: a grandstand (by name), cars or tower")
+    ap.add_argument("--previous", help="with --only: the raceday.json it was built from; cells it had and the "
+                    "new design lacks are cleared")
     a = ap.parse_args()
     k = Kit(a.slug, a.osm)
-    cells = k.build()
+    if a.only:
+        cells = stand_only(k, a.only, a.previous)
+    else:
+        cells = k.build()
     if a.what == "plan":
         say(f"race-day kit: {len(cells):,} cells; {json.dumps(k.log)[:400]}", a.slug, k.log, "raceday_plan")
         return

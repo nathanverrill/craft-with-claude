@@ -37,9 +37,11 @@
    "setback_m": 8.0,
    "depth_m": 24.0,
    "front_h_m": 3.0,
-   "back_h_m": 10.0,
+   "back_h_m": 6.0,
    "rows": 30,
    "roof": null,
+   "open_back": true,
+   "why_low": "kept under the 10 m diving tower, open frame at the back so the pool reads from the track (keralis, 2026-12-17)",
    "convert": true,
    "source": "IGN LiDAR surface (alpine1)"
   },
@@ -316,5 +318,7 @@
  "footbridge": {
   "clear_m": 6.5,
   "width_m": 3.0
- }
+ },
+ "cars": {"at": [0.3, 0.7], "from_door_m": [1.0, 0.5, 0.0], "source": "two cars a garage, noses out (docs/f1/f1-car.md, at 0.5 m); the moment moves from empty garages to cars ready on race morning (user)"},
+ "timing_tower": {"s_range": [20, 120], "sides": ["left", "right"], "setback_m": 2.0, "order": ["Mercedes", "Red Bull", "Ferrari", "Ferrari", "Red Bull", "Mercedes", "McLaren", "McLaren", "Alpine", "Racing Bulls", "Williams", "Williams", "Audi", "Alpine", "Racing Bulls", "Audi", "Haas", "Cadillac", "Haas", "Cadillac", "Aston Martin", "Aston Martin"], "source": "OpenF1 session 11295 (2026 Monaco qualifying): best lap per driver, a row a car in team colours (from knowledge: a generic position pylon by the start)"}
 }

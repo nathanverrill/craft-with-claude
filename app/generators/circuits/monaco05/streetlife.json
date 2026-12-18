@@ -1,0 +1,11 @@
+{
+ "about": "Street life for Monaco at 0.5 m, from fwhip's review (docs/reviews/monaco05_fwhip.md, fix 3), built by circuit/streetlife.py. Generic: no brands.",
+ "lamps": {"every_m": 25, "post_m": 4.0, "out_m": 1.0, "highways": ["primary", "secondary", "tertiary"]},
+ "planters": {"every_m": 30, "out_m": 2.0, "streets": ["Boulevard Albert 1er", "Avenue de Monte-Carlo", "Avenue des Beaux-Arts"]},
+ "awnings": {"one_in": 3, "cafe_one_in": 2,
+             "colours": {"La Condamine": ["red_wool", "green_wool", "blue_wool", "white_wool"],
+                         "Monaco-Ville": ["red_wool", "green_wool", "blue_wool", "white_wool"],
+                         "Monte-Carlo": ["black_wool", "white_wool"],
+                         "default": ["green_wool", "white_wool"]}},
+ "flags": {"every_m": 40, "pole_m": 6.0}
+}

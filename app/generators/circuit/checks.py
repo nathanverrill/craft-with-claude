@@ -58,12 +58,13 @@ def main() -> None:
     results["height"] = (bad / max(n, 1) <= 0.05, f"road within 1 block of the scan at {100 * (1 - bad / max(n, 1)):.1f}% of open stations")
 
     cells = plan(tr)
-    dressed = out_dir(a.slug) / "tunnel_cells.json"   # the tunnel pass dresses the strip's walls
-    if dressed.exists():
-        for k, b in json.loads(dressed.read_text()).items():
-            x, y, z = map(int, k.split(","))
-            if (x, y, z) in cells:
-                cells[(x, y, z)] = b
+    for dressing in ("tunnel_cells.json", "ads_cells.json"):   # passes that dress the strip's walls
+        dressed = out_dir(a.slug) / dressing
+        if dressed.exists():
+            for k, b in json.loads(dressed.read_text()).items():
+                x, y, z = map(int, k.split(","))
+                if (x, y, z) in cells:
+                    cells[(x, y, z)] = b
     keys = sorted(cells)[:: a.sample]
     wrong = [k for k in keys if world.block(*k).split("[")[0].removeprefix("minecraft:") != cells[k].split("[")[0]]
     results["strip"] = (len(wrong) <= 0.001 * len(keys), f"{len(keys) - len(wrong):,} of {len(keys):,} sampled strip cells as planned")

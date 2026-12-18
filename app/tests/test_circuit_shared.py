@@ -232,3 +232,30 @@ def test_landmark_scan_tile_corners_round_trip():
         se_lat, se_lon = tile_corner(tx + 1, ty + 1)
         assert nw_lat >= lat >= se_lat and nw_lon <= lon <= se_lon
         assert tile_of(nw_lat - 1e-7, nw_lon + 1e-7) == (tx, ty)
+
+
+def test_rework_writes_only_where_the_old_design_still_stands(monkeypatch, tmp_path):
+    """A changed pass leaves what later passes laid over it: a cell changes only where the world still
+    holds the old design's block; a new-only cell needs air and its column's old cells intact."""
+    import bridge.region
+    from generators.circuit import rework
+    world = {(0, 1, 0): "stone", (1, 1, 0): "oak_leaves", (0, 2, 0): "air", (2, 1, 0): "stone", (2, 2, 0): "air",
+             (3, 1, 0): "stone"}
+
+    class FakeWorld:
+        def __init__(self, *_):
+            pass
+
+        def block(self, x, y, z):
+            return "minecraft:" + world.get((x, y, z), "air")
+    monkeypatch.setattr(bridge.region, "World", FakeWorld)
+    old = {(0, 1, 0): "stone", (1, 1, 0): "stone", (2, 1, 0): "stone", (3, 1, 0): "stone"}
+    new = {(0, 1, 0): "polished_andesite", (1, 1, 0): "polished_andesite", (0, 2, 0): "lantern",
+           (2, 1, 0): "stone", (5, 2, 0): "lantern"}
+    fig = {"changed": 0, "kept": 0}
+    out = rework.changed(lambda b: old, lambda b: new, tmp_path, fig)((0, 0, 9, 9))
+    assert out[(0, 1, 0)] == "polished_andesite"      # still the old block: changed
+    assert (1, 1, 0) not in out                        # a tree grew there since: left alone
+    assert out[(0, 2, 0)] == "lantern"                 # new-only, air, column intact
+    assert (5, 2, 0) not in out                        # new-only with no old column: left alone
+    assert out[(3, 1, 0)] == "air"                     # only the old design had it, still there: cleared

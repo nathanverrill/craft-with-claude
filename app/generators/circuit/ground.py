@@ -17,7 +17,9 @@ over dirt, steep faces `stone`, piers `smooth_stone`, everything else paved `pol
 from __future__ import annotations
 
 import argparse
+import json
 import math
+import zlib
 import sys
 from array import array
 from collections import Counter, deque
@@ -25,7 +27,7 @@ from pathlib import Path
 
 APP = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(APP), str(APP / "generators")]
-from generators.circuit.common import GEO, Frame, Raster, area_mask, say, write_pass  # noqa: E402
+from generators.circuit.common import GEO, Frame, Raster, area_mask, circuit_dir, say, write_pass  # noqa: E402
 from generators.circuit.rasterize import band, features, fill, rings_of, ring_xz  # noqa: E402
 from generators.circuit.sea import false_land  # noqa: E402
 from generators.circuit.strip import load_mask  # noqa: E402
@@ -42,6 +44,15 @@ PAVED, ROAD, FOOT, GREEN, STEEP_K, PIER, BUILT, SEA, POOL, FLAT = range(10)
 TOPS = {PAVED: "polished_andesite", ROAD: "gray_concrete", FOOT: "polished_andesite", GREEN: "grass_block",
         STEEP_K: "stone", PIER: "smooth_stone", BUILT: "stone", SEA: "sand", POOL: "smooth_quartz", FLAT: "grass_block"}
 FILLER = {GREEN: "dirt", FLAT: "dirt"}
+# mixes, chosen by a hash so a rerun lays the same: paving by 4x4 patch, rock faces and the sea floor by cell
+PAVE_MIX = ["polished_andesite", "polished_andesite", "polished_andesite", "stone_bricks", "smooth_stone",
+            "polished_andesite", "andesite"]
+ROCK_MIX = ["stone", "stone", "andesite", "cobblestone", "stone", "tuff", "mossy_cobblestone", "stone"]
+SEABED_MIX = ["sand", "sand", "sand", "gravel", "sand", "clay", "sand", "gravel"]
+
+
+def pick(mix: list, *key) -> str:
+    return mix[zlib.crc32(repr(key).encode()) % len(mix)]
 AREA_M = 300.0          # the circuit's area: the lap plus this much
 GREEN_TAGS = {("leisure", "park"), ("leisure", "garden"), ("landuse", "grass"), ("natural", "wood"),
               ("landuse", "forest"), ("landuse", "meadow"), ("landuse", "orchard"), ("landuse", "flowerbed"),
@@ -68,6 +79,10 @@ class Ground:
         self.kind = array("b", [PAVED]) * (self.cols * self.rows)
         self.top = array("h", [0]) * (self.cols * self.rows)
         self.false = false_land(f, osm)
+        from generators.circuit.vegetation import green_mask
+        sp = circuit_dir(slug) / "styles.json"
+        idx = json.loads(sp.read_text()).get("photos", "") if sp.exists() else ""
+        self.green = green_mask(f, idx) if idx else bytearray([1]) * (f.cols * f.rows)
         self._classify(osm)
 
     def i(self, x: int, z: int) -> int:
@@ -117,8 +132,8 @@ class Ground:
             if math.isnan(g) or (g <= SEA_AT_M and k not in (PIER, BUILT)) or (self.false[j] and k not in (PIER, BUILT)):
                 self.kind[j] = SEA
                 continue
-            if k == PAVED and S[j] - g > 2.5:
-                self.kind[j] = GREEN
+            if k == PAVED and S[j] - g > 2.5 and self.green[j] == 1:
+                self.kind[j] = GREEN   # vegetation the scan shows, where the aerial photo is green too
         cols = self.cols
         for j in range(n):
             if self.kind[j] in (SEA, BUILT, POOL, PIER) or not self.area[j]:
@@ -203,7 +218,9 @@ class Ground:
                         continue
                     bottom = max(bottom, m[1] + 1)
                 if k == SEA:
-                    out[(x, top, z)] = "sand"
+                    if self.area[j] and top < sea_y - 2 and zlib.crc32(f"{x // 3},{z // 3}".encode()) % 4 == 0:
+                        top -= 1   # the floor's steps broken up: a patch a block deeper
+                    out[(x, top, z)] = pick(SEABED_MIX, x // 2, z // 2)
                     out[(x, top - 1, z)] = "stone"
                     for y in range(top + 1, sea_y + 1):
                         out[(x, y, z)] = "water"
@@ -221,10 +238,14 @@ class Ground:
                     for y in range(top + 1, rim):
                         out[(x, y, z)] = "water"
                     continue
-                out[(x, top, z)] = TOPS[k]
+                out[(x, top, z)] = (pick(PAVE_MIX, x // 4, z // 4) if k == PAVED
+                                    else pick(ROCK_MIX, x, top, z) if k == STEEP_K else TOPS[k])
                 fill_b = FILLER.get(k, "stone")
                 for y in range(max(bottom, -63), top):
-                    out[(x, y, z)] = fill_b if y >= top - 2 else "stone"
+                    b = fill_b if y >= top - 2 else "stone"
+                    if b == "stone" and y > low:   # a face that shows: patched rock, not one grey
+                        b = pick(ROCK_MIX, x, y, z)
+                    out[(x, y, z)] = b
         return out
 
 
