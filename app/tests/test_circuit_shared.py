@@ -284,3 +284,25 @@ def test_rework_fills_under_a_lowered_floor_and_lets_hulls_into_water(monkeypatc
     out = rework.changed(lambda b: {}, lambda b: hull, tmp_path, fig, None, "keep", ("air", "water"), False)(
         (0, 0, 9, 9))
     assert out == {(1, 3, 0): "smooth_quartz"}                        # into water, not over planks
+
+
+def test_playback_pack_runs_every_tick_in_order_and_cleans_up():
+    """The lap is played by the server: each tick's function moves the camera and schedules the next,
+    the last schedules the end, and the end stops spectating; slow motion adds ticks, never skips."""
+    from types import SimpleNamespace
+    from generators.circuit.playback import camera_ticks, lap_pack, path_chunks
+    f = SimpleNamespace(blocks=lambda m: m * 2)
+    rows = [[i / 20, i, 0, 100 + i * 8.0, 0, 50.0, 250, 7, 100, 0, -90.0] for i in range(41)]
+    ticks = camera_ticks(rows, f, "onboard")
+    assert len(ticks) == 41 and ticks[10][0] == rows[10][3]
+    slow = camera_ticks(rows, f, "onboard", speed=0.5)
+    assert len(slow) == 81 and all(b[0] >= a[0] for a, b in zip(slow, slow[1:]))
+    pack = lap_pack(ticks, "someone")
+    fn = "data/playback/function/"
+    for k in range(len(ticks)):
+        nxt = f"t/{k + 1}" if k + 1 < len(ticks) else "end"
+        assert pack[f"{fn}t/{k}.mcfunction"].rstrip().endswith(f"schedule function playback:{nxt} 1t")
+    assert "spectate\n" in pack[fn + "end.mcfunction"] and "kill" in pack[fn + "end.mcfunction"]
+    chunks = path_chunks(ticks)
+    assert (100 // 16, 50 // 16) in chunks and len(chunks) == len(set(chunks))
+    assert pack[fn + "load.mcfunction"].count("forceload add") == len(chunks)

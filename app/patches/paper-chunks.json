@@ -1,0 +1,7 @@
+{
+  "file": "/data/config/paper-global.yml",
+  "ops": [
+    { "$set": { "path": "$['chunk-loading-basic']['player-max-chunk-send-rate']", "value": -1, "value-type": "float" } },
+    { "$set": { "path": "$['chunk-loading-basic']['player-max-chunk-load-rate']", "value": -1, "value-type": "float" } }
+  ]
+}

@@ -5,7 +5,7 @@ crossing each sector line at its real time (docs/monaco-circuit-plan.md, "Race t
         --loc <location.json> --laps <laps.json> --driver 12 [--lap N]
     PYTHONPATH=app python3 app/generators/circuit/playback.py <slug> check      # collisions, from the saved world
     PYTHONPATH=app python3 app/generators/circuit/playback.py <slug> play [--player NAME] [--view onboard|chase]
-        [--speed 1.0] [--from S] [--seconds N]
+        [--speed 1.0] [--start S] [--seconds N] [--entity item_display|armor_stand]
 
 build: distance along the lap is the speed summed over time, pinned so the car is at each sector line
 (where the car's own position was at the sector time) at the exact sector time and back at the line
@@ -17,9 +17,11 @@ Rows at 20 a second -> out/circuit/<slug>/playback.json.
 check: every row's car (2 m wide, 1 m tall, eye at 0.9 m) against the world's blocks: what stands
 in it, a ceiling lower than 2.5 m, and road under it (one block up or down: the road climbs in steps). Detail in playback_check.json.
 
-play: the player in spectator mode, moved every tick (no blocks or entities placed); the action bar
-shows speed, gear, throttle, brake and the lap time. Without a player online it runs the same commands
-at the same rate against no one, to test the server keeps up.
+play: the lap written as a temporary datapack, one function per server tick, so the server keeps the
+time and not the network. The player, in spectator mode, spectates an invisible display entity that is
+moved every tick (teleport_duration makes the game glide between poses). The chunks along the path are
+force-loaded first and released after; the pack, the entity and the force-loads are removed at the end
+and the player's game mode put back. The action bar shows speed, gear, throttle, brake and the lap time.
 Credit: OpenF1 (openf1.org, CC BY-NC-SA 4.0): session and driver in the file.
 """
 from __future__ import annotations
@@ -199,9 +201,86 @@ def check(tr: Track) -> dict:
     return out
 
 
+def camera_ticks(rows: list, f, view: str, speed: float = 1.0) -> list:
+    """One camera pose per server tick: (x, y, z, yaw, pitch, row). Rows are 20 a second of lap time;
+    a slower speed spreads them over more ticks, interpolated so slow motion still glides."""
+    eye = 1 + f.blocks(EYE_M)       # the road's top face is y + 1; the camera sits at the driver's eye
+    back, up = f.blocks(12), f.blocks(5)
+    n = max(1, int(round((len(rows) - 1) / speed)) + 1)
+    out = []
+    for k in range(n):
+        u = min(k * speed, len(rows) - 1)
+        i = min(int(u), len(rows) - 2) if len(rows) > 1 else 0
+        a = u - i
+        r0, r1 = rows[i], rows[min(i + 1, len(rows) - 1)]
+        x, y, z = (r0[c] + (r1[c] - r0[c]) * a for c in (3, 4, 5))
+        dy = (r1[10] - r0[10] + 180) % 360 - 180
+        yaw = r0[10] + dy * a
+        if view == "chase":
+            x, z = x + math.sin(math.radians(yaw)) * back, z - math.cos(math.radians(yaw)) * back
+            y, pitch = y + eye + up, 12
+        else:
+            y, pitch = y + eye, 4
+        out.append((x, y, z, yaw, pitch, r0 if a < 0.5 else r1))
+    return out
+
+
+def path_chunks(ticks: list, radius: int = 1) -> list:
+    """The chunks the camera passes through, and those within `radius` chunks of them, in lap order."""
+    seen, out = set(), []
+    for x, _, z, *_ in ticks:
+        cx, cz = math.floor(x) >> 4, math.floor(z) >> 4
+        for dx in range(-radius, radius + 1):
+            for dz in range(-radius, radius + 1):
+                c = (cx + dx, cz + dz)
+                if c not in seen:
+                    seen.add(c)
+                    out.append(c)
+    return out
+
+
+def lap_pack(ticks: list, player: str, tag: str = "pb_cam", entity: str = "item_display") -> dict:
+    """The lap as a datapack: {path inside the pack: text}. playback:start summons the camera and
+    starts tick 0; each tick moves it and schedules the next one tick later, so the server, not the
+    network, keeps the time. playback:load / unload force-load the chunks along the path."""
+    sel = f"@e[type={entity},tag={tag}]"
+    one = f"@e[type={entity},tag={tag},limit=1]"   # spectate takes a single entity
+    fn = "data/playback/function/"
+    files = {"pack.mcmeta": '{"pack":{"pack_format":99,"description":"temporary lap playback"}}'}
+    x0, y0, z0, yaw0, p0, _ = ticks[0]
+    extra = "teleport_duration:2" if entity.endswith("_display") else "Invisible:1b,Marker:1b"
+    files[fn + "start.mcfunction"] = "\n".join([
+        f"kill {sel}",
+        f"summon {entity} {x0:.2f} {y0:.2f} {z0:.2f} {{Tags:[\"{tag}\"],NoGravity:1b,{extra}}}",
+        f"tp {sel} {x0:.2f} {y0:.2f} {z0:.2f} {yaw0:.1f} {p0}",
+        f"gamemode spectator {player}",
+        f"tp {player} {x0:.2f} {y0:.2f} {z0:.2f} {yaw0:.1f} {p0}",
+        f"spectate {one} {player}",
+        "execute store result storage playback:lap start long 1 run time query gametime",
+        "schedule function playback:t/0 1t",
+    ]) + "\n"
+    for k, (x, y, z, yaw, pitch, r) in enumerate(ticks):
+        lines = [f"tp {sel} {x:.2f} {y:.2f} {z:.2f} {yaw:.1f} {pitch}"]
+        if k % 5 == 0:
+            t, v, g, thr, brk = r[0], r[6], r[7], r[8], r[9]
+            bar = ("|" * (thr // 10)).ljust(10, ".")
+            lines.append(f'title {player} actionbar {{"text":"{v} km/h  gear {g}  throttle {bar}  '
+                         f'{"BRAKE  " if brk else ""}{int(t // 60)}:{t % 60:06.3f}","color":"yellow"}}')
+        lines.append(f"schedule function playback:{'t/' + str(k + 1) if k + 1 < len(ticks) else 'end'} 1t")
+        files[f"{fn}t/{k}.mcfunction"] = "\n".join(lines) + "\n"
+    files[fn + "end.mcfunction"] = (f"execute as {player} run spectate\nkill {sel}\n"
+                                    "execute store result storage playback:lap end long 1 run time query gametime\n")
+    chunks = path_chunks(ticks)
+    files[fn + "load.mcfunction"] = "\n".join(f"forceload add {cx * 16} {cz * 16}" for cx, cz in chunks) + "\n"
+    files[fn + "unload.mcfunction"] = "forceload remove all\n"
+    return files
+
+
 def play(tr: Track, a) -> dict:
     doc = json.loads((out_dir(tr.slug) / "playback.json").read_text())
     os.chdir(APP)
+    import shutil
+    from bridge import worlds
     from bridge.common import connect, load_env
     load_env()
     rc = connect()
@@ -209,39 +288,53 @@ def play(tr: Track, a) -> dict:
     if not player:
         names = rc.command("list").split(":", 1)[-1].strip()
         player = names.split(",")[0].strip() if names else ""
-    target = player or "nobody_test_playback"
-    if player:
-        rc.command(f"gamemode spectator {player}")
-    rows = [r for r in doc["rows"] if r[1] >= (a.start or 0) or a.start is None]
+    if not player:
+        raise SystemExit("playback: nobody online to watch")
+    rows = [r for r in doc["rows"] if a.start is None or r[1] >= a.start]
     if a.seconds:
         rows = rows[: int(a.seconds * HZ)]
-    f = tr.f
-    eye = f.blocks(EYE_M) - 1.62 + 1   # feet so the eye sits at the driver's
-    late, t_start = 0, time.perf_counter()
-    for j, r in enumerate(rows):
-        t, s, o, x, y, z, v, g, thr, brk, yaw = r
-        if a.view == "chase":
-            back = f.blocks(12)
-            x, z, yy = x + math.sin(math.radians(yaw)) * back, z - math.cos(math.radians(yaw)) * back, y + f.blocks(5)
-            pitch = 12
-        else:
-            yy, pitch = y + eye, 4
-        rc.command(f"tp {target} {x:.2f} {yy:.2f} {z:.2f} {yaw:.1f} {pitch}")
-        if j % 5 == 0 and player:
-            bar = ("|" * (thr // 10)).ljust(10, ".")
-            rc.command(f'title {player} actionbar {{"text":"{v} km/h  gear {g}  throttle {bar}  '
-                       f'{"BRAKE  " if brk else ""}{int(t // 60)}:{t % 60:06.3f}","color":"yellow"}}')
-        due = t_start + (j + 1) / HZ / a.speed
-        wait = due - time.perf_counter()
-        if wait > 0:
-            time.sleep(wait)
-        else:
-            late += 1
-    took = time.perf_counter() - t_start
-    if player:
+    ticks = camera_ticks(rows, tr.f, a.view, a.speed)
+    mode = rc.command(f"data get entity {player} playerGameType").rsplit(":", 1)[-1].strip()
+    mode = {"0": "survival", "1": "creative", "2": "adventure", "3": "spectator"}.get(mode, "creative")
+    pack = Path(worlds.pack_dir()).with_name("tmp_playback")
+    shutil.rmtree(pack, ignore_errors=True)
+    for rel, text in lap_pack(ticks, player, entity=a.entity).items():
+        (pack / rel).parent.mkdir(parents=True, exist_ok=True)
+        (pack / rel).write_text(text)
+    chunks = len(path_chunks(ticks))
+
+    def reload():   # a reload can take 20 s on a busy server: longer than a command's usual wait
+        old = rc.sock.gettimeout()
+        rc.sock.settimeout(90)
+        try:
+            rc.command("reload")
+        finally:
+            rc.sock.settimeout(old)
+
+    try:
+        reload()
+        for _ in range(40):   # the reload finishes in the background
+            time.sleep(0.5)
+            if "unknown" not in rc.command("function playback:load").lower():
+                break
+        rc.command(f'title {player} actionbar {{"text":"Loading the track ({chunks} chunks)...","color":"yellow"}}')
+        time.sleep(a.preload)
+        t_start = time.perf_counter()
+        rc.command("function playback:start")
+        time.sleep(len(ticks) / HZ + 1.5)
+        took = time.perf_counter() - t_start - 1.5
+        g = [rc.command(f"data get storage playback:lap {k}").rsplit(":", 1)[-1].strip().rstrip("L") for k in ("start", "end")]
+        game_ticks = int(g[1]) - int(g[0]) if all(x.isdigit() for x in g) else None
         rc.command(f"title {player} actionbar {{\"text\":\"Lap {doc['lap_time_s']:.3f} - {doc.get('driver') or ''}\"}}")
-    return {"player": player or None, "rows": len(rows), "seconds": round(took, 2),
-            "planned_s": round(len(rows) / HZ / a.speed, 2), "late_ticks": late}
+    finally:
+        rc.command("function playback:end")
+        rc.command("function playback:unload")
+        rc.command(f"gamemode {mode} {player}")
+        shutil.rmtree(pack, ignore_errors=True)
+        reload()
+    return {"player": player, "ticks": len(ticks), "seconds": round(took, 2), "game_ticks_taken": game_ticks,
+            "planned_s": round(len(ticks) / HZ, 2), "chunks_forceloaded": chunks, "view": a.view,
+            "entity": a.entity, "mode_restored": mode}
 
 
 def main() -> None:
@@ -258,6 +351,8 @@ def main() -> None:
     ap.add_argument("--speed", type=float, default=1.0)
     ap.add_argument("--start", type=float)
     ap.add_argument("--seconds", type=float)
+    ap.add_argument("--entity", default="item_display", choices=["item_display", "armor_stand"])
+    ap.add_argument("--preload", type=float, default=8.0, help="seconds to let the forced chunks load")
     a = ap.parse_args()
     tr = Track(a.slug)
     if a.action == "build":
@@ -270,8 +365,8 @@ def main() -> None:
             f"{r['offroad_stations']} off the road ({r['cells']:,} cells)", tr.slug, r, "playback_check")
     else:
         r = play(tr, a)
-        say(f"played {r['rows']} rows in {r['seconds']} s (planned {r['planned_s']} s), {r['late_ticks']} late ticks, "
-            f"player {r['player']}", tr.slug, r, "playback_play")
+        say(f"played {r['ticks']} ticks from the server ({r['game_ticks_taken']} game ticks) in {r['seconds']} s (planned {r['planned_s']} s), "
+            f"{r['chunks_forceloaded']} chunks force-loaded, player {r['player']}", tr.slug, r, "playback_play")
 
 
 if __name__ == "__main__":
