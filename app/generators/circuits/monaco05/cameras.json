@@ -1,0 +1,794 @@
+{
+ "about": "Fixed broadcast camera positions for Monaco, for broadcast-style replays (docs/f1/broadcast-cameras.md). Each mount is given against the track model (station s in metres from the finish line, side of the direction of travel, metres from the centre line) so it lands on the built circuit at any scale; circuit/cameras.py turns them into world blocks, aims and a sight check -> app/out/circuit/monaco05/cameras.json. No published plan gives the real positions: 'basis' says what each one rests on.",
+ "basis_kinds": {
+  "reported": "the position is named in a published source (listed in 'sources')",
+  "on_air": "a well-known world-feed shot; the mount is worked out from the picture, the corner and the LiDAR roof heights, not from a published plan",
+  "inferred": "a position the world feed needs that no source places; chosen by a sight search (circuit/cameras.py's checks) for coverage"
+ },
+ "conventions": {
+  "s": "station along track.json's centre, 1 m apart, 0 at the finish line, lap direction clockwise",
+  "side": "left or right of the direction of travel",
+  "d_m": "metres from the centre line, sideways",
+  "ahead_m": "metres along the track's direction at s (negative: back), applied before d_m",
+  "height": "above_road_m: over the built road at s, and at least 1 m over the fence or hedge at its foot; roof: on the roof's edge facing the track (from d_m, stepped towards the road while the surface is 5 m over it), plus_m over the highest roof within 4 m. Either is the least height: circuit/cameras.py raises a mount up to 8 m (a mast or tower) until it sees the car on 80% of its live range, and records raised_m",
+  "covers": "stations [from, to] the camera can follow a car through (wrapping past the line)",
+  "live": "stations [from, to] it is on air in the default lap edit; the default edit's ranges cover the lap once",
+  "lens": "wide (whole corner), medium, tele (one car, tight)",
+  "move": "pan: follows the car from a fixed mount; locked: does not move"
+ },
+ "cameras": [
+  {
+   "id": "C01",
+   "name": "Finish line, high over the pit straight",
+   "corner": "pit straight",
+   "mount": {
+    "s": 3300,
+    "side": "left",
+    "d_m": 30,
+    "height": {
+     "roof": true,
+     "plus_m": 3
+    }
+   },
+   "covers": [
+    3200,
+    145
+   ],
+   "live": [
+    3250,
+    60
+   ],
+   "lens": "wide",
+   "move": "pan",
+   "basis": "on_air",
+   "why": "the finish and grid seen from above the straight, the shot under the chequered flag; on the inland side, where the roofs see over the plane trees of Boulevard Albert 1er (mount chosen by sight search)"
+  },
+  {
+   "id": "C02",
+   "name": "Sainte Devote, elevated, looking back down the straight",
+   "corner": "T1 Sainte Devote",
+   "mount": {
+    "s": 215,
+    "side": "left",
+    "d_m": 30,
+    "height": {
+     "roof": true,
+     "plus_m": 2
+    }
+   },
+   "covers": [
+    3250,
+    240
+   ],
+   "live": [
+    60,
+    200
+   ],
+   "lens": "wide",
+   "move": "pan",
+   "basis": "on_air",
+   "why": "the start shot: the grid and the run to the first corner from a building on the outside of T1"
+  },
+  {
+   "id": "C03",
+   "name": "Sainte Devote, outside, low",
+   "corner": "T1 Sainte Devote",
+   "mount": {
+    "s": 235,
+    "side": "left",
+    "d_m": 12,
+    "height": {
+     "above_road_m": 2.5
+    }
+   },
+   "covers": [
+    120,
+    340
+   ],
+   "live": [
+    200,
+    330
+   ],
+   "lens": "medium",
+   "move": "pan",
+   "basis": "on_air",
+   "why": "braking, turn-in and the exit towards Beau Rivage from the run-off on the outside"
+  },
+  {
+   "id": "C04",
+   "name": "Beau Rivage crest, looking back down the climb",
+   "corner": "T2 Beau Rivage",
+   "mount": {
+    "s": 650,
+    "side": "left",
+    "d_m": 9,
+    "height": {
+     "above_road_m": 3
+    }
+   },
+   "covers": [
+    300,
+    660
+   ],
+   "live": [
+    440,
+    650
+   ],
+   "lens": "tele",
+   "move": "pan",
+   "basis": "on_air",
+   "why": "cars climbing the hill head-on, compressed by a long lens"
+  },
+  {
+   "id": "C05",
+   "name": "Massenet, outside",
+   "corner": "T3 Massenet",
+   "mount": {
+    "s": 770,
+    "side": "right",
+    "d_m": 12,
+    "height": {
+     "above_road_m": 3
+    }
+   },
+   "covers": [
+    650,
+    820
+   ],
+   "live": [
+    650,
+    790
+   ],
+   "lens": "medium",
+   "move": "pan",
+   "basis": "on_air",
+   "why": "the long left-hander sweeping into Casino Square"
+  },
+  {
+   "id": "C06",
+   "name": "Casino Square, elevated",
+   "corner": "T4 Casino",
+   "mount": {
+    "s": 820,
+    "side": "left",
+    "d_m": 12,
+    "height": {
+     "roof": true,
+     "plus_m": 2
+    }
+   },
+   "covers": [
+    760,
+    920
+   ],
+   "live": [
+    790,
+    890
+   ],
+   "lens": "wide",
+   "move": "pan",
+   "basis": "on_air",
+   "why": "cars crossing the square with the Casino and gardens in frame"
+  },
+  {
+   "id": "C07",
+   "name": "Casino exit, down Avenue des Spelugues",
+   "corner": "T4 to T5",
+   "mount": {
+    "s": 880,
+    "side": "right",
+    "d_m": 8,
+    "height": {
+     "above_road_m": 4
+    }
+   },
+   "covers": [
+    870,
+    1100
+   ],
+   "live": [
+    890,
+    975
+   ],
+   "lens": "tele",
+   "move": "pan",
+   "basis": "on_air",
+   "why": "cars going away over the crest and down the hill towards Mirabeau"
+  },
+  {
+   "id": "C08",
+   "name": "Mirabeau Haute, elevated",
+   "corner": "T5 Mirabeau Haute",
+   "mount": {
+    "s": 1120,
+    "side": "left",
+    "d_m": 30,
+    "height": {
+     "roof": true,
+     "plus_m": 3
+    }
+   },
+   "covers": [
+    975,
+    1190
+   ],
+   "live": [
+    975,
+    1190
+   ],
+   "lens": "medium",
+   "move": "pan",
+   "basis": "reported",
+   "why": "the elevated view of cars winding through Mirabeau, named among the season's most recognisable shots; mount chosen by sight search on the outside of the corner"
+  },
+  {
+   "id": "C09",
+   "name": "Fairmont Hairpin from above",
+   "corner": "T6 Fairmont Hairpin",
+   "mount": {
+    "s": 1243,
+    "side": "right",
+    "d_m": 45,
+    "height": {
+     "roof": true,
+     "plus_m": 2
+    }
+   },
+   "covers": [
+    1180,
+    1330
+   ],
+   "live": [
+    1190,
+    1300
+   ],
+   "lens": "wide",
+   "move": "pan",
+   "basis": "reported",
+   "why": "the bird's-eye view of the hairpin from the Fairmont's roof (photographers' position; the world feed's high hairpin shot)"
+  },
+  {
+   "id": "C10",
+   "name": "Fairmont Hairpin, inside jib",
+   "corner": "T6 Fairmont Hairpin",
+   "mount": {
+    "s": 1243,
+    "side": "left",
+    "d_m": 12,
+    "height": {
+     "above_road_m": 4
+    }
+   },
+   "covers": [
+    1200,
+    1300
+   ],
+   "live": null,
+   "lens": "medium",
+   "move": "pan",
+   "basis": "reported",
+   "why": "a jib in front of the hotel inside the hairpin, new to the world feed in 2018 (reader comment); a low alternative to C09"
+  },
+  {
+   "id": "C11",
+   "name": "Mirabeau Bas and Portier, elevated",
+   "corner": "T7-T8",
+   "mount": {
+    "s": 1326,
+    "side": "left",
+    "d_m": 30,
+    "height": {
+     "roof": true,
+     "plus_m": 2
+    }
+   },
+   "covers": [
+    1290,
+    1440
+   ],
+   "live": [
+    1300,
+    1400
+   ],
+   "lens": "wide",
+   "move": "pan",
+   "basis": "on_air",
+   "why": "the drop from Mirabeau Bas to Portier from the buildings above"
+  },
+  {
+   "id": "C12",
+   "name": "Portier exit, towards the tunnel",
+   "corner": "T8 Portier",
+   "mount": {
+    "s": 1412,
+    "side": "left",
+    "d_m": 12,
+    "height": {
+     "above_road_m": 3
+    }
+   },
+   "covers": [
+    1380,
+    1500
+   ],
+   "live": [
+    1400,
+    1500
+   ],
+   "lens": "medium",
+   "move": "pan",
+   "basis": "on_air",
+   "why": "cars leaving Portier by the sea and disappearing into the tunnel"
+  },
+  {
+   "id": "C13",
+   "name": "Tunnel, mid-way",
+   "corner": "T9 Tunnel",
+   "mount": {
+    "s": 1700,
+    "side": "right",
+    "d_m": 7,
+    "height": {
+     "above_road_m": 4
+    }
+   },
+   "covers": [
+    1600,
+    1780
+   ],
+   "live": [
+    1600,
+    1745
+   ],
+   "lens": "medium",
+   "move": "pan",
+   "basis": "on_air",
+   "why": "cars sweeping past under the tunnel lights"
+  },
+  {
+   "id": "C14",
+   "name": "Tunnel exit, looking back into the mouth",
+   "corner": "T9 to T10",
+   "mount": {
+    "s": 1900,
+    "side": "left",
+    "d_m": 9,
+    "height": {
+     "above_road_m": 3
+    }
+   },
+   "covers": [
+    1820,
+    2020
+   ],
+   "live": [
+    1830,
+    2020
+   ],
+   "lens": "tele",
+   "move": "pan",
+   "basis": "reported",
+   "why": "cars bursting out of the tunnel into daylight; shown as a new position in 2018, which readers said had been there but was rarely used"
+  },
+  {
+   "id": "C15",
+   "name": "Nouvelle Chicane, head-on from the escape road",
+   "corner": "T10-T11 Nouvelle Chicane",
+   "mount": {
+    "s": 2072,
+    "side": "right",
+    "d_m": 4,
+    "ahead_m": 35,
+    "height": {
+     "above_road_m": 2.5
+    }
+   },
+   "covers": [
+    2000,
+    2090
+   ],
+   "live": [
+    2020,
+    2140
+   ],
+   "lens": "tele",
+   "move": "pan",
+   "basis": "on_air",
+   "why": "cars braking hard straight at the lens, the overtaking spot"
+  },
+  {
+   "id": "C16",
+   "name": "Nouvelle Chicane, elevated from inland",
+   "corner": "T10-T11 Nouvelle Chicane",
+   "mount": {
+    "s": 2000,
+    "side": "right",
+    "d_m": 30,
+    "height": {
+     "roof": true,
+     "plus_m": 2
+    }
+   },
+   "covers": [
+    1940,
+    2160
+   ],
+   "live": null,
+   "lens": "wide",
+   "move": "pan",
+   "basis": "inferred",
+   "why": "the chicane and the harbour behind it from above; an alternative to C15"
+  },
+  {
+   "id": "C17",
+   "name": "Tabac, outside",
+   "corner": "T12 Tabac",
+   "mount": {
+    "s": 2390,
+    "side": "right",
+    "d_m": 10,
+    "height": {
+     "above_road_m": 3
+    }
+   },
+   "covers": [
+    2140,
+    2420
+   ],
+   "live": [
+    2305,
+    2420
+   ],
+   "lens": "tele",
+   "move": "pan",
+   "basis": "on_air",
+   "why": "cars along the harbour front and through the quick left at Tabac, close to the barrier"
+  },
+  {
+   "id": "C18",
+   "name": "Swimming Pool entry, elevated",
+   "corner": "T13-T14 Louis Chiron",
+   "mount": {
+    "s": 2517,
+    "side": "right",
+    "d_m": 30,
+    "height": {
+     "roof": true,
+     "plus_m": 2
+    }
+   },
+   "covers": [
+    2440,
+    2600
+   ],
+   "live": [
+    2420,
+    2600
+   ],
+   "lens": "wide",
+   "move": "pan",
+   "basis": "on_air",
+   "why": "the fast left-right flick into the pool complex from the harbour stand"
+  },
+  {
+   "id": "C19",
+   "name": "Swimming Pool, elevated wide",
+   "corner": "T15-T16 Piscine",
+   "mount": {
+    "s": 2720,
+    "side": "left",
+    "d_m": 30,
+    "height": {
+     "roof": true,
+     "plus_m": 2
+    }
+   },
+   "covers": [
+    2600,
+    2760
+   ],
+   "live": [
+    2600,
+    2700
+   ],
+   "lens": "wide",
+   "move": "pan",
+   "basis": "on_air",
+   "why": "the slow second chicane with the pool beside it"
+  },
+  {
+   "id": "C20",
+   "name": "Swimming Pool exit, along the barrier",
+   "corner": "T16 Piscine exit",
+   "mount": {
+    "s": 2750,
+    "side": "left",
+    "d_m": 8,
+    "height": {
+     "above_road_m": 1.5
+    }
+   },
+   "covers": [
+    2690,
+    2750
+   ],
+   "live": [
+    2700,
+    2765
+   ],
+   "lens": "tele",
+   "move": "pan",
+   "basis": "reported",
+   "why": "the famous shot of cars brushing the barrier on the exit, in front of the stand; viewers have criticised it when framed too tight to see the barrier"
+  },
+  {
+   "id": "C21",
+   "name": "La Rascasse, elevated",
+   "corner": "T18 La Rascasse",
+   "mount": {
+    "s": 2904,
+    "side": "left",
+    "d_m": 30,
+    "height": {
+     "roof": true,
+     "plus_m": 2
+    }
+   },
+   "covers": [
+    2800,
+    2970
+   ],
+   "live": [
+    2875,
+    2960
+   ],
+   "lens": "wide",
+   "move": "pan",
+   "basis": "on_air",
+   "why": "the tight right around the restaurant and the pit entry"
+  },
+  {
+   "id": "C22",
+   "name": "Anthony Noghès, outside",
+   "corner": "T19 Anthony Noghès",
+   "mount": {
+    "s": 2994,
+    "side": "left",
+    "d_m": 12,
+    "height": {
+     "above_road_m": 3
+    }
+   },
+   "covers": [
+    2940,
+    3200
+   ],
+   "live": [
+    2960,
+    3045
+   ],
+   "lens": "medium",
+   "move": "pan",
+   "basis": "on_air",
+   "why": "the last corner and the drag onto the pit straight"
+  },
+  {
+   "id": "C23",
+   "name": "Port Hercule from the Rock",
+   "corner": "harbour",
+   "mount": {
+    "xz_from_landmark": "palace",
+    "height": {
+     "roof": true,
+     "plus_m": 3
+    }
+   },
+   "covers": [
+    1950,
+    2800
+   ],
+   "live": null,
+   "lens": "wide",
+   "move": "pan",
+   "basis": "on_air",
+   "why": "the wide establishing shot across the harbour and yachts from Monaco-Ville; also the shot to open a replay"
+  },
+  {
+   "id": "C24",
+   "name": "Pit straight, elevated after Anthony Noghès",
+   "corner": "pit straight",
+   "mount": {
+    "s": 3200,
+    "side": "left",
+    "d_m": 30,
+    "height": {
+     "roof": true,
+     "plus_m": 3
+    }
+   },
+   "covers": [
+    3000,
+    3250
+   ],
+   "live": [
+    3045,
+    3250
+   ],
+   "lens": "medium",
+   "move": "pan",
+   "basis": "inferred",
+   "why": "cars accelerating onto the straight past the pit entry; fills the stretch the T19 camera loses behind the bend (mount chosen by sight search)"
+  },
+  {
+   "id": "C25",
+   "name": "Beau Rivage, at the foot of the climb",
+   "corner": "T1 to T2",
+   "mount": {
+    "s": 300,
+    "side": "right",
+    "d_m": 12,
+    "height": {
+     "above_road_m": 4
+    }
+   },
+   "covers": [
+    300,
+    560
+   ],
+   "live": [
+    330,
+    440
+   ],
+   "lens": "medium",
+   "move": "pan",
+   "basis": "inferred",
+   "why": "cars going away up the hill from Sainte Devote; the crest camera (C04) cannot see the lower climb (mount chosen by sight search)"
+  },
+  {
+   "id": "C26",
+   "name": "Tunnel entry, inside",
+   "corner": "T9 Tunnel",
+   "mount": {
+    "s": 1480,
+    "side": "left",
+    "d_m": 8,
+    "height": {
+     "above_road_m": 4
+    }
+   },
+   "covers": [
+    1460,
+    1620
+   ],
+   "live": [
+    1500,
+    1600
+   ],
+   "lens": "medium",
+   "move": "pan",
+   "basis": "inferred",
+   "why": "cars entering the tunnel from Portier; the tunnel curves, so one camera cannot see it all"
+  },
+  {
+   "id": "C27",
+   "name": "Tunnel, the long right before the exit",
+   "corner": "T9 Tunnel",
+   "mount": {
+    "s": 1740,
+    "side": "left",
+    "d_m": 8,
+    "height": {
+     "above_road_m": 4
+    }
+   },
+   "covers": [
+    1720,
+    1860
+   ],
+   "live": [
+    1745,
+    1830
+   ],
+   "lens": "medium",
+   "move": "pan",
+   "basis": "inferred",
+   "why": "the flat-out curve to the tunnel exit"
+  },
+  {
+   "id": "C28",
+   "name": "Harbour front, from the quay",
+   "corner": "T11 to T12",
+   "mount": {
+    "s": 2240,
+    "side": "left",
+    "d_m": 30,
+    "height": {
+     "roof": true,
+     "plus_m": 3
+    }
+   },
+   "covers": [
+    2140,
+    2320
+   ],
+   "live": [
+    2140,
+    2305
+   ],
+   "lens": "wide",
+   "move": "pan",
+   "basis": "inferred",
+   "why": "cars along the harbour towards Tabac with the yachts in the foreground (mount chosen by sight search)"
+  },
+  {
+   "id": "C29",
+   "name": "Piscine to Rascasse, elevated",
+   "corner": "T16 to T18",
+   "mount": {
+    "s": 2740,
+    "side": "right",
+    "d_m": 20,
+    "height": {
+     "roof": true,
+     "plus_m": 3
+    }
+   },
+   "covers": [
+    2740,
+    2900
+   ],
+   "live": [
+    2765,
+    2875
+   ],
+   "lens": "medium",
+   "move": "pan",
+   "basis": "inferred",
+   "why": "the short run from the pool to La Rascasse (mount chosen by sight search)"
+  }
+ ],
+ "not_fixed": {
+  "onboard": "about 50 onboard cameras run by F1 (2013); playback.py --view onboard",
+  "helicopter": "a forum report of a helicopter camera in 2023; a moving shot, not in this file",
+  "top_down_static": "a static top-down camera was praised after F1 took over in 2023; no source places it",
+  "pit_lane_and_grandstands": "radio cameras in the pit lane, paddock and grandstands; not fixed"
+ },
+ "sources": [
+  {
+   "what": "51 trackside cameras (Sony HDC-4300 and HDC-P43), four 500 fps super slow-motion systems, two remote cameras for the grandstands; Euromedia produced the international feed for the ACM; OB trucks by Rascasse",
+   "ref": "SVG Europe, 'Inside the broadcast production of the Monaco Grand Prix 2017', https://www.svgeurope.org/blog/headlines/inside-the-broadcast-production-of-the-monaco-grand-prix-2017/"
+  },
+  {
+   "what": "24 cameras under ACM direction, 10 slow-motion cameras where overtaking is possible, about 10 radio cameras in the stands, about 50 onboards by FOM",
+   "ref": "SVG Europe, 'Inside the workflow at the Monaco Grand Prix' (2013), https://www.svgeurope.org/blog/headlines/inside-the-workflow-at-the-monaco-grand-prix/"
+  },
+  {
+   "what": "F1 produced the Monaco world feed for the first time in 2023, with new and revised angles alongside the existing ones",
+   "ref": "Motorsport Broadcasting, 18 May 2023, https://motorsportbroadcasting.com/2023/05/18/f1-to-produce-monaco-grand-prix-broadcast-for-first-time/"
+  },
+  {
+   "what": "tunnel-exit camera shown as a new position in 2018; inside-hairpin camera; reader comment on a jib in front of the Fairmont inside the hairpin",
+   "ref": "Motorsport Broadcasting, 'Analysis: Let's talk about TMC' (2018), https://motorsportbroadcasting.com/2018/05/31/analysis-lets-talk-about-tmc/"
+  },
+  {
+   "what": "before 2023 the ACM, through TMC, directed the cameras; F1 had no say",
+   "ref": "GrandPrix.com, 2021, https://www.grandprix.com/news/f1-responds-to-criticism-of-monaco-tv-coverage.html"
+  },
+  {
+   "what": "viewers on the 2023 feed: lower angles, wide shots of the streets, the Piscine exit camera framed too tight, a helicopter camera in practice",
+   "ref": "Autosport Forums, 2023, https://forums.autosport.com/topic/223936-foms-monaco-tv-production-clap-emoji-heart-emoji"
+  },
+  {
+   "what": "the elevated Mirabeau shot as one of the season's most recognisable; the Fairmont roof's bird's-eye view of the hairpin",
+   "ref": "web search summaries of the Mercedes-AMG F1 and Autosport features (pages not opened)"
+  },
+  {
+   "what": "the Piscine exit as the corner behind the famous TV shot of cars brushing the barrier",
+   "ref": "grandstand guides found by web search (pages not opened)"
+  },
+  {
+   "what": "roof heights at each mount",
+   "ref": "IGN LiDAR HD surface (Etalab Open Licence 2.0), app/out/circuit/monaco05/surface.f32"
+  }
+ ]
+}
