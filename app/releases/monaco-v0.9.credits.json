@@ -1,0 +1,42 @@
+{
+ "notice": "Craft with Claude · © 2026 Nathan Verrill · github.com/nathanverrill/craft-with-claude · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.",
+ "release": "monaco-v0.9",
+ "world": "world-v11",
+ "root": "3d9bba3d93fdf72cef00dafb6f5944b60f839dac4366cb1acf79ae247c77edfb",
+ "leaves": 97,
+ "algorithm": "sha256 Merkle tree; leaf = sha256(0x00 || canonical JSON), node = sha256(0x01 || left || right); canonical JSON: sorted keys, separators ',' ':', UTF-8; leaves sorted by (ts, canonical bytes); an odd node is carried up unchanged; no leaves: sha256('')",
+ "leaf_version": 1,
+ "made": "2026-12-20",
+ "placements_until": "2026-12-20T22:58:02.999Z",
+ "director": "Nathan Verrill",
+ "coordinator": "Claude",
+ "models": {
+  "coordinator": {
+   "claude-opus-5-5": 97
+  },
+  "agents": {
+   "claude-opus-5-5": 92,
+   "inherited from the coordinator": 4,
+   "the coordinator's own script": 1
+  }
+ },
+ "makers_by_agent": {
+  "keralis": 38,
+  "grian": 30,
+  "bdubs": 11,
+  "zonex": 9,
+  "rizzial": 8,
+  "claude": 1
+ },
+ "makers": {
+  "keralis": 38,
+  "grian": 30,
+  "bdubs": 11,
+  "zonex": 9,
+  "rizzial": 8,
+  "claude": 1
+ },
+ "leaves_file": "monaco-v0.9.credits.jsonl.gz",
+ "world_zip_sha256": "03b36e4fc13e38f29177c970676b6fb275ce1684018358595aa770b54fa4f1f6",
+ "recompute": "python3 -m bridge release verify monaco v0.9"
+}

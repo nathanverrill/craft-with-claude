@@ -133,3 +133,12 @@ def test_leaf_has_no_prompt(monkeypatch):
     leaf = release.leaf_of({"credits": {"w#4": ["scar-spa"]}, "items": []}, item, release.Runs([turn]))
     assert leaf["by"] == ["scar-spa"] and leaf["coordinator"] == ["claude-opus-5-5"]
     assert "secret words" not in json.dumps(leaf) and leaf["kind"] == "box"
+
+
+def test_first_release_of_a_name_may_be_a_point_version(tmp_path, monkeypatch):
+    """`monaco v0.9` is a new line's full release; a point version below an existing line's first is refused."""
+    monkeypatch.setattr(release, "RELEASES", tmp_path)
+    assert not release.needs_base("monaco", "v0.9", None)
+    (tmp_path / "f1-v1.json").write_text("{}")
+    assert release.needs_base("f1", "v0.5", release.previous("f1", "v0.5"))
+    assert not release.needs_base("f1", "v1.1", release.previous("f1", "v1.1"))

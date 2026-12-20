@@ -55,6 +55,12 @@ def previous(name: str, before: str) -> Path | None:
     return max(found)[1] if found else None
 
 
+def needs_base(name: str, version: str, prev: Path | None) -> bool:
+    """A point version with nothing older to build on is refused, except as the name's very first
+    release (`monaco v0.9`), which is always the whole world."""
+    return prev is None and "." in version.lstrip("v") and any(RELEASES.glob(f"{name}-v*.json"))
+
+
 def diff(old: dict, new: dict) -> tuple[list, list]:
     """(files new or changed, files removed) between two {path: sha256} lists."""
     changed = sorted(p for p, h in new.items() if old.get(p) != h)
@@ -110,7 +116,7 @@ def cmd_release(args) -> None:
         return
     prev = previous(args.name, args.version)
     base = json.loads(prev.read_text())["files"] if prev else None
-    if prev is None and "." in args.version.lstrip("v"):
+    if needs_base(args.name, args.version, prev):
         raise SystemExit(f"No earlier {args.name} release to build {args.version} on: make the full one first")
     manifest = build(tar_path, args.name, args.version, base, level)
     manifest["builds_on"] = prev.stem if prev else None

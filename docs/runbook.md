@@ -50,6 +50,29 @@ Never forward RCON or the live connection on the router.
 
 Back up before large clears, terrain changes or anything over existing builds. Undo covers ordinary builds, up to 10 million changed blocks and without chest contents.
 
+## A released world on another computer
+
+A world release (`bridge release <line> <version> --publish`, the same releases Apex gets) runs on any computer with this repo. Example: Monaco at 0.5 m, `monaco v0.9` (world `world-v11`, about 35 MB).
+
+On the other computer:
+
+1. Install Docker, Python 3, git and the GitHub CLI; sign `gh` in to an account that can read the private repo `nathanverrill/craft-with-claude-worlds`.
+2. `git clone https://github.com/nathanverrill/craft-with-claude && cd craft-with-claude`, then `git checkout monaco-half-metre` (or the branch the release was made on).
+3. `python3 -m bridge play`: sets up, starts the server, does the first-run restart and says how to join. The first player to join alone becomes "me".
+4. `gh release download monaco-v0.9 --repo nathanverrill/craft-with-claude-worlds --dir app/out/release`. Large releases come in parts: `cat <zip>.part* > <zip>`.
+5. `unzip app/out/release/monaco-v0.9.zip -d app/server/`: the zip holds the world folder at its top, so this makes `app/server/world-v11/`.
+6. `python3 -m bridge world load v11`: points the server at it and restarts.
+7. Check: `python3 -m bridge column 3348 -217 --top 60 --bottom -20` shows stone bricks at y -1, then `python3 -m bridge cmd "tp @me 3348.5 0 -217.5"` stands you in Monaco.
+8. A later update (`v0.9.1` ...): stop the server (`docker compose --project-directory app stop mc`), unzip it over the same folder, delete the files its `RELEASE-*.txt` lists under "delete", start the server.
+
+What a release does not carry:
+
+- **Players' data:** everyone starts fresh (inventory, position).
+- **The build list:** `list`, `undo`, `go monaco` and `whomade` know nothing of the released builds. Teleport by coordinates. The credit record is the release's own (`app/releases/<line>-<version>.credits.json`, `bridge release verify`).
+- **Working files in `app/out/`**, so the pole-lap replay (`playback.py`) needs its `playback.json` built again from the OpenF1 data in the private data repo.
+
+Java players on the home network join at the other computer's address. Bedrock and Xbox players join through Geyser on port 19132, or by friending the dev gamertag (`DEV_GAMERTAG`) if that computer runs the Xbox broadcast. The server's own settings (`VIEW_DISTANCE` in `app/docker-compose.yml`, the startup patches in `app/patches/`) come with the repo.
+
 ## Deploy to Apex
 
 Only when asked. Run `/deploy` in Claude Code: it makes the next numbered world release with `bridge release` (the whole world for a v1, only the changed files after that), asks before publishing, and publishes it on the private repo `nathanverrill/craft-with-claude-worlds`. Upload it yourself in the Apex panel's file manager and unzip it there, server stopped: uploads over FTPS to the current Apex server arrive cut short, so the old FTP mirror (`app/scripts/deploy.sh`) is not used. For a v1, set the World field in the panel to the world's folder name; to roll back an update, unzip the previous release over it. Details in `docs/reference.md`, World releases.
