@@ -249,20 +249,75 @@ def cmd_render(args) -> None:
     if not (CHUNKY_HOME / "resources" / "minecraft.jar").is_file():
         raise SystemExit("Chunky has no Minecraft textures: run it once with "
                          "-Dchunky.home=app/downloads/chunky/home -download-mc 26.3")
-    camera = Path(args.camera)
-    if not camera.is_absolute():
-        camera = START / camera
-    shots = json.loads(camera.read_text()).get("shots", [])
-    match = [s for s in shots if s.get("name") == args.shot]
-    if not match:
-        raise SystemExit(f"No shot {args.shot!r} in {camera.name}: "
-                         + ", ".join(str(s.get("name")) for s in shots))
-    shot = match[0]
+    if bool(args.set) == bool(args.camera):
+        raise SystemExit("Give --camera FILE --shot NAME for one still, or --set FILE for every shot in a set")
+    if args.camera and not args.shot:
+        raise SystemExit("--camera needs --shot NAME (or use --set FILE to render every shot)")
     size = parse_size(args.size)
-    name = "".join(c if c.isalnum() or c in "-_" else "_" for c in args.shot)
+    if args.camera:
+        camera = _start_path(args.camera)
+        shot = _pick(load_shots(camera), args.shot, camera)
+        name = safe_name(args.shot)
+        out = _start_path(args.out) if args.out else Path("out") / f"{name}.png"
+        render_shot(java, chunky, shot, name, out, size, args.spp,
+                    args.radius or shot.get("radius", RADIUS), args.threads, args.memory)
+        return
+    camera = _start_path(args.set)
+    shots = load_shots(camera)
+    if args.shot:
+        shots = [_pick(shots, n.strip(), camera) for n in args.shot.split(",")]
+    out_dir = _start_path(args.out_dir) if args.out_dir else RENDER_DIR / "set" / camera.stem
+    out_dir.mkdir(parents=True, exist_ok=True)
+    times = {}
+    for i, shot in enumerate(shots, 1):
+        name = safe_name(str(shot.get("name", "")))
+        print(f"[{i}/{len(shots)}] {name}", flush=True)
+        times[name] = round(render_shot(java, chunky, shot, name, out_dir / f"{name}.png", size, args.spp,
+                                        args.radius or shot.get("radius", RADIUS), args.threads, args.memory))
+    (out_dir / "set.json").write_text(json.dumps(set_manifest(camera, shots, size, args.spp, times), indent=2) + "\n")
+    print(f"Rendered {len(shots)} shot(s) of {camera.name} into {shown(out_dir)} (set.json records the camera set)")
+
+
+def _start_path(value: str) -> Path:
+    path = Path(value)
+    return path if path.is_absolute() else START / path
+
+
+def safe_name(name: str) -> str:
+    return "".join(c if c.isalnum() or c in "-_" else "_" for c in name)
+
+
+def load_shots(camera: Path) -> list[dict]:
+    shots = json.loads(camera.read_text()).get("shots", [])
+    names = [s.get("name") for s in shots]
+    if len(set(names)) != len(names) or not all(names):
+        raise SystemExit(f"Every shot in {camera.name} needs its own name")
+    return shots
+
+
+def _pick(shots: list[dict], name: str, camera: Path) -> dict:
+    for s in shots:
+        if s.get("name") == name:
+            return s
+    raise SystemExit(f"No shot {name!r} in {camera.name}: " + ", ".join(str(s.get("name")) for s in shots))
+
+
+def set_manifest(camera: Path, shots: list[dict], size: tuple[int, int], spp: int, times: dict) -> dict:
+    """What a rendered set was made from: the camera file's hash names the baseline, so two
+    rounds are comparable only when the hashes match (a new or moved shot is a new baseline)."""
+    import hashlib
+    from datetime import datetime, timezone
+    return {"camera_set": shown(camera), "sha256": hashlib.sha256(camera.read_bytes()).hexdigest(),
+            "shots": [s["name"] for s in shots], "size": f"{size[0]}x{size[1]}", "spp": spp,
+            "rendered_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "seconds": times}
+
+
+def render_shot(java: str, chunky: list[Path], shot: dict, name: str, out: Path, size: tuple[int, int],
+                spp: int, radius: int, threads: int | None, memory: str) -> float:
+    """Render one shot with Chunky into `out`; returns the seconds it took."""
     scenes = (RENDER_DIR / "scenes").resolve()
     world = (RENDER_DIR / "world").resolve()
-    scene = scene_json(shot, name, str(world), size, args.spp, args.radius)
+    scene = scene_json(shot, name, str(world), size, spp, radius)
     regions = regions_for(scene["chunkList"])
     copied = copy_world(regions, world)
     gone = strip_status_beacons(world / "region")
@@ -277,14 +332,14 @@ def cmd_render(args) -> None:
             old.unlink()
     (scenes / f"{name}.json").write_text(json.dumps(scene, indent=2))
     print(f"Rendering {name}: {len(scene['chunkList'])} chunks from {copied} region files, "
-          f"{size[0]}x{size[1]} at {args.spp} spp")
+          f"{size[0]}x{size[1]} at {spp} spp")
     started = time.monotonic()
     # -f: a new scene has no saved octree yet; -reload-chunks builds it from the world copy.
-    cmd = [java, f"-Xmx{args.memory}", f"-Dchunky.home={CHUNKY_HOME.resolve()}",
+    cmd = [java, f"-Xmx{memory}", f"-Dchunky.home={CHUNKY_HOME.resolve()}",
            "-cp", os.pathsep.join(map(str, chunky)), "se.llbit.chunky.main.Chunky",
            "-scene-dir", str(scenes), "-reload-chunks", "-f", "-render", name]
-    if args.threads:
-        cmd[-2:-2] = ["-threads", str(args.threads)]
+    if threads:
+        cmd[-2:-2] = ["-threads", str(threads)]
     log = (scenes / f"{name}.log").open("w")
     result = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT)
     log.close()
@@ -294,24 +349,26 @@ def cmd_render(args) -> None:
         tail = (scenes / f"{name}.log").read_text().splitlines()[-15:]
         raise SystemExit(f"Chunky failed (exit {result.returncode}); its log is "
                          f"{shown(scenes / (name + '.log'))}:\n" + "\n".join(tail))
-    out = Path(args.out) if args.out else Path("out") / f"{name}.png"
-    if args.out and not out.is_absolute():
-        out = START / out
     out.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(pngs[-1], out)
     print(f"Wrote {shown(out)} in {elapsed:.0f} s")
     sys.stdout.flush()
+    return elapsed
 
 
 def add_parser(sub) -> None:
     p = sub.add_parser("render", help="a path-traced still of the world with Chunky (optional, "
-                                      "in app/downloads/chunky/), from a camera file's shot")
-    p.add_argument("--camera", required=True, help="camera file: {\"shots\": [{name, x, y, z, yaw, pitch, "
+                                      "in app/downloads/chunky/), from a camera file's shot, or every shot of a set")
+    p.add_argument("--set", help="render every shot of this camera file (a fixed review set, e.g. "
+                   "app/generators/circuits/monaco05/review_cameras.json) into --out-dir, with set.json naming the set")
+    p.add_argument("--out-dir", help="with --set: the folder for the PNGs (default app/out/render/set/<file name>/); "
+                   "give each review round its own, e.g. app/out/render/review/r8")
+    p.add_argument("--camera", help="camera file: {\"shots\": [{name, x, y, z, yaw, pitch, "
                    "fov, sun_azimuth_deg, sun_altitude_deg}]}, Minecraft's yaw and pitch")
-    p.add_argument("--shot", required=True, help="the shot's name")
+    p.add_argument("--shot", help="the shot's name (with --set: only these, comma-separated)")
     p.add_argument("--spp", type=int, default=256, help="samples per pixel (default 256)")
     p.add_argument("--size", default="1920x1080", help="WIDTHxHEIGHT (default 1920x1080)")
     p.add_argument("--out", help="the PNG (default app/out/<shot>.png)")
-    p.add_argument("--radius", type=int, default=RADIUS, help=f"blocks around the camera loaded (default {RADIUS})")
+    p.add_argument("--radius", type=int, help=f"blocks around the camera loaded (default: the shot's 'radius', else {RADIUS})")
     p.add_argument("--threads", type=int, help="render threads (default: all cores)")
     p.add_argument("--memory", default="8g", help="Java heap for Chunky (default 8g)")
