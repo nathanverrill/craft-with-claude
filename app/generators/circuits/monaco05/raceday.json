@@ -113,7 +113,7 @@
    "Alpine",
    "Cadillac"
   ],
-  "source": "FIA 2026 Monaco event notes, pit lane drawing (page 3): 15 units from the entry: 1A FIA, 1B FOM, 2 FIA, 3 McLaren, 4 Mercedes, 5 Red Bull, 6 Ferrari, 7 Williams, 8 Racing Bulls, 9 Aston Martin, one unused, 10 Haas, 11 Audi, 12 Alpine, 13 Cadillac; between the straight's barrier and the lane, doors on the lane (f1 and adamsapple round 3, R1). [FIA-MON26] © F1/FIA, reference only",
+  "source": "FIA 2026 Monaco event notes, pit lane drawing (page 3): 15 units from the entry: 1A FIA, 1B FOM, 2 FIA, 3 McLaren, 4 Mercedes, 5 Red Bull, 6 Ferrari, 7 Williams, 8 Racing Bulls, 9 Aston Martin, one unused, 10 Haas, 11 Audi, 12 Alpine, 13 Cadillac; between the straight's barrier and the lane, doors on the lane (f1 and adamsapple round 3, R1). [FIA-MON26] \u00a9 F1/FIA, reference only",
   "min_room_m": 3.0,
   "side": "track",
   "plain": [
@@ -147,7 +147,7 @@
    "lane_band": {
     "from": 3140,
     "to": 3296,
-    "o_from_m": 0.75,
+    "o_from_m": -0.5,
     "o_to_m": 5.25,
     "dy_from": 8,
     "dy_to": 16,
@@ -591,10 +591,11 @@
    "label": "ACT",
    "track_s": 2938,
    "side": "right",
-   "source": "FIA-MON26: 2026 overtake activation 40 m after T18; round 5 (f1 round 4 fix 3): hung over the barrier, bottom row 3 m over the road, facing the approach, not on a rooftop; round 6: letters stacked, 1.5 m deep",
+   "source": "FIA-MON26: 2026 overtake activation 40 m after T18; round 5 (f1 round 4 fix 3): hung over the barrier, bottom row 3 m over the road, facing the approach, not on a rooftop; round 7 (the user's choice): no letters, a plain yellow board with a black border, 3 x 17 cells, bottom 2.5 m over the road",
    "mount": "barrier",
-   "above_m": 3.0,
-   "stack": true
+   "above_m": 2.5,
+   "plain": 3,
+   "rows": 17
   }
  ],
  "signs_erase": [
@@ -1996,6 +1997,21 @@
   [
    2572,
    11,
+   949
+  ],
+  [
+   2571,
+   12,
+   947
+  ],
+  [
+   2571,
+   12,
+   948
+  ],
+  [
+   2572,
+   12,
    949
   ]
  ]

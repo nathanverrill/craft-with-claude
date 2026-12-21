@@ -828,7 +828,10 @@ class Kit:
         way; the board is lifted (up to twice `above_m`) where the ground behind the barrier rises, and
         refused where it would be in the ground or over the strip. Returns (s, side) or None."""
         f = self.f
-        if sg.get("stack"):      # the letters one over another, 3 blocks (1.5 m) deep: a board behind the barrier
+        if sg.get("plain"):      # no letters: a yellow board with a black border, `plain` cells wide by `rows` high
+            w, h = sg["plain"], sg["rows"]
+            rows = ["".join("K" if r in (0, h - 1) or c in (0, w - 1) else "Y" for c in range(w)) for r in range(h)]
+        elif sg.get("stack"):      # the letters one over another, 3 blocks (1.5 m) deep: a board behind the barrier
             rows = []            # no deeper than that stays in the driver's sight past the building fronts
             for ch in sg["label"]:
                 rows += ["".join("K" if c == "X" else "Y" for c in r) for r in self._glyph_rows(ch)] + ["YYY"]

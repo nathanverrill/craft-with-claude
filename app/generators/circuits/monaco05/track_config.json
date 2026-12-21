@@ -786,6 +786,11 @@
   ],
   "level": [
    {
+    "from": 2972,
+    "to": 2980,
+    "why": "round 7 (adamsapple R1): the pit-entry hump (y -6 for 8 m, then a drop at the 60 line) held at the lowest height"
+   },
+   {
     "from": 3294,
     "to": 70,
     "why": "the lane's heights hover on a rounding edge (3.73-3.75 m) from the last box to past the exit lights and flicker one block (s 28, 40, 42, 52, 53): held at the lowest, y -9 (round 6)"
@@ -793,9 +798,9 @@
   ],
   "ramp_slabs": [
    {
-    "from": 3200,
-    "to": 90,
-    "why": "round 6 (f1, adamsapple): the lane's one-block steps (s 3221 y -7 to -8, s 3294 -8 to -9) are crossed on one row of dark slabs on the low side, square across the lane; s 71 (-9 to -8) likewise"
+    "from": 2940,
+    "to": 260,
+    "why": "round 7: every one-block step of the lane, entry to exit (the entry terraces, s 3221, s 3294, s 71, the exit road), is crossed on one row of slabs on the low side, dark on asphalt and white on paint"
    }
   ]
  },

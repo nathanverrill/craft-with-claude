@@ -991,3 +991,139 @@ With fix 1 alone this would score **9.0 / 10**. With 1–3, **9.1** (geometry 9.
 - Sources: the FIA Race Director's 2026 Monaco event notes [FIA-MON26] (© F1/FIA, reference only), OpenStreetMap
   contributors (ODbL), IGN aerial photos and LiDAR HD (© IGN-F / Géoportail, Etalab 2.0), and MultiViewer corner
   numbering.
+
+## Round 7 (2026-12-21, world-v11 after the round-6 fixes)
+
+Reviewer: the `f1` agent again (skills `f1-rules`, `f1-review`, `art-direction-brief`). Same season, keys and marks as
+rounds 1–6. [FIA-MON26] was not reopened.
+
+Checked, read only, from the saved world (after `save-all flush`), with the lane's own centre line from `pit.json`:
+- the ten loose lamps of round 6's table, one column each, y 2–7;
+- the whole lane volume, y −5 to 14, offsets −8 to +8 m: s 2940–3145, 3130–3300 (−5 to +5 m) and 3300 round to 259,
+  about 34,000 columns; every redstone lamp, and every block group that touches nothing else, even at a corner;
+- the garage side before the garages, s 3030–3150, −22 to −5 m, y 0–16;
+- the lane surface over its whole length, every 0.5 m along and 0.25 m across, for full-block steps;
+- the ACT board and its post (x 2570–2573, z 946–950, y −14 to 13).
+
+Renders: `r7fix_lanelamps.png`, `r7fix_act.png`, `r7fix_entryclimb.png`, and my own `f1r7_entrybooms.png` (camera in
+`app/out/render/f1r7_cameras.json`): from the lane at s 3045, 2 m up, looking down the lane toward the garages.
+
+### Verdict
+
+The three round-6 fixes are in the world. But round 6 scanned the lane only from s 3140, and this round's wider scan
+finds what lies before that:
+- five floating, team-coloured pit booms with their lamps, at s 3059–3132;
+- the frames they once hung from, on the garage side;
+- pieces of a cleared building over the trees beyond.
+
+These are the first thing a viewer sees when they drive into the pit lane (`f1r7_entrybooms.png`). They were there in
+round 6, so round 6's 8.9 was a little generous. They are the same kind of artefact as the loose lamps, only larger.
+
+**Accuracy score: 8.9 / 10** (track geometry 8.9, race-day kit 8.9). Round 6 was 8.9 (8.9, 8.9).
+- Kit:
+  - the loose lamps are gone (+0.15);
+  - the ACT sign now reads as a sign, not as letters (+0.03);
+  - the five floating booms, which this round is the first to see, cost −0.2;
+  - net 8.88, so it stays at 8.9.
+- Geometry: the lane steps are ramped from s 2940 round to 260 (+0.04). One full-block step is left at the exit merge,
+  and two small ones elsewhere (below). 8.94, so 8.9.
+- Not 9.0. With the five booms and their frames cleared, kit is 9.1 and the whole is **9.0**.
+
+### Round-6 fixes, checked in the world
+
+1. **Loose lamps over the divider: done.** All ten lamps of round 6's table are air, from y 2 to 7.
+   - In the garage stretch, s 3140–3300, there are 31 redstone lamps over the lane. All of them belong to the eleven
+     team booms, at s 3179.5, 3189, 3199, 3208, 3217.5, 3227.5, 3237, 3256, 3266, 3275.5 and 3285. Each touches its
+     boom's concrete, at a face or, on the stepped diagonal booms (3208, 3266, 3285), at an edge.
+   - The fast lane from 1.0 to 4.0 m is clear between y −5 and 10 from s 3140 to 3296. The only exception is the s 3300
+     footbridge, as before.
+   - The eight light-grey cells at y 4, 4.5 m off centre (s 3254.5–3283.5), are the stands' end walls at the wall's foot,
+     as the fixer says. Leave them.
+2. **ACT board: done, plain.**
+   - There are three cells in plan, at (2571, 947), (2571, 948) and (2572, 949). The outer two are black from y −5 to 11.
+     The middle one is black at y 11 and y −5, with yellow from y −4 to 10 between. The post below it is polished
+     andesite from y −6 to −10.
+   - So the yellow face is one cell (0.5 m) wide and 7.5 m tall, inside a black border. It is not the 3 × 17 face of
+     yellow the fix note gives: in the world, the 3 × 17 is the whole board.
+   - In `r7fix_act.png` it reads as a tall black mast with a yellow band. That is a plain sign where the zone starts,
+     which is all [B7.1.1] asks. *Sourced as to place; its look is not sourced.*
+3. **Lane ramps: mostly done.** Over the whole lane, the surface scan finds three full-block steps on road cells:
+   - **s ≈ 255.8, exit merge (as the fixer says).** (2427–2428, −55) is white concrete at y 3, with its surface at 4.
+     The cells beside it, (2428, −56) and (2429, −55), have their surface at 5.
+   - **s 2948, pit entry (not in the fix note).** At (2552, 957) one white painted cell stands a full block proud
+     (y −8) of the basalt at (2552, 956) (y −9).
+   - **s 3296 (not in the fix note).** At (2293–2294, 399) two grey concrete cells stand at y −8 on a lane at y −9. They
+     are at the foot of the s 3300 footbridge.
+
+   The entry hump at s 2972–2980 is level. `r7fix_entryclimb.png` shows the slab rows.
+
+### What is still right
+
+Everything in round 6's list (I did not recheck it this round, beyond the lane):
+- the FIA garage order and the mirror, and the boxes on the garage half;
+- the entry and exit lines, the 60 roundel, panels 17/18 and the exit lights;
+- the 22-car staggered grid, the five-red gantry and the 22 cars in garages;
+- no DRS, DET at s 2790, and 25 FIA posts;
+- eleven team booms, one per garage.
+
+### Errors (differ from a source), ranked by what a viewer notices and what it gains
+
+None.
+
+### Unsourced (may be right; not confirmed)
+
+1. **Five floating pit booms before the garages.** They are 5.5 m over the road, at y 5. Each runs from 0.5 m on the
+   garage side of the lane centre to 4.5 m on the wall side, so across the whole fast lane. None touches anything.
+
+   | s | Colour | Lamps | Blocks (x, z), y 5 |
+   |---|---|---|---|
+   | 3058.5–3059.5 | orange | 3 | 2461–2469, 810–815 |
+   | 3077–3077.5 | black | 3 | 2443–2451, 780–784 |
+   | 3095–3095.5 | blue | 3 | 2428–2437, 753–757 |
+   | 3113.5–3114 | red | 4 | 2418–2427, 730–734 |
+   | 3131.5–3132 | blue | 3 | 2405–2414, 699–703 |
+
+   - With them are the frames they hung from: posts from y 5 to 11 and broken lintels at y 5 and y 11. They stand on the
+     garage side 4.5–5 m off centre, from s 3056 to 3135, also touching nothing.
+   - A boom belongs at a team's box, in front of its garage [B1.6.1] [F1-pit]. There is no garage at s 3050–3140, so
+     these booms serve no box.
+   - They are the same old-row artefact as round 6's lamps, from an earlier garage row that started near s 3050.
+     `old_row.lane_band` runs from s 3140, so it never reached them.
+   - **Fix (outcome):** nothing over the lane, and nothing on its garage side, between y −5 and 14 from s 3040 to 3140.
+     The quick way is to start `lane_band` (and the old row's clear) at s 3040, with `o_from_m` at −5.5, or to clear
+     every group of blocks that touches nothing.
+2. **Building fragments over the trees on the garage side.**
+   - They are at s 3072–3136, 7.75–16.75 m off the lane centre, from y 4 to 12.
+   - There are about 20 small groups of yellow terracotta, smooth quartz, smooth stone and glass panes, with nothing
+     under them down to y 1. They are probably what is left of the town block that the paddock replaced.
+   - They are not mine to judge, but they show in `f1r7_entrybooms.png`. For `alpine1` or `adamsapple`.
+3. ACT sign look, footbridges at s 3250 and 3300, the paddock units, and one panel per hut are unchanged.
+
+### Working values that differ (not errors)
+
+- One full-block step at the exit merge (s 255.8), one at the entry line (s 2948) and one at the footbridge foot
+  (s 3296). Otherwise the lane is ramped in slabs.
+- Gantry over s 0 rather than 10–25 m after it [H 2.5.6, a guide]. The lane is 9 m against 12 m [O 7.9]. Cars have no
+  halo, number or camera colour at 0.5 m a block. All as in rounds 4–6.
+
+### Ranked fixes (gain for the least work)
+
+| # | Fix | Where | Gain |
+|---|---|---|---|
+| 1 | Clear the five booms and their frames | s 3040–3140, o −5.5…+5.25, y 4–12 (table above) | +0.2 |
+| 2 | Slab the three remaining full-block steps | (2427–2428, −55); (2552, 957); (2293–2294, 399) | +0.02 |
+| 3 | Clear the floating building fragments (for the look reviewers) | s 3072–3136, o −8…−17 | look, not accuracy |
+
+With fix 1 this scores **9.0 / 10** (geometry 8.9, kit 9.1). With 1 and 2, 9.0 (9.0, 9.1).
+
+### Credits (round 7)
+
+- `f1` agent: about 25 tool calls.
+  - About 54,000 block columns read through `bridge column`, in batched calls from one scan script that follows the
+    lane's centre line from `pit.json`, with a connected-group check for floating blocks.
+  - 1 Chunky render, `f1r7_entrybooms`.
+  - Skills `f1-rules` and `f1-review` (`docs/designers/f1.md`: FIA 2026 regulations and explainers).
+- Kit by `raceday.py` and `strip.py`, on the designs of the round-1 to round-6 reviews: f1, alpine1, adamsapple.
+- Sources: the FIA Race Director's 2026 Monaco event notes [FIA-MON26] (© F1/FIA, reference only), OpenStreetMap
+  contributors (ODbL), IGN aerial photos and LiDAR HD (© IGN-F / Géoportail, Etalab 2.0), and MultiViewer corner
+  numbering.

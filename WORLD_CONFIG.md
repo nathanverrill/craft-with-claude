@@ -57,6 +57,15 @@ knows (`chain` to `iron_chain`). The rest are kept by whoever builds; the
   *(enforced: added if missing)*
 - **What stands on what.** No carpet or flowers on a vertical face; no
   plants on water except `lily_pad`.
+- **Nothing floats.** Every block joins the ground through blocks that
+  touch face to face: a roof through its walls or posts, a boom through
+  its mast, a lamp through its chain or bracket, a bridge through its
+  piers. Touching at an edge or corner does not count, and air, water and
+  light blocks hold nothing up. Boats and pontoons on water are the one
+  exception. When something is removed, remove what it held up too.
+  Check it in the saved world: `PYTHONPATH=app python3
+  app/generators/floating.py [--box X1 Z1 X2 Z2]` lists every floating
+  group (tree crowns that touch only at an edge are listed apart).
 - **Room to ride under.** Anything a person would expect to pass under must
   clear a player on a horse: at least **5 blocks of air** over the surface
   below, across the whole width that is used. That covers gantries, bridges,

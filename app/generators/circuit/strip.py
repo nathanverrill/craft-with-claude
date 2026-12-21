@@ -429,6 +429,14 @@ def plan(tr: Track) -> dict:
             for k in range(y + 1, y + open_air):
                 cells[(x, k, z)] = "air"
             cells[(x, y + 1, z)] = BLOCKS.get("pit_ramp", "polished_blackstone_slab")
+        elif zone == "pitslabw":    # the same slab where the low-side cell is paint: white, so the line stays unbroken
+            cells[(x, y, z)] = BLOCKS["paint"]
+            for k in range(1, fill + 1):
+                cells[(x, y - k, z)] = "stone"
+            cells[(x, y - 1, z)] = BLOCKS["pit_lane"]
+            for k in range(y + 1, y + open_air):
+                cells[(x, k, z)] = "air"
+            cells[(x, y + 1, z)] = BLOCKS.get("pit_ramp_paint", "smooth_quartz_slab")
         elif zone in ("pitwall", "pitwall_out", "pitwall_in") and pit:
             kind = tr.kinds.get(pit.get("wall", "pit_wall"))
             if zone == "pitwall_in":
@@ -751,11 +759,12 @@ def pit_lane(tr: Track, best: dict) -> dict:
     # touch the high side, corners too (where the lane's blocks differ by one, whichever way the lane runs)
     for rp in pit.get("ramp_slabs", []):
         for (x, z), (s, zone, edge, y) in list(out.items()):
-            if zone != "pit" or edge or not in_range(s, rp["from"], rp["to"], tr.n):
+            if zone not in ("pit", "pitpaint") or not in_range(s, rp["from"], rp["to"], tr.n):
                 continue
+            painted = edge or zone == "pitpaint"
             if any(out.get((x + dx, z + dz), (0, 0, 0, None))[3] == y + 1 and out[(x + dx, z + dz)][1] in ("pit", "pitpaint")
                    for dx in (-1, 0, 1) for dz in (-1, 0, 1)):
-                out[(x, z)] = (s, "pitslab", edge, y)
+                out[(x, z)] = (s, "pitslabw" if painted else "pitslab", edge, y)
     return out
 
 

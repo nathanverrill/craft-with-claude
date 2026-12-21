@@ -638,3 +638,75 @@ so the line stays unbroken.
 2. R3: slab the paint cells at the ramps in a white slab.
 
 With R1 and R2 done I would score it 9.3.
+
+## Round 7
+
+Reviewer: agent **adamsapple** again, read only, on world-v11 as of 2026-12-21 (after `level` s 2972–2980, `ramp_slabs`
+over the whole lane and white slabs on paint). Evidence: `track_config.json` (pit `level` s 2972–2980 and s 3294–70,
+`ramp_slabs` s 2940–260), `raceday.json` (ACT board); world columns read with `bridge column`: the lane's top surface at
+every block across its full width (±4.5 m, sampled every 0.25 m across and ±0.25 m along each metre of `pit.json`) from
+s 2940 to s 260 (21,912 cells), height maps of the entry crest (blocks 2515..2540 × 936..960), the turn-in (2540..2568 ×
+944..962) and the exit merge (2418..2436 × −62..−48), the 8 round-6 notch cells, the track beside the merge (z −50..−54)
+and the ACT board. Checks as reported by the fix run (6/6, playback 0/0/0, 583 tests); I did not rerun them. A slab
+counts as half a block; a "step" is a full block (0.5 m) between neighbouring cells of asphalt, paint or slab.
+
+Pictures:
+- `app/out/render/r7fix_entryclimb.png`, `app/out/render/r7fix_lanelamps.png` (the fix run's)
+- `app/out/render/aa7_entryclimb.png` (same camera as `aa6_entryclimb.png`; cameras in `app/out/render/aa7_cameras.json`)
+- `aa7_merge255.png` is unusable (blank sky; nothing loaded at that spot). The columns are the evidence for the merge.
+
+### Verdict
+
+**9.3 / 10: the lane is one slab-ramped surface from turn-in to merge. One short crest is left at the top of the
+entry.**
+Round 6's fixes are in, and I measure them right. In my full-width sweep of the lane no cell of the lane's own surface
+meets a neighbour a full block higher. Every block change from s 2940 to s 260 is crossed on a slab. That covers the
+entry terraces, s 3223, s 3294, s 71 and the whole exit road from s 106 to s 256, about 20 rises in all. All 8 of my
+notches are now white slabs. Fix 2 is done completely. Fix 1 is done except for one thing: the hump is shorter but still
+there. The 8 m plateau and the bare drop at the 60 line are gone, and the 60 line now lies flush with the lane at top
+y −7. But a crest of full y −6 blocks, 1–2 blocks wide, still runs diagonally across the full width just before the
+`level` range (s ≈ 2969–2973), with a slab on each side. So the band is not "slabs on −7 cells" at its core. It is
+drivable: a car goes up 0.25 m, up 0.25 m, down, down, over about 2.5 m. But it is a speed bump at the start of the pit
+limiter that the real entry does not have. Fixes 1 and 2 were worth 0.1, and fix 3 is done in full as well, so the 9.3
+stands. It is not more, because the crest is the part of fix 1 that `level` was meant to remove.
+
+### 1. Scale: pass (unchanged)
+Lap 3,322 m, −0.43% of FIA's 3.337 km centre line.
+
+### 2. The place: pass (unchanged)
+
+### What is now right (checked in the world)
+| Round 6 | Now | Evidence |
+|---|---|---|
+| R1 entry terraces s 2949–2980 | done, but for the crest (below) | Surface profile: −8 to s 2946, then a slab row (`polished_blackstone_slab`, column x 2551, z 944–957), −7 from s 2949, a slab row, −6 from s 2958 to s 2968, the crest, and −6 from s 2975 to s 3222. The plateau at −5 from s 2972–2980 is gone. The 60 line (white band x ~2515–2528) sits at top y −7, level with the lane |
+| R2 exit road steps s 100–256 | done | Every rise is slab-ramped: s 71, 107, 113, 123, 135, 148, 160, 172, 188, 213, 226, 235, 242, 249 and 255. Half-block changes only |
+| R3 the 8 notches at the paint | done (8/8) | 2345 533, 2346 533, 2356 531, 2363 529: `smooth_quartz_slab` at y −7 on white concrete at −8. 2309 394, 2295 406, 2280 205, 2298 206: the same at y −8 on −9. The lines read unbroken |
+| Lamps over the divider | done as far as seen | `r7fix_lanelamps.png`: lamps only at the boom tips over the garage half, none left over the dashed divider |
+| ACT board | done (plain) | Blocks 2571..2572 × 947..949: a yellow field (2571 948, y −4..10) in a black frame (y −5..11), on an andesite post. No letters, as the user chose |
+| `aa7_entryclimb.png` | reads as a ramp, not a wall | From the turn-in the climb shows as thin dark slab rows with the full step behind each, like the fixer's render. At 0.5 m a block, a 1.4 m rise cannot look smoother than this without a different technique. The crest shows as a separate raised band at the far end |
+
+### On the fix run's sample
+The fixer's sample (0.5 m across) found 2 full-block steps. My sweep, at every block across, finds 13 cell-pairs, and
+none of them is in the lane's own surface. 4 are at s 255–256 (2427 −57/−56 and 2428 −55 under 2428/2429): the lane's
+slab row stops where the track's surface takes over at the merge. 4 are at s 2947–2948 (2552..2554 × 956..958): the
+same at the lane/track boundary in the entry taper. 3 are in the white boundary line at s 234, 242 and 248 (2387 −50,
+2402 −52, 2415 −54): the track's own rises meet the lane line there. 2 are at s 160 and 172 (2310 31, 2314 7): the
+track's edge line, outside the exit lane's concrete wall. The track strip's own height changes are bare full blocks.
+At z −53, for example, the track steps up at x 2387 with no slab, while the lane's rises at 2416 and 2428 have one. That
+belongs to the track strip and is outside this pit review. I did not hold it against the pit lane. It would only matter
+if the whole circuit were slab-ramped one day.
+
+### What is still wrong, ranked by flythrough and accuracy
+
+#### R1. A 0.5 m crest across the pit entry at s ≈ 2969–2973 (low-medium: drivable, finish)
+Blocks ~2516..2533 × 939..957, on a diagonal across the whole width: full `smooth_basalt` at y −6, 1–2 blocks wide (for
+example 2531 943, 2532 943, 2528 953, 2527 953), with slabs at y −6 on −7 on each side. It is the start of round 6's
+plateau. Its heights round up before s 2972, where `level` begins (pit.json's y_m peaks at 4.78 m at s 2971). Fix:
+start the entry `level` at s 2966 (hold at the lowest, top y −7) so the crest and its two slab rows go. Gain: the lane
+runs flat from s 2958 to the boxes, through the 60 line, as the real entry does.
+
+### Top fixes
+1. R1: widen the entry `level` to s 2966–2980. This is a config change for the same script, and no agent is needed.
+
+With R1 done I would score it 9.4. That is as far as the pit lane goes. Anything above it lies in the circuit beyond the
+lane.
