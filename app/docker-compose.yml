@@ -20,6 +20,10 @@ services:
       LEVEL_TYPE: ${LEVEL_TYPE:-minecraft:normal}
       GENERATOR_SETTINGS: ${GENERATOR_SETTINGS:-}
       SIMULATION_DISTANCE: 6
+      # Local play: the game and the server share this computer, so compressing packets only slows
+      # chunk delivery (the half-metre circuits send many chunks a second on a lap replay).
+      CUSTOM_SERVER_PROPERTIES: |
+        network-compression-threshold=-1
       VIEW_DISTANCE: 12 # chunks players can see (default 10); 32 made fast flights (fly-throughs) drop the server to 5 TPS; simulation stays 6 to keep the load down
       ENABLE_RCON: "true"
       ENABLE_COMMAND_BLOCK: "true" # the F1 atlas kit counter (generators/f1_kit.py); Apex needs enable-command-block=true too

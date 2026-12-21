@@ -319,9 +319,27 @@ def play(tr: Track, a) -> dict:
                 break
         rc.command(f'title {player} actionbar {{"text":"Loading the track ({chunks} chunks)...","color":"yellow"}}')
         time.sleep(a.preload)
+        # finish the chunks' one-time work (lighting, upgrades after offline writes) and write it out
+        # before the camera moves, so none of it lands mid-lap
+        old_t = rc.sock.gettimeout()
+        rc.sock.settimeout(120)
+        try:
+            rc.command("save-all flush")
+        finally:
+            rc.sock.settimeout(old_t)
+        time.sleep(2)
         t_start = time.perf_counter()
         rc.command("function playback:start")
-        time.sleep(len(ticks) / HZ + 1.5)
+        mspt = []   # the server's slowest tick in each 5 s window during the lap
+        end_at = t_start + len(ticks) / HZ + 1.5
+        while time.perf_counter() < end_at:
+            time.sleep(min(5, max(0, end_at - time.perf_counter())))
+            line = rc.command("mspt").splitlines()[-1]
+            parts = [p.split("/") for p in line.replace("§a", "").replace("§c", "").replace("§e", "").replace("§7", "").split(",")]
+            try:
+                mspt.append(float(parts[0][2].strip()))
+            except (IndexError, ValueError):
+                pass
         took = time.perf_counter() - t_start - 1.5
         g = [rc.command(f"data get storage playback:lap {k}").rsplit(":", 1)[-1].strip().rstrip("L") for k in ("start", "end")]
         game_ticks = int(g[1]) - int(g[0]) if all(x.isdigit() for x in g) else None
@@ -334,7 +352,8 @@ def play(tr: Track, a) -> dict:
         reload()
     return {"player": player, "ticks": len(ticks), "seconds": round(took, 2), "game_ticks_taken": game_ticks,
             "planned_s": round(len(ticks) / HZ, 2), "chunks_forceloaded": chunks, "view": a.view,
-            "entity": a.entity, "mode_restored": mode}
+            "entity": a.entity, "mode_restored": mode,
+            "max_tick_ms_per_5s": mspt}
 
 
 def main() -> None:
