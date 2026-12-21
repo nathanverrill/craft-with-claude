@@ -668,7 +668,15 @@ class Fairmont:
                         p = (y - FLOOR0) % STOREY
                         if y == tn:
                             self.put(nx, y, nz, BAND)
-                            self.put(nx, y + 1, nz, RAIL if tn in self.terr else CAP)
+                            if tn >= RING and tn not in self.terr:
+                                # the white crown continues round the diagonal: same height as the facade's
+                                for yy in (tn - 2, tn - 1):
+                                    if yy > g:
+                                        self.put(nx, yy, nz, BAND)
+                                self.put(nx, tn + 1, nz, SLAB)
+                                self.put(nx, tn + 2, nz, CAP)
+                            else:
+                                self.put(nx, y + 1, nz, RAIL if tn in self.terr else CAP)
                         elif p == 0:
                             self.put(nx, y, nz, SLAB)
                         elif p == 1:

@@ -73,3 +73,21 @@ Looked at these new renders: r5_fairmont_sea, r5_hotel_de_paris_aerial, r5_ocean
 3. **Fairmont top** (r5_fairmont_sea). The top storeys are a little busy where the tiers meet. Run one unbroken white crown line across the full length. (+0.05)
 
 What I could not judge: night lighting, the interiors, and the far sides of these buildings.
+
+## Round 6
+
+Looked at these new renders: r6_fairmont_sea, r6_hotel_de_paris_aerial, r6_oceanographic_front and r6_oceanographic_town, taken from the same cameras as round 5 (critic_cameras.json). Builders: Keralis (Fairmont, Hotel de Paris) and BdoubleO100 (Oceanographic Museum).
+
+**Score: 8.8/10. All three fixes landed and the museum front now reads as a museum, but up close it is still a wall of thin vertical ribs with pale smudges, and that keeps it short of a 9.**
+
+### What worked
+- **Museum front** (r6_oceanographic_front). The stair bumps and the black-and-white cells are gone. The three arched windows over the portal are clean and evenly spaced, and the portal, lamps and planters give the front a centre.
+- **Hotel de Paris** (r6_hotel_de_paris_aerial). The foreground roofs are calm now, so the eye goes straight to the copper deck and the dome. Only a few small vents are left, and they read as real roof furniture.
+- **Fairmont** (r6_fairmont_sea). The crown is one white line along the top, and the terraced front is still the best frame in the set.
+
+### Remaining fixes
+1. **Museum front ribbing** (r6_oceanographic_front, centre block and both wings). Too many thin full-height pilasters sit side by side. Up close they read as corrugation, not columns. Keep one pair of pilasters at each bay edge and make the rest flat smooth sandstone. Remove the pale white patches on the upper centre block and on the right wing. About 1,000 cells. (+0.15)
+2. **Museum roof and side wing** (r6_oceanographic_town). The flat roof is a patchy white and grey sheet, and the side wing's small windows are a dotted strip. Make the roof one even surface with a clear parapet line, and line up the wing's windows in pairs with the string course. (+0.1)
+3. **Fairmont middle** (r6_fairmont_sea, centre left and right). Two pale vertical shafts cut through the terraces and break the stepped lines. Run the green planter lines across them, or set them back 1 block. (+0.05)
+
+What I could not judge: night lighting, the interiors, and the far sides of these buildings.

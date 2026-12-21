@@ -322,6 +322,8 @@ def element(name: str, side: str, s: float, y: int, ground: int, kxz: int = 0) -
     if y <= top - 4:
         if near < 0.9:
             return "pilaster"
+        if town and name == "tp":
+            return upper_arch(kxz, y) or "wall"
         if town and c is not None:
             return paired(name, y, kxz, c, half, 129, 131) or "wall"
         if c is not None and half > 2.0 and abs(s - c) < 1.2 and 129 <= y <= 133:
@@ -365,6 +367,40 @@ def paired(name: str, y: int, kxz: int, c: float, half: float, y0: int, spring: 
     return None
 
 
+# The entrance pavilion's upper storey (DrDonut round 5: the inscription and the small paired windows
+# read as a checkerboard): three round-arched openings, evenly spaced over the three middle bays
+# (u 90, 107.5, 125: 17.5 apart), the centre one wider over the portal. (u centre, half width in cells)
+UPPER = [(90.0, 2), (AXIS, 3), (125.0, 2)]
+UPPER_SILL, UPPER_SPRING = 128, 140
+HEAD = {2: [1, 0], 3: [2, 1]}          # half widths of the rows above the spring: a round head
+
+
+def upper_arch(kxz: int, y: int):
+    """'glass', 'arch_head' (the light surround: jambs and head), 'keystone', 'wsill' or None, in k
+    (x - z) cells along the town face as paired() draws them, so the arches stay crisp on the 39-degree
+    staircase."""
+    for c, hw in UPPER:
+        kc = round(K0 + c * KU + TP[2] * KV)
+        a = abs(kxz - kc)
+        if a > hw + 1:
+            continue
+        if y == UPPER_SILL:
+            return "wsill"
+        if UPPER_SILL < y <= UPPER_SPRING:
+            return "glass" if a <= hw else "arch_head"
+        rows = HEAD[hw]
+        i = y - UPPER_SPRING - 1
+        if 0 <= i < len(rows):
+            if a <= rows[i]:
+                return "glass"
+            if a <= (rows[i - 1] if i else hw) + 1 or a <= rows[i] + 1:
+                return "arch_head"
+            return None
+        if i == len(rows):
+            return "keystone" if a == 0 else ("arch_head" if a <= rows[-1] + 1 else None)
+    return None
+
+
 def fluted(s: float) -> str:
     """Town-front shafts in warm sandstone, fluted: grooves of cut sandstone between sandstone ribs."""
     return "cut_sandstone" if int(math.floor(s * 2)) % 2 else "sandstone"
@@ -386,10 +422,15 @@ PITCH = 4                                                   # a letter and its g
 KC = round(O[0] + AXIS * U[0] + TP[2] * V[0]) - round(O[1] + AXIS * U[1] + TP[2] * V[1])   # x - z at the axis
 
 
+LETTERING = False   # DrDonut round 5: at half-metre blocks on the 39-degree face it read as noise
+
+
 def lettering(k: int, y: int):
     """'letter', 'field' (the plain panel round the words) or None, on the town front at (k, y), k being
     x - z from the axis: every cell along the 39-degree face adds one to x - z, so one letter pixel is
     one cell and the letters stay square. The viewer faces south-east, their left is the high-k end."""
+    if not LETTERING:
+        return None
     for words, y0 in INSCRIPTION:
         if not (y0 - 1 <= y <= y0 + 5):
             continue
@@ -474,7 +515,7 @@ def paint(el: str, name, side, s, y, ground, x, z, layer: str) -> str | None:
         return GLASS_DEEP if el == "glass_small" else GLASS
     if el == "mullion":
         return "smooth_sandstone" if layer == "skin" else GLASS
-    if layer == "inner":
+    if layer == "inner" and (el == "rustic" or not (side == "town" or name == "tp")):   # the town front's staircase shows its inner cells
         return pick(ASHLAR, v - 0.15) if el != "rustic" else pick(RUSTIC, v - 0.1)
     if el in ("wsill", "arch_head"):
         return LIGHT
@@ -501,9 +542,15 @@ def paint(el: str, name, side, s, y, ground, x, z, layer: str) -> str | None:
         if el == "column":
             return pick(COLUMN, v - 0.1)              # the shaft's flank, in the wall plane
         return pick(COLUMN, v + 0.1)
-    if el == "shadow":
+    if el == "shadow" and not (side == "town" or name == "tp"):
         return pick(ASHLAR, v - 0.4)
     if el in ("ledge", "band", "cornice", "sill", "pediment"):
+        return "smooth_sandstone"
+    if side == "town" or name == "tp":
+        # DrDonut round 5: the town front is one calm plane of smooth sandstone, read from the avenue
+        # and across the harbour alike; the relief is left to the orders, courses, cornice and surrounds
+        if el == "shadow":
+            return "cut_sandstone"
         return "smooth_sandstone"
     if el in ("frieze", "cartouche"):
         return pick(ASHLAR, v + 0.18)
@@ -818,6 +865,8 @@ def smooth_edges(cells: dict, before: dict) -> int:
                     if bx == bz == b:
                         added[n] = (b, p, None)
                     continue
+                if dd[2] == "town" or dd[1] == "tp":
+                    continue                                # the town front stays one flat plane
                 st = STAIRS.get(bx)
                 if st and STAIRS.get(bz):
                     facing = "west" if dx == 1 else "east"     # the notch's x neighbour is x - dx
@@ -829,6 +878,8 @@ def smooth_edges(cells: dict, before: dict) -> int:
 def inscribe(cells: dict) -> None:
     """Cut the inscription into the frontmost cell of each step of the town front (one cell for each
     x - z), so a letter pixel is one square cell and the cells behind it stay plain field."""
+    if not LETTERING:
+        return
     front = {}
     for (x, y, z), (b, p, m) in cells.items():
         if b == "air" or not (INSCRIPTION[1][1] - 1 <= y <= INSCRIPTION[0][1] + 5):
