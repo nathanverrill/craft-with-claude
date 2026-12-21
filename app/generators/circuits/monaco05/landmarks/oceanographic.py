@@ -95,7 +95,14 @@ ROCK = ["calcite", "diorite", "andesite", "stone", "tuff", "cobblestone", "mossy
 ROCK_BLOB = ["white_terracotta", "light_gray_terracotta"]
 CRACK = ["polished_basalt", "blackstone"]
 TILE = ["brown_terracotta", "terracotta", "granite", "orange_terracotta"]
-DECK = ["light_gray_concrete", "smooth_stone", "polished_diorite", "calcite"]
+DECK = ["light_gray_concrete", "smooth_stone", "polished_diorite", "calcite"]   # (before round 7)
+# DrDonut round 6: the roof read as a patchy white and grey sheet. One even deck, a darker gutter course
+# inside the parapet so the parapet line reads clearly against it.
+ROOF_DECK, ROOF_GUTTER = "smooth_stone", "polished_andesite"
+# DrDonut round 6: the town front's pilasters stood side by side and read as corrugation. The entrance
+# pavilion keeps one projecting pilaster at each edge of its three bays (corners and the portal bay);
+# the wings keep one flat, unfluted pilaster at each bay edge, in the wall plane.
+TP_PILASTERS = (78, 99.5, 115.5, 137)
 GLASS = "gray_stained_glass"
 GLASS_DEEP = "black_stained_glass"
 
@@ -232,6 +239,8 @@ def element(name: str, side: str, s: float, y: int, ground: int, kxz: int = 0) -
     near, c, half = bay_of(s, bs)
     face_end = side.startswith("end")
     town = side == "town"
+    if town and name == "tp":
+        near = min(abs(s - b) for b in TP_PILASTERS)       # pilasters only at the bay edges
     # roof parapet
     if y > top:
         return "parapet"
@@ -257,7 +266,7 @@ def element(name: str, side: str, s: float, y: int, ground: int, kxz: int = 0) -
             return "door" if y <= 99 else "glass"
         if in_arch(s, y, AXIS, 5.6, PLATEAU + 2, 102):
             return "arch_ring"
-        if 92 <= y <= 136 and near < 1.0 and abs(s - AXIS) < 25:
+        if 92 <= y <= 136 and near < 1.15 and abs(s - AXIS) < 25:
             return "capital" if y >= 134 else ("base" if y <= 93 else "column")
     if name == "attic" and y > 140:
         if y in (145,):
@@ -320,12 +329,12 @@ def element(name: str, side: str, s: float, y: int, ground: int, kxz: int = 0) -
         return "ledge"
     # attic storey
     if y <= top - 4:
-        if near < 0.9:
+        if near < (1.15 if town else 0.9):
             return "pilaster"
         if town and name == "tp":
             return upper_arch(kxz, y) or "wall"
         if town and c is not None:
-            return paired(name, y, kxz, c, half, 129, 131) or "wall"
+            return attic_pair(name, y, kxz, c, half) or "wall"
         if c is not None and half > 2.0 and abs(s - c) < 1.2 and 129 <= y <= 133:
             return "glass"
         if c is not None and half > 2.0 and abs(s - c) < 1.8 and y == 128:
@@ -364,6 +373,22 @@ def paired(name: str, y: int, kxz: int, c: float, half: float, y0: int, spring: 
             return "arch_head"
         if y == spring + 2 and a <= 1:
             return "keystone" if a == 0 else "arch_head"
+    return None
+
+
+def attic_pair(name: str, y: int, kxz: int, c: float, half: float):
+    """DrDonut round 6: the wing's small attic windows read as a dotted strip. Each bay's two windows
+    now stand straight over the pair below (same k offsets), sit on the string course (glass from the
+    course up), and share one flat lintel, so the two read as one pair."""
+    if half < 3.8:
+        return None
+    off = 3 if half >= 5 else 2
+    kc = round(K0 + c * KU + REGIONS[name][2] * KV)
+    dk = kxz - kc
+    if 127 <= y <= 130 and any(abs(dk - sd * off) <= 1 for sd in (-1, 1)):
+        return "glass"
+    if y == 131 and abs(dk) <= off + 2:
+        return "lintel"
     return None
 
 
@@ -485,8 +510,10 @@ def paint(el: str, name, side, s, y, ground, x, z, layer: str) -> str | None:
     damp = (y - max(ground, SEA_Y)) < 4 and side != "town"
     if layer == "proj":
         if el in ("column", "base", "capital"):
-            if el == "column" and side == "town":
-                return fluted(s)
+            if side == "town" and name == "main":
+                return None                       # the wings' pilasters lie flat in the wall plane
+            if el == "column" and (side == "town" or name == "tp"):
+                return "cut_sandstone"
             if el == "column":
                 return pick(COLUMN, v + 0.15)
             if el == "capital":
@@ -530,6 +557,11 @@ def paint(el: str, name, side, s, y, ground, x, z, layer: str) -> str | None:
             return REPAIR[int(h3(run, course, 5) * 3)]
         b = pick(RUSTIC, vv)
         return DAMP.get(b, b) if damp and h3(int(s), y, 9) < 0.6 else b
+    if el == "lintel":
+        return "cut_sandstone"
+    if (side == "town" or name == "tp") and el in ("column", "base", "frieze_block", "pilaster",
+                                                   "architrave"):
+        return "cut_sandstone"                    # no quartz on the town orders: no pale patches
     if el in ("column", "base", "capital", "frieze_block", "pilaster", "quoin", "arch_ring", "architrave"):
         if el == "quoin":
             return pick(ASHLAR, v + (0.15 if (y // 2) % 2 else -0.05))
@@ -625,15 +657,8 @@ def build(scan: Scan, before: dict):
             d, name, side = dd
             edge = d < SKIN
             if not edge:
-                # paving: big pale slabs laid on a 4-block grid, grime where water stands (low noise)
-                grime = noise(u, v, 51, 6)
-                k = 2 if (int(u) // 4 + int(v) // 4) % 2 else 3
-                if int(u) % 4 == 0 or int(v) % 4 == 0:
-                    k = 1
-                if grime < 0.18:
-                    k = 0
-
-                put(x, t, z, DECK[k], 3, "smooth_stone")
+                # one even deck, with a gutter course just inside the parapet
+                put(x, t, z, ROOF_GUTTER if d < SKIN + 1.0 else ROOF_DECK, 3, "smooth_stone")
                 continue
             # parapet wall course on the deck edge, balustrade above
             s = v if side.startswith("end") else u

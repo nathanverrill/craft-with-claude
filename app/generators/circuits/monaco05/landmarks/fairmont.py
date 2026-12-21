@@ -978,7 +978,43 @@ class Fairmont:
                 self.put(x, y - 2, z, "azalea_leaves[persistent=true]")
                 if k == 0 and self.cells.get((x, y - 3, z)) == "air":
                     self.put(x, y - 3, z, "azalea_leaves[persistent=true]")
+        self.shaft_ledges()
         return groups
+
+    def shaft_ledges(self):
+        """Where a wall faces a steep bank instead of the sea its columns take no terrace and stand as a
+        pale shaft (DrDonut round 6): on every storey line of such a wall a one-block ledge juts out
+        with an azalea planter on it, so the planter lines run across the shaft like the terraces beside."""
+        light = {SLAB, BAND}
+        n = 0
+        for c in self.B:
+            x, z = c
+            if x < 3705 or c in self.sea_tier or c in self.pool:
+                continue
+            col = [y for y in range(YMIN + 2, self.top[c]) if self.cells.get((x, y, z)) in light]
+            run = best = 0
+            prev = None
+            for y in col:
+                run = run + 1 if prev is not None and y == prev + 1 else 1
+                best = max(best, run)
+                prev = y
+            if best < 12:
+                continue
+            for y in col:
+                if (y - FLOOR0) % STOREY != 0:
+                    continue
+                for nx, nz in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)):
+                    m = (nx, nz)
+                    if m in self.strip or m in self.tun or m in self.pool or self.gtop.get(m, -99) >= y - 1 \
+                            or (m in self.B and y >= self.base[m]):
+                        continue
+                    if self.cells.get((nx, y, nz), "air") != "air" or self.cells.get((nx, y + 1, nz), "air") != "air":
+                        continue
+                    self.put(nx, y, nz, SLAB)
+                    self.put(nx, y + 1, nz, "flowering_azalea_leaves[persistent=true]"
+                             if h32(nx // 3, nz // 3, 33) % 10 < 3 else "azalea_leaves[persistent=true]")
+                    n += 1
+        self.shaft_n = n
 
     def sea_stubs(self):
         """Solid stubs standing in the open sea in front of the hotel (scan leftovers seaclean leaves in a

@@ -91,3 +91,20 @@ Looked at these new renders: r6_fairmont_sea, r6_hotel_de_paris_aerial, r6_ocean
 3. **Fairmont middle** (r6_fairmont_sea, centre left and right). Two pale vertical shafts cut through the terraces and break the stepped lines. Run the green planter lines across them, or set them back 1 block. (+0.05)
 
 What I could not judge: night lighting, the interiors, and the far sides of these buildings.
+
+## Round 7
+
+Looked at these new renders: r7_fairmont_sea, r7_hotel_de_paris_aerial (unchanged since round 6), r7_oceanographic_front and r7_oceanographic_town, taken from the same cameras as rounds 5 and 6, and compared them with r6_*. Builders: Keralis (Fairmont, Hotel de Paris) and BdoubleO100 (Oceanographic Museum).
+
+**Score: 9.0/10. The museum front is now calm and reads as one cut-stone wall with a clear centre. A loose patch on the west wing roof is the one flaw left.**
+
+### What worked
+- **Museum front** (r7_oceanographic_front). The corrugated ribs and the pale smudges are gone. The fine vertical lines left come from the sandstone texture, not from geometry. The three light-framed arches, the string courses and the portal with its lamps now carry the front, and both wings sit flat in the wall plane.
+- **Museum wing** (r7_oceanographic_town). The attic windows now stand in pairs over the pairs below, so the long side reads as ordered bays and not as a dotted strip. The centre block's roof and parapet are clean.
+- **Fairmont** (r7_fairmont_sea). The planter lines now run across the old pale shafts, so each terrace reads as one unbroken green band from end to end. It is still the strongest frame in the set.
+
+### Remaining fixes
+1. **West wing roof** (r7_oceanographic_town, the left wing's deck next to the parapet). A scatter of pale cells and grey blocks still breaks the deck along the inner parapet. Make it the same even smooth stone as the rest. About 60 to 100 cells. (+0.1)
+2. **Museum front upper centre** (r7_oceanographic_front, between the string courses on either side of the three arches). Now that it is clean, the wall is a little blank for its height. Add a thin sill or panel line under each arch and a small carved plaque (chiseled sandstone) on the axis above the portal. About 40 cells. (+0.05)
+
+What I could not judge: night lighting, the interiors, and the far sides of these buildings.
