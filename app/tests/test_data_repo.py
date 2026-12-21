@@ -69,3 +69,11 @@ def test_sync_copies_and_catalogues(tmp_path):
     db = sqlite3.connect(repo / "catalogue.sqlite")
     assert db.execute("SELECT count(*) FROM files WHERE kept='no'").fetchone()[0] == 2
     assert "esri" in (repo / "LOOKUP.md").read_text()
+
+
+def test_fia_event_notes_go_to_their_circuit():
+    """The FIA's circuit and pit lane maps are kept privately under the circuit they belong to."""
+    from generators.data_repo import classify
+    row = classify("sources/fia/monaco/2026_circuit_pit_lane_maps.pdf")
+    assert row["source"] == "fia" and row["circuit"] == "monaco"
+    assert row["dest"] == "circuits/monaco/fia/2026_circuit_pit_lane_maps.pdf"

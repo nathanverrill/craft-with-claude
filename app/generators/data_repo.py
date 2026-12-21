@@ -65,6 +65,10 @@ SOURCES: dict[str, dict] = {
     "f1_reference": {"name": "F1's own line per circuit, made from the OpenF1 cache", "licence": "derived from OpenF1 (CC BY-NC-SA 4.0)",
                      "credit": "openf1.org", "url": "", "keep": True,
                      "how": "PYTHONPATH=app python3 app/generators/f1_reference.py {slug}"},
+    "fia": {"name": "FIA Race Director's event notes (circuit map, pit lane drawing, marshal posts)",
+            "licence": "© Formula One World Championship Ltd / FIA; reference only, never published",
+            "credit": "FIA Formula 1 Race Director", "url": "https://www.fia.com/documents", "keep": True,
+            "how": "the PDF's address is in its catalogue row's url (fia.com decision documents; only with the person's go)"},
     "sim": {"name": "Simulation pack per circuit", "licence": "derived; includes OpenF1 (CC BY-NC-SA 4.0)",
             "credit": "see track.json sources", "url": "", "keep": True,
             "how": "PYTHONPATH=app python3 app/generators/sim_pack.py {slug}"},
@@ -210,6 +214,9 @@ def classify(rel: str, out: Path = OUT) -> dict | None:
         source = parts[1]
         if source in ("tumftm", "bacinger"):
             row.update(source=source, dest=f"shared/{source}/" + "/".join(parts[2:]))
+            return row
+        if source == "fia" and len(parts) >= 4:  # sources/fia/<slug>/<file>
+            row.update(source=source, circuit=parts[2], dest=f"circuits/{parts[2]}/fia/" + "/".join(parts[3:]))
             return row
         if source == "multiviewer":
             slug = parts[-1].removesuffix(".json")

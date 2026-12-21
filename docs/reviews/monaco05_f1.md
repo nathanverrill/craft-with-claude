@@ -1,0 +1,339 @@
+# f1: Formula 1 accuracy review, Monaco at 0.5 m (world-v11)
+
+> Craft with Claude · © 2026 Nathan Verrill · github.com/nathanverrill/craft-with-claude · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
+
+Reviewer: the `f1` agent (skills `f1-rules`, `f1-review`, `art-direction-brief`; record `docs/designers/f1.md`).
+Season: **2026**, rules as read on 2026-12-02. Keys: `B` = 2026 F1 Sporting Regulations, `O`/`H` = ISC appendices,
+`MS-`/`F1-` = explainers (full list in `plugins/formula-1/skills/f1-rules`). Marks: **sourced**, **derived**, **working**
+(no source gives it), **not found**. Where a value below says "from knowledge", no file read here confirms it.
+
+Checked: `track_config.json`, `strip.py` (how lines, grid and pit lane are drawn), `stations.csv`, `track.json`,
+OSM ways "Voie des stands" / "Sortie des stands", IGN tile `272952_191178.jpg`, block columns across the
+straight at z 380/500/650/760, the pit-side quay along s 2960–260, two renders (`f1_1.png`, `f1_2.png`).
+Every position below is computed by a script and saved in **`app/out/circuit/monaco05/reviews/f1_kit.json`**
+(stations, `d` in metres right (+) or left (−) of `track.json`'s centre line, and block `[x, y, z]`).
+
+## Verdict
+
+The road is in the right place and the start straight is good ground for a grid: 0.04% grade over the grid
+(level within 2% [O 7.4]), straight within 12°, the pit lane on the harbour side behind a walled tree line,
+entry after La Rascasse and exit inside Sainte-Dévote onto Beau Rivage, as OSM and the IGN photo show.
+But today it does not read as a 2026 Grand Prix: the grid has 20 positions painted as plain white bars,
+there is no gantry, no pit lane marking, no exit lights, no garages and no marshal posts, and a fence
+closes the garage side of the pit lane.
+
+**Accuracy score: 4 / 10** (track geometry 8, race-day kit 1). With the kit below applied, 8 is in reach.
+
+## The moment the scene shows
+
+**Sunday race morning, the grid laid out and empty, before the cars leave the pit lane.**
+Everything below matches that moment:
+
+- start gantry **dark**: no red, green or orange lamp lit (sourced sequence, `f1-rules` "Start gantry");
+- pit exit light **red lit**, green off (pit exit closed; the state is working, the lights are sourced [B1.6.3]);
+- marshal and grid light panels **dark**, no flags out;
+- garages open, team colours inside, no crew in the pit lane [B1.6.2], nothing in the fast lane [B1.6.1];
+- no cars and no people on the grid. If cars are added later, put 22 in the boxes (two per team, one livery)
+  and move the gantry and lights to the state of the new moment.
+
+Qualifying would also work, but it needs cars on track and in garages; the empty grid needs none.
+
+## Findings, ranked for a flythrough and for accuracy
+
+### Errors (differ from a source)
+
+1. **Grid has 20 positions; a 2026 grid has 22** (11 teams [F1-teams]). Where: `lines.grid.slots`, s 3314 back to
+   s 3162. Fix: 22 positions, pole at s 3314, the last at s 3146 (z ≈ 689). The 8 m spacing and the
+   left/right alternation are right [B5.1.2] [O 7.7].
+2. **Grid boxes are a white bar across half the road, with no side lines and no yellow front line.**
+   (`strip.py` paints one white line from d = 1 m to the road edge per slot.) Fix: each box a **yellow** line
+   across the front, 2.9 m wide, and **white** side lines about 6 m long running back from it, open at the back
+   [MS-grid] [B5.11.1]; box width and length are working values. Column centres at d −3.85 (left, pole side)
+   and +2.35 (right): 6.2 m apart, centred on the 12.5 m road (working).
+3. **No start gantry.** Fix: a gantry over the track at **s 15** (10–25 m past the start line [H 2.5.6], a
+   guide for F1), with **five** red light columns in a row [B5.7.2], lights facing the grid, black background
+   [H 2.5.3], lowest lamp ≥ 4 m up [H 2.5.6]. Kit: `start_gantry`.
+4. **A fence shuts the pit lane off from the garages.** At z 500 the column runs: lane (x 2306–2320), iron
+   bars (x 2322), the pit building (x 2324+). Garages open onto the inner lane [B App. B1] [MS-garage].
+   Fix: no outer wall or fence along the garage frontage, s 3045–3255 (`outer_wall_off` below).
+5. **Pit lane has no fast lane / inner lane split, no entry or exit line, no exit lights.**
+   Fix: fast lane ≤ 3.5 m next to the pit wall, inner lane at the garage side [B App. B1]; a white line
+   across the fast lane at the entry (s 2980) and exit (s 150) [B App. B1], which are also where the 80 km/h
+   limit starts and ends [B1.6.3]; red and green lights at the exit and a flashing blue light in the exit road
+   [B1.6.3]. Kit: `pit_lane_change`, `pit_lines`, `pit_exit_lights`.
+6. **No garages and no pit boxes; eleven of each are needed** (one per team, box in the inner lane in front of
+   its garage [B1.6.1]). The scan already holds the race-time pit building: a 10 m-high shell on the quay
+   from **s 3050 to s 3250** (200 m; white roofs behind the lane in IGN tile 272952_191178), but only about
+   5 m deep and blank. Fix: eleven garages of 18.2 m frontage (two bays each, derived from the 200 m),
+   12 m deep, 10 m high (depth working), doors on the inner lane; a pit box (3 × 7 m, working) and an
+   overhead boom (stop lights and camera [B1.6.1] [F1-pit]) in front of each. Kit: `garages`.
+7. **No marshal posts or light panels.** Posts must be ≤ 500 m apart, in sight, behind the barrier, each with a
+   white "MP n" sign 0.4 × 0.3 m [H 2.4], each with a light panel [B1.8.4]. Fix: 20 posts (one outside every
+   corner, working; plus the starter's post on the pit wall); largest gap 393 m. Kit: `marshal_posts`.
+8. **`lines.drs` in the config names a DRS zone.** There is no DRS in 2026 [F1-2026]. Nothing is drawn, but
+   the config would mislead the next script. Fix: drop it; if overtaking aids are shown, a solid **yellow**
+   detection line across the track with a sign [B7.2.1] and an activation-zone sign where the straight begins
+   [B7.1.1] (positions working). Kit: `overtake`.
+
+### Differ from a rule the real place cannot meet (say so; do not rebuild the road)
+
+9. **Pit lane 7 m wide; the minimum is 12 m [O 7.9].** The quay leaves 11 m from the track edge to the pit
+   building, so 12 m cannot fit. Fix: widen to **9 m** (2.0–11.0 m beyond the right edge, `offset` 6.5): a
+   3.5 m fast lane and a 5.5 m inner lane, which fits a 1.9 m car [C2.3.1] and a crew. State on any caption
+   that Monaco's lane is narrower than the general minimum (Monaco's actual width: not found).
+10. **Grid road 12.5 m wide; a grid should be ≥ 15 m [O 7.3]**, and **195 m from the start line to T1's apex;
+    250 m is preferred [O 7.7].** Both are the real street; leave the road as it is.
+
+### Unsourced (may be right; not confirmed)
+
+11. **Sector lines at s 1056 and s 2470 are painted as full-width white lines**, the same as the start line. No
+    source read says sector timing points are painted across the track. In a flythrough they read as more
+    start/finish lines. Fix: no paint across the road there (keep them as data), or a 0.5 m mark at each edge
+    only (working).
+12. **Start line on the control line at s 0.** Monaco may have its start line apart from the finish line
+    (config note); the real position was **not found** (the FIA's Monaco event documents were not read). Keep it,
+    marked working, until those documents are checked.
+13. **Pole on the left.** Fits "pole on the racing-line side into the first corner" [F1-start] (Sainte-Dévote turns
+    right, so the line comes from the left); no rule fixes the side.
+14. **OSM's "Voie des stands" runs 23–30 m right of the centre line along the straight; the built lane is at
+    8–15 m.** The built position matches the dark carriageway between the plane trees and the white roofs in the
+    IGN photo; OSM's line falls on those roofs. Keep the built lane; check against the FIA pit-lane drawing.
+
+### Working values that differ (not errors)
+
+- Pit wall 1.5 m + 2 m fence; the working wall is about 1 m with a fence above. Readable; leave it.
+
+## The race-day kit (JSON for a script)
+
+All of it is in `f1_kit.json`. The key parts, rounded:
+
+**`track_config.json` → `lines`** (replaces `grid` and `drs`):
+```json
+"grid": {"first": 3314, "slots": 22, "spacing": 8, "pole_side": "left",
+         "columns_d": {"left": -3.85, "right": 2.35},
+         "box": {"width_m": 2.9, "side_len_m": 6.0, "line_m": 0.5,
+                 "front": "yellow_concrete", "sides": "white_concrete", "open_back": true}},
+"overtake": {"detection": {"s": 2950, "block": "yellow_concrete"}, "activation_sign": {"s": 3045, "side": "left"}},
+"start": 0
+```
+Pole's front line centre `[2264, -9, 363]`; P2 `[2277, -8, 378]`; P22 (s 3146) `[2344, -9, 689]`.
+
+**`track_config.json` → `pit`**:
+```json
+"pit": {"from": 2935, "to": 260, "side": "right", "offset": 6.5, "width": 9.0, "taper": 40, "wall": "pit_wall",
+        "outer_wall_off": [{"from": 3045, "to": 3255, "why": "garage doors open onto the inner lane"}],
+        "lanes": {"fast_m": 3.5, "fast_side": "pit wall", "divider": "white dashed 0.5 m, 1 m on 1 m off", "inner_m": 5.5},
+        "lines": {"entry": 2980, "exit": 150, "sc1": 2935, "sc2": 255, "speed_kmh": 80}}
+```
+White lines across the fast lane at entry s 2980 and exit s 150 [B App. B1]; "80" boards 1 × 1 m beside them
+(80 km/h sourced [B1.6.3], boards working); safety car lines 1 and 2 exist [B App. B1], positions working.
+
+**New `race_day.json`** (new config for a race-day script):
+```json
+{"moment": "race morning, empty grid, before the cars leave the pits",
+ "start_gantry": {"s": 15, "posts_xyz": [[2252, -9, 316], [2281, -9, 314]], "beam_underside_m": 5.0, "beam_depth_m": 1.0,
+   "faces": "south, toward the grid",
+   "lights": {"columns": 5, "column_w_m": 0.5, "column_h_m": 1.5, "gap_m": 0.5, "lowest_lamp_m": 4.5,
+              "top_down": ["red", "red", "green"], "centre_d": -0.75, "background": "black_concrete",
+              "state": "all off", "repeaters": "same five on the north face"}},
+ "pit_exit_lights": {"s": 150, "xyz": [2307, -5, 52], "pole_h_m": 2.0, "top_down": ["red lit", "green off"],
+   "lamp_m": 0.5, "background": "black_concrete", "faces": "north, cars leaving",
+   "blue_light": {"s": 235, "what": "flashing blue, in the exit road"}},
+ "garages": {"count": 11, "s_from": 3050, "s_to": 3250, "frontage_m": 18.2, "bays_per_team": 2,
+   "depth_m": 12, "height_m": 10, "door_d": 16.5,
+   "order_from_pit_entry": ["McLaren", "Mercedes", "Red Bull", "Ferrari", "Williams", "Racing Bulls",
+                            "Aston Martin", "Haas", "Audi", "Alpine", "Cadillac"],
+   "pit_box": {"d_mid": 13.75, "w_m": 3.0, "l_m": 7.0, "boom": true}},
+ "pit_wall_stands": {"count": 11, "d": 6.5, "len_m": 6.0, "h_m": 3.0, "depth_m": 1.5, "seats": 6, "opposite": "own garage"},
+ "marshal_posts": {"hut_m": [2.0, 1.5, 2.5], "sign_m": [0.4, 0.3], "panel_m": [1.0, 1.0], "panel_base_m": 2.0,
+   "panel_state": "dark", "posts": "see f1_kit.json (20 posts, max gap 393 m)"},
+ "grid_panels": {"count": 11, "one_per_row": true, "d": 6.5, "size_m": [1.0, 1.0]}}
+```
+Garage 1 (McLaren) door at s 3059 `[2437, -8, 831]` … garage 11 (Cadillac) at s 3241 `[2323, -9, 502]`.
+Garage order: by the previous season's constructors' standings [MS-garage]; the 2025 order is from knowledge
+and which end the champions take is not sourced, so champions nearest the entry is working.
+
+**Marshal posts** (s = 30 m before each corner, on its outside, behind the barrier; `xyz` in the kit):
+MP1 s165 L · MP2 s558 R · MP3 s723 R · MP4 s853 L · MP5 s1084 L · MP6 s1213 R · MP7 s1296 L · MP8 s1382 L ·
+MP9 s1715 L (in the tunnel: a recess in the wall) · MP10 s2042 R · MP11 s2102 R · MP12 s2331 R · MP13 s2487 R ·
+MP14 s2517 L · MP15 s2656 L · MP16 s2679 R · MP17 s2754 R · MP18 s2874 L · MP19 s2964 L · MP-start s3300 on the
+pit wall (starter's post [B5.16.1]). Each: a sheltered hut 2 × 1.5 × 2.5 m (working), white sign "MP n"
+0.4 × 0.3 m [H 2.4], a 1 m light panel on a black surround 2 m up facing oncoming cars (size working),
+marshals not in yellow or red if people are added.
+
+## Where this meets the look designers
+
+Counts and places are above; the look of the gantry, garages and stands (sponsor colours, roof shapes) belongs to
+the look designer and builders. When cars come: 22, two per team in one livery, number on the nose (no 17), one
+yellow and one black roll-hoop camera per team, all four tyres one colour, white/yellow/red only in the dry.
+
+## Credits
+
+`f1` agent, about 33 tool calls; skills `f1-rules`, `f1-review` (`docs/designers/f1.md`: FIA 2026 regulations and
+explainers). Data: OpenStreetMap contributors (ODbL), IGN aerial photos (© IGN-F / Géoportail, Etalab 2.0), IGN LiDAR HD
+via the built world, MultiViewer corner numbering via `track.json`.
+
+## Round 2 (2026-12-20, world-v11 after README steps 15–26)
+
+Reviewer: the `f1` agent again (skills `f1-rules`, `f1-review`, `art-direction-brief`). Same season, keys and marks as round 1.
+
+Checked, read only: `track_config.json` (`lines`, `pit`), `raceday.json`, `raceday.py`, `strip.py` (grid boxes, pit
+paint), `pit.json`, `raceday_plan.json` / `raceday_write.json`, `checks.json`, `docs/f1/broadcast-cameras.md`; block columns
+read from the saved world along both grid columns (s 3100–3318), across the start gantry (z 313–317), along the inner lane
+at the box line and the garage fronts (s 3030–3300, every 3 m), inside the garages, across the strip between track and pit
+wall (s 3120/3200/3260), around the pit exit (x 2300–2332, z 40–76), across the old sector stations, and at three marshal
+posts. Renders made this round (Chunky, 32 spp, cameras in `app/out/render/f1r2_cameras.json`):
+`f1r2_grid.png` (grid to gantry), `f1r2_garages.png` (inner lane, s 3295 looking back), `f1r2_boxes.png` (pit straight
+from above), `f1r2_pitexit.png` (exit road at s 140). Also `m05_start_tower.png`.
+
+### Verdict
+
+Most of the race-day kit is now in, and the grid is right: 22 staggered positions, 8 m apart, yellow fronts and white sides,
+in the right place. The new pit lane on the quay has a 3.5 m fast lane, a dashed divider, an inner lane, entry, exit and
+safety car lines, no fence in front of the garages, 11 garages with two cars each in team colours, booms, and pit wall
+stands. The moment holds together: race morning, empty grid, cars in their garages, gantry dark, pit exit red.
+
+Four things still read wrong:
+- the pit boxes are painted 110 m up the lane from the garages they belong to;
+- five garage fronts carry the wrong teams;
+- the gantry's five lights have run together into one bar;
+- the pit exit lights are built inside a rock face.
+
+Three marshal post gaps are longer than 500 m.
+
+**Accuracy score: 6.5 / 10** (track geometry 8.5, race-day kit 5.5). Round 1 was 4 (8, 1). Fixes 1–4 below are mechanical
+and would take it to about 8. Fix 5 as well takes it to 8.5.
+
+### What is now right (checked in the world)
+
+- **Grid: 22 positions** [F1-teams]. Yellow front lines are found at s 3313.8, 3306.0, 3298.0 … 3154.2, 3146.5: 11 left
+  and 11 right, alternating, 8.0 m apart, pole alone on the left at s 3314 [B5.1.2] [O 7.7]. Every box has a yellow
+  front and white side lines, open at the back [MS-grid] (`f1r2_grid.png`). *Sourced.*
+- **Season and moment** stated in `raceday.json` `about`: race morning, empty grid, gantry dark, pit exit red, panels
+  dark. The cars in the garages fit it (user's choice), and no people are on the grid. *Consistent.*
+- **No DRS.** `lines.drs` is gone [F1-2026], and the sector stations (s 1056, 2470) are plain asphalt now (round 1
+  items 8 and 11). *Sourced / done.*
+- **Pit lane layout.** At s 3200 the world has, from the track: pit wall (2 m of smooth stone with a 2 m fence), fast
+  lane 3.5 m (dark), a white dash at 1 m from the divider line, inner lane 5.5 m, then the garage door with no fence or
+  wall (round 1 items 4–5) [B App. B1] [B1.6.1]. Full-width white lines at the safety car line 1 (s 2945), the
+  entry (s 2980) and the exit (s 150) [B App. B1] [B1.6.3]. *Sourced; positions working.*
+- **Pit lane 9 m.** This differs from the 12 m minimum [O 7.9] only because the quay does not allow 12 m. *Stated, as
+  agreed in round 1.*
+- **Garages: 11**, one per team, two bays, 8 m high, doors 4.5 m, team fascia, hospitality glass, pale floor, a
+  lit boom out over the inner lane at each garage's centre (`f1r2_garages.png`) [B1.6.1] [F1-pit]. *Count sourced;
+  sizes working.*
+- **Cars: 22, two per team, one livery per team**, noses toward the lane, with no car or person in the lane [B1.6.1]
+  [B1.6.2]. *Sourced.*
+- **Start gantry** at s 15 over the track. Its lamps are 7 m up, with the underside at 6 m (≥ 4 m [H 2.5.6]), on a black
+  background [H 2.5.3], red above green, all dark for the moment. *Sourced; see error 3 for how the lights read.*
+- **Pit wall stands** on the pit wall opposite the garages, with glass toward the track. **Marshal posts:** 14
+  built (MP1, 5–8, 10, 12–19). Each is a sheltered hut behind the barrier with a dark panel on a pole facing oncoming
+  cars [B1.8.4]. I found MP1, MP12 and MP19 in the world.
+- **Nouvelle chicane escape road** runs straight on from the braking zone and rejoins after T11. A
+  real escape road there is right in kind; its size is working.
+
+### Errors (differ from a source), ranked by what a viewer notices and what it gains
+
+1. **Pit boxes are out of step with the garages.** The boxes are painted in the inner lane from s 3050 to 3250, 11 boxes
+   18.2 m apart (`track_config.json` `pit.boxes`). The garages were moved to s 3160–3290, 11.8 m apart
+   (`raceday.json` `garages`).
+   - Boxes 1–6 (s 3050–3160) face open quay with no garage. In the world, the garage-front column is plain paving
+     from s 3090 to 3156.
+   - Garages 9–11 (Audi, Alpine, Cadillac, s 3254–3290) have no box.
+   - The booms stand over the garage centres, not over the boxes.
+   
+   The rule is one box per team in the inner lane in front of its own garage [B1.6.1].
+   **Fix:** paint the boxes where the garages are: `pit.boxes` = `{"from": 3160, "to": 3290, "count": 11, "w": 3.0, "l": 7.0}`
+   (7 m fits in an 11.8 m frontage), then re-run the pit paint. Clear the old paint at s 3050–3160 back to asphalt, so the
+   box centres fall under the booms.
+2. **Five garage fronts carry the wrong teams.** Read along the front row (d 5.25 m from the lane centre, every 3 m):
+   - s 3162–3195: McLaren, Mercedes, Red Bull — right.
+   - s 3198–3213: Audi (light grey with a red band); should be Ferrari.
+   - s 3216–3231: Alpine (light blue with a pink band); should be Williams and Racing Bulls.
+   - s 3234–3246: Cadillac (white with a black band); should be Aston Martin and Haas.
+   - s 3258–3288: Audi, Alpine and Cadillac again — right.
+   
+   These are the fronts of the garages from before the move (s 3050–3250, 18.2 m apart, whose last three were Audi,
+   Alpine and Cadillac). They were not cleared, and they stand in front of the new garages. Inside, behind them, are
+   the right cars, for example Aston Martin's green and lime at s 3240. So a viewer sees Audi, Alpine and Cadillac twice,
+   and no Ferrari, Williams, Racing Bulls, Aston Martin or Haas. That differs from eleven teams in eleven garages
+   [F1-teams] [MS-garage].
+   **Fix:** clear the old design's front cells at s 3190–3252 (the `--previous` design from before commit e38fbfe), then
+   rebuild `garages` and `cars` with `--only`.
+3. **The start lights read as one bar, not five.** At z 315, x 2262–2271 is ten lamps in a row at y 5–6, with green glass
+   in a row at y 4. There is no black between them. `raceday.py gantry` steps every 0.25 m, chooses lamp or black by
+   `round(k) % 2`, and floors to blocks, so each black half-step is overwritten by the next lamp step on the same block. The
+   rule is **five red lights in a row** [B5.7.2]. A five-light gantry has to show five lights you can count.
+   **Fix:** decide lamp or black by whole block column (`floor`ed position, then `col % 2`). That gives five lamp columns
+   1 block (0.5 m) wide with 1-block black gaps: 9 blocks, or 6.5 m with 2-wide columns and 1-wide gaps. Keep red above
+   green, all dark.
+4. **The pit exit lights cannot be seen.** They are at `[2325, 0..2, 57]` (pole, green terracotta off, lit red lamp,
+   black cap). The block between them and the lane, x 2324, is solid stone from y −7 to y 5, and stone also stands over
+   and around them. From the exit road they are inside the rock (`f1r2_pitexit.png` shows a plain stone wall). The rule
+   is red and green lights at the exit, facing cars leaving [B1.6.3].
+   **Fix:** put the pole on the pit lane's own edge, on the open side at s 145–150, where the lane meets the white
+   exit line at x 2322–2323, z 54–57. Or cut the stone face back 1 block for 3 blocks around it, so the lamps face south
+   down the lane. Also add the flashing blue light in the exit road at s 235 [B1.6.3]; it is not built.
+5. **Marshal posts more than 500 m apart** [H 2.4]:
+   - MP1 (s 165) to MP5 (s 1084): **919 m**, with nothing on Beau Rivage, Massenet or Casino. MP2–MP4 found no room.
+   - MP8 (s 1382) to MP10 (s 2042): **660 m**, through the tunnel. MP9 is skipped by design.
+   - MP19 (s 2964) to MP1 (s 165): **523 m**, because MP-start on the pit wall is not built.
+   
+   No post carries its white "MP n" sign [H 2.4].
+   **Fix:**
+   - Place MP3 (s 723) or MP4 (s 853) on whichever side has 1.5 m behind the barrier, or as a raised platform over the
+     barrier line.
+   - Place a post at the tunnel exit (s ≈ 1830, on the outer side at the end of the colonnade), and MP9 as a recess.
+   - Place MP-start on the pit wall at s 3300 (the starter's post [B5.16.1]).
+   - Put one white block ("MP n", 0.4 × 0.3 m, the sign itself working at this scale) on every hut's front.
+
+### Unsourced (may be right; not confirmed)
+
+6. **Paved strip between the track and the pit wall.** It is about 10–15 m wide at s 3120–3260, and a quay building
+   stands in it at s 3120, d +16 m. It came with following OSM's *Voie des stands*. Monaco's real gap was **not found**
+   (the FIA pit-lane drawing was not read), so check against it.
+7. **Footbridge over the start straight at s 3300**, between P2 and P3. It is alpine1's crowd crossing and no source
+   read places it. The lights stay in sight beneath it. From P22 the sight line to the lamps passes the bridge about 5 m
+   up, under its 6.5 m clearance, and every row nearer the front clears it more easily. *Derived.*
+8. **Timing tower** by the start, with the qualifying order from OpenF1 session 11295. No F1 source read here
+   describes a position pylon, and the order was not checked against a result read here. A real position tower shows
+   numbers or names; this one shows only team colours.
+9. **Garage order** is still the 2025 constructors' order, champions nearest the entry (working, as in round 1).
+10. **Broadcast cameras** (`cameras.json`, 29). They are data for replays and place nothing in the world, so they do
+    not touch accuracy here. Their positions are marked by basis (5 reported, 17 on air, 7 inferred).
+11. **Start line on the control line at s 0** is still working (round 1 item 12).
+
+### Working values that differ (not errors), and limits of the scale
+
+- **Cars:** 4 blocks wide (2.0 m) against ≤ 1.9 m [C2.3.1], and 5.5 m long. Readable; leave it.
+- **No halo, no number and no roll-hoop camera colour on the cars.** At 0.5 m a block, a halo and a 0.16 m number
+  [A2.4] cannot be drawn. One block can show the camera: make the `A` (airbox) block `yellow_concrete` on the second
+  car of each team and black on the first [A2.3]. Then the two cars of a team can be told apart.
+- **Not built:**
+  - grid position numbers beside the boxes (working);
+  - the 11 grid panels;
+  - the orange lights on the gantry [B5.4.1];
+  - the yellow detection line with its sign [B7.2.1].
+  
+  All are low priority for this moment.
+
+### Ranked fixes (gain for the least work)
+
+| # | Fix | Where | Gain |
+|---|---|---|---|
+| 1 | Paint the 11 boxes in front of the garages (`pit.boxes` 3160–3290), and clear the old ones | inner lane s 3050–3290 | +0.6 |
+| 2 | Clear the old garage fronts, then rebuild garages and cars | s 3190–3252 | +0.5 |
+| 3 | Five separate light columns on the gantry | s 15, `raceday.py gantry` | +0.4 |
+| 4 | Pit exit lights out of the rock and facing the lane; add the blue light at s 235 | s 145–150, 235 | +0.3 |
+| 5 | Marshal posts: Beau Rivage–Casino, tunnel exit, MP-start; MP signs | s 723/853, ~1830, 3300 | +0.4 |
+| 6 | Yellow roll-hoop camera block on one car per team | garages | +0.1 |
+
+With fixes 1–5 applied, this would score **8.5 / 10** (geometry 8.5, kit 8.5).
+
+### Credits (round 2)
+
+- `f1` agent: about 45 tool calls and 5 Chunky renders (one retried after a chunk-load error). Skills `f1-rules` and
+  `f1-review` (`docs/designers/f1.md`: FIA 2026 regulations and explainers).
+- Kit by `raceday.py` and `strip.py`, on the designs of the round-1 reviews: f1, alpine1, adamsapple.
+- Data: OpenStreetMap contributors (ODbL), IGN aerial photos and LiDAR HD (© IGN-F / Géoportail, Etalab 2.0), OpenF1
+  (the qualifying order), MultiViewer corner numbering.
