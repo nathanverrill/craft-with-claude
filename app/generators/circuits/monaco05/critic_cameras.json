@@ -1,0 +1,44 @@
+{
+ "shots": [
+  {
+   "name": "r5_fairmont_sea",
+   "x": 3950,
+   "y": 40,
+   "z": -500,
+   "yaw": 112,
+   "pitch": 5,
+   "fov": 60,
+   "sky": "Preetham"
+  },
+  {
+   "name": "r5_hotel_de_paris_aerial",
+   "x": 3050,
+   "y": 200,
+   "z": -250,
+   "yaw": 213,
+   "pitch": 22,
+   "fov": 60,
+   "sky": "Preetham"
+  },
+  {
+   "name": "r5_oceanographic_town",
+   "x": 2960,
+   "y": 175,
+   "z": 1170,
+   "yaw": 0,
+   "pitch": 15,
+   "fov": 60,
+   "sky": "Preetham"
+  },
+  {
+   "name": "r5_oceanographic_front",
+   "x": 2912,
+   "y": 97,
+   "z": 1282,
+   "yaw": -45,
+   "pitch": -16,
+   "fov": 80,
+   "sky": "Preetham"
+  }
+ ]
+}

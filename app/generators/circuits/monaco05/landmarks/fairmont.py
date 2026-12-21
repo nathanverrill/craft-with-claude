@@ -16,11 +16,13 @@ app/out/, each for
             three roof levels from the scan, snapped and smoothed so every step is a clean line: the
             sea podium (deck y 26), the ring round the courtyards (roof y 50, level with the Avenue des
             Spelugues) and the main block (roof y 56); the old extruded shell cleared; plain skin
-            and floor lines every storey (6 blocks = 3 m)
+            and floor lines every storey (6 blocks = 3 m); the sea front terraced from the sea wall to
+            the roof, a storey a tier, each SEA_STEP blocks behind the one below; the stubs left
+            standing in the sea in front (from app/out/fairmont_seastrip.grid.json) cleared
 2 facades   the continuous balcony bands that make the hotel: on every face a white slab-and-parapet
             band, the balcony behind it and bronze glazing two blocks back, the rooms behind blocked
             dark with a few lit; the bands run unbroken round the zig-zag sea front, down the podium
-            to the sea wall and over the tunnel's mouths
+            to the sea wall and over the tunnel's mouths; a white quartz crown on the two high roofs
 3 roofs     roof colours from the IGN photo (grey gravel, the terracotta walkway on the ring, white
             decks), the two hexagonal courtyard roofs with their six-pointed star pattern painted from
             the photo, the Nikki Beach pool with its deck and loungers, plant rooms, vents and lift
@@ -28,7 +30,8 @@ app/out/, each for
 4 hairpin   the frontage on the hairpin: the two-storey glazed lobby on the north-west face, the glass
             canopy over the drop-off, entrance steps, lamps along the forecourt
 5 life      palms and bushes in offset groups on the forecourt, the terraces and the courtyards,
-            pots on the sea deck, uplights along the parapets
+            pots on the sea deck, uplights along the parapets, and a planter line of azalea (flowering
+            in drifts, a sprig hanging into the opening below) on every sea terrace's edge
 
 Grid columns run east to west (x = 3790 - column), rows north to south (z = -815 + row), layers up from
 y -16. Never a block in a strip column (track 1) at any height; in a tunnel column (track 2) only above
@@ -67,8 +70,14 @@ AT = ((XMIN + XMAX) // 2, YMIN, ZMIN)
 STOREY = 6          # 3 m floor to floor
 FLOOR0 = 2          # floor slabs at y = 2 (mod 6): ... -10, -4, 2, 8, 14, 20, 26, 32, 38, 44, 50, 56
 DECK, RING, MAIN = 26, 50, 56   # the three roof levels the scan shows (27, 48-51, 55-57)
-SETBACKS = [(38, 3), (44, 6)]   # sea-front terraces: (terrace floor y, blocks stepped back from the deck)
-TERRACES = {DECK} | {f for f, _ in SETBACKS}
+# the sea front is terraced from the sea wall to the roof: a storey a tier, each tier SEA_STEP blocks
+# behind the one below (DrDonut round 4: "step each floor back 1 or 2 blocks"); the first terrace is at
+# SEA_FIRST, the next at every floor line above it, and no tier goes below the column's own base
+SEA_STEP = 2
+SEA_FIRST = -4
+SEA_X = 3690        # the sea lies east of this
+STUB_FLUID = {"air", "cave_air", "water", "bubble_column", "kelp", "kelp_plant", "seagrass", "tall_seagrass"}
+SEASTRIP = OUT / "fairmont_seastrip.grid.json"   # bridge cube --at 3740 -16 -815 --facing south --size 101 12 401
 TUNNEL_SAFE = 13    # the tunnel's roof (track_top_y): nothing at or below it in a tunnel column
 SEAWALL = -14       # the sea wall's top at the water's edge (sea level y -16)
 LAMP_STEP = 12      # lamps on the forecourt, on this grid
@@ -388,15 +397,26 @@ class Fairmont:
         self.outside = (lambda c: c not in B, lambda c: c not in B or lev[c] == DECK,
                         lambda c: c not in B or lev[c] < MAIN)
         self.d0, self.d1, self.d2 = (self.dist(f) for f in self.outside)
-        # the sea front steps back as it rises: the faces that look over the sea deck (nearer the deck
-        # than the open ground) lose a strip at each setback, which becomes a terrace with a glass rail
+        # the sea front steps back as it rises, a storey a tier, from the sea wall to the roof: the
+        # columns nearer the sea than the land take the terrace their distance from the sea gives
+        # (SEA_STEP columns a tier), never above the level they had and never below their own base
+        self.sea = {(x, z) for (x, z) in st.cols if (x, z) not in B and (x, z) not in self.strip
+                    and (x, z) not in self.tun and x >= SEA_X and colmax.get((x, z), -99) < SEAWALL}
+        ds = self.dist(lambda c: c in self.sea, cap=40)
+        dl = self.dist(lambda c: c not in B and c not in self.sea, cap=40)
+        self.sea_tier = {}
         for c in B:
-            if lev[c] <= DECK or self.d1.get(c, 99) >= self.d0.get(c, 99):
+            s = ds.get(c)
+            if s is None or c in self.pool or s > dl.get(c, 99):
                 continue
-            for floor, depth in SETBACKS:
-                if self.d1.get(c, 99) <= depth and lev[c] > floor:
-                    lev[c] = floor
-                    break
+            t = SEA_FIRST + STOREY * ((s - 1) // SEA_STEP)
+            if t <= self.base[c]:
+                t += STOREY * ((self.base[c] - t) // STOREY + 1)
+            if t < lev[c]:
+                lev[c] = t
+            if lev[c] == t:
+                self.sea_tier[c] = t
+        self.terr = {DECK} | {t for t in self.sea_tier.values() if t < RING}   # terraces (the rest: roofs)
         self.levels = sorted(set(lev.values()))
         # one distance field a band of height between two roof levels: outside = lower roof than the band
         self.bands, self.fields = [], []
@@ -507,7 +527,7 @@ class Fairmont:
             if ((x, z) in self.B or (x, z) in self.pool_near) and \
                     (b in SHELL or (b.startswith("water") and y > YMIN + 1)) \
                     and not (b == "smooth_stone" and y == TUNNEL_SAFE):
-                self.put(x, y, z, "air")
+                self.put(x, y, z, "water" if y <= YMIN else "air")   # the sea comes back in at sea level
                 n += 1
         return n
 
@@ -534,8 +554,8 @@ class Fairmont:
             # parapet on every roof edge
             if self.dist_at(c, top + 1) <= 1 or self.d2.get(c, 99) == 1 and top == MAIN:
                 pass
-            if self.edge_of_roof(c) or (top not in TERRACES and self.dist_at(c, top) == 2):
-                self.put(x, top + 1, z, RAIL if top in TERRACES else CAP)
+            if self.edge_of_roof(c) or (top not in self.terr and self.dist_at(c, top) == 2):
+                self.put(x, top + 1, z, RAIL if top in self.terr else CAP)
 
     def edge_of_roof(self, c):
         x, z = c
@@ -610,6 +630,13 @@ class Fairmont:
             d = self.dist_at(c, top)
             if d == 1:
                 self.put(x, top, z, BAND)
+                # the white crown on the two high roofs (DrDonut: "a top band of white quartz"): the top
+                # storey's band closes up to one dark glass line, with a solid quartz parapet over it
+                if top >= RING and top - 3 > self.outside_ground(c):
+                    for y in (top - 2, top - 1):
+                        self.put(x, y, z, BAND)
+                    self.put(x, top + 1, z, SLAB)
+                    self.put(x, top + 2, z, CAP)
 
     def notches(self):
         """Where a face runs on the diagonal its outer columns form a staircase and every band top shows
@@ -641,7 +668,7 @@ class Fairmont:
                         p = (y - FLOOR0) % STOREY
                         if y == tn:
                             self.put(nx, y, nz, BAND)
-                            self.put(nx, y + 1, nz, RAIL if tn in TERRACES else CAP)
+                            self.put(nx, y + 1, nz, RAIL if tn in self.terr else CAP)
                         elif p == 0:
                             self.put(nx, y, nz, SLAB)
                         elif p == 1:
@@ -663,6 +690,9 @@ class Fairmont:
             x, z = c
             t = self.top[c]
             if self.dist_at(c, t) <= 1:
+                continue
+            if self.sea_tier.get(c) == t and t in self.terr:
+                self.put(x, t, z, "smooth_sandstone")    # the sea terraces' warm decking, not grey roof
                 continue
             k = photo_class(self.rgb.get(c))
             b = mat[k]
@@ -860,7 +890,7 @@ class Fairmont:
             self.lamps.append((x, g, z))
             for y in range(g + 1, g + 5):
                 self.put(x, y, z, "dark_oak_fence" if y < g + 4 else "lantern[hanging=false]")
-            self.put(x, g + 1, z, "polished_andesite_wall")
+            self.put(x, g + 1, z, "andesite_wall")
         return lobby_cells
 
     # ------------------------------------------------------------ pass 5: life
@@ -918,20 +948,63 @@ class Fairmont:
         for c in self.B:
             x, z = c
             t = self.top[c]
-            if t in TERRACES and self.dist_at(c, t) == 2 and h32(x, z, 21) % 9 == 0:
+            if t in self.terr and self.dist_at(c, t) == 2 and h32(x, z, 21) % 9 == 0:
                 self.put(x, t + 1, z, "spruce_trapdoor[half=bottom]" if False else "potted_azalea_bush")
             if t == RING and self.dist_at(c, t) == 2 and h32(x, z, 22) % 11 == 0:
                 self.bush(x, t + 1, z, False)
             # uplights in the parapet caps
-            if self.edge_of_roof(c) and t not in TERRACES and h32(x, z, 23) % 17 == 0:
+            if self.edge_of_roof(c) and t not in self.terr and h32(x, z, 23) % 17 == 0:
                 self.put(x, t + 1, z, "sea_lantern")
+        # the planted terrace edges (DrDonut: "planters along each edge"): the glass rail on every
+        # terrace's edge becomes a planter line of azalea, flowering in drifts, with a sprig hanging
+        # into the balcony opening below now and then
+        sea_levels = {t for t in self.sea_tier.values() if t in self.terr}
+        for (x, y, z), b in list(self.cells.items()):
+            if b != RAIL or (y - 1) not in sea_levels:
+                continue
+            drift = h32(x // 3, z // 3, 31) % 10 < 3
+            self.put(x, y, z, "flowering_azalea_leaves[persistent=true]" if drift
+                     else "azalea_leaves[persistent=true]")
+            k = h32(x, z, 32) % 10
+            if k < 3 and self.cells.get((x, y - 2, z)) == "air":
+                self.put(x, y - 2, z, "azalea_leaves[persistent=true]")
+                if k == 0 and self.cells.get((x, y - 3, z)) == "air":
+                    self.put(x, y - 3, z, "azalea_leaves[persistent=true]")
         return groups
+
+    def sea_stubs(self):
+        """Solid stubs standing in the open sea in front of the hotel (scan leftovers seaclean leaves in a
+        landmark's box): from the sea strip's cube, every non-fluid block at or over sea level on an open
+        sea column goes (water at sea level, air above)."""
+        if not SEASTRIP.exists():
+            return 0
+        g = json.loads(SEASTRIP.read_text())
+        pal, xmax = g["palette"], XMAX
+        cells = {}
+        for l, layer in enumerate(g["layers"]):
+            for f, row in enumerate(layer):
+                for i, ch in enumerate(row):
+                    if ch != " ":
+                        cells[(xmax - i, YMIN + l, ZMIN + f)] = pal[ch]
+        wet = {(x, z) for (x, y, z), b in cells.items() if b.startswith("water")}
+        n = 0
+        for (x, y, z), b in cells.items():
+            c = (x, z)
+            if c not in wet or c in self.B or c in self.strip or c in self.tun or x < SEA_X or \
+                    b.split("[")[0] in STUB_FLUID or b.startswith("water"):
+                continue
+            if any((x + dx, z + dz) in self.B for dx in (-1, 0, 1) for dz in (-1, 0, 1)):
+                continue        # against the building: the sea wall's foot
+            self.put(x, y, z, "water" if y <= YMIN else "air")
+            n += 1
+        return n
 
     # ------------------------------------------------------------ run
 
     def run(self):
         passes = []
         cleared = self.clear_old()
+        self.stubs = self.sea_stubs()
         self.massing()
         passes.append(("massing", dict(self.cells)))
         self.facades()
@@ -1002,7 +1075,7 @@ def main():
         lev[t] = lev.get(t, 0) + 1
     print(f"fairmont: {len(f.B)} columns (levels {dict(sorted(lev.items()))}), cleared {cleared}, "
           f"keep-out {len(f.keep)}, courtyard tops {len(f.court_tops)}, canopy {len(f.canopy)}, "
-          f"lamps {len(f.lamps)}; " + ", ".join(lines) + f", {allp.name} {len(prev)}; "
+          f"lamps {len(f.lamps)}, sea stubs {f.stubs}, sea tiers {len(f.sea_tier)}; " + ", ".join(lines) + f", {allp.name} {len(prev)}; "
           f"put --at {AT[0]} {AT[1]} {AT[2]} --facing south")
 
 

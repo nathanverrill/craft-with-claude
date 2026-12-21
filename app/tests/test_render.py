@@ -65,3 +65,9 @@ def test_parse_size():
     assert render.parse_size("1920x1080") == (1920, 1080)
     with pytest.raises(SystemExit):
         render.parse_size("big")
+
+def test_newest_chunky_core_by_version_not_date():
+    """The launcher fetches 2.4.6 and the 2.5 snapshot together; only the snapshot reads 26.x worlds."""
+    from bridge.render import core_version
+    jars = ["chunky-core-2.4.6.jar", "chunky-core-2.5.0-SNAPSHOT.495.g5acb6c2.jar", "chunky-core-2.5.0-SNAPSHOT.38.jar"]
+    assert max(jars, key=core_version) == "chunky-core-2.5.0-SNAPSHOT.495.g5acb6c2.jar"

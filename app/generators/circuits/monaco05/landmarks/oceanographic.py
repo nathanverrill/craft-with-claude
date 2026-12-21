@@ -82,12 +82,15 @@ CONTRAST = 1.0                         # value spread: the sea face is seen from
 NEAR = 6                               # blocks from the forecourt within which wool/terracotta are swapped
 
 # ---------------------------------------------------------------- palettes (dark to light)
-ASHLAR = ["light_gray_terracotta", "white_terracotta", "mushroom_stem", "smooth_sandstone", "calcite",
-          "smooth_quartz"]
+# One warm sandstone family (DrDonut rounds 3-4: no grey): the dark end is white terracotta, a warm
+# pinkish buff, for drip runs, grime and the shadow course under each cornice; the light end smooth sandstone.
+ASHLAR = ["white_terracotta", "white_terracotta", "sandstone", "cut_sandstone", "smooth_sandstone",
+          "smooth_sandstone"]
 RUSTIC = ["tuff", "stone_bricks", "andesite", "mushroom_stem", "diorite", "smooth_sandstone"]
 DAMP = {"stone_bricks": "mossy_stone_bricks", "tuff": "mossy_cobblestone", "andesite": "mossy_stone_bricks"}
 REPAIR = ["polished_andesite", "stone_bricks", "cracked_stone_bricks"]
-COLUMN = ["mushroom_stem", "calcite", "quartz_pillar[axis=y]", "quartz_pillar[axis=y]"]
+COLUMN = ["cut_sandstone", "smooth_sandstone", "quartz_pillar[axis=y]", "quartz_pillar[axis=y]"]
+LIGHT = "smooth_quartz"                 # window heads and sills: a lighter stone than the sandstone wall
 ROCK = ["calcite", "diorite", "andesite", "stone", "tuff", "cobblestone", "mossy_cobblestone"]   # light to dark
 ROCK_BLOB = ["white_terracotta", "light_gray_terracotta"]
 CRACK = ["polished_basalt", "blackstone"]
@@ -296,12 +299,7 @@ def element(name: str, side: str, s: float, y: int, ground: int, kxz: int = 0) -
         if c is not None and half > 2.5:
             hw = min(2.4, half - 2.0)
             if town:
-                if abs(s - c) <= hw - 0.4 and 96 <= y <= 112:
-                    return "glass"
-                if abs(s - c) <= hw + 0.6 and y in (113, 114):
-                    return "pediment"
-                if abs(s - c) <= hw + 0.2 and y == 95:
-                    return "sill"
+                return paired(name, y, kxz, c, half, 96, 107) or "wall"
             else:
                 if in_arch(s, y, c, hw, 95, 112):
                     return "glass"
@@ -324,6 +322,8 @@ def element(name: str, side: str, s: float, y: int, ground: int, kxz: int = 0) -
     if y <= top - 4:
         if near < 0.9:
             return "pilaster"
+        if town and c is not None:
+            return paired(name, y, kxz, c, half, 129, 131) or "wall"
         if c is not None and half > 2.0 and abs(s - c) < 1.2 and 129 <= y <= 133:
             return "glass"
         if c is not None and half > 2.0 and abs(s - c) < 1.8 and y == 128:
@@ -334,6 +334,35 @@ def element(name: str, side: str, s: float, y: int, ground: int, kxz: int = 0) -
     if y in (top - 2, top - 1):
         return "cornice"
     return "wall"
+
+
+K0 = O[0] - O[1]                                   # x - z = K0 + u * KU + v * KV on any cell
+KU, KV = U[0] - U[1], V[0] - V[1]
+
+
+def paired(name: str, y: int, kxz: int, c: float, half: float, y0: int, spring: int):
+    """Two narrow round-arched windows side by side in a bay of the town front, drawn cell by cell
+    along the face (k = x - z, one cell for each step of the 39-degree staircase, as the lettering is):
+    each window three cells wide with glass from y0 to the spring and a one-cell crown above it; a light
+    sill under each; a light arch head over the shoulders and the crown with a keystone at the top; a
+    pier between the two. The glass is set back by the painter. None for plain wall; a bay too narrow
+    for a pair (the ones flanking the portal) stays plain wall."""
+    if half < 3.8:
+        return None
+    off = 3 if half >= 5 else 2
+    kc = round(K0 + c * KU + REGIONS[name][2] * KV)
+    for side in (-1, 1):
+        dk = kxz - (kc + side * off)
+        a = abs(dk)
+        if a <= 1 and y0 <= y <= spring or a == 0 and y == spring + 1:
+            return "glass"
+        if y == y0 - 1 and a <= 2:
+            return "wsill"
+        if y == spring + 1 and a == 1:
+            return "arch_head"
+        if y == spring + 2 and a <= 1:
+            return "keystone" if a == 0 else "arch_head"
+    return None
 
 
 def fluted(s: float) -> str:
@@ -428,13 +457,15 @@ def paint(el: str, name, side, s, y, ground, x, z, layer: str) -> str | None:
             return "smooth_sandstone_slab[type=top]" if el != "ledge" else "smooth_sandstone_slab[type=bottom]"
         if el == "pediment":
             return "smooth_sandstone_slab[type=bottom]"
+        if el == "wsill":
+            return "smooth_quartz_slab[type=top]"
         if el == "cartouche":
             return "chiseled_quartz_block"
         return None
     if el == "parapet":
         return None
     if el in ("letter", "field"):            # the letters themselves are cut by inscribe()
-        return "calcite" if layer == "skin" else "smooth_sandstone"
+        return LIGHT if layer == "skin" else "smooth_sandstone"
     if el in ("glass", "glass_small", "door"):
         if layer == "skin":
             return None
@@ -445,6 +476,10 @@ def paint(el: str, name, side, s, y, ground, x, z, layer: str) -> str | None:
         return "smooth_sandstone" if layer == "skin" else GLASS
     if layer == "inner":
         return pick(ASHLAR, v - 0.15) if el != "rustic" else pick(RUSTIC, v - 0.1)
+    if el in ("wsill", "arch_head"):
+        return LIGHT
+    if el == "keystone":
+        return "chiseled_quartz_block"
     if el in ("rustic", "pier"):
         # courses every 3 with offset runs; joints one step darker; one repaired patch
         course = (y - SEA_Y) // 3
@@ -602,7 +637,7 @@ def roofs(cells, put):
                     if r > R - 1.3:
                         win = (not rib) and (155 <= y <= 158 or 161 <= y <= 164) and min(ang % 30, 30 - ang % 30) > 7
                         put(x, y, z, GLASS if win else ("chiseled_quartz_block" if y == DRUM_TOP else
-                                                      ("smooth_sandstone" if rib else "calcite")), 3)
+                                                      ("smooth_sandstone" if rib else "cut_sandstone")), 3)
                     elif y < DRUM_TOP:
                         put(x, y, z, "air", 3)
                 hd = math.sqrt(max(0.0, (R + 0.3) ** 2 - r * r)) * 1.12
@@ -617,7 +652,7 @@ def roofs(cells, put):
                 if r < 1.6:                                     # lantern
                     for y in range(ytop + 1, ytop + 5):
                         put(x, y, z, "chiseled_quartz_block" if y in (ytop + 1, ytop + 4) else
-                            ("calcite" if r > 0.9 else GLASS), 3)
+                            (LIGHT if r > 0.9 else GLASS), 3)
                     if r < 0.8:
                         put(x, ytop + 5, z, "smooth_sandstone_slab[type=bottom]", 3)
 
@@ -742,7 +777,8 @@ def forecourt(scan, before, put):
 
 STAIRS = {"smooth_sandstone": "smooth_sandstone_stairs", "white_terracotta": "smooth_sandstone_stairs",
           "light_gray_terracotta": "smooth_sandstone_stairs", "mushroom_stem": "smooth_sandstone_stairs",
-          "cut_sandstone": "smooth_sandstone_stairs", "chiseled_sandstone": "smooth_sandstone_stairs",
+          "cut_sandstone": "smooth_sandstone_stairs",
+          "sandstone": "sandstone_stairs", "chiseled_sandstone": "smooth_sandstone_stairs",
           "calcite": "smooth_quartz_stairs", "smooth_quartz": "smooth_quartz_stairs",
           "quartz_pillar[axis=y]": "smooth_quartz_stairs", "chiseled_quartz_block": "smooth_quartz_stairs",
           "stone_bricks": "stone_brick_stairs", "mossy_stone_bricks": "mossy_stone_brick_stairs",

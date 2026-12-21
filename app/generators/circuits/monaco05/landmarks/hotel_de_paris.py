@@ -23,10 +23,12 @@ put it as `bridge compare`'s fix grid to update the world), all for
              a wrought-iron balcony along the piano nobile, iron rails in every upper window and a
              cornice lip; the 2014-19 wings in smooth stone with wide windows; the Rotonde with
              floor-to-ceiling glass and a balcony ring on every floor; dark window backs, one in six lit
-3 roofs      verdigris copper mansards with sandstone dormers on the historic wing, its pavilions
-             rising steeper with a gilt finial each, the low front annex as a balustraded terrace,
-             roof gardens on the new wings' flat roofs (moss beds, azalea bushes in offset groups),
-             rooftop plant, and the Rotonde's copper dome with a lantern where the scan peaks
+3 roofs      each wing's roof as a few broad flat planes (the scan's levels clustered per wing, small
+             patches merged, so no contour rings): verdigris copper mansards with sandstone dormers
+             and a copper deck on the historic wing, grey only on the curb where slope meets deck,
+             its pavilions rising steeper with a gilt finial each; the low front annex as a
+             balustraded terrace; the new wings and the Rotonde flat copper with a grey parapet line,
+             the roof pools, and the Rotonde's copper dome with a lantern where the scan peaks
 4 frontage   the square side: the glass-and-iron marquise over the entrance, red carpet, candelabra
              lamps and box planters in offset groups on the forecourt
 
@@ -66,6 +68,8 @@ ROT_C, ROT_R = (3263.7, -416.3), 43.4    # the Rotonde wing's circle (OSM)
 
 COARSE = 2          # plan cells in the frame
 LSTEP = 3           # roof levels snap to this
+PLANES = {"hist": 2, "annex": 1, "new": 3, "rot": 1}   # flat roof planes per wing (DrDonut round 4)
+MIN_PLANE = 400     # columns: a smaller patch of one level joins the plane around it
 FLOOR0 = 71         # the ground floor along the Place front
 GROUND_STOREY = 9   # 4.5 m
 STOREY = 7          # 3.5 m
@@ -224,6 +228,7 @@ class Hotel:
                 self.zone[(x, z)] = "hist"
             else:
                 self.zone[(x, z)] = "new"
+        self.flatten()
         hist = [self.top[c] for c, zn in self.zone.items() if zn == "hist"]
         hmed = statistics.median(hist)
         # cornice on a floor line, about 4.5 m under the mansard's top
@@ -233,6 +238,57 @@ class Hotel:
         peak = [(x, z) for x, z in rot if self.S[z - self.z1][x - self.x1] >= rtop - 4]
         self.dome_c = (sum(p[0] for p in peak) / len(peak) + 0.5, sum(p[1] for p in peak) / len(peak) + 0.5)
         self.dome_top = rtop
+
+    def flatten(self):
+        """Each wing's roof as a few broad planes: the scan's levels in a zone clustered to PLANES[zone]
+        levels (1-D k-means on the columns), then any patch smaller than MIN_PLANE columns merged into
+        the level around it, so no contour ring is left. The historic pavilions keep their own height."""
+        keep = {c for c, zn in self.zone.items()
+                if zn == "hist" and self.top[c] >= 114 and self.uvs[c][1] < -62}   # pavilions
+        for zn, k in PLANES.items():
+            cols = [c for c, z2 in self.zone.items() if z2 == zn and c not in keep]
+            if not cols:
+                continue
+            vals = sorted(self.top[c] for c in cols)
+            cen = [vals[int((i + 0.5) * len(vals) / k)] for i in range(k)]
+            for _ in range(20):
+                grp = [[] for _ in cen]
+                for v in vals:
+                    grp[min(range(len(cen)), key=lambda i: abs(v - cen[i]))].append(v)
+                cen = [FLOOR0 + round((statistics.median(g) - FLOOR0) / LSTEP) * LSTEP if g else c
+                       for g, c in zip(grp, cen)]
+            for c in cols:
+                self.top[c] = min(cen, key=lambda l: abs(self.top[c] - l))
+            for _ in range(4):          # small patches join the plane around them
+                seen, changed = set(), 0
+                for c in cols:
+                    if c in seen:
+                        continue
+                    comp, q, ring = [c], deque([c]), Counter()
+                    seen.add(c)
+                    while q:
+                        x, z = q.popleft()
+                        for dx, dz in N4:
+                            n = (x + dx, z + dz)
+                            if self.zone.get(n) != zn or n in keep:
+                                continue
+                            if self.top[n] == self.top[c]:
+                                if n not in seen:
+                                    seen.add(n)
+                                    comp.append(n)
+                                    q.append(n)
+                            else:
+                                ring[self.top[n]] += 1
+                    if len(comp) < MIN_PLANE and ring:
+                        l = ring.most_common(1)[0][0]
+                        for m in comp:
+                            self.top[m] = l
+                        changed += 1
+                if not changed:
+                    break
+        for c in [c for c, t in self.top.items() if t - self.g(*c) < 6]:
+            del self.top[c]          # a plane below the ground here: no building
+            del self.zone[c]
 
     def rotonde(self, x, z):
         return math.hypot(x + 0.5 - ROT_C[0], z + 0.5 - ROT_C[1]) <= ROT_R + 1.5 and \
@@ -478,6 +534,7 @@ class Hotel:
                         dist[n] = dist[(x, z)] + 1
                         q.append(n)
         C = self.cornice
+        self.mdist = dist
         for (x, z) in hist:
             t = self.top[(x, z)]
             for y in range(C + 1, t + 1):      # the shell above the cornice: mansard instead
@@ -488,15 +545,17 @@ class Hotel:
                 continue                            # a domed cap, below
             dd = dist.get((x, z), 9)
             mh = C + min(t - C, 3 + 4 * dd)
-            if dd <= 2 or mh < t:
-                for y in range(C + 1, mh + 1):
-                    shade = noise(x, y, 3, 4)
-                    b = "waxed_oxidized_cut_copper" if shade < 0.55 else "waxed_weathered_cut_copper"
-                    self.put(x, y, z, b)
-            self.put(x, mh, z, "waxed_oxidized_cut_copper" if mh < t else ("smooth_stone" if not pav else "waxed_oxidized_cut_copper"))
+            for y in range(C + 1, mh + 1):        # one copper: the slope in cut copper, the deck plain
+                self.put(x, y, z, "waxed_oxidized_cut_copper")
+            if mh >= t:
+                # the deck; grey only on the curb, where the mansard's slope breaks to the flat
+                curb = any((x + dx, z + dz) in hist and not self.is_pav(x + dx, z + dz)
+                           and C + min(self.top[(x + dx, z + dz)] - C, 3 + 4 * dist.get((x + dx, z + dz), 9))
+                           < self.top[(x + dx, z + dz)] for dx, dz in N4)
+                self.put(x, t, z, "smooth_stone" if curb else "waxed_oxidized_copper")
             self.put(x, C, z, "smooth_sandstone")
-            if mh >= t and not pav and dist.get((x, z), 0) >= 3 and h32(x, z, 11) < 0.02:
-                for y in range(t + 1, t + 3):        # chimney stacks on the ridge
+            if mh >= t and dd >= 3 and h32(x, z, 11) < 0.006:
+                for y in range(t + 1, t + 3):        # a few chimney stacks on the deck
                     self.put(x, y, z, "bricks" if y < t + 2 else "smooth_stone_slab")
         # dormers on the eaves row, one per bay, and a gilt finial on each pavilion
         for (x, z) in hist:
@@ -530,38 +589,15 @@ class Hotel:
             if any(self.top.get((x + dx, z + dz), -1) < t for dx, dz in N4):
                 self.put(x, t + 1, z, "sandstone_wall" if (x + z) % 3 else "smooth_sandstone")
                 self.put(x, t + 2, z, "smooth_sandstone_slab" if (x + z) % 3 == 0 else "air")
-        # the new wings: parapet, roof gardens and rooftop plant
+        # the new wings and the Rotonde: flat copper planes, a grey parapet line along each edge
         for (x, z), zn in self.zone.items():
             if zn not in ("new", "rot"):
                 continue
             t = self.top[(x, z)]
             edge = any(self.top.get((x + dx, z + dz), -1) < t for dx, dz in N4)
+            self.put(x, t, z, "smooth_stone" if edge else "waxed_oxidized_copper")
             if edge:
-                self.put(x, t + 1, z, "smooth_sandstone_slab")
-                continue
-            inner = all(self.top.get((x + dx, z + dz), -1) >= t for dx in (-2, 0, 2) for dz in (-2, 0, 2))
-            if not inner:
-                continue
-            n = noise(x, z, 5, 5)
-            if n > 0.6:
-                self.put(x, t, z, "moss_block")
-                leaf = "flowering_azalea_leaves[persistent=true]" if h32(x, z, 9) < 0.3 \
-                    else "azalea_leaves[persistent=true]"
-                self.put(x, t + 1, z, leaf)
-                if n > 0.72:
-                    self.put(x, t + 2, z, "azalea_leaves[persistent=true]")
-                if n > 0.8 and h32(x, z, 4) < 0.08:   # a small tree in the bed
-                    for y in range(t + 1, t + 4):
-                        self.put(x, y, z, "oak_log")
-                    for dx in (-1, 0, 1):
-                        for dz in (-1, 0, 1):
-                            self.put(x + dx, t + 4, z + dz, "oak_leaves[persistent=true]")
-                    self.put(x, t + 5, z, "oak_leaves[persistent=true]")
-            elif n < 0.25 and zn == "new" and h32(x // 3, z // 3, 13) < 0.08 and (x % 3, z % 3) != (2, 2):
-                self.put(x, t + 1, z, "light_gray_concrete" if (x + z) % 2 else "iron_block")
-                self.put(x, t + 2, z, "iron_trapdoor[half=bottom]")
-            elif 0.48 < n < 0.5:
-                self.put(x, t, z, "smooth_stone")   # a paved walk between the beds
+                self.put(x, t + 1, z, "smooth_stone_slab")
         self.pools()
         self.dome()
 
@@ -608,16 +644,17 @@ class Hotel:
         for px, pz in POOLS:
             done = False
             for L, W in ((14, 8), (12, 7), (10, 6), (8, 5), (7, 4)):
-                for su in (0, -2, 2, -4, 4, -6, 6):
-                    for sv in (0, -2, 2, -4, 4):
+                for su in (0, -2, 2, -4, 4, -6, 6, -9, 9, -12, 12):
+                    for sv in (0, -2, 2, -4, 4, -7, 7, -10, 10):
                         cu, cv = uv(px, pz)
                         cu, cv = cu + su, cv + sv
                         rect = {c for c, (u, v) in self.uvs.items()
                                 if abs(u - cu) <= L / 2 and abs(v - cv) <= W / 2}
                         ring = {(x + dx, z + dz) for x, z in rect for dx in (-1, 0, 1) for dz in (-1, 0, 1)}
                         tops = {self.top.get(c) for c in ring}
-                        if len(tops) != 1 or None in tops or any(self.zone.get(c) not in ("new", "hist")
-                                                                  or self.is_pav(*c) for c in ring):
+                        if len(tops) != 1 or None in tops or any(
+                                self.zone.get(c) not in ("new", "hist") or self.is_pav(*c)
+                                or self.zone[c] == "hist" and self.mdist.get(c, 9) < 3 for c in ring):
                             continue
                         t = tops.pop()
                         for x, z in ring:

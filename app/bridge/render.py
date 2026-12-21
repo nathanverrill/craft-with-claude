@@ -25,6 +25,7 @@ import shutil
 import subprocess
 import sys
 import time
+import re
 from pathlib import Path
 
 from .common import START, shown
@@ -37,17 +38,24 @@ RADIUS = 200  # blocks around the camera whose chunks are loaded
 
 def find_java() -> str | None:
     for candidate in (os.environ.get("CHUNKY_JAVA"), "/opt/homebrew/opt/openjdk@25/bin/java",
-                      "/opt/homebrew/opt/openjdk@21/bin/java", "/opt/homebrew/opt/openjdk@17/bin/java"):
+                      "/opt/homebrew/opt/openjdk@21/bin/java", "/opt/homebrew/opt/openjdk@17/bin/java",
+                      "/opt/homebrew/opt/openjdk/bin/java"):  # Homebrew's unversioned one is new; a PATH java may be 11
         if candidate and Path(candidate).is_file():
             return candidate
     return shutil.which("java")
+
+
+def core_version(jar: str) -> tuple:
+    """`chunky-core-2.5.0-SNAPSHOT.495.g5acb6c2.jar` -> (2, 5, 0, 495): by number, not file date (the
+    launcher fetches the stable core and the snapshot together, and only the snapshot reads 26.x)."""
+    return tuple(int(n) for n in re.findall(r"(?<![a-z])\d+", jar.removeprefix("chunky-core-").removesuffix(".jar")))
 
 
 def find_chunky() -> list[Path] | None:
     """The class path of the newest Chunky core the launcher has fetched into its home's lib/
     (run directly, so the heap size given here is the one used)."""
     lib = CHUNKY_HOME / "lib"
-    cores = sorted(lib.glob("chunky-core-*.jar"), key=lambda p: p.stat().st_mtime)
+    cores = sorted(lib.glob("chunky-core-*.jar"), key=lambda p: core_version(p.name))
     if not cores:
         return None
     others = [p for p in lib.glob("*.jar") if not p.name.startswith("chunky-core-")]
@@ -143,6 +151,8 @@ def scene_json(shot: dict, name: str, world: str, size: tuple[int, int], spp: in
         "biomeColorsEnabled": True,
         "transparentSky": False,
         "world": {"path": world, "dimension": 0},
+        # the whole build height: Chunky's default starts at y 0, and Monaco's sea and quays sit below it
+        "yClipMin": -64, "yClipMax": 320, "yMin": -64, "yMax": 320,
         "camera": {
             "name": "camera 1",
             "position": {"x": float(shot["x"]), "y": float(shot["y"]), "z": float(shot["z"])},

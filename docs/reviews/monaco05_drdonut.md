@@ -55,3 +55,21 @@ The water in front of the Fairmont is mostly clear, and the museum's colour is b
 1. **Fairmont** (m05_fairmont_sea). Whatever the light, it reads as a flat grey striped wall with no tiers. Step each floor back 1 or 2 blocks, put planters along each edge, and add a top band of white quartz. Clear the last 3 or 4 stubs in the water in the middle of the frame. (+0.4)
 2. **Hotel de Paris roof** (m05_hotel_de_paris_aerial, lower left). It still has the scan's contour rings and patches of grey. Put flat copper planes on 2 or 3 levels, with grey only along the ridges. (+0.3)
 3. **Museum front** (m05_oceanographic_town). Grey streaks remain in the upper bays, and the long dark slots read as cuts in the wall. Clear the remaining grey, and replace the slots with paired arched windows. (+0.2)
+
+## Round 5
+
+Looked at these new renders: r5_fairmont_sea, r5_hotel_de_paris_aerial, r5_oceanographic_front and r5_oceanographic_town. I compared them with the round-4 renders m05_fairmont_sea, m05_hotel_de_paris_aerial and m05_oceanographic_town. The camera positions are new, so the comparison is close but not exact. Builders: Keralis (Fairmont, Hotel de Paris) and BdoubleO100 (Oceanographic Museum).
+
+**Score: 8.6/10. The Fairmont is now a showpiece and the Hotel de Paris roof is clean, but the museum's town front still looks noisy up close.**
+
+### What worked
+- **Fairmont** (r5_fairmont_sea). It is the biggest jump of this round. The white terraces step back, the green planter lines run along them, and the lights reflect in clear water. It reads at first glance as the real hotel. The water in front is clean.
+- **Hotel de Paris** (r5_hotel_de_paris_aerial, centre). The roof is one flat copper deck with a crisp parapet and the green dome. The contour rings are gone.
+- **Museum from above** (r5_oceanographic_town). The mass, the dome and the long side wing read well at a distance.
+
+### Remaining fixes
+1. **Museum town front, up close** (r5_oceanographic_front). The sandstone wall is covered in stair and slab bumps that read as scan noise, not stonework. The central bays above the door are a broken pattern of black and white cells, and from above they still look like pixel art. Make the wall flat smooth sandstone, keep only the pilasters and the cornice in relief, and rebuild the central upper windows as 3 or 4 clean arched openings. About 2,000 cells. (+0.3)
+2. **Hotel de Paris surroundings** (r5_hotel_de_paris_aerial, foreground). The pale grey roofs in front are scattered with green and grey dots. Clear the dots, or group them into a few rooftop plant boxes. (+0.1)
+3. **Fairmont top** (r5_fairmont_sea). The top storeys are a little busy where the tiers meet. Run one unbroken white crown line across the full length. (+0.05)
+
+What I could not judge: night lighting, the interiors, and the far sides of these buildings.
