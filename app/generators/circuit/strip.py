@@ -89,6 +89,14 @@ class Track:
         self.L = float(self.n)          # lap in metres (station spacing 1 m)
         self.kinds = {**DEFAULT_KINDS, **self.cfg.get("barrier_kinds", {})}
         self._shifted()
+        self.level_caps = []
+        for lv in self.cfg.get("level_road", []):   # a flat stretch that rounds across a block step stays at its lowest height
+            y = self.t.get("y_m")
+            if y:
+                cap = min(y[i % self.n] for i in range(lv["from"], lv["to"] + 1))
+                self.level_caps.append((lv["from"], lv["to"], cap))
+                for i in range(lv["from"], lv["to"] + 1):
+                    y[i % self.n] = min(y[i % self.n], cap)
 
     def save(self) -> None:
         self.path.write_text(json.dumps(self.t, separators=(",", ":")) + "\n")
@@ -639,6 +647,10 @@ def pit_lane(tr: Track, best: dict) -> dict:
         g = G.at(math.floor(C[u].real), math.floor(C[u].imag))
         ys.append(Y[s] if (w == 0 or math.isnan(g)) else (1 - w) * Y[s] + w * g)
     ys = smooth(ys, 8, closed=False)
+    for u in range(span + 1):
+        for lo, hi, cap in tr.level_caps:
+            if in_range((a + u) % tr.n, lo, hi, tr.n):
+                ys[u] = min(ys[u], cap)
     (out_dir(tr.slug) / "pit.json").write_text(json.dumps({
         "from": a, "to": b, "s": [(a + u) % tr.n for u in range(span + 1)], "offset_m": [round(v, 2) for v in offs],
         "centre": [[round(c.real, 2), round(c.imag, 2)] for c in C], "y_m": [round(v, 2) for v in ys],
@@ -749,6 +761,9 @@ def main() -> None:
     ap.add_argument("--server-stopped", action="store_true")
     ap.add_argument("--say", help="the request in the person's words, for the build list")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--box", type=int, nargs=4, metavar=("X1", "Z1", "X2", "Z2"),
+                    help="with write: only the strip's cells inside this box (a small repair leaves the tunnel "
+                         "dressing and the ads elsewhere alone)")
     a = ap.parse_args()
     tr = Track(a.slug)
     if a.what == "heights":
@@ -771,6 +786,8 @@ def main() -> None:
 
         def cells_for(box):
             x1, z1, x2, z2 = box
+            if a.box:
+                x1, z1, x2, z2 = max(x1, a.box[0]), max(z1, a.box[1]), min(x2, a.box[2]), min(z2, a.box[3])
             return {k: v for k, v in cells.items() if x1 <= k[0] <= x2 and z1 <= k[2] <= z2}
         fig = write_pass(a.slug, f"{a.slug}-track-strip",
                          a.say or f"{a.slug}: the track strip", "adamsapple", cells_for, tr.f.box,

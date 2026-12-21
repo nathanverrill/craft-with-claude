@@ -695,3 +695,164 @@ With fixes 1–3 applied, this would score **9.0 / 10** (geometry 8.8, kit 9.2).
 - Kit by `raceday.py` and `strip.py`, on the designs of the round-1 to round-3 reviews: f1, alpine1, adamsapple.
 - Sources: the FIA Race Director's 2026 Monaco event notes [FIA-MON26] (© F1/FIA, reference only), OpenStreetMap
   contributors (ODbL), IGN aerial photos and LiDAR HD (© IGN-F / Géoportail, Etalab 2.0), and MultiViewer corner numbering.
+
+## Round 5 (2026-12-20, world-v11 after the round-4 fixes)
+
+Reviewer: the `f1` agent again (skills `f1-rules`, `f1-review`, `art-direction-brief`). Same season, keys and marks as
+rounds 1–4. [FIA-MON26] was used only for the post names and the pit exit photo already read in round 4.
+
+Checked, read only: `raceday.json` (`pit_exit_lights`, `signs`, `cars`, `marshal_posts`), `raceday_write.json` and the
+boom eraser in `raceday.py` (`old_row`). Block columns were read from the saved world (after `save-all flush`) at these
+places:
+- the pit wall across the exit at z 321–326 (x 2276–2292), the old light spot at s 166 and the blue light at s 235;
+- everything over the lane between y 1 and 8, every 0.5 m from s 3140 to 3296, on both halves of the lane;
+- full cross-sections at s 3205 and 3223, from the garage block to the pit wall;
+- a top-down scan of the Alpine and Cadillac garages (s 3270–3296);
+- the ACT board (x 2543–2556, z 972–991), the ground upstream of it, and a line-of-sight test from the track centre
+  at s 2920–2945 to twelve points on its face;
+- the road surface along the straight (z 344–440) and the lane (s 3280–3318).
+
+Renders: `r5fix_exit.png`, `r5fix_grid.png` and `r5fix_harbourroof.png`, plus my own from
+`app/out/render/f1r5_cameras.json`:
+- `f1r5_exitlights.png`: the lane from s ≈ 3306 toward the exit;
+- `f1r5_fastlane.png`: the fast lane from s 3146, looking toward the exit;
+- `f1r5_act.png`: a driver's view out of Rascasse. The board does not show in it; the line-of-sight test says why.
+
+### Verdict
+
+Two of the three round-4 fixes are in the world:
+- the pit exit lights are at the exit;
+- the 22nd car is in its garage.
+
+The third is half done. The ACT board is now beside the road at the right height, but the building line on its side
+hides most of it until a car is 15 m away.
+
+The boom fix is not in the world. The booms from the pit wall still reach over the fast lane, as they did in round 4.
+The change list says "erased", but the eraser's own log reports only 7 cells cleared (`old_row_cleared.boom_cells`).
+
+**Accuracy score: 8.8 / 10** (track geometry 8.9, race-day kit 8.7). Round 4 was 8.5 (8.8, 8.3).
+- Kit rose by 0.4: the exit lights (+0.2), the 22nd car (+0.2), and the ACT board, which is visible but screened
+  (+0.1). The two boxes that now have no boom take back 0.1. The fast-lane booms gain nothing, since they are unchanged.
+- Geometry rose by 0.1. The straight is level at the line. The 0.5 m step at s 3293 is the only road fault I found
+  on the straight and the lane.
+- This is not 9.0. Round 4's forecast assumed the booms were fixed, and they are not.
+
+### Round-4 fixes, checked in the world
+
+1. **Pit exit lights: done.** At x 2282, z 324 (s 10, 2 m past the exit line at s 8), on the track-side pit wall:
+   - the wall is 1.5 m (y −8 to −6), with a 2 m fence above it (y −5 to −2) and a 2 m pole (y −1 to 2);
+   - on the pole, green at y 3, red at y 4 and a black cap at y 5. Red is above green [H 2.5.6];
+   - there is a black screen at z 323, downstream, so the face points up the lane.
+
+   In `f1r5_exitlights.png`, red over green is clear against the sky, under the start gantry, from 28 m up the lane.
+   The old pair at s 166 (x 2332, z 22) is gone; only the path is left. The blue light at s 235 (x 2391, z −30) is in
+   place. [B1.6.3] *Sourced.*
+
+   The lamps are concrete, not lamps. Which light is lit, and when, is not something a still scene has to show.
+2. **Booms over the fast lane: not done.** Over the harbour half of the lane (the fast lane, between the divider and
+   the pit wall at 10 blocks from the centre), there are still booms at y 4–5 from the pit-wall stands. Each runs
+   across the full 3.5 m and ends in redstone lamps over the divider. They are at:
+   - s ≈ 3150, 3168 and 3187 (y 5);
+   - s ≈ 3205 (light grey) and 3223 (light blue), seen in full in the cross-sections;
+   - s ≈ 3241, 3249, 3261 and 3273 (y 4).
+
+   That is nine, against round 4's ten; only the one at s ≈ 3178 has gone. `f1r5_fastlane.png` shows them plainly from
+   the lane.
+
+   On the garage half, booms come from the garage fronts at:
+   - s ≈ 3180 McLaren (orange), 3190 Mercedes (black) and 3199 Red Bull (blue);
+   - s ≈ 3228 Racing Bulls (white) and 3238 Aston Martin (green);
+   - s ≈ 3257 Haas, 3266 Audi (grey), 3276 Alpine (light blue) and 3285 Cadillac.
+
+   That is nine of eleven. **Ferrari (≈ 3208) and Williams (≈ 3220) have no boom** between y 1 and 8.
+
+   Likely cause, for whoever fixes it: `old_row()` erases at the old row's evenly spaced team positions, only at
+   `y + 12`, and skips columns of the strip mask. The booms that are left stand at the pit-wall stands' positions, not
+   at the old row's positions.
+3. **22 cars: done.** `raceday_write.json` reports 22. The top-down scan shows two car footprints in each of the Alpine
+   and Cadillac garages, with Cadillac's pair slid toward the middle of the unit. [A2.3.2] *Sourced.*
+
+   **ACT board: moved, but only partly readable.** It is a yellow-on-black board, x 2551–2553, z 981–991:
+   - its bottom row is at y −3, 2.5 m over the road (y −8), and its top is at y 3;
+   - it stands on a post just behind the left barrier at s ≈ 2952, at right angles to the road, facing the approach.
+     That is the place and the way to face [B7.1.1].
+
+   However, the board runs 0.5–5.5 m *away* from the track, behind the line of the building fronts on that side
+   (x 2557, z ≥ 985; x 2563, z ≥ 979). From the track centre:
+   - at s 2920–2935 (19–34 m out, just after the corner), 3 of 12 test points on its face can be seen;
+   - at s 2940–2945 (11–15 m out), 6 of 12.
+
+   In `f1r5_act.png` it does not show at all. That counts as an improvement on a rooftop, but not as a sign a driver
+   reads on the way in.
+
+   Housekeeping: `raceday.json` still says `"side": "right"` for ACT, but the board was built on the left (`ACT@2952l`).
+   The `fia` ids now read M13A, M15A and M19A. Done.
+
+Also checked:
+- **The straight is level at the line.** The track centre reads y −9 from z 440 to 344, through s 3294–3322. The lane
+  is at y −8 up to s 3293 and at y −9 from s 3294, a one-block (0.5 m) step across the lane. That is as stated.
+- **The quay is clear.** In `r5fix_harbourroof.png` there is no old garage roof over the lane (log: 104 roof cells
+  cleared).
+
+### What is still right
+
+- Pit complex in the FIA order and the mirror (round 4), the stands in team colours on the harbour wall, the boxes on the
+  garage half, the entry and exit lines edge to edge, the 60 roundel, and panels 17/18.
+- Grid: 22 staggered positions 8 m apart, yellow fronts and white sides. The gantry over s 0 has five reds over green.
+  No DRS anywhere. Race morning, empty grid, cars in garages.
+- Detection line at s 2790 with its DET board. 25 posts, each with an FIA name where the map gives one, and every gap
+  ≤ 500 m.
+
+### Errors (differ from a source), ranked by what a viewer notices and what it gains
+
+None new. The exit-light error and the car count are closed.
+
+### Unsourced (may be right; not confirmed)
+
+1. **Booms over the fast lane** (round 4, item 4, still open). There are nine, at s ≈ 3150–3273, from the pit wall to
+   the divider. No source puts equipment over the fast lane, and [B1.6.1] keeps it clear. Viewers see this first, in
+   any shot along the lane.
+
+   **Fix (outcome):** the fast lane is open to the sky between the divider and the pit wall from s 3146 to 3290.
+   Nothing is left above y −6 between offsets +2 and +9 from the lane's centre. The stands keep their own roofs,
+   1.5 m deep.
+2. **Ferrari and Williams have no box boom.** Every other box has one from its garage front.
+
+   **Fix:** a boom in team colour from each of those two garage fronts, out over its box, at the height of the others
+   (y 5 at s < 3210, y 4 beyond).
+3. **ACT board screened by buildings.**
+
+   **Fix (outcome):** a driver leaving Rascasse can read the whole board from 30 m. Either:
+   - turn it so it stands within 1.5 m of the barrier, with the letters stacked or the board narrower; or
+   - hang it over the barrier on the track side.
+
+   If the left side has no room, the right-hand (harbour) side at s 2940–2955 is open.
+4. Footbridges at s 3250 and 3300, the paddock units, and one panel per hut: unchanged from round 4.
+
+### Working values that differ (not errors)
+
+- The lane has a 0.5 m step at s 3293/3294 (y −8 to y −9), 13 m before the control line. No rule covers it, but a real
+  pit lane is smooth. Ramp it over 2–3 m.
+- Gantry over s 0 rather than 10–25 m after it [H 2.5.6, a guide]. The lane is 9 m against 12 m [O 7.9]. Cars have
+  no halo, number or camera colour at 0.5 m a block. All as in round 4.
+
+### Ranked fixes (gain for the least work)
+
+| # | Fix | Where | Gain |
+|---|---|---|---|
+| 1 | Clear the nine pit-wall booms off the fast lane (erase what is actually there, not the old row's positions) | s 3146–3290, offsets +2…+9, y 3–6 | +0.2 |
+| 2 | Booms for Ferrari and Williams from their garage fronts | s ≈ 3208, 3220 | +0.1 |
+| 3 | ACT board readable from 30 m (nearer the barrier, or narrower and stacked) | s ≈ 2950 | +0.1 |
+| 4 | Ramp the 0.5 m lane step | s 3292–3295 | +0.05 |
+
+With fixes 1–3 applied, this would score **9.1 / 10** (geometry 8.9, kit 9.3).
+
+### Credits (round 5)
+
+- `f1` agent: about 35 tool calls, about 2,600 block columns read through `bridge column` in a few batched calls, and
+  4 Chunky renders, 3 of them kept (`f1r5_act` was rendered twice; the first run wrote no file). Skills `f1-rules` and
+  `f1-review` (`docs/designers/f1.md`: FIA 2026 regulations and explainers).
+- Kit by `raceday.py` and `strip.py`, on the designs of the round-1 to round-4 reviews: f1, alpine1, adamsapple.
+- Sources: the FIA Race Director's 2026 Monaco event notes [FIA-MON26] (© F1/FIA, reference only), OpenStreetMap
+  contributors (ODbL), IGN aerial photos and LiDAR HD (© IGN-F / Géoportail, Etalab 2.0), and MultiViewer corner
+  numbering.

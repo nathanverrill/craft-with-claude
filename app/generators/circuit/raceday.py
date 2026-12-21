@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -248,9 +249,67 @@ class Kit:
         """FIA, FOM and the unused unit: white and grey, no team colours, no cars, no boxes, no stand."""
         return name in self.cfg["garages"].get("plain", [])
 
+    def old_row(self) -> None:
+        """What the old harbour-side garage row (before the mirror) left standing: its roof, a slab of
+        STEEL one garage-height over the lane's level with nothing under it, and its booms over the lane.
+        The footprint and boom cells are rebuilt from the old row's own layout (`garages.old_row`), the roof
+        only where the saved world still has STEEL there with air under it (a column test), so a rerun
+        finds nothing more to do. Cells the kit places afterwards (stands, new booms) win over the air."""
+        o = self.cfg["garages"].get("old_row")
+        if not o:
+            return
+        f, pw = self.f, self.pit["half_width_m"]
+        os.chdir(APP)
+        from bridge.common import load_env
+        load_env()
+        from bridge import worlds
+        from bridge.region import World
+        world = World(os.environ.get("WORLD_REGION_DIR") or worlds.region_dir())
+        H = round(o["height_m"] / f.vscale)
+        roofs = booms = 0
+        s = o["from"]
+        while s <= o["to"]:
+            got = self.lane_at(s)
+            if got:
+                c, nl, y = got
+                t = 0.0
+                while t <= o["depth_m"]:
+                    q = c + nl * f.blocks(pw + 0.5 + t)
+                    x, z = math.floor(q.real), math.floor(q.imag)
+                    t += f.scale / 4
+                    m = self.mask.get((x, z))
+                    if self.kept(x, z):
+                        continue
+                    for yy in (y + H, y + H + 1, y + H - 1):
+                        if m and yy <= m[1]:      # the strip's own columns (the pit wall) keep what is in them
+                            continue
+                        if world.block(x, yy, z).removeprefix("minecraft:") == STEEL and \
+                                all(world.block(x, yy - d, z).removeprefix("minecraft:") == "air" for d in (1, 2)):
+                            self.out[(x, yy, z)] = "air"
+                            roofs += 1
+                            break
+            s += f.scale / 4
+        L = (o["to"] - o["from"]) / o["count"]
+        for i, team in enumerate(o["teams"]):     # the old booms: from the old garage front to the lane's middle
+            got = self.lane_at(o["from"] + (i + 0.5) * L)
+            if not got:
+                continue
+            c, nl, y = got
+            t = pw + 0.5
+            while t > -0.5:
+                q = c + nl * f.blocks(t)
+                x, z = math.floor(q.real), math.floor(q.imag)
+                m = self.mask.get((x, z))
+                if not self.kept(x, z) and (not m or y + 12 > m[1]) and world.block(x, y + 12, z).removeprefix("minecraft:") != "air":
+                    self.out[(x, y + 12, z)] = "air"
+                    booms += 1
+                t -= f.scale / 2
+        self.log["old_row_cleared"] = {"roof_cells": roofs, "boom_cells": booms}
+
     def garages(self) -> None:
         g, f = self.cfg["garages"], self.f
         gs = self.gsign()
+        self.old_row()
         pw = self.pit["half_width_m"]
         L = (g["to"] - g["from"]) / g["count"]
         cols = self.cfg["team_colours"]
@@ -464,6 +523,20 @@ class Kit:
         e, f = self.cfg["pit_exit_lights"], self.f
         pw = self.pit["half_width_m"]
         spots = []
+        for old in e.get("erase", []):    # where the pair stood before: its pole and heads go, the ground stays
+            got = self.lane_at(old["s"])
+            if not got:
+                continue
+            c, nl, y = got
+            for extra in (0.0, 0.5, 1.0, 1.5, 2.0):
+                q = c + nl * f.blocks(pw + old["off_m"] + extra)
+                x, z = math.floor(q.real), math.floor(q.imag)
+                if (x, z) not in self.mask and self.ground_y(x, z) <= y + 2:
+                    break
+            else:
+                continue
+            for yy in range(self.ground_y(x, z) + 1, y + round(old["pole_m"] / f.vscale) + 4):
+                self.out[(x, yy, z)] = "air"
         for s, kind in ((e["s"], "red_green"), (e.get("blue_s"), "blue")):
             if s is None:
                 continue
@@ -471,6 +544,37 @@ class Kit:
             if not got:
                 continue
             c, nl, y = got
+            if kind == "red_green" and e.get("mount") == "track_wall":
+                # on the pit wall between the track and the lane: a pole on the wall's top, red over green, a
+                # black screen one block down the lane behind them so they read from the cars leaving
+                ahead = self.lane_at(s + 1.0)
+                run = (ahead[0] - c) if ahead else complex(1, 0)
+                run = run / abs(run)
+                pole = round(e["pole_m"] / f.vscale)
+                for off in (0.5, 0.25, 0.75):     # the wall's column (1.5 m of wall and 2 m of fence: as the stands' wall_top)
+                    q = c - nl * f.blocks(pw + off)
+                    x, z = math.floor(q.real), math.floor(q.imag)
+                    if (x, z) in self.mask:
+                        break
+                else:
+                    self.log["exit_lights_no_wall"] = s
+                    continue
+                top = y + 7
+                b = c - nl * f.blocks(pw + off) + run * f.blocks(f.scale)
+                bx, bz = math.floor(b.real), math.floor(b.imag)
+                if (bx, bz) == (x, z):
+                    bx, bz = x + (1 if abs(run.real) >= abs(run.imag) and run.real > 0 else -1 if abs(run.real) >= abs(run.imag) else 0), \
+                        z + (0 if abs(run.real) >= abs(run.imag) else 1 if run.imag > 0 else -1)
+                # on the wall, inside the strip's own air column: written straight, not through put()
+                for yy in range(top + 1, top + pole + 1):
+                    self.out[(x, yy, z)] = "polished_andesite"
+                self.out[(x, top + pole + 1, z)] = "green_concrete"   # green, off
+                self.out[(x, top + pole + 2, z)] = "red_concrete"     # red, lit: the lane is closed
+                self.out[(x, top + pole + 3, z)] = "black_concrete"
+                for yy in (top + pole + 1, top + pole + 2):
+                    self.out[(bx, yy, bz)] = "black_concrete"
+                spots.append({"light": kind, "at": [x, top + pole + 1, z]})
+                continue
             off = e.get("off_m", 1.0)
             for extra in (0.0, 0.5, 1.0, 1.5, 2.0):
                 q = c + nl * f.blocks(pw + off + extra)
@@ -694,10 +798,56 @@ class Kit:
                     self.put(x, base + (len(rows) - 1 - r), z, b)
         return True
 
+    def _barrier_board(self, sg: dict):
+        """A board standing just outside the track's barrier, its bottom row `above_m` over the road and
+        its face to the approach (FIA-MON26: the sign stands beside the track where the zone starts), on
+        poles at its two ends. Station and side as asked first, then the other side and up to 30 m either
+        way; the board is lifted (up to twice `above_m`) where the ground behind the barrier rises, and
+        refused where it would be in the ground or over the strip. Returns (s, side) or None."""
+        f = self.f
+        rows = self._plate_rows(sg["label"], "Y", "K")
+        w = len(rows[0])
+        lift = round(sg.get("above_m", 2.5) / f.vscale)
+        for ds in [0.0] + [-k for k in range(2, 31, 2)] + [k for k in range(2, 13, 2)]:   # upstream first
+            for side in (sg["side"], "left" if sg["side"] == "right" else "right"):
+                s = sg["track_s"] + ds
+                sign = 1 if side == "left" else -1
+                bd = self.barrier_d(s, side)
+                n0 = 0
+                while self.at_lat(s, sign * (bd + 0.5 * n0)) in self.mask and n0 < 40:
+                    n0 += 1       # the barrier's own columns are the strip's: the board starts behind them
+                if n0 > 6:
+                    continue      # more than 3 m of strip behind the barrier (the pit lane): too far to read
+                cols = [self.at_lat(s, sign * (bd + 0.5 * (n0 + k))) for k in range(w)]
+                if sign > 0:
+                    cols = cols[::-1]      # left to right as the oncoming driver sees it
+                if any(c in self.mask or self.kept(*c) or c in self.shells or self.G.at(*c) != self.G.at(*c) for c in cols):
+                    continue
+                road = self.road_y(s)
+                base = max(road + lift, max(self.ground_y(x, z) for x, z in cols) + 2)
+                if base - road > 2 * lift:
+                    continue
+                for k, (x, z) in enumerate(cols):
+                    if k in (1, len(cols) - 2):
+                        for yy in range(self.ground_y(x, z) + 1, base):
+                            self.put(x, yy, z, "polished_andesite")
+                    for r, row in enumerate(rows):
+                        b = self.SIGN_BLOCKS.get(row[k])
+                        if b:
+                            self.put(x, base + (len(rows) - 1 - r), z, b)
+                return s, side
+        return None
+
     def signs(self) -> None:
         f, pw = self.f, self.pit["half_width_m"]
         made, missed = [], []
+        for c in self.cfg.get("signs_erase", []):     # a board that stood elsewhere before (cells above its ground)
+            self.out[tuple(c)] = "air"
         for sg in self.cfg.get("signs", []):
+            if sg.get("mount") == "barrier":
+                got = self._barrier_board(sg)
+                (made if got else missed).append(f"{sg['kind']}:{sg['label']}" + (f"@{got[0]:.0f}{got[1][0]}" if got else ""))
+                continue
             if sg["kind"] == "speed60":
                 rows = self._roundel_rows("60")
             elif sg["kind"] == "panel":
@@ -861,17 +1011,23 @@ class Kit:
             if self.is_plain(team):
                 continue
             main, second = cols.get(team, [STEEL, "smooth_quartz"])
-            for share in c.get("at", [0.3, 0.7]):
-                s0 = g["from"] + (i + share) * L
-                got = self.lane_at(s0)
-                if not got:
-                    continue
-                _, _, y = got
-                for back in c.get("from_door_m", [1.0, 0.5, 0.0]):
-                    cells = self._car(s0, y, pw + back, main, second)
+            for share in c.get("at_by_team", {}).get(team, c.get("at", [0.3, 0.7])):
+                cells = None
+                # where the garage narrows (the lane bends in) the car slides toward the unit's middle
+                for slide in c.get("slide_m", [0.0]):
+                    s0 = g["from"] + (i + share) * L + (slide if share < 0.5 else -slide)
+                    got = self.lane_at(s0)
+                    if not got:
+                        continue
+                    _, _, y = got
+                    for back in c.get("from_door_m", [1.0, 0.5, 0.0]):
+                        cells = self._car(s0, y, pw + back, main, second)
+                        if cells is not None:
+                            break
                     if cells is not None:
                         break
                 if cells is None:
+                    self.log.setdefault("cars_no_room", []).append(f"{team}@{share}")
                     continue
                 # inside a garage the kit already owns the column, so a keep box doesn't bar a car
                 self.out.update(cells)

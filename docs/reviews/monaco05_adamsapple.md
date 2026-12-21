@@ -495,3 +495,69 @@ with slabs at both ends. Check that the footbridge still has ≥ 5 m (its unders
 3. R3: the 22nd car, hangers for the pit booms, and the station widths.
 
 With R1 done I would score it 9, and 9.2 with R2.
+
+## Round 5
+
+Reviewer: agent **adamsapple** again, read only, on world-v11 as of 2026-12-20 (after the old-row clean-up, the
+level road at the grid and the small items). Evidence: `track_config.json` (`level_road` s 3294–3322),
+`raceday.json`, `raceday_plan.json` / `raceday_write.json` (old row: 2,089 roof and 143 boom cells cleared, a
+rerun 104 + 7 more; 22 cars; exit lights at block 2282 3 324; signs incl. `board:ACT@2952l`); world columns read
+with `bridge column`: a floating-top scan of blocks 2260..2460 × 300..700 (top solid block over ≥ 6 air), a
+height map of track and lane at blocks 2258..2335 × 330..430, cross-sections at z 400 and z 560, and spot
+columns at the footbridge, gantry, exit lights and the ACT board. Checks as reported by the f1 run (6/6,
+playback 0/0/0, 583 tests); I did not rerun them.
+
+Pictures:
+- `app/out/render/r5fix_harbourroof.png` (same view as `aa4_harbourroof.png`), `app/out/render/r5fix_grid.png`
+- `app/out/render/aa5_quay.png` (same camera as `aa4_quay.png`; cameras in `app/out/render/aa5_cameras.json`)
+- `aa5_step.png` and `aa5_poolbank.png` are unusable (cameras landed against the lane surface and inside a
+  building); the columns below are the evidence for those two places.
+
+### Verdict
+
+**9.1 / 10: the quay is open and the grid is level, but the step moved into the pit lane instead of going away.**
+Fix 1 is complete. No light-grey slab is left over the harbour side: the scan finds light-grey concrete over
+air only inside the 15 garage units (roofs at y 8–9 between the track and the lane, walled), and the quay
+from the pool now reads as open ground up to the garage backs (`aa5_quay.png` against `aa4_quay.png`). That
+earns the 9 I promised. Fix 2 is done where I asked for it: track and lane are at y −9 from s 3290 to the
+line, and the footbridge has 6 m. But the half-metre ledge was not ramped. It was pushed north into the lane,
+where it now crosses the whole lane on a diagonal and every car leaving its box drives over it. I give 0.1 of
+the 0.2, not the whole.
+
+### 1. Scale: pass (unchanged)
+Lap 3,322 m, −0.43% of FIA's 3.337 km centre line.
+
+### 2. The place: pass (unchanged)
+Pit order still FIA's: track, armco, garages, lane with boxes on the garage half, fast lane, pit wall.
+
+### What is now right (checked in the world)
+| Round 4 | Now | Evidence |
+|---|---|---|
+| R1 old garage roof over the quay | done | Floating-top scan, blocks 2322..2410 × 416..574: no light-grey cell over air. Light-grey over air remains only in the 11 garage-roof components west of the lane (x 2293..2383, y 8–9), all walled units. The 54 unidentified grey cells (x ~2397–2416, z 556–572) are **stepped grey seating with red caps on the pool bank**: at z 560 the ground rises from y −1 (x 2398) to y 4 (x 2416) with grey and red concrete on andesite on stone. They stand on ground. The "air under" is the void below the world's 2–4-block crust, not air over a floor. One lip at block 2402 560 (grey at y 6 over 4 air to the ground at y 1) is a 2 m overhang, not a leftover. I did not check the 9 cells on Audi's stand top |
+| R2 grid step s 3297–3311 | done on the track | Height map: every track cell from z 330 to 430 (s ~3270 to the line) is at y −9. Footbridge at s 3300 (block 2274 391): underside y 4 over road at −9, 12 blocks (6 m) clear |
+| R3 cars | done | 22 (`raceday_write`) |
+| R3 booms | done (removed, not hung) | 143 boom cells cleared. None show over the boxes in the harbour view |
+| R3 exit lights | done | red/green pair at block 2282 y 3–4 z 324, on an andesite post over the pit wall at s 10, beside the exit line |
+| ACT board | done | yellow board in black frame at blocks 2551 −3..3 981, on an andesite post behind it (2551 982). The barrier line stays continuous through 2551 980 |
+
+### What is still wrong, ranked by flythrough and accuracy
+
+#### R1. A one-block ledge diagonally across the pit lane at the Cadillac unit, s ≈ 3290 (medium: drivable, finish)
+The lane is at y −8 south of a line from about block 2293 407 to 2310 397, and at y −9 north of it. That puts
+a 0.5 m drop across the full lane width, running on a ~45° diagonal for about 10 m of lane (cross-section
+at z 400: −9 at x 2293–2302, −8 at x 2303–2312). Cars travel north, so it is a drop and not a climb, and
+playback passes it. But every car leaving the pits crosses it, one wheel first, at the end of the boxes. It is
+the grid step moved, not removed. Fix: put the change square across the lane past the last box, as one row of
+dark slabs (a ramp a block long, in a slab that reads as the basalt lane). Or carry `level_road`'s hold onto the lane's
+own arc length so the lane steps where the garage floors end. Gain: the lane is one surface from the boxes to
+the exit line.
+
+#### R2. Data (low)
+- **`stations.csv` widths** are still 4.5/4.5 m along the straight (s 3260–3320, s 0–20). Write the config
+  widths into it (rounds 1–4).
+
+### Top fixes
+1. R1: ramp or square off the lane's one-block step at s ≈ 3290 (slab row across the lane past the last box).
+2. R2: the station widths.
+
+With R1 done I would score it 9.2.

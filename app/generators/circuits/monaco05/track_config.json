@@ -951,5 +951,12 @@
    "side": "right",
    "width": 0.5
   }
+ ],
+ "level_road": [
+  {
+   "from": 3294,
+   "to": 3322,
+   "why": "the road's height there is flat at 3.73-3.76 m and rounded to a block step (-9, -8 from s 3297 to 3311, -9 again): held at the lowest value so the grid and lane stay at one level under the s 3300 footbridge (adamsapple round 4 R2)"
+  }
  ]
 }
