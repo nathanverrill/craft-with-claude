@@ -783,6 +783,20 @@
     "m": 1.5,
     "why": "the lane came to the track's edge at s 3295-3309 and left no room for the pit wall: keep 1.5 m between them (adamsapple round 3, R2)"
    }
+  ],
+  "level": [
+   {
+    "from": 3294,
+    "to": 70,
+    "why": "the lane's heights hover on a rounding edge (3.73-3.75 m) from the last box to past the exit lights and flicker one block (s 28, 40, 42, 52, 53): held at the lowest, y -9 (round 6)"
+   }
+  ],
+  "ramp_slabs": [
+   {
+    "from": 3200,
+    "to": 90,
+    "why": "round 6 (f1, adamsapple): the lane's one-block steps (s 3221 y -7 to -8, s 3294 -8 to -9) are crossed on one row of dark slabs on the low side, square across the lane; s 71 (-9 to -8) likewise"
+   }
   ]
  },
  "lines": {

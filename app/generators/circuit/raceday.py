@@ -112,14 +112,14 @@ class Kit:
             return False
         return True
 
-    def put(self, x, y, z, block, span: bool = False) -> None:
+    def put(self, x, y, z, block, span: bool = False, keep_ok: bool = False) -> None:
         """Place a cell. Over the strip only what is made to span the road (a deck, a beam, a boom,
         a stand on the pit wall) goes in, and only above the strip's air; anything else is refused
         whole rather than cut off at the bottom and left floating."""
         m = self.mask.get((x, z))
         if m and (y <= m[1] or not span):
             return
-        if self.kept(x, z):
+        if self.kept(x, z) and not keep_ok:
             return
         self.out[(x, y, z)] = block
 
@@ -304,7 +304,28 @@ class Kit:
                     self.out[(x, y + 12, z)] = "air"
                     booms += 1
                 t -= f.scale / 2
-        self.log["old_row_cleared"] = {"roof_cells": roofs, "boom_cells": booms}
+        lb = o.get("lane_band")     # whatever still hangs over the fast lane: one scan of the saved world, not the old layout
+        band = 0
+        if lb:
+            s = lb["from"]
+            while s <= lb["to"]:
+                got = self.lane_at(s)
+                if got:
+                    c, nl, y = got
+                    d = lb["o_from_m"]
+                    while d <= lb["o_to_m"]:
+                        q = c + nl * f.blocks(d)
+                        x, z = math.floor(q.real), math.floor(q.imag)
+                        m = self.mask.get((x, z))
+                        for yy in range(y + lb["dy_from"], y + lb["dy_to"] + 1):
+                            if (m and yy <= m[1]) or self.out.get((x, yy, z), "air") != "air":
+                                continue
+                            if world.block(x, yy, z).removeprefix("minecraft:") not in ("air", "cave_air"):
+                                self.out[(x, yy, z)] = "air"
+                                band += 1
+                        d += f.scale / 2
+                s += f.scale / 4
+        self.log["old_row_cleared"] = {"roof_cells": roofs, "boom_cells": booms, "lane_band_cells": band}
 
     def garages(self) -> None:
         g, f = self.cfg["garages"], self.f
@@ -392,7 +413,9 @@ class Kit:
             t = pw + 0.5
             while t > -0.5:
                 q = c + gs * nl * f.blocks(t)
-                self.put(math.floor(q.real), y + 12, math.floor(q.imag), main if t > 0.5 else "redstone_lamp", span=True)
+                # keep_ok: the box's keep (the pool's) never reaches the lane, but its edge is where Ferrari and
+                # Williams stand, and a boom is one block of steel in the air over the lane
+                self.put(math.floor(q.real), y + 12, math.floor(q.imag), main if t > 0.5 else "redstone_lamp", span=True, keep_ok=True)
                 t -= f.scale / 2
         self.log["garages"] = built
 
@@ -805,7 +828,13 @@ class Kit:
         way; the board is lifted (up to twice `above_m`) where the ground behind the barrier rises, and
         refused where it would be in the ground or over the strip. Returns (s, side) or None."""
         f = self.f
-        rows = self._plate_rows(sg["label"], "Y", "K")
+        if sg.get("stack"):      # the letters one over another, 3 blocks (1.5 m) deep: a board behind the barrier
+            rows = []            # no deeper than that stays in the driver's sight past the building fronts
+            for ch in sg["label"]:
+                rows += ["".join("K" if c == "X" else "Y" for c in r) for r in self._glyph_rows(ch)] + ["YYY"]
+            rows = rows[:-1]
+        else:
+            rows = self._plate_rows(sg["label"], "Y", "K")
         w = len(rows[0])
         lift = round(sg.get("above_m", 2.5) / f.vscale)
         for ds in [0.0] + [-k for k in range(2, 31, 2)] + [k for k in range(2, 13, 2)]:   # upstream first

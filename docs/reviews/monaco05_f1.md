@@ -856,3 +856,138 @@ With fixes 1–3 applied, this would score **9.1 / 10** (geometry 8.9, kit 9.3).
 - Sources: the FIA Race Director's 2026 Monaco event notes [FIA-MON26] (© F1/FIA, reference only), OpenStreetMap
   contributors (ODbL), IGN aerial photos and LiDAR HD (© IGN-F / Géoportail, Etalab 2.0), and MultiViewer corner
   numbering.
+
+## Round 6 (2026-12-21, world-v11 after the round-5 fixes)
+
+Reviewer: the `f1` agent again (skills `f1-rules`, `f1-review`, `art-direction-brief`). Same season, keys and marks as
+rounds 1–5. [FIA-MON26] was not reopened; the post names, the pit drawing and the ACT position are as read before.
+
+Checked, read only: `raceday.json` (`garages.old_row.lane_band`, `signs`), `track_config.json` (`pit.level`,
+`pit.ramp_slabs`), `old_row()` in `raceday.py` and its log (`old_row_cleared`: 0 roof, 7 boom, 3,401 lane-band cells).
+Block columns were read from the saved world (after `save-all flush`), with the lane's own centre line from `pit.json`:
+- the fast lane, every 0.5 m from s 3140 to 3296 and every 0.25 m from 1.0 to 4.5 m off the lane centre, y −7 to 10
+  (2,451 columns);
+- the garage half, −4.5 to +1.0 m, y −5 to 9 (3,689 columns), and a 7 × 7 neighbourhood round every redstone lamp
+  found, to tell a boom's end lamp from a loose one;
+- full cross-sections at s 3180 and 3256;
+- the ACT board and the ground round it (x 2560–2591, z 938–974, y −12 to 14);
+- the lane surface across the steps at s 3219–3225 and 3291–3297, and the centre from s 3294 round to 75.
+
+Renders: `r6fix_fastlane.png` and `r6fix_act.png`, plus my own from `app/out/render/f1r6_cameras.json`:
+- `f1r6_act.png`: a driver's eye 1 m over the road about 21 m before the board;
+- `f1r6_lanelamps.png`: from the working lane at s 3196, 4 m up, looking toward the exit.
+
+### Verdict
+
+All three round-5 fixes are in the world, and this time the fast lane really is clear. One thing the clear left behind:
+- the lane band starts 0.75 m off the lane centre, so the inner ends of the old pit-wall booms were not touched;
+- their redstone lamps now hang in the air over the divider, 6 m up, with nothing holding them.
+
+The fixer's scan called two of them "divider lamps" at s 3208 and 3237. Those two are the end lamps of the Ferrari and
+Aston Martin booms, and they are fine. The floating ones are elsewhere.
+
+**Accuracy score: 8.9 / 10** (track geometry 8.9, race-day kit 8.9). Round 5 was 8.8 (8.9, 8.7).
+- Kit rose by 0.2:
+  - the fast lane is clear (+0.2);
+  - Ferrari and Williams have their booms (+0.1);
+  - the ACT board is on the barrier and in sight, and its letters are right, but at 0.5 m a pixel they read as stripes
+    from 20 m (+0.05);
+  - the seven loose lamps over the lane are a new artefact, seen in any lane shot (−0.15).
+- Geometry: the steps are crossed on one row of slabs and the lane is level from s 3294 to 70. A single row is a
+  0.25 m half-step, not the 2–3 m ramp asked for, so +0.03; it stays at 8.9.
+- The two halves average 8.9. This is not 9.0: the loose lamps hold it back, and they are a few minutes' work.
+
+### Round-5 fixes, checked in the world
+
+1. **Fast lane open to the sky: done.** From 1.0 to 4.0 m off the lane centre (the divider to the wall's foot), there
+   is nothing between y −6 and y 10 anywhere from s 3140 to 3296. Only the road (y −7 or −8), the dashed divider and the
+   two slab rows at s 3222 are there.
+   - At 4.25–4.5 m, the lane's last half-metre against the wall, the stands' end walls (y 4–5, s 3177–3197 and
+     3254–3288) and roof edges (y 10, s 3254–3288) overhang by one block. That is the stand reaching its own wall, not
+     equipment over the fast lane; leave it.
+   - `r6fix_fastlane.png` and `f1r6_lanelamps.png` both show the open strip by the wall. [B1.6.1] *Sourced.*
+2. **Ferrari and Williams booms: done.** Red at s 3208 and blue at s 3217–3218, both at y 5, from the garage front
+   (o −4.5 and −4.25) to lamps at o −0.75 to 0. Williams starts one block short of the lintel; no one will see it.
+   Eleven booms now, one per team, each in its team colour. *Working detail on a sourced item* [B1.6.1] [F1-pit].
+3. **ACT board readable: mostly done.** The board is at x 2571–2572, z 947–949, on the right as `raceday.json` now says.
+   - It is three blocks wide and 17 high, y −4 to 12, on a post at z 948. Its face points up the road toward Rascasse.
+   - Read off the blocks, black on yellow from the driver's side, it spells A, C and T. Each letter is 3 × 5 cells with a
+     yellow row between, so the text is right.
+   - In `f1r6_act.png`, from about 21 m out, the whole board stands clear above the barrier against the sky. At 0.5 m a
+     cell, a three-cell letter reads as a pattern of stripes. The "A" is the hardest to read. [B7.1.1] *Sourced: a sign
+     where the zone starts; its size and lettering are not sourced.*
+   - It stands on the paved nose between the track and the pit entry, about 2 m from where the lane's centre line
+     starts. That is no rule of mine, but `alpine1` may want to look at a mast on the pit-entry nose.
+4. **Lane steps (working value): done, as one row.** Polished blackstone slabs span the full width at s 3222 (y −7 over
+   −8) and s 3293–3294 (y −8 over −9), and the centre has one at s 70. The lane is at y −9 from s 3294 to 70 and at
+   y −8 from 71.
+
+### What is still right
+
+- Everything in round 5's list: the FIA garage order and the mirror, the boxes on the garage half, the entry and exit
+  lines, the 60 roundel, panels 17/18 and the exit lights (red over green).
+- Grid: 22 staggered positions 8 m apart. Five-red gantry. 22 cars in garages. No DRS. DET at s 2790. 25 posts with
+  FIA names.
+
+### Errors (differ from a source), ranked by what a viewer notices and what it gains
+
+None.
+
+### Unsourced (may be right; not confirmed)
+
+1. **Loose lamps over the lane.** There are seven clusters, ten redstone lamps in all. None touches any other block,
+   even at a corner. All are 0.25 m either side of the lane centre, inside the divider on the working-lane side:
+
+   | s | Where | Blocks (x, y, z) |
+   |---|---|---|
+   | 3150 | FIA unit | 2392, 5, 666 |
+   | 3168 | FIA/FOM | 2381, 5, 633 |
+   | 3186.5 | between McLaren and Mercedes | 2371–2372, 5, 598 |
+   | 3204.5 | between Red Bull and Ferrari | 2362, 5, 564 |
+   | 3222.5 | between Williams and Racing Bulls | 2353–2354, 4, 531 |
+   | 3241 | between Aston Martin and the unused unit | 2346–2347, 4, 498 |
+   | 3260.5 | between Haas and Audi | 2331, 4, 461 |
+
+   These are the old pit-wall booms' end lamps, at round 5's boom positions. `f1r6_lanelamps.png` shows two of them
+   plainly against the sky. Nothing in a pit lane hangs unsupported over the cars.
+
+   **Fix (outcome):** no block over the lane between y −6 and y 10 that is not part of a garage boom, a stand or a
+   sign. The quick way is to widen `lane_band` to start at −0.5 m, or to clear any lamp with no solid neighbour. Keep
+   the team booms' own end lamps at s 3179.5, 3189, 3199, 3208, 3217.5, 3227.5, 3237, 3256, 3266, 3275.5 and 3285.
+2. **ACT lettering at block scale.** It is correct but hard to read from a driving distance.
+
+   **Fix (outcome):** the letters read at 20 m. Either:
+   - widen the board to five cells, so each letter is 5 × 7; or
+   - drop the letters and show the zone's start as a plain sign with a coloured band.
+
+   The sign's look is not sourced; only its place is.
+3. Footbridges at s 3250 and 3300, the paddock units, and one panel per hut are unchanged from round 4.
+
+### Working values that differ (not errors)
+
+- Each lane step is crossed by a single slab row, a 0.25 m half-step, rather than a ramp. Smooth enough for a still
+  scene.
+- Gantry over s 0 rather than 10–25 m after it [H 2.5.6, a guide]. The lane is 9 m against 12 m [O 7.9]. Cars have no
+  halo, number or camera colour at 0.5 m a block. All as in rounds 4–5.
+
+### Ranked fixes (gain for the least work)
+
+| # | Fix | Where | Gain |
+|---|---|---|---|
+| 1 | Clear the ten loose lamps over the divider; keep the eleven booms' own end lamps | s 3150–3261, o −0.25…+0.25, y 4–5 (table above) | +0.15 |
+| 2 | ACT letters readable at 20 m (a 5-cell board, or a sign without letters) | x 2571, z 947–949 | +0.05 |
+| 3 | Ramp the two lane steps over 2–3 m instead of one slab row | s 3220–3223, 3292–3295 | +0.05 |
+
+With fix 1 alone this would score **9.0 / 10**. With 1–3, **9.1** (geometry 9.0, kit 9.1).
+
+### Credits (round 6)
+
+- `f1` agent: about 30 tool calls.
+  - About 6,500 block columns read through `bridge column`, in batched calls from one scan script that follows the
+    lane's centre line from `pit.json`.
+  - 2 Chunky renders, `f1r6_act` and `f1r6_lanelamps`.
+  - Skills `f1-rules` and `f1-review` (`docs/designers/f1.md`: FIA 2026 regulations and explainers).
+- Kit by `raceday.py` and `strip.py`, on the designs of the round-1 to round-5 reviews: f1, alpine1, adamsapple.
+- Sources: the FIA Race Director's 2026 Monaco event notes [FIA-MON26] (© F1/FIA, reference only), OpenStreetMap
+  contributors (ODbL), IGN aerial photos and LiDAR HD (© IGN-F / Géoportail, Etalab 2.0), and MultiViewer corner
+  numbering.

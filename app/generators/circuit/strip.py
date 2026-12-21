@@ -421,6 +421,14 @@ def plan(tr: Track) -> dict:
             cells[(x, y - 1, z)] = BLOCKS["pit_lane"]
             for k in range(y + 1, y + open_air):
                 cells[(x, k, z)] = "air"  # the lane wins over a track barrier where it tapers in
+        elif zone == "pitslab":
+            cells[(x, y, z)] = BLOCKS["asphalt"]
+            for k in range(1, fill + 1):
+                cells[(x, y - k, z)] = "stone"
+            cells[(x, y - 1, z)] = BLOCKS["pit_lane"]
+            for k in range(y + 1, y + open_air):
+                cells[(x, k, z)] = "air"
+            cells[(x, y + 1, z)] = BLOCKS.get("pit_ramp", "polished_blackstone_slab")
         elif zone in ("pitwall", "pitwall_out", "pitwall_in") and pit:
             kind = tr.kinds.get(pit.get("wall", "pit_wall"))
             if zone == "pitwall_in":
@@ -651,6 +659,12 @@ def pit_lane(tr: Track, best: dict) -> dict:
         for lo, hi, cap in tr.level_caps:
             if in_range((a + u) % tr.n, lo, hi, tr.n):
                 ys[u] = min(ys[u], cap)
+    for lv in pit.get("level", []):    # the lane's own flat stretch: its heights hover on a rounding edge
+        us = [u for u in range(span + 1) if in_range((a + u) % tr.n, lv["from"], lv["to"], tr.n)]
+        if us:
+            cap = min(ys[u] for u in us)
+            for u in us:
+                ys[u] = min(ys[u], cap)
     (out_dir(tr.slug) / "pit.json").write_text(json.dumps({
         "from": a, "to": b, "s": [(a + u) % tr.n for u in range(span + 1)], "offset_m": [round(v, 2) for v in offs],
         "centre": [[round(c.real, 2), round(c.imag, 2)] for c in C], "y_m": [round(v, 2) for v in ys],
@@ -733,6 +747,15 @@ def pit_lane(tr: Track, best: dict) -> dict:
                 out.setdefault(key, (s, "pitwall_out", False, y))
             d += step
         u += step
+    # a one-block step across the lane is crossed on a row of slabs: the lane's cells on the low side that
+    # touch the high side, corners too (where the lane's blocks differ by one, whichever way the lane runs)
+    for rp in pit.get("ramp_slabs", []):
+        for (x, z), (s, zone, edge, y) in list(out.items()):
+            if zone != "pit" or edge or not in_range(s, rp["from"], rp["to"], tr.n):
+                continue
+            if any(out.get((x + dx, z + dz), (0, 0, 0, None))[3] == y + 1 and out[(x + dx, z + dz)][1] in ("pit", "pitpaint")
+                   for dx in (-1, 0, 1) for dz in (-1, 0, 1)):
+                out[(x, z)] = (s, "pitslab", edge, y)
     return out
 
 

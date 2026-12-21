@@ -561,3 +561,80 @@ the exit line.
 2. R2: the station widths.
 
 With R1 done I would score it 9.2.
+
+## Round 6
+
+Reviewer: agent **adamsapple** again, read only, on world-v11 as of 2026-12-21 (after the lane ramps, the lane hold
+and the regenerated stations). Evidence: `track_config.json` (pit `level` s 3294–70, `ramp_slabs` s 3200–90),
+`stations.csv` (regenerated 01:48), `raceday_plan.json` (`board:ACT@2938r`); world columns read with `bridge column`:
+the lane's top surface across its full width (±4.5 m, every block) at every metre of `pit.json` from s 2940 to
+s 260 (6,685 cells), dense top-block maps (23 × 23 blocks) around each ramp (s 3223, 3294, 71), the pit-entry climb
+(blocks 2519..2551 × 934..966) and the exit road (blocks 2288..2316 × 96..124), and a scan of the ACT board. Checks as
+reported by the fix run (6/6, playback 0/0/0, 583 tests); I did not rerun them. Surface height counts a slab as half a
+block; a "step" is a full block (0.5 m) between two neighbouring cells of lane asphalt, paint or slab.
+
+Pictures:
+- `app/out/render/r6fix_fastlane.png`, `app/out/render/r6fix_act.png` (the fix run's)
+- `app/out/render/aa6_entryclimb.png` (eye height in the lane at s 2945, looking west up the entry)
+- `app/out/render/aa6_ramp3223.png` (lane at s 3215, looking north over the s 3223 ramp)
+- `app/out/render/aa6_exit71.png` (lane at s 60, looking north over the s 71 ramp to the exit road; cameras in
+  `app/out/render/aa6_cameras.json`)
+
+### Verdict
+
+**9.2 / 10: the lane from the boxes to the exit lights is one surface now, but the climb into the pit lane is still
+four bare terraces, and I missed them in rounds 4 and 5.**
+Round 5's fix is in and measures right. The step at the end of the boxes is now square across the lane on one row of
+dark slabs, and so are the steps at s 3223 and s 71. From s 3295 to s 70 the lane is held at one height (top y −9).
+At eye height the s 3223 ramp cannot be seen (`aa6_ramp3223.png`), which is how a ramp should look. The station widths
+are written. That earns the 9.2 I promised. I do not go higher, because the same fault is still there, untreated,
+where the cars come in. The lane climbs from the entry in three full-block terraces and then drops one, all outside
+the ramp range (`aa6_entryclimb.png`). The exit road beyond s 90 has two more. They were in the world when I scored
+rounds 4 and 5, and my cross-sections every 10 m missed them. So the 9.1 and 9.2 were both given with them in place,
+and I do not take anything back for them now. But they are the next 0.1.
+
+### 1. Scale: pass (unchanged)
+Lap 3,322 m, −0.43% of FIA's 3.337 km centre line.
+
+### 2. The place: pass (unchanged)
+
+### What is now right (checked in the world)
+| Round 5 | Now | Evidence |
+|---|---|---|
+| R1 lane step at s ≈ 3290 | done | The step is now at s 3294 and runs about 80° to the lane's edges, not 45°. Blocks ~2296 405 to 2308 394: one row of `polished_blackstone_slab` at y −8 on the low (y −9) side. Its centre is 3–4 blocks wide and reads as the lane |
+| (also) s 3223 and s 71 | done | s 3223: slab row at y −7 on the y −8 side, blocks ~2347 533 to 2362 529 (about 15° off square, a stair of rounding). s 71: slab row at y −8 on the y −9 side, z 205/206, in two halves one block apart. The slab is visibly darker than the basalt at a low sun (`aa6_exit71.png`) and invisible at s 3223 |
+| `level` s 3294–70 | done | Full-width profile: top y −9 at every metre s 3295–70, and y −8 from s 72 to 90. Before that, top y −7 from s 3195 to 3222 and y −8 from s 3224 to 3293. No other height change on the lane s 3195–90 |
+| R2 `stations.csv` widths | done | 7.0 / 5.5 m at s 3250–3320 and s 0–20 (rounds 1–5 closed) |
+| Booms off the fast lane | done | In `r6fix_fastlane.png` the booms keep to the garage half. Over the s 3223 ramp the green boom reaches about to the lane's centre line and no further (`aa6_ramp3223.png`) |
+| ACT board | done | Black and yellow, blocks 2571..2572 × 947..949, y −4 to 10, on an andesite post at 2571 948. It is behind the right barrier at s 2938, facing the approach, with its bottom 5 blocks (2.5 m) over the road (top y −10). I measure 2.5 m, not the stated 3 m. Fine either way |
+
+### What is still wrong, ranked by flythrough and accuracy
+
+#### R1. The pit entry climbs in bare one-block terraces, s 2949–2980 (medium: drivable, finish)
+From the turn-in at s 2940 the lane's top runs y −9, −8 (from s 2949), −7 (from s 2960) and −6 (from s 2972). It then
+drops back to −7 at s 2980 and stays there to s 3222. Each change is a full block (0.5 m) across the whole width. The
+−6 plateau is a hump about 8 m long (blocks ~2519..2533 × 940..957), and the s 2980 "60" line is painted on its low
+side, one block below the lane it borders. Every car entering the pits climbs three kerb-height steps and drops off a
+fourth (`aa6_entryclimb.png`: the terraces are the first thing seen from the turn-in). The cause is the same as the
+fixed ones (heights rounded to blocks on a gentle slope, here 3.36 m rising) outside `ramp_slabs`' s 3200–90. Fix:
+extend `level` over s 2972–2980 (it removes the hump), and `ramp_slabs` over the whole lane, s 2940–260. Gain: the lane
+is one driven surface from entry to exit, as the real one is.
+
+#### R2. Exit road steps, s ~100–135 (low-medium: drivable)
+Past the ramp range the exit road changes height twice more. At blocks ~2293..2311 × 104..107 (s ~100–107) it rises from
+top y −8 to −7 on a diagonal across the full width. At s ~135 (blocks ~2304..2311 × 83..85) it has a broken ridge.
+There are single cells at s 113, 124, 172 and 250–256 as well. The fix is the same as R1: `ramp_slabs` to s 260.
+
+#### R3. The slab rows stop at the paint (low: finish)
+At all three ramps the slab row skips white line cells. Each skipped cell leaves a bare full-block step, 0.5 × 0.5 m.
+I count 8: s 3223 at blocks 2345 533, 2346 533, 2356 531 and 2363 529; s 3294 at 2309 394 and 2295 406; s 71 at
+2280 205 and 2298 206. The fix run's sample found 2 of them. These are the lane's edge lines plus one centre dash, so a
+car on the line takes a wheel-sized notch. Fix: put a slab on a paint cell too, in a white slab (`smooth_quartz_slab`)
+so the line stays unbroken.
+
+### Top fixes
+1. R1 + R2: `ramp_slabs` over the whole lane (s 2940–260) and `level` over s 2972–2980. This is the same script with a
+   wider range, and no agent is needed.
+2. R3: slab the paint cells at the ramps in a white slab.
+
+With R1 and R2 done I would score it 9.3.
