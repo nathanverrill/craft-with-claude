@@ -121,6 +121,13 @@ Notes on how the checks work:
 - Pit-lane columns are found by the chiseled tuff the strip lays under every lane cell, not by the nominal width. The 8 "steps" in step 1's figures were garage floors and edge blocks beside the lane.
 - The roof check covers only roofs named as flat in `checks.json`. Ornamented roofs (the Palace, the Yacht Club, Sainte-Dévote) ripple by design.
 
+**Finished 2026-12-21: all 13 checks pass.** Fixes:
+- the gantry's underside is counted from the air over the road, and its span is joined face to face;
+- the old footbridge copy at s 2300 is cleared (`footbridge.erase_s`, plus one 45-block pillar cleared by hand);
+- `fixes/rock_stubs.py` clears stubs over the whole sea and leaves piles under a deck.
+
+The plan stops here: steps 3–6 are not being done.
+
 ### 3. Re-score honestly: accuracy first (agents, about 300k tokens)
 
 - **Fresh critics.** Each round's critic gets:

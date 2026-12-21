@@ -113,7 +113,7 @@
    "Alpine",
    "Cadillac"
   ],
-  "source": "FIA 2026 Monaco event notes, pit lane drawing (page 3): 15 units from the entry: 1A FIA, 1B FOM, 2 FIA, 3 McLaren, 4 Mercedes, 5 Red Bull, 6 Ferrari, 7 Williams, 8 Racing Bulls, 9 Aston Martin, one unused, 10 Haas, 11 Audi, 12 Alpine, 13 Cadillac; between the straight's barrier and the lane, doors on the lane (f1 and adamsapple round 3, R1). [FIA-MON26] \u00a9 F1/FIA, reference only",
+  "source": "FIA 2026 Monaco event notes, pit lane drawing (page 3): 15 units from the entry: 1A FIA, 1B FOM, 2 FIA, 3 McLaren, 4 Mercedes, 5 Red Bull, 6 Ferrari, 7 Williams, 8 Racing Bulls, 9 Aston Martin, one unused, 10 Haas, 11 Audi, 12 Alpine, 13 Cadillac; between the straight's barrier and the lane, doors on the lane (f1 and adamsapple round 3, R1). [FIA-MON26] © F1/FIA, reference only",
   "min_room_m": 3.0,
   "side": "track",
   "plain": [
@@ -245,7 +245,8 @@
   "source": "f1 [B5.7.2], lamps >= 4 m [H 2.5.6]; adamsapple asked >= 6 m clear; hung over the start line at s 0 (FIA: start and control lines coincide; f1 and adamsapple round 3)",
   "erase_s": [
    15
-  ]
+  ],
+  "why_underside": "2026-12-21: underside_m is air over the road block (it was counted from the block itself, leaving 5.5 m over the lane: checks.py fast_lane)"
  },
  "pit_exit_lights": {
   "s": 10,
@@ -490,7 +491,11 @@
  ],
  "footbridge": {
   "clear_m": 6.5,
-  "width_m": 3.0
+  "width_m": 3.0,
+  "erase_s": [
+   2300
+  ],
+  "erase_why": "2026-12-21: the bridge asked at s 2300 is built at s 2288 (the first station with stairs on both sides); a copy from before that search still stood at s 2300 with one flight (checks.py footbridges)"
  },
  "cars": {
   "at": [

@@ -631,7 +631,7 @@ class Kit:
         f = self.f
         put = (lambda x, y, z, b, span=False: self.put(x, y, z, "air", span)) if erase else self.put
         y = self.road_y(s)
-        under = y + round(gc["underside_m"] / f.vscale)
+        under = y + 1 + round(gc["underside_m"] / f.vscale)   # underside_m of air over the road block
         dl = self.clear_of_strip(s, "left", self.barrier_d(s, "left"))
         dr = self.clear_of_strip(s, "right", self.barrier_d(s, "right"))
         l, r = self.tr.widths(s)
@@ -645,6 +645,14 @@ class Kit:
             cols.setdefault(self.at_lat(s, d), d)
             d += f.scale / 2
         keys = list(cols)
+        joined = [keys[0]]   # where the span steps diagonally, a column in the corner keeps it joined face to face
+        for x, z in keys[1:]:
+            px, pz = joined[-1]
+            if x != px and z != pz and (x, pz) not in cols:
+                joined.append((x, pz))
+                cols[(x, pz)] = cols[(px, pz)]
+            joined.append((x, z))
+        keys = joined
         centre = min(range(len(keys)), key=lambda i: abs(cols[keys[i]] - mid))
         lamp_w, gap_w, n = gc.get("lamp_w", 2), gc.get("gap_w", 1), gc.get("lights", 5)
         total = n * lamp_w + (n - 1) * gap_w
@@ -656,6 +664,8 @@ class Kit:
             if post:
                 for yy in range(self.ground_y(x, z) + 1, under + 7):
                     put(x, yy, z, "black_concrete")
+            if not post:
+                put(x, under - 1, z, "air", span=True)   # nothing hangs under the span (an older, lower gantry)
             put(x, under + 5, z, "black_concrete", span=True)
             put(x, under + 6, z, "black_concrete", span=True)
             j = i - first                    # 0 .. total-1 inside the bar; the rest of the gantry's face is black
@@ -930,6 +940,7 @@ class Kit:
     def footbridges(self) -> None:
         fb, f = self.cfg["footbridge"], self.f
         made = []
+        self.erase_old_footbridges()
         for b in self.cfg["footbridges"]:
             best = None
             for off in [0] + [sg * k for k in range(2, 31, 2) for sg in (1, -1)]:
@@ -945,6 +956,17 @@ class Kit:
                 got = self._bridge(b["s"] + best[0], fb)
             made.append({**got, "asked": b["s"]})
         self.log["footbridges"] = made
+
+    def erase_old_footbridges(self) -> None:
+        """Air where a bridge stood before it was moved (`footbridge.erase_s`); the bridges built after
+        this overwrite whatever they share with it."""
+        fb, put = self.cfg["footbridge"], self.put
+        for s_old in fb.get("erase_s", []):
+            self.put = lambda x, y, z, b, span=False, keep_ok=False: put(x, y, z, "air", span, keep_ok)
+            try:
+                self._bridge(s_old, fb)
+            finally:
+                self.put = put
 
     def _bridge(self, s0: float, fb: dict) -> dict:
         f = self.f
@@ -1162,6 +1184,7 @@ class Kit:
 
 
 PARTS = {"pits": ["garages", "pit_wall_stands", "cars"], "footbridges": ["footbridges"],
+         "old_footbridges": ["erase_old_footbridges"],
          "grandstands": ["grandstands"], "marshal_posts": ["marshal_posts"],
          "paddock": ["paddock"], "gantry": ["gantry"], "exit_lights": ["exit_lights"],
          "fixes": ["paddock", "gantry", "exit_lights", "marshal_posts"],

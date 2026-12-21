@@ -17,6 +17,11 @@ class FakeWorld:
         return self.blocks.get((x, y, z), self.default)
 
 
+class Sea(FakeWorld):
+    def block(self, x, y, z):
+        return self.blocks.get((x, y, z), "water" if y <= -16 else "air")
+
+
 def lane_column(w, x, z, top=None, standing=None):
     w.blocks[(x, -10, z)] = TUFF
     w.blocks[(x, -9, z)] = "smooth_basalt"
@@ -57,11 +62,16 @@ def test_ripples_find_contour_rings_not_a_flat_or_pitched_roof():
 
 def test_sea_stubs_skip_the_shore():
     f = SimpleNamespace(sea_y=-16)
-    w = FakeWorld(default="water")
+    w = Sea()
     w.blocks[(5, -16, 5)] = "stone"                                   # a stub in open water
     for x in range(10, 13):
         w.blocks[(x, -16, 0)] = "stone"                               # rock joined to a quay
     w.blocks[(13, -16, 0)] = "stone_bricks"
+    w.blocks[(15, -16, 15)] = "stone"                                 # a pile under a deck
+    for x in range(14, 17):
+        w.blocks[(x, -14, 15)] = "smooth_stone"
+    for y in (-15, -14):
+        w.blocks[(15, y, 15)] = "smooth_stone"
     stubs = sea_stubs(w, f, (0, 0, 20, 20), {"stone"})
     assert [s["at"] for s in stubs] == [[5, -16, 5]]
 

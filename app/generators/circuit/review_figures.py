@@ -243,9 +243,11 @@ def flat_roofs(world, slug: str, cfg: dict) -> dict:
                      "scan scores 0.12-0.16 on these roofs", "roofs": out}
 
 
-def sea_stubs(world, f, box, rubble: set, max_cells: int = 40, ground=None, land_m: float = 3.0) -> list:
+def sea_stubs(world, f, box, rubble: set, max_cells: int = 40, ground=None, land_m: float = 3.0,
+              skip_piles: bool = True) -> list:
     """Groups of bare rock at sea level in open water: connected columns of `rubble` at the sea's
-    level, every neighbour water (none touches a shore), `max_cells` columns or fewer. With `ground`
+    level, every neighbour water (none touches a shore), `max_cells` columns or fewer, with nothing
+    standing over the water beside them (piles under a deck are not stubs). With `ground`
     (the scan's ground raster), a chunk whose ground is all over `land_m` metres is land and is not read."""
     x1, z1, x2, z2 = box
     sy = f.sea_y
@@ -274,9 +276,23 @@ def sea_stubs(world, f, box, rubble: set, max_cells: int = 40, ground=None, land
                         comp.append(o)
                 elif b(*o) != "water":
                     shore = True
-        if not shore and len(comp) <= max_cells:
-            stubs.append({"columns": len(comp), "at": [comp[0][0], sy, comp[0][1]]})
+        if not shore and len(comp) <= max_cells and not (skip_piles and holds_up(world, comp, sy)):
+            stubs.append({"columns": len(comp), "at": [comp[0][0], sy, comp[0][1]], "cols": comp})
     return stubs
+
+
+def holds_up(world, comp: list, sy: int, high: int = 20) -> bool:
+    """True when something solid stands over the water beside a group of columns (a platform, a
+    jetty or a pool deck on piles): then the group is its piles, not a stub."""
+    own = set(comp)
+    for x, z in comp:
+        for o in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)):
+            if o in own:
+                continue
+            for y in range(sy + 1, sy + high + 1):
+                if name_of(world.block(o[0], y, o[1])).split("[")[0] not in SEE_THROUGH:
+                    return True
+    return False
 
 
 def marshal_posts(tr: Track, world, slug: str) -> dict:
@@ -440,7 +456,8 @@ def collect(slug: str, world, with_floating: bool = True) -> dict:
                "footbridges": footbridges(tr, world, slug),
                "marshal_posts": marshal_posts(tr, world, slug),
                "flat_roofs": flat_roofs(world, slug, cfg),
-               "sea_stubs": {"count": len(stubs), "columns": sum(x["columns"] for x in stubs), "where": stubs[:100]}}
+               "sea_stubs": {"count": len(stubs), "columns": sum(x["columns"] for x in stubs),
+                             "where": [{k: v for k, v in x.items() if k != "cols"} for x in stubs[:100]]}}
     if with_floating:
         figures["floating"] = floating(slug)
     return figures

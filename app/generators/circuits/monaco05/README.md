@@ -203,7 +203,7 @@ The world was backed up first (`app/backups/world-v11-20261216-215033.tar.gz`; b
 with the server stopped. Each pass is one entry in the build list, with its credit, skills and
 sources logged.
 
-## Checks (`checks.py`, 10 of 13 pass on 2026-12-21)
+## Checks (`checks.py`, all 13 pass on 2026-12-21)
 
 `PYTHONPATH=app python3 app/generators/circuit/checks.py monaco05` (about 4 minutes; `--no-floating`
 skips the floating scan, and that check then reads as not run). The last seven lines are the
@@ -220,14 +220,11 @@ complaints critics kept repeating, read from the saved world by `circuit/review_
 | Corners within 10 m of MultiViewer's | 19 of 19 |
 | Nothing floats in the frame | 0 groups |
 | No full-block step in the pit lane's surface (lane columns found by their chiseled tuff) | 0 steps over 12,438 columns |
-| Nothing 1–6 m over the fast lane | **fail:** 7 blocks of the start gantry (black concrete) at s 0 |
-| Footbridges: 5 blocks of air and stairs at both ends | **fail:** the bridge at s 2298 has no stairs on its left |
+| Nothing 1–6 m over the fast lane | 0 (the gantry's underside is 6 m of air over the road, joined face to face) |
+| Footbridges: 5 blocks of air and stairs at both ends | 3 of 3 (an old copy at s 2300 cleared: `footbridge.erase_s`) |
 | Every marshal post outside the tunnel standing | 25 of 25 |
 | Hotel de Paris, Casino and Fairmont roofs without contour rings (ripple ≤ 0.05) | 0.014, 0.017, 0.018 |
-| No rock stubs in open water | **fail:** 154 stubs (874 columns), mostly off Larvotto south of the box `fixes/rock_stubs.py` cleared |
-
-The three failures are fixed in their generators (the race-day kit, the sea pass), not in the world
-(`docs/review-loop-plan.md` step 4).
+| No rock stubs in open water | 0 (`fixes/rock_stubs.py` over the whole sea; piles under a deck are not stubs) |
 
 ## Validation against independent data (`validate.py`)
 
