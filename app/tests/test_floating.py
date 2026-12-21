@@ -56,3 +56,14 @@ def test_a_boat_on_water_is_afloat_not_floating():
     at = lambda x, y, z: "water" if (x, y, z) in water else "air"  # noqa: E731
     assert afloat([key(1, 1, 0)], at)
     assert not afloat([key(1, 5, 0)], at)
+
+
+def test_mend_joins_an_edge_contact_with_one_block():
+    from generators.floating import mend
+    group = [key(5, 10, 5)]
+    cands = {group[0]: "stone"}
+    grounded = lambda x, y, z: (x, y, z) == (6, 9, 5)  # noqa: E731  touches only at an edge
+    cells = mend(group, cands, grounded, lambda x, y, z: "air")
+    assert len(cells) == 1
+    (m,) = cells
+    assert m in {(5, 9, 5), (6, 10, 5)}

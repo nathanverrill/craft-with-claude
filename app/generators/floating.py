@@ -202,12 +202,101 @@ def describe(group: list[int], cands: dict[int, str]) -> dict:
             "at": list(pts[0]), "kinds": dict(names.most_common(5)), "leaves_only": is_leafy(names)}
 
 
+TRACK = {"smooth_basalt", "polished_basalt", "white_concrete", "nether_wart_block", "lodestone", "chiseled_tuff"}
+SHAPED = ("_stairs", "_slab", "_pane", "_wall", "_fence", "_trapdoor", "_door", "_button", "_sign", "_banner",
+          "iron_bars", "chain", "lantern", "torch", "_carpet", "glass_pane", "lamp", "rail")
+
+
+def post_block(group: list[int], cands: dict[int, str]) -> str:
+    """The group's commonest plain full block (no stairs, slabs, panes, lamps ...)."""
+    kinds = Counter(base(cands[k]) for k in group)
+    for name, _ in kinds.most_common():
+        if not name.endswith(SHAPED) and name not in TRACK and "glass" not in name:
+            return name
+    return "polished_andesite"
+
+
+def mend(group: list[int], cands: dict[int, str], grounded, block_at, max_drop: int = 160) -> dict:
+    """World cells that join a floating group to the ground: a block where it touches grounded blocks
+    only at an edge or corner, else filling a short gap (up to 6) down to them, else posts from its
+    lowest blocks at the far ends of its footprint down to the ground (never onto the track).
+    grounded(x, y, z) -> bool; block_at(x, y, z) -> name in the world."""
+    fill = post_block(group, cands)
+    gset = set(group)
+    cells: dict = {}
+    pts = [unkey(k) for k in group]
+    # a) edge or corner contact: fill the face cell between (one block)
+    for x, y, z in pts:
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    if abs(dx) + abs(dy) + abs(dz) < 2 or not grounded(x + dx, y + dy, z + dz):
+                        continue
+                    g = (x + dx, y + dy, z + dz)
+                    for m in ((x, y + dy, z), (x + dx, y, z), (x, y, z + dz)):
+                        if sum(abs(i - j) for i, j in zip(m, g)) != 1:
+                            continue  # a corner contact: the cell between must touch both by a face
+                        if m != (x, y, z) and key(*m) not in gset and base(block_at(*m)) in EMPTY:
+                            cells[m] = fill
+                            return cells
+    # b) a short gap straight down
+    bottoms: dict[tuple[int, int], int] = {}
+    for x, y, z in pts:
+        if (x, z) not in bottoms or y < bottoms[x, z]:
+            bottoms[x, z] = y
+    for (x, z), y in bottoms.items():
+        for d in range(1, 7):
+            if grounded(x, y - d, z):
+                if base(block_at(x, y - d, z)) in TRACK:
+                    break
+                for k in range(1, d):
+                    cells[x, y - k, z] = fill
+                return cells
+            if base(block_at(x, y - d, z)) not in EMPTY:
+                break
+    # c) posts at the far ends of the footprint
+    xs = [p[0] for p in bottoms]
+    zs = [p[1] for p in bottoms]
+    corners = [(min(xs), min(zs)), (max(xs), max(zs)), (min(xs), max(zs)), (max(xs), min(zs))]
+    want = 2 if len(group) < 200 else 4
+    placed = 0
+    used: list[tuple[int, int]] = []
+    for cx, cz in corners:
+        if placed >= want:
+            break
+        for (x, z) in sorted(bottoms, key=lambda p: (p[0] - cx) ** 2 + (p[1] - cz) ** 2)[:40]:
+            if any(abs(x - u) + abs(z - v) < 4 for u, v in used):
+                continue
+            y = bottoms[x, z]
+            col = []
+            ok = False
+            for d in range(1, max_drop):
+                b = block_at(x, y - d, z)
+                if grounded(x, y - d, z) or (base(b) not in EMPTY and y - d < -60):
+                    ok = base(b) not in TRACK
+                    break
+                if base(b) not in EMPTY and base(b) not in ("water", "bubble_column"):
+                    break
+                col.append((x, y - d, z))
+            if ok and col:
+                for c in col:
+                    cells[c] = fill
+                used.append((x, z))
+                placed += 1
+                break
+    return cells
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--box", type=int, nargs=4, metavar=("X1", "Z1", "X2", "Z2"))
     ap.add_argument("--min", type=int, default=1)
     ap.add_argument("--world")
     ap.add_argument("--margin", type=int, default=48, help="blocks read beyond --box (support from outside)")
+    ap.add_argument("--fix", action="store_true", help="clear groups under --small blocks, join the rest to the "
+                    "ground (a block at an edge contact, a short fill, or posts); tree crowns and boats are left")
+    ap.add_argument("--small", type=int, default=10)
+    ap.add_argument("--server-stopped", action="store_true", help="with --fix: the server is stopped (writes the files)")
     a = ap.parse_args()
     os.chdir(APP)
     from bridge.common import load_env
@@ -249,10 +338,17 @@ def main() -> None:
     from bridge.region import World
     w = World(region)
     groups = []
-    for g in floating(cands, ground_at):
+    raw = floating(cands, ground_at)
+    for g in raw:
         d = describe(g, cands)
         d["afloat"] = afloat(g, w.block)
+        d["_cells"] = g
         groups.append(d)
+    if a.fix:
+        fix(a, region, raw, groups, cands, ground_at, w)
+        return
+    for d in groups:
+        del d["_cells"]
     if a.box:
         x1, z1, x2, z2 = a.box
         groups = [g for g in groups if not (g["box"][3] < x1 or g["box"][0] > x2 or g["box"][5] < z1 or g["box"][2] > z2)]
@@ -271,6 +367,52 @@ def main() -> None:
           f"{len(wet)} afloat on water ({sum(g['blocks'] for g in wet)} blocks); "
           f"{len(tops)} chunks read; detail {path.relative_to(APP.parent)}")
     sys.exit(1 if fail else 0)
+
+
+def fix(a, region, raw, groups, cands, ground_at, w) -> None:
+    from bridge import anvil, offline
+    floating_keys = {k for g in raw for k in g}
+
+    def grounded(x, y, z):
+        b, t = ground_at(x, z)
+        if b <= y <= t:
+            return True
+        k = key(x, y, z)
+        return k in cands and k not in floating_keys
+
+    if a.box:
+        x1, z1, x2, z2 = a.box
+        groups = [g for g in groups if not (g["box"][3] < x1 or g["box"][0] > x2 or g["box"][5] < z1 or g["box"][2] > z2)]
+    cells: dict = {}
+    cleared = joined = posts = 0
+    for g in groups:
+        if g["leaves_only"] or g["afloat"]:
+            continue
+        if g["blocks"] < a.small:
+            for k in g["_cells"]:
+                cells[unkey(k)] = "air"
+            cleared += 1
+            continue
+        add = mend(g["_cells"], cands, grounded, w.block)
+        if not add:  # nothing to stand on below: clear it
+            for k in g["_cells"]:
+                cells[unkey(k)] = "air"
+            cleared += 1
+            continue
+        posts += len(add) > 6
+        joined += 1
+        cells.update(add)
+    print(f"fix: clear {cleared} groups, join {joined} ({posts} by posts); {len(cells)} cells")
+    if not a.server_stopped:
+        print("dry run: stop the server and add --server-stopped to write")
+        return
+    anvil.guard(region, server_stopped=True)
+    with offline.writing():
+        writer = anvil.Writer(region)
+        fig = offline.place(writer, cells, name="floating blocks fixed", say="fix floating blocks", by="claude")
+        writer.save()
+    offline.log_put("floating blocks fixed", cells, fig["seconds"], say="fix floating blocks", entry=fig["entry"])
+    print(f"wrote {len(cells)} cells")
 
 
 if __name__ == "__main__":
