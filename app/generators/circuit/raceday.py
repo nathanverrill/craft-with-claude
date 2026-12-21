@@ -32,6 +32,8 @@ CONVERT_SHARE = 0.3   # a scanned structure this much inside a stand's or garage
 
 
 class Kit:
+    open_cols: set = frozenset()
+
     def __init__(self, slug: str, osm: str):
         self.slug, self.osm = slug, osm
         self.tr = tr = Track(slug)
@@ -42,8 +44,12 @@ class Kit:
         self.G = Raster.load(f, "ground")
         self.Y = tr.t["y_m"]
         self.keep = [tuple(k) for k in self.cfg.get("keep", [])]
+        # columns inside a keep box that the box's builder left to the kit (the pool's generator never
+        # touches a column the race-day kit held: app/out/pool_kit_cols.json), so the garages may stand there
+        oc = self.cfg.get("keep_open_columns")
+        self.open_cols = {tuple(c) for c in json.loads((APP / "out" / oc).read_text())} if oc and (APP / "out" / oc).exists() else set()
         from generators.circuit.buildings import Buildings
-        self.town = Buildings(slug, osm)
+        self.town = Buildings(slug, osm, paddock=False)   # the town as it stands in the world
         self.items = self.town.items
         self.cell_item = {}
         for n, (_, _, cells, _) in enumerate(self.items):
@@ -60,7 +66,7 @@ class Kit:
 
     # ---- where things are -------------------------------------------------------------------
     def kept(self, x, z) -> bool:
-        return any(x1 <= x <= x2 and z1 <= z <= z2 for x1, z1, x2, z2 in self.keep)
+        return (x, z) not in self.open_cols and any(x1 <= x <= x2 and z1 <= z <= z2 for x1, z1, x2, z2 in self.keep)
 
     def road_y(self, s: float) -> int:
         return self.f.y(interp(self.Y, s % self.tr.n))
@@ -316,6 +322,64 @@ class Kit:
                 t -= f.scale / 2
         self.log["garages"] = built
 
+    def paddock(self) -> None:
+        """The pit tents' site (adamsapple round 2): the scan-only buildings the style config's `paddock`
+        names are taken down (the town no longer builds them) and a low white paddock structure stands on
+        each footprint instead: walls 5 m high on the track side and the ends, open on the lane side
+        with a post every 3 m, a flat white roof, no windows."""
+        ids = set((self.town.cfg.get("paddock") or {}).get("scan_ids", []))
+        cfg, f = self.cfg.get("paddock", {}), self.f
+        H = round(cfg.get("height_m", 5.0) / f.vscale)
+        P, sign, C = self.lane()
+        stats = {}
+        for bid, district, cells, tags in self.items:
+            if bid not in ids:
+                continue
+            for (x, y, z) in self.town.building(bid, district, cells, tags):
+                if self.kept(x, z):
+                    continue
+                gy = self.ground_y(x, z)
+                self.out[(x, y, z)] = "air" if y > gy else ("polished_andesite" if y == gy else "stone")
+            self.cleared |= cells
+            fp = {c for c in cells if c not in self.mask and not self.kept(*c)
+                  and self.G.at(*c) == self.G.at(*c) and self.G.at(*c) > 0.3}
+            if not fp:
+                continue
+            gys = sorted(self.ground_y(x, z) for x, z in fp)
+            # one flat roof a bucket of 24 x 24 blocks (12 m), its height the bucket's median ground + 5 m,
+            # so a long tent on a sloping quay steps a block now and then instead of towering at one end
+            buckets: dict = {}
+            for (x, z) in fp:
+                buckets.setdefault((x // 24, z // 24), []).append(self.ground_y(x, z))
+            level = {k: sorted(v)[len(v) // 2] + H for k, v in buckets.items()}
+            built = 0
+            for (x, z) in fp:
+                q = complex(x + 0.5, z + 0.5)
+                i = min(range(len(C)), key=lambda i: abs(C[i] - q))
+                dirn = C[min(len(C) - 1, i + 2)] - C[max(0, i - 1)]
+                dirn = dirn / abs(dirn)
+                nl = dirn * -1j if sign > 0 else dirn * 1j
+                sx = (1 if nl.real > 0 else -1) if abs(nl.real) >= abs(nl.imag) else 0
+                sz = (1 if nl.imag > 0 else -1) if abs(nl.imag) > abs(nl.real) else 0
+                lane_open = (x + sx, z + sz) not in fp
+                edge = any(n not in fp for n in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)))
+                gy = self.ground_y(x, z)
+                roof = level[(x // 24, z // 24)]
+                for y in range(gy + 1, roof):
+                    if edge and not lane_open:
+                        b = "white_terracotta"
+                    elif lane_open and edge and (x + z) % 6 == 0:
+                        b = "smooth_quartz"      # a post on the open side
+                    elif x % 8 == 0 and z % 8 == 0:
+                        b = "smooth_quartz"      # a roof post inside
+                    else:
+                        b = "air"
+                    self.put(x, y, z, b)
+                self.put(x, roof, z, "smooth_quartz")
+                built += 1
+            stats[bid] = {"cells": built, "roofs": sorted(set(level.values())), "ground_spread": gys[-1] - gys[0]}
+        self.log["paddock"] = stats
+
     def pit_wall_stands(self) -> None:
         g, f, st = self.cfg["garages"], self.f, self.cfg["pit_wall_stands"]
         pw = self.pit["half_width_m"]
@@ -353,21 +417,41 @@ class Kit:
         self.log["pit_wall_stands"] = g["count"]
 
     def exit_lights(self) -> None:
+        """The pit exit's red and green lights on a pole just outside the lane's edge, where the ground
+        is open (f1 round 2: at the exit line the lane is cut into a 6 m face and the lights were
+        built inside it), and, where the config has `blue_s`, the flashing blue light farther on at
+        the exit road (B1.6.3)."""
         e, f = self.cfg["pit_exit_lights"], self.f
         pw = self.pit["half_width_m"]
-        got = self.lane_at(e["s"])
-        if not got:
-            return
-        c, nl, y = got
-        q = c + nl * f.blocks(pw + 1.25)
-        x, z = math.floor(q.real), math.floor(q.imag)
-        pole = round(e["pole_m"] / f.vscale)
-        for k in range(1, pole + 1):
-            self.put(x, y + k, z, "polished_andesite")
-        self.put(x, y + pole + 1, z, "green_terracotta")   # green, off
-        self.put(x, y + pole + 2, z, "redstone_lamp[lit=true]")   # red, lit: the lane is closed
-        self.put(x, y + pole + 3, z, "black_concrete")
-        self.log["exit_lights"] = [x, y, z]
+        spots = []
+        for s, kind in ((e["s"], "red_green"), (e.get("blue_s"), "blue")):
+            if s is None:
+                continue
+            got = self.lane_at(s)
+            if not got:
+                continue
+            c, nl, y = got
+            off = e.get("off_m", 1.0)
+            for extra in (0.0, 0.5, 1.0, 1.5, 2.0):
+                q = c + nl * f.blocks(pw + off + extra)
+                x, z = math.floor(q.real), math.floor(q.imag)
+                if (x, z) not in self.mask and self.ground_y(x, z) <= y + 2:
+                    break
+            else:
+                continue
+            gy = self.ground_y(x, z)
+            pole = round(e["pole_m"] / f.vscale)
+            for yy in range(min(gy, y) + 1, y + pole + 1):
+                self.put(x, yy, z, "polished_andesite")
+            if kind == "red_green":
+                self.put(x, y + pole + 1, z, "green_terracotta")   # green, off
+                self.put(x, y + pole + 2, z, "redstone_lamp[lit=true]")   # red, lit: the lane is closed
+            else:
+                self.put(x, y + pole + 1, z, "blue_concrete")
+                self.put(x, y + pole + 2, z, "sea_lantern")   # the blue light, lit
+            self.put(x, y + pole + 3, z, "black_concrete")
+            spots.append({"light": kind, "at": [x, y, z]})
+        self.log["exit_lights"] = spots
 
     # ---- the start gantry ----------------------------------------------------------------------
     def gantry(self) -> None:
@@ -379,49 +463,110 @@ class Kit:
         dr = self.clear_of_strip(s, "right", self.barrier_d(s, "right"))
         l, r = self.tr.widths(s)
         mid = (l - r) / 2
+        # the block columns across the gantry, in order from the right: lamp or black is chosen per whole
+        # column (a column is visited by two quarter-metre steps: choosing per step let the second
+        # overwrite the first and the five lights ran into one bar)
+        cols: dict = {}
         d = -dr
         while d <= dl:
-            x, z = self.at_lat(s, d)
+            cols.setdefault(self.at_lat(s, d), d)
+            d += f.scale / 2
+        keys = list(cols)
+        centre = min(range(len(keys)), key=lambda i: abs(cols[keys[i]] - mid))
+        lamp_w, gap_w, n = gc.get("lamp_w", 2), gc.get("gap_w", 1), gc.get("lights", 5)
+        total = n * lamp_w + (n - 1) * gap_w
+        first = centre - total // 2          # the first column of the first lamp
+        lit = 0
+        for i, (x, z) in enumerate(keys):
+            d = cols[(x, z)]
             post = d < -dr + 1.0 or d > dl - 1.0
             if post:
                 for yy in range(self.ground_y(x, z) + 1, under + 7):
                     self.put(x, yy, z, "black_concrete")
             self.put(x, under + 5, z, "black_concrete", span=True)
             self.put(x, under + 6, z, "black_concrete", span=True)
-            # the lights: five columns of three, a black panel round them, lit for nothing yet
-            k = (d - mid) / f.scale
-            if abs(k) <= 5.5:
-                for j in range(0, 5):
-                    lamp = abs(k) <= 4.5 and round(k) % 2 == 0
-                    if j in (0, 4) or not lamp:
-                        b = "black_concrete"
-                    else:
-                        b = "redstone_lamp" if j >= 2 else "green_stained_glass"
-                    self.put(x, under + j, z, b, span=True)
-            d += f.scale / 2
-        self.log["gantry"] = {"s": s, "underside_blocks": under - y}
+            j = i - first                    # 0 .. total-1 inside the bar; the rest of the gantry's face is black
+            lamp = 0 <= j < total and (j % (lamp_w + gap_w)) < lamp_w
+            lit += lamp
+            for row in range(0, 5):
+                if row in (0, 4) or not lamp:
+                    b = "black_concrete"
+                else:
+                    b = "redstone_lamp" if row >= 2 else "green_stained_glass"
+                self.put(x, under + row, z, b, span=True)
+        self.log["gantry"] = {"s": s, "underside_blocks": under - y, "lamp_columns": lit, "lights": n}
 
     # ---- marshal posts -------------------------------------------------------------------------
+    GLYPHS = {
+        "0": ["XXX", "X.X", "X.X", "X.X", "XXX"], "1": [".X.", "XX.", ".X.", ".X.", "XXX"],
+        "2": ["XXX", "..X", "XXX", "X..", "XXX"], "3": ["XXX", "..X", "XXX", "..X", "XXX"],
+        "4": ["X.X", "X.X", "XXX", "..X", "..X"], "5": ["XXX", "X..", "XXX", "..X", "XXX"],
+        "6": ["XXX", "X..", "XXX", "X.X", "XXX"], "7": ["XXX", "..X", "..X", "..X", "..X"],
+        "8": ["XXX", "X.X", "XXX", "X.X", "XXX"], "9": ["XXX", "X.X", "XXX", "..X", "XXX"],
+        "A": [".X.", "X.X", "XXX", "X.X", "X.X"], "B": ["XX.", "X.X", "XX.", "X.X", "XX."],
+        "C": ["XXX", "X..", "X..", "X..", "XXX"], "D": ["XX.", "X.X", "X.X", "X.X", "XX."],
+        "S": ["XXX", "X..", "XXX", "..X", "XXX"],
+    }
+    HUTS = [(4, 3), (3, 2), (2, 2)]   # blocks along the track, blocks back from it
+
+    def _post_spot(self, p: dict):
+        """(cells, front cells, side sign, extra) of the first hut that fits: the post's own side and
+        station first, then its other side, then up to `search_m` metres either way along the lap; the
+        full 2 x 1.5 m hut first, then smaller ones; up to 8 m behind the barrier."""
+        s0, side0 = p["s"], p["side"]
+        far = p.get("search_m", 40)
+        shifts = [0.0] + [sg * k for k in range(6, int(far) + 1, 6) for sg in (1, -1)]
+        for na, nb in self.HUTS:
+            for ds in shifts:
+                for side in (side0, "right" if side0 == "left" else "left"):
+                    sign = 1 if side == "left" else -1
+                    s = p["s"] + ds
+                    base_d = self.barrier_d(s, side) + 1.0
+                    for extra in [0.5 * k for k in range(0, 17)]:
+                        cells = {self.at_lat(s + 0.5 * a, sign * (base_d + extra + 0.5 * b)) for a in range(na) for b in range(nb)}
+                        if all(self.free(x, z) for x, z in cells):
+                            return s, side, sign, base_d + extra, na, nb, cells
+        return None
+
+    def _sign_board(self, s: float, sign: int, d: float, na: int, gy: int, label: str) -> None:
+        """A white board on the hut's roof facing the track, the post's number in 3 x 5 block digits
+        (black on white), read left to right from the track. `label` is the digits (and the letter) of
+        the post: lettering made of blocks is the world's way (no sign text)."""
+        f = self.f
+        text = [self.GLYPHS[c] for c in label if c in self.GLYPHS]
+        width = sum(len(g[0]) for g in text) + max(0, len(text) - 1)
+        mid = 0.5 * (na - 1) / 2
+        a_of = lambda col: (mid + (width - 1) / 2 * 0.5 - col * 0.5) if sign < 0 else (mid - (width - 1) / 2 * 0.5 + col * 0.5)
+        cols = [(self.at_lat(s + a_of(c), sign * d)) for c in range(width)]
+        if not all(self.free(x, z) or any(self.at_lat(s + 0.5 * a, sign * (d + 0.5 * b)) == (x, z) for a in range(na) for b in range(3))
+                   for x, z in cols):
+            return   # the overhang has no room: the post stays without its board
+        col = 0
+        for gi, g in enumerate(text):
+            for gc in range(len(g[0])):
+                x, z = cols[col]
+                for row in range(5):
+                    self.put(x, gy + 6 + (4 - row), z, "black_concrete" if g[row][gc] == "X" else "smooth_quartz")
+                col += 1
+            if gi < len(text) - 1:
+                x, z = cols[col]
+                for row in range(5):
+                    self.put(x, gy + 6 + (4 - row), z, "smooth_quartz")
+                col += 1
+
     def marshal_posts(self) -> None:
         f = self.f
-        made = []
+        made, missed = [], []
         for p in self.cfg["marshal_posts"]:
             if p.get("tunnel"):
                 continue
-            side, s = p["side"], p["s"]
-            sign = 1 if side == "left" else -1
-            base_d = self.barrier_d(s, side) + 1.0
-            spot = None
-            for extra in [0.5 * k for k in range(0, 17)]:   # up to 8 m behind the barrier
-                cells = {self.at_lat(s + a, sign * (base_d + extra + b)) for a in (0, 0.5, 1.0, 1.5) for b in (0, 0.5, 1.0)}
-                if all(self.free(x, z) for x, z in cells):
-                    spot = (cells, extra)
-                    break
+            spot = self._post_spot(p)
             if not spot:
+                missed.append(p["post"])
                 continue
-            cells, extra = spot
+            s, side, sign, d, na, nb, cells = spot
             gy = max(self.ground_y(x, z) for x, z in cells)
-            front = {self.at_lat(s + a, sign * (base_d + extra)) for a in (0, 0.5, 1.0, 1.5)}
+            front = {self.at_lat(s + 0.5 * a, sign * d) for a in range(na)}
             for (x, z) in cells:
                 for k in range(1, 5):
                     b = "orange_terracotta"
@@ -432,14 +577,18 @@ class Kit:
                 for yy in range(self.ground_y(x, z), gy + 1):
                     self.put(x, yy, z, "stone")
             # the light panel on a pole at the upstream front corner, facing oncoming cars, dark
-            x, z = self.at_lat(s - 0.5, sign * (base_d + extra))
+            x, z = self.at_lat(s - 0.5, sign * d)
             if self.free(x, z):
                 for k in range(1, 5):
                     self.put(x, gy + k, z, "polished_andesite")
                 self.put(x, gy + 5, z, "black_concrete")
                 self.put(x, gy + 6, z, "black_concrete")
-            made.append(p["post"])
+            if p.get("label"):
+                self._sign_board(s, sign, d, na, gy, str(p["label"]))
+            made.append(p["post"] if (s, side) == (p["s"], p["side"]) else f"{p['post']}@{s:.0f}{side[0]}")
         self.log["marshal_posts"] = made
+        if missed:
+            self.log["marshal_posts_no_room"] = missed
 
     # ---- footbridges ---------------------------------------------------------------------------
     def footbridges(self) -> None:
@@ -655,6 +804,7 @@ class Kit:
     def build(self) -> dict:
         for g in self.cfg.get("grandstands", []):
             self.grandstand(g)
+        self.paddock()
         self.garages()
         self.pit_wall_stands()
         self.exit_lights()
@@ -667,7 +817,9 @@ class Kit:
 
 
 PARTS = {"pits": ["garages", "pit_wall_stands", "cars"], "footbridges": ["footbridges"],
-         "grandstands": ["grandstands"], "marshal_posts": ["marshal_posts"]}
+         "grandstands": ["grandstands"], "marshal_posts": ["marshal_posts"],
+         "paddock": ["paddock"], "gantry": ["gantry"], "exit_lights": ["exit_lights"],
+         "fixes": ["paddock", "gantry", "exit_lights", "marshal_posts"]}
 
 
 def stand_only(k: Kit, name: str, previous: str | None, previous_code: str | None = None) -> dict:

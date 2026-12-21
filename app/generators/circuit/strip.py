@@ -409,8 +409,11 @@ def plan(tr: Track) -> dict:
             cells[(x, y - 1, z)] = BLOCKS["pit_lane"]
             for k in range(y + 1, y + open_air):
                 cells[(x, k, z)] = "air"  # the lane wins over a track barrier where it tapers in
-        elif zone in ("pitwall", "pitwall_out") and pit:
+        elif zone in ("pitwall", "pitwall_out", "pitwall_in") and pit:
             kind = tr.kinds.get(pit.get("wall", "pit_wall"))
+            if zone == "pitwall_in":
+                e = next(e for e in pit["edge_walls"] if in_range(s, e["from"], e["to"], tr.n))
+                kind = tr.kinds.get(e.get("wall", "concrete"))
             cells[(x, y, z)] = "stone"
             for k in range(1, fill + 1):
                 cells[(x, y - k, z)] = "stone"
@@ -494,6 +497,86 @@ def osm_offsets(tr: Track, pit: dict) -> dict[int, float]:
     return {i: sum(v) / len(v) for i, v in sums.items()}
 
 
+def osm_polyline(tr: Track, pit: dict, step_m: float = 0.25) -> list[complex]:
+    """The map's pit-lane way(s), by name, in block coordinates and the lap's direction, resampled
+    every `step_m` metres."""
+    from generators.circuit.common import GEO
+    from generators.circuit.rasterize import features, ring_xz
+    o = pit.get("osm") or {}
+    out: list[complex] = []
+    for ft in features(GEO / o["file"]):
+        t = ft.get("tags", {})
+        if ft["kind"] != "way" or t.get("name") not in o.get("names", []) or not ft.get("points"):
+            continue
+        pts = [complex(x, z) for x, z in ring_xz(tr.f, ft["points"])]
+        for a, b in zip(pts, pts[1:]):
+            k = max(1, int(abs(b - a) / tr.f.blocks(step_m)))
+            out.extend(a + (b - a) * j / k for j in range(k))
+        out.append(pts[-1])
+    return out
+
+
+def direct_entry(tr: Track, pit: dict, C: list[complex], offs: list[float], base: list[float], a: int, span: int) -> None:
+    """Where the config's `osm.direct` ranges [s0, s1] lie in the lane, put the lane's centre on the
+    map's own way, swept by arc length from the way's point nearest the lane at s0 to the one nearest
+    it at s1 (blended in over `direct_blend` metres at each end), instead of by track station. A lane
+    that leaves the track where the track bends (Noghès) otherwise loops back on itself as a dead-end
+    stub, because the stations it is swept from run round the bend. `offs` is set to the real distance
+    off the track, at least the lane's half width and 3 m over the track's edge."""
+    o = pit.get("osm") or {}
+    ranges = o.get("direct", [])
+    if not ranges:
+        return
+    poly = osm_polyline(tr, pit)
+    if len(poly) < 2:
+        return
+    f, sign = tr.f, (1 if pit.get("side", "right") == "left" else -1)
+    pw = pit["width"] / 2
+    ramp = float(o.get("direct_blend", 8))
+
+    def nearest(q: complex) -> int:
+        return min(range(len(poly)), key=lambda i: abs(poly[i] - q))
+    advance = float(o.get("direct_advance_m", 12.0)) / f.scale   # blocks along the way from its point nearest the lane
+    for s0, s1 in ranges:
+        u0, u1 = int((s0 - a) % tr.n), int((s1 - a) % tr.n)
+        if not (0 <= u0 < u1 <= span):
+            continue
+        i1 = nearest(C[u1])
+        # the lane's old end, heading on; a bend to the way, which it then follows to s1 (swept by arc length
+        # at one speed, so the stations along it keep an even spacing and the joins stay smooth)
+        P0, t0 = C[u0], C[u0] - C[max(0, u0 - 3)]
+        t0 = t0 / abs(t0) if abs(t0) else 1
+        ij = nearest(P0)
+        step_i = f.blocks(0.25)
+        while ij < i1 - 2 and abs(poly[ij] - P0) < advance and ij < len(poly) - 4:
+            ij += 1
+        if i1 <= ij + 2:
+            continue
+        J = poly[ij]
+        tj = poly[min(len(poly) - 1, ij + 3)] - poly[max(0, ij - 3)]
+        tj = tj / abs(tj)
+        k = abs(J - P0) / 3
+        B = lambda t: ((1 - t) ** 3 * P0 + 3 * (1 - t) ** 2 * t * (P0 + t0 * k)
+                       + 3 * (1 - t) * t * t * (J - tj * k) + t ** 3 * J)
+        bez = [B(n / 40) for n in range(41)]
+        path = bez + poly[ij + 1:i1 + 1]
+        cum = [0.0]
+        for p1, p2 in zip(path, path[1:]):
+            cum.append(cum[-1] + abs(p2 - p1))
+        for u in range(u0, u1 + 1):
+            want = cum[-1] * (u - u0) / (u1 - u0)
+            n = min(len(path) - 2, max(0, bisect.bisect_right(cum, want) - 1))
+            seg = cum[n + 1] - cum[n]
+            q = path[n] + (path[n + 1] - path[n]) * ((want - cum[n]) / seg if seg else 0)
+            C[u] = q
+            s = (a + u) % tr.n
+            lat = ((C[u] - tr.P[s]) * tr.N[s].conjugate()).real * sign * f.scale
+            offs[u] = max(lat, base[u] + pw + 3.0)
+        lo, hi = max(0, u0 - 3), min(span, u1 + 6)
+        for _ in range(2):   # round off the joins a little more
+            C[lo + 1:hi] = [(C[i - 1] + 2 * C[i] + C[i + 1]) / 4 for i in range(lo + 1, hi)]
+
+
 def pit_lane(tr: Track, best: dict) -> dict:
     """The pit lane's cells: (x, z) -> (s, zone, edge, y). The lane's centre is `offset` metres
     outside the track's edge, tapering into it at both ends, or the map's own pit lane where the config
@@ -537,6 +620,7 @@ def pit_lane(tr: Track, best: dict) -> dict:
         offs = smooth(target, 6, closed=False)
     # the lane's own centre line and heights
     C = [tr.P[(a + u) % tr.n] + tr.N[(a + u) % tr.n] * f.blocks(sign * offs[u]) for u in range(span + 1)]
+    direct_entry(tr, pit, C, offs, base, a, span)
     ys = []
     for u in range(span + 1):
         s = (a + u) % tr.n
@@ -566,6 +650,7 @@ def pit_lane(tr: Track, best: dict) -> dict:
         if dd > hw or abs(along) > hl:
             return False
         return dd > hw - f.scale or abs(along) > hl - f.scale
+    edge_walls = pit.get("edge_walls", [])   # a low wall in the lane's own track-side edge column
     out: dict = {}
     step = 0.25 if f.scale <= 0.5 else 0.5
     u = 0.0
@@ -587,6 +672,10 @@ def pit_lane(tr: Track, best: dict) -> dict:
             key = (math.floor(q.real), math.floor(q.imag))
             if -pw <= d <= pw:
                 zone = "pit"
+                if d < -pw + 2 * f.scale and any(in_range(s, e["from"], e["to"], tr.n) for e in edge_walls):
+                    out[key] = (s, "pitwall_in", False, y)
+                    d += step
+                    continue
                 if on_line or (dashed and clear > 1.0 and abs(d - (-pw + fast)) < f.scale / 2) or in_box(s, d):
                     zone = "pitpaint"
                 cand = (s, zone, abs(d) > pw - f.scale, y)

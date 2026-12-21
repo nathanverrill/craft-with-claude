@@ -337,3 +337,191 @@ With fixes 1–5 applied, this would score **8.5 / 10** (geometry 8.5, kit 8.5).
 - Kit by `raceday.py` and `strip.py`, on the designs of the round-1 reviews: f1, alpine1, adamsapple.
 - Data: OpenStreetMap contributors (ODbL), IGN aerial photos and LiDAR HD (© IGN-F / Géoportail, Etalab 2.0), OpenF1
   (the qualifying order), MultiViewer corner numbering.
+
+## Round 3 (2026-12-20, world-v11 after the round-2 fixes)
+
+Reviewer: the `f1` agent again (skills `f1-rules`, `f1-review`, `art-direction-brief`). Same season, keys and marks as
+rounds 1–2, plus one new source:
+
+- **[FIA-MON26]** FIA Formula 1 Race Director, 2026 Monaco Grand Prix, Document 7 (04 June 2026): Circuit Map (version 2,
+  31.05.26), Pit Lane Drawing (V1, 04/06/2026), Emergency Exits Map and Red Zone. © Formula One World Championship Ltd /
+  FIA, read as reference only (`app/out/sources/fia/monaco/`, kept out of the public repo and world releases).
+
+Checked, read only: `track_config.json` (`pit`, `lines`), `raceday.json`, `raceday.py` (marshal posts, boards),
+`pit.json`, `stations.csv`, `raceday_write.json`. Block columns were read from the saved world at these places:
+- the inner lane and garage fronts, every 1 m from s 3030 to 3300 at seven offsets;
+- a full cross-section from the track to the harbour at s 3200;
+- the straight's right edge at s 3020, 3100, 3200 and 3280;
+- the gantry at z 313–318;
+- the pit exit lights, the blue light, and the line of sight to the exit lights from the exit line;
+- the exit lane's track-side edge, s 150–230;
+- a top-down scan of the pit entry at s 2981;
+- the huts and boards of M2B, M4A, M9A, M9C, MP11, M21A and the starter's post.
+
+Renders: `fix_boxes.png`, `fix_garages.png`, `fix_grid.png` and `fix_pitexit.png`, plus my own from
+`app/out/render/f1r3_cameras.json`: `f1r3_gantry.png` (from pole), `f1r3_entry.png` (pit entry from above) and
+`f1r3_exitlights.png` (exit lane at s 130). A fourth, `f1r3_exitline`, rendered blank (chunks not loaded). I deleted it and
+checked the line of sight from block columns instead.
+
+### Verdict
+
+All eight round-2 fixes are in the world, and I checked each one. The race-day kit now reads right: the boxes are in front of
+their garages, the teams are in the right order, the start lights are five lamps you can count, the pit exit lights are in
+the open, and posts and boards run the whole lap.
+
+The FIA's own pit-lane drawing, read for the first time this round, shows one large error the world has had since the pit
+lane moved to the quay. **The garages are on the wrong side of the lane.** Their doors open toward the track, the pit wall
+and team stands are on the harbour side, and the fast lane runs along the pit wall on that side.
+
+The overtake detection and activation points are now sourced, and they are not built.
+
+**Accuracy score: 7.5 / 10** (track geometry 7.5, race-day kit 8.0). Round 2 was 6.5 (8.5, 5.5).
+- Kit rose by 2.5 because fixes 1–5 landed.
+- Geometry fell by 1 because of the new source. The world did not get worse; it is now measured against the circuit's
+  own drawing. Round 2 had already flagged the strip between the track and the pit wall as unchecked against that
+  drawing (item 6).
+
+### Round-2 fixes, checked in the world
+
+1. **Pit boxes: done.** White box lines run in the inner lane from s 3163 to 3290, one under each garage, and the booms
+   stand over them. From s 3030 to 3160 only the fast/inner divider dashes remain, so the old boxes are painted out.
+   [B1.6.1] *Sourced.*
+2. **Garage fronts: done, and in the FIA order.** Read every 1 m along the front row:
+   - McLaren s 3161–73, Mercedes 3175–81, Red Bull 3185–93, Ferrari 3199–3204;
+   - Williams 3210–16, Racing Bulls 3222–28, Aston Martin 3234–41, Haas 3244–52;
+   - a plain gap at 3253–57;
+   - Audi 3258–64, Alpine 3269–77, Cadillac 3281–88.
+
+   This is the order of the [FIA-MON26] pit lane drawing, which numbers the garages from the entry: FIA 1A, FOM 1B,
+   FIA 2, then McLaren 3 … Cadillac 13. So the garage order, working in rounds 1–2, is now *sourced*. No Audi, Alpine or
+   Cadillac front appears twice any more.
+3. **Start lights: done.** At z 315 there are lamps at x 2262, 2264, 2266, 2268 and 2270 (y 5–6), each over green glass
+   at y 4, with black between them. `f1r3_gantry.png` shows five separate lamps from pole. [B5.7.2] *Sourced.*
+4. **Pit exit lights: done.**
+   - At `[2332, -4…3, 22]`: a 2 m pole, then green (off), red lamp and a black cap. They stand in the open, 0.5 m off
+     the lane's edge, with the lamps 2.5–3 m above the lane.
+   - The block columns from the exit line (s 150) to the lights are clear lane all the way.
+   - The blue light is at `[2391, 6, -30]` on a 4.5 m pole.
+
+   [B1.6.3] *Sourced; positions working.*
+5. **Armco and fence on the straight's right: done.** At s 3020, 3100, 3200 and 3280 there is a 1 m barrier (painted
+   concrete or stone-brick wall) with an iron-bar debris fence about 3 m tall, just beyond the white edge line.
+6. **Pit entry and exit edge wall: done, except for the line.**
+   - The lane follows the OSM way.
+   - A 1 m wall in team/ad colours stands on the exit lane's track-side edge from s 150 to 230.
+   - The s 2980 white line does **not** cross the whole lane; see error 3.
+7. **Marshal posts: done.**
+   - 22 FIA posts and the starter's post are built (`raceday_write.json`). The only post skipped is M9B in the tunnel,
+     by design.
+   - The longest gap is now M9A → M9C, 441 m (s 1466 → 1907). Every gap is ≤ 500 m. [H 2.4] *Sourced.*
+   - Huts were found at all seven posts sampled. Boards (3 × 5 block digits on white) were found at M4A, M9C and MP11
+     and on the starter's post.
+8. **Paddock structures: done.** At s 3200, between the track barrier and the pit wall, there are flat white buildings
+   (smooth quartz roof about 5.5 m up). The town block is gone. But see error 1: by [FIA-MON26], this strip is where the
+   garages stand.
+
+### What is still right
+
+- Grid: 22 staggered positions, 8 m apart, yellow fronts and white sides (unchanged; seen in `fix_grid.png`).
+- No DRS, and the moment holds together (race morning, empty grid, gantry dark, pit exit red, cars in garages).
+- Fast lane 3.5 m with the dashed divider, inner lane 5.5 m, and an empty fast lane.
+- Lap length: the world's centre line is about 3.33 km, against 3.337 km [FIA-MON26]. *Sourced, within 0.3 %.*
+
+### Errors (differ from a source), ranked by what a viewer notices and what it gains
+
+1. **The pit complex is mirrored across the lane.** [FIA-MON26] (pit lane drawing) places the F1 garages *between the start
+   straight and the pit lane*, backing onto the straight. The lane runs on their far side. The drawing's own strip, from
+   the garages out, is: garages → working lane with one box per team → fast lane. So the fast lane, and with it the pit
+   wall and team stands, are on the harbour side.
+
+   The world's cross-section at s 3200, from the track outward, is:
+   - track and barrier;
+   - 17 m of paddock structures;
+   - pit wall and fence;
+   - fast lane;
+   - inner lane;
+   - garages, with their doors facing the track and their backs to the harbour.
+
+   Every part is there and in the right order relative to the others. The whole is mirrored. A viewer who knows Monaco
+   sees it at once: the team stands should have the yachts behind them.
+
+   **Fix (outcome):**
+   - Put the eleven garages (12 m deep) in the strip between the straight's barrier and the lane, doors facing the lane.
+     The strip is about 17 m at s 3200 and narrows toward s 3290, where the drawing's garage block also ends before the
+     exit.
+   - Put the inner lane and boxes along them, the fast lane on the harbour side, and the pit wall with the team stands
+     on the harbour edge.
+   - Move the paddock structures to where the garages stand now.
+   - Keep the FIA order from the entry, with one empty garage between Haas and Aston Martin (error 5).
+2. **No overtake detection or activation points.** For 2026, [FIA-MON26] gives the detection point 80 m after T16
+   (s ≈ 2790) and activation 40 m after T18 (s ≈ 2940). Straight mode is "N/A" at Monaco. Neither is built.
+   **Fix:** a solid yellow line across the track at s ≈ 2790 with its sign, and a sign at s ≈ 2940 where activation
+   starts. [B7.2.1] [FIA-MON26]
+3. **The pit entry line covers only part of the lane.** At s 2980–2981 the white line runs from the pit-wall edge to about
+   the divider, roughly 4 m of the 9 m lane (`f1r3_entry.png`, top-down scan). The rule is a white line *across* the lane
+   at the entry [B1.6.3].
+   - **Fix:** carry it edge to edge.
+   - The drawing also shows a **60 km/h sign and two pit entry status panels (FIA panels 17 and 18)** at the entry. I
+     saw neither in the render.
+4. **Some post boards do not carry the FIA name.** Seven posts that keep their round-1 numbers do not match
+   [FIA-MON26]:
+
+   | Post | Board shows | FIA name |
+   |---|---|---|
+   | MP1 | 1 | 1B |
+   | MP8 | 8 | 8A |
+   | MP11 | 11 | 11A |
+   | MP12 | 12 | 12A |
+   | MP13 | 13 | 13A |
+   | MP15 | 15 | 15A |
+   | MP19 | 19 | 19A |
+
+   MP10's "10" is right for M10. The starter's post shows "S".
+
+   The FIA map has 40 posts, and 23 are built. The start straight has M20A, M20B, M21B and M21C on its left, and only
+   M21A and the starter's post are built there. Every gap is within the 500 m rule, so this differs from the circuit's
+   map, not from the regulation.
+   **Fix:** change the labels to the FIA names. Add M20B and M21B beside the control line where the strip allows, then
+   the others in order of the longest gaps.
+5. **The empty garage is in the wrong place.** The drawing has one unused (grey) garage between Haas (10) and Aston
+   Martin (9). The world's gap is between Haas and Audi (s 3253–57). Small; fold it into fix 1.
+
+### Unsourced (may be right; not confirmed)
+
+6. **Starter's post** at s 3300, on the left. The hut sits beneath the solid stair of the s 3300 footbridge, and its board
+   is wedged against the barrier. [FIA-MON26] draws no separate starter's post. At the control line it shows M21B on
+   the left and FIA light panel 1. Consider relabelling it 21B, or moving it clear of the stair.
+7. **Light panels.** [FIA-MON26] numbers its own FIA light panels (1–19 round the lap, and 17 and 18 at the pit entry), at
+   places that are not always at a marshal post. The world puts one dark panel on each hut. That is fine for this moment;
+   the positions are not the FIA's.
+8. **The white rectangle at the pit entry mouth** (right of the lane, `f1r3_entry.png`) is not on the drawing.
+9. Carried from round 2: the s 3300 footbridge, the timing tower, the broadcast cameras, and the start line on the
+   control line. On the FIA map the start-line and control-line symbols sit together, and the two cannot be separated
+   at the map's scale.
+
+### Working values that differ (not errors)
+
+- Pit exit lights at s 166, 16 m past the exit line, on the harbour side. The drawing's photo shows the light unit just
+  past the exit line. Acceptable.
+- FIA and FOM garages (1A, 1B, 2) are not built (stated). Pit lane 9 m against 12 m (stated, quay width).
+- Cars: no halo, number or roll-hoop camera colour at 0.5 m a block (round 2); the yellow airbox block is still open.
+
+### Ranked fixes (gain for the least work)
+
+| # | Fix | Where | Gain |
+|---|---|---|---|
+| 1 | Mirror the pit complex: garages on the track side, fast lane, pit wall and stands on the harbour side; paddock to the harbour side; empty garage between Haas and Aston Martin | s 2980–3295 | +0.8 |
+| 2 | Overtake detection line and sign; activation sign | s ≈ 2790, ≈ 2940 | +0.2 |
+| 3 | Pit entry line across the full lane; 60 km/h sign; pit entry status panels | s 2980 | +0.1 |
+| 4 | Post boards to the FIA names; M20B and M21B by the control line | 7 posts, s 3250–3320 | +0.2 |
+| 5 | Yellow airbox block on one car per team | garages | +0.1 |
+
+With fixes 1–4 applied, this would score **8.8 / 10** (geometry 8.8, kit 8.8).
+
+### Credits (round 3)
+
+- `f1` agent: about 40 tool calls and 4 Chunky renders (one blank, deleted). Skills `f1-rules` and `f1-review`
+  (`docs/designers/f1.md`: FIA 2026 regulations and explainers).
+- Kit by `raceday.py` and `strip.py`, on the designs of the round-1 and round-2 reviews: f1, alpine1, adamsapple.
+- Sources: the FIA Race Director's 2026 Monaco event notes [FIA-MON26] (© F1/FIA, reference only), OpenStreetMap
+  contributors (ODbL), IGN aerial photos and LiDAR HD (© IGN-F / Géoportail, Etalab 2.0), and MultiViewer corner numbering.

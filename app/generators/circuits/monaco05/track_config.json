@@ -529,6 +529,22 @@
  "barriers": [
   {
    "from": 2965,
+   "to": 3005,
+   "side": "right",
+   "kind": "none",
+   "gap": 0.5,
+   "why": "pit entry peels off the track (adamsapple round 2, R1)"
+  },
+  {
+   "from": 3005,
+   "to": 3290,
+   "side": "right",
+   "kind": "armco_fence",
+   "gap": 0.5,
+   "why": "the lane is 28-35 m away on OSM's Voie des stands: the track needs its own wall (adamsapple round 2, R1)"
+  },
+  {
+   "from": 3290,
    "to": 235,
    "side": "right",
    "kind": "none",
@@ -698,8 +714,23 @@
      246
     ]
    ],
-   "blend": 25
+   "blend": 25,
+   "direct": [
+    [
+     2952,
+     3012
+    ]
+   ],
+   "direct_advance_m": 12
   },
+  "edge_walls": [
+   {
+    "from": 145,
+    "to": 232,
+    "wall": "concrete",
+    "why": "the exit lane starts at the track's white line: a 1 m wall in its own edge column keeps cars from using it to cut Sainte-Devote's braking zone (adamsapple round 2, R5); open from s 232 where the lane merges"
+   }
+  ],
   "lanes": {
    "fast_m": 3.5,
    "inner_m": 5.5,
@@ -732,12 +763,12 @@
   ],
   "why": "2026-12-17 reviews: OSM ways 'Voie des stands' (850261588) and 'Sortie des stands' (1388331347), followed where the IGN z19 photo shows the race garages lining them (adamsapple); 9 m with a 3.5 m fast lane and dashed divider, no fence at the garages, lines across the lane (f1, App. B1 / B1.6.3, positions working); followed to s 3295, where the map's lane comes back to the 12 m parallel band (alpine1)",
   "boxes": {
-   "from": 3050,
-   "to": 3250,
+   "from": 3160,
+   "to": 3290,
    "count": 11,
    "w": 3.0,
    "l": 7.0,
-   "why": "f1: one 3 x 7 m box in front of each of the eleven garages [B1.6.1]"
+   "why": "f1 round 2: one 3 x 7 m box in front of each of the eleven garages (raceday.json garages 3160-3290, 11.8 m apart) [B1.6.1]"
   }
  },
  "lines": {

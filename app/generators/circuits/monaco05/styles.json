@@ -316,6 +316,10 @@
   }
  ],
  "photos": "monaco05.ign.z19.json",
+ "paddock": {
+  "scan_ids": ["scan-223", "scan-226", "scan-238", "scan-240", "scan-258"],
+  "why": "adamsapple round 2 (R2): these scan-only buildings stand between the track and the pit lane on the footprint of the race-time pit tents (IGN photo), and were dressed as a town block. They are left out of the town; raceday.py builds low white paddock structures there. Ids are the scan components' numbers in buildings.py's order (the scan is fixed)."
+ },
  "review_fixes": [
   "2026-12-17 fwhip (docs/reviews/monaco05_fwhip.md): terracotta out of La Condamine and Monaco-Ville walls; plinths; Tower style"
  ]

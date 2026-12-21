@@ -80,9 +80,12 @@ def opened(cells: set, r: int) -> set:
 
 
 class Buildings:
-    def __init__(self, slug: str, osm: str, landmarks: list[str] | None = None):
+    def __init__(self, slug: str, osm: str, landmarks: list[str] | None = None, paddock: bool = True):
         """landmarks: None for the town; else only the landmarks whose names contain none of these
-        words, raised as plain shells in their district's style until their builders make them."""
+        words, raised as plain shells in their district's style until their builders make them.
+        paddock: leave out the scan-only buildings the style config's `paddock.scan_ids` names (race
+        structures the scan was flown over, such as the pit-lane tents: `raceday.py` builds those); they
+        are kept in `self.paddock_items` and, with paddock=False, stay in `items` as the world was built."""
         self.slug = slug
         self.f = f = Frame.load(slug)
         self.G, self.S = Raster.load(f, "ground"), Raster.load(f, "surface")
@@ -110,6 +113,8 @@ class Buildings:
             lat, lon = f.latlon(*next(iter(cells)))
             self.items.append((ft["id"], self.district(lat, lon), cells, ft["tags"]))
         self.skipped = len(skip)
+        self.paddock_items = []
+        self._paddock = paddock
         self.from_scan = self._scan_buildings(owned) if only is None else 0
 
     def _scan_buildings(self, owned: set) -> int:
@@ -153,7 +158,11 @@ class Buildings:
             cells = {(f.x0 + j % cols, f.z0 + j // cols) for j in comp}
             lat, lon = f.latlon(*min(cells))
             found += 1
-            self.items.append((f"scan-{found}", self.district(lat, lon), cells, {}))
+            item = (f"scan-{found}", self.district(lat, lon), cells, {})
+            if self._paddock and item[0] in (self.cfg.get("paddock") or {}).get("scan_ids", []):
+                self.paddock_items.append(item)   # numbered all the same, so the others keep their ids
+                continue
+            self.items.append(item)
         return found
 
     def _in_area(self, c) -> bool:

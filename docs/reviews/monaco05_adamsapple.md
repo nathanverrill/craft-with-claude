@@ -299,3 +299,116 @@ Gain: Turn 1 is braked for, not cut.
 5. R5: wall between the pit exit and Turn 1 to s 230.
 
 With R1, R2 and R4 done (and R3 confirming the current side) I would score it 8.5–9.
+
+## Round 3
+
+Reviewer: agent **adamsapple** again, read only, on world-v11 as of 2026-12-20 (after the strip rewrite and
+the tunnel-dressing and ads passes). Evidence: `track_config.json`, `raceday.json`, `styles.json`, `pit.json`,
+`playback_check.json` (0 blocked, 0 low, 0 off-road over 6,958 cells); world columns read with
+`bridge column` (cross-sections every metre, a 1 m wall scan both sides of s 2940–240, top-down block maps);
+the IGN z19 tiles resampled to blocks with the built centre (yellow), built pit centre (magenta) and OSM's
+Voie/Sortie des stands (orange); four new renders. The round-2 question of the lane's side is now settled
+by the FIA Formula 1 Race Director's 2026 Monaco Grand Prix event notes, Document 7 of 04 June 2026,
+"Circuit Map, Pit Lane Drawing, Emergency Exits Map and Red Zone"
+(`app/out/sources/fia/monaco/2026_circuit_pit_lane_maps.pdf`, © Formula One World Championship Ltd / FIA,
+reference only), page 3 "Pit Lane - 2026 Monaco Grand Prix".
+
+Pictures:
+- `app/out/render/aa3_pitstraight.png` (the round-2 harbour-side camera, for comparison)
+- `app/out/render/aa3_lane.png` (eye height in the lane at s 3280, looking back to the entry)
+- `app/out/render/aa3_footbridge.png` (driver's eye at s 3020 towards the s 3040 footbridge)
+- `app/out/render/aa3_pitentry.png` (the round-2 pit-entry camera)
+- `app/out/circuit/monaco05/reviews/adamsapple3_pits_world.png` / `_pits_photo.png` (blocks 2270..2480 × 400..900)
+- `app/out/circuit/monaco05/reviews/adamsapple3_garages_world.png` / `_garages_photo.png` (blocks 2290..2420 × 470..690)
+- `app/out/circuit/monaco05/reviews/adamsapple3_entry_world.png` / `_entry_photo.png` (blocks 2465..2585 × 880..985)
+
+### Verdict
+
+**8.0 / 10: the straight is walled and the entry is clean, but the garages are on the wrong side of the lane.**
+Every round-2 fix I could measure is in. The FIA drawing then answers my open question, and the answer is
+neither reading I offered. From the track outwards it runs: the track, the **F1 garages** block, then the pit
+lane, with the fast lane on the outside (harbour side). The built order is: the track, its new armco, the
+plane trees, the new white paddock structures, a pit wall, the lane, and the **garages on the pool side**.
+The lane itself is right, on OSM's Voie des stands. The garages face it from the wrong side. Everything else on
+this stretch now reads as Monaco on race morning, so this is the one big inaccuracy left. It sits where
+every camera looks.
+
+### 1. Scale: pass (unchanged)
+Lap 3,322 m flat, −0.43% of 3,337 m. The FIA map gives "circuit centreline length 3.337 km", the same
+figure I measured against in rounds 1–2.
+
+### 2. The place: pass; pit order fails (R1)
+Corners unchanged (19 of 19 within 10 m). FIA's start and control lines sit together on the straight,
+opposite the Piscine entry. The built s 0 (block 2271 345) is opposite T13/T14, which matches.
+
+### What is now right (checked in the world)
+| Round 2 | Now | Evidence |
+|---|---|---|
+| R1 track's right wall s 3005–3290 | done | `barriers`: `none` 2965–3005, `armco_fence` 3005–3290, `none` 3290–235. At s 3200: kerb line 5.5 m, a 1 m concrete base with fence to 3 m at 6 m (`aa3_lane.png`, `fix_grid.png`). 1 m wall scan, right side s 3005–3290: walled except one-station misses where a one-block wall runs diagonally, and under the s 3040 footbridge, where its piers stand in for the wall |
+| R2 town block out, paddock in | done | scan ids 223/226/238/240/258 in `styles.json` paddock. At s 3200–3220: flat smooth-quartz roof at y 3 (about 5 m over the paving) from 14 to 21 m, no windows. The old floating roof at blocks 2360 635 / 2364 634 is now part of that paddock roof, with no town facade under it. From the harbour it reads as a white race arcade along the trees (`aa3_pitstraight.png`) |
+| R3 which side of the tents | answered by FIA (see R1 below) | the lane on OSM's Voie is right. The garages belong on the track side of it |
+| R4 pit entry | done | no paved stub inside Noghès: blocks 2465..2512 × 900..960 are paving and a grey pad, with no asphalt. The lane leaves after Rascasse, runs west at z 941–950, turns north at x 2516–2532 and follows the orange line north. A wall separates it from the inside of Noghès (blocks 2513..2531 × 950..960). FIA's order (pit entry after T18, Safety Car Line 1, the 60 board where the lane splits) holds. The speed-limit line is the exception (R3) |
+| R5 pit-exit wall | done | 1 m wall (two ad-coloured concrete blocks) at 6 m right at s 170 and s 230, armco plus pit wall at 8 m at s 200. Scan s 140–240 walled at every station to s 232, open from s 233 where the lane merges |
+| Boxes, garage order, lights, posts | done | 11 boxes s 3160–3290. Garage colours from the entry end: McLaren, Mercedes, Red Bull (blue at s ~3190), Ferrari (red at s ~3200) … Aston Martin (green at s ~3240) … Cadillac at the exit end: the FIA order. Gantry at s 15 with five lamp pairs (green glass under), 5.5 m clear. 24 marshal posts keyed to FIA post names |
+| Drivable | still pass | `playback_check.json` 0/0/0 over 6,958 cells; `checks.py` 6/6 |
+
+### What is still wrong, ranked by flythrough and accuracy
+
+#### R1. The garages are on the wrong side of the pit lane (high: accuracy, the most-seen stretch)
+FIA page 3 draws the pit lane leaving the track after T18 and running on the harbour side of the straight,
+with the **F1 GARAGES block between the straight and the lane**. The lane rejoins beside the control
+line, and the pit-exit warning arrows sit at the garages' exit end. The box table under the drawing lists
+FAST LANE, then the boxes, then the garage row: fast lane outermost, boxes against the garages. The IGN photo
+agrees. The long white tents (blocks ~2320..2374 × 470..590) stand between the trees and OSM's Voie, with the Voie
+along or just inside their east edge (`adamsapple3_garages_photo.png`). The tents are the garages.
+In the world (`adamsapple3_garages_world.png`, cross-section at s 3200): track edge 5.5 m, armco 6 m, paving
+and trees 7–13 m, paddock roof 14–21 m, pit wall and fence 23 m, lane 24–33 m (basalt over tuff, on OSM),
+**garages 34–45 m** under a light-grey roof at y 9, opening west onto the lane, then the pool deck.
+Garages, boxes and fast lane are mirrored about the lane.
+Fix: keep the lane where it is and mirror the pit dressing about it. Put the garage row on the paddock
+footprint between the track wall and the lane (about 13–24 m right at s 3200, narrowing to 13–19 m at
+s 3260). Make it 8–10 m deep where the room is short, back walls to the track, doors facing east onto the
+lane. Paint the boxes on the lane's west half and the fast lane on its east half. Take the pit wall off the
+garage side and keep the track's armco as the garages' back fence. On the pool side, give the quay back to
+what the photo shows (pool deck, the dark block at ~2370..2400 × 540..590); the low white structures can go
+there if the paddock should stay. While moving them, follow FIA's units from the entry end: FIA, FOM, FIA,
+then McLaren … Aston Martin, one empty unit, then Haas … Cadillac (13 team and officials' units, not 11).
+`raceday.json` garages `side`, `pit.lanes` (fast lane side) and `outer_wall_off` are the levers, plus the
+paddock footprint. Gain: the pit complex matches the race director's own drawing, and from the grid the
+wall beside you is the back of the garages, as on TV.
+
+#### R2. Pit-wall gap where the lane meets the band, s 3295–3309 (medium: safety)
+A 1 m scan on the right finds nothing standing between 4.5 and 10 m for 15 consecutive metres, s 3295–3309.
+At s 3300 (under the s 3300 footbridge) the lane's asphalt runs from the track's white line at 6 m straight
+into the lane at 7–13 m. This is round-2 R6's gap, still open: the armco stops at s 3290 and the band's pit
+wall does not start until about s 3310. Fix: run the `armco_fence` entry to s 3310, or start the pit wall at
+s 3290. Gain: no hole into the lane beside pole position.
+
+#### R3. Pit-lane lines (medium: rules, low look)
+- The **s 2980 "speed limit starts"** line is not in the world. Between blocks z 870 and 972 the only line
+  across the lane is at x 2557 (track s ~2948), which is Safety Car Line 1 at s 2945. The direct
+  OSM sweep for s 2952–3012 probably gives those cells an s that never lands within 0.25 m of 2980. Fix: paint it
+  by the lane's own arc length, across the lane near block 2524 935, where the lane turns north and the
+  FIA "60" board stands.
+- **Pit exit at s 150:** FIA draws the pit-exit line (and the end-of-limit board) at the control line,
+  about 30 m past the garages' exit end (the same 30 m the build has from s 3290 to s 0). The lane
+  then runs on as the exit road to Safety Car Line 2. Fix: move "pit exit: speed limit ends" to about
+  s 5–10. The f1 agent should decide whether the exit lights follow it. The drawing is schematic, so treat
+  this as about ±10 m.
+
+#### R4. Small finish and data items (low)
+- **Gantry s 15, start line s 0, pole box s 3314** still disagree (round-2 R6). FIA's start and control
+  lines coincide, so hang the lights over s 0.
+- **Paddock roofs over the bank at s 3100** stand only 2–4.5 m over the rising ground (roof at y 4–6, ground
+  −6 to −2). This is moot if R1 puts garages there; otherwise level the floor or lift the roof.
+- **`stations.csv` widths** are still 4.5/4.5 m (e.g. s 0, s 3200). Write the config widths into it (rounds
+  1–2).
+
+### Top fixes
+1. R1: mirror the pit dressing about the lane. Garages (with FIA/FOM units and the empty unit) between the
+   track wall and the lane, doors east; boxes on the west half and fast lane on the east half; pit wall off
+   the garage side.
+2. R2: close the s 3295–3309 hole between the track and the lane.
+3. R3: the 60 line painted on the lane at the Noghès turn, and the pit-exit line moved to the control line.
+
+With R1 and R2 done I would score it 9.
