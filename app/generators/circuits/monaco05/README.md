@@ -203,16 +203,31 @@ The world was backed up first (`app/backups/world-v11-20261216-215033.tar.gz`; b
 with the server stopped. Each pass is one entry in the build list, with its credit, skills and
 sources logged.
 
-## Checks (`checks.py`, all pass)
+## Checks (`checks.py`, 10 of 13 pass on 2026-12-21)
+
+`PYTHONPATH=app python3 app/generators/circuit/checks.py monaco05` (about 4 minutes; `--no-floating`
+skips the floating scan, and that check then reads as not run). The last seven lines are the
+complaints critics kept repeating, read from the saved world by `circuit/review_figures.py` (figures in
+`app/out/circuit/monaco05/review_figures.json`), with their settings in `checks.json` here.
 
 | Check | Result |
 |---|---|
 | Lap length within 0.5% of 3,337 m | 3,322 m, −0.43% |
 | Road within 1 block of the scan (open stations) | 99.8% |
-| Strip in the world as planned (sampled) | 451,720 of 451,721 |
+| Strip in the world as planned (sampled) | 451,043 of 451,043 |
 | Reserved track blocks off the track (sampled beside it) | 0 |
 | At least 5 blocks of air over the road (sampled) | 0 short |
-| Corners within 10 m of MultiViewer's | 19 of 19 (worst T4, 5.7 m) |
+| Corners within 10 m of MultiViewer's | 19 of 19 |
+| Nothing floats in the frame | 0 groups |
+| No full-block step in the pit lane's surface (lane columns found by their chiseled tuff) | 0 steps over 12,438 columns |
+| Nothing 1–6 m over the fast lane | **fail:** 7 blocks of the start gantry (black concrete) at s 0 |
+| Footbridges: 5 blocks of air and stairs at both ends | **fail:** the bridge at s 2298 has no stairs on its left |
+| Every marshal post outside the tunnel standing | 25 of 25 |
+| Hotel de Paris, Casino and Fairmont roofs without contour rings (ripple ≤ 0.05) | 0.014, 0.017, 0.018 |
+| No rock stubs in open water | **fail:** 154 stubs (874 columns), mostly off Larvotto south of the box `fixes/rock_stubs.py` cleared |
+
+The three failures are fixed in their generators (the race-day kit, the sea pass), not in the world
+(`docs/review-loop-plan.md` step 4).
 
 ## Validation against independent data (`validate.py`)
 

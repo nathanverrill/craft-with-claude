@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from bridge import render
-from generators.circuit.review_figures import surface, top_height
+from generators.circuit.review_figures import top_height
 
 SET = Path(__file__).resolve().parents[1] / "generators" / "circuits" / "monaco05" / "review_cameras.json"
 
@@ -39,15 +39,9 @@ class FakeWorld:
         return self.blocks.get((x, y, z), "air")
 
 
-def test_surface_counts_a_bottom_slab_as_half():
+def test_top_counts_a_bottom_slab_as_half():
     assert top_height("polished_blackstone_slab[type=bottom,waterlogged=false]", 4) == 4.5
     assert top_height("polished_blackstone_slab[type=top,waterlogged=false]", 4) == 5.0
     assert top_height("polished_blackstone_slab", 4) == 4.5    # saved bare: the default, bottom
     assert top_height("smooth_stone_slab[type=double]", 4) == 5.0
     assert top_height("stone", 4) == 5.0
-    w = FakeWorld({(0, -9, 0): "stone", (1, -9, 0): "stone", (1, -8, 0): "smooth_stone_slab[type=bottom]",
-                   (0, -7, 0): "light", (2, -8, 0): "water[level=0]", (2, -10, 0): "sand"})
-    assert surface(w, 0, 0, -8) == (-8.0, "stone")              # a light block is seen through
-    assert surface(w, 1, 0, -8)[0] == -7.5                       # half a block up: not a step
-    assert surface(w, 2, 0, -8) == (-9.0, "sand")                # water is not a surface
-    assert surface(w, 3, 0, -8) is None

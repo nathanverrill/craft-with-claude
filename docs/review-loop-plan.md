@@ -100,6 +100,27 @@ Add pass/fail lines to `app/generators/circuit/checks.py`, each with a test in `
 
 After this step a critic judges only what no script can.
 
+**Done 2026-12-21.** `checks.py` now ends with seven lines judged from `review_figures.py`'s figures:
+
+| Check | Result |
+| --- | --- |
+| floating | pass |
+| pit_steps | pass |
+| fast_lane | **fail** |
+| footbridges | **fail** |
+| marshal_posts | pass |
+| flat_roofs | pass |
+| sea_stubs | **fail** |
+
+Settings are in `circuits/monaco05/checks.json`; tests are in `app/tests/test_circuit_checks.py`. The three failures go to step 4 as generator fixes:
+- 7 start-gantry blocks 5.5–6 m over the fast lane at s 0;
+- no left stairs on the s 2298 footbridge;
+- 154 rock stubs in open water outside the box the one-off fix cleared.
+
+Notes on how the checks work:
+- Pit-lane columns are found by the chiseled tuff the strip lays under every lane cell, not by the nominal width. The 8 "steps" in step 1's figures were garage floors and edge blocks beside the lane.
+- The roof check covers only roofs named as flat in `checks.json`. Ornamented roofs (the Palace, the Yacht Club, Sainte-Dévote) ripple by design.
+
 ### 3. Re-score honestly: accuracy first (agents, about 300k tokens)
 
 - **Fresh critics.** Each round's critic gets:

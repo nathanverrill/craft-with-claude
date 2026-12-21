@@ -1,0 +1,13 @@
+{
+ "about": "Settings for this circuit's checks (circuit/checks.py) and review figures (circuit/review_figures.py): the pass/fail lines that replaced complaints critics kept repeating (docs/review-loop-plan.md step 2).",
+ "flat_roofs": [
+  {"name": "Hotel de Paris", "scan": "landmarks/hotel_de_paris_scan.json", "why": "DrDonut rounds 2-3: contour rings on the copper roof"},
+  {"name": "Casino", "scan": "casino_scan.json", "why": "DrDonut round 2: contour bands on the Casino roof"},
+  {"name": "Fairmont", "scan": "landmarks/fairmont_scan.json", "why": "a flat roof over the tunnel, laid from the same scan"}
+ ],
+ "max_ripple": 0.05,
+ "max_ripple_why": "built, these roofs score 0.014-0.018; laid straight from the scan, 0.13-0.15 (measured 2026-12-21). Roofs with crenellations, domes or ornament (the Palace, the Yacht Club, Sainte-Devote) ripple by design and are left to the critics",
+ "sea_stubs": {"max_columns": 40, "why": "DrDonut round 3: small rock stubs standing out of open water (scan grit); fixes/rock_stubs.py cleared them once, in the Larvotto box only"},
+ "footbridge_min_clear_blocks": 5,
+ "footbridge_why": "WORLD_CONFIG 'Room to ride under': 5 blocks of air over the surface; stairs at both ends (Alpine1, twice)"
+}
