@@ -525,3 +525,173 @@ With fixes 1–4 applied, this would score **8.8 / 10** (geometry 8.8, kit 8.8).
 - Kit by `raceday.py` and `strip.py`, on the designs of the round-1 and round-2 reviews: f1, alpine1, adamsapple.
 - Sources: the FIA Race Director's 2026 Monaco event notes [FIA-MON26] (© F1/FIA, reference only), OpenStreetMap
   contributors (ODbL), IGN aerial photos and LiDAR HD (© IGN-F / Géoportail, Etalab 2.0), and MultiViewer corner numbering.
+
+## Round 4 (2026-12-20, world-v11 after the round-3 fixes)
+
+Reviewer: the `f1` agent again (skills `f1-rules`, `f1-review`, `art-direction-brief`). Same season, keys and marks as
+rounds 1–3. [FIA-MON26] was re-read this round: page 3 (pit lane drawing and its photos) and the post names on the
+circuit map.
+
+Checked, read only: `track_config.json` (`pit`, `lines`, `overtake`), `raceday.json`, `raceday_plan.json`,
+`raceday_write.json`, `pit.json` and `raceday.py` (signs, boards, cars). Block columns were read from the saved world at
+these places:
+- full cross-sections from the track to the harbour at s 3200, 3250, 3272 and 3300;
+- the garage fronts every 4 m from s 3140 to 3296, and the harbour edge of the lane over the same stretch;
+- a top-down scan of the lane surface at s 3190–3215, 2972–2992, 2994–3010, 3286–3302 and 0–14;
+- everything over the lane between y −5 and 8, every 1 m from s 3146 to 3295;
+- the straight's right edge, every 2 m from s 3260 to 3324 and from s 0 to 20;
+- the start line and the gantry lamps at z 343–347;
+- the detection line (a raw x/z grid), and the DET and ACT boards;
+- the boards of M13A, M20B, M21A, M21B and the starter's post.
+
+Renders: `mirror_lane.png`, `mirror_pitstraight.png`, `mirror_pitentry.png` and `mirror_footbridge.png`, plus my own
+from `app/out/render/f1r4_cameras.json`: `f1r4_exit.png` (the pit lane from s 3325 toward the exit line) and
+`f1r4_det.png` (a driver's view of the detection line from s 2765). Two more, `f1r4_pitwall` (the camera ended up just
+above a paddock roof) and `f1r4_act` (aimed into the barrier), showed nothing useful, so I deleted them and used block
+columns instead.
+
+### Verdict
+
+The big round-3 error is fixed. The pit complex now matches the FIA drawing:
+- the garages stand between the straight's barrier and the lane, with their doors on the lane;
+- they are in the FIA order, with the unused unit between Aston Martin and Haas;
+- the boxes are on the garage half of the lane and the fast lane is on the harbour half;
+- the pit wall and the eleven team stands are on the harbour edge, with the yachts behind them.
+
+Detection, the pit entry and the post names are also done. What is left is smaller, and three items are new or newly
+visible:
+- the pit exit lights are now 158 m past the exit line;
+- a second set of booms reaches over the fast lane from the pit wall;
+- the activation board stands on a rooftop, where a driver cannot see it.
+
+**Accuracy score: 8.5 / 10** (track geometry 8.8, race-day kit 8.3). Round 3 was 7.5 (7.5, 8.0).
+- Geometry rose by 1.3, which is what round 3 forecast for the mirror (fix 1).
+- Kit rose by only 0.3, against the 0.8 forecast. Fixes 2–4 landed, but the exit lights, the booms, one missing car and
+  the ACT board took some of it back.
+
+### Round-3 fixes, checked in the world
+
+1. **The pit complex is mirrored: done.** Cross-section at s 3200, from the track out:
+   - track (9 m) and a white edge line;
+   - armco with a 3 m iron-bar fence;
+   - a garage block 17 m deep with its roof about 8 m up, its back to the barrier and its front on the lane;
+   - the lane (9 m): a 5.5 m working lane with the box lines, a dashed divider, then a 3.5 m fast lane;
+   - the pit wall (a 1.5 m wall with a 2 m fence) carrying the team stand;
+   - behind it, a paddock unit.
+
+   Garage fronts, read from the entry:
+   - FIA (s ≈ 3148), FOM (≈ 3160), FIA (≈ 3168);
+   - McLaren (≈ 3176–80), Mercedes (≈ 3184–92), Red Bull (≈ 3196–3204), Ferrari (≈ 3208);
+   - Williams (≈ 3220), Racing Bulls (≈ 3224–28), Aston Martin (≈ 3236–40);
+   - the grey unused unit (≈ 3248–52);
+   - Haas, Audi (≈ 3260–68), Alpine (≈ 3272–80), Cadillac (≈ 3284–88).
+
+   That is the [FIA-MON26] drawing's 1A … 13 with the grey unit in its place, so the order is *sourced*. The stands on
+   the wall follow the same order in team colours (McLaren s ≈ 3164 … Cadillac ≈ 3280).
+
+   The box lines are 3 m across, on the garage side of the divider (s 3190–3215 scan). The fast lane is the 3.5 m next
+   to the wall and has nothing on its surface [B App. B1] [B1.6.1]. The divider jogs 1.5 m sideways at s 3000–3003,
+   where the mirror starts. That is acceptable.
+2. **Overtake detection: done.**
+   - A solid yellow line crosses the track edge to edge at s 2790 (raw x/z grid, x 2466–2485). [B7.2.1] [FIA-MON26]
+     *Sourced.*
+   - The yellow-on-black "DET" board stands on the left at s 2793, about 5 m above the track. `f1r4_det.png` shows it
+     readable before the line.
+   - The "ACT" board was built (`ACT@2940`). However, it stands on a rooftop south of the track, at x 2579–2581,
+     z 990–997, y 12–16. That is about 15 m off the centre line and 10–12 m up. See error 2.
+3. **Pit entry: done.**
+   - The white line at s 2981 runs edge to edge across the 9 m lane (top-down scan). [B1.6.3] *Sourced.*
+   - The 60 km/h roundel is at s 2984 (`mirror_pitentry.png`).
+   - Panels 17 (inside the loop, s 2949) and 18 (outside, s 2988) are black with yellow numbers on 4 m poles. These are
+     the drawing's "Pit Entry Status Panels" 17 and 18. *Sourced* [FIA-MON26].
+   - The pit exit line is now at s 8 and also runs edge to edge.
+4. **Post boards: done.**
+   - 1B, 8A, 11A, 12A, 13A, 15A and 19A all match the [FIA-MON26] post names (M1B, M8A, M11A, M12A, M13A, M15A, M19A).
+   - Boards are present at M20B (s 3280), M21B (s 8) and M21A (s 26), all on the left as on the map.
+   - The starter's post is at s 3312, on the left, clear of the footbridge stair. I read only a partial board there.
+   - 25 posts are built. Every gap is ≤ 500 m [H 2.4].
+   - Housekeeping: in `raceday.json`, the `fia` field still says M13, M15 and M19 where the labels (correctly) say 13A,
+     15A and 19A.
+5. **Unused garage between Aston Martin and Haas: done** (folded into 1).
+
+Also checked:
+- **Armco and pit wall.** At s 3250 and 3290 the barrier is armco height with its fence. From s 3296 to 3324 it is a
+  1.5 m wall with a 2 m fence. Between the track's white line and the lane's white line there are 3 blocks (1.5 m): the
+  barrier and its footing. This matches the change list.
+- **Gantry at s 0.** The black panel at z 345 spans x 2258–2275, with its underside 6 m above the track. It carries
+  five red lamps at x 2265, 2267, 2269, 2271 and 2273, each over green glass, centred on the track. [B5.7.2] *Sourced.*
+
+### What is still right
+
+- Grid: 22 staggered positions, 8 m apart, yellow fronts and white sides. Pole is at s 3314, 23 m behind the line.
+- No DRS anywhere. The moment holds together: race morning, empty grid, gantry dark, cars in garages.
+- The start line at s 0 crosses the whole track. It is stepped across two rows because the track is a little off
+  north–south.
+
+### Errors (differ from a source), ranked by what a viewer notices and what it gains
+
+1. **The pit exit lights are 158 m past the exit line.** The exit line moved to s 8 (per the drawing), but the red and
+   green pair is still at s 166, `[2332, −4, 22]`. The drawing's "Pit Exit" photo shows the lights at the exit, on the
+   left-hand wall. The rule puts them *at the pit exit* [B1.6.3]. In `f1r4_exit.png` the exit line has no light beside
+   it.
+
+   **Fix:** put the red and green pair at s 8–12 on the track-side pit wall, facing up the lane. That wall stands
+   there, and the harbour side is a cut bank, so the lights need no ground there. Keep the blue light where it is.
+2. **The ACT board cannot be seen from the track.** It is on a roof about 15 m off the line and 10–12 m up. From the
+   approach at s 2915 the building is in the way. The sign belongs *beside the track where the zone starts* [B7.1.1].
+
+   **Fix:** stand it on the barrier at s ≈ 2940, with its face 2–3 m above the track, on whichever side has room. Do the
+   same for "DET" if it is ever moved; at present it can be read.
+3. **One car short.** `raceday_write.json` reports 21 cars, and eleven teams need 22, two per garage [A2.3.2]. I did
+   not find which garage is one car short.
+
+   **Fix:** give the short garage its second car. If the garage is too shallow, move its pair 0.5 m toward the door.
+
+### Unsourced (may be right; not confirmed)
+
+4. **Booms over the fast lane.** There are two sets of booms 6 m up (y 5):
+   - From the garage fronts, over the boxes (orange at McLaren, s 3180, and five more places). This is the boom
+     [B1.6.1] describes.
+   - From the pit wall stands, black or grey, across the whole 3.5 m fast lane to the divider, with lamps at the
+     divider. They are at about s 3150, 3166, 3178, 3187, 3205, 3223, 3241, 3249, 3261 and 3273.
+
+   No source puts equipment over the fast lane, and these lamps hang over the divider, not over a box. Viewers see them
+   first in `mirror_lane.png`.
+
+   **Fix (outcome):** cut the pit-wall booms back to the stand, so the fast lane is open to the sky. Make sure each of
+   the eleven boxes has its own boom from its garage front.
+5. **The s 3300 footbridge** (6.5 m clear) still spans both the straight and the pit lane at the control line, with a
+   stair on the paddock side. It was carried from round 2, and the FIA map neither confirms nor rules it out. A second
+   deck at s ≈ 3250 spans the track and ends against the back of the garage block (Haas/unused). It is not on the
+   drawing. Which crossings exist is alpine1's call.
+6. **Paddock units:** two units behind the pit wall at s ≈ 3196–3220 and 3228–3252 (three skipped for room). Their size
+   is working, but their place now matches the drawing.
+7. **Light panels:** unchanged from round 3. There is one dark panel per hut, plus FIA panels 17 and 18 at the entry.
+
+### Working values that differ (not errors)
+
+- **Gantry over the line.** It is now hung over the start line at s 0. The general code's guide [H 2.5.6] puts the lights
+  10–25 m *after* the start line (it was at s 15 before). The FIA map draws the start and control lines together and
+  gives no gantry position. It reads well; it is a guide, not an F1 article.
+- Pit lane 9 m against 12 m [O 7.9] (stated, quay width). FIA and FOM units have no team colours, cars or boxes (as
+  drawn).
+- Cars: no halo, number or roll-hoop camera colour at 0.5 m a block (round 2). The yellow airbox block is still open.
+
+### Ranked fixes (gain for the least work)
+
+| # | Fix | Where | Gain |
+|---|---|---|---|
+| 1 | Red/green pit exit lights at the exit line, on the track-side pit wall | s 8–12 | +0.2 |
+| 2 | Pit-wall booms cut back off the fast lane; one garage-side boom over each of the 11 boxes | s 3146–3290 | +0.2 |
+| 3 | 22nd car; ACT board on the barrier at eye height | garages; s ≈ 2940 | +0.2 |
+| 4 | Yellow airbox block on one car per team | garages | +0.1 |
+
+With fixes 1–3 applied, this would score **9.0 / 10** (geometry 8.8, kit 9.2).
+
+### Credits (round 4)
+
+- `f1` agent: about 45 tool calls and 4 Chunky renders (two kept, two deleted as unhelpful). Skills `f1-rules` and
+  `f1-review` (`docs/designers/f1.md`: FIA 2026 regulations and explainers).
+- Kit by `raceday.py` and `strip.py`, on the designs of the round-1 to round-3 reviews: f1, alpine1, adamsapple.
+- Sources: the FIA Race Director's 2026 Monaco event notes [FIA-MON26] (© F1/FIA, reference only), OpenStreetMap
+  contributors (ODbL), IGN aerial photos and LiDAR HD (© IGN-F / Géoportail, Etalab 2.0), and MultiViewer corner numbering.

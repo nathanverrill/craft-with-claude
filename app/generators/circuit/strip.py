@@ -312,6 +312,7 @@ def plan(tr: Track) -> dict:
     start = lines.get("start", 0.0)
     timing = lines.get("timing", [])
     grid = lines.get("grid")
+    overtake = lines.get("overtake", [])
     grid_marks = []
     if grid:
         for k in range(grid.get("slots", 20)):
@@ -355,6 +356,9 @@ def plan(tr: Track) -> dict:
                 block = BLOCKS["racing_line"] if BLOCKS["racing_line"] != "off" else BLOCKS["asphalt"]
             if near(s, [start] + timing, f.scale / 2):
                 block = BLOCKS["paint"]
+            for ov in overtake:   # 2026 overtake mode: a solid line across the track at the detection point
+                if near(s, [ov["s"]], f.scale / 2):
+                    block = ov.get("block", "yellow_concrete")
             for gs, gside in grid_marks:
                 gb = grid_box(gs, gside, s, d)
                 if gb:
@@ -618,6 +622,12 @@ def pit_lane(tr: Track, best: dict) -> dict:
                 w = w * w * (3 - 2 * w)
                 target[u] = offs[u] * (1 - w) + max(osm[(a + near) % tr.n], base[u] + pw) * w
         offs = smooth(target, 6, closed=False)
+    # keep the lane clear of the track edge where `min_clear` says (a wall must fit between them)
+    for mc in pit.get("min_clear", []):
+        for u in range(span + 1):
+            if in_range((a + u) % tr.n, mc["from"], mc["to"], tr.n):
+                offs[u] = max(offs[u], base[u] + pw + mc["m"])
+        offs = smooth(offs, 4, closed=False)
     # the lane's own centre line and heights
     C = [tr.P[(a + u) % tr.n] + tr.N[(a + u) % tr.n] * f.blocks(sign * offs[u]) for u in range(span + 1)]
     direct_entry(tr, pit, C, offs, base, a, span)
@@ -643,13 +653,37 @@ def pit_lane(tr: Track, best: dict) -> dict:
         if not bx or not fast or not in_range(s, bx["from"], bx["to"], tr.n):
             return False
         bay = ((s - bx["from"]) % tr.n) / ((bx["to"] - bx["from"]) % tr.n / bx["count"])
+        if math.floor(bay) in bx.get("skip", []):
+            return False
         along = (bay - math.floor(bay) - 0.5) * ((bx["to"] - bx["from"]) % tr.n / bx["count"])
-        across_c = (-pw + fast + pw) / 2
+        across_c = (divider_d(s) - pw) / 2 if mirrored(s) else (divider_d(s) + pw) / 2   # the working lane's middle
         hw, hl = bx.get("w", 3.0) / 2, bx.get("l", 7.0) / 2
         dd = abs(d - across_c)
         if dd > hw or abs(along) > hl:
             return False
         return dd > hw - f.scale or abs(along) > hl - f.scale
+    mir = pit.get("mirror")   # the garages stand between the track and the lane (FIA pit lane drawing):
+    # the working lane with the boxes is the garage half, the fast lane and the pit wall the harbour half
+
+    def mirrored(s):
+        return bool(mir) and in_range(s, mir["from"], mir["to"], tr.n)
+
+    def divider_d(s):
+        """Where the fast/working lane divider runs across the lane: on the track half outside the mirrored
+        run, on the harbour half inside it, crossing over `ramp` metres either side of each end."""
+        if not fast:
+            return 0.0
+        w = 0.0
+        if mir:
+            r = mir.get("ramp", 10.0)
+
+            def step(x):
+                x = max(0.0, min(1.0, x))
+                return x * x * (3 - 2 * x)
+            d1 = (s - mir["from"] + tr.n / 2) % tr.n - tr.n / 2
+            d2 = (mir["to"] - s + tr.n / 2) % tr.n - tr.n / 2
+            w = step((d1 + r) / (2 * r)) * step((d2 + r) / (2 * r))
+        return (-pw + fast) * (1 - w) + (pw - fast) * w
     edge_walls = pit.get("edge_walls", [])   # a low wall in the lane's own track-side edge column
     out: dict = {}
     step = 0.25 if f.scale <= 0.5 else 0.5
@@ -676,14 +710,14 @@ def pit_lane(tr: Track, best: dict) -> dict:
                     out[key] = (s, "pitwall_in", False, y)
                     d += step
                     continue
-                if on_line or (dashed and clear > 1.0 and abs(d - (-pw + fast)) < f.scale / 2) or in_box(s, d):
+                if on_line or (dashed and (clear > 1.0 or mirrored(s)) and abs(d - divider_d(s)) < f.scale / 2) or in_box(s, d):
                     zone = "pitpaint"
                 cand = (s, zone, abs(d) > pw - f.scale, y)
-                if key not in out or out[key][1] in ("pitwall", "pitwall_out"):
+                if key not in out or out[key][1] in ("pitwall", "pitwall_out") or (on_line and zone == "pitpaint" and out[key][1] == "pit"):
                     out[key] = cand
-            elif d < -pw and clear > 1.0 and d >= -pw - f.scale:
+            elif d < -pw and clear > 1.0 and d >= -pw - f.scale and not mirrored(s):
                 out.setdefault(key, (s, "pitwall", False, y))
-            elif d > pw and d <= pw + f.scale and clear > 1.0 and not any(in_range(s, r["from"], r["to"], tr.n) for r in open_out):
+            elif d > pw and d <= pw + f.scale and (mirrored(s) or (clear > 1.0 and not any(in_range(s, r["from"], r["to"], tr.n) for r in open_out))):
                 out.setdefault(key, (s, "pitwall_out", False, y))
             d += step
         u += step

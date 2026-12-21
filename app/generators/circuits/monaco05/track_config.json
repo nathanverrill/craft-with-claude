@@ -537,14 +537,14 @@
   },
   {
    "from": 3005,
-   "to": 3290,
+   "to": 3296,
    "side": "right",
    "kind": "armco_fence",
    "gap": 0.5,
    "why": "the lane is 28-35 m away on OSM's Voie des stands: the track needs its own wall (adamsapple round 2, R1)"
   },
   {
-   "from": 3290,
+   "from": 3296,
    "to": 235,
    "side": "right",
    "kind": "none",
@@ -736,13 +736,7 @@
    "inner_m": 5.5,
    "divider": "white dashed, 1 m on, 1 m off"
   },
-  "outer_wall_off": [
-   {
-    "from": 3030,
-    "to": 3290,
-    "why": "garage doors open onto the inner lane (f1)"
-   }
-  ],
+  "outer_wall_off": [],
   "lines": [
    {
     "s": 2945,
@@ -750,11 +744,11 @@
    },
    {
     "s": 2980,
-    "what": "pit entry: speed limit starts"
+    "what": "pit entry: speed limit starts, across the whole lane where it turns north (FIA 60 board; adamsapple round 3 R3)"
    },
    {
-    "s": 150,
-    "what": "pit exit: speed limit ends"
+    "s": 8,
+    "what": "pit exit: speed limit ends (at the control line, FIA pit lane drawing; adamsapple round 3 R3)"
    },
    {
     "s": 255,
@@ -763,13 +757,33 @@
   ],
   "why": "2026-12-17 reviews: OSM ways 'Voie des stands' (850261588) and 'Sortie des stands' (1388331347), followed where the IGN z19 photo shows the race garages lining them (adamsapple); 9 m with a 3.5 m fast lane and dashed divider, no fence at the garages, lines across the lane (f1, App. B1 / B1.6.3, positions working); followed to s 3295, where the map's lane comes back to the 12 m parallel band (alpine1)",
   "boxes": {
-   "from": 3160,
+   "from": 3146,
    "to": 3290,
-   "count": 11,
+   "count": 15,
    "w": 3.0,
    "l": 7.0,
-   "why": "f1 round 2: one 3 x 7 m box in front of each of the eleven garages (raceday.json garages 3160-3290, 11.8 m apart) [B1.6.1]"
-  }
+   "why": "one 3 x 7 m box in front of each of the eleven team garages on the working lane (the garage half of the lane); none in front of the FIA, FOM and unused units (FIA pit lane drawing; f1 round 3)",
+   "skip": [
+    0,
+    1,
+    2,
+    10
+   ]
+  },
+  "mirror": {
+   "from": 3000,
+   "to": 3296,
+   "ramp": 6,
+   "why": "FIA 2026 pit lane drawing (page 3) and the IGN photo: from the track outwards the straight, its barrier, the F1 garages, the lane (working lane with the boxes on the garage side, fast lane outside) and the pit wall on the harbour side; the lane keeps OSM's centre line (adamsapple and f1 round 3, R1)"
+  },
+  "min_clear": [
+   {
+    "from": 3294,
+    "to": 3322,
+    "m": 1.5,
+    "why": "the lane came to the track's edge at s 3295-3309 and left no room for the pit wall: keep 1.5 m between them (adamsapple round 3, R2)"
+   }
+  ]
  },
  "lines": {
   "start": 0,
@@ -881,6 +895,13 @@
     ],
     "corner": 19
    }
+  ],
+  "overtake": [
+   {
+    "s": 2790,
+    "block": "yellow_concrete",
+    "what": "2026 overtake detection, 80 m after T16 (FIA-MON26 circuit map; f1 round 3)"
+   }
   ]
  },
  "racing_line": true,
@@ -898,7 +919,7 @@
   "escape": "Nouvelle chicane escape road straight on (adamsapple F5); sausage kerbs behind both chicane apexes, apex kerbs 1.5 m (adamsapple F4)."
  },
  "sources": [
-  "IGN aerial photos, zoom 19 (\u00a9 IGN-F / G\u00e9oportail, Etalab Open Licence 2.0)",
+  "IGN aerial photos, zoom 19 (© IGN-F / Géoportail, Etalab Open Licence 2.0)",
   "OpenF1, openf1.org (CC BY-NC-SA 4.0): 2026 Monaco qualifying, session 11295, pole lap car data, location and laps",
   "MultiViewer (circuit corner numbers and positions)",
   "OpenStreetMap contributors (ODbL): the centre line and road names in track.json",

@@ -412,3 +412,86 @@ s 3290. Gain: no hole into the lane beside pole position.
 3. R3: the 60 line painted on the lane at the Noghès turn, and the pit-exit line moved to the control line.
 
 With R1 and R2 done I would score it 9.
+
+## Round 4
+
+Reviewer: agent **adamsapple** again, read only, on world-v11 as of 2026-12-20 (after the pit mirror, the
+clearance floor and the lane lines). Evidence: `track_config.json`, `raceday.json` and `raceday_write.json`,
+`checks.json` (6/6), `playback_check.json` (0 blocked, 0 low, 0 off-road over 6,958 cells); world columns read
+with `bridge column`: cross-sections every 10 m and every metre at the lane merge, a 1 m wall scan right of
+the track at s 2940–240 and on both lane edges at s 3000–3296, and top-down top and floor block maps of
+blocks 2250..2600 × 250..1000; the f1 agent's four `mirror_*` renders and four of mine. Reference: FIA
+2026 Monaco event notes, Document 7, page 3 "Pit Lane" (© F1/FIA, reference only), as in round 3.
+
+Pictures:
+- `app/out/circuit/monaco05/reviews/adamsapple4_garages_top.png` / `_garages_floor.png` (blocks 2265..2430 × 370..700, 3 px a block; top block, and the floor under roofs)
+- `app/out/circuit/monaco05/reviews/adamsapple4_entry_floor.png` (blocks 2480..2600 × 840..1000), `adamsapple4_exit_floor.png` (blocks 2255..2330 × 290..360)
+- `app/out/render/aa4_grid.png` (driver's eye at s 3260, looking up the straight)
+- `app/out/render/aa4_boxes.png` (eye height in the lane at s 3150, looking north past the FIA units)
+- `app/out/render/aa4_harbourroof.png` (over the harbour side at s 3150, looking WNW at the garage fronts)
+- `app/out/render/aa4_quay.png` (from the pool towards the quay; cameras in `app/out/render/aa4_cameras.json`)
+
+### Verdict
+
+**8.6 / 10: the pits are now in the race director's order, but the old garage roof was left floating over the quay.**
+All three round-3 fixes are in and measure right. From the grid, the wall on your right is now the back
+of the garages, as on TV (`aa4_grid.png`). From the track outwards the order is track, armco, garages, then
+the lane with boxes on its garage half and the fast lane outside, then the pit wall and stands. That is FIA's
+page 3. I said I would score it 9 with fixes 1 and 2 done, and it would be 9 but for one leftover from the
+move. The old harbour-side garage row lost its walls and kept its roof: a light-grey slab 8 m up and 12 m
+deep, standing on nothing, along about 90 m of the quay. It is the largest floating thing on the circuit,
+and it sits where every harbour camera looks. It is a mechanical clean-up, not a design question.
+
+### 1. Scale: pass (unchanged)
+Lap 3,322 m, −0.43% of FIA's 3.337 km centre line (`checks.json` length).
+
+### 2. The place: pass; the pit order now passes
+Corners 19 of 19 within 10 m. Cross-section at s 3200, from the track centre to the right: track edge
+5.5 m, armco 6 m, **garages 7–23.5 m** (floor smooth stone at y −7, roof at y 9, 8 m), lane 24–33 m (OSM
+centre kept), pit wall and stands at 33.5 m. At s 3270 the garages narrow to 7.5–15.5 m where the lane
+bends in. That is FIA's order.
+
+### What is now right (checked in the world)
+| Round 3 | Now | Evidence |
+|---|---|---|
+| R1 mirror the pit dressing | done | floor map: 15 units s 3146–3290. From the entry: three plain units with no cars (FIA, FOM, FIA), then McLaren orange, Mercedes black, Red Bull blue, Ferrari red, Williams, Racing Bulls, Aston Martin green, one empty unit, Haas, Audi, Alpine, Cadillac. That is FIA's unit order. Doors open east onto the lane. Box outlines are on the lane's garage (west) half, with none before the FIA/FOM/unused units. The dashed divider crosses the lane over ~13 m at the north end (blocks z 393→420). Lane-edge scan s 3000–3296: the harbour edge is walled at all but 21 single metres (a one-block wall stepping diagonally), and the garage edge is open as intended. No leaves top a garage roof (0 of the garage-side roof columns). Two paddock units behind the pit wall (`raceday_write`: 703 cells, 3 skipped) |
+| R2 hole at s 3295–3309 | done | armco to s 3296, then the pit wall (smooth stone 1.5 m with fence to 3.5 m over the track) at 6.5 m right, at every metre s 3296–3322 and on to s 11, including under the s 3300 footbridge. Track and lane are now apart at pole |
+| R3 lane lines | done | s 2980 line drawn diagonally across the lane where it turns north (blocks ~2518..2532 × 938..948), with the 60 roundel (`mirror_pitentry.png`) and panels 17/18 (`signs`: 60@2984, 18@2988, 17@2949). The exit line is across the lane at block z 327, about 9 m past the start line (z 345) |
+| R4 gantry | done | lamps at y 3–9 over the start line (block 2271 345), 6 m clear; old site at s 15 is air to the road |
+| Drivable | still pass | playback 0/0/0; `checks.py` 6/6 |
+
+### What is still wrong, ranked by flythrough and accuracy
+
+#### R1. The old garage roof floats over the quay, s ~3194–3283 (high: a floating leftover where the harbour cameras look)
+On the harbour side of the lane, 1,830 columns (blocks x 2322..2399, z 416..574) hold a light-grey concrete
+roof at y 8–9 with 15 blocks of air under it, down to the quay at y −8. At s 3240 it runs from 34 to 44.5 m,
+from the pit-wall stand's top to the pool's edge, with nothing standing under it. At s 3200 it covers 33.5–45.5 m,
+and the two paddock units (roof y 3) stand under it. Same height, depth and colour as round 3's garage row (y 9, 12 m
+from the lane edge). The mirror took that row's walls and doors and left its roof (top map: the grey band
+east of the lane, x 2350..2400 × 470..575). Fix: air for every light-grey roof cell east of the lane between
+the pit-wall stands' back and the pool, at s 3150–3290, where nothing stands under it. Then check that no
+team-colour fascia is left on its lane edge. A column test is enough (solid at y ≥ 0 over ≥ 6 air), so this is a script and not an agent job.
+Gain: the quay is open as in the IGN photo, and nothing hangs over the paddock.
+
+#### R2. A one-block step across the grid, s 3297–3311 (medium: drivable, finish)
+The whole width, track and lane, is at y −8 from s 3297 to s 3311 and at y −9 either side: a 0.5 m ledge up
+and a 0.5 m ledge down, 14 m apart, under the s 3300 footbridge and right behind pole. Round 3 did not record it.
+It may come with the new clearance floor (`pit.min_clear` s 3294–3322). Playback passes it, but a car on the
+grid should not sit on a kerb-height plateau. Fix: keep the road at y −9 through s 3294–3322, or ramp it
+with slabs at both ends. Check that the footbridge still has ≥ 5 m (its underside is at y 4: 6 m at −9).
+
+#### R3. Small finish and data items (low)
+- **Cars: 21 of 22** (`raceday_write`). One garage is a car short. The f1 agent should say whether that is deliberate.
+- **Pit booms and stands on the diagonal**: booms read as floating sticks over the boxes from lane eye height
+  (`mirror_lane.png`). The stands step blockily where the lane runs diagonal. Give each boom a visible hanger
+  to the garage front.
+- **Pit exit lights at s 166**, 158 m past the exit line at s 8, accepted for now (f1: a cut bank, no ground).
+  FIA has them at the end of the pit exit. If a ledge can be cut at s 10–30, move them.
+- **`stations.csv` widths** still 4.5/4.5 m (s 3200). Write the config widths into it (rounds 1–3).
+
+### Top fixes
+1. R1: clear the floating old-garage roof over the harbour quay (s ~3194–3283, 1,830 columns), by script.
+2. R2: level the road through s 3294–3322 (or slab-ramp the one-block step) under the s 3300 footbridge.
+3. R3: the 22nd car, hangers for the pit booms, and the station widths.
+
+With R1 done I would score it 9, and 9.2 with R2.

@@ -90,13 +90,16 @@
   }
  ],
  "garages": {
-  "from": 3160,
+  "from": 3146,
   "to": 3290,
-  "count": 11,
-  "depth_m": 12.0,
+  "count": 15,
+  "depth_m": 16.0,
   "height_m": 8.0,
   "door_h_m": 4.5,
   "teams": [
+   "FIA",
+   "FOM",
+   "FIA",
    "McLaren",
    "Mercedes",
    "Red Bull",
@@ -104,12 +107,23 @@
    "Williams",
    "Racing Bulls",
    "Aston Martin",
+   "Unused",
    "Haas",
    "Audi",
    "Alpine",
    "Cadillac"
   ],
-  "source": "f1 (eleven, 2025 order from the pit entry, working) and adamsapple (one row on the harbour side of OSM's lane, where the IGN photo shows the race tents)"
+  "source": "FIA 2026 Monaco event notes, pit lane drawing (page 3): 15 units from the entry: 1A FIA, 1B FOM, 2 FIA, 3 McLaren, 4 Mercedes, 5 Red Bull, 6 Ferrari, 7 Williams, 8 Racing Bulls, 9 Aston Martin, one unused, 10 Haas, 11 Audi, 12 Alpine, 13 Cadillac; between the straight's barrier and the lane, doors on the lane (f1 and adamsapple round 3, R1). [FIA-MON26] © F1/FIA, reference only",
+  "min_room_m": 3.0,
+  "side": "track",
+  "plain": [
+   "FIA",
+   "FOM",
+   "Unused"
+  ],
+  "closed": [
+   "Unused"
+  ]
  },
  "team_colours": {
   "McLaren": [
@@ -155,6 +169,18 @@
   "Cadillac": [
    "smooth_quartz",
    "black_concrete"
+  ],
+  "FIA": [
+   "smooth_quartz",
+   "light_gray_concrete"
+  ],
+  "FOM": [
+   "light_gray_concrete",
+   "gray_concrete"
+  ],
+  "Unused": [
+   "gray_concrete",
+   "gray_concrete"
   ]
  },
  "pit_boxes": {
@@ -165,7 +191,14 @@
  },
  "paddock": {
   "height_m": 5.0,
-  "source": "adamsapple round 2 (R2): low white paddock structures where the IGN photo shows the pit tents; the footprints are styles.json: paddock"
+  "source": "adamsapple round 3 / f1 round 3: the white paddock structures move off the garages' site to the harbour side behind the pit wall; the footprints in styles.json paddock.scan_ids are given back to the garages",
+  "from": 3150,
+  "to": 3288,
+  "len_m": 24.0,
+  "gap_m": 6.0,
+  "setback_m": 2.5,
+  "depth_m": 6.0,
+  "min_share": 0.55
  },
  "pit_wall_stands": {
   "len_m": 6.0,
@@ -174,46 +207,234 @@
   "source": "f1"
  },
  "gantry": {
-  "s": 15,
+  "s": 0,
   "underside_m": 6.0,
   "lights": 5,
   "lamp_w": 1,
   "gap_w": 1,
-  "source": "f1 [B5.7.2], lamps >= 4 m [H 2.5.6]; adamsapple asked >= 6 m clear"
+  "source": "f1 [B5.7.2], lamps >= 4 m [H 2.5.6]; adamsapple asked >= 6 m clear; hung over the start line at s 0 (FIA: start and control lines coincide; f1 and adamsapple round 3)",
+  "erase_s": [
+   15
+  ]
  },
  "pit_exit_lights": {
   "s": 166,
   "off_m": 1.0,
   "blue_s": 235,
   "pole_m": 2.0,
-  "source": "f1 [B1.6.3]; round 2: moved out of the 6 m face the lane is cut into at the exit line (s 150) to s 166 where the ground beside the lane is open; the flashing blue light on the exit road at s 235"
+  "source": "f1 [B1.6.3]; round 2: moved out of the 6 m face the lane is cut into at the exit line to s 166 where the ground beside the lane is open; the flashing blue light on the exit road at s 235. Round 3: the exit LINE moved to the control line (s 8), the lights stay: from s 0 to 150 the lane is cut into a 7 m bank on its harbour side and there is no ground to stand them on"
  },
  "marshal_posts_why": "2026-12-20: posts from the FIA 2026 Monaco event notes' circuit map (marshal posts M1B..M21C; positions read off the schematic map by corner and lap order, so good to some tens of metres; a post whose spot has no room is searched 40 m either way and on its other side). Labels are the board each post carries (digits in 3 x 5 blocks). Tunnel posts stay out by design.",
  "marshal_posts": [
-  {"post": "MP1", "s": 165, "side": "left", "tunnel": false, "label": "1", "fia": "M1B"},
-  {"post": "M2B", "s": 427, "side": "right", "tunnel": false, "label": "2B", "fia": "M2B"},
-  {"post": "M2D", "s": 633, "side": "right", "tunnel": false, "label": "2D", "fia": "M2D"},
-  {"post": "M3B", "s": 753, "side": "right", "tunnel": false, "label": "3B", "fia": "M3B"},
-  {"post": "M4A", "s": 883, "side": "left", "tunnel": false, "label": "4A", "fia": "M4A"},
-  {"post": "MP5", "s": 1084, "side": "left", "tunnel": false, "label": "5", "fia": "M5"},
-  {"post": "MP6", "s": 1213, "side": "right", "tunnel": false, "label": "6", "fia": "M6"},
-  {"post": "MP7", "s": 1296, "side": "left", "tunnel": false, "label": "7", "fia": "M7"},
-  {"post": "MP8", "s": 1382, "side": "left", "tunnel": false, "label": "8", "fia": "M8A/B"},
-  {"post": "M9A", "s": 1466, "side": "left", "tunnel": false, "label": "9A", "fia": "M9A"},
-  {"post": "MP9", "s": 1715, "side": "left", "tunnel": true, "label": "9", "fia": "M9B"},
-  {"post": "M9C", "s": 1907, "side": "left", "tunnel": false, "label": "9C", "fia": "M9C"},
-  {"post": "MP10", "s": 2042, "side": "right", "tunnel": false, "label": "10", "fia": "M9D/M10"},
-  {"post": "MP11", "s": 2102, "side": "right", "tunnel": false, "label": "11", "fia": "M11A"},
-  {"post": "MP12", "s": 2331, "side": "right", "tunnel": false, "label": "12", "fia": "M12A"},
-  {"post": "MP13", "s": 2487, "side": "right", "tunnel": false, "label": "13", "fia": "M13"},
-  {"post": "MP14", "s": 2517, "side": "left", "tunnel": false, "label": "14", "fia": "M14"},
-  {"post": "MP15", "s": 2656, "side": "left", "tunnel": false, "label": "15", "fia": "M15"},
-  {"post": "MP16", "s": 2679, "side": "right", "tunnel": false, "label": "16", "fia": "M16"},
-  {"post": "MP17", "s": 2754, "side": "right", "tunnel": false, "label": "17", "fia": "M17"},
-  {"post": "MP18", "s": 2874, "side": "left", "tunnel": false, "label": "18", "fia": "M18"},
-  {"post": "MP19", "s": 2964, "side": "left", "tunnel": false, "label": "19", "fia": "M19"},
-  {"post": "MP-start", "s": 3300, "side": "right", "tunnel": false, "label": "S", "fia": "starter (B5.16.1)"},
-  {"post": "M21A", "s": 26, "side": "left", "tunnel": false, "label": "21A", "fia": "M21A"}
+  {
+   "post": "MP1",
+   "s": 165,
+   "side": "left",
+   "tunnel": false,
+   "label": "1B",
+   "fia": "M1B"
+  },
+  {
+   "post": "M2B",
+   "s": 427,
+   "side": "right",
+   "tunnel": false,
+   "label": "2B",
+   "fia": "M2B"
+  },
+  {
+   "post": "M2D",
+   "s": 633,
+   "side": "right",
+   "tunnel": false,
+   "label": "2D",
+   "fia": "M2D"
+  },
+  {
+   "post": "M3B",
+   "s": 753,
+   "side": "right",
+   "tunnel": false,
+   "label": "3B",
+   "fia": "M3B"
+  },
+  {
+   "post": "M4A",
+   "s": 883,
+   "side": "left",
+   "tunnel": false,
+   "label": "4A",
+   "fia": "M4A"
+  },
+  {
+   "post": "MP5",
+   "s": 1084,
+   "side": "left",
+   "tunnel": false,
+   "label": "5",
+   "fia": "M5"
+  },
+  {
+   "post": "MP6",
+   "s": 1213,
+   "side": "right",
+   "tunnel": false,
+   "label": "6",
+   "fia": "M6"
+  },
+  {
+   "post": "MP7",
+   "s": 1296,
+   "side": "left",
+   "tunnel": false,
+   "label": "7",
+   "fia": "M7"
+  },
+  {
+   "post": "MP8",
+   "s": 1382,
+   "side": "left",
+   "tunnel": false,
+   "label": "8A",
+   "fia": "M8A/B"
+  },
+  {
+   "post": "M9A",
+   "s": 1466,
+   "side": "left",
+   "tunnel": false,
+   "label": "9A",
+   "fia": "M9A"
+  },
+  {
+   "post": "MP9",
+   "s": 1715,
+   "side": "left",
+   "tunnel": true,
+   "label": "9",
+   "fia": "M9B"
+  },
+  {
+   "post": "M9C",
+   "s": 1907,
+   "side": "left",
+   "tunnel": false,
+   "label": "9C",
+   "fia": "M9C"
+  },
+  {
+   "post": "MP10",
+   "s": 2042,
+   "side": "right",
+   "tunnel": false,
+   "label": "10",
+   "fia": "M9D/M10"
+  },
+  {
+   "post": "MP11",
+   "s": 2102,
+   "side": "right",
+   "tunnel": false,
+   "label": "11A",
+   "fia": "M11A"
+  },
+  {
+   "post": "MP12",
+   "s": 2331,
+   "side": "right",
+   "tunnel": false,
+   "label": "12A",
+   "fia": "M12A"
+  },
+  {
+   "post": "MP13",
+   "s": 2487,
+   "side": "right",
+   "tunnel": false,
+   "label": "13A",
+   "fia": "M13"
+  },
+  {
+   "post": "MP14",
+   "s": 2517,
+   "side": "left",
+   "tunnel": false,
+   "label": "14",
+   "fia": "M14"
+  },
+  {
+   "post": "MP15",
+   "s": 2656,
+   "side": "left",
+   "tunnel": false,
+   "label": "15A",
+   "fia": "M15"
+  },
+  {
+   "post": "MP16",
+   "s": 2679,
+   "side": "right",
+   "tunnel": false,
+   "label": "16",
+   "fia": "M16"
+  },
+  {
+   "post": "MP17",
+   "s": 2754,
+   "side": "right",
+   "tunnel": false,
+   "label": "17",
+   "fia": "M17"
+  },
+  {
+   "post": "MP18",
+   "s": 2874,
+   "side": "left",
+   "tunnel": false,
+   "label": "18",
+   "fia": "M18"
+  },
+  {
+   "post": "MP19",
+   "s": 2964,
+   "side": "left",
+   "tunnel": false,
+   "label": "19A",
+   "fia": "M19"
+  },
+  {
+   "post": "MP-start",
+   "s": 3312,
+   "side": "left",
+   "tunnel": false,
+   "label": "S",
+   "fia": "starter (B5.16.1)",
+   "why": "moved off the s 3300 footbridge's stair"
+  },
+  {
+   "post": "M21A",
+   "s": 26,
+   "side": "left",
+   "tunnel": false,
+   "label": "21A",
+   "fia": "M21A"
+  },
+  {
+   "post": "M20B",
+   "s": 3280,
+   "side": "left",
+   "tunnel": false,
+   "label": "20B",
+   "fia": "M20B"
+  },
+  {
+   "post": "M21B",
+   "s": 8,
+   "side": "left",
+   "tunnel": false,
+   "label": "21B",
+   "fia": "M21B"
+  }
  ],
  "footbridges": [
   {
@@ -233,6 +454,91 @@
   "clear_m": 6.5,
   "width_m": 3.0
  },
- "cars": {"at": [0.3, 0.7], "from_door_m": [1.0, 0.5, 0.0], "source": "two cars a garage, noses out (docs/f1/f1-car.md, at 0.5 m); the moment moves from empty garages to cars ready on race morning (user)"},
- "timing_tower": {"s_range": [20, 120], "sides": ["left", "right"], "setback_m": 2.0, "order": ["Mercedes", "Red Bull", "Ferrari", "Ferrari", "Red Bull", "Mercedes", "McLaren", "McLaren", "Alpine", "Racing Bulls", "Williams", "Williams", "Audi", "Alpine", "Racing Bulls", "Audi", "Haas", "Cadillac", "Haas", "Cadillac", "Aston Martin", "Aston Martin"], "source": "OpenF1 session 11295 (2026 Monaco qualifying): best lap per driver, a row a car in team colours (from knowledge: a generic position pylon by the start)"}
+ "cars": {
+  "at": [
+   0.3,
+   0.7
+  ],
+  "from_door_m": [
+   1.0,
+   0.5,
+   0.0
+  ],
+  "source": "two cars a garage, noses out (docs/f1/f1-car.md, at 0.5 m); the moment moves from empty garages to cars ready on race morning (user)"
+ },
+ "timing_tower": {
+  "s_range": [
+   20,
+   120
+  ],
+  "sides": [
+   "left",
+   "right"
+  ],
+  "setback_m": 2.0,
+  "order": [
+   "Mercedes",
+   "Red Bull",
+   "Ferrari",
+   "Ferrari",
+   "Red Bull",
+   "Mercedes",
+   "McLaren",
+   "McLaren",
+   "Alpine",
+   "Racing Bulls",
+   "Williams",
+   "Williams",
+   "Audi",
+   "Alpine",
+   "Racing Bulls",
+   "Audi",
+   "Haas",
+   "Cadillac",
+   "Haas",
+   "Cadillac",
+   "Aston Martin",
+   "Aston Martin"
+  ],
+  "source": "OpenF1 session 11295 (2026 Monaco qualifying): best lap per driver, a row a car in team colours (from knowledge: a generic position pylon by the start)"
+ },
+ "signs": [
+  {
+   "kind": "speed60",
+   "lane_s": 2984,
+   "side": "outer",
+   "label": "60",
+   "source": "FIA pit lane drawing: 60 km/h board where the lane turns north at the entry"
+  },
+  {
+   "kind": "panel",
+   "label": "18",
+   "lane_s": 2988,
+   "side": "outer",
+   "lift": 4,
+   "source": "FIA pit lane drawing: pit entry status panel 18, outside the loop"
+  },
+  {
+   "kind": "panel",
+   "label": "17",
+   "lane_s": 2958,
+   "side": "inner",
+   "lift": 4,
+   "source": "FIA pit lane drawing: pit entry status panel 17, inside the loop"
+  },
+  {
+   "kind": "board",
+   "label": "DET",
+   "track_s": 2790,
+   "side": "right",
+   "source": "FIA-MON26: 2026 overtake detection point 80 m after T16"
+  },
+  {
+   "kind": "board",
+   "label": "ACT",
+   "track_s": 2940,
+   "side": "right",
+   "source": "FIA-MON26: 2026 overtake activation 40 m after T18"
+  }
+ ]
 }
