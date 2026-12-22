@@ -1,0 +1,34 @@
+{
+ "name": "Suzuka International Racing Course",
+ "osm": "osm.json",
+ "trace": "multiviewer.json",
+ "route": {
+  "type": "tumftm",
+  "file": "tumftm_track.csv",
+  "source": "TUMFTM racetrack-database (smoothed OpenStreetMap centre line), registered to OpenStreetMap",
+  "widths_source": "TUMFTM, extracted from satellite images"
+ },
+ "elevation": {
+  "type": "terrarium",
+  "file": "terrarium.json",
+  "source": "Terrarium global elevation tiles"
+ },
+ "pit": {
+  "osm_ways": [
+   120917578
+  ]
+ },
+ "official_km": 5.807,
+ "sectors_km": [
+  2.184,
+  2.526,
+  1.097
+ ],
+ "sectors_source": "FIA event notes 2026: sector lengths",
+ "licences": [
+  "OpenStreetMap ODbL",
+  "TUMFTM LGPL-3.0",
+  "Terrarium (per source)",
+  "MultiViewer private use"
+ ]
+}

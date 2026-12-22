@@ -1,0 +1,42 @@
+{
+ "name": "Circuit de Monaco",
+ "origin": [
+  43.736737,
+  7.425786
+ ],
+ "osm": "osm.json",
+ "trace": "multiviewer.json",
+ "route": {
+  "type": "metres",
+  "file": "route_measured.csv",
+  "source": "centre line map-matched onto OpenStreetMap roads (monaco05 build)",
+  "widths_source": "measured from IGN aerial photos (track designer)"
+ },
+ "elevation": {
+  "type": "grid",
+  "file": "ground.f32",
+  "grid": "grid.json",
+  "source": "IGN LiDAR HD ground"
+ },
+ "pit": {
+  "osm_ways": [
+   850261588,
+   1388331347
+  ],
+  "gap": "right edge",
+  "width_m": 9.0,
+  "width_source": "track designer (not in OpenStreetMap)"
+ },
+ "official_km": 3.337,
+ "sectors_km": [
+  1.051,
+  1.419,
+  0.867
+ ],
+ "sectors_source": "FIA event notes 2026: sector lengths",
+ "licences": [
+  "OpenStreetMap ODbL",
+  "IGN Etalab 2.0",
+  "MultiViewer private use"
+ ]
+}

@@ -30,8 +30,8 @@ def load_route(place):
     P = [complex(float(r["east"]), float(r["north"])) for r in rows]
     up = [float(r["up"]) for r in rows]
     half = [max(float(r["left"]), float(r["right"])) for r in rows]
-    cfg = json.loads((D / "place" / place / "track_config.json").read_text())
-    tun = [(t["from"], t["to"]) for t in cfg.get("tunnels", [])]
+    feats = json.loads((D / "place" / place / "features.json").read_text())
+    tun = [tuple(x) for x in feats.get("covered", [])]  # covered sections: no satellite fix there
     return P, up, half, tun
 
 
@@ -105,6 +105,8 @@ def main():
     P, up, half, tun = load_route(place)
     L = len(P)
     near = Near(P)
+    near_all = lambda q: [j for dx in (-2, -1, 0, 1, 2) for dz in (-2, -1, 0, 1, 2)
+                          for j in near.g.get((int(q.real // 10) + dx, int(q.imag // 10) + dz), ())]
     init = json.loads(Path(sys.argv[sys.argv.index("--init") + 1]).read_text()) if "--init" in sys.argv else None
     A, B = (complex(*init["A"]), complex(*init["B"])) if init else (None, None)
 
@@ -183,13 +185,18 @@ def main():
         for t, q, _ in v:
             w = A * q + B
             dist, i = near(w)
+            if prev is not None:  # where roads pass close (a crossing), follow the car's own progress
+                cand = [(abs(P[j] - w), j) for j in near_all(w)
+                        if abs(P[j] - w) <= dist + 8 and abs((j - prev + L / 2) % L - L / 2) < 300]
+                if cand:  # the nearest station on the car's own stretch, not the road passing over or under it
+                    dist, i = min(cand)
             in_window = any(a <= t <= b for a, b in pit_windows.get(drv, []))
             pd = on_pit(pit, w) if (in_window or dist > half[i] + 6) else None
             if pd and pd[0] <= pit[3] + 4 and (in_window or pd[0] < dist):
                 S.append((t, ("pit", pd[1], pd[2]), w))
                 continue
-            if any(lo <= i <= hi for lo, hi in tun) and dist < 40:
-                continue  # no satellite fix in the tunnel: carried through from entry to exit instead
+            if any(lo <= i <= hi for lo, hi in tun) and half[i] + 2 < dist < 40:
+                continue  # covered, and this position is off the road: carried through instead
             if dist > half[i] + 6:
                 S.append((t, None, w))
                 continue
@@ -241,21 +248,21 @@ def main():
                 fr = s_ - math.floor(s_)
                 c = P[i] + (P[j] - P[i]) * fr
                 h = P[j] - P[i]
-                intun = any(lo <= i <= hi for lo, hi in tun)
-                if intun:
-                    d = 0.0
+                intun = span > 1 and any(lo <= i <= hi for lo, hi in tun)  # carried through a covered section
                 w = c + left(i) * d
                 z = up[i] + (up[j] - up[i]) * fr
                 quality, route = ("inferred" if intun else None), "circuit"
+                along, offset = s_ % L, d
             elif a[1] and b[1] and a[1][0] == b[1][0] == "pit":
-                w, z, h = pit_point(pit, a[1][1] + (b[1][1] - a[1][1]) * u, a[1][2] + (b[1][2] - a[1][2]) * u)
+                along, offset = a[1][1] + (b[1][1] - a[1][1]) * u, a[1][2] + (b[1][2] - a[1][2]) * u
+                w, z, h = pit_point(pit, along, offset)
                 quality, route = None, "pit"
             else:  # off both routes (garage), or crossing from one route to the other
                 w = a[2] + (b[2] - a[2]) * u
                 i = near(w)[1]
                 z = up[i]
                 h = b[2] - a[2] if span > 0 else 1j
-                quality = None
+                quality, along, offset = None, None, None
                 route = a[1][0] if a[1] and b[1] else "off"
             through_tunnel = route == "circuit" and a[1] and b[1] and a[1][0] == b[1][0] == "circuit" and \
                 any(lo <= int(a[1][1]) % L <= hi or lo <= i <= hi for lo, hi in tun) and span < 15
@@ -267,7 +274,8 @@ def main():
                 quality = "measured" if min(tt - a[0], b[0] - tt) <= 0.15 else "interpolated"
             head = (math.degrees(math.atan2(h.real, h.imag)) + 360) % 360
             rows.append((round(tt, 1), round(w.real, 2), round(w.imag, 2), round(z, 2), round(head, 1), quality, route,
-                         status(drv, tt, route)))
+                         status(drv, tt, route), "" if along is None else round(along, 2),
+                         "" if offset is None else round(offset, 2)))
             tt = round(tt + 1 / HZ, 3)
         ret = next((n for n, r in enumerate(rows) if r[7] == "retired"), None)
         if ret is not None:  # a retired car leaves the replay when it leaves the circuit or stops for 10 s
@@ -285,7 +293,7 @@ def main():
                 gap_s += tb - ta
         with open(out / f"{drv}.csv", "w", newline="") as fh:
             wr = csv.writer(fh, lineterminator="\n")
-            wr.writerow(["t", "east", "north", "up", "heading", "quality", "route", "status"])
+            wr.writerow(["t", "east", "north", "up", "heading", "quality", "route", "status", "along", "offset"])
             wr.writerows(rows)
         cover[drv] = {"from_s": round(v[0][0], 1), "to_s": round(v[-1][0], 1), "positions": len(v),
                       "gaps_over_2s": gaps, "gap_seconds": round(gap_s, 1)}
