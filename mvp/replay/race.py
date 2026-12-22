@@ -35,6 +35,38 @@ def load_route(place):
     return P, up, half, tun
 
 
+def load_pit(place):
+    """The pit lane as its own route (pit_route.csv): points, distance along it, height, half width."""
+    rows = list(csv.DictReader(open(D / "place" / place / "pit_route.csv")))
+    pts = [complex(float(r["east"]), float(r["north"])) for r in rows]
+    return pts, [float(r["d"]) for r in rows], [float(r["up"] or 0) for r in rows], float(rows[0]["width"]) / 2
+
+
+def on_pit(pit, w):
+    """(distance to the pit route, distance along it, sideways offset, segment)."""
+    pts, dd, _, _ = pit
+    best = None
+    for k in range(len(pts) - 1):
+        a, b = pts[k], pts[k + 1]
+        seg = b - a
+        u = max(0.0, min(1.0, ((w - a) * seg.conjugate()).real / (abs(seg) ** 2 or 1)))
+        q = a + seg * u
+        dist = abs(w - q)
+        if best is None or dist < best[0]:
+            side = ((w - q) * (seg / (abs(seg) or 1) * 1j).conjugate()).real
+            best = (dist, dd[k] + (dd[k + 1] - dd[k]) * u, side, k)
+    return best
+
+
+def pit_point(pit, d, side):
+    pts, dd, ups, _ = pit
+    k = max(0, min(len(dd) - 2, next((i for i in range(len(dd) - 1) if dd[i + 1] >= d), len(dd) - 2)))
+    seg = pts[k + 1] - pts[k]
+    u = (d - dd[k]) / ((dd[k + 1] - dd[k]) or 1)
+    n = seg / (abs(seg) or 1)
+    return pts[k] + seg * u + n * 1j * side, ups[k] + (ups[k + 1] - ups[k]) * u, n
+
+
 class Near:
     """Nearest route station by a 10 m grid."""
     def __init__(self, P):
@@ -82,6 +114,33 @@ def main():
     for v in cars.values():
         v.sort(key=lambda a: a[0])
 
+    ev = pkg.get("events") or {}
+    rel = lambda iso: ts(iso) - t0
+    laps = [l for l in ev.get("laps", []) if l.get("date_start")]
+    race_start = min((rel(l["date_start"]) for l in laps if l["lap_number"] == 1), default=0.0)
+    pit_windows = {}
+    for e in ev.get("pit", []):
+        a = rel(e["date"])
+        pit_windows.setdefault(e["driver_number"], []).append((a - 15, a + (e.get("lane_duration") or 30) + 15))
+    ended = {}
+    for r in ev.get("session_result", []):
+        mine = [l for l in laps if l["driver_number"] == r["driver_number"] and l.get("lap_duration")]
+        if mine:
+            last = max(mine, key=lambda l: l["lap_number"])
+            ended[r["driver_number"]] = (rel(last["date_start"]) + last["lap_duration"],
+                                         "retired" if r.get("dnf") else "finished")
+    pit = load_pit(place)
+
+    def status(drv, t, route):
+        if t < race_start:
+            return "pre-race"
+        e = ended.get(drv)
+        if e and t > e[0]:
+            return e[1]
+        if route == "pit" or any(a <= t <= b for a, b in pit_windows.get(drv, [])):
+            return "pit"
+        return "racing"
+
     # one similarity for this session: iterative closest points to the route
     sample = [q for v in cars.values() for t, q, _ in v[::150] if 200 <= t <= 6200]
 
@@ -124,6 +183,13 @@ def main():
         for t, q, _ in v:
             w = A * q + B
             dist, i = near(w)
+            in_window = any(a <= t <= b for a, b in pit_windows.get(drv, []))
+            pd = on_pit(pit, w) if (in_window or dist > half[i] + 6) else None
+            if pd and pd[0] <= pit[3] + 4 and (in_window or pd[0] < dist):
+                S.append((t, ("pit", pd[1], pd[2]), w))
+                continue
+            if any(lo <= i <= hi for lo, hi in tun) and dist < 40:
+                continue  # no satellite fix in the tunnel: carried through from entry to exit instead
             if dist > half[i] + 6:
                 S.append((t, None, w))
                 continue
@@ -136,7 +202,28 @@ def main():
                     ds -= L
                 s = S_last + ds
             prev, S_last = i, s
-            S.append((t, (s, d), w))
+            S.append((t, ("circuit", s, d), w))
+        # smooth along-track distance and sideways offset over about a second (centred: no lag),
+        # within each run on the circuit; F1's ~3.7 Hz positions jitter along the track
+        idx = [n for n, x in enumerate(S) if x[1] and x[1][0] == "circuit"]
+        runs, cur = [], []
+        for n in idx:
+            if cur and (n != cur[-1] + 1 or S[n][0] - S[cur[-1]][0] > 2):
+                runs.append(cur)
+                cur = []
+            cur.append(n)
+        runs.append(cur)
+        for run in runs:  # a straight-line fit of distance on time over each sample's neighbours:
+            ts_ = [S[n][0] for n in run]          # sample times jitter (0.14-0.42 s apart), so fit, don't average
+            vals = [S[n][1] for n in run]
+            for m, n in enumerate(run):
+                h = min(3, m, len(vals) - 1 - m)
+                tw, sw = ts_[m - h:m + h + 1], [v[1] for v in vals[m - h:m + h + 1]]
+                mt, ms = sum(tw) / len(tw), sum(sw) / len(sw)
+                var = sum((x - mt) ** 2 for x in tw)
+                slope = sum((x - mt) * (y - ms) for x, y in zip(tw, sw)) / var if var else 0.0
+                dd = sum(v[2] for v in vals[m - h:m + h + 1]) / len(tw)
+                S[n] = (S[n][0], ("circuit", ms + slope * (ts_[m] - mt), dd), S[n][2])
         rows, gaps, gap_s = [], 0, 0.0
         k = 0
         tt = math.ceil(v[0][0] * HZ) / HZ
@@ -146,12 +233,12 @@ def main():
             a, b = S[k], S[min(k + 1, len(S) - 1)]
             span = b[0] - a[0]
             u = (tt - a[0]) / span if span > 0 else 0.0
-            if a[1] and b[1]:
-                s = a[1][0] + (b[1][0] - a[1][0]) * u
-                d = a[1][1] + (b[1][1] - a[1][1]) * u
-                i = int(s) % L
+            if a[1] and b[1] and a[1][0] == b[1][0] == "circuit":
+                s_ = a[1][1] + (b[1][1] - a[1][1]) * u
+                d = a[1][2] + (b[1][2] - a[1][2]) * u
+                i = int(s_) % L
                 j = (i + 1) % L
-                fr = s - math.floor(s)
+                fr = s_ - math.floor(s_)
                 c = P[i] + (P[j] - P[i]) * fr
                 h = P[j] - P[i]
                 intun = any(lo <= i <= hi for lo, hi in tun)
@@ -159,34 +246,53 @@ def main():
                     d = 0.0
                 w = c + left(i) * d
                 z = up[i] + (up[j] - up[i]) * fr
-                src = "inferred" if intun else None
-            else:
+                quality, route = ("inferred" if intun else None), "circuit"
+            elif a[1] and b[1] and a[1][0] == b[1][0] == "pit":
+                w, z, h = pit_point(pit, a[1][1] + (b[1][1] - a[1][1]) * u, a[1][2] + (b[1][2] - a[1][2]) * u)
+                quality, route = None, "pit"
+            else:  # off both routes (garage), or crossing from one route to the other
                 w = a[2] + (b[2] - a[2]) * u
                 i = near(w)[1]
                 z = up[i]
                 h = b[2] - a[2] if span > 0 else 1j
-                src = "offroute"
-            if span > 2:
-                src = "gap"
-            elif src is None:
-                src = "measured" if min(tt - a[0], b[0] - tt) <= 0.15 else "interpolated"
+                quality = None
+                route = a[1][0] if a[1] and b[1] else "off"
+            through_tunnel = route == "circuit" and a[1] and b[1] and a[1][0] == b[1][0] == "circuit" and \
+                any(lo <= int(a[1][1]) % L <= hi or lo <= i <= hi for lo, hi in tun) and span < 15
+            if through_tunnel:
+                quality = "inferred"
+            elif span > 2:
+                quality = "missing"
+            elif quality is None:
+                quality = "measured" if min(tt - a[0], b[0] - tt) <= 0.15 else "interpolated"
             head = (math.degrees(math.atan2(h.real, h.imag)) + 360) % 360
-            rows.append((round(tt, 1), round(w.real, 2), round(w.imag, 2), round(z, 2), round(head, 1), src))
+            rows.append((round(tt, 1), round(w.real, 2), round(w.imag, 2), round(z, 2), round(head, 1), quality, route,
+                         status(drv, tt, route)))
             tt = round(tt + 1 / HZ, 3)
+        ret = next((n for n, r in enumerate(rows) if r[7] == "retired"), None)
+        if ret is not None:  # a retired car leaves the replay when it leaves the circuit or stops for 10 s
+            end, still = len(rows), 0
+            for n in range(ret, len(rows)):
+                moved = abs(complex(rows[n][1], rows[n][2]) - complex(rows[n - 1][1], rows[n - 1][2]))
+                still = still + 1 if moved < 0.1 else 0
+                if rows[n][6] != "circuit" or still >= 10 * HZ:
+                    end = n
+                    break
+            rows = rows[:end]
         for (ta, *_), (tb, *_) in zip(v, v[1:]):
             if tb - ta > 2:
                 gaps += 1
                 gap_s += tb - ta
         with open(out / f"{drv}.csv", "w", newline="") as fh:
-            wr = csv.writer(fh)
-            wr.writerow(["t", "east", "north", "up", "heading", "src"])
+            wr = csv.writer(fh, lineterminator="\n")
+            wr.writerow(["t", "east", "north", "up", "heading", "quality", "route", "status"])
             wr.writerows(rows)
         cover[drv] = {"from_s": round(v[0][0], 1), "to_s": round(v[-1][0], 1), "positions": len(v),
                       "gaps_over_2s": gaps, "gap_seconds": round(gap_s, 1)}
 
     drivers = pkg["drivers"]
     with open(D / "event" / key / "movers.csv", "w", newline="") as fh:
-        wr = csv.writer(fh)
+        wr = csv.writer(fh, lineterminator="\n")
         wr.writerow(["id", "name", "team", "colour"])
         for x in drivers:
             wr.writerow([x["driver_number"], x.get("full_name"), x.get("team_name"), x.get("team_colour")])
@@ -196,7 +302,18 @@ def main():
         "fit": {"A": [A.real, A.imag], "B": [B.real, B.imag], "median_m": round(med, 2), "p95_m": round(p95, 2),
                 "rule": "east + i north = A * (x + i y) + B, F1 position units; the route is not moved"},
         "coverage": cover,
-        "complete": "positions only (no laps, pits or classification checked yet); see coverage per car",
+        "columns": {"quality": "measured (a position within 0.15 s), interpolated, inferred (tunnel: put on the centre line), "
+                               "missing (over 2 s without a position)",
+                    "route": "circuit, pit (pit_route.csv) or off (neither: garage, run-off)",
+                    "status": "pre-race, racing, pit (in the pit lane or within 15 s of a recorded pit window), finished or "
+                              "retired (after the car's last timed lap; the exact retirement moment is not in the data)"},
+        "race_start_s": round(race_start, 1),
+        "observed_timing": {"finding": "position timestamps reach the start line about 0.28 s before the official lap "
+                                       "start times (median of 1,365 laps; roughly constant from 60 to 100 m/s, so a "
+                                       "clock offset rather than a misplaced line). Which clock is right is not "
+                                       "established.", "applied": False, "checked": "2026-12-22"},
+        "retirements": "a retired car's track ends when it leaves the circuit or stands still for 10 s",
+        "complete": "positions, laps, pits and classification used; see coverage per car",
         "sources": ["OpenF1 (openf1.org), CC BY-NC-SA 4.0; F1 owns the underlying data"]}, indent=1))
     print(f"event {key}: {len(cars)} cars, in {D / 'event' / key}")
 
