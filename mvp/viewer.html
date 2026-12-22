@@ -13,7 +13,7 @@
 </style></head><body>
 <div id="side">
  <div style="font-weight:600">Race data viewer</div><small>Diagnostic only. Replays event/&lt;key&gt;/replay.json.gz over the installed place, offline.</small>
- <p><input type="file" id="dir" webkitdirectory multiple></p><p>Event <select id="event"></select></p>
+ <p><input type="file" id="dir" webkitdirectory multiple></p><p>Event <select id="event"></select></p><p><label><input type="checkbox" id="rawopt"> overlay raw telemetry (diagnostic, needs raw data)</label></p>
  <div id="status" class="k">Choose the mvp/data folder.</div>
  <hr><div id="clock">--:--</div><div id="lap" class="k"></div>
  <p>Show <select id="mode"><option value="both">both</option><option value="rec">reconstructed</option><option value="raw">raw registered</option></select></p>
@@ -46,29 +46,48 @@ function mkLine(pts,closed){const P=closed?pts.concat([pts[0]]):pts, cum=[0];for
 function lineAt(L,s,off){if(L.closed)s=((s%L.len)+L.len)%L.len;else s=Math.max(0,Math.min(L.len,s));let lo=0,hi=L.cum.length-2;while(lo<hi){const m=(lo+hi+1)>>1;L.cum[m]<=s?lo=m:hi=m-1}
  const a=L.P[lo],b=L.P[lo+1],sl=(L.cum[lo+1]-L.cum[lo])||1,u=(s-L.cum[lo])/sl,tx=(b.e-a.e)/sl,ty=(b.n-a.n)/sl;return [a.e+(b.e-a.e)*u-ty*off, a.n+(b.n-a.n)*u+tx*off]}
 function expand(runs,n){const v=new Uint8Array(n);runs.forEach(([i,x],k)=>{const e=k+1<runs.length?runs[k+1][0]:n;v.fill(x,i,e)});return v}
-$('dir').onchange=e=>{FILES=[...e.target.files];const keys=[...new Set(FILES.map(f=>(f.webkitRelativePath.match(/event\/([^/]+)\/replay\.json\.gz$/)||[])[1]).filter(Boolean))];
- $('event').innerHTML=keys.map(k=>`<option>${k}</option>`).join('');$('status').textContent=keys.length?`${keys.length} replay package(s) found`:'No replay.json.gz found under event/';if(keys.length)load(keys[0])};
-async function load(key){const F=FILES, st=$('status'); playing=false; cars={}; raw={}; movers={}; laps=[];
+// files come from a chosen folder, or over HTTP when this page is served with its data/ folder
+const SERVED=location.protocol.startsWith('http');
+const fileFor=rel=>FILES.find(f=>f.webkitRelativePath===rel||f.webkitRelativePath.endsWith('/'+rel));
+async function getBytes(rel){if(SERVED){const r=await fetch('data/'+rel);if(!r.ok)return null;return new Uint8Array(await r.arrayBuffer())}
+ const f=fileFor(rel);return f?new Uint8Array(await f.arrayBuffer()):null}
+async function getText(rel){const b=await getBytes(rel);return b?new TextDecoder().decode(b):null}
+async function getGzJSON(rel){const b=await getBytes(rel);if(!b)return null;const s=new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'));return JSON.parse(await new Response(s).text())}
+async function sha256(parts){const all=new Uint8Array(parts.reduce((n,p)=>n+p.length,0));let o=0;for(const p of parts){all.set(p,o);o+=p.length}
+ return [...new Uint8Array(await crypto.subtle.digest('SHA-256',all))].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function listEvents(keys){$('event').innerHTML=keys.map(k=>`<option>${k}</option>`).join('');$('status').textContent=keys.length?`${keys.length} replay package(s)`:'No replay packages found';if(keys.length)load(keys[0])}
+$('dir').onchange=e=>{FILES=[...e.target.files];listEvents([...new Set(FILES.map(f=>(f.webkitRelativePath.match(/event\/([^/]+)\/replay\.json\.gz$/)||[])[1]).filter(Boolean))])};
+if(SERVED){$('dir').style.display='none';fetch('data/index.json').then(r=>r.json()).then(listEvents).catch(()=>$('status').textContent='No data/index.json')}
+async function load(key){const st=$('status'); playing=false; cars={}; raw={}; movers={}; laps=[];
  try{st.textContent='Reading replay package...';
-  const pkg=await gunzipJSON(find(F,`event/${key}/replay.json.gz`)), place=pkg.place;
-  const r=csv(await find(F,`place/${place}/route.csv`).text()).map(o=>({s:+o.s,e:+o.east,n:+o.north,l:+o.left,r:+o.right}));
+  const pkg=await getGzJSON(`event/${key}/replay.json.gz`), place=pkg.place.name;
+  const files=await Promise.all(pkg.place.files.map(f=>getBytes(`place/${place}/${f}`)));
+  if(files.some(x=>!x)){st.textContent=`Circuit "${place}" is not installed (needs ${pkg.place.files.join(', ')})`;return}
+  const have=await sha256(files);
+  if(have!==pkg.place.layout_sha256){st.textContent=`Installed "${place}" is a different layout from the one this replay needs: not played`;return}
+  const dec=b=>new TextDecoder().decode(b);
+  const r=csv(dec(files[0])).map(o=>({s:+o.s,e:+o.east,n:+o.north,l:+o.left,r:+o.right}));
   route=r.map((p,i)=>{const a=r[(i-2+r.length)%r.length],b=r[(i+2)%r.length];let dx=b.e-a.e,dy=b.n-a.n,d=Math.hypot(dx,dy)||1;return {...p,nx:-dy/d,ny:dx/d}});
-  const pr=find(F,`place/${place}/pit_route.csv`); pitRoute=pr?csv(await pr.text()).map(o=>({e:+o.east,n:+o.north,w:+o.width,src:o.source})):[];
+  pitRoute=csv(dec(files[1])).map(o=>({e:+o.east,n:+o.north,w:+o.width,src:o.source}));
   lines={circuit:mkLine(route,true), pit:pitRoute.length?mkLine(pitRoute,false):null};
   pkg.movers.forEach(([id,code,team,col])=>movers[id]={ab:code,team,col:'#'+(col||'888888')});
   for(const [id,c] of Object.entries(pkg.cars)){const n=c.a.length,A=new Float64Array(n),B=new Float64Array(n);let x=0,y=0;for(let i=0;i<n;i++){x+=c.a[i];y+=c.b[i];A[i]=x/10;B[i]=y/10}
    cars[id]={t0:c.start/10,hz:pkg.hz,n,A,B,Ro:expand(c.route,n),S:expand(c.quality,n),St:expand(c.status,n)}}
-  const ev=JSON.parse(await find(F,`event/${key}/event.json`).text()), rp=F.find(f=>f.webkitRelativePath.includes(`raw/openf1/${key}/`)&&f.name.endsWith('.json.gz'));
-  if(rp){st.textContent='Reading raw telemetry...';const P=await gunzipJSON(rp);const [ar,ai]=ev.fit.A,[br,bi]=ev.fit.B, off=(Date.parse(P.time_origin)-Date.parse(ev.t0))/1000;
-   (P.drivers||[]).forEach(d=>{if(movers[d.driver_number]&&d.name_acronym) movers[d.driver_number].ab=d.name_acronym});
-   for(const [id,L] of Object.entries(P.locations)){const k=L.filter(p=>p[1]||p[2]||p[3]);const T=new Float64Array(k.length),E=new Float32Array(k.length),N=new Float32Array(k.length);
-    k.forEach((p,i)=>{T[i]=p[0]/1000+off;E[i]=ar*p[1]-ai*p[2]+br;N[i]=ai*p[1]+ar*p[2]+bi}); raw[id]={T,E,N};}
-   laps=(P.events&&P.events.laps||[]).filter(l=>l.date_start).map(l=>({t:(Date.parse(l.date_start)-Date.parse(ev.t0))/1000,lap:l.lap_number})).sort((a,b)=>a.t-b.t);}
+  laps=Object.values(pkg.laps||{}).flat().map(([lap,t])=>({t,lap})).sort((a,b)=>a.t-b.t);
+  let extra='';
+  if($('rawopt').checked){const ev=JSON.parse(await getText(`event/${key}/event.json`)||'null');
+   const rf=!SERVED&&FILES.find(f=>f.webkitRelativePath.includes(`raw/openf1/${key}/`)&&f.name.endsWith('.json.gz'));
+   const P=ev&&rf&&await getGzJSON(rf.webkitRelativePath.split('/').slice(1).join('/')).catch(()=>null);
+   if(P){const [ar,ai]=ev.fit.A,[br,bi]=ev.fit.B, off=(Date.parse(P.time_origin)-Date.parse(ev.t0))/1000;
+    (P.drivers||[]).forEach(d=>{if(movers[d.driver_number]&&d.name_acronym) movers[d.driver_number].ab=d.name_acronym});
+    for(const [id,L] of Object.entries(P.locations)){const k=L.filter(p=>p[1]||p[2]||p[3]);const T=new Float64Array(k.length),E=new Float32Array(k.length),N=new Float32Array(k.length);
+     k.forEach((p,i)=>{T[i]=p[0]/1000+off;E[i]=ar*p[1]-ai*p[2]+br;N[i]=ai*p[1]+ar*p[2]+bi}); raw[id]={T,E,N};} extra=', raw telemetry overlay loaded'}
+   else extra=', raw telemetry not available'}
   tMin=Math.min(...Object.values(cars).map(c=>c.t0)); tMax=Math.max(...Object.values(cars).map(c=>c.t0+(c.n-1)/c.hz));
-  $('seek').min=tMin;$('seek').max=tMax; t=laps.length?laps[0].t-30:(ev.race_start_s||tMin)-30; fit();
-  st.textContent=`${pkg.name}: ${Object.keys(cars).length} cars from the ${(rp?'replay package':'package')} at ${pkg.hz} Hz, ${route.length} m circuit${rp?', raw telemetry loaded':''}`; draw();
+  $('seek').min=tMin;$('seek').max=tMax; t=(pkg.race_start_s??tMin)-30; fit();
+  st.textContent=`${pkg.name}: ${Object.keys(cars).length} cars from the replay package (${pkg.hz} Hz) on the installed ${place} layout`+extra; draw();
  }catch(err){st.textContent='Could not read: '+err.message}}
-$('event').onchange=e=>load(e.target.value);
+$('event').onchange=e=>load(e.target.value); $('rawopt').onchange=()=>load($('event').value);
 
 function fit(){const W=cv.clientWidth,H=cv.clientHeight;cv.width=W;cv.height=H;
  const es=route.map(p=>p.e),ns=route.map(p=>p.n),x0=Math.min(...es),x1=Math.max(...es),y0=Math.min(...ns),y1=Math.max(...ns);

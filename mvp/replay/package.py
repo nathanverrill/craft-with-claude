@@ -133,7 +133,22 @@ def main():
                 p = dec(n)
                 if p is not None:
                     errs.append(abs(p - complex(float(r["east"]), float(r["north"]))))
-    pkg = {"v": 1, "name": ev["name"], "place": place, "t0": ev["t0"], "hz": 10 / step,
+    import hashlib
+    layout = hashlib.sha256(b"".join((pl / f).read_bytes() for f in ("route.csv", "pit_route.csv", "features.json")
+                                     if (pl / f).exists())).hexdigest()
+    raw_pkg = next((D / "raw" / "openf1" / key).glob("*.json.gz"), None)
+    laps = {}
+    if raw_pkg:  # lap start times, so a replay shows laps without the raw telemetry
+        from datetime import datetime
+        t0 = datetime.fromisoformat(ev["t0"]).timestamp()
+        for l in json.load(gzip.open(raw_pkg)).get("events", {}).get("laps", []):
+            if l.get("date_start"):
+                laps.setdefault(str(l["driver_number"]), []).append(
+                    [l["lap_number"], round(datetime.fromisoformat(l["date_start"]).timestamp() - t0, 2)])
+    pkg = {"v": 1, "name": ev["name"], "t0": ev["t0"], "hz": 10 / step,
+           "place": {"name": place, "layout_sha256": layout, "length_m": round(circ.length, 1),
+                     "files": ["route.csv", "pit_route.csv", "features.json"]},
+           "race_start_s": ev.get("race_start_s"), "laps": laps,
            "qualities": QUAL, "statuses": STAT, "routes": ROUTE, "movers": movers, "cars": cars,
            "sources": ev["sources"], "observed_timing": ev.get("observed_timing")}
     raw = json.dumps(pkg, separators=(",", ":")).encode()
