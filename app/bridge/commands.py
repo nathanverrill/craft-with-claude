@@ -467,6 +467,20 @@ def cmd_logs(args) -> None:
 
 
 def cmd_stats(args) -> None:
+    if args.step == "conditions":  # session hooks: what the session runs under, for research
+        try:
+            hook = json.load(sys.stdin) if not sys.stdin.isatty() else {}
+        except ValueError:
+            hook = {}
+        try:
+            stats.record_conditions(args.event, hook)
+        except OSError:
+            pass
+        return
+    if args.step == "derive":
+        from . import research_derive
+        print(json.dumps(research_derive.derive()))
+        return
     if args.step == "collect":
         cmd_logs(args)  # first: each turn's end, before the container's copy of the log rotates away
         print(f"{stats.collect()} turns stored in {shown(stats.TURNS)}")

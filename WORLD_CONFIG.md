@@ -66,6 +66,9 @@ knows (`chain` to `iron_chain`). The rest are kept by whoever builds; the
   Check it in the saved world: `PYTHONPATH=app python3
   app/generators/floating.py [--box X1 Z1 X2 Z2]` lists every floating
   group (tree crowns that touch only at an edge are listed apart).
+- **Too tall for the world.** A real building taller than the world allows is cut to a flat,
+  walkable roof no higher than y 316 (air at 317 and 318), and the cut is recorded with its real
+  height. Never squash a map sideways to make height fit.
 - **Room to ride under.** Anything a person would expect to pass under must
   clear a player on a horse: at least **5 blocks of air** over the surface
   below, across the whole width that is used. That covers gantries, bridges,

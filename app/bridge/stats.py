@@ -35,11 +35,14 @@ from pathlib import Path
 
 LOGS = Path("logs")
 EVENTS = LOGS / "events.jsonl"
-TURNS = LOGS / "turns.jsonl"
+RESEARCH = LOGS / "research"
+VERSION = 4  # what parse_session records; each version writes its own file and never rewrites an older one
+TURNS = RESEARCH / f"turns.v{VERSION}.jsonl"  # v3 and before: logs/turns.jsonl, kept as it was
+CONDITIONS = RESEARCH / "conditions.jsonl"
 WORLDS = LOGS / "worlds.jsonl"
 BLOCKS = LOGS / "blocks.jsonl"
-STATE = LOGS / ".collected.json"
-VERSION = 3  # what parse_session records (3: each agent's full prompt); a new version reads every transcript still on disk again
+STATE = RESEARCH / f".collected.v{VERSION}.json"
+SCHEMA = f"turn/{VERSION}"
 
 # What is masked in the logs, whatever was said: email addresses, network
 # addresses, and anything given as a password, token or key.
@@ -95,6 +98,33 @@ def private(text: str) -> str:
     return redact(KEYLIKE.sub("<secret>", text))
 
 
+def mask(text: str) -> str:
+    """For the research working data: `private`, and the named terms in the archive's list masked."""
+    from .research import redact_terms
+    return private(redact_terms(text))
+
+
+PASTED = re.compile(r"<pasted_content[^>]*>.*?</pasted_content[^>]*>", re.S)
+
+
+def input_class(text: str) -> str:
+    """What a user row holds, by rule (derived, not observed): human, pasted, mixed (typed words
+    and pasted material), continuation, command, notification or interruption."""
+    t = text.lstrip()
+    if t.startswith(("<command-name>", "<command-message>")):
+        return "command"
+    if t.startswith(("<task-notification", "[SYSTEM NOTIFICATION")) or "<agent-message" in t[:300] \
+            or t.startswith("<system-reminder"):
+        return "notification"
+    if t.startswith("This session is being continued from a previous conversation"):
+        return "continuation"
+    if t.startswith("[Request interrupted by user"):
+        return "interruption"
+    if "<pasted_content" in t:
+        return "mixed" if PASTED.sub("", t).strip() else "pasted"
+    return "human"
+
+
 def scrub(path: Path) -> int:
     """Mask what `private` masks in a log already written; the lines changed."""
     if not path.exists():
@@ -117,7 +147,7 @@ def log_event(kind: str, **data) -> None:
             world = None
         LOGS.mkdir(exist_ok=True)
         with EVENTS.open("a") as fh:
-            fh.write(private(json.dumps({"ts": now_iso(), "kind": kind, "world": world, "req": current_request(),
+            fh.write(mask(json.dumps({"ts": now_iso(), "kind": kind, "world": world, "req": current_request(),
                                          **data}, default=str)) + "\n")
     except OSError:
         pass
@@ -184,6 +214,7 @@ class Usage:
         self.models: dict = defaultdict(Counter)
         self.tools: Counter = Counter()
         self.tool_ids: set = set()
+        self.peak = 0
 
     def add(self, row) -> list[dict]:
         msg = row.get("message") or {}
@@ -197,6 +228,8 @@ class Usage:
             m["cache_read"] += (u.get("cache_read_input_tokens") or 0)
             m["output"] += (u.get("output_tokens") or 0)
             m["thinking"] += ((u.get("output_tokens_details") or {}).get("thinking_tokens") or 0)
+            self.peak = max(self.peak, (u.get("input_tokens") or 0) + (u.get("cache_creation_input_tokens") or 0)
+                            + (u.get("cache_read_input_tokens") or 0))  # context sent with one call
         uses = []
         for block in msg.get("content") or []:
             if isinstance(block, dict) and block.get("type") == "tool_use" \
@@ -208,7 +241,7 @@ class Usage:
 
     def as_dict(self) -> dict:
         return {"models": {k: dict(v) for k, v in self.models.items()},
-                "tools": dict(self.tools)}
+                "tools": dict(self.tools), "peak_context_tokens": self.peak}
 
 
 def _file_change(block) -> dict | None:
@@ -343,7 +376,7 @@ def _agent(path: Path) -> dict:
     meta_path = path.with_suffix(".meta.json")
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
     usage, times, credit = Usage(), [], Credit()
-    files, prompt = [], None
+    files, prompt, meta_brief = [], None, None
     for line in path.open():
         try:
             row = json.loads(line)
@@ -353,6 +386,8 @@ def _agent(path: Path) -> dict:
             times.append(t)
         if prompt is None and row.get("type") == "user" and not row.get("isMeta"):
             prompt = _text((row.get("message") or {}).get("content"))  # the brief as the agent got it
+        elif meta_brief is None and row.get("type") == "user" and row.get("isMeta"):
+            meta_brief = _text((row.get("message") or {}).get("content"))  # some agents get it as a meta row
         credit.row(row)
         if row.get("type") == "assistant":
             for block in usage.add(row):
@@ -362,7 +397,9 @@ def _agent(path: Path) -> dict:
     return {"id": path.stem.removeprefix("agent-"), "type": meta.get("agentType"),
             "description": meta.get("description"), "model": meta.get("model"),
             "tool_use_id": meta.get("toolUseId"), "subagent_type": meta.get("agentType"),
-            "prompt": private(prompt) if prompt else None,
+            "prompt": mask(prompt or meta_brief) if (prompt or meta_brief) else None,
+            "brief_from_meta_row": bool(meta_brief and not prompt),
+            "brief_chars": len(prompt or meta_brief) if (prompt or meta_brief) else None,
             "start": min(times) if times else None, "end": max(times) if times else None,
             "seconds": round(max(times) - min(times), 1) if times else None,
             "files_changed": files, **usage.as_dict(),
@@ -389,27 +426,54 @@ def parse_session(path: Path) -> list[dict]:
             cur["seconds"] = round(cur["end"] - cur["start"], 1)
             turns.append(cur)
 
+    def new(text: str, uuid, t: float, row: dict) -> dict:
+        cls = input_class(text)
+        return {"schema": SCHEMA, "session": session, "turn": uuid, "start": t,
+                "kind": {"command": "command", "human": "prompt", "pasted": "prompt", "mixed": "prompt"}
+                .get(cls, "notification"), "input_class": cls, "derived": ["kind", "input_class"],
+                "prompt": mask(text), "prompt_chars": len(text), "prompt_words": len(text.split()),
+                "claude_code_version": row.get("version"), "hook_ended": False,
+                "first_reply_seconds": None, "files_changed": [], "agents": [], "denied": 0,
+                "tool_errors": 0, "compactions": 0, "_usage": Usage(), "_credit": Credit(), "_times": [t]}
+
+    queued = None  # a prompt queued before a hook may end it unseen by the model
     for line in path.open():
         try:
             row = json.loads(line)
         except ValueError:
             continue
         t = _ts(row)
+        if row.get("type") == "queue-operation" and row.get("operation") == "enqueue" \
+                and isinstance(row.get("content"), str):
+            queued = (row["content"], t)
+            continue
+        if row.get("type") == "system" and row.get("preventContinuation") and queued:
+            close()  # the prompt hook did the request itself (a quick phrase): a turn with no reply
+            cur = new(queued[0], row.get("uuid"), t or queued[1], row)
+            cur["hook_ended"] = True
+            close()
+            cur, queued = None, None
+            continue
+        if row.get("type") == "system" and row.get("subtype") == "compact_boundary" and cur:
+            cur["compactions"] += 1
         if row.get("type") == "user" and not row.get("isMeta") and not row.get("isSidechain"):
+            queued = None
             text = _text((row.get("message") or {}).get("content"))
             if text is not None and t is not None:
                 if text.lstrip().startswith(("<local-command-stdout", "<local-command-caveat")):
                     pass  # output of the command just run: part of that turn
                 else:
                     close()
-                    cur = {"session": session, "turn": row.get("uuid"), "start": t,
-                           "kind": _kind(text), "prompt": private(" ".join(text.split())[:2000]),
-                           "first_reply_seconds": None, "files_changed": [], "agents": [],
-                           "denied": 0, "_usage": Usage(), "_credit": Credit(), "_times": [t]}
+                    cur = new(text, row.get("uuid"), t, row)
                     if cur["kind"] == "command" and (m := COMMAND.search(text)) \
                             and bare_skill(m.group(1)) in known_skills:  # a skill typed as /name
                         cur["_credit"].invoked[bare_skill(m.group(1))] += 1
                     continue
+            elif cur is not None:
+                content = (row.get("message") or {}).get("content")
+                if isinstance(content, list):
+                    cur["tool_errors"] += sum(1 for b in content if isinstance(b, dict)
+                                              and b.get("type") == "tool_result" and b.get("is_error"))
         if cur is None:
             continue
         if t is not None and row.get("type") in ("assistant", "user"):  # not bookkeeping written later
@@ -424,8 +488,9 @@ def parse_session(path: Path) -> list[dict]:
                 if block.get("id") in agents:
                     agent = agents.pop(block["id"])
                     inp = block.get("input") or {}
-                    if isinstance(inp.get("prompt"), str):  # the full brief, as Claude wrote it
-                        agent["prompt"] = private(inp["prompt"])
+                    if isinstance(inp.get("prompt"), str) and inp["prompt"].strip():  # the full brief, as Claude wrote it
+                        agent["prompt"] = mask(inp["prompt"])
+                        agent["brief_chars"] = len(inp["prompt"])
                     if inp.get("subagent_type"):
                         agent["subagent_type"] = inp["subagent_type"]
                     cur["agents"].append(agent)
@@ -441,8 +506,15 @@ def parse_session(path: Path) -> list[dict]:
 def collect(source: Path | None = None) -> int:
     """Copy new and changed sessions' turns into logs/turns.jsonl. Returns how
     many turns are stored."""
+    archive = source is None  # only the real transcripts go to the private archive
     source = source or projects_dir()
-    LOGS.mkdir(exist_ok=True)
+    RESEARCH.mkdir(parents=True, exist_ok=True)
+    if archive and source.is_dir():
+        try:
+            from .research import preserve
+            preserve(source)
+        except OSError:
+            pass
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     if state.get("_version") != VERSION:  # backfill: read again whatever is still on disk
         state = {"_version": VERSION}
@@ -473,6 +545,50 @@ def collect(source: Path | None = None) -> int:
         tmp.replace(TURNS)
         STATE.write_text(json.dumps(state))
     return len(stored)
+
+
+def _last_version(transcript: str | None) -> str | None:
+    """The Claude Code version on the transcript's latest rows."""
+    try:
+        with open(transcript, "rb") as fh:
+            fh.seek(max(0, os.path.getsize(transcript) - 65536))
+            tail = fh.read().decode(errors="ignore").splitlines()
+    except (OSError, TypeError):
+        return None
+    for line in reversed(tail):
+        try:
+            if v := json.loads(line).get("version"):
+                return v
+        except (ValueError, AttributeError):
+            continue
+    return None
+
+
+def record_conditions(event: str, hook: dict) -> dict | None:
+    """One line in logs/research/conditions.jsonl: at a session's start, and at a turn's end only
+    when an instruction file changed since the session's last line. Content goes to the private
+    archive; the line holds fingerprints."""
+    from . import research
+    session = hook.get("session_id")
+    found = research.conditions(REPO, projects_dir() / "memory")
+    last = None
+    if CONDITIONS.exists():
+        for line in CONDITIONS.open():
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if r.get("session") == session:
+                last = r
+    if event == "stop" and last and last.get("fingerprint") == found["fingerprint"]:
+        return None
+    row = {"ts": now_iso(), "event": "start" if event == "start" else ("change" if last else "first-seen"),
+           "session": session, "source": hook.get("source"), "model": hook.get("model"),
+           "claude_code_version": _last_version(hook.get("transcript_path")), **found}
+    RESEARCH.mkdir(parents=True, exist_ok=True)
+    with CONDITIONS.open("a") as fh:
+        fh.write(json.dumps(row, default=str) + "\n")
+    return row
 
 
 # ---- worlds ------------------------------------------------------------------

@@ -1,7 +1,45 @@
 # Craft with Claude
 
+## Operating principles
+
+1. Optimise for the best finished result at the lowest
+   reasonable total cost, including mistakes and rework.
+
+2. Use the simplest effective method. Choose scripts,
+   direct reasoning, models and agents according to the task.
+
+3. Automate repetitive mechanical work when automation
+   costs less than doing the work directly.
+
+4. Delegate when independent judgement, specialist
+   expertise or parallel execution improves the outcome.
+
+5. Validate correctness early. Preview creative work,
+   inspect the result and iterate before scaling.
+
+6. Fix systemic problems at their source.
+
+7. Act autonomously within authorised boundaries.
+   Ask when a decision has significant consequences
+   or genuinely requires the user's judgement.
+
+8. Protect private information, existing work,
+   player experience and world integrity.
+
+9. Keep communication concise. Surface important
+   decisions, failures, risks and uncertainties.
+
+10. Apply documentation, attribution and publication
+    requirements according to the intended audience.
+
+11. Treat historical lessons as guidance unless they
+    protect a continuing safety or technical constraint.
+
+12. Do not create permanent rules from isolated mistakes
+    without explicit approval.
+
 You build in a live Minecraft world (Paper 26.3, Java + Bedrock via Geyser) over RCON.
-Requests often arrive by voice from a phone, so act without asking unless something is destructive.
+Requests often arrive by voice from a phone (principle 7 decides when to ask).
 
 ## Layout
 
@@ -39,7 +77,7 @@ Everything is `python3 -m bridge <command>`: `python3 -m bridge --help` and `doc
 
 ## Feedback in the game
 
-A hook shows every game prompt in the game the moment it arrives, and another closes it when your turn ends. For any build, your first command is `bridge status start "<request in a few words>" --doing "<what you are about to do>" --eta MINUTES` with where it goes (`--look`, `--distance N`, `--on <name>` or `--at X Y Z`). It prints the `--at X Y Z --facing F` to build with: use exactly that, since the player may move. Then put a quick sketch at the spot with a short `spec` so the player sees where it is happening. Update with `status agent claude "<now doing>"`; give an agent its own bar with `status agent <name> "<step>"` (no text removes it). The top bar shows the player's own words; a bar's step shows three words at most, so write steps of three words ("laying the base"); end with `status done "<answer in one sentence>"` or `status fail "<why>"`.
+A hook shows every game prompt in the game the moment it arrives, and another closes it when your turn ends. For any build, your first command is `bridge status start "<request in a few words>" --doing "<what you are about to do>" --eta MINUTES` with where it goes (`--look`, `--distance N`, `--on <name>` or `--at X Y Z`). It prints the `--at X Y Z --facing F` to build with: use exactly that, since the player may move. For a build that takes more than a moment, put a quick sketch at the spot with a short `spec` so the player sees where it is happening. Work that is not a build needs no status bar or sketch. Update with `status agent claude "<now doing>"`; give an agent its own bar with `status agent <name> "<step>"` (no text removes it). The top bar shows the player's own words; a bar's step shows three words at most, so write steps of three words ("laying the base"); end with `status done "<answer in one sentence>"` or `status fail "<why>"`.
 
 **Quick phrases** (`app/bridge/fast.py`) are done by the prompt hook before you see the prompt, and the prompt ends there. You hear of them with your next prompt, already done: do not do them again. To add a phrase, add a pattern and a test there.
 
@@ -47,23 +85,19 @@ A hook shows every game prompt in the game the moment it arrives, and another cl
 
 - `WORLD_CONFIG.md` holds the world's rules (blocks, Bedrock, fluids, backups, deploys). They bind every build, yours included; the bridge refuses or fixes what code can check.
 - "Me" is the first `MC_PLAYER` online, else the only player online. Bedrock names start with `.`.
-- **Credit everyone whose work went in.** Reports and credits name every agent and skill used, each with its effort (time, tokens, tool calls) and usage (runs, loads), and, through them, the person whose technique it practises and the sources that technique was studied from (`docs/<role>/<name>.md`: videos, books, interviews). Block counts alone are not credit: ground dwarfs design work. `bridge report` and `app/generators/f1_credits.py` produce them from the logs.
+- **Credit what goes out.** Published reports, credits and released builds name, after Nathan Verrill who directs the work and Claude who coordinates it, the agents, skills, people and sources whose work went in (`docs/<role>/<name>.md`), with effort figures where the logs have them (`bridge report`, `app/generators/f1_credits.py`); never invent figures. Internal work needs no credit write-up, but licence-required attribution and data provenance are always kept.
 - Not a build (teleport, time, weather, game mode, items, mobs, game rules): one `cmd` and a one-sentence reply.
 - "There", "on that hill", "where I'm looking": `--look`.
 - Changing a build ("add a tower", "make it taller"): `list`, then `--on <name>`. "Another one": `put app/builds/<name>.nbt --look` for a grid build, `again` for a spec. "Undo that": `undo` (newest); any other build by its number, `undo "#4"`, never by name.
 - A request in another language: do it as asked (commands stay in English); first command `status agent claude "Translating from <Language>"`; the reply starts "Translated from <Language>:" with the request in English. In language-only mode, follow the hook's note.
 - **An artwork by name is that artwork; a technique is a technique.** "The Mona Lisa", "Starry Night": reproduce that exact work from an image in `app/art/` (gitignored); if it is not there, ask for the file or for leave to fetch it from Wikimedia Commons. On a wall it is `mural` (96 to 160 wide reads well; `--preview-only` to check first); "as a real place" or "in 3D" goes to a builder with the image as reference. Say once if the work is still under copyright (maker died less than 70 years ago). "In the style of" a maker, or "using their technique", is that person's agent working in their way, not a copy.
-- Plain things where style does not matter (a platform, a wall, a marker, a quick change) or when speed is asked: one `spec` yourself, no agent. Anything more is a designed build (below).
+- Plain things where style does not matter (a platform, a wall, a marker, a quick change) or when speed is asked: one `spec` yourself. Use a builder agent (below) when its design judgement is worth the overhead.
 - If no tool fits, add a tested generator to `app/bridge/builds.py` or send `fill`/`setblock` with `cmd`. Keep each `/fill` under 32768 blocks.
-- **Efficiency before brute force.** During long or repeated work (many circuits, many agents, many passes), stop from time to time and ask whether it can be done more cheaply: a shared script or bridge command instead of each agent adapting its own copy, a better check that cuts false alarms before agents judge them, skipping agents where nothing is left to do, offline writes when nobody is playing, more in parallel where nothing contends. When the same thing has been done by hand or copied twice, centralize it (in `app/bridge/` or `app/generators/`, tested) before the third time.
-- **Watch token use; scripts over AI.** Check agents' token use as work goes (each task notification gives it). When agents are spending heavily on work that is mechanical (comparing, measuring, restoring, applying a known fix), stop and write a script or bridge command for it instead, and keep agents for judgement and design. Tell the person when spend is climbing and what would cut it.
-- **Never use an LLM where a deterministic script will do.** No agent, model call or AI judgement for anything a script can compute, check, convert, fetch or place. Keep it simple: the smallest script that works, no speculative structure.
-- **Agents design; scripts build.** An agent's run is for choices that need a person's technique: a landmark, a style, a palette, where the eye goes. What follows from data is a shared script, run with no agent: the track from the map's centre line (width, kerbs, pit lane), the ground from elevation data (surface only, see `WORLD_CONFIG.md`), buildings extruded from map footprints in a style chosen once per place, and checks with a pass/fail threshold so an agent sees only real failures. An agent hands over a small config or a landmark generator and exits; it does not stay running while blocks go in.
-- **Cheapest model that can do the job.** Mechanical agent work (fixes, tile passes, applying a known change) runs on a cheaper model (`model: "haiku"` or `"sonnet"`); the most capable model is for design and judgement.
-- **Quiet output.** Commands and scripts print a one-line summary, with detail in a file; agents and the coordinator never read large logs, diffs or check results into their context, and never poll. Long reports of figures are scripts (like `app/generators/f1_numbers.py`), not exploration in the conversation.
+- **Scripts and agents by fit (principles 2-4).** What follows from data (track, ground, footprint buildings, checks with pass/fail thresholds) is usually a shared script; agents are for design, critique, research, debugging, independent review and verification, exploration and parallel work when that justifies their overhead, and may inspect and refine their own results. Pick the model by the task's complexity and consequences. On long or repeated work, check token spend and whether a shared script or bridge command would cut it; abstract once a real repeating pattern appears.
+- **Quiet output.** Commands print a one-line summary with detail in a file; don't read large logs, diffs or check results into context. Waits are bounded (timeouts, background tasks), never open-ended.
 - Never deploy unless explicitly asked. Deploys go through `/deploy`. Never attach world files to a release of this (public) repo: world releases (`bridge release`) go only to the private repo `nathanverrill/craft-with-claude-worlds` as GitHub Releases, and carry no player data.
 - "Who do I friend on Xbox?": dev is `DEV_GAMERTAG`, production (Apex) is `APEX_GAMERTAG`; say which is which.
-- Every page, report or document about this project carries at the top, always visible: "Craft with Claude · © 2026 Nathan Verrill · github.com/nathanverrill/craft-with-claude · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang."
+- Every published page, report or document about this project (not internal notes or working files) carries at the top, always visible: "Craft with Claude · © 2026 Nathan Verrill · github.com/nathanverrill/craft-with-claude · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang."
 - Reply in one short sentence, e.g. "Built a 120-block Eiffel Tower 20 blocks north of you." The game already announces done or failed.
 
 ## Designed builds
@@ -77,6 +111,8 @@ A builder starts with no context, so its prompt carries what it needs; it reads 
 - to build in passes, each put with `bridge put <file> --at ... --facing ... --say "..." --by <its name>` as soon as it is written, so the build grows while it works, and checked with `bridge compare <file> --at ... --facing ...`;
 - `status agent <name> "<step in three words>"` as it goes, `status agent <name>` at the end, never `status done`; a reply of a few lines.
 
+For significant creative or procedural work, preview a representative piece, inspect it, refine and only then scale (a whole circuit, every circuit): a generator that runs is not proof the build is good. Trivial work needs none of this.
+
 How the world's rules are met is up to whoever builds; `world-check` can review a build against them when that helps.
 
 Voice mishears names: "Falling water" is Fallingwater; "Sid Meier"/"Sid Mead" is Syd Mead; "Green"/"Grain" is Grian; "Star"/"Good Times" is Scar; "Zone X"/"Z Onex" is zOnex; "Trixie Motel" is Trixie Mattel; "Modrion"/"Mondrion" is Mondrian; "Dally"/"Dolly"/"Salvador" is Dalí; "Liechtenstein"/"Roy" is Lichtenstein; "Monay" is Monet (not Manet); "Pearlescent Moon" is Pearl; "B dubs"/"BdoubleO" is Bdubs; "Mythical Sausage" is Sausage; "Sin"/"Synno" is synn0; "Zay Pixel" is Zaypixel; "Cortez" is Cortezerino; "Shenoi" is Shenoy; "Saw Ya"/"Sawyer" is Sawaya; "Rock"/"Rok Kobe"/"Cobe" is Kobe; "Tiny Bricks"/"Tiny Brick City" is tinybrick; "Taylor"/"Wayne Taylor" is Tyler; "Bernard"/"Berrard" is Berard; "Sorry El"/"Ariel" is Sariel; "Alleman"/"JK Brickworks" is Allemann; "Alfin" is Alphin; "Brega"/"Breguette" is Breguet; "Journey"/"FP Journey" is Journe; "Do four"/"Dufore" is Dufour; "Grim thorp" is Grimthorpe; "Click spring" is Clickspring; "Lang" is Lange; "Patek" is Philippe; "Vouti" is Voutilainen; "Adam's Apple"/"Adams Apples"/"Adam Apple" is AdamsApple.
@@ -89,6 +125,6 @@ Voice mishears names: "Falling water" is Fallingwater; "Sid Meier"/"Sid Mead" is
 
 ## Development
 
-- Tests: `cd app && python3 -m pytest` (no server needed). Requirements are declared in `app/pyproject.toml`.
-- Test only what is consequential: logic that could quietly break a world, a build, a credit or a secret, or that has broken before. Passing a setting through, a new flag, a message or other plumbing needs no test of its own.
+- Tests: `cd app && .venv/bin/python -m pytest -q` (the gitignored venv in `app/.venv`; no server needed). Requirements are declared in `app/pyproject.toml`.
+- Test deterministic logic and invariants as early as useful (coordinate transforms, dimensions, heights, continuity, clearance, boundaries, destructive writes), and add a regression test for any recurring or consequential failure. Skip test scaffolding for disposable experiments and plumbing. Subjective quality is judged by looking. Never claim a check that did not run.
 - The bridge is standard library only, except the optional live-connection client (mcpq) in `app/.deps`. Don't add dependencies without a reason.

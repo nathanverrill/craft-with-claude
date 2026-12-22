@@ -8,6 +8,9 @@ build turns this data into a world, and nothing else goes in.
 
 ## The rules
 
+- **Best source first.** National LiDAR and official footprints before global defaults.
+- **Temporary street layouts.** Off-season aerial photos can't settle them; use race-week evidence (dated race-week imagery, an official map, F1 positions).
+
 - **Fetch only with the person's go.** Every fetch command needs `--online` (or a script that is run
   on purpose). Without it, the bridge reads only its cache and contacts nothing.
 - **Fetch once, keep it, credit it.** Raw data goes into the **private** data repo, never into this

@@ -115,7 +115,7 @@ def cmd_heard() -> None:
         print("Since your last turn, the fast path did these in the game, without you (they are "
               "in `bridge list` and can be undone): " + " | ".join(untold))
     if not is_game_request(prompt):
-        stats.log_event("heard", prompt=prompt[:500], shown=False, game=False)
+        stats.log_event("heard", prompt=prompt[:500], shown=False, game=False, words=len(prompt.split()), chars_collapsed=len(prompt))
         return  # about the project, not the game: nothing to show in it
     shown_in_game = False
     try:
@@ -151,7 +151,7 @@ def cmd_heard() -> None:
     except (RconError, OSError):
         pass
     finally:
-        stats.log_event("heard", prompt=prompt[:500], shown=shown_in_game)
+        stats.log_event("heard", prompt=prompt[:500], shown=shown_in_game, words=len(prompt.split()), chars_collapsed=len(prompt))
 
 
 LOOKING = ("list", "tps", "data get", "bossbar", "title", "tellraw", "execute as", "forceload query")

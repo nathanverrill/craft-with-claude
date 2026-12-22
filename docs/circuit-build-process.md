@@ -6,7 +6,7 @@ The process for every circuit, set by Nathan on 2026-12-21. The appendix maps to
 
 The world is the output of the process, not a source of information for subsequent steps. All decisions about what belongs where are made before construction begins.
 
-Agents design. Scripts construct. Tests verify.
+Agents design. Scripts construct. Tests verify. This is the preferred architecture; use another approach where it is clearly better.
 
 ## 1. Acquire the data
 
@@ -90,6 +90,8 @@ Agent outputs are reusable designs and configurations, not edits to a live world
 Every design must respect the spatial envelope allocated to it.
 
 ## 6. Generate complete objects
+
+Each building is a closed whole object, never cut in place by another feature; saves are per landmark and per district, not per building.
 
 Deterministic scripts generate everything from the approved plan and designs.
 

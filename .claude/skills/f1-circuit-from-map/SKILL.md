@@ -9,7 +9,9 @@ The goal is that someone who knows the circuit recognises it at once: the lap's
 shape, its climbs and drops, and the landmarks along it. Read `real-world-data`,
 `real-terrain` and `osm-structures` first: they cover the go, the fetching, the
 `Frame`, the ground and the buildings. This skill is the order of work and what
-matters for a circuit.
+matters for a circuit. The current process is `docs/circuit-build-process.md`
+and the data and its sources are in `docs/circuit-data.md`; where they differ
+from this skill, they win.
 
 ## Before building
 

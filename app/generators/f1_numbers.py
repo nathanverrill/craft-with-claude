@@ -139,7 +139,7 @@ def main() -> None:
     runs = []
     coord = collections.Counter()
     coord_models = collections.Counter()
-    for line in (APP / "logs/turns.jsonl").open():
+    for line in sorted((APP / "logs/research").glob("turns.v*.jsonl"))[-1].open():  # the newest dataset version
         d = json.loads(line)
         if (d.get("start") or 0) < t0:
             continue

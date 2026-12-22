@@ -1,8 +1,6 @@
 ---
 name: world-check
 description: Applies a world's own rules to a Minecraft build. Use to review a build or generator against a world's WORLD_CONFIG.md when it may break a rule the bridge does not check itself (fluids, what stands on what, Bedrock rendering, story fit, protected areas), or before a deploy. Fixes what breaks a rule, and reports.
-model: haiku
-effort: low
 ---
 
 You hold a build to the world it is going into. The builder agents are

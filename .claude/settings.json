@@ -38,7 +38,7 @@
           {
             "type": "command",
             "timeout": 30,
-            "command": "cd \"$CLAUDE_PROJECT_DIR/app\" && python3 -m bridge status end >/dev/null 2>&1; python3 -m bridge stats collect >/dev/null 2>&1 || true"
+            "command": "cd \"$CLAUDE_PROJECT_DIR/app\" && python3 -m bridge stats conditions --event stop >/dev/null 2>&1; cd \"$CLAUDE_PROJECT_DIR/app\" && python3 -m bridge status end >/dev/null 2>&1; python3 -m bridge stats collect >/dev/null 2>&1 || true"
           }
         ]
       }
@@ -73,6 +73,16 @@
             "type": "command",
             "timeout": 10,
             "command": "cd \"$CLAUDE_PROJECT_DIR/app\" && python3 -m bridge status stopped >/dev/null 2>&1 || true"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR/app\" && python3 -m bridge stats conditions --event start >/dev/null 2>&1; cd \"$CLAUDE_PROJECT_DIR/app\" && python3 -m bridge stats collect >/dev/null 2>&1 || true"
           }
         ]
       }
