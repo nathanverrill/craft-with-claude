@@ -1,107 +1,254 @@
-# How a circuit is built: the rules and the process
+# How a circuit should be built
 
 > Craft with Claude · © 2026 Nathan Verrill · [github.com/nathanverrill/craft-with-claude](https://github.com/nathanverrill/craft-with-claude) · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
-Written 2026-12-21 from Monaco (`monaco05`, world `world-v11`, 1 block = 0.5 m), as it is actually done
-today, so the process can be judged and simplified. Section 4 says where the complexity comes from.
+The process for every circuit, set by Nathan on 2026-12-21. The appendix maps today's scripts onto it.
 
-## 1. The rules
+The world is the output of the process, not a source of information for subsequent steps. All decisions about what belongs where are made before construction begins.
 
-From `WORLD_CONFIG.md`, `CLAUDE.md`, and decisions made in conversation.
+Agents design. Scripts construct. Tests verify.
 
-| Rule | Where it comes from |
+## 1. Acquire the data
+
+Download and retain the source data once.
+
+- OpenStreetMap: roads, building footprints, parks, coastline and infrastructure.
+- LiDAR: ground elevation, roof heights, canopy heights and unmapped features.
+- Aerial photography: feature identification and architectural references.
+- MultiViewer: circuit route and corner locations.
+- OpenF1: independent validation and lap replay.
+- FIA and circuit operators: circuit dimensions, features and race-day infrastructure.
+
+Record each source's date, resolution, licence and provenance.
+
+Nothing needs to be downloaded again unless the source data is deliberately updated.
+
+## 2. Establish the circuit
+
+Create a common coordinate system in real-world metres.
+
+- Establish the geographic boundaries.
+- Determine the circuit centreline.
+- Establish track widths, elevation, kerbs, barriers, runoffs and pit lanes.
+- Define tunnels, bridges and track clearance volumes.
+- Align telemetry to the geographic coordinate system.
+- Validate circuit geometry against independent data.
+
+Keep all measurements in metres until the final conversion to Minecraft blocks. The circuit should not depend on Minecraft's scale or coordinate system.
+
+## 3. Identify everything that exists
+
+Process the source data into a catalogue of geographic features.
+
+- Terrain.
+- Water.
+- Roads.
+- Buildings.
+- Landmarks.
+- Trees and vegetation.
+- Boats.
+- Race-day infrastructure.
+- Street furniture.
+
+Use OpenStreetMap for known footprints and LiDAR for heights and discovering additional features. Use aerial photography where classification is uncertain.
+
+Each feature gets an identifier, geometry, height, type and source.
+
+At this point, nothing has been built.
+
+## 4. Plan the entire circuit
+
+Resolve the spatial relationships between every feature.
+
+- Reserve the track and its required clearance.
+- Reserve landmark plots.
+- Reserve race-day infrastructure.
+- Resolve overlapping building footprints.
+- Identify where trees, boats and street furniture belong.
+- Determine where terrain must support structures.
+- Identify legitimate vertical overlaps, including tunnels and bridges.
+
+Use one authoritative spatial plan. Ordinary objects can be assigned horizontal footprints; vertically overlapping objects also receive height ranges.
+
+Resolve all conflicts here, not during construction.
+
+A building that conflicts with the track is redesigned, relocated or excluded before it is generated. It is never cut apart afterwards.
+
+## 5. Design
+
+Agents make decisions that require architectural or artistic judgment.
+
+- Design individual landmarks.
+- Establish district architectural styles.
+- Design recognisable streetscapes.
+- Select materials, colours, windows, roofs and architectural details.
+- Design race-day infrastructure where source information is incomplete.
+- Establish viewpoints and visual priorities.
+
+Agent outputs are reusable designs and configurations, not edits to a live world.
+
+Every design must respect the spatial envelope allocated to it.
+
+## 6. Generate complete objects
+
+Deterministic scripts generate everything from the approved plan and designs.
+
+| Generator | Output |
 | --- | --- |
-| Real place at real scale: map footprints (OpenStreetMap), laser-scan heights (IGN LiDAR), track from MultiViewer + OSM | the circuit plan |
-| Never squash a map sideways; height problems are solved another way | Nathan |
-| Surface only: the top and what holds it up, never deep fills | `WORLD_CONFIG.md` |
-| Nothing floats | `WORLD_CONFIG.md` (`floating.py`) |
-| Nothing in the track or its air; anything over the road leaves a mounted player 5+ blocks | `WORLD_CONFIG.md`, Nathan |
-| Bedrock players must see it right (no Java-only blocks) | `WORLD_CONFIG.md` |
-| Each ordinary building is one whole object: closed walls from the ground to the roof | Nathan, 2026-12-21 |
-| Never cut a building in the world; settle conflicts in the plan, then draw it whole | Nathan, 2026-12-21 |
-| Check every building before it is written | Nathan, 2026-12-21 |
-| The world is the output of scripts from stored inputs; no hand patches | Nathan, 2026-12-21 |
-| Save `.nbt` per landmark and per area (district), not per building | Nathan, 2026-12-21 |
-| Agents design (landmarks, styles); scripts build everything that follows from data | `CLAUDE.md` |
-| The lap replay must be smooth: it is the showcase | Nathan |
-| Inputs never go in the public repo: they live in the private data repo (`app/data`) | `CLAUDE.md` |
+| Terrain | Ground surfaces and supporting material |
+| Water | Sea, harbours and waterways |
+| Circuit | Track, kerbs, barriers, runoffs and pit lane |
+| Buildings | Complete ordinary buildings |
+| Landmarks | Individually designed structures |
+| Infrastructure | Grandstands, garages, gantries and bridges |
+| Vegetation | Trees, parks and landscaping |
+| Boats | Complete vessels |
+| Street life | Lamps, terraces, signs and awnings |
 
-## 2. The inputs
+Each generator:
 
-All in the private data repo, checked out at `app/data` (fetched once, never again):
+- Reads the spatial plan and its relevant inputs.
+- Produces complete objects.
+- Respects its allocated space.
+- Uses Bedrock-compatible materials.
+- Does not read or modify the Minecraft world.
+- Does not need to know what another generator has already produced.
 
-- OpenStreetMap extract: roads, building footprints, coastline, parks.
-- IGN LiDAR: bare ground and surface heights, 0.5 m (`ign_ground.json`, `ign_surface.json`).
-- IGN aerial photos (zoom 19): only to tell trees from roofs, and for people to look at.
-- MultiViewer track trace, OpenF1 pole lap (positions, speed, timing).
+The generators can run independently and, where useful, in parallel.
 
-And in the main repo: `frame.json` (where the circuit sits), `track.json` (the centre line),
-`track_config.json` (widths, kerbs, barriers), `styles.json` (district styles, landmark list),
-`raceday.json` (stands, garages, gantry), `landmarks/*.py` (one generator per landmark).
+## 7. Validate before construction
 
-## 3. The process as it stands
+Check every generated object against the rules.
 
-Each step is a script in `app/generators/circuit/`. Writes go into the world's files with the server
-stopped, after a backup.
+- It fits within its allocated space.
+- It stands on an appropriate supporting surface.
+- It does not obstruct the track.
+- It respects reserved clearance volumes.
+- Its walls and roof are complete where required.
+- Its materials are compatible with Bedrock.
+- It does not conflict with another object.
 
-| # | Step | Script | Writes the world? |
-| --- | --- | --- | --- |
-| 1 | Scan rasters from the IGN files | `frame.py` | no |
-| 2 | Track plan and the strip mask (the columns the track owns) | `strip.py plan` | no |
-| 3 | Ground and sea for every column | `ground.py` | yes |
-| 4 | The track strip: road, kerbs, barriers, run-off, pit lane | `strip.py write` | yes |
-| 5 | Harbours (boats the scan called land turned back to sea) | `sea.py`, `ground.py --harbour` | yes |
-| 6 | Trees from the scan's canopy | `trees.py` | yes |
-| 7 | Boats from the scan's surface over water | `boats.py` | yes |
-| 8 | Race-day kit: stands, garages, gantry, marshal posts, footbridges; clears 30 m over the road | `raceday.py` | yes |
-| 9 | Tunnel dressing; cliff faces beside the road | `tunnel.py`, `skirt.py` | yes |
-| 10 | Landmarks, each by a builder agent, placed with `bridge put` | `landmarks/*.py` | yes |
-| 11 | Street life: lamps, awnings, terraces, flags; trackside boards | `streetlife.py`, `ads.py` | yes |
-| 12 | View lines (trees cut between viewpoints and landmarks) | `viewline.py` | yes |
-| 13 | **Town:** every ordinary building, whole (replaces `buildings.py`, `rework.py`, `regreen.py`, `restrip.py`'s building part) | `town.py` | yes |
-| 14 | Clean-up: floating blocks, leftover status beacons | `floating.py --fix`, `bridge beacons --clear` | yes |
-| 15 | Checks and validation against independent data | `checks.py`, `validate.py` | no |
-| 16 | Lap replay | `playback.py build/check/play` | no (temporary datapack) |
-| 17 | Release to the private worlds repo | `bridge release` | no |
+Check the spatial plan and generated objects together.
 
-### What `town.py` does, in order
+Failures are corrected in the plan, design or generator. They are never repaired by editing the world.
 
-1. Take every footprint (OSM buildings, then smooth scan patches the map lacks, minus photo-green).
-2. Remove from each footprint the columns something else owns: the track, the race-day kit and its
-   keep boxes, the landmarks plus 6 blocks, and the sea.
-3. Drop slivers 2 cells wide or less; each remaining part of 24+ cells is a building.
-4. Draw it with `buildings.py`'s design (district style, roof on at most 3 levels from the scan).
-   Over the tunnel, columns with no room above the tunnel's roof leave the footprint and it is drawn
-   again. Outer walls are carried down to the ground.
-5. Check it: inside its footprint, not on the track, outer walls closed, standing on the ground.
-   A failure is left out and listed (`out/circuit/<slug>/town_plan.json`).
-6. Write: reset every old building column to air and lay the ground again; old building columns
-   over the sea go back to water with their boats; then write every passing building.
-7. Save one `.nbt` per district (`app/builds/<slug>/town/all-<district>.nbt`, `index.json`).
+## 8. Compose the world
 
-## 4. Why it is complicated
+One compositor assembles the validated objects into a new, empty world.
 
-- **The world is edited in place by 15 writing steps that overlap.** Each later step clears or
-  overwrites columns an earlier one wrote (step 8 clears 30 m over the road; 10, 11, 12 cut into
-  trees and buildings). Every fix then has to know what every other step left behind. That is the
-  root of the broken buildings and of most of `town.py`'s extra rules (the reset, the keep boxes,
-  the sea and boat restore, the floating clean-up).
-- **Ownership is decided in five places** (`strip_mask`, the kit's keep boxes, landmark footprints,
-  the ground's sea mask, the green mask), each by its own script.
-- **The scan is used for shape as well as height**, so scan noise (boats read as buildings, trees
-  read as roofs, spikes, contour bands) needs a correction step each.
+The compositor handles:
 
-## 5. The simpler process this points to
+- Conversion from real-world metres to Minecraft blocks.
+- Chunk allocation.
+- Placement of terrain and complete objects.
+- Writing world files.
+- District-level NBT exports.
+- Landmark-level NBT exports.
+- Build manifests and attribution records.
 
-1. **One ownership map, made first.** Every column gets exactly one owner from the inputs: track,
-   sea, landmark, kit, building (with its id), park/tree, open ground. Every later step reads it;
-   nothing decides ownership again.
-2. **Each step writes only its own columns, once.** Ground under everything; then each owner's
-   object whole: the track, each building, each landmark, the kit, trees, boats. No step clears
-   another's columns, so there is nothing to reset, restore or clean up.
-3. **Compose from nothing.** The circuit's box is written from the inputs into an empty world in one
-   run; a change means rerunning the compose, not patching.
-4. **Scan for heights only.** Shapes come from footprints and the ownership map; the scan gives
-   heights (ground, roof levels, canopy tops).
-5. **Checks gate the write.** Per object before writing (closed, grounded, in its columns), and the
-   world after (floating, track clearance, replay path).
+The compositor does not make design decisions or resolve spatial conflicts.
+
+It simply constructs what has already been planned and verified.
+
+## 9. Validate the completed world
+
+Run automated checks against the actual generated world.
+
+- Floating blocks.
+- Unsupported structures.
+- Incomplete buildings.
+- Track obstructions.
+- Insufficient clearance.
+- Unexpected overlaps.
+- Circuit dimensions.
+- Terrain agreement.
+- Independent telemetry alignment.
+- Landmark placement.
+- Bedrock compatibility where testable.
+- Lap replay continuity and smoothness.
+
+Produce a repeatable validation report.
+
+A failed build does not replace the previous successful release.
+
+## 10. Release
+
+Publish the validated artifacts to the private worlds repository.
+
+Retain:
+
+- Source data versions.
+- Circuit configuration.
+- Spatial plan.
+- Agent designs.
+- Generator versions.
+- Validation results.
+- Attribution.
+- World files.
+- NBT exports.
+- Replay data.
+
+The same inputs and versions should reproduce the same world geometry.
+
+## The entire process
+
+| Stage | What it produces |
+| --- | --- |
+| **Acquire** | Real-world evidence |
+| **Establish** | Coordinate system and circuit geometry |
+| **Identify** | Geographic features |
+| **Plan** | Spatial ownership and constraints |
+| **Design** | Agent expertise and architectural judgment |
+| **Generate** | Complete, deterministic objects |
+| **Validate** | Object integrity and spatial compatibility |
+| **Compose** | Minecraft world and NBT artifacts |
+| **Verify** | World integrity, fidelity and replay |
+| **Release** | Reproducible, documented world |
+
+## What disappears from the current process
+
+- Resetting old building columns.
+- Restoring terrain after buildings are removed.
+- Restoring water and boats.
+- Cutting buildings after construction.
+- Clearing track obstructions created by other generators.
+- Removing floating blocks as a routine construction step.
+- Maintaining separate, competing ownership masks.
+- Depending on the order in which overlapping scripts edit the world.
+- Writing corrective scripts to repair earlier scripts.
+- Patching the live world.
+
+Floating blocks, collisions and incomplete structures become **test failures rather than cleanup operations**.
+
+## The fundamental principle
+
+The process should resemble a compiler:
+
+**Real-world data + architectural designs + construction rules → validated world.**
+
+Monaco, Silverstone and Suzuka should use the same process. What changes is the source data, circuit configuration, architectural designs and local environment, not the construction architecture.
+
+Preserve the existing working generators wherever possible. The improvement is primarily to their inputs, outputs and responsibilities, not a wholesale rewrite of proven construction logic.
+
+---
+
+## Appendix: today's scripts against this process (Monaco, 2026-12-21)
+
+Scripts are in `app/generators/circuit/` unless named otherwise.
+
+| Stage | Today | What changes |
+| --- | --- | --- |
+| 1 Acquire | Private data repo at `app/data` (`data_repo.py`: catalogue, licences, how each was fetched) | Keep. Add the FIA and operator documents per circuit. |
+| 2 Establish | `frame.py`, `f1fit.py`, `matching.py`, `centre.py`, `racing.py`, `strip.py heights`; `track.json`, `track_config.json` | Keep. Store geometry in metres; `frame.json` becomes only the compositor's metres-to-blocks conversion. |
+| 3 Identify | Spread across scripts: footprints and scan-only buildings (`buildings.py`), canopy (`trees.py`), boats (`boats.py`), false land (`sea.py`), green mask (`vegetation.py`) | New: one feature catalogue (id, geometry, height, type, source), written once. The scripts above read it instead of each re-deriving features. |
+| 4 Plan | Ownership decided in five places: `strip_mask.json`, the kit's keep boxes, landmark footprints (`town.py`), the sea mask (`ground.py`), the green mask | New: one spatial plan. Every column has one owner, with height ranges for tunnels and bridges. Replaces all five. |
+| 5 Design | `styles.json` (keralis), `landmarks/*.py` (builder agents), `raceday.json`, `track_config.json` | Keep. Each design gets its envelope from the plan. |
+| 6 Generate | `ground.py`, `strip.py`, `town.py` / `buildings.py`, `landmarks/*.py`, `raceday.py`, `trees.py`, `boats.py`, `streetlife.py`, `ads.py`, `tunnel.py`, `skirt.py` | Keep the construction logic. Each returns objects from the plan instead of writing the world. Stop reading the world: `raceday.py`, `streetlife.py`, `tunnel.py`, `skirt.py` and the palace generator do today. |
+| 7 Validate objects | `town.py`'s per-building check only | Generalise it to every generator's objects: envelope, support, track clearance, closed walls, Bedrock blocks, no overlaps. |
+| 8 Compose | None: each generator writes the world itself (`write_pass`), in an order that matters | New: one compositor writes validated objects into an empty world, plus district and landmark NBTs and the manifest and credits. |
+| 9 Verify | `checks.py`, `validate.py`, `floating.py`, `playback.py check` | Keep, run together as one report. `floating.py --fix` becomes check-only. Add replay smoothness. |
+| 10 Release | `bridge release` to the private worlds repo | Keep. Add the plan, the designs, the generator versions and the report to what is retained. |
+
+### Dropped (patching, not building)
+
+`rework.py`, `regreen.py`, `restrip.py`, `seaclean.py`, `viewline.py` (view corridors become a plan rule), `floating.py --fix`, `circuits/monaco05/fixes/`, `town.py`'s reset and sea/boat restore, and the race-day kit's `--clear-over-strip`.
