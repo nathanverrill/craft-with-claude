@@ -156,7 +156,18 @@ class Town:
         tops = [t for t in tops if t == t]
         return min(TOP_Y, (f.y(max(tops)) if tops else f.y(0)) + 10)
 
+    def sea(self, c) -> bool:
+        """Sea in the ground pass (or a moored boat the scan called ground): never a building's plot."""
+        from generators.circuit.ground import SEA
+        cc, rr = c[0] - self.f.x0, c[1] - self.f.z0
+        if not (0 <= cc < self.f.cols and 0 <= rr < self.f.rows):
+            return True
+        j = rr * self.f.cols + cc
+        return self.Gd.kind[j] == SEA or bool(self.Gd.false[j])
+
     def blocked(self, c) -> bool:
+        if self.sea(c):
+            return True
         m = self.mask.get(c)
         return bool((m and not m[2]) or c in self.kit_cols or self.kit.kept(*c) or c in self.landmark_cols)
 
@@ -175,6 +186,15 @@ class Town:
             for k, part in enumerate(parts):
                 pid = f"{bid}" if len(parts) == 1 else f"{bid}.{k + 1}"
                 blocks = self.B.building(pid, district, part, tags) if part else {}
+                for _ in range(3):
+                    # over a tunnel the roof can come down to the tunnel's own roof: those columns draw
+                    # nothing, so they leave the footprint and the building is drawn again with walls there
+                    drawn = {(x, z) for (x, _, z) in blocks}
+                    empty = {c for c in part if c not in drawn and self.mask.get(c)}
+                    if not empty:
+                        break
+                    part = max(components(self.opened(part - empty, OPEN_R)) or [set()], key=len)
+                    blocks = self.B.building(pid, district, part, tags) if len(part) >= MIN_CELLS else {}
                 self.grounded(blocks, part)
                 errs = check(blocks, part, self.mask, self.ground_y) if blocks else ["nothing drawn"]
                 built.append({"id": pid, "district": district, "footprint": part, "blocks": blocks, "errors": errs})
@@ -183,6 +203,7 @@ class Town:
                               "errors": [f"no room left ({len(cells)} cells, {len(free)} free)"]})
         # the old buildings' columns, less what others own (track, kit, landmarks), are reset
         reset = {c for c in old_cols if not self.blocked(c)}
+        self.sea_reset = {c for c in old_cols if self.sea(c)}
         return built, reset
 
     def save(self, built: list[dict], area: str) -> Path:
@@ -232,6 +253,18 @@ class Town:
             ground = self.Gd.cells_for(rbox)
             out.update({k: v for k, v in ground.items() if (k[0], k[2]) in cols and k[1] >= max(
                 self.ground_y(k[0], k[2]) - CLEAR_BELOW, -64)})
+        sea = {c for c in getattr(self, "sea_reset", ()) if x1 <= c[0] <= x2 and z1 <= c[1] <= z2}
+        if sea:
+            from generators.circuit.boats import Boats
+            if not hasattr(self, "_boats"):
+                self._boats = Boats(self.slug, self.osm)
+            for (x, z) in sea:
+                g = self.ground_y(x, z)
+                for y in range(max(g - CLEAR_BELOW, -64), self.clear_top(x, z) + 1):
+                    out[(x, y, z)] = "air"
+            ground = self.Gd.cells_for(rbox)
+            out.update({k: v for k, v in ground.items() if (k[0], k[2]) in sea})
+            out.update({k: v for k, v in self._boats.cells_for(rbox).items() if (k[0], k[2]) in sea})
         for b in built:
             if b["errors"]:
                 continue
@@ -258,6 +291,7 @@ def main() -> None:
     ap.add_argument("--margin", type=int, default=120, help="with --stations: blocks either side of the lap")
     ap.add_argument("--server-stopped", action="store_true")
     ap.add_argument("--say")
+    ap.add_argument("--area", help="name for the saved files (default: the stations, or 'all' for the whole frame)")
     a = ap.parse_args()
     if not (a.box or a.stations):
         raise SystemExit("give --box or --stations")
@@ -274,7 +308,8 @@ def main() -> None:
         f"{len(reset):,} old columns reset, {detail['blocks']:,} blocks", a.slug, detail, f"town_{a.what}")
     if a.what == "plan":
         return
-    area = f"s{a.stations[0]}-{a.stations[1]}" if a.stations else "box-{}-{}-{}-{}".format(*box)
+    area = a.area or (f"s{a.stations[0]}-{a.stations[1]}" if a.stations
+                      else "all" if box == t.f.box else "box-{}-{}-{}-{}".format(*box))
     d = t.save(built, area)
     fig = write_pass(a.slug, f"{a.slug}-town", a.say or f"{a.slug}: the town as whole buildings", "keralis",
                      lambda rb: t.cells(built, reset, rb), box, skills=["keralis-build", "keralis-modular"],
