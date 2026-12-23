@@ -1,0 +1,121 @@
+# Everything that is specific to Monaco. The scripts hold nothing about any one circuit.
+
+[circuit]
+id = "monaco"
+name = "Circuit de Monaco"
+layout_year = 2026
+direction = "clockwise"
+official_length_m = 3337          # FIA 2026 circuit map: "circuit centreline length"
+sector_lengths_m = [1051, 1419, 867]
+crs = "EPSG:3944"                 # RGF93 CC44: metres, the grid used locally
+vertical_datum = "NGF-IGN69 (EPSG:5720)"
+bbox = [7.417478, 43.729667, 7.434094, 43.743807]   # west south east north, WGS84
+osm_relation = 148194
+plan_source = "mc_topo"            # the survey map used for permanent edges and roofed stretches
+track_width_m = [6, 14]           # a measured width outside this is not taken as the track
+reach_m = 14                       # how far from the drawn centre line to look for the track's edges
+corridor_m = 60                    # how far from the lap the fine rasters reach
+route_exclude_ways = [1388331347]   # "Sortie des stands": the pit exit, in the relation without a role
+
+# The pilot: stretches of the lap between two places on the route (lon, lat), in running order.
+[[pilot]]
+name = "Tabac to Anthony Noghes, with the pit lane"
+from = [7.42395, 43.73545]
+to = [7.42010, 43.73395]
+[[pilot]]
+name = "Tunnel"
+from = [7.42960, 43.74020]
+to = [7.42640, 43.73730]
+
+[[source]]
+id = "osm"
+kind = "overpass"
+licence = "ODbL 1.0"
+credit = "© OpenStreetMap contributors"
+terms = "Open; credit and share-alike for derived databases."
+
+[[source]]
+id = "ign_lidar"
+kind = "ign_lidar_hd"
+products = ["mnt", "mns", "npl"]   # ground model, surface model, classified point cloud
+licence = "Etalab Open Licence 2.0"
+credit = "IGN LiDAR HD"
+terms = "Open; credit IGN and the date of the data."
+
+[[source]]
+id = "ign_ortho"
+kind = "wms"
+url = "https://data.geopf.fr/wms-r/wms"
+layer = "HR.ORTHOIMAGERY.ORTHOPHOTOS"
+crs = "EPSG:2154"
+resolution_m = 0.2
+licence = "Etalab Open Licence 2.0"
+credit = "IGN BD ORTHO"
+terms = "Open; credit IGN and the date of the data."
+
+[[source]]
+id = "fia_2026_map"
+kind = "file"
+path = "app/out/sources/fia/monaco_2026.pdf"     # fetched 2026-12-15, kept in the project's cache
+url = "https://api.fia.com/system/files/decision-document/2026_monaco_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf"
+data_date = "2026-06-04"
+licence = "© FIA / Formula One World Championship Ltd, all rights reserved"
+credit = "FIA"
+terms = "Reference only. Not to be redistributed, nor geometry copied from it into anything released."
+
+[[source]]
+id = "fia_2025_map"
+kind = "http"
+url = "https://www.fia.com/system/files/decision-document/2025_monaco_grand_prix_-_race_directors_event_notes_-_circuit_map_pit_lane_map_ers_battery_containment_area_red_zones.pdf"
+file = "monaco_2025_maps.pdf"
+data_date = "2025-05"
+licence = "© FIA / Formula One World Championship Ltd, all rights reserved"
+credit = "FIA"
+terms = "Reference only. Not to be redistributed, nor geometry copied from it into anything released."
+
+[[source]]
+id = "fia_2025_notes"
+kind = "http"
+url = "https://www.fia.com/system/files/decision-document/2025_monaco_grand_prix_-_race_directors_event_notes_v2.pdf"
+file = "monaco_2025_event_notes_v2.pdf"
+data_date = "2025-05"
+licence = "© FIA / Formula One World Championship Ltd, all rights reserved"
+credit = "FIA"
+terms = "Reference only."
+
+# The Monaco government's map services. Public to read, no login. Their stated terms (read
+# 2026-12-22, kept in each raw/<source>/item.json): "Fond de plan réservé uniquement à une
+# utilisation par les services du Gouvernement Princier de Monaco et aux applications associées."
+# Used here on Nathan's decision for private, non-commercial research only. That is not a licence:
+# nothing taken or derived from these may be published or passed on.
+[[source]]
+id = "mc_topo"
+kind = "arcgis_tiles"
+url = "https://tiles.arcgis.com/tiles/DkYiS0lDHb5soLgl/arcgis/rest/services/SIGM_Topographie/VectorTileServer"
+level = 8
+area = "route"
+buffer_m = 150
+data_date = "2023-07"
+licence = "none: © Gouvernement Princier de Monaco, reserved for government use"
+credit = "Gouvernement Princier de Monaco"
+terms = "PRIVATE RESEARCH ONLY. No reuse licence. Never publish or redistribute this or anything derived from it."
+
+[[source]]
+id = "mc_ortho_2020"
+kind = "arcgis_tiles"
+url = "https://tiles.arcgis.com/tiles/DkYiS0lDHb5soLgl/arcgis/rest/services/SIGM_Orthophoto_2020_1/MapServer"
+level = 9
+area = "pilot"
+buffer_m = 80
+data_date = "2019/2020"
+licence = "none: © Gouvernement Princier de Monaco, reserved for government use"
+credit = "DSN, DPUM, Gouvernement Princier de Monaco"
+terms = "PRIVATE RESEARCH ONLY. No reuse licence. Never publish or redistribute this or anything derived from it."
+
+# The to-scale vector drawing of the track: FIA circuit map, page 2 of the PDF.
+[drawing]
+source = "fia_2026_map"
+page = 1                       # counted from 0
+ribbon_fill = [0.86, 0.86, 0.86]
+min_width_pt = 2.5             # the track ribbon is wider than this; the pit lane stroke is narrower
+label_colours = { corner = "0000ff", marshal_post = "ff0000" }
