@@ -16,7 +16,9 @@
   "type": "grid",
   "file": "ground.f32",
   "grid": "grid.json",
-  "source": "IGN LiDAR HD ground"
+  "source": "IGN LiDAR HD ground",
+  "surface": "surface.f32",
+  "surface_source": "IGN LiDAR HD surface (tops of roofs, trees, bridges)"
  },
  "pit": {
   "osm_ways": [
