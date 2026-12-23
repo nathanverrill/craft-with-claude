@@ -1,0 +1,1588 @@
+{
+ "type": "FeatureCollection",
+ "name": "monaco_reservation_design",
+ "about": "areas drawn by eye over the aerial photograph: added to the reserved land or taken out of it (mvp/place/reservation_design.py)",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "action": "add",
+    "name": "Pit complex: all the land inside the loop from Tabac round to Sainte-Devote",
+    "why": "On the photograph the whole block between the start straight and the harbour-side track is race ground: the pit lane, the white pit buildings on its harbour side, the tree row, the stands round the pool and the Rascasse building. Reserved whole, closed straight across from Sainte-Devote to Tabac",
+    "by": "claude",
+    "seen_on": "IGN aerial photograph (Etalab open licence)",
+    "area_m2": 30357,
+    "class": "garages"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       7.4221046,
+       43.73666154
+      ],
+      [
+       7.42204741,
+       43.73658159
+      ],
+      [
+       7.4219927,
+       43.73650074
+      ],
+      [
+       7.42194297,
+       43.7364181
+      ],
+      [
+       7.4219007,
+       43.73633366
+      ],
+      [
+       7.4218634,
+       43.73624832
+      ],
+      [
+       7.42183108,
+       43.73616118
+      ],
+      [
+       7.42180497,
+       43.73607405
+      ],
+      [
+       7.42178632,
+       43.73598511
+      ],
+      [
+       7.42177264,
+       43.73589528
+      ],
+      [
+       7.42176891,
+       43.73580545
+      ],
+      [
+       7.42177015,
+       43.73571562
+      ],
+      [
+       7.42177637,
+       43.73562579
+      ],
+      [
+       7.42179626,
+       43.73553775
+      ],
+      [
+       7.42183356,
+       43.73545242
+      ],
+      [
+       7.4219007,
+       43.73537696
+      ],
+      [
+       7.42199643,
+       43.73531946
+      ],
+      [
+       7.42209465,
+       43.73526467
+      ],
+      [
+       7.42217671,
+       43.73519819
+      ],
+      [
+       7.42221525,
+       43.73511285
+      ],
+      [
+       7.42223017,
+       43.73502392
+      ],
+      [
+       7.42225131,
+       43.73493499
+      ],
+      [
+       7.42227369,
+       43.73484695
+      ],
+      [
+       7.42229607,
+       43.73475892
+      ],
+      [
+       7.42231845,
+       43.73466999
+      ],
+      [
+       7.42234083,
+       43.73458195
+      ],
+      [
+       7.42236321,
+       43.73449392
+      ],
+      [
+       7.42238683,
+       43.73440498
+      ],
+      [
+       7.42240921,
+       43.73431695
+      ],
+      [
+       7.4224378,
+       43.73422981
+      ],
+      [
+       7.42246267,
+       43.73414178
+      ],
+      [
+       7.42244402,
+       43.73405464
+      ],
+      [
+       7.42235575,
+       43.73399266
+      ],
+      [
+       7.42225255,
+       43.73394325
+      ],
+      [
+       7.42221028,
+       43.73386151
+      ],
+      [
+       7.42223142,
+       43.73377347
+      ],
+      [
+       7.42226623,
+       43.73368723
+      ],
+      [
+       7.42230726,
+       43.73360279
+      ],
+      [
+       7.42235077,
+       43.73351835
+      ],
+      [
+       7.42239926,
+       43.73343571
+      ],
+      [
+       7.42245148,
+       43.73335396
+      ],
+      [
+       7.42250743,
+       43.73327401
+      ],
+      [
+       7.42256711,
+       43.73319586
+      ],
+      [
+       7.42263673,
+       43.7331204
+      ],
+      [
+       7.42271257,
+       43.73304943
+      ],
+      [
+       7.42279463,
+       43.73298206
+      ],
+      [
+       7.42288415,
+       43.73292008
+      ],
+      [
+       7.42298237,
+       43.73286438
+      ],
+      [
+       7.42308929,
+       43.73281857
+      ],
+      [
+       7.42319994,
+       43.73277904
+      ],
+      [
+       7.42331184,
+       43.73273952
+      ],
+      [
+       7.42341628,
+       43.73269101
+      ],
+      [
+       7.42348093,
+       43.73261645
+      ],
+      [
+       7.42347596,
+       43.73252841
+      ],
+      [
+       7.4233852,
+       43.73246912
+      ],
+      [
+       7.42326708,
+       43.73244038
+      ],
+      [
+       7.42314773,
+       43.73241612
+      ],
+      [
+       7.42302837,
+       43.73239277
+      ],
+      [
+       7.42290653,
+       43.7323748
+      ],
+      [
+       7.4227822,
+       43.73236402
+      ],
+      [
+       7.42265787,
+       43.73236402
+      ],
+      [
+       7.42253727,
+       43.73238289
+      ],
+      [
+       7.42244526,
+       43.73244128
+      ],
+      [
+       7.42241169,
+       43.73252662
+      ],
+      [
+       7.42238559,
+       43.73261465
+      ],
+      [
+       7.4223371,
+       43.73269729
+      ],
+      [
+       7.42226996,
+       43.73277275
+      ],
+      [
+       7.42219287,
+       43.73284282
+      ],
+      [
+       7.42212076,
+       43.73291558
+      ],
+      [
+       7.42205363,
+       43.73299194
+      ],
+      [
+       7.42198773,
+       43.7330674
+      ],
+      [
+       7.42192308,
+       43.73314465
+      ],
+      [
+       7.42186464,
+       43.7332237
+      ],
+      [
+       7.42181243,
+       43.73330545
+      ],
+      [
+       7.42177388,
+       43.73339079
+      ],
+      [
+       7.42174032,
+       43.73347703
+      ],
+      [
+       7.42170675,
+       43.73356416
+      ],
+      [
+       7.42167193,
+       43.7336495
+      ],
+      [
+       7.42163588,
+       43.73373574
+      ],
+      [
+       7.42160107,
+       43.73382198
+      ],
+      [
+       7.42156625,
+       43.73390822
+      ],
+      [
+       7.42153268,
+       43.73399446
+      ],
+      [
+       7.42149912,
+       43.73408159
+      ],
+      [
+       7.42146679,
+       43.73416783
+      ],
+      [
+       7.42143571,
+       43.73425497
+      ],
+      [
+       7.42140835,
+       43.7343421
+      ],
+      [
+       7.42138349,
+       43.73443104
+      ],
+      [
+       7.4213636,
+       43.73451907
+      ],
+      [
+       7.4213437,
+       43.734608
+      ],
+      [
+       7.42132381,
+       43.73469694
+      ],
+      [
+       7.4213064,
+       43.73478587
+      ],
+      [
+       7.42129024,
+       43.7348748
+      ],
+      [
+       7.42127532,
+       43.73496373
+      ],
+      [
+       7.42126413,
+       43.73504458
+      ],
+      [
+       7.42125419,
+       43.73513441
+      ],
+      [
+       7.42124673,
+       43.73519729
+      ],
+      [
+       7.42123802,
+       43.73528713
+      ],
+      [
+       7.42122683,
+       43.73537606
+      ],
+      [
+       7.42121813,
+       43.73546589
+      ],
+      [
+       7.42121191,
+       43.73555572
+      ],
+      [
+       7.42120943,
+       43.73564555
+      ],
+      [
+       7.42121067,
+       43.73573538
+      ],
+      [
+       7.42121564,
+       43.73582521
+      ],
+      [
+       7.42122435,
+       43.73591415
+      ],
+      [
+       7.42123554,
+       43.73600398
+      ],
+      [
+       7.4212517,
+       43.73609291
+      ],
+      [
+       7.42127159,
+       43.73618184
+      ],
+      [
+       7.4212977,
+       43.73626988
+      ],
+      [
+       7.42133003,
+       43.73635612
+      ],
+      [
+       7.42136608,
+       43.73644235
+      ],
+      [
+       7.42140338,
+       43.73652769
+      ],
+      [
+       7.42143322,
+       43.73661483
+      ],
+      [
+       7.42145311,
+       43.73670376
+      ],
+      [
+       7.42147176,
+       43.7367927
+      ],
+      [
+       7.42149912,
+       43.73687983
+      ],
+      [
+       7.42156998,
+       43.7369517
+      ],
+      [
+       7.4221046,
+       43.73666154
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "action": "add",
+    "name": "Boulevard Albert 1er, west side out to the building fronts",
+    "why": "The start straight is one street: the side lane and pavement up to the building fronts belong to it on race weekend",
+    "by": "claude",
+    "seen_on": "IGN aerial photograph (Etalab open licence)",
+    "area_m2": 5702,
+    "class": "circuit"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       7.42215558,
+       43.73273952
+      ],
+      [
+       7.42200638,
+       43.73296409
+      ],
+      [
+       7.42173286,
+       43.73332342
+      ],
+      [
+       7.42155879,
+       43.73363783
+      ],
+      [
+       7.4214096,
+       43.73404207
+      ],
+      [
+       7.42128527,
+       43.73435648
+      ],
+      [
+       7.42117337,
+       43.73458105
+      ],
+      [
+       7.42113607,
+       43.73494038
+      ],
+      [
+       7.42108634,
+       43.7352997
+      ],
+      [
+       7.42103661,
+       43.73565903
+      ],
+      [
+       7.42098688,
+       43.73583869
+      ],
+      [
+       7.42098688,
+       43.73619801
+      ],
+      [
+       7.42106148,
+       43.73637768
+      ],
+      [
+       7.42116094,
+       43.73660225
+      ],
+      [
+       7.42121067,
+       43.73678192
+      ],
+      [
+       7.42147176,
+       43.7367927
+      ],
+      [
+       7.42143322,
+       43.73661483
+      ],
+      [
+       7.42136608,
+       43.73644235
+      ],
+      [
+       7.4212977,
+       43.73626988
+      ],
+      [
+       7.4212517,
+       43.73609291
+      ],
+      [
+       7.42122435,
+       43.73591415
+      ],
+      [
+       7.42121067,
+       43.73573538
+      ],
+      [
+       7.42121191,
+       43.73555572
+      ],
+      [
+       7.42122683,
+       43.73537606
+      ],
+      [
+       7.42124673,
+       43.73519729
+      ],
+      [
+       7.42126662,
+       43.73502662
+      ],
+      [
+       7.42129522,
+       43.73484785
+      ],
+      [
+       7.42133003,
+       43.73466999
+      ],
+      [
+       7.42136981,
+       43.73449302
+      ],
+      [
+       7.42141581,
+       43.73431605
+      ],
+      [
+       7.42147549,
+       43.73414178
+      ],
+      [
+       7.42154263,
+       43.7339684
+      ],
+      [
+       7.42161101,
+       43.73379593
+      ],
+      [
+       7.42168312,
+       43.73362435
+      ],
+      [
+       7.42175026,
+       43.73345098
+      ],
+      [
+       7.42182735,
+       43.7332803
+      ],
+      [
+       7.42194173,
+       43.7331213
+      ],
+      [
+       7.42207352,
+       43.73296858
+      ],
+      [
+       7.4222165,
+       43.73282216
+      ],
+      [
+       7.42215558,
+       43.73273952
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "action": "add",
+    "name": "Sainte-Devote: the whole junction and the escape road straight on",
+    "why": "Turn 1's run-off is the road straight ahead; the roundabout and the link down to Tabac are one paved junction",
+    "by": "claude",
+    "seen_on": "IGN aerial photograph (Etalab open licence)",
+    "area_m2": 4734,
+    "class": "other"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       7.42118581,
+       43.736737
+      ],
+      [
+       7.42108634,
+       43.73700649
+      ],
+      [
+       7.42106148,
+       43.73716819
+      ],
+      [
+       7.42128527,
+       43.73734785
+      ],
+      [
+       7.42160853,
+       43.73729395
+      ],
+      [
+       7.42168312,
+       43.73713226
+      ],
+      [
+       7.42205611,
+       43.73704243
+      ],
+      [
+       7.42218044,
+       43.73682683
+      ],
+      [
+       7.42215558,
+       43.73666514
+      ],
+      [
+       7.42162096,
+       43.73666514
+      ],
+      [
+       7.42143446,
+       43.73669208
+      ],
+      [
+       7.42118581,
+       43.736737
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "action": "add",
+    "name": "Boulevard Louis II, Tabac to the chicane: wall to quay edge",
+    "why": "The harbour-front street reserved whole: north to the wall line, south to the water's edge; ends the step at the escape road",
+    "by": "claude",
+    "seen_on": "IGN aerial photograph (Etalab open licence)",
+    "area_m2": 3959,
+    "class": "circuit"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       7.42208098,
+       43.73688073
+      ],
+      [
+       7.42267776,
+       43.73693463
+      ],
+      [
+       7.42282696,
+       43.73702446
+      ],
+      [
+       7.42354807,
+       43.73706039
+      ],
+      [
+       7.42416972,
+       43.73711429
+      ],
+      [
+       7.42431891,
+       43.73715921
+      ],
+      [
+       7.42441837,
+       43.73693463
+      ],
+      [
+       7.42392106,
+       43.73688073
+      ],
+      [
+       7.42329941,
+       43.7368448
+      ],
+      [
+       7.42267776,
+       43.7367909
+      ],
+      [
+       7.42218044,
+       43.73672802
+      ],
+      [
+       7.42205611,
+       43.73678192
+      ],
+      [
+       7.42208098,
+       43.73688073
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "action": "add",
+    "name": "Waterfront from the tunnel exit to the chicane, down to the quay edge",
+    "why": "The service lane and parking between the track and the water are the same street; barriers and marshals stand there",
+    "by": "claude",
+    "seen_on": "IGN aerial photograph (Etalab open licence)",
+    "area_m2": 3228,
+    "class": "circuit"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       7.42551247,
+       43.73729395
+      ],
+      [
+       7.42603466,
+       43.73732989
+      ],
+      [
+       7.42671847,
+       43.73743768
+      ],
+      [
+       7.42678064,
+       43.73729395
+      ],
+      [
+       7.42674334,
+       43.73714124
+      ],
+      [
+       7.42603466,
+       43.73710531
+      ],
+      [
+       7.42556221,
+       43.73709632
+      ],
+      [
+       7.42551247,
+       43.73697056
+      ],
+      [
+       7.42528868,
+       43.73695259
+      ],
+      [
+       7.42528868,
+       43.73714124
+      ],
+      [
+       7.42551247,
+       43.73729395
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "action": "add",
+    "name": "Mirabeau Haute escape road",
+    "why": "The road straight on at the top of the hill is the corner's escape road",
+    "by": "claude",
+    "seen_on": "IGN aerial photograph (Etalab open licence)",
+    "area_m2": 690,
+    "class": "other"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       7.42857098,
+       43.74112076
+      ],
+      [
+       7.42867045,
+       43.74128245
+      ],
+      [
+       7.42881964,
+       43.74142618
+      ],
+      [
+       7.4289937,
+       43.74137229
+      ],
+      [
+       7.42891911,
+       43.74119262
+      ],
+      [
+       7.42876991,
+       43.74110279
+      ],
+      [
+       7.42857098,
+       43.74112076
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "action": "add",
+    "name": "Hairpin: the ground between its two legs",
+    "why": "A wall's width separates the road going down from the road coming back; no use reserving two strips with a sliver between",
+    "by": "claude",
+    "seen_on": "IGN aerial photograph (Etalab open licence)",
+    "area_m2": 1292,
+    "class": "circuit"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       7.42911803,
+       43.74084947
+      ],
+      [
+       7.42912798,
+       43.74076054
+      ],
+      [
+       7.42916031,
+       43.7406734
+      ],
+      [
+       7.42921998,
+       43.74059525
+      ],
+      [
+       7.42928961,
+       43.74052069
+      ],
+      [
+       7.42936048,
+       43.74044703
+      ],
+      [
+       7.42942637,
+       43.74037157
+      ],
+      [
+       7.42947983,
+       43.74028982
+      ],
+      [
+       7.42955692,
+       43.74022155
+      ],
+      [
+       7.42967503,
+       43.74022784
+      ],
+      [
+       7.42973719,
+       43.7403015
+      ],
+      [
+       7.42969368,
+       43.74038325
+      ],
+      [
+       7.42960789,
+       43.74044882
+      ],
+      [
+       7.42952708,
+       43.7405162
+      ],
+      [
+       7.42945124,
+       43.74058806
+      ],
+      [
+       7.42937788,
+       43.74066082
+      ],
+      [
+       7.42931572,
+       43.74073808
+      ],
+      [
+       7.4293095,
+       43.74082611
+      ],
+      [
+       7.42938037,
+       43.74089888
+      ],
+      [
+       7.42911803,
+       43.74084947
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "action": "add",
+    "name": "Place du Casino: the paved square inside the corner",
+    "why": "The track wraps the open paved square with the fountain; it is one paved surface with the road up to the Casino and Hotel de Paris fronts, full of stands and people on race weekend",
+    "by": "adamsapple",
+    "seen_on": "IGN aerial photograph (Etalab open licence)",
+    "area_m2": 4134,
+    "class": "other"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       7.42727796,
+       43.73974634
+      ],
+      [
+       7.42756391,
+       43.73975533
+      ],
+      [
+       7.42813583,
+       43.73946787
+      ],
+      [
+       7.42807366,
+       43.73932414
+      ],
+      [
+       7.42780014,
+       43.73900074
+      ],
+      [
+       7.42765094,
+       43.73896481
+      ],
+      [
+       7.42752661,
+       43.73902769
+      ],
+      [
+       7.42734012,
+       43.73920736
+      ],
+      [
+       7.42725309,
+       43.73943193
+      ],
+      [
+       7.42727796,
+       43.7396116
+      ],
+      [
+       7.42727796,
+       43.73974634
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "action": "add",
+    "name": "Mirabeau: the point between the road down and the road back",
+    "why": "The two roads touch here and the outline came to a needle point; blunted so the junction reads as one piece of road",
+    "by": "adamsapple",
+    "seen_on": "IGN aerial photograph (Etalab open licence)",
+    "area_m2": 227,
+    "class": "circuit"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       7.42901857,
+       43.74099499
+      ],
+      [
+       7.4291802,
+       43.74085127
+      ],
+      [
+       7.42939156,
+       43.74097703
+      ],
+      [
+       7.42901857,
+       43.74099499
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "action": "add",
+    "name": "Portier: the paved apron outside the corner",
+    "why": "Outside the right-hander the photo shows the roundabout paving and a pale apron towards the sea; a car that goes straight on ends up there, and nothing was reserved. Kept clear of the road viaduct to the west, which crosses above the track, and tapered into the tunnel approach where the water begins",
+    "by": "adamsapple",
+    "seen_on": "IGN aerial photograph (Etalab open licence)",
+    "area_m2": 2480,
+    "class": "other"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       7.43007537,
+       43.74113872
+      ],
+      [
+       7.43011267,
+       43.74133635
+      ],
+      [
+       7.43063485,
+       43.74130042
+      ],
+      [
+       7.43065972,
+       43.74095906
+      ],
+      [
+       7.43058512,
+       43.74074347
+      ],
+      [
+       7.43041106,
+       43.7406177
+      ],
+      [
+       7.43028673,
+       43.74073448
+      ],
+      [
+       7.43028673,
+       43.74095906
+      ],
+      [
+       7.43013754,
+       43.74106686
+      ],
+      [
+       7.43007537,
+       43.74113872
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "action": "add",
+    "name": "Waterfront: north quay from the Nouvelle Chicane to Tabac",
+    "why": "Nathan, 2026-12-23: all land between the reservation and the water along the harbour (paved areas, promenades, quays), not the water, projecting piers or boats; race-weekend ground, not racing surface or run-off. Drawn a few metres over the water; the quay's edge is where the ground heights meet the sea",
+    "by": "claude",
+    "seen_on": "IGN aerial photograph (Etalab open licence)",
+    "area_m2": 5594,
+    "class": "infrastructure",
+    "limit": "land"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       7.4268428,
+       43.73731192
+      ],
+      [
+       7.42603466,
+       43.73720412
+      ],
+      [
+       7.42528868,
+       43.73709632
+      ],
+      [
+       7.42429404,
+       43.73700649
+      ],
+      [
+       7.42329941,
+       43.73691666
+      ],
+      [
+       7.42218044,
+       43.73677293
+      ],
+      [
+       7.42227991,
+       43.73664717
+      ],
+      [
+       7.42267776,
+       43.73675497
+      ],
+      [
+       7.42329941,
+       43.73680886
+      ],
+      [
+       7.42392106,
+       43.73686276
+      ],
+      [
+       7.4245427,
+       43.7368987
+      ],
+      [
+       7.42504002,
+       43.73688073
+      ],
+      [
+       7.42522652,
+       43.7368987
+      ],
+      [
+       7.42551247,
+       43.73691666
+      ],
+      [
+       7.42559951,
+       43.73706039
+      ],
+      [
+       7.42603466,
+       43.73706938
+      ],
+      [
+       7.42678064,
+       43.73709632
+      ],
+      [
+       7.4268428,
+       43.73714124
+      ],
+      [
+       7.4268428,
+       43.73731192
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "action": "add",
+    "name": "Waterfront: Tabac to the cross pier, with the car park behind the rock breakwater",
+    "why": "Nathan, 2026-12-23: all land between the reservation and the water along the harbour (paved areas, promenades, quays), not the water, projecting piers or boats; race-weekend ground, not racing surface or run-off. Drawn a few metres over the water; the quay's edge is where the ground heights meet the sea",
+    "by": "claude",
+    "seen_on": "IGN aerial photograph (Etalab open licence)",
+    "area_m2": 4752,
+    "class": "infrastructure",
+    "limit": "land"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       7.42218044,
+       43.73677293
+      ],
+      [
+       7.42205611,
+       43.736737
+      ],
+      [
+       7.42183232,
+       43.73633276
+      ],
+      [
+       7.42179502,
+       43.73583869
+      ],
+      [
+       7.42190692,
+       43.7354614
+      ],
+      [
+       7.42218044,
+       43.73522784
+      ],
+      [
+       7.42226747,
+       43.73503021
+      ],
+      [
+       7.42232964,
+       43.73480563
+      ],
+      [
+       7.42240424,
+       43.73453614
+      ],
+      [
+       7.42252856,
+       43.73458105
+      ],
+      [
+       7.42252856,
+       43.73477868
+      ],
+      [
+       7.4225037,
+       43.73499428
+      ],
+      [
+       7.42255343,
+       43.73510207
+      ],
+      [
+       7.422541,
+       43.73525479
+      ],
+      [
+       7.42245397,
+       43.73542547
+      ],
+      [
+       7.42227991,
+       43.73553326
+      ],
+      [
+       7.42210584,
+       43.73556021
+      ],
+      [
+       7.42200638,
+       43.73558716
+      ],
+      [
+       7.42195665,
+       43.73574886
+      ],
+      [
+       7.42195665,
+       43.73601835
+      ],
+      [
+       7.42200638,
+       43.73628784
+      ],
+      [
+       7.42210584,
+       43.73644954
+      ],
+      [
+       7.42227991,
+       43.73661124
+      ],
+      [
+       7.4224291,
+       43.736737
+      ],
+      [
+       7.42218044,
+       43.73677293
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "action": "add",
+    "name": "Waterfront: cross pier to La Rascasse (quay, shed and open esplanade)",
+    "why": "Nathan, 2026-12-23: all land between the reservation and the water along the harbour (paved areas, promenades, quays), not the water, projecting piers or boats; race-weekend ground, not racing surface or run-off. Drawn a few metres over the water; the quay's edge is where the ground heights meet the sea",
+    "by": "claude",
+    "seen_on": "IGN aerial photograph (Etalab open licence)",
+    "area_m2": 6483,
+    "class": "infrastructure",
+    "limit": "land"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       7.42232964,
+       43.73480563
+      ],
+      [
+       7.42240424,
+       43.73449122
+      ],
+      [
+       7.42245397,
+       43.73417681
+      ],
+      [
+       7.42224261,
+       43.7338624
+      ],
+      [
+       7.42247883,
+       43.73336833
+      ],
+      [
+       7.42273992,
+       43.73305392
+      ],
+      [
+       7.42311291,
+       43.73281138
+      ],
+      [
+       7.42342374,
+       43.73264968
+      ],
+      [
+       7.42351077,
+       43.73272155
+      ],
+      [
+       7.42349834,
+       43.73271257
+      ],
+      [
+       7.4234113,
+       43.73283833
+      ],
+      [
+       7.42322481,
+       43.73303596
+      ],
+      [
+       7.42297615,
+       43.73326054
+      ],
+      [
+       7.42275236,
+       43.73357494
+      ],
+      [
+       7.42266533,
+       43.73377257
+      ],
+      [
+       7.42267776,
+       43.73404207
+      ],
+      [
+       7.42267776,
+       43.73474275
+      ],
+      [
+       7.42252856,
+       43.73477868
+      ],
+      [
+       7.42232964,
+       43.73480563
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "action": "add",
+    "name": "Waterfront: outside La Rascasse to the start of the south quay",
+    "why": "Nathan, 2026-12-23: all land between the reservation and the water along the harbour (paved areas, promenades, quays), not the water, projecting piers or boats; race-weekend ground, not racing surface or run-off. Drawn a few metres over the water; the quay's edge is where the ground heights meet the sea",
+    "by": "claude",
+    "seen_on": "IGN aerial photograph (Etalab open licence)",
+    "area_m2": 1304,
+    "class": "infrastructure",
+    "limit": "land"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       7.42334914,
+       43.73264968
+      ],
+      [
+       7.42342374,
+       43.7328024
+      ],
+      [
+       7.42392106,
+       43.73283833
+      ],
+      [
+       7.42392106,
+       43.73256884
+      ],
+      [
+       7.42351077,
+       43.73251494
+      ],
+      [
+       7.42334914,
+       43.73264968
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "action": "add",
+    "name": "Waterfront: the car park behind the rock breakwater south of Tabac",
+    "why": "Nathan, 2026-12-23: all land between the reservation and the water. The ground heights have no value here, so this piece is drawn by eye from the photograph: the paved pocket and its rock mole",
+    "by": "claude",
+    "seen_on": "IGN aerial photograph (Etalab open licence)",
+    "area_m2": 888,
+    "class": "infrastructure"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       7.42183232,
+       43.73558716
+      ],
+      [
+       7.42200638,
+       43.73556021
+      ],
+      [
+       7.42218044,
+       43.7355153
+      ],
+      [
+       7.42227991,
+       43.73541648
+      ],
+      [
+       7.42232964,
+       43.7352997
+      ],
+      [
+       7.42234207,
+       43.73521885
+      ],
+      [
+       7.42218044,
+       43.7351919
+      ],
+      [
+       7.42190692,
+       43.7354614
+      ],
+      [
+       7.42183232,
+       43.73558716
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
