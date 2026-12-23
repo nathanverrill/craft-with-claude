@@ -206,7 +206,7 @@ For anything more than a simple shape, name who should design and build it, in a
 
 > "Build Fallingwater on a lake that looks like Monet's water lilies. Have Trixie Mattel decorate the inside, and hang paintings by famous artists on the walls."
 
-Or name no one: Claude picks the builder whose style fits best. There are 79 agents, two of them reviewers (`anatomy` and `world-check`) and one a mapping expert (`gis`). Their skills are in `.claude/skills/` and their research in `docs/`. [docs/README.md](README.md) explains how they fit together and how to add one.
+Or name no one: Claude picks the builder whose style fits best. There are 113 agents, two of them reviewers (`anatomy` and `world-check`) and one a mapping expert (`gis`). Their skills are in `.claude/skills/` and their research in `docs/`. [docs/README.md](README.md) explains how they fit together and how to add one.
 
 | Kind                           | Agents                                                                                                             | What they do                                                                                  |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
@@ -243,6 +243,7 @@ How it fits together, briefly:
 | `makeup-artists` (1) | `kimchi` (Kim Chi)                                                                                                                               |
 | `painters` (3)       | `dali`, `lichtenstein`, `mondrian`                                                                                                               |
 | `formula-1` (6)      | `f1` checks the 2026 rules; `rwanda`, `mclaren`, `williams` and `partners` style the Rwanda circuit, team looks and partner displays; `adamsapple` (AdamsApple) converts real and game tracks to blocks at one to one and makes them race. Shared skills: `iceboat-circuit` (an ice-boat course, only when asked) and `f1-car` (an F1 car in blocks) |
+| `circuit-designers` (34) | People: `alan-wilson`, `barnard`, `berti`, `bowen`, `brawn`, `carsten`, `craig-wilson`, `fernandez`, `hellmund`, `hugenholtz`, `hughes`, `macdonald`, `noghes`, `peter-wright`, `pinheiro`, `puricelli`, `sanson`, `schwantz`, `sicking`, `symonds`, `tilke`, `wahl`, `whiting`, `willshire`, `wurz`, `zaffelli`. Firms: `aecom`, `asymptote`, `fabg`, `hok`, `iedm`, `klai`, `mirorivera`, `populous`. Each designs or reviews a racing circuit, its safety or its buildings in that person's or firm's way |
 | `clockmakers` (12)   | Clocks with gears: `harrison`, `clickspring`; tower clocks: `grimthorpe`, `pugin`; watches: `breguet`, `philippe`, `lange`, `daniels`, `dufour`, `journe`, `voutilainen`, `smith` |
 
 From your own copy, use `/plugin marketplace add ./`. Plugin agents carry the plugin's name (`architects:hadid`), but asking for "Zaha Hadid" still works.
@@ -460,6 +461,40 @@ Every agent is written from public material (videos, interviews, books, official
 | `dali`         | Salvador Dalí                                                          | [docs/designers/dali.md](designers/dali.md)                 | 28 linked sources |
 | `f1`           | Formula 1                                                              | [docs/designers/f1.md](designers/f1.md)                     | 28 linked sources |
 | `gis`          | GIS and mapping: standards, courses, talks, tests of AI agents on GIS   | [docs/specialists/gis.md](specialists/gis.md)               | 17 linked sources |
+| `aecom` | AECOM (plugin `circuit-designers`) | [docs/circuit-designers/aecom.md](circuit-designers/aecom.md) | 11 linked sources |
+| `alan-wilson` | Alan Wilson (plugin `circuit-designers`) | [docs/circuit-designers/alan-wilson.md](circuit-designers/alan-wilson.md) | 15 linked sources |
+| `asymptote` | Asymptote (plugin `circuit-designers`) | [docs/circuit-designers/asymptote.md](circuit-designers/asymptote.md) | 4 linked sources |
+| `barnard` | Bob Barnard (plugin `circuit-designers`) | [docs/circuit-designers/barnard.md](circuit-designers/barnard.md) | 10 linked sources |
+| `berti` | Antonino Berti (plugin `circuit-designers`) | [docs/circuit-designers/berti.md](circuit-designers/berti.md) | 8 linked sources |
+| `bowen` | Clive Bowen (plugin `circuit-designers`) | [docs/circuit-designers/bowen.md](circuit-designers/bowen.md) | 12 linked sources |
+| `brawn` | Ross Brawn (plugin `circuit-designers`) | [docs/circuit-designers/brawn.md](circuit-designers/brawn.md) | 17 linked sources |
+| `carsten` | Carsten Tilke (plugin `circuit-designers`) | [docs/circuit-designers/carsten.md](circuit-designers/carsten.md) | 19 linked sources |
+| `craig-wilson` | Craig Wilson (plugin `circuit-designers`) | [docs/circuit-designers/craig-wilson.md](circuit-designers/craig-wilson.md) | 12 linked sources |
+| `fabg` | FABG (plugin `circuit-designers`) | [docs/circuit-designers/fabg.md](circuit-designers/fabg.md) | 5 linked sources |
+| `fernandez` | Óscar Fernández (plugin `circuit-designers`) | [docs/circuit-designers/fernandez.md](circuit-designers/fernandez.md) | 6 linked sources |
+| `hellmund` | Tavo Hellmund (plugin `circuit-designers`) | [docs/circuit-designers/hellmund.md](circuit-designers/hellmund.md) | 9 linked sources |
+| `hok` | HOK (plugin `circuit-designers`) | [docs/circuit-designers/hok.md](circuit-designers/hok.md) | 16 linked sources |
+| `hugenholtz` | John Hugenholtz (plugin `circuit-designers`) | [docs/circuit-designers/hugenholtz.md](circuit-designers/hugenholtz.md) | 13 linked sources |
+| `hughes` | Mark Hughes (plugin `circuit-designers`) | [docs/circuit-designers/hughes.md](circuit-designers/hughes.md) | 16 linked sources |
+| `iedm` | iEDM (plugin `circuit-designers`) | [docs/circuit-designers/iedm.md](circuit-designers/iedm.md) | 13 linked sources |
+| `klai` | Klai Juba Wald (plugin `circuit-designers`) | [docs/circuit-designers/klai.md](circuit-designers/klai.md) | 5 linked sources |
+| `macdonald` | Drew MacDonald (plugin `circuit-designers`) | [docs/circuit-designers/macdonald.md](circuit-designers/macdonald.md) | 6 linked sources |
+| `mirorivera` | Miró Rivera Architects (plugin `circuit-designers`) | [docs/circuit-designers/mirorivera.md](circuit-designers/mirorivera.md) | 7 linked sources |
+| `noghes` | Antony Noghès (plugin `circuit-designers`) | [docs/circuit-designers/noghes.md](circuit-designers/noghes.md) | 9 linked sources |
+| `peter-wright` | Peter Wright (plugin `circuit-designers`) | [docs/circuit-designers/peter-wright.md](circuit-designers/peter-wright.md) | 4 linked sources |
+| `pinheiro` | Paulo Pinheiro (plugin `circuit-designers`) | [docs/circuit-designers/pinheiro.md](circuit-designers/pinheiro.md) | 9 linked sources |
+| `populous` | Populous (plugin `circuit-designers`) | [docs/circuit-designers/populous.md](circuit-designers/populous.md) | 19 linked sources |
+| `puricelli` | Piero Puricelli (plugin `circuit-designers`) | [docs/circuit-designers/puricelli.md](circuit-designers/puricelli.md) | 10 linked sources |
+| `sanson` | Louis Romero Sanson (plugin `circuit-designers`) | [docs/circuit-designers/sanson.md](circuit-designers/sanson.md) | 6 linked sources |
+| `schwantz` | Kevin Schwantz (plugin `circuit-designers`) | [docs/circuit-designers/schwantz.md](circuit-designers/schwantz.md) | 5 linked sources |
+| `sicking` | Dean Sicking (plugin `circuit-designers`) | [docs/circuit-designers/sicking.md](circuit-designers/sicking.md) | 10 linked sources |
+| `symonds` | Pat Symonds (plugin `circuit-designers`) | [docs/circuit-designers/symonds.md](circuit-designers/symonds.md) | 10 linked sources |
+| `tilke` | Hermann Tilke (plugin `circuit-designers`) | [docs/circuit-designers/tilke.md](circuit-designers/tilke.md) | 17 linked sources |
+| `wahl` | Peter Wahl (plugin `circuit-designers`) | [docs/circuit-designers/wahl.md](circuit-designers/wahl.md) | 8 linked sources |
+| `whiting` | Charlie Whiting (plugin `circuit-designers`) | [docs/circuit-designers/whiting.md](circuit-designers/whiting.md) | 14 linked sources |
+| `willshire` | Ben Willshire (plugin `circuit-designers`) | [docs/circuit-designers/willshire.md](circuit-designers/willshire.md) | 20 linked sources |
+| `wurz` | Alexander Wurz (plugin `circuit-designers`) | [docs/circuit-designers/wurz.md](circuit-designers/wurz.md) | 14 linked sources |
+| `zaffelli` | Jarno Zaffelli (plugin `circuit-designers`) | [docs/circuit-designers/zaffelli.md](circuit-designers/zaffelli.md) | 23 linked sources |
 | `fraser`       | Greig Fraser                                                           | [docs/designers/fraser.md](designers/fraser.md)             | 12 linked sources |
 | `kimchi`       | Kim Chi                                                                | [docs/designers/kimchi.md](designers/kimchi.md)             | 16 linked sources |
 | `lichtenstein` | Roy Lichtenstein                                                       | [docs/designers/lichtenstein.md](designers/lichtenstein.md) | 43 linked sources |

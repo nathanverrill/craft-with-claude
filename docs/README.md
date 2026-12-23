@@ -19,12 +19,13 @@ passes between them, and how to add one.
 | `anatomy` | 1 | | `docs/designers/` | A check of a figure's proportions, pose, balance and joints, or a short pose spec |
 | `world-check` | 1 | | `WORLD_CONFIG.md` | A check of the build against this world's rules |
 | `gis` | 1 | | `docs/specialists/` | Map data for a real place found, measured, combined and checked, as geography (GeoPackage, GeoTIFF), with its accuracy and licence |
+| Circuit designers | | 34 (`circuit-designers`) | `docs/circuit-designers/` | A racing circuit, its safety or its buildings designed, reviewed or changed in one named person's or firm's way, in metres and lap order |
 | Critics | 5 | | `docs/critics/` | A review of a made build in the `critique-format` form: verdict, score with reasons, ranked fixes. Technique critics: `rowann` (houses and small buildings), `fwhip` (towns and streets), `alpine1` (layout, flow and function). Audience raters: `drdonut` (first impression, 0 to 10), `crave` (survival bases, 0 to 10) |
 
 Always-loaded agents are in `.claude/agents/` with their skills in
 `.claude/skills/` (102 skills). Each plugin is a folder,
-`plugins/<plugin>/`, with its own `agents/` and `skills/` (118 skills
-across the six) and a manifest in `.claude-plugin/plugin.json`;
+`plugins/<plugin>/`, with its own `agents/` and `skills/` (190 skills
+across the eight) and a manifest in `.claude-plugin/plugin.json`;
 `.claude-plugin/marketplace.json` at the repo root lists them. A plugin's
 agents load only for someone who has installed it, and are named
 `<plugin>:<agent>`. Put a new agent in a plugin unless it belongs in
@@ -329,7 +330,11 @@ The files are the same; the sources and the output differ.
   body and leaves its look to others, so its skills are
   `anatomy-proportions`, `anatomy-pose` and `anatomy-review`. `gis` is
   another: its skills are `gis-method`, `gis-heights` and `gis-check`,
-  which carries a script and its tests.
+  which carries a script and its tests. The
+  agents in `circuit-designers` each have one skill of their own,
+  `<name>-circuits`, and share `circuit-design`, `circuit-review` (each with a
+  script and tests) and `circuit-atlas`, researched in
+  `docs/specialists/circuit-design.md`.
 - **Skills** are `<name>-principles` (how to direct a design),
   `<name>-review` (an ordered checklist, what the person praises and
   rejects, corrections stated as outcomes) and usually one topic skill

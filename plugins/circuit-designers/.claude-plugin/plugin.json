@@ -1,0 +1,6 @@
+{
+  "name": "circuit-designers",
+  "description": "The people and firms behind real racing circuits, for Craft with Claude: 34 named agents, from Hermann Tilke, John Hugenholtz, Jarno Zaffelli and Clive Bowen to Monza's and Monaco's founders, the safety engineers, and firms such as AECOM, HOK and Populous. Each designs or reviews a circuit, its safety or its buildings in one person's or firm's way. Shared skills draw a lap, check it against FIA planning figures and tell who made each circuit.",
+  "version": "1.0.0",
+  "license": "MIT"
+}
