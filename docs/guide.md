@@ -206,7 +206,7 @@ For anything more than a simple shape, name who should design and build it, in a
 
 > "Build Fallingwater on a lake that looks like Monet's water lilies. Have Trixie Mattel decorate the inside, and hang paintings by famous artists on the walls."
 
-Or name no one: Claude picks the builder whose style fits best. There are 63 agents, two of them reviewers (`anatomy` and `world-check`). Their skills are in `.claude/skills/` and their research in `docs/`. [docs/README.md](README.md) explains how they fit together and how to add one.
+Or name no one: Claude picks the builder whose style fits best. There are 79 agents, two of them reviewers (`anatomy` and `world-check`) and one a mapping expert (`gis`). Their skills are in `.claude/skills/` and their research in `docs/`. [docs/README.md](README.md) explains how they fit together and how to add one.
 
 | Kind                           | Agents                                                                                                             | What they do                                                                                  |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
@@ -217,6 +217,7 @@ Or name no one: Claude picks the builder whose style fits best. There are 63 age
 | Painters (2)                   | `monet`, `banksy`                                                                                                  | Plan a mural, facade, garden or scene in a painter's manner.                                  |
 | `anatomy`                      |                                                                                                                    | Checks a figure's proportions, pose, balance and left/right. Fixes come as numbers.           |
 | `world-check`                  |                                                                                                                    | Reviews a build against the world's rules in `WORLD_CONFIG.md` when it helps (the bridge enforces those code can check). |
+| `gis`                          |                                                                                                                    | Finds, measures and checks map data for real places: coordinates, heights, areas, accuracy.    |
 
 How it fits together, briefly:
 
@@ -458,6 +459,7 @@ Every agent is written from public material (videos, interviews, books, official
 | `cole`         | Dylan Cole                                                             | [docs/designers/cole.md](designers/cole.md)                 | 15 linked sources |
 | `dali`         | Salvador Dalí                                                          | [docs/designers/dali.md](designers/dali.md)                 | 28 linked sources |
 | `f1`           | Formula 1                                                              | [docs/designers/f1.md](designers/f1.md)                     | 28 linked sources |
+| `gis`          | GIS and mapping: standards, courses, talks, tests of AI agents on GIS   | [docs/specialists/gis.md](specialists/gis.md)               | 17 linked sources |
 | `fraser`       | Greig Fraser                                                           | [docs/designers/fraser.md](designers/fraser.md)             | 12 linked sources |
 | `kimchi`       | Kim Chi                                                                | [docs/designers/kimchi.md](designers/kimchi.md)             | 16 linked sources |
 | `lichtenstein` | Roy Lichtenstein                                                       | [docs/designers/lichtenstein.md](designers/lichtenstein.md) | 43 linked sources |

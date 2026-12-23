@@ -18,10 +18,11 @@ passes between them, and how to add one.
 | Formula 1 | | 5 (`formula-1`) | `docs/designers/` | A look brief for the Rwanda circuit, a team's look and sponsors, or a display of sponsored organizations |
 | `anatomy` | 1 | | `docs/designers/` | A check of a figure's proportions, pose, balance and joints, or a short pose spec |
 | `world-check` | 1 | | `WORLD_CONFIG.md` | A check of the build against this world's rules |
+| `gis` | 1 | | `docs/specialists/` | Map data for a real place found, measured, combined and checked, as geography (GeoPackage, GeoTIFF), with its accuracy and licence |
 | Critics | 5 | | `docs/critics/` | A review of a made build in the `critique-format` form: verdict, score with reasons, ranked fixes. Technique critics: `rowann` (houses and small buildings), `fwhip` (towns and streets), `alpine1` (layout, flow and function). Audience raters: `drdonut` (first impression, 0 to 10), `crave` (survival bases, 0 to 10) |
 
 Always-loaded agents are in `.claude/agents/` with their skills in
-`.claude/skills/` (99 skills). Each plugin is a folder,
+`.claude/skills/` (102 skills). Each plugin is a folder,
 `plugins/<plugin>/`, with its own `agents/` and `skills/` (118 skills
 across the six) and a manifest in `.claude-plugin/plugin.json`;
 `.claude-plugin/marketplace.json` at the repo root lists them. A plugin's
@@ -326,7 +327,9 @@ The files are the same; the sources and the output differ.
   figure-drawing canons, classical statuary, clinical joint ranges and a
   public body-measurement survey. It checks and specifies a figure's
   body and leaves its look to others, so its skills are
-  `anatomy-proportions`, `anatomy-pose` and `anatomy-review`.
+  `anatomy-proportions`, `anatomy-pose` and `anatomy-review`. `gis` is
+  another: its skills are `gis-method`, `gis-heights` and `gis-check`,
+  which carries a script and its tests.
 - **Skills** are `<name>-principles` (how to direct a design),
   `<name>-review` (an ordered checklist, what the person praises and
   rejects, corrections stated as outcomes) and usually one topic skill
