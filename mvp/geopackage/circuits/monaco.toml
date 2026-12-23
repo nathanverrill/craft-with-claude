@@ -119,3 +119,9 @@ page = 1                       # counted from 0
 ribbon_fill = [0.86, 0.86, 0.86]
 min_width_pt = 2.5             # the track ribbon is wider than this; the pit lane stroke is narrower
 label_colours = { corner = "0000ff", marshal_post = "ff0000" }
+
+# The racing corridor: boundaries measured square across a given centre line (a ruler only).
+[corridor]
+centreline = "circuits/Monaco_Smoothed_Circuit.geojson"
+origin = [43.736737, 7.425786]                      # lat, lon of the replay place's origin
+route_file = "mvp/data/sources/monaco/route_corridor.csv"

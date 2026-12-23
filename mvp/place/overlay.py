@@ -309,6 +309,17 @@ def main():
              "runs": [r for r in runs if r["length_m"] >= 3],
              "short_runs_under_3m": sum(r["length_m"] < 3 for r in runs)}
 
+    # ---- the recorded cars drive this road, so nothing stands on it: a footprint that overlaps the
+    # circuit is taken off the circuit's map. What was taken off is kept in a list, never silently. ----
+    removed = []
+    if cfg.get("remove_footprints_on_circuit"):
+        gone = {c["building"] for c in conflicts if c["route"] == "circuit"}
+        removed = [{k: c.get(k) for k in ("building", "kind", "name", "s_from", "s_to", "overlap_m2", "footprint_m2", "data_says")}
+                   for c in conflicts if c["building"] in gone]
+        buildings = [b for b in buildings if b["id"] not in gone]
+        conflicts = [c for c in conflicts if c["building"] not in gone]
+        (place / "removed_footprints.json").write_text(json.dumps(removed, indent=1, ensure_ascii=False))
+
     # ---- write ----
     r2 = lambda ring: [v for q in ring for v in (round(q.real, 1), round(q.imag, 1))]
     near_road = lambda ring: any(min(abs(q - p) for p in P[::10] + allpts[len(P)::10]) < 100 for q in ring[:: max(1, len(ring) // 6)])
@@ -332,7 +343,7 @@ def main():
     print(f"{name}: {len(conflicts)} footprint overlaps ({sum(c['overlap_m2'] for c in conflicts):.0f} m2; "
           f"{len(q)} on open road or pit lane, {sum(c['overlap_m2'] for c in q):.0f} m2), "
           f"alignment median {align['offset_median_m']} m, {len(align['runs'])} stretches flagged; "
-          f"notes {notes}")
+          f"{len(removed)} footprints taken off the circuit's map; notes {notes}")
 
 
 main()

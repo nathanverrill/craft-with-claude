@@ -65,7 +65,7 @@ FOOT_W = {"footway": 1.0, "pedestrian": 3.0, "steps": 1.0, "path": 0.8, "cyclewa
 
 
 class Ground:
-    def __init__(self, slug: str, osm: str):
+    def __init__(self, slug: str, osm: str, strip: bool = True):
         self.slug = slug
         self.f = f = Frame.load(slug)
         self.area = area_mask(f, AREA_M)
@@ -76,7 +76,7 @@ class Ground:
         self.G = Raster.load(f, "ground")
         self.S = Raster.load(f, "surface")
         self.cols, self.rows = f.cols, f.rows
-        self.mask = load_mask(slug)
+        self.mask = load_mask(slug) if strip else {}   # no strip: the ground everywhere (the circuit is reserved apart)
         self.kind = array("b", [PAVED]) * (self.cols * self.rows)
         self.top = array("h", [0]) * (self.cols * self.rows)
         self.false = false_land(f, osm)
@@ -263,8 +263,11 @@ def main() -> None:
                     help="rewrite only the sea past the circuit's area, out to the frame's edge")
     ap.add_argument("--harbour", action="store_true",
                     help="rewrite only the moored boats the scan called ground (sea.py), as sea")
+    ap.add_argument("--no-strip", action="store_true",
+                    help="lay the ground everywhere, the old track strip's columns too: for a world where the "
+                         "circuit's space is reserved by its own pass (mvp/place/reservation.py)")
     a = ap.parse_args()
-    g = Ground(a.slug, a.osm)
+    g = Ground(a.slug, a.osm, strip=not a.no_strip)
     if a.outside_sea:
         f, cols = g.f, g.cols
         def only_outside(box):
@@ -295,7 +298,13 @@ def main() -> None:
         say(f"ground: {share}; a 256 x 256 sample is {len(sample):,} cells", a.slug,
             {"share": {names[k]: v for k, v in kinds.items()}, "sample_cells": len(sample)}, "ground_plan")
         return
-    fig = write_pass(a.slug, f"{a.slug}-ground", a.say or f"{a.slug}: ground and sea", "claude", g.cells_for,
+    def free_ground(box):
+        """The ground, less the columns of the world's circuit reservation: terrain is laid around it, never in it."""
+        from bridge import reserved
+        cells = g.cells_for(box)
+        m = reserved.mask()
+        return cells if m is None else {k: v for k, v in cells.items() if not m.kind(k[0], k[2])}
+    fig = write_pass(a.slug, f"{a.slug}-ground", a.say or f"{a.slug}: ground and sea", "claude", free_ground,
                      g.f.box, skills=["real-terrain", "scar-terraform"],
                      sources=["IGN LiDAR HD (Etalab Open Licence 2.0)", "OpenStreetMap (ODbL)"],
                      server_stopped=a.server_stopped)

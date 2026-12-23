@@ -8,9 +8,9 @@
  "trace": "multiviewer.json",
  "route": {
   "type": "metres",
-  "file": "route_measured.csv",
-  "source": "centre line map-matched onto OpenStreetMap roads (monaco05 build)",
-  "widths_source": "measured from IGN aerial photos (track designer)"
+  "file": "route_corridor.csv",
+  "source": "smoothed OpenStreetMap centre line (relation 148194), used as a ruler for distance along the lap",
+  "widths_source": "left and right measured square across the ruler against the track surface (IGN LiDAR HD flown 13 May 2021 with the race set up; survey map in the tunnel); 64% measured, the rest carried across (mvp/geopackage/corridor.py)"
  },
  "elevation": {
   "type": "grid",
@@ -40,5 +40,92 @@
   "OpenStreetMap ODbL",
   "IGN Etalab 2.0",
   "MultiViewer private use"
- ]
+ ],
+ "remove_footprints_on_circuit": true,
+ "reservation": {
+  "about": "the space allocated to the circuit and what serves it (mvp/place/reservation.py): the circuit out to the edge of its road, the pit lane, all ground they enclose, and named vehicle areas. A band lies beside a route: metres along it, metres sideways; 'within' keeps of it only the ground those layers hold.",
+  "roads": [
+   {
+    "gpkg": "data/geopackage/monaco/monaco_2026.gpkg",
+    "layer": "src_mc_topo_routes_emprises_de_circulations",
+    "where": {
+     "class": "Carrossable"
+    }
+   },
+   {
+    "gpkg": "data/geopackage/monaco/monaco_2026.gpkg",
+    "layer": "src_mc_topo_routes_tunnels_et_ponts"
+   }
+  ],
+  "other": [
+   {
+    "name": "Nouvelle Chicane escape road and run-off",
+    "route": "circuit",
+    "from_m": 2040,
+    "to_m": 2175,
+    "side": "right",
+    "from_offset_m": 0,
+    "to_offset_m": 26,
+    "within": [
+     {
+      "gpkg": "data/geopackage/monaco/monaco_2026.gpkg",
+      "layer": "src_mc_topo_routes_emprises_de_circulations",
+      "where": {
+       "class": "Carrossable"
+      }
+     },
+     {
+      "gpkg": "data/geopackage/monaco/monaco_2026.gpkg",
+      "layer": "src_mc_topo_routes_tunnels_et_ponts"
+     },
+     {
+      "gpkg": "data/geopackage/monaco/monaco_2026.gpkg",
+      "layer": "track_surface"
+     }
+    ],
+    "source": "survey map road surface and IGN LiDAR HD reachable ground, straight on from the tunnel's exit past the chicane to where the road rejoins the circuit",
+    "evidence": "surveyed road edges; which road is the escape road: from knowledge of the circuit"
+   }
+  ],
+  "footprints": [
+   {
+    "name": "Survey map",
+    "gpkg": "data/geopackage/monaco/monaco_2026.gpkg",
+    "layer": "src_mc_topo_bâtiments_monaco"
+   }
+  ],
+  "photo": "data/geopackage/monaco/derived/ign_ortho.vrt",
+  "photo_name": "IGN aerial photograph (Etalab open licence)",
+  "map": {
+   "gpkg": "data/geopackage/monaco/monaco_2026.gpkg",
+   "layers": {
+    "buildings": "src_osm_buildings",
+    "roads": "src_osm_roads",
+    "water": "src_osm_water"
+   }
+  },
+  "views": {
+   "pits": [
+    2930,
+    3570,
+    70
+   ],
+   "hairpin": [
+    1220,
+    1420,
+    70
+   ],
+   "nouvelle_chicane": [
+    1990,
+    2200,
+    80
+   ],
+   "swimming_pool": [
+    2380,
+    2900,
+    70
+   ]
+  },
+  "sources_note": "track edges: IGN LiDAR HD (Etalab 2.0), in the tunnel and for the roads' kerbs the Monaco government survey map (reserved for government use: private research only); drawn areas: by eye over IGN aerial photographs; quay edge: IGN LiDAR HD ground heights; route: (c) OpenStreetMap contributors (ODbL)"
+ }
 }

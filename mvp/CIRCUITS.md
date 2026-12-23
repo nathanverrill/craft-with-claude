@@ -66,6 +66,18 @@ One builder, `place/build.py <circuit>`, does all of this from a small per-circu
 
 No circuit gets its own code.
 
+### The reservation: reserve first, build around it, resolve vertical exceptions later
+
+Before anything is built round a circuit, the land for the circuit and what serves it on race weekend is reserved: whole streets, plazas it occupies, the entire pit complex, run-off and escape roads, quays. It is land, not the racing surface. Anything else that later overlaps it is cut off.
+
+Who decides what: geographic facts come from source data; where to reserve is decided by looking (an agent or a person, over the aerial photograph); smooth, valid geometry and the conversion to blocks are software.
+
+1. `place/reservation.py <circuit>` computes a start (the measured corridor out to its road's edge, the pit lane) and joins to it the areas drawn by eye, then rounds the outline. Metres, no platform.
+2. `place/reservation_design.py <circuit> sheets|views|add|remove|list|drop|save` is the design tool: working sheets with a metre grid over the photograph, the pictures to show (photograph and map, translucent), areas added or taken out as corner points, and `save`, which keeps the result in the circuit's own folder.
+3. `circuits/<circuit>/` (checked in, WGS84): `reservation.geojson` (one outline), `reservation_sections.geojson` (a feature a section, with its colour), `reservation_design.geojson` (what was drawn, by whom and why). Once approved, these are the design.
+4. `playback/minecraft_reservation.py <circuit> <placement.json> preview|mask|write|picture` is the Minecraft adapter: a picture of the mask before anything is built, the mask stored with the bridge, the marker blocks, and a picture of the saved world checked against the mask.
+5. Tunnels, bridges, gantries and buildings over the circuit are deferred to a clearance pass with height ranges.
+
 ### Reconstruction, the same for every circuit
 
 1. **Register** OpenF1 positions to the circuit: one similarity fit per session, error measured, raw data kept.

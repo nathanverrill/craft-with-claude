@@ -68,6 +68,8 @@ def send(rcon: Rcon, cmds: list[str], pace: float,
     """Run commands and return (how many were sent, distinct error replies).
     With `pace`, the build goes up layer by layer over that many seconds.
     With `status`, the beacon's boss bar follows along."""
+    from . import reserved
+    reserved.check_commands(cmds, what=label or "this build")  # the circuit reservation: refused whole
     head = live.plain_prefix(cmds)
     if 0 < head < len(cmds) and live.Live.connect():  # plain part live, the rest by RCON
         sent1, problems1 = send(rcon, cmds[:head], pace, status, label, **log)

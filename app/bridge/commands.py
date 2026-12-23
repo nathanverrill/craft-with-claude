@@ -106,6 +106,13 @@ def cmd_place(rcon: Rcon, args) -> None:
         '{"pack":{"pack_format":99,"description":"temporary build placement"}}')
     (structures / source.name).write_bytes(source.read_bytes())
     x, y, z = args.position
+    from . import reserved
+    if reserved.mask() is not None:  # the circuit reservation: the build's whole box is checked first
+        import gzip
+        from .region import parse_nbt
+        raw = source.read_bytes()
+        sx, sy, sz = parse_nbt(gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw)["size"]
+        reserved.check_boxes([((x, y, z), (x + sx - 1, y + sy - 1, z + sz - 1))], what=f"placing {args.name}")
     mark_changed()
     try:
         rcon.command("reload")
@@ -503,6 +510,8 @@ def cmd_cmd(rcon: Rcon, args) -> None:
         raise SystemExit(f"Refused: {problem}")
     if "@me" in command:  # the player who is asking
         command = command.replace("@me", resolve_player(rcon, None))
+    from . import reserved
+    reserved.check_raw(command)  # the circuit reservation: a block change is checked before it runs
     reply = rcon.command(command)
     stats.log_event("cmd", command=command[:500], reply=reply[:300])
     if command.split(maxsplit=1)[0] in ("fill", "setblock", "clone", "place"):  # blocks by hand

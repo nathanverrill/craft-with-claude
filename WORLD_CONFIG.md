@@ -33,6 +33,16 @@ knows (`chain` to `iron_chain`). The rest are kept by whoever builds; the
   the last two are refused *(enforced)*).
   When unsure a block or state shows the same through Geyser, pick a
   plainer one and note it.
+- **The circuit reservation is a no-build zone.** A world can hold a circuit
+  reservation: every column where a car may drive or stand (circuit, pit
+  lane, garages, other vehicle areas) and a one-block perimeter round them,
+  over the world's whole height. Its coloured marker blocks and glass only
+  show it; the mask is the rule (`python3 -m bridge reserved [X1 Z1 X2 Z2]`).
+  Nothing is built, cleared or planted in it, and nothing is cut to fit
+  beside it: check a structure's footprint first, and redesign, move or
+  list it as a conflict. Tunnels, bridges and gantries over or under the
+  circuit wait for a later pass with its own clearance rules. *(enforced:
+  every bridge write that touches a reserved column is refused whole)*
 - **Write only the surface and what holds it up.** Place the blocks people
   see and walk on, and the few beneath that a surface feature needs (a
   filler under the surface block, foundations, a bridge's piers, the walls

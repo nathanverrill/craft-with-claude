@@ -29,7 +29,7 @@ def load_route(place):
     rows = list(csv.DictReader(open(D / "place" / place / "route.csv")))
     P = [complex(float(r["east"]), float(r["north"])) for r in rows]
     up = [float(r["up"]) for r in rows]
-    half = [max(float(r["left"]), float(r["right"])) for r in rows]
+    half = [(float(r["left"]), float(r["right"])) for r in rows]   # the corridor: left and right of the route, separately
     feats = json.loads((D / "place" / place / "features.json").read_text())
     tun = [tuple(x) for x in feats.get("covered", [])]  # covered sections: no satellite fix there
     return P, up, half, tun
@@ -104,6 +104,7 @@ def main():
     off = ts(pkg["time_origin"]) - t0
     P, up, half, tun = load_route(place)
     L = len(P)
+    mid = [(a - b) / 2 for a, b in half]      # the corridor's middle, sideways from the route (the route is only a ruler)
     near = Near(P)
     near_all = lambda q: [j for dx in (-2, -1, 0, 1, 2) for dz in (-2, -1, 0, 1, 2)
                           for j in near.g.get((int(q.real // 10) + dx, int(q.imag // 10) + dz), ())]
@@ -178,7 +179,7 @@ def main():
 
     out = D / "event" / key / "tracks"
     out.mkdir(parents=True, exist_ok=True)
-    cover = {}
+    cover, outs = {}, []
     for drv, v in cars.items():
         # on the route: unwrapped distance S and sideways d, or off route
         S, prev = [], None
@@ -191,16 +192,19 @@ def main():
                 if cand:  # the nearest station on the car's own stretch, not the road passing over or under it
                     dist, i = min(cand)
             in_window = any(a <= t <= b for a, b in pit_windows.get(drv, []))
-            pd = on_pit(pit, w) if (in_window or dist > half[i] + 6) else None
+            d = ((w - P[i]) * left(i).conjugate()).real
+            out_by = max(d - half[i][0], -d - half[i][1])      # metres outside the corridor (negative: inside)
+            pd = on_pit(pit, w) if (in_window or out_by > 6) else None
             if pd and pd[0] <= pit[3] + 4 and (in_window or pd[0] < dist):
                 S.append((t, ("pit", pd[1], pd[2]), w))
                 continue
-            if any(lo <= i <= hi for lo, hi in tun) and half[i] + 2 < dist < 40:
+            if any(lo <= i <= hi for lo, hi in tun) and 2 < out_by < 40:
                 continue  # covered, and this position is off the road: carried through instead
-            if dist > half[i] + 6:
+            if out_by > 6:
                 S.append((t, None, w))
                 continue
-            d = ((w - P[i]) * left(i).conjugate()).real
+            outs.append(out_by)
+            d -= mid[i]                                        # kept relative to the corridor's middle
             if prev is None:
                 s = float(i)
             else:
@@ -249,6 +253,7 @@ def main():
                 c = P[i] + (P[j] - P[i]) * fr
                 h = P[j] - P[i]
                 intun = span > 1 and any(lo <= i <= hi for lo, hi in tun)  # carried through a covered section
+                d += mid[i]                                    # back to sideways from the route
                 w = c + left(i) * d
                 z = up[i] + (up[j] - up[i]) * fr
                 quality, route = ("inferred" if intun else None), "circuit"
@@ -310,6 +315,13 @@ def main():
         "fit": {"A": [A.real, A.imag], "B": [B.real, B.imag], "median_m": round(med, 2), "p95_m": round(p95, 2),
                 "rule": "east + i north = A * (x + i y) + B, F1 position units; the route is not moved"},
         "coverage": cover,
+        "corridor": {"positions_on_circuit": len(outs),
+                     "inside_share": round(sum(1 for x in outs if x <= 0) / max(len(outs), 1), 3),
+                     "within_1m_share": round(sum(1 for x in outs if x <= 1) / max(len(outs), 1), 3),
+                     "outside_p95_m": round(sorted(outs)[int(len(outs) * 0.95)], 2) if outs else None,
+                     "note": "fitted positions against the independently measured corridor, before any smoothing; "
+                             "positions are not pulled inside it. Under a roof a car is carried between its last and "
+                             "next good positions, keeping its place across the corridor."},
         "columns": {"quality": "measured (a position within 0.15 s), interpolated, inferred (tunnel: put on the centre line), "
                                "missing (over 2 s without a position)",
                     "route": "circuit, pit (pit_route.csv) or off (neither: garage, run-off)",

@@ -63,6 +63,8 @@ python3 -m bridge put app/builds/hut/hut.grid.json --offline --server-stopped --
 python3 -m bridge offline-put app/builds/monaco/ground/tiles --server-stopped --no-nbt  # a batch: every grid in the folder (or files), each at its own origin, one write per region file
 python3 -m bridge compare app/builds/hut/hut.grid.json --offline   # reads the files as they are, no save-all flush (also `cube --offline`)
 python3 -m bridge undo --offline --server-stopped     # the undo written into the files
+python3 -m bridge reserved                           # the active world's circuit reservation (columns no build may enter), if it has one
+python3 -m bridge reserved X1 Z1 X2 Z2               # would a box of columns touch it? Every bridge write that does is refused whole (app/bridge/reserved.py)
 python3 -m bridge deepfill X1 Z1 X2 Z2 --server-stopped [--dry-run]  # rock down to bedrock under land written offline in chunks never generated (deepslate, stone, sparse ores); generated land, water and hollows above are left alone; no undo
 python3 -m bridge atlas [--f1]                        # a hall high in the sky with a portal to every build and one back from each; --f1: the subway-map hall of the F1 circuits, a station landing at each pole position
 python3 -m bridge compass [--f1]                      # give a player the atlas compass (right-click goes to the atlas); the F1 one also works with no bridge running, through the world's `cwc_f1` datapack

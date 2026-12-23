@@ -631,6 +631,8 @@ class Writer:
             if block not in checked:
                 checked[block] = check_block(block) if rules else canonical(block)
             by_chunk.setdefault((x >> 4, z >> 4), {})[x, y, z] = checked[block]
+        from . import reserved
+        reserved.check_chunks(by_chunk, self.dir)  # a world's circuit reservation: refused whole, nothing clipped
         before: dict | None = {} if keep_before else None
         for (cx, cz), chunk_cells in by_chunk.items():
             chunk = self.load(cx, cz)

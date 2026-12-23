@@ -155,7 +155,12 @@ def cmd_render(args) -> None:
     run(args)
 
 
-NO_RCON = {"geo": cmd_geo, "clearance": cmd_clearance, "web": cmd_web, "list": cmd_list, "world": cmd_world, "saved": cmd_saved, "lego": cmd_lego,
+def cmd_reserved(args) -> None:
+    from . import reserved
+    reserved.cmd_reserved(args)
+
+
+NO_RCON = {"reserved": cmd_reserved, "geo": cmd_geo, "clearance": cmd_clearance, "web": cmd_web, "list": cmd_list, "world": cmd_world, "saved": cmd_saved, "lego": cmd_lego,
            "glb": cmd_glb, "import": cmd_import, "log": cmd_log, "logs": cmd_logs, "stats": cmd_stats, "report": cmd_report,
            "chain": cmd_chain, "heard": lambda args: cmd_heard(), "deepfill": cmd_deepfill, "release": cmd_release, "lego-view": cmd_lego_view,
            "credentials": cmd_credentials, "render": cmd_render,
@@ -462,6 +467,9 @@ def main() -> None:
     p = sub.add_parser("place", help="place builds/<name>.nbt with its low corner at X Y Z")
     p.add_argument("name", type=name_arg)
     p.add_argument("position", nargs=3, type=int, metavar=("X", "Y", "Z"))
+    p = sub.add_parser("reserved", help="the active world's circuit reservation (columns no build may enter); "
+                                        "with a box of columns, whether it touches it")
+    p.add_argument("box", nargs="*", type=int, metavar="X1 Z1 X2 Z2")
     p = sub.add_parser("world", help="world versions: list, new <name>, load <name>, save")
     p.add_argument("step", nargs="?", default="list", choices=["list", "new", "load", "save"])
     p.add_argument("name", nargs="?", help="new/load: v3 or world-v3")
