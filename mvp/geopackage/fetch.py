@@ -66,7 +66,17 @@ def overpass(cfg, src, raw):
          "out meta geom;")
     p = raw / "overpass.json"
     if get("https://overpass-api.de/api/interpreter", p, method="POST", data={"data": q}):
-        base = json.loads(p.read_text())["osm3s"]["timestamp_osm_base"]
+        # Overpass answers 200 even when a query ran out of time or memory: the elements it had
+        # got to, then a "remark" at the end. Such a file must not stay, or it is never fetched again.
+        try:
+            reply = json.loads(p.read_text())
+            wrong = reply.get("remark", "")
+        except ValueError:
+            wrong = "not whole JSON"
+        if "error" in wrong.lower() or wrong == "not whole JSON":
+            p.unlink()
+            raise SystemExit(f"Overpass reply refused: {wrong}")
+        base = reply["osm3s"]["timestamp_osm_base"]
         record(cfg, src, p, "https://overpass-api.de/api/interpreter", data_date=base, note="query: " + q)
 
 
