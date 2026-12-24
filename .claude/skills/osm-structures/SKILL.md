@@ -66,7 +66,8 @@ python3 -m bridge geo osm --bbox S W N E --name spa [--online]
   - Check every raceway's `name`, `raceway`, `area`, `layer`, `access` and
     `service` tags. They separate the main circuit from pit lanes, chicane
     variants and the outer loops of other layouts.
-  - A circuit area is often `leisure=track` with `sport=motor`.
+  - The whole venue is `leisure=sports_centre` or `leisure=stadium` with
+    `sport=motor`. `leisure=track` is for running, cycling and horses.
   - Kerbs, run-off and gravel traps are seldom mapped. Draw them from
     knowledge and photographs: red and white kerbs, then asphalt run-off or
     gravel.

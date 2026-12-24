@@ -77,14 +77,23 @@ def fetch(url: str, data: bytes | None = None, online: bool = False, pause: floa
                 raise
             time.sleep(5 * (attempt + 1))
     _last[0] = time.time()
-    if data is not None and b"runtime error" in body[:2000]:
-        # an Overpass error page (database offline, timeout): never cache it, or every
-        # retry would read the error back instead of asking the server again
-        raise OSError(f"{urllib.parse.urlparse(url).netloc} answered with an error: "
-                      + body[:300].decode("utf-8", "replace"))
+    if data is not None and (wrong := overpass_error(body)):
+        # never cache it, or every retry would read the error back instead of asking again
+        raise OSError(f"{urllib.parse.urlparse(url).netloc} answered with an error: {wrong}")
     CACHE.mkdir(parents=True, exist_ok=True)
     path.write_bytes(body)
     return body
+
+
+def overpass_error(body: bytes) -> str:
+    """What is wrong with an Overpass JSON reply, or "". A query that ran out of time or
+    memory still answers 200: the elements it had got to, then a "remark" at the very end."""
+    try:
+        reply = json.loads(body)
+    except ValueError:  # an error page, or a reply that broke off
+        return body[:300].decode("utf-8", "replace") or "an empty reply"
+    remark = str(reply.get("remark", "")) if isinstance(reply, dict) else ""
+    return remark if "error" in remark.lower() else ""
 
 
 # -- where a place is ----------------------------------------------------------

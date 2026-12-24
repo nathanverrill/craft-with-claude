@@ -1,4 +1,5 @@
 """Real places into the world: arithmetic only, nothing is fetched."""
+import io
 import json
 import struct
 import zlib
@@ -182,3 +183,21 @@ def test_an_overpass_error_page_is_not_cached(tmp_path, monkeypatch):
     with pytest.raises(OSError):
         geo.fetch("https://example.invalid/api/interpreter", data=b"q", online=True, pause=0)
     assert not any(tmp_path.iterdir())
+
+
+def test_a_cut_off_overpass_reply_is_not_cached(tmp_path, monkeypatch):
+    """Overpass answers 200 and puts its error after the elements it had time for."""
+    monkeypatch.setattr(geo, "CACHE", tmp_path)
+    monkeypatch.setattr(geo.time, "sleep", lambda s: None)
+    some = [{"type": "node", "id": i, "lat": 1.0, "lon": 2.0} for i in range(200)]
+    whole = json.dumps({"elements": some + [{"type": "node", "id": 999, "lat": 1.0, "lon": 2.0,
+                                             "tags": {"note": "runtime error"}}]}).encode()
+    cut = json.dumps({"elements": some, "remark": "runtime error: Query timed out"}).encode()
+    for bad in (cut, whole[:-40]):
+        assert b"runtime error" not in bad[:2000]
+        monkeypatch.setattr(geo.urllib.request, "urlopen", lambda *a, _b=bad, **k: io.BytesIO(_b))
+        with pytest.raises(OSError):
+            geo.fetch("https://example.org/api", b"data=x", online=True)
+        assert not list(tmp_path.iterdir())
+    monkeypatch.setattr(geo.urllib.request, "urlopen", lambda *a, **k: io.BytesIO(whole))
+    assert geo.fetch("https://example.org/api", b"data=x", online=True) == whole  # a tag's words are no error
