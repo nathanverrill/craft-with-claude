@@ -254,9 +254,12 @@ class Frame:
         self.east = M_PER_DEG * math.cos(math.radians(lat0))
 
     def block(self, lat: float, lon: float) -> tuple[int, int]:
-        # a hair added before flooring, so a point exactly on a block edge is not lost to rounding
+        # The column that holds the point, as `footprint` counts them: column z holds z to z+1, so north
+        # is negated before flooring. Until 23 December 2026 it was negated after, which put every point one
+        # block too far south: side roads of circuits built before then lie there, so rebuild those whole,
+        # not one tile. A hair is added so a point exactly on a block edge is not lost to rounding.
         return (self.x0 + math.floor((lon - self.lon0) * self.east / self.scale + 1e-6),
-                self.z0 - math.floor((lat - self.lat0) * M_PER_DEG / self.scale + 1e-6))
+                self.z0 + math.floor((self.lat0 - lat) * M_PER_DEG / self.scale + 1e-6))
 
     def y(self, metres_above_sea: float) -> int:
         return max(-60, min(315, self.y0 + round((metres_above_sea - self.base) / self.vscale)))

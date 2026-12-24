@@ -84,6 +84,21 @@ def test_an_outline_fills_its_columns_and_a_road_runs_along_its_points():
     assert road[0] == (0, 0) and road[-1] == (10, 0) and len(road) == 11
 
 
+def test_a_point_lies_in_the_column_that_an_outline_round_it_fills():
+    # block() and line() once put every point one block south of footprint()
+    f = geo.Frame(50.437, 5.969, 1.0, 2600, -40)
+    for east in (-7.6, -0.4, 0.3, 12.5):
+        for north in (-9.7, -0.2, 0.4, 31.5):
+            lat, lon = f.lat0 + north / geo.M_PER_DEG, f.lon0 + east / f.east
+            a, b = 0.45 / geo.M_PER_DEG, 0.45 / f.east
+            x, z = f.block(lat, lon)
+            exact = f.x0 + east, f.z0 - north
+            assert x <= exact[0] < x + 1 and z <= exact[1] < z + 1
+            around = geo.footprint(f, [[lat - 2 * a, lon - 2 * b], [lat + 2 * a, lon - 2 * b], [lat + 2 * a, lon + 2 * b], [lat - 2 * a, lon + 2 * b]])
+            assert (x, z) in around
+            assert geo.line(f, [[lat, lon], [lat, lon]]) == [(x, z)]
+
+
 def test_terrarium_pixels_and_tiles():
     assert geo.terrarium_height((128, 0, 0)) == 0  # sea level
     assert geo.terrarium_height((128, 100, 128)) == pytest.approx(100.5)

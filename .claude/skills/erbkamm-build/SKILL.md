@@ -92,8 +92,6 @@ pick = m.rng(building["id"], "roof")         # seeded for this object and purpos
 
 - `bridge.geo.footprint` takes one outer ring and does not join pieces: use
   `cells` for relations. A piece in `loose` never closed: look at it, do not fill it.
-- Do not mix `Frame.block` or `line` with `footprint` or `cells`: their z
-  differs by one block. Use `xz`, `cells` and `ribbon` together.
 - `geo osm` does not ask for lamps, crossings, signals, squares, power, historic,
   tourism or airport features. Absent from the file is not absent from
   the map; ask for them through `bridge.geo.features(bbox, kinds=...)` with the go.

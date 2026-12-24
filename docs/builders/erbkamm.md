@@ -157,9 +157,8 @@ Local files only, with `map_plan.py audit`:
 | Interlagos | 7991 of 8273 | 3 | 0 of 1083 |
 | Baku | 1156 of 2074 | 17 | 11 of 4305 |
 
-`bridge.geo.Frame.block` (and `line`) give z one block further south than
-`footprint` for the same point, except exactly on a block edge. Found by comparing them; the
-skill tells the agent not to mix them.
+Comparing the functions also showed that `bridge.geo.Frame.block` (and `line`) gave z one block
+further south than `footprint` for the same point. Fixed the same day, with a test.
 
 ## Not found
 
