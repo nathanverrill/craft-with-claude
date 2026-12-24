@@ -9,7 +9,7 @@ passes between them, and how to add one.
 
 | Kind | Always loaded | In a plugin | Research | What they produce |
 | --- | --- | --- | --- | --- |
-| Builders | 12 | | `docs/builders/` | Blocks: a grid of the build's cube, or a box spec |
+| Builders | 13 | | `docs/builders/` | Blocks: a grid of the build's cube, or a box spec |
 | Architects | 2 | 15 (`architects`) | `docs/architects/` | A design brief for a building, and a review |
 | Look designers | 2 | 4 (`film-design`) | `docs/designers/` | A look brief for a place, vehicle or scene, and a review |
 | Face and character artists | 2 | 1 (`makeup-artists`) | `docs/designers/` | A look brief for a face, figure or costume, and a review |
@@ -19,13 +19,14 @@ passes between them, and how to add one.
 | `anatomy` | 1 | | `docs/designers/` | A check of a figure's proportions, pose, balance and joints, or a short pose spec |
 | `world-check` | 1 | | `WORLD_CONFIG.md` | A check of the build against this world's rules |
 | `gis` | 1 | | `docs/specialists/` | Map data for a real place found, measured, combined and checked, as geography (GeoPackage, GeoTIFF), with its accuracy and licence |
+| `wu` | 1 | | `docs/specialists/` | Map data made from pictures: aerial photographs, screenshots or masks turned into clean, correct GeoJSON, with a score |
 | Circuit designers | | 34 (`circuit-designers`) | `docs/circuit-designers/` | A racing circuit, its safety or its buildings designed, reviewed or changed in one named person's or firm's way, in metres and lap order |
 | Circuit references | | 25 (`circuits`) | `docs/circuits/` | What is really at a circuit, how big, since when and according to whom, and the sources of what was built |
 | Drivers and teams | | 34 (`f1-grid`) | `docs/grid/` | How a driver drives and races, or how a team and its car work, with the source and minute behind each claim |
 | Critics | 5 | | `docs/critics/` | A review of a made build in the `critique-format` form: verdict, score with reasons, ranked fixes. Technique critics: `rowann` (houses and small buildings), `fwhip` (towns and streets), `alpine1` (layout, flow and function). Audience raters: `drdonut` (first impression, 0 to 10), `crave` (survival bases, 0 to 10) |
 
 Always-loaded agents are in `.claude/agents/` with their skills in
-`.claude/skills/` (102 skills). Each plugin is a folder,
+`.claude/skills/` (110 skills). Each plugin is a folder,
 `plugins/<plugin>/`, with its own `agents/` and `skills/` (251 skills
 across the ten) and a manifest in `.claude-plugin/plugin.json`;
 `.claude-plugin/marketplace.json` at the repo root lists them. A plugin's
@@ -332,7 +333,11 @@ The files are the same; the sources and the output differ.
   body and leaves its look to others, so its skills are
   `anatomy-proportions`, `anatomy-pose` and `anatomy-review`. `gis` is
   another: its skills are `gis-method`, `gis-heights` and `gis-check`,
-  which carries a script and its tests. The
+  which carries a script and its tests. `wu` and `erbkamm` practise the
+  method of people who write software in the open, Qiusheng Wu's from picture
+  to map data and Louis Erbkamm's from map data to blocks. Their research pages
+  mark what is the person's own, what others made and what is general
+  practice. The
   agents in `circuit-designers` each have one skill of their own,
   `<name>-circuits`, and share `circuit-design`, `circuit-review` (each with a
   script and tests) and `circuit-atlas`, researched in

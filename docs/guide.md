@@ -206,11 +206,11 @@ For anything more than a simple shape, name who should design and build it, in a
 
 > "Build Fallingwater on a lake that looks like Monet's water lilies. Have Trixie Mattel decorate the inside, and hang paintings by famous artists on the walls."
 
-Or name no one: Claude picks the builder whose style fits best. There are 172 agents, two of them reviewers (`anatomy` and `world-check`) and one a mapping expert (`gis`). Their skills are in `.claude/skills/` and their research in `docs/`. [docs/README.md](README.md) explains how they fit together and how to add one.
+Or name no one: Claude picks the builder whose style fits best. There are 174 agents, two of them reviewers (`anatomy` and `world-check`) and two mapping experts (`gis` and `wu`). Their skills are in `.claude/skills/` and their research in `docs/`. [docs/README.md](README.md) explains how they fit together and how to add one.
 
 | Kind                           | Agents                                                                                                             | What they do                                                                                  |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| Builders (12)                  | `grian`, `pearl`, `scar`, `synn0`, `bdubs`, `sausage`, `rizzial`, `zaypixel`, `cortez`, `keralis`, `rage`, `zonex` | Minecraft YouTubers' styles. They place the blocks: houses, statues, land, cities, factories. |
+| Builders (13)                  | `grian`, `pearl`, `scar`, `synn0`, `bdubs`, `sausage`, `rizzial`, `zaypixel`, `cortez`, `keralis`, `rage`, `zonex`, `erbkamm` | They place the blocks: houses, statues, land, cities, factories, in Minecraft YouTubers' styles; `erbkamm` builds real towns from OpenStreetMap. |
 | Architects (2)                 | `wright`, `gehry`                                                                                                  | Plan a building and review it.                                                                |
 | Look designers (2)             | `mead`, `mcquarrie`                                                                                                | Plan the look of a place, vehicle or scene.                                                   |
 | Face and character artists (2) | `raven`, `trixie`                                                                                                  | Drag makeup styles. Plan a face, figure or statue.                                            |
@@ -218,6 +218,7 @@ Or name no one: Claude picks the builder whose style fits best. There are 172 ag
 | `anatomy`                      |                                                                                                                    | Checks a figure's proportions, pose, balance and left/right. Fixes come as numbers.           |
 | `world-check`                  |                                                                                                                    | Reviews a build against the world's rules in `WORLD_CONFIG.md` when it helps (the bridge enforces those code can check). |
 | `gis`                          |                                                                                                                    | Finds, measures and checks map data for real places: coordinates, heights, areas, accuracy.    |
+| `wu`                           |                                                                                                                    | Turns aerial photos and other pictures into map data (GeoJSON): buildings, roads, water, kerbs. |
 
 How it fits together, briefly:
 
@@ -419,6 +420,7 @@ Every agent is written from public material (videos, interviews, books, official
 | `adamsapple` | AdamsApple (plugin `formula-1`) | [docs/builders/adamsapple.md](builders/adamsapple.md) | YouTube videos, cited by video id and minute |
 | `bdubs`    | BdoubleO100              | [docs/builders/bdubs.md](builders/bdubs.md)       | YouTube videos, cited by video id and minute |
 | `cortez`   | Cortezerino              | [docs/builders/cortez.md](builders/cortez.md)     | YouTube videos, cited by video id and minute |
+| `erbkamm`  | Louis Erbkamm (Arnis)    | [docs/builders/erbkamm.md](builders/erbkamm.md)   | Open-source code, wiki, articles and a film  |
 | `grian`    | Grian                    | [docs/builders/grian.md](builders/grian.md)       | YouTube videos, cited by video id and minute |
 | `keralis`  | Keralis                  | [docs/builders/keralis.md](builders/keralis.md)   | YouTube videos, cited by video id and minute |
 | `pearl`    | PearlescentMoon          | [docs/builders/pearl.md](builders/pearl.md)       | YouTube videos, cited by video id and minute |
@@ -463,6 +465,7 @@ Every agent is written from public material (videos, interviews, books, official
 | `dali`         | Salvador Dalí                                                          | [docs/designers/dali.md](designers/dali.md)                 | 28 linked sources |
 | `f1`           | Formula 1                                                              | [docs/designers/f1.md](designers/f1.md)                     | 28 linked sources |
 | `gis`          | GIS and mapping: standards, courses, talks, tests of AI agents on GIS   | [docs/specialists/gis.md](specialists/gis.md)               | 17 linked sources |
+| `wu`           | Qiusheng Wu                                                            | [docs/specialists/wu.md](specialists/wu.md)                 | 19 linked sources, 12 videos |
 | `aecom` | AECOM (plugin `circuit-designers`) | [docs/circuit-designers/aecom.md](circuit-designers/aecom.md) | 11 linked sources |
 | `alan-wilson` | Alan Wilson (plugin `circuit-designers`) | [docs/circuit-designers/alan-wilson.md](circuit-designers/alan-wilson.md) | 15 linked sources |
 | `asymptote` | Asymptote (plugin `circuit-designers`) | [docs/circuit-designers/asymptote.md](circuit-designers/asymptote.md) | 4 linked sources |
