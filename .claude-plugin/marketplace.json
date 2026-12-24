@@ -53,6 +53,11 @@
       "description": "Reference agents for 25 Formula 1 circuits (the 2027 calendar and Rwanda's proposed Bugesera), for Craft with Claude: over 2,000 facts about corners, sizes, surfaces, buildings, stands, landmarks and changes, each with an id, how sure it is and its sources. A shared script turns the facts used into the list of sources for what was built."
     },
     {
+      "name": "circuit-survey",
+      "source": "./plugins/circuit-survey",
+      "description": "Seven agents for measuring a real racing circuit well enough to rebuild it, for Craft with Claude: sizes from one photograph (gantelius), heights and banking from laser scans (butler), centre line, width and racing line (heilmeier), models from many photographs (schonberger), a drivable surface and its edges (footman), kerbs, run-off, barriers and fences (trackside), and an independent check of a built circuit against sourced facts (circuit-inspector). Six tested scripts."
+    },
+    {
       "name": "f1-grid",
       "source": "./plugins/f1-grid",
       "description": "Reference agents for the 11 Formula 1 teams and 23 drivers of 2026-27, for Craft with Claude: over 2,200 facts from interviews, transcripts, technical articles and official pages, each with an id, how sure it is, its sources and the minute in a video. A shared script turns the facts used into a list of sources."

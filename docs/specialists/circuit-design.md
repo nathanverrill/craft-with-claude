@@ -129,7 +129,9 @@ read, so no figure is given.
 slopes, crests and reserved run-off in `circuit-design` are **[working]**.
 `circuit_check.py`, nine tests. **[measured]** on the TUMFTM centrelines (no
 heights in them): 12 circuits. Lengths 5,790 m at Monza and 5,803 m at Suzuka,
-which crosses itself once, as it should. Laps are slow (Monza 93.5 s) because
+which crosses itself once, as it should. (Those lengths prove little: TUM's
+import tool stretches a line to the official length, see
+`docs/circuit-survey/heilmeier.md`.) Laps are slow (Monza 93.5 s) because
 it drives the centreline. It finds many known passing places and misses others;
 the skill names both. Thresholds for a candidate are **[working]**.
 

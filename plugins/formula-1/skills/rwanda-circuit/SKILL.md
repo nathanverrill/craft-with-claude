@@ -180,8 +180,9 @@ car is at most 2 m wide and 5.63 m long [W-car].
 - Banking is generally no more than 5.7 degrees, with exceptions
   [AS-grade]. This circuit's published 12 percent camber is about
   7 degrees, so it would be one.
-- Dark grey asphalt with a white line 0.2 m wide along each edge, and
-  a darker rubbered line through the corners (working).
+- Dark grey asphalt with a white line along each edge, at least 0.1 m wide
+  (FIA Appendix O 2026, article 7.6), and a darker rubbered line through
+  the corners (working).
 - Keep the width constant along a section.
 
 **Kerbs**
@@ -191,9 +192,9 @@ car is at most 2 m wide and 5.63 m long [W-car].
 - Usually alternating red and white (unconfirmed, search excerpt)
   [SR-kerb]. Each colour block 1 to 2 m long, the kerb 1 to 2 m wide
   (working). This circuit's kerb colours are not published.
-- A raised rounded hump up to 0.12 m high behind a lower kerb 0.8 m
-  wide, where cars must be kept off the inside (unconfirmed, search
-  excerpt) [SR-kerb].
+- Where cars must be kept off the inside: a smooth "combination" kerb
+  0.8 m wide and up to 0.12 m high, set behind a 0.05 m kerb (FIA List
+  of Requirements for the Circuit Drawing, 2024).
 
 **Run-off**
 

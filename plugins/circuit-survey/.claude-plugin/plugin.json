@@ -1,0 +1,6 @@
+{
+  "name": "circuit-survey",
+  "description": "Seven agents for measuring a real racing circuit well enough to rebuild it, for Craft with Claude: sizes from one photograph (gantelius), heights and banking from laser scans (butler), centre line, width and racing line (heilmeier), models from many photographs (schonberger), a drivable surface and its edges (footman), kerbs, run-off, barriers and fences (trackside), and an independent check of a built circuit against sourced facts (circuit-inspector). Six tested scripts.",
+  "version": "1.0.0",
+  "license": "MIT"
+}

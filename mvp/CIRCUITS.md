@@ -154,7 +154,7 @@ Fetching GSI elevation needs a small addition to the fetcher, beside `geo ign`. 
 
 **What Suzuka tests**
 - **The crossing:** the figure-of-eight bridge (the back straight over the Degner–hairpin section) has two levels at one east/north. Matching must use height, or cars jump between the two roads.
-- **Surveyed boundaries:** TUMFTM widths replace designer values.
+- **Measured widths:** TUMFTM widths replace designer values. They come from satellite images, leave out kerbs and state no accuracy, so check them against edges traced on photos.
 - **Coarser elevation:** 5 m against Monaco's 0.5 m, so camber has lower confidence.
 - **No covered section:** the reconstruction must run without a tunnel.
 

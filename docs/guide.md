@@ -230,7 +230,7 @@ How it fits together, briefly:
 
 ### More agents, as plugins
 
-22 agents are always loaded. 41 more are optional. Add this repo as a plugin source once, then install any of the six:
+30 agents are always loaded. 151 more are optional. Add this repo as a plugin source once, then install any of the eleven:
 
 ```
 /plugin marketplace add nathanverrill/craft-with-claude
@@ -246,6 +246,7 @@ How it fits together, briefly:
 | `formula-1` (6)      | `f1` checks the 2026 rules; `rwanda`, `mclaren`, `williams` and `partners` style the Rwanda circuit, team looks and partner displays; `adamsapple` (AdamsApple) converts real and game tracks to blocks at one to one and makes them race. Shared skills: `iceboat-circuit` (an ice-boat course, only when asked) and `f1-car` (an F1 car in blocks) |
 | `circuit-designers` (34) | People: `alan-wilson`, `barnard`, `berti`, `bowen`, `brawn`, `carsten`, `craig-wilson`, `fernandez`, `hellmund`, `hugenholtz`, `hughes`, `macdonald`, `noghes`, `peter-wright`, `pinheiro`, `puricelli`, `sanson`, `schwantz`, `sicking`, `symonds`, `tilke`, `wahl`, `whiting`, `willshire`, `wurz`, `zaffelli`. Firms: `aecom`, `asymptote`, `fabg`, `hok`, `iedm`, `klai`, `mirorivera`, `populous`. Each designs or reviews a racing circuit, its safety or its buildings in that person's or firm's way |
 | `circuits` (25) | `albert-park`, `bahrain`, `baku`, `bugesera`, `cota`, `hungaroring`, `interlagos`, `istanbul-park`, `jeddah`, `las-vegas`, `lusail`, `madring`, `marina-bay`, `mexico-city`, `miami`, `monaco`, `montreal`, `monza`, `portimao`, `red-bull-ring`, `shanghai`, `silverstone`, `spa`, `suzuka`, `yas-marina`. What is really at a circuit, how big, since when and according to whom, and the sources of what was built |
+| `circuit-survey` (7) | `gantelius` measures from one photograph; `butler` reads laser scans; `heilmeier` checks a centre line, its widths and racing line; `schonberger` plans and judges models from many photographs; `footman` rebuilds a drivable surface and its edges; `trackside` knows kerbs, run-off, barriers and fences; `circuit-inspector` checks a built circuit against sourced facts |
 | `f1-grid` (34) | `albon`, `alonso`, `alpine`, `antonelli`, `aston-martin`, `audi`, `bearman`, `bortoleto`, `bottas`, `cadillac`, `camara`, `colapinto`, `ferrari`, `gasly`, `haas`, `hadjar`, `hamilton`, `hulkenberg`, `lawson`, `leclerc`, `lindblad`, `mclaren-team`, `mercedes`, `norris`, `ocon`, `perez`, `piastri`, `racing-bulls`, `red-bull`, `russell`, `sainz`, `stroll`, `verstappen`, `williams-team`. How a driver drives and races, or how a team and its car work, with the source and minute behind each claim |
 | `clockmakers` (12)   | Clocks with gears: `harrison`, `clickspring`; tower clocks: `grimthorpe`, `pugin`; watches: `breguet`, `philippe`, `lange`, `daniels`, `dufour`, `journe`, `voutilainen`, `smith` |
 
@@ -501,6 +502,13 @@ Every agent is written from public material (videos, interviews, books, official
 | `wurz` | Alexander Wurz (plugin `circuit-designers`) | [docs/circuit-designers/wurz.md](circuit-designers/wurz.md) | 14 linked sources |
 | `zaffelli` | Jarno Zaffelli (plugin `circuit-designers`) | [docs/circuit-designers/zaffelli.md](circuit-designers/zaffelli.md) | 23 linked sources |
 | `circuits` | Circuit references: 25 pages, one for each | [docs/circuits/](circuits/) | 742 sources, each with its date and licence |
+| `butler` | Howard Butler (plugin `circuit-survey`) | [docs/circuit-survey/butler.md](circuit-survey/butler.md) | 24 linked sources |
+| `circuit-inspector` | Circuit inspection: FIA procedure, survey accuracy standards (plugin `circuit-survey`) | [docs/circuit-survey/circuit-inspector.md](circuit-survey/circuit-inspector.md) | 14 linked sources |
+| `footman` | Andy Footman, Q3D Studios (plugin `circuit-survey`) | [docs/circuit-survey/footman.md](circuit-survey/footman.md) | 14 linked sources |
+| `gantelius` | Per Gantelius (plugin `circuit-survey`) | [docs/circuit-survey/gantelius.md](circuit-survey/gantelius.md) | 14 linked sources |
+| `heilmeier` | Alexander Heilmeier (plugin `circuit-survey`) | [docs/circuit-survey/heilmeier.md](circuit-survey/heilmeier.md) | 12 linked sources |
+| `schonberger` | Johannes L. Schönberger (plugin `circuit-survey`) | [docs/circuit-survey/schonberger.md](circuit-survey/schonberger.md) | 17 linked sources |
+| `trackside` | Kerbs, run-off, barriers and fences: FIA and FIM documents, makers' papers (plugin `circuit-survey`) | [docs/circuit-survey/trackside.md](circuit-survey/trackside.md) | 27 linked sources |
 | `f1-grid` | Drivers and teams: 34 pages, one for each | [docs/grid/](grid/) | 1540 sources, each with its date and licence |
 | `fraser`       | Greig Fraser                                                           | [docs/designers/fraser.md](designers/fraser.md)             | 12 linked sources |
 | `kimchi`       | Kim Chi                                                                | [docs/designers/kimchi.md](designers/kimchi.md)             | 16 linked sources |
