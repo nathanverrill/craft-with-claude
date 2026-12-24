@@ -1,0 +1,6 @@
+{
+  "name": "open-data",
+  "description": "Six agents for open data sources, each working from its maker's own code, documents and replies, for Craft with Claude: Formula 1 timing (godefroy, OpenF1; schaefer, FastF1), results since 1950 (newell, Ergast and its successor Jolpica), circuit outlines (bacinger, f1-circuits), OpenStreetMap through Overpass (olbricht) and open terrain tiles (dees). Each says what a source holds, how to ask politely, how far to trust it, and its licence and credit.",
+  "version": "1.0.0",
+  "license": "MIT"
+}

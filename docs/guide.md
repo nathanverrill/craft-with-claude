@@ -230,7 +230,7 @@ How it fits together, briefly:
 
 ### More agents, as plugins
 
-30 agents are always loaded. 151 more are optional. Add this repo as a plugin source once, then install any of the eleven:
+30 agents are always loaded. 157 more are optional. Add this repo as a plugin source once, then install any of the twelve:
 
 ```
 /plugin marketplace add nathanverrill/craft-with-claude
@@ -247,6 +247,7 @@ How it fits together, briefly:
 | `circuit-designers` (34) | People: `alan-wilson`, `barnard`, `berti`, `bowen`, `brawn`, `carsten`, `craig-wilson`, `fernandez`, `hellmund`, `hugenholtz`, `hughes`, `macdonald`, `noghes`, `peter-wright`, `pinheiro`, `puricelli`, `sanson`, `schwantz`, `sicking`, `symonds`, `tilke`, `wahl`, `whiting`, `willshire`, `wurz`, `zaffelli`. Firms: `aecom`, `asymptote`, `fabg`, `hok`, `iedm`, `klai`, `mirorivera`, `populous`. Each designs or reviews a racing circuit, its safety or its buildings in that person's or firm's way |
 | `circuits` (25) | `albert-park`, `bahrain`, `baku`, `bugesera`, `cota`, `hungaroring`, `interlagos`, `istanbul-park`, `jeddah`, `las-vegas`, `lusail`, `madring`, `marina-bay`, `mexico-city`, `miami`, `monaco`, `montreal`, `monza`, `portimao`, `red-bull-ring`, `shanghai`, `silverstone`, `spa`, `suzuka`, `yas-marina`. What is really at a circuit, how big, since when and according to whom, and the sources of what was built |
 | `circuit-survey` (7) | `gantelius` measures from one photograph; `butler` reads laser scans; `heilmeier` checks a centre line, its widths and racing line; `schonberger` plans and judges models from many photographs; `footman` rebuilds a drivable surface and its edges; `trackside` knows kerbs, run-off, barriers and fences; `circuit-inspector` checks a built circuit against sourced facts |
+| `open-data` (6) | `godefroy` (OpenF1) and `schaefer` (FastF1) for Formula 1 timing; `newell` for results since 1950 (Ergast, Jolpica); `bacinger` for circuit outlines (f1-circuits); `olbricht` for OpenStreetMap through Overpass; `dees` for open terrain tiles. What each source holds, how to ask, how far to trust it, licence and credit |
 | `f1-grid` (34) | `albon`, `alonso`, `alpine`, `antonelli`, `aston-martin`, `audi`, `bearman`, `bortoleto`, `bottas`, `cadillac`, `camara`, `colapinto`, `ferrari`, `gasly`, `haas`, `hadjar`, `hamilton`, `hulkenberg`, `lawson`, `leclerc`, `lindblad`, `mclaren-team`, `mercedes`, `norris`, `ocon`, `perez`, `piastri`, `racing-bulls`, `red-bull`, `russell`, `sainz`, `stroll`, `verstappen`, `williams-team`. How a driver drives and races, or how a team and its car work, with the source and minute behind each claim |
 | `clockmakers` (12)   | Clocks with gears: `harrison`, `clickspring`; tower clocks: `grimthorpe`, `pugin`; watches: `breguet`, `philippe`, `lange`, `daniels`, `dufour`, `journe`, `voutilainen`, `smith` |
 
@@ -509,6 +510,12 @@ Every agent is written from public material (videos, interviews, books, official
 | `heilmeier` | Alexander Heilmeier (plugin `circuit-survey`) | [docs/circuit-survey/heilmeier.md](circuit-survey/heilmeier.md) | 12 linked sources |
 | `schonberger` | Johannes L. Schönberger (plugin `circuit-survey`) | [docs/circuit-survey/schonberger.md](circuit-survey/schonberger.md) | 17 linked sources |
 | `trackside` | Kerbs, run-off, barriers and fences: FIA and FIM documents, makers' papers (plugin `circuit-survey`) | [docs/circuit-survey/trackside.md](circuit-survey/trackside.md) | 27 linked sources |
+| `bacinger` | Tomislav Bacinger, f1-circuits (plugin `open-data`) | [docs/open-data/bacinger.md](open-data/bacinger.md) | 11 linked sources |
+| `dees` | Ian Dees, open Terrain Tiles (Tilezen) (plugin `open-data`) | [docs/open-data/dees.md](open-data/dees.md) | 11 linked sources |
+| `godefroy` | Bruno Godefroy, OpenF1 (plugin `open-data`) | [docs/open-data/godefroy.md](open-data/godefroy.md) | 28 linked sources |
+| `newell` | Chris Newell, Ergast; and Jolpica (plugin `open-data`) | [docs/open-data/newell.md](open-data/newell.md) | 27 linked sources |
+| `olbricht` | Roland Olbricht, Overpass API for OpenStreetMap (plugin `open-data`) | [docs/open-data/olbricht.md](open-data/olbricht.md) | 58 linked sources |
+| `schaefer` | Philipp Schaefer, FastF1 (plugin `open-data`) | [docs/open-data/schaefer.md](open-data/schaefer.md) | 34 linked sources |
 | `f1-grid` | Drivers and teams: 34 pages, one for each | [docs/grid/](grid/) | 1540 sources, each with its date and licence |
 | `fraser`       | Greig Fraser                                                           | [docs/designers/fraser.md](designers/fraser.md)             | 12 linked sources |
 | `kimchi`       | Kim Chi                                                                | [docs/designers/kimchi.md](designers/kimchi.md)             | 16 linked sources |

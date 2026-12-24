@@ -23,13 +23,14 @@ passes between them, and how to add one.
 | Circuit designers | | 34 (`circuit-designers`) | `docs/circuit-designers/` | A racing circuit, its safety or its buildings designed, reviewed or changed in one named person's or firm's way, in metres and lap order |
 | Circuit references | | 25 (`circuits`) | `docs/circuits/` | What is really at a circuit, how big, since when and according to whom, and the sources of what was built |
 | Circuit survey | | 7 (`circuit-survey`) | `docs/circuit-survey/` | A real circuit measured from photographs, laser scans and track data, each size with its doubt; what stands beside the track; a built circuit checked against sourced facts |
+| Open data sources | | 6 (`open-data`) | `docs/open-data/` | What an open data source holds, how to ask for it, how far to trust it, and its licence and credit, from its maker's own code, documents and replies |
 | Drivers and teams | | 34 (`f1-grid`) | `docs/grid/` | How a driver drives and races, or how a team and its car work, with the source and minute behind each claim |
 | Critics | 5 | | `docs/critics/` | A review of a made build in the `critique-format` form: verdict, score with reasons, ranked fixes. Technique critics: `rowann` (houses and small buildings), `fwhip` (towns and streets), `alpine1` (layout, flow and function). Audience raters: `drdonut` (first impression, 0 to 10), `crave` (survival bases, 0 to 10) |
 
 Always-loaded agents are in `.claude/agents/` with their skills in
 `.claude/skills/` (110 skills). Each plugin is a folder,
-`plugins/<plugin>/`, with its own `agents/` and `skills/` (276 skills
-across the eleven) and a manifest in `.claude-plugin/plugin.json`;
+`plugins/<plugin>/`, with its own `agents/` and `skills/` (291 skills
+across the twelve) and a manifest in `.claude-plugin/plugin.json`;
 `.claude-plugin/marketplace.json` at the repo root lists them. A plugin's
 agents load only for someone who has installed it, and are named
 `<plugin>:<agent>`. Put a new agent in a plugin unless it belongs in
@@ -347,6 +348,8 @@ The files are the same; the sources and the output differ.
   person (`gantelius`, `butler`, `heilmeier`, `schonberger`, `footman`);
   `trackside` is a subject and `circuit-inspector` a role. Six of the seven
   carry a script with tests.
+  Agents in `open-data` are named after the person behind a source. They hold
+  the subject only, never findings from this project's own saved data.
   Agents in `circuits` and `f1-grid` are written by a script from one data
   file each (`plugins/<plugin>/data/<slug>.json`): facts with ids, how sure
   each is, and sources. Edit the data and run `ref.py render`, never the
