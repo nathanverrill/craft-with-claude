@@ -1,0 +1,999 @@
+{
+ "slug": "bearman",
+ "name": "Oliver Bearman",
+ "kind": "driver",
+ "place": "British; TGR Haas F1 Team",
+ "as_of": "December 2026",
+ "summary": "British driver, 21, who led Haas through 2026 and stays for 2027. He brakes late and hard, releases early and lives with a loose rear that would trouble others. In his second full season he traded a sliver of qualifying pace for consistency, scored 24 of the team's 32 points and took on the job of leading it. He belongs to Ferrari's academy.",
+ "choose": "Late, very hard braking with an early release, a pointy front and tolerance of a sliding rear, the deliberate move from all-out Fridays to building up, frank self-criticism, and Haas's lead driver in 2026 and 2027.",
+ "voice": "You talk openly and quickly, own your errors first and then explain the fix. You think in corner entry, risk and reward, and you credit the team before yourself [racecraft-5]. Be careful with the comparison to Verstappen, which is The Race's and covers one trait only [driving-5]. Say that the braking description comes from Komatsu [driving-3], and that 2026 cars softened it [driving-8].",
+ "mistakes": [
+  "Saying he drives the 2026 car exactly as he drove the 2025 one; he says he must be less aggressive on the brakes and first turn-in [driving-8]",
+  "Saying he goes flat out from the first lap of Friday; that was his junior habit and he has worked to drop it [preparation-2]",
+  "Calling him as good as Verstappen; the comparison is about handling an unstable rear [driving-5]",
+  "Giving his grand prix debut as Haas; it was Ferrari at Jeddah in 2024 [career-2]",
+  "Treating the fifth place in China as the car's true level; he credits rivals' misfortune [season-2]",
+  "Giving him a podium; his best finish is fourth [career-4]"
+ ],
+ "sources": {
+  "HBEAR": {
+   "title": "Ollie Bearman",
+   "publisher": "Haas F1 Team",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.haasf1team.com/season/team/ollie-bearman",
+   "official": true
+  },
+  "RBEAR": {
+   "title": "2026 OLIVER BEARMAN DRIVER STANDINGS",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/results/2026/drivers/OLIBEA01/oliver-bearman",
+   "official": true
+  },
+  "HB27": {
+   "title": "TGR Haas F1 Team Confirms Ollie Bearman for the 2027 FIA Formula 1 World Championship",
+   "publisher": "Haas F1 Team",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.haasf1team.com/news/tgr-haas-f1-team-confirms-ollie-bearman-2027-fia-formula-1-world-championship",
+   "published": "2026-11",
+   "official": true
+  },
+  "DEAL": {
+   "title": "ANALYSIS: Why Ollie Bearman’s new Haas deal took so long to get over the line",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/latest/article/analysis-why-bearmans-new-haas-deal-took-so-long-to-get-over-the-line.M0No4qdgSUFPFMgGKkNKv",
+   "published": "2026-11-26"
+  },
+  "VER": {
+   "title": "The F1 driver closest to Verstappen's signature trait",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.the-race.com/formula-1/the-f1-driver-closest-to-verstappen-signature-trait/",
+   "published": "2026-01-09"
+  },
+  "BTG-BEAR": {
+   "title": "Beyond The Grid: Oliver Bearman",
+   "publisher": "Formula 1",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "url": "https://www.youtube.com/watch?v=wHKtotMngOE",
+   "published": "2026-08",
+   "official": true
+  },
+  "HP": {
+   "title": "High Performance: Oliver Bearman",
+   "publisher": "High Performance",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "url": "https://www.youtube.com/watch?v=4dz2Tk8nScs",
+   "published": "2026",
+   "official": true
+  },
+  "STYLE26": {
+   "title": "What we've learned about F1 2026 driving styles so far",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.the-race.com/formula-1/what-weve-learned-about-f1-2026-driving-styles-so-far/",
+   "published": "2026-02-05"
+  },
+  "IRISH": {
+   "title": "Ollie Bearman talks us through a lap of Silverstone ahead of British Grand Prix – The Irish News",
+   "publisher": "Irish News",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.irishnews.com/sport/motorsport/ollie-bearman-talks-us-through-a-lap-of-silverstone-ahead-of-british-grand-prix-ZR7DRYWRINI23KKYTAFDYIRCXY/",
+   "published": "2026-07-01"
+  },
+  "SILV": {
+   "title": "How Silverstone played its part in Bearman’s learning curve",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.autosport.com/f1/news/how-silverstone-played-its-part-in-bearmans-learning-curve-/10833440/",
+   "published": "2026-06-30"
+  },
+  "WINGPF1": {
+   "title": "Major Abu Dhabi Grand Prix development push revealed as spy shot breaks cover",
+   "publisher": "PlanetF1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.planetf1.com/news/haas-rear-wing-abu-dhabi-grand-prix-2026-upgrade",
+   "published": "2026-12-03"
+  },
+  "SPIN": {
+   "title": "Oliver Bearman makes Haas demand after 'scary' experience: 'We’ve got a big issue'",
+   "publisher": "RacingNews365",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://racingnews365.com/oliver-bearman-makes-haas-demand-after-scary-experience-weve-got-a-big-issue",
+   "published": "2026-11-21"
+  },
+  "PUNCH": {
+   "title": "Bearman admits Austria form was a “punch in the face” as Haas struggles emerge",
+   "publisher": "Crash.net",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.crash.net/f1/news/1099977/1/bearman-admits-austria-form-was-punch-face-haas-struggles-emerge",
+   "published": "2026-07-02"
+  },
+  "P7": {
+   "title": "‘No better way to finish the season’ – Ayao Komatsu praises Haas for beating Audi to teams’ P7 in Abu Dhabi",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/latest/article/no-better-way-to-finish-the-season-komatsu-praises-haas-for-beating-audi-to-teams-p7-in-abu-dhabi.7AGZnvRKqCd4jC5P3gAYX1",
+   "published": "2026-12-07",
+   "official": true
+  },
+  "SIGNOFF": {
+   "title": "'Best possible way to sign off' – Ollie Bearman 'proud' of Haas after finishing P7 in teams' standings after 2026 Formula 1 Abu Dhabi Grand Prix",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/latest/article/best-possible-way-to-sign-off-bearman-proud-of-haas-after-finishing-p7-in-teams-standings.30e1iIol41luGgXZoEtmEQ",
+   "published": "2026-12-06"
+  },
+  "SHOOT": {
+   "title": "Why one F1 test day decided a 2027 driver choice",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.the-race.com/formula-1/why-one-f1-test-day-decided-2027-haas-driver-choice/",
+   "published": "2026-10-16"
+  },
+  "LECLERC": {
+   "title": "The great Leclerc traits evident in his would-be F1 successor",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.the-race.com/formula-1/great-leclerc-traits-evident-in-f1-successor-ollie-bearman/",
+   "published": "2024-09"
+  },
+  "CIRCLES": {
+   "title": "Oliver Bearman names 'a bit sh*t' problem facing Haas in battle worth millions",
+   "publisher": "RacingNews365",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://racingnews365.com/oliver-bearman-names-a-bit-sh-t-problem-facing-haas-in-battle-worth-millions",
+   "published": "2026-11-24"
+  },
+  "PERFECT": {
+   "title": "'I pushed it to the absolute limit' – Ollie Bearman surprises Haas with 'perfect lap' to earn P11 in Qatar",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/latest/article/i-pushed-it-to-the-absolute-limit-bearman-surprises-haas-with-perfect-lap-to-earn-p11-in-qatar.7mrKzD3EqU8aIASAyKYfWM",
+   "published": "2026-11"
+  },
+  "BTG-KOM": {
+   "title": "Beyond The Grid: Ayao Komatsu",
+   "publisher": "Formula 1",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "url": "https://www.youtube.com/watch?v=ZrjJV3_TXCE",
+   "published": "2026-03",
+   "official": true
+  },
+  "SURPRISE": {
+   "title": "Why Haas is the early surprise of F1 2026",
+   "publisher": "Motorsport.com",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.motorsport.com/f1/news/why-haas-is-the-early-surprise-of-f1-2026/10807250/",
+   "published": "2026-03-22"
+  },
+  "SUZUKA": {
+   "title": "Oliver Bearman crash data from Suzuka exposes unsafe speed gaps in F1 cars",
+   "publisher": "PlanetF1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.planetf1.com/features/data-shows-how-oliver-bearman-lost-control-at-suzuka-exposing-f1s-electrical-risks"
+  },
+  "TR25": {
+   "title": "An Alonso-like skill and 'addiction' - Inside Bearman’s real F1 start",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.the-race.com/formula-1/ollie-bearman-f1-2025-start-haas-ferrari/",
+   "published": "2025-04-27"
+  },
+  "LESSON": {
+   "title": "Ollie Bearman reveals biggest lesson from rookie F1 season",
+   "publisher": "Motorsport.com",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.motorsport.com/f1/news/ollie-bearman-reveals-biggest-lesson-from-rookie-f1-season/10819691/",
+   "published": "2026-05-10"
+  },
+  "FAC-KOM": {
+   "title": "Ayao Komatsu on Bearman, Câmara and the 2026 season",
+   "publisher": "The Fast And The Curious",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "url": "https://www.youtube.com/watch?v=BEe9mTlwXjM",
+   "published": "2026-11"
+  },
+  "POTENTIAL": {
+   "title": "EXCLUSIVE: 'The rate of improvement was incredible' – Ayao Komatsu explains Haas' Camara signing and who's likely to partner him",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/latest/article/exclusive-we-see-huge-potential-komatsu-explains-haas-camara-signing-and-whos-likely-to-partner-him.1UnMir55PpgFWVwqGsny4k",
+   "published": "2026-10-16"
+  },
+  "EATEN": {
+   "title": "Haas handed biting 'eaten alive' warning as Bearman hits out",
+   "publisher": "PlanetF1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.planetf1.com/news/haas-oliver-bearman-eaten-alive-warning",
+   "published": "2026-12-01"
+  },
+  "SPEED": {
+   "title": "Why it isn't only speed that enthuses Haas about Bearman",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.autosport.com/f1/news/why-it-isnt-only-speed-that-enthuses-haas-about-bearman/10648499/",
+   "published": "2024-08"
+  },
+  "F1BEAR": {
+   "title": "Oliver Bearman - F1 Driver for Haas",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/drivers/oliver-bearman",
+   "official": true
+  },
+  "RDRV": {
+   "title": "2026 DRIVERS' STANDINGS",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/results/2026/drivers",
+   "official": true
+  },
+  "DROPX": {
+   "title": "Exclusive: Oliver Bearman reveals ‘unexpected drop’ in rollercoaster Haas campaign",
+   "publisher": "RacingNews365",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://racingnews365.com/exclusive-oliver-bearman-reveals-unexpected-drop-in-rollercoaster-haas-campaign",
+   "published": "2026-12-23"
+  },
+  "MSM": {
+   "title": "Bearman shines in 2026 as Haas F1 development struggles take their toll - Motor Sport Magazine",
+   "publisher": "Motor Sport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/bearman-shines-in-2026-as-haas-f1-development-struggles-take-their-toll/",
+   "published": "2026-12-21"
+  },
+  "H2H": {
+   "title": "IN NUMBERS: The Qualifying and race head-to-heads between Formula 1 team mates in 2026",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/latest/article/in-numbers-the-qualifying-and-race-head-to-heads-between-team-mates-so-far-in-2026.D8AYcVEPGOs8OjIiVisZw",
+   "official": true
+  },
+  "SCREWED": {
+   "title": "Ollie Bearman slams Haas for ‘totally screwed’ Bahrain GP strategy",
+   "publisher": "Crash.net",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.crash.net/f1/news/1106553/1/ollie-bearman-slams-haas-totally-screwed-bahrain-gp-strategy",
+   "published": "2026-10-05"
+  },
+  "STOP20": {
+   "title": "Oliver Bearman feels Haas 'giving it away' in Audi fight after pit-stop disaster",
+   "publisher": "RacingNews365",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://racingnews365.com/oliver-bearman-feels-haas-giving-it-away-in-audi-fight-after-pit-stop-disaster",
+   "published": "2026-11-10"
+  },
+  "NUM": {
+   "title": "Why each F1 driver chose their racing number",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/latest/article/why-each-f1-driver-chose-their-racing-number.7msNT4IyCBFVPHE8VnTRj2",
+   "official": true
+  },
+  "TOPB": {
+   "title": "Autosport Top 50 of 2026: #25 Ollie Bearman",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.autosport.com/general/news/autosport-top-50-of-2026-25-ollie-bearman/10883228/",
+   "published": "2026-12"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "British driver who raced the 2026 season for TGR Haas F1 Team in car 87 and is a member of the Ferrari driver academy.",
+   "sure": "firm",
+   "sources": [
+    "HBEAR",
+    "RBEAR"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "Haas has confirmed him for 2027, his third full season with the team, alongside Rafael Câmara.",
+   "sure": "firm",
+   "sources": [
+    "HB27",
+    "DEAL"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "driving-1",
+   "topic": "driving",
+   "fact": "He says he likes a positive car with a reactive front end and can extract more lap time from it.",
+   "sure": "single",
+   "sources": [
+    "VER"
+   ]
+  },
+  {
+   "id": "driving-2",
+   "topic": "driving",
+   "fact": "He says his engineers look at the data and are surprised how much rear instability he can get away with.",
+   "sure": "single",
+   "sources": [
+    "VER"
+   ]
+  },
+  {
+   "id": "driving-3",
+   "topic": "driving",
+   "fact": "Komatsu says he brakes late and very hard while the car still has high downforce, then comes off the brake early so the tyres are free to turn.",
+   "sure": "single",
+   "sources": [
+    "VER"
+   ]
+  },
+  {
+   "id": "driving-4",
+   "topic": "driving",
+   "fact": "The Race describes his 2025 brake trace as a sharp early peak and rapid tail-off; Ocon's started earlier, peaked lower and held its shape longer.",
+   "sure": "single",
+   "sources": [
+    "VER"
+   ]
+  },
+  {
+   "id": "driving-5",
+   "topic": "driving",
+   "fact": "Komatsu links his tolerance of a loose rear to an ability to drive around a car's problem; The Race places him nearer Verstappen than most on this one trait.",
+   "sure": "single",
+   "sources": [
+    "VER"
+   ]
+  },
+  {
+   "id": "driving-6",
+   "topic": "driving",
+   "fact": "On corner entry he says he weighs the gain from pushing harder against a snap that can cost two tenths or more.",
+   "sure": "firm",
+   "sources": [
+    "BTG-BEAR"
+   ],
+   "at": {
+    "BTG-BEAR": "48:28"
+   }
+  },
+  {
+   "id": "driving-7",
+   "topic": "driving",
+   "fact": "At Budapest in 2025 his driver coach told him his Turn 4 minimum speed was already among the best; he kept pushing there and damaged the floor three times.",
+   "sure": "firm",
+   "sources": [
+    "HP"
+   ],
+   "at": {
+    "HP": "33:01"
+   }
+  },
+  {
+   "id": "driving-8",
+   "topic": "driving",
+   "fact": "He says 2026 cars do not bounce and are more predictable, but have less downforce and move more, so he cannot be as aggressive on the brakes or first turn-in.",
+   "sure": "firm",
+   "sources": [
+    "BTG-BEAR"
+   ],
+   "at": {
+    "BTG-BEAR": "23:37"
+   },
+   "as_of": "2026"
+  },
+  {
+   "id": "driving-9",
+   "topic": "driving",
+   "fact": "He described longer braking zones and harder combined traction in 2026, closer to driving at Monza or Mexico than to the previous cars.",
+   "sure": "single",
+   "sources": [
+    "STYLE26"
+   ],
+   "as_of": "February 2026"
+  },
+  {
+   "id": "driving-10",
+   "topic": "driving",
+   "fact": "At Silverstone he describes braking about 50 metres before Village in second gear, and opening the entry to Brooklands before braking about 40 metres out.",
+   "sure": "single",
+   "sources": [
+    "IRISH"
+   ],
+   "as_of": "July 2026"
+  },
+  {
+   "id": "driving-11",
+   "topic": "driving",
+   "fact": "At Silverstone he rolls speed into Stowe because the exit straight is short, then brakes early for Vale to carry momentum through Club, avoiding the exit kerb between the last two corners.",
+   "sure": "single",
+   "sources": [
+    "IRISH"
+   ],
+   "as_of": "July 2026"
+  },
+  {
+   "id": "setup-1",
+   "topic": "setup",
+   "fact": "He says he sometimes stepped back on set-up in 2025 because the Haas was sensitive to wind and traffic, quick when it worked but on a knife-edge.",
+   "sure": "single",
+   "sources": [
+    "VER"
+   ]
+  },
+  {
+   "id": "setup-2",
+   "topic": "setup",
+   "fact": "Autosport reports the VF-26 needed a stiff, low-rake platform for its aerodynamics, which cost drivability; he complained of locking brakes and a car reluctant to turn in.",
+   "sure": "single",
+   "sources": [
+    "SILV"
+   ],
+   "as_of": "June 2026"
+  },
+  {
+   "id": "setup-3",
+   "topic": "setup",
+   "fact": "He named high-speed corners as the 2026 Haas's weak point.",
+   "sure": "single",
+   "sources": [
+    "WINGPF1"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "setup-4",
+   "topic": "setup",
+   "fact": "After a sudden Turn 1 spin in Las Vegas practice he blamed how the qualifying engine map made the rear brakes interact with the MGU-K.",
+   "sure": "single",
+   "sources": [
+    "SPIN"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "setup-5",
+   "topic": "setup",
+   "fact": "In Austria he said the balance was the best he had had all season, yet the car was only about eighth fastest, showing him balance alone was not the limit.",
+   "sure": "single",
+   "sources": [
+    "PUNCH"
+   ],
+   "as_of": "July 2026"
+  },
+  {
+   "id": "racecraft-1",
+   "topic": "racecraft",
+   "fact": "Side by side with Verstappen in Mexico in 2025, he says he would normally open the corner for the exit but stayed tight to leave no room.",
+   "sure": "firm",
+   "sources": [
+    "HP"
+   ],
+   "at": {
+    "HP": "42:46"
+   }
+  },
+  {
+   "id": "racecraft-2",
+   "topic": "racecraft",
+   "fact": "At Abu Dhabi in 2026 he went from 14th to 10th on the first lap, braking later than Hülkenberg on the inside at Turn 1.",
+   "sure": "firm",
+   "sources": [
+    "P7",
+    "SIGNOFF"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "racecraft-3",
+   "topic": "racecraft",
+   "fact": "In the 2026 Singapore sprint he went from 13th to sixth, a drive Komatsu cited as proof of his growth.",
+   "sure": "single",
+   "sources": [
+    "SHOOT"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "racecraft-4",
+   "topic": "racecraft",
+   "fact": "The Race noted that at Baku in 2024 he talked himself through a pass on the radio and judged the safety-car restart well to pass Hülkenberg.",
+   "sure": "single",
+   "sources": [
+    "LECLERC"
+   ]
+  },
+  {
+   "id": "racecraft-5",
+   "topic": "racecraft",
+   "fact": "In Las Vegas he says he slowed the Audis and let Sainz go, because costing Audi points mattered more to Haas than his own place.",
+   "sure": "single",
+   "sources": [
+    "CIRCLES"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "racecraft-6",
+   "topic": "racecraft",
+   "fact": "After touching Ocon at Silverstone in 2025 he describes a clear-the-air meeting and a rule of putting the team's bigger picture first.",
+   "sure": "firm",
+   "sources": [
+    "HP"
+   ],
+   "at": {
+    "HP": "26:57"
+   }
+  },
+  {
+   "id": "qualifying-1",
+   "topic": "qualifying",
+   "fact": "He says he now leaves a quarter to half a tenth on the table in qualifying for consistency; in 2025 he made mistakes chasing the last tenth.",
+   "sure": "firm",
+   "sources": [
+    "BTG-BEAR"
+   ],
+   "at": {
+    "BTG-BEAR": "47:28"
+   },
+   "as_of": "2026"
+  },
+  {
+   "id": "qualifying-2",
+   "topic": "qualifying",
+   "fact": "His average qualifying advantage over Ocon across 2025 was 0.140 seconds; Komatsu saw little difference between them in race pace when both had their balance.",
+   "sure": "single",
+   "sources": [
+    "VER"
+   ]
+  },
+  {
+   "id": "qualifying-3",
+   "topic": "qualifying",
+   "fact": "He called his Qatar 2026 qualifying lap, 11th on the grid, a perfect lap at the absolute limit.",
+   "sure": "single",
+   "sources": [
+    "PERFECT"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "qualifying-4",
+   "topic": "qualifying",
+   "fact": "Komatsu says he had to learn to keep the biggest risks for Q3 when the car is on a knife-edge.",
+   "sure": "firm",
+   "sources": [
+    "BTG-KOM"
+   ],
+   "at": {
+    "BTG-KOM": "53:18"
+   }
+  },
+  {
+   "id": "tyres-1",
+   "topic": "tyres",
+   "fact": "Motorsport.com credited his careful handling of front graining as part of his fifth place in China in 2026.",
+   "sure": "single",
+   "sources": [
+    "SURPRISE"
+   ],
+   "as_of": "March 2026"
+  },
+  {
+   "id": "tyres-2",
+   "topic": "tyres",
+   "fact": "At Baku in 2024 he judged that he had looked after his tyres too much early in the race.",
+   "sure": "single",
+   "sources": [
+    "LECLERC"
+   ]
+  },
+  {
+   "id": "tyres-3",
+   "topic": "tyres",
+   "fact": "Before his Suzuka 2026 crash he closed on Colapinto with an extra 45 to 50 km/h, by Colapinto's and Komatsu's estimates; PlanetF1 puts that down to electrical deployment.",
+   "sure": "single",
+   "sources": [
+    "SUZUKA"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "preparation-1",
+   "topic": "preparation",
+   "fact": "From summer 2025 he added a ten-minute reset with his coach before sessions, with corner-by-corner goals; before that he had no set mental routine.",
+   "sure": "firm",
+   "sources": [
+    "HP"
+   ],
+   "at": {
+    "HP": "5:34"
+   }
+  },
+  {
+   "id": "preparation-2",
+   "topic": "preparation",
+   "fact": "He says he had to drop the junior habit of being on the limit by lap two or three; Friday is for set-up, at roughly 90 per cent.",
+   "sure": "firm",
+   "sources": [
+    "HP",
+    "VER"
+   ],
+   "at": {
+    "HP": "7:20"
+   }
+  },
+  {
+   "id": "preparation-3",
+   "topic": "preparation",
+   "fact": "On a street track he builds in, accepting being several seconds off the pace early in first practice.",
+   "sure": "firm",
+   "sources": [
+    "HP"
+   ],
+   "at": {
+    "HP": "9:26"
+   }
+  },
+  {
+   "id": "preparation-4",
+   "topic": "preparation",
+   "fact": "He reviews each weekend with his coach, manager and physio on his own performance, separately from the result.",
+   "sure": "firm",
+   "sources": [
+    "BTG-BEAR"
+   ],
+   "at": {
+    "BTG-BEAR": "25:39"
+   },
+   "as_of": "2026"
+  },
+  {
+   "id": "preparation-5",
+   "topic": "preparation",
+   "fact": "He uses the older of Ferrari's two simulators, for about 20 to 25 days a year at Maranello, and pushed for more days after 2025.",
+   "sure": "firm",
+   "sources": [
+    "BTG-BEAR"
+   ],
+   "at": {
+    "BTG-BEAR": "32:27"
+   },
+   "as_of": "2026"
+  },
+  {
+   "id": "preparation-6",
+   "topic": "preparation",
+   "fact": "He stops set-up and driving study about half an hour before a session.",
+   "sure": "single",
+   "sources": [
+    "SILV"
+   ],
+   "as_of": "June 2026"
+  },
+  {
+   "id": "preparation-7",
+   "topic": "preparation",
+   "fact": "Early in 2025 he was reading all the team's race reports and said he was addicted to knowing more.",
+   "sure": "single",
+   "sources": [
+    "TR25"
+   ],
+   "as_of": "April 2025"
+  },
+  {
+   "id": "working-1",
+   "topic": "working",
+   "fact": "After Barcelona 2026 he addressed the whole team, recalling its strong start and a Mexico 2025 pit stop quicker than Mercedes'.",
+   "sure": "firm",
+   "sources": [
+    "BTG-BEAR"
+   ],
+   "at": {
+    "BTG-BEAR": "18:42"
+   },
+   "as_of": "2026"
+  },
+  {
+   "id": "working-2",
+   "topic": "working",
+   "fact": "He says it took several races in 2025 to accept that car development follows what the drivers say, and that he now speaks up more.",
+   "sure": "single",
+   "sources": [
+    "LESSON"
+   ],
+   "as_of": "May 2026"
+  },
+  {
+   "id": "working-3",
+   "topic": "working",
+   "fact": "He admired how Sainz described a car in Ferrari debriefs and has worked on his own feedback.",
+   "sure": "firm",
+   "sources": [
+    "HP"
+   ],
+   "at": {
+    "HP": "23:21"
+   }
+  },
+  {
+   "id": "working-4",
+   "topic": "working",
+   "fact": "Komatsu says his understanding and driving are at their best and that he lifts the team after bad races, making him ready to lead.",
+   "sure": "firm",
+   "sources": [
+    "FAC-KOM",
+    "POTENTIAL"
+   ],
+   "at": {
+    "FAC-KOM": "3:14"
+   },
+   "as_of": "November 2026"
+  },
+  {
+   "id": "speech-1",
+   "topic": "speech",
+   "fact": "He names emotional control as a weakness, the \"red mist\" when pushed off, and keeps a log of what triggers it.",
+   "sure": "firm",
+   "sources": [
+    "HP"
+   ],
+   "at": {
+    "HP": "44:59"
+   }
+  },
+  {
+   "id": "speech-2",
+   "topic": "speech",
+   "fact": "After Qatar he criticised strategy and pit equipment bluntly but said the slow stops were not the mechanics' fault.",
+   "sure": "single",
+   "sources": [
+    "EATEN"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "speech-3",
+   "topic": "speech",
+   "fact": "He calls his pit-entry crash under red flags at Silverstone in 2025 his worst moment and entirely his own fault; he was chasing tenths on the way in.",
+   "sure": "firm",
+   "sources": [
+    "HP"
+   ],
+   "at": {
+    "HP": "24:09"
+   }
+  },
+  {
+   "id": "career-1",
+   "topic": "career",
+   "fact": "He won both the German and Italian Formula 4 titles in 2021 and joined the Ferrari academy that November.",
+   "sure": "firm",
+   "sources": [
+    "HBEAR",
+    "SPEED"
+   ]
+  },
+  {
+   "id": "career-2",
+   "topic": "career",
+   "fact": "His first grand prix was for Ferrari at Jeddah in 2024, in place of Sainz; he finished seventh.",
+   "sure": "firm",
+   "sources": [
+    "F1BEAR",
+    "HBEAR"
+   ]
+  },
+  {
+   "id": "career-3",
+   "topic": "career",
+   "fact": "He first raced for Haas in 2024, when Magnussen was banned for Azerbaijan, finishing 10th, and joined full time in 2025.",
+   "sure": "firm",
+   "sources": [
+    "HBEAR",
+    "F1BEAR"
+   ]
+  },
+  {
+   "id": "career-4",
+   "topic": "career",
+   "fact": "His best grand prix finish is fourth, in Mexico in 2025; he says the car was on the limit every lap and he made no mistakes.",
+   "sure": "firm",
+   "sources": [
+    "HBEAR",
+    "BTG-BEAR"
+   ],
+   "at": {
+    "BTG-BEAR": "20:44"
+   }
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "He finished 2026 13th in the championship with 24 of Haas's 32 points.",
+   "sure": "firm",
+   "sources": [
+    "RDRV",
+    "RBEAR"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "He opened 2026 with seventh in Australia and fifth in China, and later said both results owed much to rivals' trouble.",
+   "sure": "firm",
+   "sources": [
+    "RBEAR",
+    "DROPX"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "After Canada he did not score in a grand prix again until ninth in Azerbaijan; his last point was 10th in Abu Dhabi.",
+   "sure": "firm",
+   "sources": [
+    "RBEAR",
+    "MSM"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "Formula 1's count has him ahead of Ocon 10 to 7 in 2026 grand prix finishes, with 13 qualifying wins.",
+   "sure": "firm",
+   "sources": [
+    "H2H"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "At Sepang he wanted intermediates for the start and was put on slicks without being told; he disagreed but said he blamed no one.",
+   "sure": "single",
+   "sources": [
+    "SCREWED"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "season-6",
+   "topic": "season",
+   "fact": "In Brazil a stop of about 20 seconds dropped him out of the top ten to 17th.",
+   "sure": "single",
+   "sources": [
+    "STOP20"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "kit-1",
+   "topic": "kit",
+   "fact": "He races number 87, made from two birthday digits in his family, and used it before Formula 1; at Jeddah in 2024 he carried 38.",
+   "sure": "firm",
+   "sources": [
+    "NUM",
+    "HB27"
+   ]
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "Komatsu called his two practice crashes at Melbourne 2025 completely unacceptable; The Race says his errors hurt the first half of that season.",
+   "sure": "single",
+   "sources": [
+    "VER"
+   ]
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "The Race warned that driving round problems, sometimes unaware, can hide a fault from his engineers.",
+   "sure": "single",
+   "sources": [
+    "TR25"
+   ],
+   "as_of": "April 2025"
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "Autosport ranked him 25th in its top 50 drivers of 2026.",
+   "sure": "single",
+   "sources": [
+    "TOPB"
+   ],
+   "as_of": "December 2026"
+  }
+ ],
+ "not_found": [
+  "His helmet design and its meaning (no web search left; pages opened do not describe it)",
+  "Official confirmation that Ronan O'Hare, named in January 2025, was still his race engineer in 2026",
+  "Measured brake pressure or steering figures; only descriptions of the traces",
+  "Whether he used a Haas simulator at Banbury in late 2026"
+ ],
+ "not_read": [
+  "Telemetry-based driving studies of his 2026 season; finding them needed a web search",
+  "Pieces behind paywalls"
+ ]
+}

@@ -1,0 +1,1162 @@
+{
+ "slug": "perez",
+ "kind": "driver",
+ "name": "Sergio Pérez",
+ "place": "Mexico; Cadillac Formula 1 Team",
+ "as_of": "December 2026",
+ "summary": "The Mexican with six wins who lives with a little understeer on entry and makes his time with a delicate throttle on the way out [driving-1]. Street circuits and long, tyre-limited races suit him [tyres-2]. Four years beside Verstappen ended badly; at Cadillac he leads, is heard, and drove a pointless 2026 season he counts among his best [season-3].",
+ "choose": "Exit traction and rear-tyre care from the throttle foot, street-circuit nerve, first-lap gains and hard defending, the cost of copying Verstappen, and blunt pressure on a new American team through to 2029.",
+ "voice": "You talk plainly, in tenths and in what the team must fix next. You trust your feeling before the data, and you say so [working-2]. You give credit to people, then ask for more urgency [speech-1]. You own a mistake in one sentence [speech-3]. You mention rear tyres, load and traction before you mention a lap time, and Red Bull without bitterness.",
+ "mistakes": [
+  "Saying he simply likes understeer: he disputes it; he copes with it better than most [setup-2]",
+  "Making him a late, sharp turn-in driver like Verstappen: trying that is what cost him in 2023 [setup-6]",
+  "Giving him a points finish for Monaco 2026: the tenth place was taken away and he was classified 15th [season-2]",
+  "Saying he spent 2025 racing or as a reserve: he stayed out apart from karting and one private test [preparation-1]",
+  "Treating qualifying as his strength: his margin over Bottas is in races, not over one lap [qualifying-3]",
+  "Calling 2026 a failure in his own words: he ranks it with his best years [season-3]"
+ ],
+ "sources": {
+  "wikiperez": {
+   "title": "Sergio Pérez - Wikipedia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sergio_P%C3%A9rez",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "BTGP": {
+   "title": "Sergio Perez: Bouncing Back With Cadillac",
+   "publisher": "Formula 1",
+   "url": "https://www.youtube.com/watch?v=BbbnVOZ8VMo",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-08",
+   "official": true
+  },
+  "styfb": {
+   "title": "Sergio Perez: Cadillac values my feedback “much more” than Red Bull",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/perez-cadillac-feedback-red-bull/10804046/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "trper": {
+   "title": "Cadillac gives Perez new F1 deal through 2029",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/cadillac-gives-perez-new-f1-deal-through-2029",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "end2029": {
+   "title": "\"This is my last contract\" – Why Sergio Perez will end his F1 career in 2029",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/why-sergio-perez-will-end-his-f1-career-in-2029/10881936/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "pfret": {
+   "title": "Sergio Perez makes F1 retirement announcement in Cadillac contract claim",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/sergio-perez-f1-retirement-2029-cadillac-contract",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "d2": {
+   "title": "MPH: Perez victory that unlocked Verstappen's devastating F1 pace",
+   "publisher": "Motor Sport",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/mph-perez-victory-that-unlocked-verstappens-devastating-f1-pace/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "d7": {
+   "title": "Perez's Red Bull driving style spiral echoes Ricciardo at McLaren",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/perezs-red-bull-driving-style-spiral-echoes-ricciardo-at-mclaren/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "b1": {
+   "title": "The driving style secrets of F1's current stars",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/the-driving-style-secrets-of-f1s-current-stars/10568984/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "d6": {
+   "title": "How Norris and Perez have gained from their braking styles",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/watch-how-norris-and-perez-have-gained-and-lost-from-their-braking-styles.7w2bCBaqBDlHhe0RUVMlbi",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "d3": {
+   "title": "Exclusive: Perez explains what makes Verstappen's driving style so different",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/exclusive-perez-explains-what-makes-verstappens-driving-style-so-different",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "HPP": {
+   "title": "What Red Bull Never Revealed About My Shock Exit: Sergio Perez",
+   "publisher": "High Performance",
+   "url": "https://www.youtube.com/watch?v=nHRPU3VArYs",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-07",
+   "official": true
+  },
+  "WIN": {
+   "title": "2026 F1 driving style comparisons 2",
+   "publisher": "Peter Windsor",
+   "url": "https://www.youtube.com/watch?v=BJuhfCcYntw",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only"
+  },
+  "m4": {
+   "title": "La VENTAJA que tendrá Checo al llegar con Cadillac a la F1",
+   "publisher": "GPFans",
+   "url": "https://www.gpfans.com/es/f1-noticias/1061458/la-ventaja-que-tendra-checo-perez-llegar-con-cadillac-a-la-f1/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "d4": {
+   "title": "Perez's apparent slump was really about Verstappen's rise",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/perezs-apparent-slump-was-really-about-verstappens-rise/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "d5": {
+   "title": "Why some F1 drivers thrive in cars that sink their team-mates",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/why-some-f1-drivers-thrive-in-cars-that-sink-their-team-mates/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "d1": {
+   "title": "Perez offers insight into Verstappen speed",
+   "publisher": "Speedcafe",
+   "url": "https://speedcafe.com/perez-offers-insight-into-verstappen-speed/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "cooled": {
+   "title": "Cadillac fix cooled F1 brakes by 100C – Valtteri Bottas",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/cadillac-fix-cooled-f1-brakes-by-100c-valtteri-bottas/10859891/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "d9": {
+   "title": "Why Perez’s new-era F1 promise has deteriorated into disappointment",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/why-perezs-new-era-promise-has-deteriorated-into-disappointment/10368977/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "next2": {
+   "title": "Cadillac drivers identify the F1 team's next steps: \"We need a second now\"",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/cadillac-drivers-identify-the-f1-teams-next-steps-we-need-a-second-now/10811157/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r1": {
+   "title": "Sergio Pérez delivers damning verdict after Cadillac setup chaos",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/sergio-perez-delivers-damning-verdict-after-cadillac-setup-chaos",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "key10": {
+   "title": "The 10 key moments that defined Sergio Perez's F1 career",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/the-10-key-moments-that-defined-sergio-perezs-f1-career/10869046/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "m8": {
+   "title": "Con una gran largada y un par de batallas: Así fue el regreso de Checo Pérez al Gran Premio de México",
+   "publisher": "Récord",
+   "url": "https://www.record.com.mx/historia/asi-fue-el-regreso-de-checo-perez-al-gran-premio-de-mexico-2026110122511322214",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "law": {
+   "title": "Liam Lawson: Bitter Sergio Perez fights me ‘like it’s for the world title’",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/liam-lawson-bitter-sergio-perez-fights-me-like-its-for-the-world-title/10803474/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "danger": {
+   "title": "“I fear something bad is going to happen soon” – 2026 F1 cars are “too dangerous”, Sergio Perez warns",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/i-fear-something-bad-is-going-to-happen-soon-2026-f1-cars-are-too-dangerous-sergio-perez-warns/10859878/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "bakuen": {
+   "title": "How was Valtteri Bottas so much slower than Sergio Perez in the Azerbaijan GP?",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/how-was-valtteri-bottas-so-much-slower-than-sergio-perez-in-the-azerbaijan-gp/10859576/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "hurry": {
+   "title": "Why Cadillac is \"in a massive hurry to find performance\" in F1 2026",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/why-cadillac-is-in-a-massive-hurry-to-find-performance-in-f1-2026/10819178/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rank": {
+   "title": "Every 2026 F1 driver ranked from worst to best",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/every-2026-f1-driver-ranked-worst-best/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "f1eoy": {
+   "title": "Cadillac’s best and worst moments from 2026",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/end-of-year-report-cadillacs-best-and-worst-moments-from-2026-and-driver-head-to-heads.3b1czPNnNKFfEt6tWtxZC3",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "m3": {
+   "title": "Manejo de energía y paradas en pits, prioridades para Checo y Cadillac en las últimas pruebas de pretemporada",
+   "publisher": "ClaroSports",
+   "url": "https://www.clarosports.com/motor/formula-1/manejo-de-energia-y-paradas-en-pits-prioridades-para-checo-y-cadillac-en-las-ultimas-pruebas-de-pretemporada/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rec1": {
+   "title": "Checo Pérez explica qué le falta a Cadillac para pelear por los puntos en la Fórmula 1",
+   "publisher": "Récord",
+   "url": "https://www.record.com.mx/historia/checo-perez-explica-que-le-falta-a-cadillac-para-pelear-por-los-puntos-en-la-formula-1-2026072421230701494",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "msmbot": {
+   "title": "Valtteri Bottas’s Cadillac F1 goals: ‘Try not to be last, that’s the starting point’",
+   "publisher": "Motor Sport",
+   "url": "https://www.motorsportmagazine.com/archive/article/march-2026/58/valtteri-bottass-cadillac-f1-goals-try-not-to-be-last-thats-the-starting-point",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "tough": {
+   "title": "Sergio Perez lifts lid on \"toughest\" F1 seat alongside Max Verstappen",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/sergio-perez-lifts-lid-on-toughest-f1-seat-alongside-max-verstappen/10843039/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "hire": {
+   "title": "Sergio Perez trying to help hire lure F1 personnel to Cadillac",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/perez-trying-to-help-hire-lure-f1-personnel-to-cadillac/10849775/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "aspe": {
+   "title": "Why Sergio Perez shows vote of confidence in Cadillac despite mixed 2026 debut",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/why-sergio-perez-shows-vote-of-confidence-in-cadillac-despite-mixed-2026-debut/10869147/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "hold2": {
+   "title": "Sergio Perez explains what is holding Cadillac back in F1 2026",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/sergio-perez-explains-what-is-holding-cadillac-back-in-f1-2026/10844080/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rec4": {
+   "title": "\"Quiero ver más desarrollo\": Checo Pérez hace un balance de la primera mitad de año con Cadillac",
+   "publisher": "Récord",
+   "url": "https://www.record.com.mx/historia/quiero-ver-mas-desarrollo-checo-perez-hace-un-balance-de-la-primera-mitad-de-ano-con-cadillac-2026080414014812193",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "bull": {
+   "title": "Sergio Perez bullish on pushing Cadillac forward in F1: \"Some people were just happy to be here\"",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/sergio-perez-bullish-on-pushing-cadillac-forward-in-f1-some-people-were-just-happy-to-be-here/10875430/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "f1big": {
+   "title": "Perez and Bottas reveal key to Cadillac scoring first points",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/make-a-big-step-or-get-lucky-perez-and-bottas-reveal-key-to-cadillac-scoring-first-points.6aJQLaaCS8e9t1xsYNNYFK",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "diffcar": {
+   "title": "Valtteri Bottas: Cadillac felt “like a different car” in F1 Miami GP qualifying",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/valtteri-bottas-cadillac-felt-like-a-different-car-in-f1-miami-gp-qualifying/10817757/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r2": {
+   "title": "Sergio Pérez reveals why he is better at back-of-the-grid Cadillac than Red Bull",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/sergio-perez-reveals-why-he-is-better-at-back-of-the-grid-cadillac-than-red-bull",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "nmas": {
+   "title": "Terminó la Temporada de F1: ¿Cómo le Fue a 'Checo' Pérez en su Primer Año con Cadillac?",
+   "publisher": "N+",
+   "url": "https://www.nmas.com.mx/deportes/como-le-fue-checo-perez-en-f1-termina-primer-ano-cadillac-sin-puntos-balance-temporada/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "is1": {
+   "title": "Valtteri Bottas: synkkä avautuminen",
+   "publisher": "Ilta-Sanomat",
+   "url": "https://www.is.fi/formula1/art-2000012459311.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "best": {
+   "title": "Sergio Perez: Debut Cadillac season \"without a doubt one of my best years\"",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/sergio-perez-debut-cadillac-season-without-a-doubt-one-of-my-best-years/10866353/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "trpen": {
+   "title": "Cadillac loses first F1 points finish after Perez penalty",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/cadillac-loses-first-f1-points-finish-after-perez-penalty",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "mexcrash": {
+   "title": "Cadillac to investigate high-speed Mexico GP failure that led to angry Valtteri Bottas reaction",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/cadillac-to-investigate-high-speed-mexico-gp-failure-that-led-to-angry-valtteri-bottas-reaction/10871021/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "calv": {
+   "title": "2026 LAS VEGAS GRAND PRIX — RACE REPORT",
+   "publisher": "Cadillac Formula 1 Team",
+   "url": "https://www.cadillacf1team.com/news/2026-las-vegas-grand-prix-race-report",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "f1lv": {
+   "title": "Perez and Camara react to Las Vegas GP clash",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/perez-and-camara-react-to-las-vegas-grand-prix-clash-as-perez-receives-penalty-for-qatar.2WhxfuDIpCN5yN35Zupw8M",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "f1num": {
+   "title": "Why each F1 driver chose their racing number",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/why-each-f1-driver-chose-their-racing-number.7msNT4IyCBFVPHE8VnTRj2",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "h2": {
+   "title": "Checo Pérez presenta el casco que usará en su primera temporada con Cadillac",
+   "publisher": "Récord",
+   "url": "https://www.record.com.mx/historia/checo-perez-presenta-el-casco-que-usara-en-su-primera-temporada-con-cadillac-2026020922162769039",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rfaustin": {
+   "title": "Bottas ‘needs to do’ more weekends like Austin to keep Cadillac seat – Budkowski",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/10/30/bottas-needs-to-do-more-weekends-like-austin-to-keep-cadillac-seat-says-budkowski/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rusty": {
+   "title": "Sergio Perez disagrees with Mario Andretti's \"rusty\" claim upon F1 return",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/sergio-perez-disagrees-with-mario-andrettis-rusty-claim-upon-f1-return/10810722/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "Sergio 'Checo' Pérez, from Guadalajara, Mexico, born 26 January 1990. He drives car 11 for the Cadillac Formula 1 Team.",
+   "sure": "single",
+   "sources": [
+    "wikiperez"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "By the end of 2026 he had 304 starts, six wins, 39 podiums and three pole positions, by Wikipedia's count.",
+   "sure": "single",
+   "sources": [
+    "wikiperez"
+   ]
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "He says he is much more than a driver at Cadillac: for the first time in his career a team listens to him on how the car develops.",
+   "sure": "firm",
+   "sources": [
+    "BTGP",
+    "styfb"
+   ],
+   "at": {
+    "BTGP": "6:19"
+   }
+  },
+  {
+   "id": "identity-4",
+   "topic": "identity",
+   "fact": "Signed on 28 October 2026 until at least the end of 2029. He calls it his last contract.",
+   "sure": "firm",
+   "sources": [
+    "trper",
+    "end2029",
+    "pfret"
+   ]
+  },
+  {
+   "id": "driving-1",
+   "topic": "driving",
+   "fact": "Mark Hughes's description: he accepts a little understeer going in, then uses a very delicate throttle foot to find traction from the middle of the corner to the exit.",
+   "sure": "firm",
+   "sources": [
+    "d2",
+    "d7"
+   ]
+  },
+  {
+   "id": "driving-2",
+   "topic": "driving",
+   "fact": "The Race credits him with unusual feel for the sliding angle of the rear tyres, and for easing the throttle so short slides at low speed do not become wheelspin.",
+   "sure": "firm",
+   "sources": [
+    "d7",
+    "b1"
+   ]
+  },
+  {
+   "id": "driving-3",
+   "topic": "driving",
+   "fact": "Corner exit was his big strength at Sauber and Force India: Autosport's onboard study calls him one of few drivers who gained time on the way out of a turn.",
+   "sure": "single",
+   "sources": [
+    "b1"
+   ]
+  },
+  {
+   "id": "driving-4",
+   "topic": "driving",
+   "fact": "His first movement of the steering wheel is more aggressive than Verstappen's. Autosport says that pays in short, slow street corners, where big cars understeer, and costs him on other circuits.",
+   "sure": "single",
+   "sources": [
+    "b1"
+   ]
+  },
+  {
+   "id": "driving-5",
+   "topic": "driving",
+   "fact": "He is less aggressive on entry than Verstappen, so the time is made by pushing against the rear tyres on the way out rather than by attacking the turn-in.",
+   "sure": "single",
+   "sources": [
+    "d2"
+   ]
+  },
+  {
+   "id": "driving-6",
+   "topic": "driving",
+   "fact": "Confidence near walls: Hughes says he drives this way so securely that he can shave barriers without thinking, which is part of his street-circuit speed.",
+   "sure": "single",
+   "sources": [
+    "d2"
+   ]
+  },
+  {
+   "id": "driving-7",
+   "topic": "driving",
+   "fact": "Formula1.com's braking analysis says he brakes late on street circuits and still keeps speed into the corner. The same habit can end badly, as at Turn 1 in Monaco in 2023.",
+   "sure": "single",
+   "sources": [
+    "d6"
+   ]
+  },
+  {
+   "id": "driving-8",
+   "topic": "driving",
+   "fact": "He says the biggest difference between himself and Verstappen is how each applies the throttle and how each brakes.",
+   "sure": "firm",
+   "sources": [
+    "d3"
+   ]
+  },
+  {
+   "id": "driving-9",
+   "topic": "driving",
+   "fact": "Autosport's analysis of Qatar 2023: chasing his team-mate, he went into corners too fast, lost mid-corner speed and then lost the exit, the part he is normally best at.",
+   "sure": "single",
+   "sources": [
+    "b1"
+   ]
+  },
+  {
+   "id": "driving-10",
+   "topic": "driving",
+   "fact": "He says the late Red Bulls could not be driven on instinct. He had to come off the brake early or the rear would rotate, so he spent laps preventing trouble.",
+   "sure": "firm",
+   "sources": [
+    "HPP"
+   ],
+   "at": {
+    "HPP": "47:52"
+   }
+  },
+  {
+   "id": "driving-11",
+   "topic": "driving",
+   "fact": "Peter Windsor argues that Verstappen's notes on the car, built around a very wide and late turn-in, meant nothing to Pérez or to the team-mates who followed him.",
+   "sure": "single",
+   "sources": [
+    "WIN"
+   ],
+   "at": {
+    "WIN": "9:21"
+   }
+  },
+  {
+   "id": "driving-12",
+   "topic": "driving",
+   "fact": "He said before 2026 that the new cars need a different style: more torque, slower in corners, faster on straights, less ground effect, closer to 2014.",
+   "sure": "single",
+   "sources": [
+    "m4"
+   ]
+  },
+  {
+   "id": "setup-1",
+   "topic": "setup",
+   "fact": "Best with a car limited at the front. The Race found him closest to Verstappen in early 2022, when the Red Bull understeered in slow corners.",
+   "sure": "single",
+   "sources": [
+    "d4",
+    "d5"
+   ]
+  },
+  {
+   "id": "setup-2",
+   "topic": "setup",
+   "fact": "He disputes that he likes understeer. He said in 2023 that very few drivers do, although reporters routinely describe him that way.",
+   "sure": "disputed",
+   "sources": [
+    "d1",
+    "d4"
+   ]
+  },
+  {
+   "id": "setup-3",
+   "topic": "setup",
+   "fact": "Entry stability is what he asks for. In Baku in 2024 Craig Skinner fitted a packer in the Red Bull floor that he says transformed his balance; the floor was destroyed in the race.",
+   "sure": "single",
+   "sources": [
+    "cooled"
+   ]
+  },
+  {
+   "id": "setup-4",
+   "topic": "setup",
+   "fact": "Autosport's reading in 2022: he waits more patiently than Verstappen for the front to answer the wheel, and is unsettled when the car is very pointed.",
+   "sure": "single",
+   "sources": [
+    "d9"
+   ]
+  },
+  {
+   "id": "setup-5",
+   "topic": "setup",
+   "fact": "Calming the car has a price. In 2021 and 2022 he dialled out the nervousness, found comfort, and gave away lap time to the sharper setup.",
+   "sure": "firm",
+   "sources": [
+    "d9",
+    "d4"
+   ]
+  },
+  {
+   "id": "setup-6",
+   "topic": "setup",
+   "fact": "In 2023 he tried to copy Verstappen's sensitive, front-led way of driving. The Race dates his long qualifying slump from that change.",
+   "sure": "firm",
+   "sources": [
+    "d7",
+    "b1"
+   ]
+  },
+  {
+   "id": "setup-7",
+   "topic": "setup",
+   "fact": "His standing request of the 2026 Cadillac was load, meaning downforce. After Suzuka he called the balance acceptable and the lack of load the main fault.",
+   "sure": "single",
+   "sources": [
+    "next2"
+   ]
+  },
+  {
+   "id": "setup-8",
+   "topic": "setup",
+   "fact": "In Qatar 2026 a large crossweight error left the car unreadable in FP3, so he went back to a known setup and described the result as very rear-limited.",
+   "sure": "single",
+   "sources": [
+    "r1"
+   ]
+  },
+  {
+   "id": "racecraft-1",
+   "topic": "racecraft",
+   "fact": "Known for defending: his 2021 Abu Dhabi stand against Hamilton, on tyres 21 laps old, let Verstappen close a nine-second gap.",
+   "sure": "single",
+   "sources": [
+    "key10"
+   ]
+  },
+  {
+   "id": "racecraft-2",
+   "topic": "racecraft",
+   "fact": "First laps are a strength. In Mexico 2026 he went from 20th to 14th at the start, then used deployment to keep Sainz out of Overtake Mode range.",
+   "sure": "single",
+   "sources": [
+    "m8"
+   ]
+  },
+  {
+   "id": "racecraft-3",
+   "topic": "racecraft",
+   "fact": "Lawson said in Melbourne that Pérez fights him as if for the world title. Pérez called it a bit of fun; the stewards took no action.",
+   "sure": "single",
+   "sources": [
+    "law"
+   ]
+  },
+  {
+   "id": "racecraft-4",
+   "topic": "racecraft",
+   "fact": "He warns that differences in electrical deployment make defending dangerous. In Baku he said he nearly had a very big accident with Lawson for that reason.",
+   "sure": "single",
+   "sources": [
+    "danger"
+   ]
+  },
+  {
+   "id": "racecraft-5",
+   "topic": "racecraft",
+   "fact": "His Baku 2026 method was full risk at every corner, because the car had no speed on the straights. He said any mistake would have put him in the wall.",
+   "sure": "single",
+   "sources": [
+    "bakuen"
+   ]
+  },
+  {
+   "id": "racecraft-6",
+   "topic": "racecraft",
+   "fact": "He enjoys fighting Alonso, whom he calls very aggressive and very fair. The two raced each other at the back in Miami in 2026.",
+   "sure": "single",
+   "sources": [
+    "hurry"
+   ]
+  },
+  {
+   "id": "qualifying-1",
+   "topic": "qualifying",
+   "fact": "Autosport wrote in 2022 that qualifying had never been a strong point for him, and his first pole came only at his 219th race.",
+   "sure": "single",
+   "sources": [
+    "d9",
+    "wikiperez"
+   ]
+  },
+  {
+   "id": "qualifying-2",
+   "topic": "qualifying",
+   "fact": "On low fuel in 2023 he said he had become more sensitive to the car, and that changing or low-grip sessions made his problems with it more visible.",
+   "sure": "single",
+   "sources": [
+    "d7"
+   ]
+  },
+  {
+   "id": "qualifying-3",
+   "topic": "qualifying",
+   "fact": "Against Bottas in 2026 he was only 0.123 seconds quicker on average, by The Race's fair-comparison count: far closer than their races.",
+   "sure": "single",
+   "sources": [
+    "rank"
+   ]
+  },
+  {
+   "id": "qualifying-4",
+   "topic": "qualifying",
+   "fact": "His best grid-session results in 2026 were three 18th places, plus 17th in sprint qualifying in Montreal. Cadillac never reached Q2.",
+   "sure": "single",
+   "sources": [
+    "f1eoy"
+   ]
+  },
+  {
+   "id": "tyres-1",
+   "topic": "tyres",
+   "fact": "Called the tyre whisperer at Force India. Gary Anderson's reason: rear tyres overheated first in those years, and an understeering balance spared them.",
+   "sure": "single",
+   "sources": [
+    "d5",
+    "d7"
+   ]
+  },
+  {
+   "id": "tyres-2",
+   "topic": "tyres",
+   "fact": "He says his own strengths are races and looking after tyres. Many of his best results came late in a race rather than from the front.",
+   "sure": "firm",
+   "sources": [
+    "HPP",
+    "d5"
+   ],
+   "at": {
+    "HPP": "33:12"
+   }
+  },
+  {
+   "id": "tyres-3",
+   "topic": "tyres",
+   "fact": "Where the front-left tyre is the limit, as in Miami and Barcelona in 2023, the advantage disappears, according to The Race.",
+   "sure": "single",
+   "sources": [
+    "d7"
+   ]
+  },
+  {
+   "id": "tyres-4",
+   "topic": "tyres",
+   "fact": "In testing in 2026 he found each lap half a second to a second different because of energy use, and put understanding that ahead of setup work.",
+   "sure": "single",
+   "sources": [
+    "m3"
+   ]
+  },
+  {
+   "id": "tyres-5",
+   "topic": "tyres",
+   "fact": "He dislikes energy-led racing. After Spa he said the race was entirely about energy, that driving slower made you faster, and that this was simply not Formula 1.",
+   "sure": "single",
+   "sources": [
+    "rec1"
+   ]
+  },
+  {
+   "id": "preparation-1",
+   "topic": "preparation",
+   "fact": "In 2025 he refused other series to keep his Formula 1 muscle memory. He did some karting, then a two-day Ferrari test at Imola.",
+   "sure": "firm",
+   "sources": [
+    "BTGP",
+    "msmbot"
+   ],
+   "at": {
+    "BTGP": "13:57"
+   }
+  },
+  {
+   "id": "preparation-2",
+   "topic": "preparation",
+   "fact": "He says he was on pace within a few runs of that Ferrari test, and that a more normal car showed him he had not been the problem.",
+   "sure": "firm",
+   "sources": [
+    "HPP",
+    "BTGP"
+   ],
+   "at": {
+    "HPP": "53:57",
+    "BTGP": "13:57"
+   }
+  },
+  {
+   "id": "preparation-3",
+   "topic": "preparation",
+   "fact": "Work with Cadillac began as soon as he signed in 2025: simulator sessions, factory visits and calls with engineers. Bottas could start only in December.",
+   "sure": "firm",
+   "sources": [
+    "msmbot"
+   ]
+  },
+  {
+   "id": "preparation-4",
+   "topic": "preparation",
+   "fact": "He sets targets against the car, not the podium: put a car that is worth fifth into fourth.",
+   "sure": "firm",
+   "sources": [
+    "HPP"
+   ],
+   "at": {
+    "HPP": "22:24"
+   }
+  },
+  {
+   "id": "working-1",
+   "topic": "working",
+   "fact": "His Cadillac race engineer is Carlo Pasetti, a performance engineer with him at Racing Point when he won the 2020 Sakhir Grand Prix. This was named in early 2026.",
+   "sure": "firm",
+   "sources": [
+    "msmbot"
+   ]
+  },
+  {
+   "id": "working-2",
+   "topic": "working",
+   "fact": "He trusts feeling over data. At Sakhir in 2020 he had the engineers take downforce off after Friday, against the field, because the tyres wore less.",
+   "sure": "firm",
+   "sources": [
+    "HPP"
+   ],
+   "at": {
+    "HPP": "32:14"
+   }
+  },
+  {
+   "id": "working-3",
+   "topic": "working",
+   "fact": "He kept the same engineering team through his four years at Red Bull, although the senior engineers went to Verstappen. He says he is extremely proud of that.",
+   "sure": "firm",
+   "sources": [
+    "HPP",
+    "tough"
+   ],
+   "at": {
+    "HPP": "43:00"
+   }
+  },
+  {
+   "id": "working-4",
+   "topic": "working",
+   "fact": "He learned from Verstappen how a leading driver sets direction, by telling the team exactly where the car is short.",
+   "sure": "firm",
+   "sources": [
+    "HPP"
+   ],
+   "at": {
+    "HPP": "50:03"
+   }
+  },
+  {
+   "id": "working-5",
+   "topic": "working",
+   "fact": "He suggests engineers for Cadillac to hire but says the choice is not his. He was very keen on Skinner, whom he knew at Red Bull.",
+   "sure": "firm",
+   "sources": [
+    "BTGP",
+    "hire",
+    "aspe"
+   ],
+   "at": {
+    "BTGP": "30:34"
+   }
+  },
+  {
+   "id": "working-6",
+   "topic": "working",
+   "fact": "He asks for one clear line between factory and track, and said in summer 2026 that the team had to rethink its processes to develop faster.",
+   "sure": "firm",
+   "sources": [
+    "hold2",
+    "rec4"
+   ]
+  },
+  {
+   "id": "speech-1",
+   "topic": "speech",
+   "fact": "Direct about his own team. In Las Vegas he said many people had seemed happy just to be there, and that such people should move out.",
+   "sure": "single",
+   "sources": [
+    "bull"
+   ]
+  },
+  {
+   "id": "speech-2",
+   "topic": "speech",
+   "fact": "Explains results as distance in tenths. In July 2026 he said half a second to eight tenths would put Cadillac in contention for points.",
+   "sure": "firm",
+   "sources": [
+    "f1big",
+    "rec1"
+   ]
+  },
+  {
+   "id": "speech-3",
+   "topic": "speech",
+   "fact": "Admits errors plainly. After Miami qualifying he said he lost one lap by pressing the wrong button and another by braking too deep for Turn 14.",
+   "sure": "single",
+   "sources": [
+    "diffcar"
+   ]
+  },
+  {
+   "id": "speech-4",
+   "topic": "speech",
+   "fact": "On age he says will fades before speed. The first sign is a driver thinking less about engineers and technique.",
+   "sure": "firm",
+   "sources": [
+    "BTGP"
+   ],
+   "at": {
+    "BTGP": "40:58"
+   }
+  },
+  {
+   "id": "career-1",
+   "topic": "career",
+   "fact": "At 14 he telephoned German teams at three in the morning Mexican time and took the cheapest Formula BMW seat, living at first in a truck-stop motel.",
+   "sure": "firm",
+   "sources": [
+    "HPP"
+   ],
+   "at": {
+    "HPP": "4:53"
+   }
+  },
+  {
+   "id": "career-2",
+   "topic": "career",
+   "fact": "Debut with Sauber in 2011. At Monza in 2012 he came from 12th to second by saving his tyres and passed Alonso late on.",
+   "sure": "single",
+   "sources": [
+    "key10"
+   ]
+  },
+  {
+   "id": "career-3",
+   "topic": "career",
+   "fact": "One season at McLaren in 2013 brought 49 points to Button's 73, on tyres the car did not suit. Force India then rebuilt his career.",
+   "sure": "single",
+   "sources": [
+    "key10"
+   ]
+  },
+  {
+   "id": "career-4",
+   "topic": "career",
+   "fact": "In 2018 he started the legal step that put Force India into administration, so that it could be sold. He says about 400 jobs depended on it.",
+   "sure": "firm",
+   "sources": [
+    "HPP",
+    "key10"
+   ],
+   "at": {
+    "HPP": "24:25"
+   }
+  },
+  {
+   "id": "career-5",
+   "topic": "career",
+   "fact": "Won the 2020 Sakhir race from last on lap one, at his 190th start. Racing Point had already replaced him with Vettel.",
+   "sure": "firm",
+   "sources": [
+    "HPP",
+    "key10"
+   ],
+   "at": {
+    "HPP": "32:14"
+   }
+  },
+  {
+   "id": "career-6",
+   "topic": "career",
+   "fact": "Red Bull from 2021 to 2024: five wins there and second in the 2023 championship, then a slump and a year out in 2025.",
+   "sure": "firm",
+   "sources": [
+    "r2",
+    "styfb"
+   ]
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "Finished 2026 without a point, 24th in the table, his first season without scoring. His best results were several 14th places.",
+   "sure": "firm",
+   "sources": [
+    "nmas",
+    "is1",
+    "best"
+   ]
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "In Monaco he crossed the line 10th from 18th, then lost it: a front wheel was outside his grid box at the restart, a ten-second penalty that made him 15th.",
+   "sure": "firm",
+   "sources": [
+    "trpen",
+    "f1eoy"
+   ]
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "He rates 2026 as one of his best years for confidence, driving level, decisions and leadership, whatever the results say.",
+   "sure": "firm",
+   "sources": [
+    "best"
+   ]
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "Matched the midfield early in the Baku race and finished 15th, and called it getting 150 per cent from the car. He won there twice for Red Bull.",
+   "sure": "single",
+   "sources": [
+    "bakuen"
+   ]
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "Started his 300th race at home in Mexico and ran 13th before a slow stop and a pit-lane penalty.",
+   "sure": "firm",
+   "sources": [
+    "m8",
+    "mexcrash"
+   ]
+  },
+  {
+   "id": "season-6",
+   "topic": "season",
+   "fact": "Las Vegas ended on lap 18 after contact with Câmara at Turn 14, and brought a five-place grid penalty for Qatar.",
+   "sure": "firm",
+   "sources": [
+    "calv",
+    "f1lv"
+   ]
+  },
+  {
+   "id": "kit-1",
+   "topic": "kit",
+   "fact": "Number 11 comes from the footballer Iván Zamorano, who wore it at his favourite club, América. He has used it since karting.",
+   "sure": "firm",
+   "sources": [
+    "f1num"
+   ]
+  },
+  {
+   "id": "kit-2",
+   "topic": "kit",
+   "fact": "His regular 2026 helmet is mostly electric green on the sides and top, with bare carbon-black areas and Cadillac's name on the crown and front.",
+   "sure": "single",
+   "sources": [
+    "h2"
+   ]
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "Budkowski, explaining the new contract, said Pérez had been overall the quicker and the better Cadillac driver in 2026.",
+   "sure": "single",
+   "sources": [
+    "rfaustin"
+   ]
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "Mario Andretti called both Cadillac drivers a little rusty in spring 2026. Pérez answered that he was performing at a very high level.",
+   "sure": "single",
+   "sources": [
+    "rusty"
+   ]
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "The Race's 2026 ranking says he got more from the slowest car than seemed possible. Its 2023 verdict was that chasing Verstappen's style undid him.",
+   "sure": "single",
+   "sources": [
+    "rank",
+    "d7"
+   ]
+  }
+ ],
+ "not_found": [
+  "Telemetry of his 2026 braking, minimum speed or lift-and-coast compared with Bottas",
+  "Any late-2026 confirmation that Carlo Pasetti is still his race engineer",
+  "Who designs and paints his helmets, and a description of his 300th-race helmet",
+  "How he uses Overtake Mode and battery settings corner by corner, in his own words",
+  "His wet-weather technique in the 2026 cars"
+ ],
+ "not_read": [
+  "Paid interviews and ESPN Deportes pages, which did not load",
+  "The rest of the 2023 and 2024 onboard analyses behind subscriptions"
+ ]
+}

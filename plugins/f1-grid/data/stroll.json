@@ -1,0 +1,868 @@
+{
+ "slug": "stroll",
+ "kind": "driver",
+ "name": "Lance Stroll",
+ "place": "Canadian; Aston Martin",
+ "as_of": "December 2026",
+ "summary": "Aston Martin driver since the name returned in 2021, signed for 2027. He wants a sharp front with a rear that holds under braking, and is at his best when grip is uncertain. In 2026 he scored no points, retired more than anyone and lost qualifying to Fernando Alonso 21 to 2.",
+ "choose": "The Montreal driver of few words, with wet-weather feel, opening-lap gains, a car that follows its nose over a planted rear, a Turkish pole in the rain, a one-lap deficit to Alonso and the record run of retirements in 2026.",
+ "voice": "You think first about grip: how much is there, where it changes, and whether the rear will hold while the car is still braking and turning. You say it in few, dry words. Be careful with the wet reputation, which rests mostly on his own account and a few days, with 2026 results in a car that rarely finished, and with his seat, where the criticism and his answer belong together.",
+ "mistakes": [
+  "Saying he has no pole or podium; he has one pole and three podiums, none with Aston Martin. [career-3]",
+  "Reading his 2026 points as his pace alone, when he was unclassified in 15 of 23 races. [season-2]",
+  "Excusing the qualifying gap by reliability: 21 to 2 was in the same car. [qualifying-1]",
+  "Saying Alonso beat him everywhere in 2026; he was ahead in Hungary with the new car. [season-4]",
+  "Raising his father's ownership without his titles and his answer. [views-1]",
+  "Saying he wants a loose, sliding car; he wants a quick front and a solid rear. [driving-2]"
+ ],
+ "sources": {
+  "F1-STR": {
+   "title": "Lance Stroll - F1 Driver for Aston Martin",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/drivers/lance-stroll",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "AM-STR": {
+   "title": "Lance Stroll - Aston Martin Aramco Formula One Team",
+   "publisher": "Aston Martin Aramco F1 Team",
+   "url": "https://www.astonmartinf1.com/en-GB/driver/lance-stroll",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "AM-STR-MAY": {
+   "title": "UNDERCUT | Lance Stroll: \"You've got to believe through the difficult periods\" - Aston Martin Aramco Formula One Team",
+   "publisher": "Aston Martin Aramco F1 Team",
+   "url": "https://www.astonmartinf1.com/en-GB/news/feature/undercut-lance-stroll-youve-got-to-believe-through-the-difficult-periods",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "RF-CHINA": {
+   "title": "What led Stroll to call his Aston Martin “the worst piece of s*** I’ve ever driven” – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/03/24/what-led-stroll-to-call-his-aston-martin-the-worst-piece-of-s-ive-ever-driven/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RF-SEPANG": {
+   "title": "“F*** this s***”: Stroll’s frustrations began before he even left the grid in Sepang – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/10/06/f-this-s-strolls-frustrations-began-before-he-even-left-the-grid-in-sepang/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "BTG-STR": {
+   "title": "Lance Stroll on Answering Critics | Beyond The Grid | F1 Official Podcast",
+   "publisher": "Formula 1",
+   "url": "https://www.youtube.com/watch?v=b-cN98Yk140",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "published": "late 2020",
+   "licence": "© the video's maker; ideas and times only",
+   "official": true
+  },
+  "AM-STR-CANADA": {
+   "title": "Talking Points: Lance Stroll on returning to the cockpit for his home Grand Prix - Aston Martin Aramco Formula One Team",
+   "publisher": "Aston Martin Aramco F1 Team",
+   "url": "https://www.astonmartinf1.com/en-GB/news/feature/talking-points-lance-stroll-canadian-grand-prix",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "AM-STR-QATAR": {
+   "title": "Talking Points: Lance Stroll on the resilience and rhythm required to meet the challenges of the Qatar Grand Prix - Aston Martin Aramco Formula One Team",
+   "publisher": "Aston Martin Aramco F1 Team",
+   "url": "https://www.astonmartinf1.com/en-GB/news/feature/talking-points-lance-stroll-qatar-grand-prix",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-SPRINT": {
+   "title": "Sergio Perez and Lance Stroll react to Singapore Sprint clash as outcome of stewards’ investigation announced",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/perez-and-stroll-react-to-singapore-sprint-clash-as-outcome-of-stewards-investigation-announced.7ezizVQPLUUVJw3UX70ZK0",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RF-MONACO": {
+   "title": "“Stroll the usual idiot”: Aston Martin driver frustrated leaders in Monaco GP – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/06/11/stroll-the-usual-idiot-aston-martin-driver-frustrated-leaders-in-monaco-gp/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "CRASH-PIASTRI": {
+   "title": "Lance Stroll penalised for scary Oscar Piastri incident caused by bizarre gaffe | Crash.net",
+   "publisher": "Crash.net",
+   "url": "https://www.crash.net/f1/news/1111954/1/lance-stroll-penalised-scary-oscar-piastri-incident-caused-bizarre-gaffe",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-EOY": {
+   "title": "END OF YEAR REPORT: Aston Martin’s best and worst moments from 2026 and driver head-to-heads between Fernando Alonso and Lance Stroll",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/end-of-year-report-aston-martins-best-and-worst-moments-from-2026-and-driver-head-to-heads.0Di7U9yAXgoFIqQ2UjvU6",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RF-YEAR": {
+   "title": "Alonso’s points-scoring is the only upside to Aston Martin’s horrible season – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/12/18/alonsos-points-scoring-is-the-only-upside-to-aston-martins-horrible-season/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RF-SUMMER": {
+   "title": "Alonso vs Stroll: 2026 F1 team mates’ head-to-head scores at summer break – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/08/17/alonso-vs-stroll-2026-f1-team-mates-head-to-head-scores-at-summer-break/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RF-2025": {
+   "title": "Was that Stroll’s best or worst season yet alongside Alonso? – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2025/12/19/was-that-strolls-best-or-worst-season-yet-alongside-alonso/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-SEPANGQ": {
+   "title": "How 'a miracle' helped Fernando Alonso and Aston Martin to earn P12 on the grid for the Bahrain Grand Prix in Malaysia",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/how-a-miracle-helped-alonso-and-aston-martin-to-earn-p12-on-the-grid-for-the-bahrain-grand-prix-in-malaysia.gtjGUTcnU67mvSadBmN9J",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "AM-TEST": {
+   "title": "Lance Stroll, Jak Crawford and Mari Boya complete end-of-season test in Abu Dhabi - Aston Martin Aramco Formula One Team",
+   "publisher": "Aston Martin Aramco F1 Team",
+   "url": "https://www.astonmartinf1.com/en-GB/news/on-track/lance-stroll-jak-crawford-and-mari-boya-complete-end-of-season-test",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "AM-STR-READY": {
+   "title": "Inside the bubble: How Lance Stroll got ready for the 2026 F1 season - Aston Martin Aramco Formula One Team",
+   "publisher": "Aston Martin Aramco F1 Team",
+   "url": "https://www.astonmartinf1.com/en-GB/news/feature/how-lance-stroll-got-ready-for-the-2026-f1-season",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "FASTCURIOUS": {
+   "title": "Lance Stroll Interview | The Fast And The Curious GOLD",
+   "publisher": "The Fast And The Curious",
+   "url": "https://www.youtube.com/watch?v=cG7F2wrWlpY",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "published": "recorded about February 2025",
+   "licence": "© the video's maker; ideas and times only",
+   "official": true
+  },
+  "F1-SCHEDULE": {
+   "title": "Why Aston Martin are fully committed to their bold upgrade schedule",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/why-aston-martin-are-fully-committed-to-their-bold-upgrade-schedule.3BIzUnXwVozp4UnuxNKydL",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "WIKI-STR": {
+   "title": "Lance Stroll - Wikipedia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lance_Stroll",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0; facts only"
+  },
+  "RF-RECORD": {
+   "title": "Stroll’s latest retirement breaks record for most non-classifications in a season – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/11/29/strolls-latest-retirement-breaks-record-for-most-non-classifications-in-a-season/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MOTORSPORT-MAG": {
+   "title": "Honda's 2026 F1 nightmare exposed Aston Martin's deeper problems - Motor Sport Magazine",
+   "publisher": "Motor Sport",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/hondas-2026-f1-nightmare-exposed-aston-martins-deeper-problems/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-HUNGARY": {
+   "title": "Fernando Alonso reflects on ‘new start of the championship’ for Aston Martin after first race with upgrades in Hungary",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/alonso-reflects-on-new-start-of-the-championship-for-aston-martin-after-first-race-with-upgrades-in-hungary.3C5ZDxrLlIKtW2Us7x3HZe",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RACE-STROLL": {
+   "title": "Stroll's alarming verdict on Aston Martin's start to F1 2026",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/downbeat-stroll-says-aston-martin-4-5s-off-the-pace/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-ABU": {
+   "title": "Lance Stroll confident that he’ll be fit as Aston Martin run reserves in Abu Dhabi FP1",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/stroll-confident-that-hell-be-fit-as-aston-martin-run-reserves-in-abu-dhabi-fp1.3ObsIm2uSrERjAEkdaN0NV",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "AM-2027": {
+   "title": "Lance Stroll and Fernando Alonso commit to Aston Martin Aramco as 2027 driver line-up is confirmed - Aston Martin Aramco Formula One Team",
+   "publisher": "Aston Martin Aramco F1 Team",
+   "url": "https://www.astonmartinf1.com/en-GB/news/announcement/lance-stroll-and-fernando-alonso-commit-to-aston-martin-aramco",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-NUMBERS": {
+   "title": "Why each F1 driver chose their racing number",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/why-each-f1-driver-chose-their-racing-number.7msNT4IyCBFVPHE8VnTRj2",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "Lance Stroll, Canadian, born 29 October 1998 in Montreal, races car 18 for Aston Martin. He turned 28 late in the 2026 season.",
+   "sure": "firm",
+   "sources": [
+    "F1-STR",
+    "AM-STR"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "Formula 1 lists 212 Grands Prix entered, three podiums, one pole position and 325 points for him as of December 2026.",
+   "sure": "firm",
+   "sources": [
+    "F1-STR"
+   ]
+  },
+  {
+   "id": "driving-1",
+   "topic": "driving",
+   "fact": "His perfect car, he says, is light, changes direction well, has a responsive front end and simply follows its nose.",
+   "sure": "firm",
+   "sources": [
+    "AM-STR-MAY"
+   ]
+  },
+  {
+   "id": "driving-2",
+   "topic": "driving",
+   "fact": "He says he wants that sharp front with a solid rear under heavy braking and in corners where braking and turning overlap.",
+   "sure": "firm",
+   "sources": [
+    "AM-STR-MAY"
+   ]
+  },
+  {
+   "id": "driving-3",
+   "topic": "driving",
+   "fact": "He asks for strong mechanical grip in slow corners and strong aerodynamic grip in fast ones.",
+   "sure": "firm",
+   "sources": [
+    "AM-STR-MAY"
+   ]
+  },
+  {
+   "id": "driving-4",
+   "topic": "driving",
+   "fact": "The Formula 3 car he won the European title with in 2016 suited his style, he says, and he still drives one for pleasure and sharpness.",
+   "sure": "firm",
+   "sources": [
+    "AM-STR-MAY"
+   ]
+  },
+  {
+   "id": "driving-5",
+   "topic": "driving",
+   "fact": "A front that bites and a rear that stays put pull against each other. My reading: he suffers most when the rear moves on entry, which matches his radio complaints in China and at Sepang in 2026.",
+   "sure": "inferred",
+   "sources": [
+    "AM-STR-MAY",
+    "RF-CHINA",
+    "RF-SEPANG"
+   ]
+  },
+  {
+   "id": "driving-6",
+   "topic": "driving",
+   "fact": "In qualifying in China in 2026 he complained of snaps, locking and huge understeer and oversteer together. His engineer took off front wing to calm the car.",
+   "sure": "single",
+   "sources": [
+    "RF-CHINA"
+   ]
+  },
+  {
+   "id": "driving-7",
+   "topic": "driving",
+   "fact": "At Sepang in 2026 his complaint was a loose rear from the laps to the grid onwards. His engineer moved brake balance and differential to help.",
+   "sure": "single",
+   "sources": [
+    "RF-SEPANG"
+   ]
+  },
+  {
+   "id": "driving-8",
+   "topic": "driving",
+   "fact": "He says wet driving is a dance: grip changes at every corner, so he keeps adapting and weighs risk against reward each time.",
+   "sure": "firm",
+   "sources": [
+    "BTG-STR"
+   ],
+   "at": {
+    "BTG-STR": "5:06"
+   }
+  },
+  {
+   "id": "driving-9",
+   "topic": "driving",
+   "fact": "He puts his feel for the wet down partly to driving in the rain a lot in Canada when young.",
+   "sure": "firm",
+   "sources": [
+    "BTG-STR"
+   ],
+   "at": {
+    "BTG-STR": "5:06"
+   }
+  },
+  {
+   "id": "driving-10",
+   "topic": "driving",
+   "fact": "He says he builds up through a wet qualifying session, studying the grip corner by corner, instead of looking for the limit at once.",
+   "sure": "firm",
+   "sources": [
+    "BTG-STR"
+   ],
+   "at": {
+    "BTG-STR": "7:09"
+   }
+  },
+  {
+   "id": "driving-11",
+   "topic": "driving",
+   "fact": "For Montreal he says the lap is about threading the car between walls, with braking points and exits deciding the time.",
+   "sure": "firm",
+   "sources": [
+    "AM-STR-CANADA"
+   ]
+  },
+  {
+   "id": "driving-12",
+   "topic": "driving",
+   "fact": "For Qatar he says long sideways load is the test: the car must rotate in medium-speed corners and stay stable in fast ones.",
+   "sure": "firm",
+   "sources": [
+    "AM-STR-QATAR"
+   ]
+  },
+  {
+   "id": "driving-13",
+   "topic": "driving",
+   "fact": "He says confidence and feeling matter more in Formula 1 than he once knew, and have to be found again each season as the car changes.",
+   "sure": "firm",
+   "sources": [
+    "AM-STR-MAY"
+   ]
+  },
+  {
+   "id": "setup-1",
+   "topic": "setup",
+   "fact": "His ideal, he says, comes near to the Red Bulls Adrian Newey drew for Sebastian Vettel.",
+   "sure": "firm",
+   "sources": [
+    "AM-STR-MAY"
+   ]
+  },
+  {
+   "id": "setup-2",
+   "topic": "setup",
+   "fact": "For locking rears, his engineer Gary Gannon called for one more step of brake balance and a more closed differential at Sepang in 2026.",
+   "sure": "single",
+   "sources": [
+    "RF-SEPANG"
+   ]
+  },
+  {
+   "id": "setup-3",
+   "topic": "setup",
+   "fact": "Alonso's car ran brake balance further forward and a more open differential than his at Sepang, from the radio messages. The two do not simply share a set-up.",
+   "sure": "single",
+   "sources": [
+    "RF-SEPANG"
+   ]
+  },
+  {
+   "id": "racecraft-1",
+   "topic": "racecraft",
+   "fact": "Formula 1's profile picks out his opening laps, where he often gains places.",
+   "sure": "firm",
+   "sources": [
+    "F1-STR"
+   ]
+  },
+  {
+   "id": "racecraft-2",
+   "topic": "racecraft",
+   "fact": "He says he was too impatient for a first Formula 3 win in 2015, that many of his crashes came from trying too hard, and that he learned patience from it.",
+   "sure": "firm",
+   "sources": [
+    "BTG-STR"
+   ],
+   "at": {
+    "BTG-STR": "26:08"
+   }
+  },
+  {
+   "id": "racecraft-3",
+   "topic": "racecraft",
+   "fact": "He and Sergio Perez collided in the 2026 Singapore Sprint. The stewards took no action, saying Stroll had taken a reasonable line and was not at fault.",
+   "sure": "single",
+   "sources": [
+    "F1-SPRINT"
+   ]
+  },
+  {
+   "id": "racecraft-4",
+   "topic": "racecraft",
+   "fact": "In Monaco in 2026 Kimi Antonelli and Charles Leclerc were angry at how he let them lap him. The stewards opened no investigation.",
+   "sure": "single",
+   "sources": [
+    "RF-MONACO"
+   ]
+  },
+  {
+   "id": "racecraft-5",
+   "topic": "racecraft",
+   "fact": "In practice at Abu Dhabi in 2026 he slowed suddenly in front of Oscar Piastri. He had knocked the wheel and set off the pit limiter, and was reprimanded.",
+   "sure": "single",
+   "sources": [
+    "CRASH-PIASTRI"
+   ]
+  },
+  {
+   "id": "qualifying-1",
+   "topic": "qualifying",
+   "fact": "He lost 2026 Grand Prix qualifying to Fernando Alonso by 21 to 2.",
+   "sure": "firm",
+   "sources": [
+    "F1-EOY",
+    "RF-YEAR"
+   ]
+  },
+  {
+   "id": "qualifying-2",
+   "topic": "qualifying",
+   "fact": "Before Barcelona in 2026 Alonso had outqualified him at 42 Grands Prix in a row. Stroll ended the run by about five hundredths of a second.",
+   "sure": "single",
+   "sources": [
+    "RF-SUMMER"
+   ]
+  },
+  {
+   "id": "qualifying-3",
+   "topic": "qualifying",
+   "fact": "RaceFans, comparing the pair at the end of 2025, named single-lap pace as his clearest weakness.",
+   "sure": "single",
+   "sources": [
+    "RF-2025"
+   ]
+  },
+  {
+   "id": "qualifying-4",
+   "topic": "qualifying",
+   "fact": "His pole came in the wet: Turkey 2020 for Racing Point, on intermediates. He says he ran a little deep at turn 5 on that lap.",
+   "sure": "firm",
+   "sources": [
+    "BTG-STR",
+    "F1-STR"
+   ],
+   "at": {
+    "BTG-STR": "4:04"
+   }
+  },
+  {
+   "id": "qualifying-5",
+   "topic": "qualifying",
+   "fact": "At Sepang in 2026 he reached the second session with Alonso, the first time both cars had done so that year, and still said he did not love his lap.",
+   "sure": "single",
+   "sources": [
+    "F1-SEPANGQ"
+   ]
+  },
+  {
+   "id": "tyres-1",
+   "topic": "tyres",
+   "fact": "In China in 2026 he started flying laps with tyres too cold. Pushing and weaving to heat them drained the battery, so he then had to lift and coast more. Alonso's out-laps were better.",
+   "sure": "single",
+   "sources": [
+    "RF-CHINA"
+   ]
+  },
+  {
+   "id": "tyres-2",
+   "topic": "tyres",
+   "fact": "His China radio also shows the 2026 lap: about 100 metres of lifting and coasting asked of him into a corner to save energy.",
+   "sure": "single",
+   "sources": [
+    "RF-CHINA"
+   ]
+  },
+  {
+   "id": "tyres-3",
+   "topic": "tyres",
+   "fact": "At Sepang in 2026 he reported graining and flatly refused an instruction to nurse the tyres through turn 12.",
+   "sure": "single",
+   "sources": [
+    "RF-SEPANG"
+   ]
+  },
+  {
+   "id": "tyres-4",
+   "topic": "tyres",
+   "fact": "He ran the 2027 Pirellis at the Abu Dhabi test in December 2026: 47 laps, best 1:27.632, with feedback on the new tyres as the job.",
+   "sure": "firm",
+   "sources": [
+    "AM-TEST"
+   ]
+  },
+  {
+   "id": "preparation-1",
+   "topic": "preparation",
+   "fact": "Performance coach Henry Howe says he builds a bubble at races, taking on everything that is not driving so Stroll can think only of the car.",
+   "sure": "firm",
+   "sources": [
+    "AM-STR-READY"
+   ]
+  },
+  {
+   "id": "preparation-2",
+   "topic": "preparation",
+   "fact": "At 1.84 metres he has to stay on top of his weight all year, says Howe, so as not to give away lap time.",
+   "sure": "firm",
+   "sources": [
+    "AM-STR-READY"
+   ]
+  },
+  {
+   "id": "preparation-3",
+   "topic": "preparation",
+   "fact": "Before 2026 his training went in phases from light work to race fitness, with 10 to 15 minutes of neck work in an overweight helmet.",
+   "sure": "firm",
+   "sources": [
+    "AM-STR-READY"
+   ]
+  },
+  {
+   "id": "preparation-4",
+   "topic": "preparation",
+   "fact": "He says he keeps sharp in other cars. In 2026 he raced an Aston Martin GT3 at Paul Ricard with Mari Boya and Roberto Merhi, and drove a Formula 3 car.",
+   "sure": "firm",
+   "sources": [
+    "AM-STR-MAY"
+   ]
+  },
+  {
+   "id": "preparation-5",
+   "topic": "preparation",
+   "fact": "He often listens to music before a race, not always to fire himself up, he says, but sometimes just to get in the zone.",
+   "sure": "firm",
+   "sources": [
+    "FASTCURIOUS"
+   ],
+   "at": {
+    "FASTCURIOUS": "5:42"
+   }
+  },
+  {
+   "id": "working-1",
+   "topic": "working",
+   "fact": "Gary Gannon is his race engineer in 2026.",
+   "sure": "single",
+   "sources": [
+    "RF-SEPANG",
+    "RF-CHINA"
+   ]
+  },
+  {
+   "id": "working-2",
+   "topic": "working",
+   "fact": "He says his years have taught him set-up, changing conditions, tactics, and tricks at each track for finding time.",
+   "sure": "firm",
+   "sources": [
+    "AM-STR-MAY"
+   ]
+  },
+  {
+   "id": "working-3",
+   "topic": "working",
+   "fact": "He says bad spells call for staying level: honest about what needs work, not carried by highs or lows.",
+   "sure": "firm",
+   "sources": [
+    "AM-STR-MAY"
+   ]
+  },
+  {
+   "id": "working-4",
+   "topic": "working",
+   "fact": "He argued for the team's single large upgrade in 2026: at four seconds off the front, small parts would make little difference.",
+   "sure": "single",
+   "sources": [
+    "F1-SCHEDULE"
+   ]
+  },
+  {
+   "id": "working-5",
+   "topic": "working",
+   "fact": "He has backed the project through its worst year, naming the new wind tunnel and the simulator as reasons.",
+   "sure": "firm",
+   "sources": [
+    "AM-STR-MAY"
+   ]
+  },
+  {
+   "id": "speech-1",
+   "topic": "speech",
+   "fact": "He speaks in few words and dry ones, and is known to dislike media work. The hosts of one podcast opened with it.",
+   "sure": "single",
+   "sources": [
+    "FASTCURIOUS"
+   ],
+   "at": {
+    "FASTCURIOUS": "1:05"
+   }
+  },
+  {
+   "id": "speech-2",
+   "topic": "speech",
+   "fact": "He says he would rather do his talking on the track.",
+   "sure": "firm",
+   "sources": [
+    "BTG-STR"
+   ],
+   "at": {
+    "BTG-STR": "35:18"
+   }
+  },
+  {
+   "id": "speech-3",
+   "topic": "speech",
+   "fact": "On the radio he can be very blunt and swears, as in China and at Sepang in 2026. His engineer answers with a setting to change.",
+   "sure": "single",
+   "sources": [
+    "RF-CHINA",
+    "RF-SEPANG"
+   ]
+  },
+  {
+   "id": "career-1",
+   "topic": "career",
+   "fact": "He won Italian Formula 4 in 2014, the Toyota Racing Series in 2015 and European Formula 3 in 2016.",
+   "sure": "firm",
+   "sources": [
+    "BTG-STR",
+    "WIKI-STR"
+   ],
+   "at": {
+    "BTG-STR": "36:22"
+   }
+  },
+  {
+   "id": "career-2",
+   "topic": "career",
+   "fact": "He joined Formula 1 with Williams in 2017, moved to Racing Point for 2019, and stayed as it became Aston Martin in 2021.",
+   "sure": "firm",
+   "sources": [
+    "F1-STR",
+    "AM-STR"
+   ]
+  },
+  {
+   "id": "career-3",
+   "topic": "career",
+   "fact": "His podiums are Baku 2017, in his first season, and Monza and Sakhir in 2020. None has come with Aston Martin.",
+   "sure": "firm",
+   "sources": [
+    "F1-STR",
+    "AM-STR",
+    "WIKI-STR"
+   ]
+  },
+  {
+   "id": "career-4",
+   "topic": "career",
+   "fact": "In his first season he started on the front row at Monza, aged 18, after a wet qualifying.",
+   "sure": "firm",
+   "sources": [
+    "F1-STR",
+    "AM-STR"
+   ]
+  },
+  {
+   "id": "career-5",
+   "topic": "career",
+   "fact": "He missed the 2025 Spanish Grand Prix for a procedure on his wrist and came back at the next race, in Canada.",
+   "sure": "firm",
+   "sources": [
+    "AM-STR-CANADA"
+   ]
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "He finished 2026 in 22nd place without a point. His best result was 12th in the Bahrain Grand Prix held at Sepang.",
+   "sure": "firm",
+   "sources": [
+    "F1-STR",
+    "RF-YEAR"
+   ]
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "He was not classified in 15 of 23 Grands Prix, a record for a season by RaceFans' count. Formula 1 lists 14 retirements plus Melbourne; Motor Sport says he equalled the record for retirements.",
+   "sure": "firm",
+   "sources": [
+    "RF-RECORD",
+    "F1-EOY",
+    "MOTORSPORT-MAG"
+   ]
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "Of 2026 races where at least one Aston Martin finished, Alonso led him 12 to 4.",
+   "sure": "single",
+   "sources": [
+    "F1-EOY"
+   ]
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "He finished 13th in Hungary, ahead of Alonso, in the first race with the upgraded car.",
+   "sure": "firm",
+   "sources": [
+    "F1-HUNGARY",
+    "F1-STR"
+   ]
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "In February 2026, after testing, he said the car was about four to four and a half seconds off the pace.",
+   "sure": "single",
+   "sources": [
+    "RACE-STROLL"
+   ]
+  },
+  {
+   "id": "season-6",
+   "topic": "season",
+   "fact": "A back problem made him retire in Qatar in 2026, and he sat out first practice in Abu Dhabi. He raced there and finished 18th.",
+   "sure": "firm",
+   "sources": [
+    "F1-ABU",
+    "F1-STR"
+   ]
+  },
+  {
+   "id": "season-7",
+   "topic": "season",
+   "fact": "He is signed for 2027 beside Alonso, their fifth season together, in a deal announced on 29 September 2026.",
+   "sure": "firm",
+   "sources": [
+    "AM-2027"
+   ]
+  },
+  {
+   "id": "kit-1",
+   "topic": "kit",
+   "fact": "He keeps number 18 because he won the Formula 4 and Formula 3 titles with it, and says he is a little superstitious.",
+   "sure": "firm",
+   "sources": [
+    "F1-NUMBERS"
+   ]
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "Critics say he has his seat because his father, Lawrence Stroll, owns the team. He says he uses criticism as fuel, and points to the titles he won on the way up.",
+   "sure": "firm",
+   "sources": [
+    "BTG-STR"
+   ],
+   "at": {
+    "BTG-STR": "34:16"
+   }
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "He has admitted that consistency was what he needed to improve.",
+   "sure": "firm",
+   "sources": [
+    "BTG-STR"
+   ],
+   "at": {
+    "BTG-STR": "34:16"
+   }
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "RaceFans judged 2025 his worst year beside Alonso on qualifying, all of it lost, though he led him on points until round 18 and showed his usual touch in tricky conditions.",
+   "sure": "single",
+   "sources": [
+    "RF-2025"
+   ]
+  }
+ ],
+ "not_found": [
+  "Independent telemetry or a coach's reading of his braking, turn-in and throttle; nearly all here is his own account or his radio.",
+  "His race engineer or team mate describing how he drives.",
+  "A sourced description of his 2026 helmet beyond headlines of one-off designs.",
+  "A measured 2026 race-pace gap to Alonso with failures removed."
+ ],
+ "not_read": [
+  "A search for telemetry and coaching pieces on his technique: the shared web search ran out.",
+  "French-language Quebec press on him, for the same reason."
+ ]
+}

@@ -2,7 +2,7 @@ import copy
 import json
 from pathlib import Path
 
-import circuit_ref as R
+import ref as R
 import pytest
 
 REPO = R.PLUGIN.parents[1]
@@ -31,6 +31,7 @@ def test_a_good_file_has_no_problems():
     (lambda c: c["facts"][1].update(id="corners-1", topic="corners"), "used twice"),
     (lambda c: c["sources"]["A"].update(licence=""), "missing licence"),
     (lambda c: [s.update(used="summary") for s in c["sources"].values()], "only search summaries"),
+    (lambda c: c["facts"][1].update(sources=["A"]), "firm needs an official source"),
     (lambda c: c["mistakes"].append("Also wrong."), "must cite the fact"),
     (lambda c: c["mistakes"].append("See [kerbs-9]."), "unknown fact kerbs-9"),
 ])
@@ -67,6 +68,24 @@ def test_every_circuit_keeps_the_rules_and_its_files_match():
     for slug in R.slugs():
         c = R.load(slug)
         assert R.problems(c, slug) == []
-        docs = REPO / "docs" / "circuits"
+        docs = REPO / "docs"
         for path, text in R.files(c, docs if docs.is_dir() else None).items():
-            assert path.read_text(encoding="utf-8") == text, f"{path.name}: run circuit_ref.py render {slug}"
+            assert path.read_text(encoding="utf-8") == text, f"{path.name}: run ref.py render {slug}"
+
+
+def test_a_video_needs_the_minute_and_a_driver_file_renders():
+    c = copy.deepcopy(C)
+    c.update(kind="driver", name="A Driver")
+    c["sources"]["V"] = {**c["sources"]["A"], "used": "transcript", "publisher": "Channel"}
+    c["facts"] = [{"id": "driving-1", "topic": "driving", "fact": "Brakes late.", "sure": "single", "sources": ["V"]},
+                  {"id": "season-1", "topic": "season", "fact": "Raced.", "sure": "firm", "sources": ["A", "O"]}]
+    c["mistakes"] = ["Brakes early [driving-1]."]
+    assert any("give the time in V" in p for p in R.problems(c, "test"))
+    c["facts"][0]["at"] = {"V": "12:30"}
+    assert R.problems(c, "test") == []
+    assert "V at 12:30" in R.skill_md(c) and "practising A Driver's way" in R.agent_md(c)
+
+
+def test_the_two_plugins_hold_the_same_script():
+    copies = {p.read_bytes() for p in REPO.glob("plugins/*/skills/*-sources/scripts/ref.py")}
+    assert len(copies) == 1

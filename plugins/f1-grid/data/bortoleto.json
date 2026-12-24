@@ -1,0 +1,1262 @@
+{
+ "slug": "bortoleto",
+ "kind": "driver",
+ "name": "Gabriel Bortoleto",
+ "place": "Brazilian; Audi Revolut F1 Team, Hinwil, Switzerland",
+ "as_of": "December 2026",
+ "summary": "Gabriel Bortoleto is Audi's young Brazilian, car 5, champion of Formula 3 and Formula 2 at the first try. He likes a rear that moves and a front that is not overloaded, prepares hard in the simulator and says so when a lap was his error. In 2026 he scored Audi's first points and beat Hülkenberg by one point, 15 to 14.",
+ "choose": "Oversteer preferred and the front axle spared, flat through Madrid's banked Turn 12, first-lap places won back after bad Audi starts, laps in the simulator on a Sunday night, and Audi's first Formula 1 points in Melbourne.",
+ "voice": "You look at the entry first: how much rear movement can be carried without loading the front too much, and what the next straight is worth. You count the battery three straights ahead before a pass. You name your own error first. Be careful: these are his words, little is measured, and he says a driver should not have a 'style' at all.",
+ "mistakes": [
+  "Saying he likes a stable, understeering car; he says the opposite [driving-2]",
+  "Saying he had to relearn driving for 2026; he says the base is the same [driving-3]",
+  "Calling him the clear winner over Hülkenberg in 2026; he won by one point and lost both head-to-heads [season-4]",
+  "Putting the Zandvoort spin down to contact; he says it was his own small correction in the damp [driving-10]",
+  "Treating him as a McLaren driver; McLaren released him before his debut [career-4]",
+  "Thinking his Monza Formula 2 win from last was pace alone; a safety car helped a lot [racecraft-7]"
+ ],
+ "sources": {
+  "REVIEW": {
+   "title": "Audi gives assessment of its first Formula 1 season",
+   "publisher": "Audi AG",
+   "url": "https://www.audi.com/en/media-releases/audi-gives-assessment-of-its-first-formula-1-season-18654",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "F1-HALF": {
+   "title": "Half term report: Audi's best and worst moments from 2026 so far",
+   "publisher": "Formula1.com",
+   "url": "https://www.formula1.com/en/latest/article/half-term-report-audis-best-and-worst-moments-from-2026-so-far-and-driver-head-to-heads.5J8OmjFiC4HLu84ZvZrh2Y",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-08"
+  },
+  "F1-NEAR": {
+   "title": "Where Audi's main focus lies after a season of near misses so far",
+   "publisher": "Formula1.com",
+   "url": "https://www.formula1.com/en/latest/article/where-audis-main-focus-lies-after-a-season-of-near-misses-so-far.7tef5TzBTtA1xGvkLurNCu",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06"
+  },
+  "F1-REV": {
+   "title": "'Too many issues at the end': Bortoleto and Hulkenberg review first season with Audi",
+   "publisher": "Formula1.com",
+   "url": "https://www.formula1.com/en/latest/article/too-many-issues-at-the-end-bortoleto-and-hulkenberg-review-first-season-with-audi.2tlgWuse3iiBxNGM0y2gw8",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "F1-H2H": {
+   "title": "In numbers: the qualifying and race head-to-heads between team mates in 2026",
+   "publisher": "Formula1.com",
+   "url": "https://www.formula1.com/en/latest/article/in-numbers-the-qualifying-and-race-head-to-heads-between-team-mates-so-far-in-2026.D8AYcVEPGOs8OjIiVisZw",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "F1-RES-B": {
+   "title": "2026 Gabriel Bortoleto driver standings, race by race",
+   "publisher": "Formula1.com",
+   "url": "https://www.formula1.com/en/results/2026/drivers/GABBOR01/gabriel-bortoleto",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "TR-AUT25": {
+   "title": "Ben Anderson's 2025 Austrian Grand Prix F1 driver rankings",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/2025-austrian-grand-prix-f1-driver-rankings-ben-anderson/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-06"
+  },
+  "AS-MONZA": {
+   "title": "How the 'stars aligned' for Bortoleto's stunning last-to-first F2 victory",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/formula2/news/how-the-stars-aligned-for-bortoletos-stunning-last-to-first-f2-victory/10650691/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2024-09"
+  },
+  "PF1-SAINZ": {
+   "title": "Gabriel Bortoleto shuts down Carlos Sainz speculation over his Audi seat",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/gabriel-bortoleto-audi-contract-carlos-sainz-clause",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-08"
+  },
+  "RF-H2H": {
+   "title": "Bortoleto claims narrow win over Hulkenberg in second season of Formula 1",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/12/15/bortoleto-narrowly-out-scores-hulkenberg-in-second-season-of-formula-1/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "RF-MISS": {
+   "title": "Hulkenberg explains how he avoided team mate Bortoleto in 'scary' near-miss",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/08/23/hulkenberg-explains-how-he-avoided-team-mate-bortoleto-in-scary-near-miss/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-08"
+  },
+  "UOL": {
+   "title": "Bortoleto revela como se tornou um piloto melhor com dificuldades da Audi",
+   "publisher": "UOL",
+   "url": "https://www.uol.com.br/esporte/colunas/pole-position/2026/12/23/bortoleto-revela-como-se-tornou-um-piloto-melhor-com-dificuldades-da-audi.htm",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "GPFANS": {
+   "title": "F1 star admits overtaking rivals 'by mistake' due to 'confusing' 2026 regulations",
+   "publisher": "GPFans",
+   "url": "https://www.gpfans.com/en/f1-news/1078473/f1-gabriel-bortoleto-2026-australian-gp-confusing-regulations/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-03",
+   "official": true
+  },
+  "F3-INFL": {
+   "title": "Gabriel Bortoleto: My Greatest Influences",
+   "publisher": "FIA Formula 3",
+   "url": "https://www.fiaformula3.com/Latest/682BBPvCmTr7oWUx3re7cT/gabriel-bortoleto-my-greatest-influences",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2023-06",
+   "official": true
+  },
+  "BBC": {
+   "title": "Sauber sign rookie Bortoleto for 2025 season",
+   "publisher": "BBC Sport",
+   "url": "https://www.bbc.co.uk/sport/formula1/articles/ckg7d47l2wzo",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2024-11"
+  },
+  "MM-TEAMPAGE": {
+   "title": "Audi - Formel 1 Team: Steckbrief",
+   "publisher": "Motorsport-Magazin.com",
+   "url": "https://www.motorsport-magazin.com/themen/audi-formel-1-news-und-bilder-813.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "WIKI-TEAM": {
+   "title": "Audi in Formula One",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Audi_in_Formula_One",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "WIKI-BORT": {
+   "title": "Gabriel Bortoleto",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gabriel_Bortoleto",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "BTG-BORT": {
+   "title": "Gabriel Bortoleto: 'My F1 Dream Was So Big' | F1 Beyond The Grid",
+   "publisher": "FORMULA 1 (Beyond The Grid)",
+   "url": "https://www.youtube.com/watch?v=WU7aUUdYfSU",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2025-09",
+   "official": true
+  },
+  "SKY-BORT": {
+   "title": "Gabriel Bortoleto on his journey to Audi, Max Verstappen's mentorship and F1",
+   "publisher": "Sky Sports F1",
+   "url": "https://www.youtube.com/watch?v=Q4AyOLgpLCY",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-07",
+   "official": true
+  },
+  "PELAS": {
+   "title": "Pelas Pistas Podcast entrevista Max Verstappen e Gabriel Bortoleto",
+   "publisher": "Pelas Pistas",
+   "url": "https://www.youtube.com/watch?v=On4yG9tvYWw",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2025-11",
+   "official": true
+  },
+  "BTG-BINOTTO": {
+   "title": "Mattia Binotto: 'Audi Are Serious' About F1 Success | F1 Beyond The Grid",
+   "publisher": "FORMULA 1 (Beyond The Grid)",
+   "url": "https://www.youtube.com/watch?v=eWqd5FEkc_g",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-05",
+   "official": true
+  },
+  "HP-BINOTTO": {
+   "title": "Audi Revolut F1 team boss talks Schumacher, Alonso and World Championship plan",
+   "publisher": "High Performance",
+   "url": "https://www.youtube.com/watch?v=xK3z4OE0Q2c",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026",
+   "official": true
+  },
+  "A-BORT": {
+   "title": "Driver Gabriel Bortoleto",
+   "publisher": "Audi Revolut F1 Team",
+   "url": "https://www.audif1.com/en/team/drivers/gabriel-bortoleto",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "A-CHN2": {
+   "title": "Audi Revolut F1 Team - chinese grand prix day 2",
+   "publisher": "Audi Revolut F1 Team",
+   "url": "https://www.audif1.com/en/news/2026/chinese-grand-prix-day-2",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-03",
+   "official": true
+  },
+  "A-MON2": {
+   "title": "Audi Revolut F1 Team - monaco grand prix day 2",
+   "publisher": "Audi Revolut F1 Team",
+   "url": "https://www.audif1.com/en/news/2026/monaco-grand-prix-day-2",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06",
+   "official": true
+  },
+  "A-BCN1": {
+   "title": "Audi Revolut F1 Team - barcelona grand prix day 1",
+   "publisher": "Audi Revolut F1 Team",
+   "url": "https://www.audif1.com/en/news/2026/barcelona-grand-prix-day-1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06",
+   "official": true
+  },
+  "A-MIA3": {
+   "title": "Audi Revolut F1 Team - miami grand prix day 3",
+   "publisher": "Audi Revolut F1 Team",
+   "url": "https://www.audif1.com/en/news/2026/miami-grand-prix-day-3",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-05",
+   "official": true
+  },
+  "A-AUT2": {
+   "title": "Audi Revolut F1 Team - austrian grand prix day 2",
+   "publisher": "Audi Revolut F1 Team",
+   "url": "https://www.audif1.com/en/news/2026/austrian-grand-prix-day-2",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06",
+   "official": true
+  },
+  "A-GBR3": {
+   "title": "Audi Revolut F1 Team - british grand prix day 3",
+   "publisher": "Audi Revolut F1 Team",
+   "url": "https://www.audif1.com/en/news/2026/british-grand-prix-day-3",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-07",
+   "official": true
+  },
+  "A-HUN3": {
+   "title": "Audi Revolut F1 Team - hungarian grand prix day 3",
+   "publisher": "Audi Revolut F1 Team",
+   "url": "https://www.audif1.com/en/news/2026/hungarian-grand-prix-day-3",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-07",
+   "official": true
+  },
+  "A-NED3": {
+   "title": "Audi Revolut F1 Team - dutch grand prix day 3",
+   "publisher": "Audi Revolut F1 Team",
+   "url": "https://www.audif1.com/en/news/2026/dutch-grand-prix-day-3",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-08",
+   "official": true
+  },
+  "A-ITA2": {
+   "title": "Audi Revolut F1 Team - italian grand prix day 2",
+   "publisher": "Audi Revolut F1 Team",
+   "url": "https://www.audif1.com/en/news/2026/italian-grand-prix-day-2",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09",
+   "official": true
+  },
+  "A-BHR2": {
+   "title": "Audi Revolut F1 Team - bahrain grand prix day 2",
+   "publisher": "Audi Revolut F1 Team",
+   "url": "https://www.audif1.com/en/news/2026/bahrain-grand-prix-day-2",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10",
+   "official": true
+  },
+  "MM-STYLE": {
+   "title": "Gabriel Bortoleto erklärt: So anders fahren sich die neuen F1-Autos 2026 wirklich",
+   "publisher": "Motorsport-Magazin.com",
+   "url": "https://www.motorsport-magazin.com/formel1/news-299688-gabriel-bortoleto-erklaert-so-anders-fahren-sich-die-neuen-f1-autos-2026-wirklich/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-08",
+   "official": true
+  },
+  "MM-SLUMP": {
+   "title": "Formel-1-Krise überwunden? So rettete Nico Hülkenberg seine Qualifying-Form",
+   "publisher": "Motorsport-Magazin.com",
+   "url": "https://www.motorsport-magazin.com/formel1/news-296155-formel-1-krise-ueberwunden-so-rettete-nico-huelkenberg-seine-qualifying-form/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-11"
+  },
+  "MM-DANNER": {
+   "title": "F1 2026: Danner über Hülkenberg-Frust, Audi-Pannen und Bortoleto-Druck",
+   "publisher": "Motorsport-Magazin.com",
+   "url": "https://www.motorsport-magazin.com/formel1/news-299318-f1-2026-danner-ueber-huelkenberg-frust-audi-pannen-und-bortoleto-druck/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-07"
+  },
+  "MM-CANQ": {
+   "title": "Nico Hülkenberg platzt nach Aus im Formel-1-Qualifying der Kragen: \"Ich habe es satt!\"",
+   "publisher": "Motorsport-Magazin.com",
+   "url": "https://www.motorsport-magazin.com/formel1/news-298585-nico-huelkenberg-platzt-nach-aus-im-formel-1-qualifying-der-kragen-ich-habe-es-satt/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-05"
+  },
+  "MM-LAMON": {
+   "title": "Nur zwei Fahrer nehmen die neue Formel-1-Mutkurve voll - die anderen sparen Batterie",
+   "publisher": "Motorsport-Magazin.com",
+   "url": "https://www.motorsport-magazin.com/formel1/news-300221-nur-zwei-fahrer-nehmen-die-neue-formel-1-mutkurve-voll-die-anderen-sparen-batterie/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09"
+  },
+  "MM-SEP": {
+   "title": "Nico Hülkenberg bezahlt Fehler im Formel-1-Qualifying teuer: \"Bin enttäuscht von mir\"",
+   "publisher": "Motorsport-Magazin.com",
+   "url": "https://www.motorsport-magazin.com/formel1/news-300568-nico-huelkenberg-bezahlt-fehler-im-formel-1-qualifying-teuer-bin-enttaeuscht-von-mir/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10"
+  },
+  "MM-MEX": {
+   "title": "Formel 1: Perfektes Hülkenberg-Qualifying reicht nicht für Q3 - dann bekommt Audi ein Geschenk",
+   "publisher": "Motorsport-Magazin.com",
+   "url": "https://www.motorsport-magazin.com/formel1/news-301021-formel-1-perfektes-huelkenberg-qualifying-reicht-nicht-fuer-q3-dann-bekommt-audi-ein-geschenk/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10"
+  },
+  "MM-BRAZIL": {
+   "title": "Ein Jahr nach größter Formel-1-Niederlage: Gabriel Bortoleto erklärt sein Brasilien-Trauma",
+   "publisher": "Motorsport-Magazin.com",
+   "url": "https://www.motorsport-magazin.com/formel1/news-301094-ein-jahr-nach-groesster-formel-1-niederlage-gabriel-bortoleto-erklaert-sein-brasilien-trauma/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11",
+   "official": true
+  },
+  "MM-ROCKET": {
+   "title": "Gabriel Bortoleto räumt mit Formel-1-Kritik auf: Sind noch immer Raketen und keine Scheißautos",
+   "publisher": "Motorsport-Magazin.com",
+   "url": "https://www.motorsport-magazin.com/formel1/news-297823-gabriel-bortoleto-raeumt-mit-formel-1-kritik-auf-sind-noch-immer-raketen-und-keine-scheissautos/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-03",
+   "official": true
+  },
+  "MM-LAUNCH": {
+   "title": "Audi-Fahrer Gabriel Bortoleto widerspricht Formel-1-Kollege: 2026er Auto bleibt Rennauto!",
+   "publisher": "Motorsport-Magazin.com",
+   "url": "https://www.motorsport-magazin.com/formel1/news-297013-audi-fahrer-gabriel-bortoleto-widerspricht-formel-1-kollege-2026er-auto-bleibt-rennauto/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-01",
+   "official": true
+  },
+  "MM-BUMPS": {
+   "title": "\"Nicht Formel-1-Standard\": Audi-Fahrer kritisiert holprigen Austin-Asphalt scharf",
+   "publisher": "Motorsport-Magazin.com",
+   "url": "https://www.motorsport-magazin.com/formel1/news-300882-nicht-formel-1-standard-audi-fahrer-gabriel-bortoleto-kritisiert-holprigen-austin-asphalt-scharf/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10"
+  },
+  "MM-ABUQ": {
+   "title": "Formel 1: Hydraulik-Defekt zerstört Audis Abu-Dhabi-Qualifying",
+   "publisher": "Motorsport-Magazin.com",
+   "url": "https://www.motorsport-magazin.com/formel1/news-301568-formel-1-hydraulik-defekt-zerstoert-audis-abu-dhabi-qualifying/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "MM-QAT": {
+   "title": "Audi holt wichtigen Formel-1-Punkt in Katar - lässt zweiten aber an der Box liegen",
+   "publisher": "Motorsport-Magazin.com",
+   "url": "https://www.motorsport-magazin.com/formel1/news-301478-audi-holt-wichtigen-formel-1-punkt-in-katar-laesst-zweiten-aber-an-der-box-liegen/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "MM-CONF": {
+   "title": "Gabriel Bortoleto gewinnt nach F1-Saisonhälfte Selbstvertrauen: Lerne mit jedem Rennen!",
+   "publisher": "Motorsport-Magazin.com",
+   "url": "https://www.motorsport-magazin.com/formel1/news-294868-gabriel-bortoleto-gewinnt-nach-f1-saisonhaelfte-selbstvertrauen-lerne-mit-jedem-rennen/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-08",
+   "official": true
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "Gabriel Bortoleto, Brazilian, born in São Paulo on 14 October 2004, races for Audi in his second Formula 1 season.",
+   "sure": "firm",
+   "sources": [
+    "A-BORT",
+    "WIKI-BORT"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "When he arrived in 2025 he gave Brazil its first full-time Formula 1 driver since Felipe Massa in 2017.",
+   "sure": "firm",
+   "sources": [
+    "BBC",
+    "MM-BRAZIL"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "His idol is Ayrton Senna; Audi's page names him as the start of the dream.",
+   "sure": "firm",
+   "sources": [
+    "A-BORT",
+    "BTG-BORT"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "BTG-BORT": "14:42"
+   }
+  },
+  {
+   "id": "driving-1",
+   "topic": "driving",
+   "fact": "He says he likes the rear of the car to move around quite a lot, but does not like to overload the front axle, and doubts that attacking entries very hard makes the Audi faster.",
+   "sure": "firm",
+   "sources": [
+    "MM-STYLE"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "driving-2",
+   "topic": "driving",
+   "fact": "He says he prefers oversteer. Understeer puts a limit on you: it will do in Q1, but not for the lap you need in Q3.",
+   "sure": "firm",
+   "sources": [
+    "PELAS"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "PELAS": "38:56"
+   }
+  },
+  {
+   "id": "driving-3",
+   "topic": "driving",
+   "fact": "He dislikes the phrase 'driving style': a Formula 1 driver should adapt to any car, he says, and he has not changed his basic way of driving since 2025, only added techniques.",
+   "sure": "firm",
+   "sources": [
+    "MM-STYLE"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "driving-4",
+   "topic": "driving",
+   "fact": "On the 2025 cars he said the way to be quick was to be clean and precise, without corrections in mid-corner, because a snap was usually the end of the lap or the car.",
+   "sure": "firm",
+   "sources": [
+    "BTG-BORT"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "BTG-BORT": "4:57"
+   }
+  },
+  {
+   "id": "driving-5",
+   "topic": "driving",
+   "fact": "He says there is no single place to find time: sometimes you push the entry and accept a poor exit, if only a short straight follows.",
+   "sure": "firm",
+   "sources": [
+    "BTG-BORT"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "BTG-BORT": "3:53"
+   }
+  },
+  {
+   "id": "driving-6",
+   "topic": "driving",
+   "fact": "In 2026, he says, some corner entries take more throttle and the exit matters less because no electric power comes there; before a long straight you take more care, because a lot of power does.",
+   "sure": "firm",
+   "sources": [
+    "MM-STYLE"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "driving-7",
+   "topic": "driving",
+   "fact": "At Madrid only he and Alonso took the banked Turn 12 flat on their best qualifying laps; the others lifted to save battery.",
+   "sure": "single",
+   "sources": [
+    "MM-LAMON"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "driving-8",
+   "topic": "driving",
+   "fact": "His typical slip is a loss of the rear on entry: Shanghai's last corner, he says, came from pushing too hard and catching it too late.",
+   "sure": "firm",
+   "sources": [
+    "A-CHN2"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "driving-9",
+   "topic": "driving",
+   "fact": "The same pattern showed in Monza's Turn 8, a small rear moment that cost the lap he needed.",
+   "sure": "firm",
+   "sources": [
+    "A-ITA2"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "driving-10",
+   "topic": "driving",
+   "fact": "On the damp last corner at Zandvoort he says he saw smoke from Verstappen's crash, made a small steering correction and lost the car.",
+   "sure": "firm",
+   "sources": [
+    "A-NED3",
+    "RF-MISS"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "driving-11",
+   "topic": "driving",
+   "fact": "He says a trick such as Senna's quick throttle stabs would not work now, because of how the differential locks.",
+   "sure": "firm",
+   "sources": [
+    "BTG-BORT"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "BTG-BORT": "23:36"
+   }
+  },
+  {
+   "id": "setup-1",
+   "topic": "setup",
+   "fact": "He says he needs a comfortable window: in Austria 2026 a new development direction suited him, after races in which he had not found one, and gave a lap he called close to ideal.",
+   "sure": "firm",
+   "sources": [
+    "A-AUT2"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "setup-2",
+   "topic": "setup",
+   "fact": "When it is wrong he names it exactly. In Canada he had slides everywhere, no trust in the brakes and bumpy downshifts.",
+   "sure": "single",
+   "sources": [
+    "MM-CANQ"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "setup-3",
+   "topic": "setup",
+   "fact": "At Barcelona he was uncomfortable in first practice; set-up changes brought the balance and, he says, his confidence back the same day.",
+   "sure": "firm",
+   "sources": [
+    "A-BCN1"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "setup-4",
+   "topic": "setup",
+   "fact": "He says the 2025 generation of cars was complicated to drive, very sensitive to wind and track condition, and that he adapted to it quickly.",
+   "sure": "firm",
+   "sources": [
+    "BTG-BORT"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "BTG-BORT": "2:52"
+   }
+  },
+  {
+   "id": "setup-5",
+   "topic": "setup",
+   "fact": "He called Austin's bumps, worst in the braking zones, dangerous and below Formula 1's standard, and said only the straights had been resurfaced.",
+   "sure": "single",
+   "sources": [
+    "MM-BUMPS"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "racecraft-1",
+   "topic": "racecraft",
+   "fact": "He says he became a better first-lap driver in 2026 because Audi's poor starts kept making him win places back: aggressive in two corners, he passed Gasly on the brakes inside at Qatar's Turn 4.",
+   "sure": "firm",
+   "sources": [
+    "UOL"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "racecraft-2",
+   "topic": "racecraft",
+   "fact": "He says you must work out the next three straights before passing in 2026; in Melbourne he made some passes by mistake, with full battery against a car that had run out.",
+   "sure": "firm",
+   "sources": [
+    "GPFANS"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "racecraft-3",
+   "topic": "racecraft",
+   "fact": "Mexico 2025, stuck behind Hadjar for tenth: he says two tries outside had failed, so he showed the inside, pulled out, braked very late and squeezed past, ready to risk a crash.",
+   "sure": "firm",
+   "sources": [
+    "PELAS"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "PELAS": "1:02:56"
+   }
+  },
+  {
+   "id": "racecraft-4",
+   "topic": "racecraft",
+   "fact": "At Silverstone 2026 he lost places at the start and fought back to eighth, Audi's first points since Melbourne.",
+   "sure": "firm",
+   "sources": [
+    "A-GBR3",
+    "F1-HALF"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "racecraft-5",
+   "topic": "racecraft",
+   "fact": "The Race's Ben Anderson thought Alonso schooled him a little in their late fight in Austria 2025.",
+   "sure": "single",
+   "sources": [
+    "TR-AUT25"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "racecraft-6",
+   "topic": "racecraft",
+   "fact": "At Miami he started last and finished twelfth, and said the pace had been there for points.",
+   "sure": "firm",
+   "sources": [
+    "A-MIA3",
+    "F1-RES-B"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "racecraft-7",
+   "topic": "racecraft",
+   "fact": "In Formula 2 he won Monza's 2024 feature race from 22nd and last on the grid, a first in the series, helped by a well-timed safety car.",
+   "sure": "single",
+   "sources": [
+    "AS-MONZA"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "qualifying-1",
+   "topic": "qualifying",
+   "fact": "He put Audi's car into Q3 at its first race, and gave it eighth on the grid at Spa, its best dry qualifying.",
+   "sure": "single",
+   "sources": [
+    "F1-NEAR",
+    "F1-H2H"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "qualifying-2",
+   "topic": "qualifying",
+   "fact": "He says the risk he took at Monaco, clipping the wall into the Swimming Pool in Q1, belongs in Q3, not so early in the session.",
+   "sure": "firm",
+   "sources": [
+    "A-MON2"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "qualifying-3",
+   "topic": "qualifying",
+   "fact": "Mexico 2026: after only 14 laps of practice he was sixth in Q1 on a track with almost no grip, a lap he was proud of; two errors in Q2 left him 14th.",
+   "sure": "single",
+   "sources": [
+    "MM-MEX"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "qualifying-4",
+   "topic": "qualifying",
+   "fact": "At Sepang he says he was at ease with the car and every qualifying lap was good; he reached Q3 a week after both Audis went out in Q1 at Baku.",
+   "sure": "firm",
+   "sources": [
+    "A-BHR2",
+    "MM-SEP"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "qualifying-5",
+   "topic": "qualifying",
+   "fact": "At Abu Dhabi a hydraulic failure stopped him in Q2 while about three tenths up on his best; he called the lap a clear Q3 lap.",
+   "sure": "firm",
+   "sources": [
+    "MM-ABUQ",
+    "F1-REV"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "qualifying-6",
+   "topic": "qualifying",
+   "fact": "In 2025 he beat Hülkenberg in seven qualifyings in a row in mid-season, then lost the last part of the year; the same shape came back in 2026.",
+   "sure": "firm",
+   "sources": [
+    "MM-SLUMP",
+    "RF-H2H"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "qualifying-7",
+   "topic": "qualifying",
+   "fact": "He says 2025 qualifying was more fun, flat out for a lap; in 2026 lifting and superclipping are on his mind. Still, the cars are rockets.",
+   "sure": "firm",
+   "sources": [
+    "MM-ROCKET"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "tyres-1",
+   "topic": "tyres",
+   "fact": "Hungary 2026: he made one stop work with a long run on the hard tyre, managing all the way, and finished under a second behind Lindblad in 11th.",
+   "sure": "firm",
+   "sources": [
+    "A-HUN3"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "tyres-2",
+   "topic": "tyres",
+   "fact": "Qatar 2026: he took tenth on medium tyres run to the 27-lap limit; by the end, he said, the vibration was so strong he could hardly see.",
+   "sure": "single",
+   "sources": [
+    "MM-QAT"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "tyres-3",
+   "topic": "tyres",
+   "fact": "He says he studied how Alonso, one place ahead in Budapest 2025, saved his tyres early and pushed later, then went and asked him why.",
+   "sure": "firm",
+   "sources": [
+    "BTG-BORT"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "BTG-BORT": "50:19"
+   }
+  },
+  {
+   "id": "tyres-4",
+   "topic": "tyres",
+   "fact": "He was beaten on tyre care by the one-stopping Lawson and Alonso in Austria 2025, in The Race's judgement.",
+   "sure": "single",
+   "sources": [
+    "TR-AUT25"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "preparation-1",
+   "topic": "preparation",
+   "fact": "He does a lot of simulator work: he spoke of going in on the Sunday night after Zandvoort, while the feel was fresh, and of 150 to 200 laps in a day.",
+   "sure": "firm",
+   "sources": [
+    "BTG-BORT"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "BTG-BORT": "19:48"
+   }
+  },
+  {
+   "id": "preparation-2",
+   "topic": "preparation",
+   "fact": "He uses that fresh memory to set the simulator's pedals, brake and steering weight so that they match the real car.",
+   "sure": "firm",
+   "sources": [
+    "BTG-BORT"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "BTG-BORT": "21:39"
+   }
+  },
+  {
+   "id": "preparation-3",
+   "topic": "preparation",
+   "fact": "He says a simulator cannot give g-force or banking, so Zandvoort's Turn 3 is learnt only on the spot.",
+   "sure": "firm",
+   "sources": [
+    "BTG-BORT"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "BTG-BORT": "26:28"
+   }
+  },
+  {
+   "id": "preparation-4",
+   "topic": "preparation",
+   "fact": "He drives a simulator at home before every race weekend, often in company with Max Verstappen, and credits it with being on pace in his first three laps at Suzuka.",
+   "sure": "firm",
+   "sources": [
+    "PELAS"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "PELAS": "20:10"
+   }
+  },
+  {
+   "id": "preparation-5",
+   "topic": "preparation",
+   "fact": "He says he learned to treat a crash in the simulator as seriously as a real one.",
+   "sure": "firm",
+   "sources": [
+    "PELAS"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "PELAS": "25:39"
+   }
+  },
+  {
+   "id": "preparation-6",
+   "topic": "preparation",
+   "fact": "He says he sometimes shuts himself in his room for an hour before a race, when there is time, to calm his feelings.",
+   "sure": "firm",
+   "sources": [
+    "SKY-BORT"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "SKY-BORT": "23:12"
+   }
+  },
+  {
+   "id": "preparation-7",
+   "topic": "preparation",
+   "fact": "Before Audi's launch he had already done five days in the simulator since 6 January 2026.",
+   "sure": "single",
+   "sources": [
+    "MM-LAUNCH"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "working-1",
+   "topic": "working",
+   "fact": "He says he learned from Hülkenberg to spend his energy across a weekend, because he had been draining himself.",
+   "sure": "firm",
+   "sources": [
+    "SKY-BORT"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "SKY-BORT": "28:21"
+   }
+  },
+  {
+   "id": "working-2",
+   "topic": "working",
+   "fact": "He says he studies Hülkenberg's data and would not qualify at this level without him; there is no tension between them.",
+   "sure": "firm",
+   "sources": [
+    "BTG-BORT",
+    "PELAS"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "BTG-BORT": "9:58",
+    "PELAS": "1:32:23"
+   }
+  },
+  {
+   "id": "working-3",
+   "topic": "working",
+   "fact": "Mattia Binotto says his speed was taken as given and his attitude decided it: he asks about Schumacher and Senna, goes deep with engineers and is aggressive once the visor is down.",
+   "sure": "single",
+   "sources": [
+    "BTG-BINOTTO"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "BTG-BINOTTO": "31:30"
+   }
+  },
+  {
+   "id": "working-4",
+   "topic": "working",
+   "fact": "Binotto also calls him hard on himself, with the most potential of the rookies he looked at, and says the present car does not yet let him prove it.",
+   "sure": "single",
+   "sources": [
+    "HP-BINOTTO"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "HP-BINOTTO": "29:10"
+   }
+  },
+  {
+   "id": "working-5",
+   "topic": "working",
+   "fact": "His race engineer is José Manuel López.",
+   "sure": "single",
+   "sources": [
+    "MM-TEAMPAGE",
+    "WIKI-TEAM"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "speech-1",
+   "topic": "speech",
+   "fact": "Our reading: he is open and quick to say a lap was his fault, and just as quick to say it was mega. His word for a good car is 'window'.",
+   "sure": "inferred",
+   "sources": [
+    "A-MON2",
+    "A-AUT2",
+    "MM-MEX"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "speech-2",
+   "topic": "speech",
+   "fact": "He says he thinks before he answers, because young people watch, but will not play a part.",
+   "sure": "firm",
+   "sources": [
+    "BTG-BORT"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "BTG-BORT": "1:57"
+   }
+  },
+  {
+   "id": "career-1",
+   "topic": "career",
+   "fact": "He began karting at six or seven, moved to Italy at 11, raced in Formula 4 in 2020 and then two years of Formula Regional.",
+   "sure": "firm",
+   "sources": [
+    "A-BORT",
+    "F3-INFL"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "career-2",
+   "topic": "career",
+   "fact": "He won Formula 3 in 2023 and Formula 2 in 2024, both as a newcomer.",
+   "sure": "firm",
+   "sources": [
+    "A-BORT",
+    "BBC"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "career-3",
+   "topic": "career",
+   "fact": "Fernando Alonso's company manages him; he says Alonso's work rate changed his own.",
+   "sure": "firm",
+   "sources": [
+    "BBC",
+    "F3-INFL"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "career-4",
+   "topic": "career",
+   "fact": "McLaren had him as a junior and let him go at the end of 2024 because it had no seat to offer.",
+   "sure": "single",
+   "sources": [
+    "BBC"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "career-5",
+   "topic": "career",
+   "fact": "2025 with Sauber: first points in Austria with eighth, best result sixth in Hungary, and 19 points.",
+   "sure": "firm",
+   "sources": [
+    "MM-CONF",
+    "WIKI-BORT"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "career-6",
+   "topic": "career",
+   "fact": "His home race in 2025 went wrong: a 57 g crash in the sprint, then out on lap one. He says his feelings took too much control.",
+   "sure": "firm",
+   "sources": [
+    "MM-BRAZIL"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "2026: 14th with 15 points. Melbourne ninth, Silverstone, Spa and Mexico eighth, Qatar tenth.",
+   "sure": "firm",
+   "sources": [
+    "F1-RES-B"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "He scored Audi's first Formula 1 points on its debut in Melbourne, starting from Q3.",
+   "sure": "firm",
+   "sources": [
+    "F1-NEAR",
+    "A-GBR3"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "He could not start in China because of a technical failure, and retired in Singapore and Abu Dhabi.",
+   "sure": "firm",
+   "sources": [
+    "F1-RES-B",
+    "F1-H2H"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "He beat Hülkenberg on points by one, but lost 13-10 in both qualifying and races on Formula1.com's count.",
+   "sure": "firm",
+   "sources": [
+    "F1-H2H",
+    "RF-H2H"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "He says in December that Audi has the best midfield car in the corners and loses it on the straights and at the start.",
+   "sure": "firm",
+   "sources": [
+    "UOL"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-6",
+   "topic": "season",
+   "fact": "He says his seat is safe for 2027 and the years after, with no clauses in the way; Audi has confirmed him for 2027.",
+   "sure": "firm",
+   "sources": [
+    "PF1-SAINZ",
+    "REVIEW"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "kit-1",
+   "topic": "kit",
+   "fact": "He races with number 5.",
+   "sure": "firm",
+   "sources": [
+    "A-BORT"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "kit-2",
+   "topic": "kit",
+   "fact": "His helmet has carried Brazil's colours and a nod to Senna since Imola 2024.",
+   "sure": "firm",
+   "sources": [
+    "BTG-BORT"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "BTG-BORT": "27:24"
+   }
+  },
+  {
+   "id": "kit-3",
+   "topic": "kit",
+   "fact": "For São Paulo 2026 he asked for a helmet in honour of Senna's 1991 home win, finished with the gearbox stuck in sixth.",
+   "sure": "firm",
+   "sources": [
+    "MM-BRAZIL"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "Max Verstappen, a friend and sim team mate, calls him hungry, self-critical and a 'killer' on the track.",
+   "sure": "single",
+   "sources": [
+    "PELAS"
+   ],
+   "as_of": "December 2026",
+   "at": {
+    "PELAS": "51:10"
+   }
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "RaceFans judged he did not make the leap Antonelli made in a second season, after promising more in 2025, with reliability part of the reason.",
+   "sure": "single",
+   "sources": [
+    "RF-H2H"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "Christian Danner said in July 2026 that he leaves Hülkenberg not a millimetre in speed.",
+   "sure": "single",
+   "sources": [
+    "MM-DANNER"
+   ],
+   "as_of": "December 2026"
+  }
+ ],
+ "not_found": [
+  "No engineer's or coach's measured account of his braking, turn-in or minimum speed; Madrid's Turn 12 is the only telemetry reading found.",
+  "A word from his race engineer on how he works.",
+  "The designer of his 2026 season helmet.",
+  "His brake and differential settings on the 2026 wheel.",
+  "His account of the Singapore gearbox failure in detail."
+ ],
+ "not_read": [
+  "WebSearch had run out, so Brazilian features on his driving were reached only through UOL; ge.globo's index gave no driving piece and Grande Prêmio showed a browser check.",
+  "hhaY9jBFkWI, FC-sLnkcu_4 and BJuhfCcYntw were searched and have nothing about him; r8I-z77bQzA only touches on Melbourne."
+ ]
+}

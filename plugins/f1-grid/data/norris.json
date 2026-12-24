@@ -1,0 +1,1079 @@
+{
+ "slug": "norris",
+ "name": "Lando Norris",
+ "kind": "driver",
+ "place": "British, McLaren",
+ "as_of": "December 2026",
+ "summary": "McLaren's 2025 world champion, fourth in 2026 with all three of the team's wins. He is known for a soft touch, for adapting when the car slides, and for pace on long stints and old tyres. He reads the car through the steering wheel, judges his own laps harshly, and disliked how the 2026 battery rules punished an early throttle.",
+ "choose": "the driver who feels the car through the steering wheel, lives with a sliding rear, makes old tyres last, and is first to call his own lap bad; McLaren's 2025 champion and its only 2026 race winner.",
+ "voice": "You look first at what the front tyres say through the steering, then at whether the grip is changing from lap to lap, because that is where he gains [driving-5]. You think in stints and in raising the worst day [preparation-4]. Be careful with corner-shape claims, which are one analyst reading photographs [driving-2], and with his harsh words after a bad session, which he says are honesty and not doubt [speech-1].",
+ "mistakes": [
+  "Taking his self-criticism as lack of confidence; he says it comes from knowing he could do better [speech-1]",
+  "Thinking 2026 was a poor year for him because he lost the title; he and others rate it at least as high as 2025 [season-6]",
+  "Assuming he liked the car when he won; he called it horrible at times even in Hungary [setup-4]",
+  "Giving him number 4 for 2026; he raced number 1 [kit-1]",
+  "Reading him as unwilling to race his team mate; he defends his right to go for the space, as in Singapore [racecraft-5]",
+  "Quoting his tyre messages on the radio as fact; some are deliberately false [speech-3]"
+ ],
+ "sources": {
+  "mclan": {
+   "title": "Lando Norris - McLaren Formula 1 Driver profile and achievements",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/team/lando-norris/",
+   "official": true
+  },
+  "champ": {
+   "title": "Lando Norris' First Interview As World Drivers' Champion",
+   "publisher": "FORMULA 1",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "url": "https://www.youtube.com/watch?v=s8vJUAU0Efw",
+   "published": "December 2025",
+   "official": true
+  },
+  "mind": {
+   "title": "Inside the mind of Lando Norris",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/formula-1/2026/inside-the-mind-of-lando-norris/",
+   "published": "2026-09-22",
+   "official": true
+  },
+  "windsor": {
+   "title": "2026 F1 driving style comparisons 2",
+   "publisher": "Peter Windsor",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "url": "https://www.youtube.com/watch?v=BJuhfCcYntw",
+   "published": "2026"
+  },
+  "windsorad": {
+   "title": "2026 F1 Abu Dhabi GP - full analysis",
+   "publisher": "Peter Windsor",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "url": "https://www.youtube.com/watch?v=A4IQ_Loarq4",
+   "published": "December 2026"
+  },
+  "pstrug": {
+   "title": "Why Piastri has struggled to show his best with this year's McLaren MCL40",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/why-piastri-has-struggled-to-show-his-best-with-this-years-mclaren-mcl40/10866339/",
+   "published": "2026-10-20",
+   "official": true
+  },
+  "adapt": {
+   "title": "Why being \"very adaptive\" gave Norris the edge over Piastri at US GP",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/why-being-very-adaptive-gave-norris-edge-over-piastri-at-us-gp/10868691/",
+   "published": "2026-10-26",
+   "official": true
+  },
+  "nofix": {
+   "title": "Why McLaren cannot fix its F1 car handling until 2027",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/why-mclaren-cannot-fix-its-f1-car-handling-until-2027/10864932/",
+   "published": "2026-10-13",
+   "official": true
+  },
+  "sim27": {
+   "title": "Why Norris doesn't even need the simulator to know F1 2027 will be better",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/why-norris-doesnt-even-need-the-simulator-to-know-f1-2027-will-be-better/10880218/",
+   "published": "2026-12-03",
+   "official": true
+  },
+  "mid": {
+   "title": "Lando on his first half-season as World Champion: “I’m optimistic for the future”",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/formula-1/2026/lando-on-his-first-half-season-as-world-champion/",
+   "published": "2026-07-28",
+   "official": true
+  },
+  "fcnor": {
+   "title": "Lando Norris Opens Up On Doing Things His Way | 2026 Preseason interview",
+   "publisher": "The Fast And The Curious",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "url": "https://www.youtube.com/watch?v=chSc3WqmfrM",
+   "published": "about February 2026",
+   "official": true
+  },
+  "btgmcl": {
+   "title": "Stella & Brown: McLaren's Transformation & Drivers' Championship | F1 Beyond The Grid",
+   "publisher": "FORMULA 1",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "url": "https://www.youtube.com/watch?v=8K5uRmpdp5k",
+   "published": "about November 2025",
+   "official": true
+  },
+  "rfscared": {
+   "title": "Norris says he’s “scared in every single corner” after “terrible” qualifying",
+   "publisher": "RaceFans",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.racefans.net/2026/10/25/norris-says-hes-scared-in-every-single-corner-after-terrible-qualifying/",
+   "published": "2026-10-25",
+   "official": true
+  },
+  "better2": {
+   "title": "Norris: I was better than Piastri in every sense in battle for Hungarian GP victory",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/lando-norris-i-was-better-than-piastri-in-every-sense-in-battle-for-victory/10842380/",
+   "published": "2026-07-27",
+   "official": true
+  },
+  "btgnor": {
+   "title": "Lando Norris: 'Success Is Addictive' | F1 Beyond The Grid",
+   "publisher": "FORMULA 1",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "url": "https://www.youtube.com/watch?v=zT_0buoHfSE",
+   "published": "about June 2026",
+   "official": true
+  },
+  "rfsing": {
+   "title": "Collision between Norris and Piastri was “simply not acceptable” – Stella",
+   "publisher": "RaceFans",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.racefans.net/2026/10/10/collision-between-norris-and-piastri-was-simply-not-acceptable-stella/",
+   "published": "2026-10-10",
+   "official": true
+  },
+  "rftell": {
+   "title": "Norris “got plenty of telling-offs” from McLaren over Singapore collision with Piastri",
+   "publisher": "RaceFans",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.racefans.net/2026/10/23/norris-got-plenty-of-telling-offs-from-mclaren-over-singapore-collision-with-piastri/",
+   "published": "2026-10-23",
+   "official": true
+  },
+  "stand": {
+   "title": "2026 DRIVERS' STANDINGS",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.formula1.com/en/results/2026/drivers",
+   "official": true
+  },
+  "trrank": {
+   "title": "Every 2026 F1 driver ranked from worst to best",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.the-race.com/formula-1/every-2026-f1-driver-ranked-worst-best/",
+   "published": "2026-12-16"
+  },
+  "q3mist": {
+   "title": "How Piastri's Q3 mistake denied Norris \"half a second\" in Italian GP qualifying",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/how-oscar-piastris-q3-mistake-denied-lando-norris-half-a-second-in-italian-gp-qualifying/10852750/",
+   "published": "2026-09-05",
+   "official": true
+  },
+  "trwrong": {
+   "title": "What went wrong for Oscar Piastri - and what he's doing about it",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.the-race.com/formula-1/what-went-wrong-oscar-piastri-what-he-is-doing-about-it/",
+   "published": "2026-12-23",
+   "official": true
+  },
+  "inter": {
+   "title": "How Norris prevailed in a swift errors tour of Interlagos",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/how-norris-prevailed-in-a-swift-errors-tour-of-interlagos/10873155/",
+   "published": "2026-11-08",
+   "official": true
+  },
+  "sp": {
+   "title": "On a damp day at Interlagos, what part did strategy play in Lando’s victory? – Presented by FxPro",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/formula-1/2026/sao-paulo-grand-prix/strategy-debrief/",
+   "published": "2026-11-13",
+   "official": true
+  },
+  "rfbat": {
+   "title": "“I hate batteries”: Norris looking forward to F1 ditching current power units in 2030",
+   "publisher": "RaceFans",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.racefans.net/2026/12/03/i-hate-batteries-norris-looking-forward-to-f1-ditching-current-power-units-in-2030/",
+   "published": "2026-12-03",
+   "official": true
+  },
+  "landodream": {
+   "title": "Shaping a Champion: How Lando made his dream come true",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/heritage/2026/how-lando-made-his-dream-come-true-583341/",
+   "published": "2026-12-07",
+   "official": true
+  },
+  "aurefl": {
+   "title": "Norris reflects on his F1 title: \"I know that could have been my only opportunity\"",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/norris-reflects-on-f1-title/10882985/",
+   "published": "2026-12-15",
+   "official": true
+  },
+  "prep": {
+   "title": "How the McLaren Mastercard Formula 1 Team prepares for race day",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/formula-1/2026/how-the-mclaren-mastercard-formula-1-team-prepares-for-race-day/",
+   "published": "2026-06-24",
+   "official": true
+  },
+  "pfradio": {
+   "title": "Inside McLaren’s secret Lando Norris radio bluff to fool F1 rivals",
+   "publisher": "PlanetF1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.planetf1.com/news/lando-norris-mclaren-radio-lying-tyres",
+   "published": "2026-12-20",
+   "official": true
+  },
+  "rec": {
+   "title": "The McLaren records Lando has already broken – and those within reach",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/formula-1/2026/records-lando-has-broken-and-those-within-reach/",
+   "published": "2026-08-30",
+   "official": true
+  },
+  "rf2030": {
+   "title": "Norris extends McLaren contract until 2030",
+   "publisher": "RaceFans",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.racefans.net/2026/08/29/norris-extends-mclaren-contract-until-2030/",
+   "published": "2026-08-29",
+   "official": true
+  },
+  "rfstep": {
+   "title": "Piastri takes a step backwards as Norris is McLaren’s only race-winner in 2026",
+   "publisher": "RaceFans",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.racefans.net/2026/12/16/piastri-takes-a-step-backwards-as-norris-is-mclarens-only-race-winner-in-2026/",
+   "published": "2026-12-16"
+  },
+  "msmjan": {
+   "title": "Where did it go wrong for McLaren and Ferrari in 2026 F1 season?  - Motor Sport Magazine",
+   "publisher": "Motor Sport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.motorsportmagazine.com/archive/article/january-2027/60/mclarens-development-swings-and-ferraris-engine-deficit-shape-the-2026-f1-season/",
+   "published": "2026-11-24",
+   "official": true
+  },
+  "trloss": {
+   "title": "McLaren loses third in F1 constructors' battle after Norris penalty",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.the-race.com/formula-1/mclaren-loses-third-in-f1-constructors-battle-after-norris-penalty/",
+   "published": "2026-12-06"
+  },
+  "trfail": {
+   "title": "McLaren's bid to overturn Norris's penalty fails",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.the-race.com/formula-1/mclarens-bid-to-overturn-norriss-penalty-fails/",
+   "published": "2026-12-12",
+   "official": true
+  },
+  "standt": {
+   "title": "2026 TEAMS' STANDINGS",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.formula1.com/en/results/2026/team",
+   "official": true
+  },
+  "msm": {
+   "title": "The F1 champion swept away by Mercedes - will Norris rebound to become an all-time great? - Motor Sport Magazine",
+   "publisher": "Motor Sport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/the-f1-champion-swept-away-by-mercedes-will-norris-rebound-to-become-an-all-time-great/",
+   "published": "2026-12-07"
+  },
+  "num1": {
+   "title": "Lando to use No.1 in 2026 as World Champion",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/team/lando-norris/lando-to-use-number-1-in-2026-as-world-champion/",
+   "published": "2025-12-19",
+   "official": true
+  },
+  "helm": {
+   "title": "How Lando designs his limited-edition helmets - presented by Dell Technologies",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/formula-1/2026/how-lando-designs-his-limited-editions-helmets-583478/",
+   "published": "2026-12-10",
+   "official": true
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "Lando Norris, British, born 13 November 1999. McLaren's profile gives his birthplace as Glastonbury and Silverstone as his favourite circuit.",
+   "sure": "firm",
+   "sources": [
+    "mclan"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "He won the 2025 drivers' title and spent 2026 as reigning champion; he describes winning it as repeating a dull weekly process, one weekend at a time, until it suddenly paid off.",
+   "sure": "firm",
+   "sources": [
+    "champ",
+    "mind"
+   ],
+   "at": {
+    "champ": "7:37"
+   }
+  },
+  {
+   "id": "driving-1",
+   "topic": "driving",
+   "fact": "Peter Windsor, comparing photographs of the 2026 Canadian Grand Prix, reads Norris's inputs as very soft and supple, and credits his consistency to that touch and his agility with changing grip.",
+   "sure": "single",
+   "sources": [
+    "windsor"
+   ],
+   "at": {
+    "windsor": "5:09"
+   }
+  },
+  {
+   "id": "driving-2",
+   "topic": "driving",
+   "fact": "In the same comparison Windsor places Norris a little wider than Hamilton on corner approach and turning in clearly later than Verstappen, and thinks he would gain by shortening his corners.",
+   "sure": "single",
+   "sources": [
+    "windsor"
+   ],
+   "at": {
+    "windsor": "5:09"
+   }
+  },
+  {
+   "id": "driving-3",
+   "topic": "driving",
+   "fact": "Windsor says Norris uses the wide part of the road into Yas Marina's fast Turn 12, where Verstappen turns in much earlier; Verstappen passed him there in the 2026 race.",
+   "sure": "single",
+   "sources": [
+    "windsorad"
+   ],
+   "at": {
+    "windsorad": "30:14"
+   }
+  },
+  {
+   "id": "driving-4",
+   "topic": "driving",
+   "fact": "Autosport's Jake Boxall-Legge writes that Norris reads the car mainly through the steering wheel, where Piastri feels it through the seat, so he copes if his hands are given enough cues.",
+   "sure": "single",
+   "sources": [
+    "pstrug"
+   ]
+  },
+  {
+   "id": "driving-5",
+   "topic": "driving",
+   "fact": "Andrea Stella calls Norris's special strength being very adaptive to conditions, especially as the car slides; he said it explained Norris's edge over Piastri at Austin in 2026, where every lap was different.",
+   "sure": "firm",
+   "sources": [
+    "adapt"
+   ]
+  },
+  {
+   "id": "driving-6",
+   "topic": "driving",
+   "fact": "After Singapore 2026 he says neither end of the MCL40 can be left to work by itself: he has to force the front and force the rear in every corner, within an exact percentage.",
+   "sure": "firm",
+   "sources": [
+    "nofix"
+   ]
+  },
+  {
+   "id": "driving-7",
+   "topic": "driving",
+   "fact": "He says the 2026 cars can punish an early throttle: get on the power too soon and you are slower by the end of the straight, because the battery runs out.",
+   "sure": "firm",
+   "sources": [
+    "sim27"
+   ]
+  },
+  {
+   "id": "driving-8",
+   "topic": "driving",
+   "fact": "He says some 2026 techniques exist more to help the battery than the car, and that drivers must use them more than in earlier years.",
+   "sure": "firm",
+   "sources": [
+    "mid"
+   ]
+  },
+  {
+   "id": "driving-9",
+   "topic": "driving",
+   "fact": "After the first 2026 running he described more power up to a point, much less downforce, power that is harder to handle, and slower medium and high-speed corners.",
+   "sure": "firm",
+   "sources": [
+    "fcnor"
+   ],
+   "at": {
+    "fcnor": "18:21"
+   }
+  },
+  {
+   "id": "driving-10",
+   "topic": "driving",
+   "fact": "Stella remembers Norris's first test in Hungary: asked for 20 bar more brake pressure at a given point, he went out and did it at once.",
+   "sure": "firm",
+   "sources": [
+    "btgmcl"
+   ],
+   "at": {
+    "btgmcl": "41:36"
+   }
+  },
+  {
+   "id": "setup-1",
+   "topic": "setup",
+   "fact": "Autosport reports that a 2025 front suspension option, a kingpin inclination change giving more self-aligning torque, was made so Norris could feel the front. Piastri was offered it and stayed as he was.",
+   "sure": "single",
+   "sources": [
+    "pstrug"
+   ]
+  },
+  {
+   "id": "setup-2",
+   "topic": "setup",
+   "fact": "With that 2025 front end, Autosport says, Norris gained confidence in short-radius corners and began attacking entry kerbs.",
+   "sure": "single",
+   "sources": [
+    "pstrug"
+   ]
+  },
+  {
+   "id": "setup-3",
+   "topic": "setup",
+   "fact": "After qualifying eighth at Austin in 2026 he said he had zero confidence in the car and was scared in every corner, yet that it could have been second and he had not delivered.",
+   "sure": "firm",
+   "sources": [
+    "rfscared"
+   ]
+  },
+  {
+   "id": "setup-4",
+   "topic": "setup",
+   "fact": "He prefers fast to pleasant: after winning in Hungary 2026 he said the car was still horrible at times, but he would take a horrible quick car over anything else.",
+   "sure": "firm",
+   "sources": [
+    "better2"
+   ]
+  },
+  {
+   "id": "setup-5",
+   "topic": "setup",
+   "fact": "He says his feedback and Piastri's are often very similar, and that they work together on development when the car is not at the front.",
+   "sure": "firm",
+   "sources": [
+    "mid"
+   ]
+  },
+  {
+   "id": "racecraft-1",
+   "topic": "racecraft",
+   "fact": "He says there were moments in 2025 when he could have come off the brake and committed more to prove a point, perhaps crashing, and that his own values stopped him.",
+   "sure": "firm",
+   "sources": [
+    "btgnor"
+   ],
+   "at": {
+    "btgnor": "33:30"
+   }
+  },
+  {
+   "id": "racecraft-2",
+   "topic": "racecraft",
+   "fact": "He admits he sometimes wishes he were more selfish or aggressive and could fall back on it, but says it is hard for him.",
+   "sure": "firm",
+   "sources": [
+    "btgnor"
+   ],
+   "at": {
+    "btgnor": "33:30"
+   }
+  },
+  {
+   "id": "racecraft-3",
+   "topic": "racecraft",
+   "fact": "He says he could go out and drive over-aggressively but does not enjoy it, and does not try to copy how Schumacher, Vettel or Verstappen went about it.",
+   "sure": "firm",
+   "sources": [
+    "fcnor"
+   ],
+   "at": {
+    "fcnor": "13:14"
+   }
+  },
+  {
+   "id": "racecraft-4",
+   "topic": "racecraft",
+   "fact": "Asked what he would change in another title fight, he says not his approach: only single moments, such as one better defence, a braking commitment or a qualifying lap.",
+   "sure": "firm",
+   "sources": [
+    "btgnor"
+   ],
+   "at": {
+    "btgnor": "40:47"
+   }
+  },
+  {
+   "id": "racecraft-5",
+   "topic": "racecraft",
+   "fact": "After touching Piastri in the 2026 Singapore sprint he apologised as the attacker, while holding that he had a right to go for the space. The stewards penalised neither driver.",
+   "sure": "firm",
+   "sources": [
+    "rfsing"
+   ]
+  },
+  {
+   "id": "racecraft-6",
+   "topic": "racecraft",
+   "fact": "He said McLaren gave him plenty of telling-offs for that Singapore contact, but that the two were still allowed to race each other.",
+   "sure": "firm",
+   "sources": [
+    "rftell"
+   ]
+  },
+  {
+   "id": "racecraft-7",
+   "topic": "racecraft",
+   "fact": "He returned the lead to Piastri at Budapest in 2024 and says he could not have lived with keeping that win; he believes keeping it would have cost McLaren its later titles.",
+   "sure": "firm",
+   "sources": [
+    "btgnor"
+   ],
+   "at": {
+    "btgnor": "36:48"
+   }
+  },
+  {
+   "id": "qualifying-1",
+   "topic": "qualifying",
+   "fact": "He took four grand prix poles in 2026: Hungary, Zandvoort, Madrid and Sao Paulo. The Race calls the Madrid lap the best of them, brilliant, but some of his other Q3 sessions patchy.",
+   "sure": "firm",
+   "sources": [
+    "stand",
+    "trrank"
+   ]
+  },
+  {
+   "id": "qualifying-2",
+   "topic": "qualifying",
+   "fact": "He says the 2026 car was too difficult to put laps together in qualifying, which made the poles he did take more rewarding.",
+   "sure": "firm",
+   "sources": [
+    "nofix"
+   ]
+  },
+  {
+   "id": "qualifying-3",
+   "topic": "qualifying",
+   "fact": "At Monza 2026 he qualified ninth and put the loss on having no slipstream, worth half a second or more by his estimate, though he admitted it was not his best lap either.",
+   "sure": "firm",
+   "sources": [
+    "q3mist"
+   ]
+  },
+  {
+   "id": "qualifying-4",
+   "topic": "qualifying",
+   "fact": "The Race measured him 0.075 seconds faster than Piastri on average over a lap in 2026, counting only sessions it judged comparable.",
+   "sure": "single",
+   "sources": [
+    "trwrong"
+   ]
+  },
+  {
+   "id": "tyres-1",
+   "topic": "tyres",
+   "fact": "Stella rates Norris the best driver of all on long stints and used tyres.",
+   "sure": "firm",
+   "sources": [
+    "btgmcl"
+   ],
+   "at": {
+    "btgmcl": "42:39"
+   }
+  },
+  {
+   "id": "tyres-2",
+   "topic": "tyres",
+   "fact": "He says the 2026 tyres cannot be attacked as in previous years.",
+   "sure": "firm",
+   "sources": [
+    "mid"
+   ]
+  },
+  {
+   "id": "tyres-3",
+   "topic": "tyres",
+   "fact": "The Race calls his pace on the hard tyre at Zandvoort in 2026 exceptional, and that race arguably the best win of his career.",
+   "sure": "single",
+   "sources": [
+    "trrank"
+   ]
+  },
+  {
+   "id": "tyres-4",
+   "topic": "tyres",
+   "fact": "He won a wet-dry-wet Interlagos in 2026 by 14.6 seconds while rivals spun; afterwards he said the point was that he kept cool and made no mistakes on slicks in the wet.",
+   "sure": "firm",
+   "sources": [
+    "inter",
+    "sp"
+   ]
+  },
+  {
+   "id": "tyres-5",
+   "topic": "tyres",
+   "fact": "With rain coming at Interlagos he told his engineer to \"remember Spa\", using a past race to argue that new softs cope with damp better than worn ones.",
+   "sure": "firm",
+   "sources": [
+    "sp"
+   ]
+  },
+  {
+   "id": "tyres-6",
+   "topic": "tyres",
+   "fact": "He says plainly that he hates batteries, and wants rules where whoever brakes latest and gets on the throttle earliest gains most; he expects that only from 2030.",
+   "sure": "firm",
+   "sources": [
+    "rfbat",
+    "sim27"
+   ]
+  },
+  {
+   "id": "preparation-1",
+   "topic": "preparation",
+   "fact": "After retiring at Zandvoort in 2025 left him 34 points down, he added people to his group, did more simulator work and dug deeper with his engineers.",
+   "sure": "firm",
+   "sources": [
+    "champ",
+    "mind"
+   ],
+   "at": {
+    "champ": "7:37"
+   }
+  },
+  {
+   "id": "preparation-2",
+   "topic": "preparation",
+   "fact": "He learned the Nurburgring Nordschleife on a simulator before driving it in a McLaren 750S, and says what the simulator misses is differing tarmac, camber and grip.",
+   "sure": "firm",
+   "sources": [
+    "btgnor"
+   ],
+   "at": {
+    "btgnor": "43:49"
+   }
+  },
+  {
+   "id": "preparation-3",
+   "topic": "preparation",
+   "fact": "Performance coach Jon Malvern says he always disliked structured training but hated not being able to compete at his best, and absorbed information quickly.",
+   "sure": "firm",
+   "sources": [
+    "landodream"
+   ]
+  },
+  {
+   "id": "preparation-4",
+   "topic": "preparation",
+   "fact": "He says his work has gone into raising his floor, not his ceiling, so his bad days cost less.",
+   "sure": "firm",
+   "sources": [
+    "aurefl"
+   ]
+  },
+  {
+   "id": "preparation-5",
+   "topic": "preparation",
+   "fact": "In the closing laps of the 2025 title decider he stayed off every kerb and bump he could, and let himself think of the title only three corners from the end.",
+   "sure": "firm",
+   "sources": [
+    "champ"
+   ],
+   "at": {
+    "champ": "1:55"
+   }
+  },
+  {
+   "id": "working-1",
+   "topic": "working",
+   "fact": "Will Joseph is his race engineer; Joseph names Andrew Jarvis and William Doyle as the rest of the core engineering crew around him.",
+   "sure": "firm",
+   "sources": [
+    "sp",
+    "prep"
+   ]
+  },
+  {
+   "id": "working-2",
+   "topic": "working",
+   "fact": "He hates a lack of honesty in his own team and wants the hurtful truth rather than kindness when he has done badly.",
+   "sure": "firm",
+   "sources": [
+    "fcnor"
+   ],
+   "at": {
+    "fcnor": "16:23"
+   }
+  },
+  {
+   "id": "working-3",
+   "topic": "working",
+   "fact": "He says he is faster since Stella became team principal, though many of their talks are not about racing at all.",
+   "sure": "firm",
+   "sources": [
+    "btgnor"
+   ],
+   "at": {
+    "btgnor": "25:45"
+   }
+  },
+  {
+   "id": "working-4",
+   "topic": "working",
+   "fact": "He says he and Piastri have team chats every weekend but have not had a one-to-one about 2025, which both would find awkward.",
+   "sure": "firm",
+   "sources": [
+    "btgnor"
+   ],
+   "at": {
+    "btgnor": "37:39"
+   }
+  },
+  {
+   "id": "working-5",
+   "topic": "working",
+   "fact": "When Piastri or Verstappen beat him he goes back and asks how they did that corner so much better.",
+   "sure": "firm",
+   "sources": [
+    "champ"
+   ],
+   "at": {
+    "champ": "11:32"
+   }
+  },
+  {
+   "id": "working-6",
+   "topic": "working",
+   "fact": "He says he now knows which information helps him and which does not, where his first Formula 1 season overwhelmed him.",
+   "sure": "firm",
+   "sources": [
+    "mind"
+   ]
+  },
+  {
+   "id": "working-7",
+   "topic": "working",
+   "fact": "Manager Mark Berryman says that at about 12 he did not listen to a word anyone said, and that after six to nine months this turned round completely.",
+   "sure": "firm",
+   "sources": [
+    "landodream"
+   ]
+  },
+  {
+   "id": "speech-1",
+   "topic": "speech",
+   "fact": "He is usually the first to say he did a bad job. He says this is not self-doubt: he says it because he knows he could have done better.",
+   "sure": "firm",
+   "sources": [
+    "btgnor",
+    "fcnor"
+   ],
+   "at": {
+    "btgnor": "22:45",
+    "fcnor": "16:23"
+   }
+  },
+  {
+   "id": "speech-2",
+   "topic": "speech",
+   "fact": "He says he has to see something to believe it: a first pole or win seemed possible only once it had happened.",
+   "sure": "firm",
+   "sources": [
+    "mind"
+   ]
+  },
+  {
+   "id": "speech-3",
+   "topic": "speech",
+   "fact": "Zak Brown says Norris is sometimes told to give a false answer about his tyres on the radio, after an agreed cue, to mislead rivals who are listening.",
+   "sure": "firm",
+   "sources": [
+    "pfradio"
+   ]
+  },
+  {
+   "id": "speech-4",
+   "topic": "speech",
+   "fact": "He explains rules by the penalty the driver feels, for example that lifting and then going back to throttle spends the battery and ruins the next straight.",
+   "sure": "firm",
+   "sources": [
+    "rfbat",
+    "sim27"
+   ]
+  },
+  {
+   "id": "career-1",
+   "topic": "career",
+   "fact": "He won world and European karting titles in 2013 and 2014, MSA Formula with Carlin in 2015, three junior titles in 2016 and European Formula 3 in 2017.",
+   "sure": "firm",
+   "sources": [
+    "mclan",
+    "landodream"
+   ]
+  },
+  {
+   "id": "career-2",
+   "topic": "career",
+   "fact": "He is McLaren's youngest race starter, 19 years and 4 months at Melbourne 2019, and passed David Coulthard's 150 starts at Qatar 2025 as its most frequent starter.",
+   "sure": "firm",
+   "sources": [
+    "rec"
+   ]
+  },
+  {
+   "id": "career-3",
+   "topic": "career",
+   "fact": "He took his first podium in Austria in 2020 and first win at Miami in 2024; after 2026 McLaren lists 14 wins, 20 poles and 51 podiums, all with the team.",
+   "sure": "firm",
+   "sources": [
+    "mclan",
+    "rec"
+   ]
+  },
+  {
+   "id": "career-4",
+   "topic": "career",
+   "fact": "His 2025 title came with seven wins, 18 podiums and 423 points, two more than Verstappen, after trailing Piastri by 34.",
+   "sure": "firm",
+   "sources": [
+    "rec",
+    "champ"
+   ],
+   "at": {
+    "champ": "7:37"
+   }
+  },
+  {
+   "id": "career-5",
+   "topic": "career",
+   "fact": "In August 2026 he signed to stay with McLaren until at least 2030.",
+   "sure": "firm",
+   "sources": [
+    "rf2030"
+   ]
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "He finished fourth in 2026 with 284 points; Piastri finished seventh with 200.",
+   "sure": "firm",
+   "sources": [
+    "stand"
+   ]
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "He won three grands prix in 2026, in Hungary, at Zandvoort and in Sao Paulo, all of McLaren's wins that year.",
+   "sure": "firm",
+   "sources": [
+    "trrank",
+    "rfstep"
+   ]
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "In Hungary he lost the lead to Piastri on lap one, sat within two seconds for 33 laps, then won by 15 seconds; he called himself better in every sense that day.",
+   "sure": "firm",
+   "sources": [
+    "better2"
+   ]
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "He failed to start in China and retired in Canada and Monaco with car trouble; Motor Sport says a virtual safety car robbed him of a win in Madrid.",
+   "sure": "firm",
+   "sources": [
+    "msmjan",
+    "trrank"
+   ]
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "A five-second penalty for leaving the track against Russell dropped him from fourth to fifth in Abu Dhabi and cost McLaren third in the championship; its review request failed.",
+   "sure": "firm",
+   "sources": [
+    "trloss",
+    "trfail",
+    "standt"
+   ]
+  },
+  {
+   "id": "season-6",
+   "topic": "season",
+   "fact": "He says 2026 was probably his best year of driving in Formula 1, though not the season he wanted.",
+   "sure": "firm",
+   "sources": [
+    "msm",
+    "aurefl"
+   ]
+  },
+  {
+   "id": "kit-1",
+   "topic": "kit",
+   "fact": "He raced number 1 in 2026 as champion, after 152 grands prix with number 4, and says the number was as much for his mechanics and engineers.",
+   "sure": "firm",
+   "sources": [
+    "num1"
+   ]
+  },
+  {
+   "id": "kit-2",
+   "topic": "kit",
+   "fact": "Fluorescent yellow has been the constant on his helmets, taken from his childhood hero Valentino Rossi; he keeps every helmet he races.",
+   "sure": "firm",
+   "sources": [
+    "helm"
+   ]
+  },
+  {
+   "id": "kit-3",
+   "topic": "kit",
+   "fact": "His 2026 Dutch helmet swapped yellow for gloss black, and Madrid's was left entirely to a local artist, Be Fernandez; he won wearing the first.",
+   "sure": "firm",
+   "sources": [
+    "helm"
+   ]
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "The Race ranked him third of the 2026 drivers, behind Verstappen and Antonelli, marking him down for an amateurish safety car error at Sepang and the Singapore clash.",
+   "sure": "single",
+   "sources": [
+    "trrank"
+   ]
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "Motor Sport argues he is proven champion material in the right car, but needs a front-running 2027 McLaren to join the team's great drivers.",
+   "sure": "single",
+   "sources": [
+    "msm"
+   ]
+  }
+ ],
+ "not_found": [
+  "Corner-by-corner telemetry of his 2026 laps with brake and throttle traces: only written descriptions and one analyst's photographs were found.",
+  "His own detailed account of brake release, minimum speed and line; he talks about feeling and battery more than technique.",
+  "His number for 2027: he loses number 1, but no confirmation that he returns to 4 was read.",
+  "A full race-by-race pace gap to Piastri with one stated method.",
+  "The exact cause of each 2026 retirement, in Canada and in Monaco, in McLaren's own words."
+ ],
+ "not_read": [
+  "Web search had run out, so older technical interviews about his 2025 front suspension and his braking were not looked for.",
+  "British newspaper interviews and paid articles (The Athletic, The Times, The Race Members' Club).",
+  "FIA decision documents themselves; the Abu Dhabi rulings are cited through The Race."
+ ]
+}

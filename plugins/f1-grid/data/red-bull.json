@@ -1,0 +1,1194 @@
+{
+ "slug": "red-bull",
+ "name": "Oracle Red Bull Racing",
+ "kind": "team",
+ "place": "Milton Keynes, England; Austrian licence",
+ "as_of": "December 2026",
+ "summary": "Red Bull's senior team, which built its own engine with Ford for 2026 and won five of the last eight races after starting fourth fastest. It finished third, one point ahead of McLaren. Laurent Mekies leads, Pierre Waché runs the chassis, Ben Hodgkinson the engine. The car was made stable for braking energy, at a cost in balance.",
+ "choose": "Milton Keynes team with chassis and engine on one campus, big late upgrades rather than small steps, a stiff car tuned to harvest energy, Verstappen and Hadjar as drivers, and most of its 2021 to 2024 leaders gone.",
+ "voice": "You name the person and the date with every job, because this team's jobs changed more than any other's in 2025 and 2026. You read the car as a trade, stability under braking against balance in the corner, and the season as before and after the Baku upgrade. Be careful with claims that rest on one technical writer, with who invented the rotating wing, and with anything about the 2027 car, where little beyond the team's own words is settled.",
+ "mistakes": [
+  "Naming Christian Horner as team principal or Helmut Marko as adviser; both left in 2025 and Laurent Mekies is CEO and team principal [people-1].",
+  "Putting a Honda engine in the 2026 car; it is the team's own Red Bull Ford unit [power-1].",
+  "Showing the matt navy car of earlier years; the 2026 car is glossy blue and black with a woven pattern [livery-1].",
+  "Placing the win at the Bahrain Grand Prix in Bahrain; that 2026 race was run at Sepang in Malaysia [season-2].",
+  "Giving the team its new wind tunnel already; the old one at Bedford was still in use in December 2026 [base-3].",
+  "Listing Gianpiero Lambiase in the 2027 team; he left on 15 December 2026 for McLaren [people-6].",
+  "Calling the rear-wing failures of summer driver error; the wing did not close [car-6]."
+ ],
+ "sources": {
+  "b_struct": {
+   "title": "Oracle Red Bull Racing confirms new racing structure for 2027",
+   "publisher": "Oracle Red Bull Racing",
+   "used": "read",
+   "url": "https://www.redbullracing.com/int-en/oracle-red-bull-racing-new-racing-structure-2027",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "f1team": {
+   "title": "Red Bull – F1 Racing Team – Verstappen, Hadjar",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/teams/red-bull-racing",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "b_wrap": {
+   "title": "Oracle Red Bull Racing: Best Moments of the 2026 F1 Season",
+   "publisher": "Oracle Red Bull Racing",
+   "used": "read",
+   "url": "https://www.redbullracing.com/int-en/2026-f1-season-highlights-wrapped",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "tb-mekies": {
+   "title": "Laurent Mekies: Max, Yuki, and 2026! | Talking Bull",
+   "publisher": "Oracle Red Bull Racing",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=YLidbMFzljY",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2025-10",
+   "official": true
+  },
+  "wrbr": {
+   "title": "Red Bull Racing",
+   "publisher": "Wikipedia",
+   "used": "read",
+   "url": "https://en.wikipedia.org/wiki/Red_Bull_Racing",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "f_struct": {
+   "title": "Red Bull confirm departure of Max Verstappen’s race engineer Gianpiero Lambiase as team announce new racing structure for 2027",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/red-bull-confirm-departure-of-verstappens-race-engineer-lambiase-as-new-racing-structure-announced.2vRviEoMAm2XpxZmGMkEQH",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "f1preview": {
+   "title": "TEAM PREVIEW: Red Bull – All you need to know about the team ahead of the 2026 F1 season",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/team-preview-red-bull-all-you-need-to-know-about-the-team-ahead-of-the-2026.5nsCtA7I7DQDEYUbykAjtD",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "btg-hadjar": {
+   "title": "Isack Hadjar & Laurent Mekies: Trust, Teamwork & Targets | F1 Beyond The Grid Podcast",
+   "publisher": "Formula 1",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=1PeGlTMz3hg",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-09",
+   "official": true
+  },
+  "wrbpt": {
+   "title": "Red Bull Powertrains",
+   "publisher": "Wikipedia",
+   "used": "read",
+   "url": "https://en.wikipedia.org/wiki/Red_Bull_Powertrains",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "f1org": {
+   "title": "Red Bull announce organisational changes to strengthen technical leadership team",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/red-bull-announce-organisational-changes-to-strengthen-technical-leadership-team.3tKGNlzXP3dKmyvHvfuxaA",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r_exit": {
+   "title": "Red Bull finally reveals Lambiase exit plans",
+   "publisher": "The Race",
+   "used": "read",
+   "url": "https://www.the-race.com/formula-1/red-bull-finally-reveals-lambiase-exit-plans/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "a_schmitz": {
+   "title": "Hannah Schmitz confirms Red Bull ‘looking into quite a few changes’ following Max Verstappen’s Sao Paulo issues",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/schmitz-confirms-red-bull-looking-into-quite-a-few-changes-following-verstappens-sao-paulo-issues.mt1q9B8dzsQIDHkp5YFUs",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rn_course": {
+   "title": "Red Bull set for dramatic change following Max Verstappen frustrations",
+   "publisher": "RacingNews365",
+   "used": "read",
+   "url": "https://racingnews365.com/red-bull-changes-course-for-2027-following-verstappens-frustrations",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rn_last": {
+   "title": "Max Verstappen last man standing as latest F1 championship titan departs Red Bull",
+   "publisher": "RacingNews365",
+   "used": "read",
+   "url": "https://racingnews365.com/max-verstappen-last-man-standing-as-latest-f1-championship-titan-departs-red-bull",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "btg-mekies": {
+   "title": "Laurent Mekies: Relishing Red Bull Challenge | F1 Beyond The Grid Podcast",
+   "publisher": "Formula 1",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=ADjpL-YeW-k",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-03",
+   "official": true
+  },
+  "rn365surge": {
+   "title": "Red Bull late-season surge raises 2027 Max Verstappen title question",
+   "publisher": "RacingNews365",
+   "used": "read",
+   "url": "https://racingnews365.com/red-bull-late-season-surge-raises-2027-max-verstappen-title-question",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "msmcost": {
+   "title": "Red Bull’s RB22 reveals the cost of its pursuit of aerodynamic stability",
+   "publisher": "Motor Sport Magazine",
+   "used": "read",
+   "url": "https://www.motorsportmagazine.com/archive/article/february2027/16/red-bulls-rb22-reveals-the-cost-of-its-pursuit-of-aerodynamic-stability/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rn_risk": {
+   "title": "Exclusive: Red Bull to take 'huge amount of risk' with new F1 car",
+   "publisher": "RacingNews365",
+   "used": "read",
+   "url": "https://racingnews365.com/exclusive-red-bull-to-take-huge-amount-of-risk-with-2027-f1-car",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "pf_adv": {
+   "title": "Max Verstappen gives Red Bull 'massive competitive advantage' beyond speed",
+   "publisher": "PlanetF1",
+   "used": "read",
+   "url": "https://www.planetf1.com/news/max-verstappen-red-bull-competitive-advantage-laurent-mekies",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r_scary": {
+   "title": "Verstappen says Red Bull’s car was “scary” to drive early in 2026",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/10/14/verstappen-says-red-bulls-car-was-scary-to-drive-early-in-2026/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "f1half": {
+   "title": "HALF TERM REPORT: Red Bull’s best and worst moments from 2026 so far and driver head-to-heads",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/half-term-report-red-bulls-best-and-worst-moments-from-2026-so-far-and-driver-head-to-heads.4dgRezawb01d6p6NKE4T8w",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r_macarena": {
+   "title": "Red Bull invented rotating rear wing before seeing Ferrari’s design – Mekies",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/05/03/red-bull-invented-rotating-rear-wing-before-seeing-ferraris-design-mekies/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "r_rank": {
+   "title": "Every 2026 F1 driver ranked from worst to best",
+   "publisher": "The Race",
+   "used": "read",
+   "url": "https://www.the-race.com/formula-1/every-2026-f1-driver-ranked-worst-best/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "techtalk": {
+   "title": "The BIGGEST Technical Updates Of The 2026 Season! | F1 TV Tech Talk",
+   "publisher": "Formula 1 TV",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=hhaY9jBFkWI",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026"
+  },
+  "f_gpwin": {
+   "title": "'Encapsulated everything that we've been through' – Gianpiero Lambiase reflects on final win with Max Verstappen in 2026 Formula 1 Abu Dhabi Grand Prix",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/encapsulated-everything-that-weve-been-through-lambiase-reflects-on-final-win-with-verstappen.MM8LqGVTMxn5x7LRfNKQo",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "r_slump": {
+   "title": "Isack Hadjar's Abu Dhabi GP slump explained",
+   "publisher": "The Race",
+   "used": "read",
+   "url": "https://www.the-race.com/formula-1/isack-hadjar-abu-dhabi-gp-f1-slump-explained/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "a_undriv": {
+   "title": "Isack Hadjar rues ‘undriveable’ Red Bull after set-up changes lead to Free Practice struggles in the 2026 United States Grand Prix",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/hadjar-rues-undriveable-red-bull-after-set-up-changes-lead-to-austin-struggles.3JtCn8kuzY4KVD6cjNFnAl",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "r_clutch": {
+   "title": "Hadjar urges Red Bull to redesign clutch after another poor start",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/10/25/hadjar-urges-red-bull-to-redesign-clutch-after-another-poor-start/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "a_austin": {
+   "title": "How ‘everything went wrong’ for Red Bull in United States Grand Prix as Max Verstappen rues ‘too many issues’",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/how-everything-went-wrong-for-red-bull-in-united-states-gp-as-verstappen-rues-too-many-issues.6x0g7TJYZGjpf6BTASvdNd",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "a_sepang": {
+   "title": "Laurent Mekies explains why Max Verstappen’s ‘milestone’ Bahrain Grand Prix victory meant so much to Red Bull",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/mekies-explains-why-verstappens-milestone-bahrain-gp-victory-meant-so-much-to-red-bull.5Gl4kO0FOg77Dcr18hkabd",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r_aduo": {
+   "title": "“Large risk” Red Bull will be unable to upgrade engine due to FIA’s ADUO decision – Mekies",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/06/26/large-risk-red-bull-will-be-unable-to-upgrade-engine-due-to-fias-aduo-decision-mekies/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "a_owe": {
+   "title": "Laurent Mekies admits ‘we owe him one’ after Red Bull issues ruin Isack Hadjar’s Singapore weekend",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/mekies-admits-we-owe-him-one-after-red-bull-issues-ruin-hadjars-singapore-weekend.3SefuqCazWON4v6nv9gz6h",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "f_brazil": {
+   "title": "Laurent Mekies explains how Max Verstappen outperformed Red Bull’s own simulations in Brazil",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/mekies-explains-how-verstappen-outperformed-red-bulls-own-simulations-in-brazil.1ps87tyvjdEf23vDCaDXOZ",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "dhl": {
+   "title": "2026 DHL Fastest Pit Stop Award",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/results/2026/awards/fastest-pit-stops",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "rf_pits": {
+   "title": "Red Bull using Hadjar to delay Antonelli in pits was “fair play” – Mercedes",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/12/06/red-bull-using-hadjar-to-delay-antonelli-in-pits-was-fair-play-mercedes/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r_order": {
+   "title": "Red Bull ordered Hadjar not to pass Verstappen in unbroadcast message",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/09/28/red-bull-ordered-hadjar-not-to-pass-verstappen-in-unbroadcast-message/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rf_swap": {
+   "title": "Hadjar kept asking Red Bull if they would reverse his position swap with Verstappen",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/11/10/hadjar-repeatedly-asked-red-bull-if-they-would-reverse-his-position-swap-with-verstappen/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rn_complex": {
+   "title": "Red Bull provide update on key F1 development: 'The most complex project we have'",
+   "publisher": "RacingNews365",
+   "used": "read",
+   "url": "https://racingnews365.com/red-bull-provide-complex-update-on-key-f1-development",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "wrb22": {
+   "title": "Red Bull Racing RB22",
+   "publisher": "Wikipedia",
+   "used": "read",
+   "url": "https://en.wikipedia.org/wiki/Red_Bull_Racing_RB22",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "f1max": {
+   "title": "Max Verstappen - F1 Driver for Red Bull Racing",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/drivers/max-verstappen",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "f1isa": {
+   "title": "Isack Hadjar - F1 Driver for Red Bull Racing",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/drivers/isack-hadjar",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r_had27": {
+   "title": "Red Bull confirms Hadjar will remain as Verstappen’s team mate in 2027",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/09/23/red-bull-confirms-hadjar-will-remain-as-verstappens-team-mate-in-2027/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r_2030": {
+   "title": "Verstappen ends speculation over future by committing to Red Bull until 2030",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/08/20/verstappen-ends-speculation-over-future-by-committing-to-red-bull-until-2030/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "a_hart": {
+   "title": "Who is Tom Hart? Meet the engineer set to replace Gianpiero Lambiase at Red Bull for Max Verstappen",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/who-is-tom-hart-meet-the-man-set-to-replace-gp-as-max-verstappens-race-engineer-at-red-bull.4U1Zq3JUB2gujP5OoTMW1Z",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r_embar": {
+   "title": "Hadjar told Red Bull his car’s performance was “embarrassing” and “just c***”",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/03/10/hadjar-told-red-bull-his-cars-performance-was-embarrassing-and-just-c/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "wdrv": {
+   "title": "2026 Formula One World Championship",
+   "publisher": "Wikipedia",
+   "used": "read",
+   "url": "https://en.wikipedia.org/wiki/2026_Formula_One_World_Championship",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "r_gary": {
+   "title": "Gary Anderson's team-by-team F1 2026 review",
+   "publisher": "The Race",
+   "used": "read",
+   "url": "https://www.the-race.com/formula-1/gary-andersons-team-by-team-f1-2026-review/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r_tsolov": {
+   "title": "Racing Bulls keep Lawson and Lindblad as Tsolov gets Red Bull reserve role",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/11/12/racing-bulls-keep-lawson-and-lindblad-as-tsolov-gets-red-bull-reserve-role/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "f1con": {
+   "title": "2026 TEAMS' STANDINGS",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/results/2026/team",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "a_sp": {
+   "title": "Max Verstappen reflects on 'challenging' Sao Paulo GP as he charges from P21 to the podium",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/verstappen-reflects-on-challenging-sao-paulo-gp-as-he-charges-from-p21-to-the-podium.4g4jMP9fsJQwWOCfDLitK9",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "b_mem": {
+   "title": "Quick out of the blocks: The most memorable race starts in our F1 history",
+   "publisher": "Oracle Red Bull Racing",
+   "used": "read",
+   "url": "https://www.redbullracing.com/int-en/most-memorable-race-starts",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "msmdis": {
+   "title": "McLaren's systematic dismantling of Red Bull's F1 team",
+   "publisher": "Motor Sport Magazine",
+   "used": "read",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/mclarens-systematic-dismantling-of-red-bulls-f1-team/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "racemcc": {
+   "title": "Red Bull signs ex-Aston Martin F1 chief to replace Lambiase",
+   "publisher": "The Race",
+   "used": "read",
+   "url": "https://www.the-race.com/formula-1/red-bull-signs-ex-aston-martin-f1-chief-to-replace-lambiase/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "The full entry name in 2026 is Oracle Red Bull Racing, and the car was the RB22.",
+   "sure": "firm",
+   "sources": [
+    "b_struct",
+    "f1team"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "To the end of 2026 the team has 135 wins, 115 poles, 248 podiums and six constructors' titles.",
+   "sure": "firm",
+   "sources": [
+    "f1team",
+    "b_wrap"
+   ]
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "It is one of two Formula 1 teams owned by Red Bull; the other, Racing Bulls, is where drivers are developed, while this one refuses compromise for the last hundredths, Mekies says.",
+   "sure": "firm",
+   "sources": [
+    "tb-mekies",
+    "wrbr"
+   ],
+   "at": {
+    "tb-mekies": "58:33"
+   }
+  },
+  {
+   "id": "people-1",
+   "topic": "people",
+   "fact": "Laurent Mekies is CEO and team principal; he replaced Christian Horner in July 2025, coming from Racing Bulls.",
+   "sure": "firm",
+   "sources": [
+    "f_struct",
+    "f1preview",
+    "b_struct"
+   ]
+  },
+  {
+   "id": "people-2",
+   "topic": "people",
+   "fact": "Pierre Waché is technical director and leads the chassis side.",
+   "sure": "firm",
+   "sources": [
+    "b_struct",
+    "tb-mekies"
+   ],
+   "at": {
+    "tb-mekies": "36:27"
+   }
+  },
+  {
+   "id": "people-3",
+   "topic": "people",
+   "fact": "Ben Hodgkinson is technical director of the power unit company; he came from Mercedes' engine works in 2021.",
+   "sure": "firm",
+   "sources": [
+    "btg-hadjar",
+    "wrbpt"
+   ],
+   "at": {
+    "btg-hadjar": "35:23"
+   }
+  },
+  {
+   "id": "people-4",
+   "topic": "people",
+   "fact": "Ben Waterhouse has been Chief Performance and Design Engineer since April 2026, over both design and vehicle performance, reporting to Waché.",
+   "sure": "single",
+   "sources": [
+    "f1org"
+   ]
+  },
+  {
+   "id": "people-5",
+   "topic": "people",
+   "fact": "Andrea Landi joined as Head of Performance on 1 July 2026, after Ferrari and Racing Bulls, reporting to Waterhouse.",
+   "sure": "single",
+   "sources": [
+    "f1org"
+   ]
+  },
+  {
+   "id": "people-6",
+   "topic": "people",
+   "fact": "Gianpiero Lambiase, head of racing and Verstappen's race engineer, had his last day on 15 December 2026 and joins McLaren in July 2027.",
+   "sure": "firm",
+   "sources": [
+    "r_exit",
+    "f_struct"
+   ]
+  },
+  {
+   "id": "people-7",
+   "topic": "people",
+   "fact": "Tom McCullough, formerly of Aston Martin, becomes Head of Racing in January 2027, covering race team, car build and heritage, and reports to Waché.",
+   "sure": "firm",
+   "sources": [
+    "b_struct",
+    "f_struct"
+   ]
+  },
+  {
+   "id": "people-8",
+   "topic": "people",
+   "fact": "Hannah Schmitz is Head of Race Strategy.",
+   "sure": "single",
+   "sources": [
+    "a_schmitz"
+   ]
+  },
+  {
+   "id": "people-9",
+   "topic": "people",
+   "fact": "Enrico Balbo is head of aerodynamics.",
+   "sure": "single",
+   "sources": [
+    "rn_course"
+   ]
+  },
+  {
+   "id": "people-10",
+   "topic": "people",
+   "fact": "Helmut Marko left as adviser at the end of 2025 after two decades; Mekies said in March 2026 he could still call him.",
+   "sure": "firm",
+   "sources": [
+    "f1preview",
+    "rn_last",
+    "btg-mekies"
+   ],
+   "at": {
+    "btg-mekies": "40:39"
+   }
+  },
+  {
+   "id": "approach-1",
+   "topic": "approach",
+   "fact": "Mekies, an engineer who began in race engineering, says he makes no technical decisions; his job is to give people what they need to work.",
+   "sure": "firm",
+   "sources": [
+    "tb-mekies",
+    "btg-mekies"
+   ],
+   "at": {
+    "tb-mekies": "46:26",
+    "btg-mekies": "5:02"
+   }
+  },
+  {
+   "id": "approach-2",
+   "topic": "approach",
+   "fact": "The team chose to go on developing its 2025 car past the summer, knowing it would cost time on 2026; Mekies calls it the right thing.",
+   "sure": "firm",
+   "sources": [
+    "btg-mekies"
+   ],
+   "at": {
+    "btg-mekies": "8:44"
+   }
+  },
+  {
+   "id": "approach-3",
+   "topic": "approach",
+   "fact": "Its method is large, spaced upgrade packages: Miami in May, then Baku in September 2026, rather than small steady parts.",
+   "sure": "firm",
+   "sources": [
+    "rn365surge",
+    "msmcost"
+   ]
+  },
+  {
+   "id": "approach-4",
+   "topic": "approach",
+   "fact": "Mekies says winning needs risk, and that a team that takes risk must accept the falls that follow.",
+   "sure": "firm",
+   "sources": [
+    "rn_risk",
+    "tb-mekies"
+   ],
+   "at": {
+    "tb-mekies": "38:23"
+   }
+  },
+  {
+   "id": "approach-5",
+   "topic": "approach",
+   "fact": "Mekies calls Verstappen the best sensor in the car: his feel guides where the team looks before the data shows a limit.",
+   "sure": "firm",
+   "sources": [
+    "pf_adv",
+    "tb-mekies"
+   ],
+   "at": {
+    "tb-mekies": "50:14"
+   }
+  },
+  {
+   "id": "approach-6",
+   "topic": "approach",
+   "fact": "Parts under the cost cap are chosen by argument; Mekies joked that each department first fights for every euro.",
+   "sure": "firm",
+   "sources": [
+    "tb-mekies"
+   ],
+   "at": {
+    "tb-mekies": "1:05:38"
+   }
+  },
+  {
+   "id": "car-1",
+   "topic": "car",
+   "fact": "The RB22 was built round a very stable aerodynamic platform, so that load stayed on the rear axle under braking and more energy could be harvested.",
+   "sure": "single",
+   "sources": [
+    "msmcost"
+   ]
+  },
+  {
+   "id": "car-2",
+   "topic": "car",
+   "fact": "To hold that platform it was very stiff, with little pitch and anti-dive front suspension kept from the ground-effect years.",
+   "sure": "single",
+   "sources": [
+    "msmcost"
+   ]
+  },
+  {
+   "id": "car-3",
+   "topic": "car",
+   "fact": "The price was understeer in slow corners and oversteer in fast ones, plus front tyres that were hard to warm.",
+   "sure": "firm",
+   "sources": [
+    "msmcost",
+    "rn_course"
+   ]
+  },
+  {
+   "id": "car-4",
+   "topic": "car",
+   "fact": "It began the season well overweight, about 12 kilograms by one count, with roughly half removed at Miami.",
+   "sure": "firm",
+   "sources": [
+    "rn365surge",
+    "msmcost"
+   ]
+  },
+  {
+   "id": "car-5",
+   "topic": "car",
+   "fact": "The Baku package of September 2026 changed floor, diffuser, sidepods and cooling, and made the car competitive.",
+   "sure": "firm",
+   "sources": [
+    "rn365surge",
+    "msmcost",
+    "r_scary"
+   ]
+  },
+  {
+   "id": "car-6",
+   "topic": "car",
+   "fact": "Its rotating rear wing, raced from Miami, failed to close for Verstappen in Austria qualifying and at Silverstone; the team went back to an older wing at Spa.",
+   "sure": "firm",
+   "sources": [
+    "f1half",
+    "r_macarena",
+    "r_rank"
+   ]
+  },
+  {
+   "id": "car-7",
+   "topic": "car",
+   "fact": "Mekies says the team began the rotating wing at the end of 2025, before seeing Ferrari's; who was first cannot be known.",
+   "sure": "firm",
+   "sources": [
+    "r_macarena"
+   ]
+  },
+  {
+   "id": "car-8",
+   "topic": "car",
+   "fact": "It followed Ferrari in putting a plate behind the exhaust to send the gas upward.",
+   "sure": "single",
+   "sources": [
+    "techtalk"
+   ],
+   "at": {
+    "techtalk": "5:30"
+   }
+  },
+  {
+   "id": "car-9",
+   "topic": "car",
+   "fact": "Before its fixes the rear could lose load suddenly, turning understeer on entry into heavy oversteer in mid-corner.",
+   "sure": "single",
+   "sources": [
+    "rn_course"
+   ]
+  },
+  {
+   "id": "car-10",
+   "topic": "car",
+   "fact": "Performance could fade within a race: Lambiase named mechanical and aerodynamic drop-off, and Hadjar lost rear load in his Abu Dhabi stint.",
+   "sure": "firm",
+   "sources": [
+    "f_gpwin",
+    "r_slump",
+    "msmcost"
+   ]
+  },
+  {
+   "id": "car-11",
+   "topic": "car",
+   "fact": "Waché said in Austin 2026 that low-speed corners were the focus, and that the car, a little softer than in 2025, still coped badly with bumps.",
+   "sure": "firm",
+   "sources": [
+    "a_undriv"
+   ]
+  },
+  {
+   "id": "car-12",
+   "topic": "car",
+   "fact": "Weak starts ran through 2026; Hadjar blamed a clutch that suffered from heat, and Verstappen spoke of the same old problem.",
+   "sure": "firm",
+   "sources": [
+    "r_clutch",
+    "a_austin"
+   ]
+  },
+  {
+   "id": "power-1",
+   "topic": "power",
+   "fact": "The 2026 power unit was the team's first of its own, made with Ford as Red Bull Ford Powertrains; it replaced Honda's.",
+   "sure": "firm",
+   "sources": [
+    "f1preview",
+    "a_sepang",
+    "b_wrap"
+   ]
+  },
+  {
+   "id": "power-2",
+   "topic": "power",
+   "fact": "The unit is called DM01, after the late Red Bull founder Dietrich Mateschitz.",
+   "sure": "single",
+   "sources": [
+    "wrbpt"
+   ]
+  },
+  {
+   "id": "power-3",
+   "topic": "power",
+   "fact": "Mekies says the engine site did not exist a few years ago and now has about 700 people.",
+   "sure": "firm",
+   "sources": [
+    "btg-mekies"
+   ],
+   "at": {
+    "btg-mekies": "14:08"
+   }
+  },
+  {
+   "id": "power-4",
+   "topic": "power",
+   "fact": "The car ran about 100 laps on its first test day in Barcelona with no shakedown before it.",
+   "sure": "firm",
+   "sources": [
+    "btg-mekies"
+   ],
+   "at": {
+    "btg-mekies": "15:30"
+   }
+  },
+  {
+   "id": "power-5",
+   "topic": "power",
+   "fact": "In June 2026 the FIA rated its combustion engine the best, which denied it the catch-up upgrades given to rivals; Mekies disputed the finding.",
+   "sure": "firm",
+   "sources": [
+    "r_aduo",
+    "rn365surge"
+   ]
+  },
+  {
+   "id": "power-6",
+   "topic": "power",
+   "fact": "Reliability cost most in autumn: Hadjar had engine and gearbox failures in Singapore, and Verstappen took a back-of-grid penalty in Brazil.",
+   "sure": "firm",
+   "sources": [
+    "a_owe",
+    "f_brazil"
+   ]
+  },
+  {
+   "id": "operations-1",
+   "topic": "operations",
+   "fact": "Red Bull made the fastest pit stop at two 2026 races, 2.09 seconds in Malaysia and 2.20 in Singapore.",
+   "sure": "firm",
+   "sources": [
+    "dhl"
+   ]
+  },
+  {
+   "id": "operations-2",
+   "topic": "operations",
+   "fact": "Its sister team Racing Bulls was fastest at six races, with 1.91 seconds in Qatar the season's best.",
+   "sure": "firm",
+   "sources": [
+    "dhl"
+   ]
+  },
+  {
+   "id": "operations-3",
+   "topic": "operations",
+   "fact": "In Abu Dhabi it brought both cars in so that Hadjar, passing the Mercedes box, held Antonelli and gave Verstappen the lead.",
+   "sure": "single",
+   "sources": [
+    "rf_pits"
+   ]
+  },
+  {
+   "id": "operations-4",
+   "topic": "operations",
+   "fact": "It uses team orders: Hadjar was told to stay behind in Baku and to let Verstappen by in Austin and Brazil.",
+   "sure": "firm",
+   "sources": [
+    "r_order",
+    "a_austin",
+    "rf_swap"
+   ]
+  },
+  {
+   "id": "operations-5",
+   "topic": "operations",
+   "fact": "In Singapore 2026 both crews rebuilt Hadjar's car through the weekend, up to race morning; Mekies said he had never seen such a turnaround.",
+   "sure": "firm",
+   "sources": [
+    "a_owe"
+   ]
+  },
+  {
+   "id": "operations-6",
+   "topic": "operations",
+   "fact": "Lambiase admitted the setup for the final race was over-engineered and apologised to Verstappen before the start.",
+   "sure": "firm",
+   "sources": [
+    "f_gpwin"
+   ]
+  },
+  {
+   "id": "base-1",
+   "topic": "base",
+   "fact": "Chassis and engine departments share one campus in Milton Keynes; Mekies says only Ferrari works the same way.",
+   "sure": "firm",
+   "sources": [
+    "btg-mekies",
+    "wrbpt"
+   ],
+   "at": {
+    "btg-mekies": "20:29"
+   }
+  },
+  {
+   "id": "base-2",
+   "topic": "base",
+   "fact": "Mekies said in October 2025 that close to 2,000 people work there, engines included, against about 700 at Racing Bulls.",
+   "sure": "firm",
+   "sources": [
+    "tb-mekies"
+   ],
+   "at": {
+    "tb-mekies": "58:33"
+   }
+  },
+  {
+   "id": "base-3",
+   "topic": "base",
+   "fact": "A new wind tunnel is being built on the campus; Mekies hopes to use it during 2027, once its results match the track.",
+   "sure": "firm",
+   "sources": [
+    "rn_complex"
+   ]
+  },
+  {
+   "id": "base-4",
+   "topic": "base",
+   "fact": "The current tunnel in Bedford is about 60 years old; Horner said it could not run below 5 degrees and became unstable above 25.",
+   "sure": "single",
+   "sources": [
+    "rn_complex"
+   ]
+  },
+  {
+   "id": "base-5",
+   "topic": "base",
+   "fact": "A team may name only one tunnel for testing in any 12 months, so the change-over has to be timed.",
+   "sure": "single",
+   "sources": [
+    "rn_complex"
+   ]
+  },
+  {
+   "id": "livery-1",
+   "topic": "livery",
+   "fact": "The 2026 livery, shown in Detroit on 15 January, went from matt navy to glossy blue and black with a woven jacquard pattern.",
+   "sure": "single",
+   "sources": [
+    "wrb22"
+   ]
+  },
+  {
+   "id": "drivers-1",
+   "topic": "drivers",
+   "fact": "Max Verstappen, number 3, and Isack Hadjar, number 6, drove in 2026 and are both under contract for 2027.",
+   "sure": "firm",
+   "sources": [
+    "f1max",
+    "f1isa",
+    "r_had27",
+    "r_2030"
+   ]
+  },
+  {
+   "id": "drivers-2",
+   "topic": "drivers",
+   "fact": "Verstappen's contract was extended in August 2026 to 2030.",
+   "sure": "firm",
+   "sources": [
+    "r_2030",
+    "pf_adv"
+   ]
+  },
+  {
+   "id": "drivers-3",
+   "topic": "drivers",
+   "fact": "Tom Hart, at the team since a 2012 student placement, is Verstappen's race engineer from 2027.",
+   "sure": "firm",
+   "sources": [
+    "b_struct",
+    "a_hart"
+   ]
+  },
+  {
+   "id": "drivers-4",
+   "topic": "drivers",
+   "fact": "Richard Wood was Hadjar's race engineer in 2026.",
+   "sure": "single",
+   "sources": [
+    "r_embar",
+    "rf_swap"
+   ]
+  },
+  {
+   "id": "drivers-5",
+   "topic": "drivers",
+   "fact": "Liam Lawson drove at Zandvoort, Monza and Madrid while Hadjar's wrist healed.",
+   "sure": "single",
+   "sources": [
+    "wdrv",
+    "r_gary"
+   ]
+  },
+  {
+   "id": "drivers-6",
+   "topic": "drivers",
+   "fact": "Yuki Tsunoda was reserve and simulator driver in 2026; Nikola Tsolov takes the reserve seat for 2027.",
+   "sure": "firm",
+   "sources": [
+    "btg-mekies",
+    "r_tsolov"
+   ],
+   "at": {
+    "btg-mekies": "47:06"
+   }
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "Third in 2026 with 485 points, one ahead of McLaren: five wins, a sprint win, 17 podiums and four poles.",
+   "sure": "firm",
+   "sources": [
+    "f1team",
+    "f1con",
+    "b_wrap"
+   ]
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "The first win with its own engine was the Bahrain Grand Prix, run at Sepang in Malaysia, the 16th race of the year.",
+   "sure": "firm",
+   "sources": [
+    "b_wrap",
+    "a_sepang"
+   ]
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "In March it was the fourth team, about a second a lap off Mercedes by Mekies' own estimate.",
+   "sure": "firm",
+   "sources": [
+    "btg-mekies"
+   ],
+   "at": {
+    "btg-mekies": "51:13"
+   }
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "Baku brought its first double podium since China 2024; São Paulo brought another.",
+   "sure": "firm",
+   "sources": [
+    "b_wrap",
+    "a_sp"
+   ]
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "Third place was settled on the last lap in Abu Dhabi, when Norris took a penalty for track limits.",
+   "sure": "firm",
+   "sources": [
+    "b_wrap",
+    "f_gpwin"
+   ]
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "Red Bull took over the Jaguar team and first raced in 2005; its first win came in 2009.",
+   "sure": "firm",
+   "sources": [
+    "f1preview",
+    "b_mem"
+   ]
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "Titles: both championships from 2010 to 2013, drivers' titles from 2021 to 2024, and constructors' titles in 2022 and 2023.",
+   "sure": "firm",
+   "sources": [
+    "f1preview",
+    "f_struct",
+    "b_struct"
+   ]
+  },
+  {
+   "id": "history-3",
+   "topic": "history",
+   "fact": "In 2023 it won 21 of 22 races.",
+   "sure": "firm",
+   "sources": [
+    "f1preview"
+   ]
+  },
+  {
+   "id": "next-1",
+   "topic": "next",
+   "fact": "Mekies says the 2027 car and engine must carry a huge amount of risk, and expects four teams to fight for wins.",
+   "sure": "firm",
+   "sources": [
+    "rn_risk"
+   ]
+  },
+  {
+   "id": "next-2",
+   "topic": "next",
+   "fact": "RacingNews365 reports a near clean-sheet RB23 with more rake and a wider working window than the RB22.",
+   "sure": "single",
+   "sources": [
+    "rn_course",
+    "rn365surge"
+   ]
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "Critics say the team was hollowed out: Newey, Marshall, Courtenay, Wheatley, Horner, Marko and Lambiase have all left.",
+   "sure": "firm",
+   "sources": [
+    "msmdis",
+    "rn_last",
+    "racemcc"
+   ]
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "Mekies rejects the word rebuild, pointing to a drivers' title lost by two points in 2025.",
+   "sure": "firm",
+   "sources": [
+    "btg-hadjar"
+   ],
+   "at": {
+    "btg-hadjar": "34:27"
+   }
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "Gary Anderson calls building its own engine a questionable decision that worked, and says the slow start cost it a title fight.",
+   "sure": "single",
+   "sources": [
+    "r_gary"
+   ]
+  }
+ ],
+ "not_found": [
+  "Who leads the pit crew and how the crew is trained in 2026.",
+  "The successor to Jonathan Wheatley as sporting director, in a source read here.",
+  "Whether Paul Monaghan has left; The Race only expected a move to Cadillac.",
+  "The 2027 livery, launch date and full sponsor list.",
+  "Exact weight of the RB22, beyond one outlet's figure of about 12 kilograms over the limit.",
+  "The date the new wind tunnel will be nominated for use."
+ ],
+ "not_read": [
+  "Autosport's launch and technical pieces (the site refused the fetch).",
+  "Formula 1's F1 Unlocked technical article after its introduction (sign-in needed).",
+  "Red Bull's own race-start article (it returned an empty page).",
+  "The FIA entry list for 2027."
+ ]
+}

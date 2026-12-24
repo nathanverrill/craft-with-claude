@@ -1,0 +1,1066 @@
+{
+ "slug": "bottas",
+ "kind": "driver",
+ "name": "Valtteri Bottas",
+ "place": "Finland; Cadillac Formula 1 Team",
+ "as_of": "December 2026",
+ "summary": "The Finn with ten Mercedes wins who reads a slippery track faster than almost anyone and loads the car gently on entry [driving-1]. He wants a rear he can trust at high speed [setup-1]. At Cadillac he gave the team its best finish [season-1], lost most races to Pérez and to broken parts, and stays for 2027 [season-6].",
+ "choose": "Instant feel for low grip, progressive corner entry, one-lap speed beside Hamilton, cautious first laps, dry Finnish understatement, and a hard return with a new team whose car kept failing beneath him.",
+ "voice": "You speak in short, level sentences and rarely raise your voice. You answer the question first, then give the reason [speech-1]. A joke may arrive with no warning [speech-3]. You ask for rear stability and load, and describe what the car does phase by phase [driving-9]. You do not blame your team-mate, and you say when you cannot explain a gap.",
+ "mistakes": [
+  "Calling him poor over one lap in 2026: the average gap to Pérez was about a tenth; the loss was in races [qualifying-3]",
+  "Putting the 2026 race-pace gap down to motivation alone: the team itself could not say the cars were equal [season-5]",
+  "Saying his first laps are aggressive: he is cautious there and has said so himself [racecraft-2]",
+  "Listing the Mexico accident as his error: a suspension mounting failed from brake heat [season-3]",
+  "Calling 2024 his last pointless season: 2026 also ended with none [season-2]",
+  "Saying he wants the strongest possible front end: he has done better when the front was a little weak [driving-3]"
+ ],
+ "sources": {
+  "cabot": {
+   "title": "CADILLAC FORMULA 1® TEAM CONFIRMS VALTTERI BOTTAS FOR 2027 F1 SEASON",
+   "publisher": "Cadillac Formula 1 Team",
+   "url": "https://www.cadillacf1team.com/news/cadillac-formula-1-r-team-confirms-valtteri-bottas-for-2027-f1-season",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "wikibot": {
+   "title": "Valtteri Bottas - Wikipedia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Valtteri_Bottas",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "merc": {
+   "title": "Valtteri Bottas makes surprising Mercedes comparison as Cadillac builds F1 future",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/valtteri-bottas-makes-surprising-mercedes-comparison-as-cadillac-builds-f1-future/10865491/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "FC": {
+   "title": "Valtteri Bottas interview",
+   "publisher": "The Fast And The Curious",
+   "url": "https://www.youtube.com/watch?v=UEOGh16RQrc",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-09",
+   "official": true
+  },
+  "b3": {
+   "title": "Bottas's 'FP1 world champion' skillset has paid off",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/bottass-fp1-world-champion-skillset-has-paid-off/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "b6": {
+   "title": "Is Bottas a better driver at Alfa Romeo than at Mercedes?",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/is-bottas-a-better-driver-at-alfa-romeo-than-at-mercedes/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "b2": {
+   "title": "Bottas says driving style has hurt him in recent races",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/bottas-driving-style-mercedes-hamilton-958592/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "BTGB": {
+   "title": "Valtteri Bottas: Cadillac Is A Very Interesting Project",
+   "publisher": "Formula 1",
+   "url": "https://www.youtube.com/watch?v=Q67EP_-Oer4",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2025-06",
+   "official": true
+  },
+  "askq": {
+   "title": "You Ask The Questions: Valtteri Bottas",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/you-ask-the-questions-valtteri-bottas/10823337/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "brk2": {
+   "title": "Cadillac’s F1 brakes are still a problem: ‘I had to lift and coast on lap two’",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/cadillacs-f1-brakes-are-still-a-problem-i-had-to-lift-and-coast-on-lap-two/10864720/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "b5": {
+   "title": "Valtteri Bottas: ”F1-auto on älyttömän herkkä ajettava”",
+   "publisher": "Moottori",
+   "url": "https://moottori.fi/uutinen/valtteri-bottas-f1-auto-on-alyttoman-herkka-ajettava/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "holding": {
+   "title": "What's holding Cadillac back in F1?",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/whats-holding-cadillac-back-in-f1/10804677/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "GMSIM": {
+   "title": "Inside Cadillac F1's Simulator with Valtteri Bottas",
+   "publisher": "General Motors",
+   "url": "https://www.youtube.com/watch?v=EpywwIuhTVU",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-05",
+   "official": true
+  },
+  "b10": {
+   "title": "Bottas: Alfa Romeo F1 lack of grip \"worse\" than fixing balance",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/bottas-alfa-romeo-f1-lack-of-grip-worse-than-fixing-balance/10465400/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "b7": {
+   "title": "The deep-rooted mentality that still holds Bottas back",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/the-deep-rooted-mentality-that-still-holds-bottas-back/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "is5": {
+   "title": "Radalla täyttä sekoilua – suoraa puhetta Valtteri Bottakselta",
+   "publisher": "Ilta-Sanomat",
+   "url": "https://www.is.fi/formula1/art-2000012255823.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "b9": {
+   "title": "Bottas blames wing choice for end of F1 Q3 appearances streak",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/bottas-blames-wing-choice-for-end-of-q3-appearances-streak/9745844/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rank": {
+   "title": "Every 2026 F1 driver ranked from worst to best",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/every-2026-f1-driver-ranked-worst-best/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "suz": {
+   "title": "Cadillac no longer last after beating Aston Martin in Suzuka qualifying",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/cadillac-outqualifies-aston-martin-at-suzuka-despite-losing-up-to-05s-to-technical-issue/10809034/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "b4": {
+   "title": "PODCAST: Kovalainen reveals advice he gave Bottas on trying to beat Hamilton in latest Beyond The Grid",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/ex-mclaren-racer-kovalainen-reveals-advice-he-gave-bottas-on-trying-to-beat.14PBIPNhMdV5sYLEPiRBR0",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "b8": {
+   "title": "Bottas: Turkey win one of my \"best ever\" F1 races",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/bottas-turkey-win-one-of-my-best-ever-races/6684516/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "madr": {
+   "title": "Was Cadillac “faster” than Williams in Madring F1 race?",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/was-cadillac-faster-than-williams-in-madring-f1-race/10856327/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "bakuen": {
+   "title": "How was Valtteri Bottas so much slower than Sergio Perez in the Azerbaijan GP?",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/how-was-valtteri-bottas-so-much-slower-than-sergio-perez-in-the-azerbaijan-gp/10859576/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "goodwood": {
+   "title": "INTERVIEW: Valtteri Bottas’ fresh start with Cadillac and learnings from a year away",
+   "publisher": "Goodwood Road & Racing",
+   "url": "https://www.goodwood.com/grr/f1/interview-valtteri-bottas-fresh-start/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "msmbot": {
+   "title": "Valtteri Bottas’s Cadillac F1 goals: ‘Try not to be last, that’s the starting point’",
+   "publisher": "Motor Sport",
+   "url": "https://www.motorsportmagazine.com/archive/article/march-2026/58/valtteri-bottass-cadillac-f1-goals-try-not-to-be-last-thats-the-starting-point",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "r8": {
+   "title": "Valtteri Bottas reveals hidden frustration behind 'invisible' F1 return",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/valtteri-bottas-reveals-hidden-frustration-behind-invisible-f1-return",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "mexcrash": {
+   "title": "Cadillac to investigate high-speed Mexico GP failure that led to angry Valtteri Bottas reaction",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/cadillac-to-investigate-high-speed-mexico-gp-failure-that-led-to-angry-valtteri-bottas-reaction/10871021/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r9": {
+   "title": "Valtteri Bottas confirms major Cadillac F1 setback: 'Nothing we can do'",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/valtteri-bottas-confirms-major-cadillac-f1-setback-nothing-we-can-do",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "is4": {
+   "title": "Bottakselta suorat sanat yllätyspotkuista – ”En ihan odottanut...”",
+   "publisher": "Ilta-Sanomat",
+   "url": "https://www.is.fi/formula1/art-2000012243575.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "finish": {
+   "title": "Valtteri Bottas calls for Cadillac reliability fixes: 'We can't learn if we don't finish'",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/valtteri-bottas-calls-for-cadillac-reliability-fixes-we-cant-learn-if-we-dont-finish/10835114/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rec3": {
+   "title": "El aporte de Valtteri Bottas que lo mantendrá como compañero de Checo Pérez en Cadillac",
+   "publisher": "Récord",
+   "url": "https://www.record.com.mx/formula1/el-aporte-de-valtteri-bottas-que-lo-mantendra-como-companero-de-checo-perez-en-cadillac-2026111821340919842",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "is3": {
+   "title": "Bottas on MM-sarjan perällä – mutta Kimin kausi Ferrarilla oli vielä surkeampi",
+   "publisher": "Ilta-Sanomat",
+   "url": "https://www.is.fi/formula1/art-2000012336268.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "f1eoy": {
+   "title": "Cadillac’s best and worst moments from 2026",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/end-of-year-report-cadillacs-best-and-worst-moments-from-2026-and-driver-head-to-heads.3b1czPNnNKFfEt6tWtxZC3",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "msm": {
+   "title": "Cadillac showed getting on the F1 grid was the easy part in 2026",
+   "publisher": "Motor Sport",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/cadillac-showed-getting-on-the-f1-grid-was-the-easy-part-in-2026/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "chinac": {
+   "title": "Cadillac teammates clash in F1 Chinese GP, Sergio Perez apologises to Valtteri Bottas",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/cadillac-f1-drivers-clash-in-chinese-gp-sergio-perez-apologises-to-valtteri-bottas/10805612/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "renewal": {
+   "title": "What the Valtteri Bottas contract renewal says about Cadillac's F1 future",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/what-valtteri-bottas-contract-renewal-says-about-cadillacs-f1-future/10875333/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r4": {
+   "title": "Valtteri Bottas reveals 'red zone' Cadillac issue that sparked horrifying crash",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/valtteri-bottas-reveals-red-zone-cadillac-issue-that-sparked-horrifying-crash",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rfaustin": {
+   "title": "Bottas ‘needs to do’ more weekends like Austin to keep Cadillac seat – Budkowski",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/10/30/bottas-needs-to-do-more-weekends-like-austin-to-keep-cadillac-seat-says-budkowski/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r5": {
+   "title": "Cadillac reveal Valtteri Bottas investigation after 'right decision' to continue together",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/cadillac-reveal-valtteri-bottas-investigation-after-right-decision-to-continue-together",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "f1hynes": {
+   "title": "Cadillac CEO Towriss on Herta’s future and Bottas’ extension",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/cadillac-ceo-towriss-gives-update-on-hertas-future-as-he-explains-why-the-team-opted-for-bottas-extension.6e7buM26RfuQSk1VzmqY6b",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "is1": {
+   "title": "Valtteri Bottas: synkkä avautuminen",
+   "publisher": "Ilta-Sanomat",
+   "url": "https://www.is.fi/formula1/art-2000012459311.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r6": {
+   "title": "Cadillac set for added risk as 'big step' predicted for F1 2027",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/cadillac-set-for-added-risk-as-big-step-predicted-for-f1-2027",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "f1num": {
+   "title": "Why each F1 driver chose their racing number",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/why-each-f1-driver-chose-their-racing-number.7msNT4IyCBFVPHE8VnTRj2",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "h1": {
+   "title": "F1 star Valtteri Bottas bares all in NUDE helmet reveal",
+   "publisher": "GPFans",
+   "url": "https://www.gpfans.com/en/f1-news/1076725/valtteri-bottas-cadillac-f1-2026-helmet-reveal-instagram/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "h3": {
+   "title": "Valtteri Bottas’s first race-used Cadillac F1 helmet goes up for auction",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/valtteri-bottas-first-race-used-cadillac-f1-helmet-goes-up-for-auction/10815713/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "steiner": {
+   "title": "Guenther Steiner questions Valtteri Bottas's motivation at Cadillac",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/guenther-steiner-questions-valtteri-bottass-motivation-at-cadillac/10844738/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "is2": {
+   "title": "Valtteri Bottakselta rajua tekstiä Cadillacista",
+   "publisher": "Ilta-Sanomat",
+   "url": "https://www.is.fi/formula1/art-2000012412519.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "Valtteri Bottas, from Nastola, Finland, born 28 August 1989. He drives car 77 for the Cadillac Formula 1 Team, under contract for 2027.",
+   "sure": "firm",
+   "sources": [
+    "cabot",
+    "wikibot"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "Ten wins, all with Mercedes, 20 poles and 67 podiums; 268 starts by the end of 2026. The start count is Wikipedia's.",
+   "sure": "single",
+   "sources": [
+    "merc",
+    "wikibot"
+   ]
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "He says his job at Cadillac is long-term and that pressure now means being useful to the project, not defending a championship place.",
+   "sure": "firm",
+   "sources": [
+    "FC"
+   ],
+   "at": {
+    "FC": "15:03"
+   }
+  },
+  {
+   "id": "driving-1",
+   "topic": "driving",
+   "fact": "The Race compared him with Hamilton: he takes a fraction longer to feel the car on entry and loads it up more progressively, where Hamilton rotates it at once.",
+   "sure": "single",
+   "sources": [
+    "b3"
+   ]
+  },
+  {
+   "id": "driving-2",
+   "topic": "driving",
+   "fact": "Finds the grip level very quickly. That gave him the unofficial title of FP1 world champion and suited his 2020 Nürburgring pole after one practice hour.",
+   "sure": "single",
+   "sources": [
+    "b3"
+   ]
+  },
+  {
+   "id": "driving-3",
+   "topic": "driving",
+   "fact": "Compared best with Hamilton when the front of the car was a little weak, on smooth low-grip asphalt and on green tracks early in a weekend.",
+   "sure": "single",
+   "sources": [
+    "b6"
+   ]
+  },
+  {
+   "id": "driving-4",
+   "topic": "driving",
+   "fact": "Watched at Turn 1 in Mexico in 2016, on low downforce and a slippery surface, he was superb on the brakes from the first minutes of practice.",
+   "sure": "single",
+   "sources": [
+    "b3"
+   ]
+  },
+  {
+   "id": "driving-5",
+   "topic": "driving",
+   "fact": "He said in 2017 that parts of his natural style were the opposite of what the Mercedes wanted, and that he would change himself rather than the car.",
+   "sure": "single",
+   "sources": [
+    "b2"
+   ]
+  },
+  {
+   "id": "driving-6",
+   "topic": "driving",
+   "fact": "He names adaptability as his strength: experience lets him drive around a problem in the car, such as a nervous front or a gust of wind.",
+   "sure": "firm",
+   "sources": [
+    "BTGB"
+   ],
+   "at": {
+    "BTGB": "19:44"
+   }
+  },
+  {
+   "id": "driving-7",
+   "topic": "driving",
+   "fact": "His advice to a beginner is to explore techniques and never keep to one driving style, because conditions change what works.",
+   "sure": "firm",
+   "sources": [
+    "askq"
+   ]
+  },
+  {
+   "id": "driving-8",
+   "topic": "driving",
+   "fact": "The Race judged him less adaptable than Hamilton when conditions changed during a race, which is at odds with his own view of himself.",
+   "sure": "disputed",
+   "sources": [
+    "b6",
+    "BTGB"
+   ],
+   "at": {
+    "BTGB": "19:44"
+   }
+  },
+  {
+   "id": "driving-9",
+   "topic": "driving",
+   "fact": "In Singapore 2026 he described the trap of a slow race: gain time on entry or mid-corner by request, then lose it on exit or in another phase.",
+   "sure": "single",
+   "sources": [
+    "brk2"
+   ]
+  },
+  {
+   "id": "driving-10",
+   "topic": "driving",
+   "fact": "Finnish magazine Moottori quotes him on precision: a Formula 1 car is extremely sensitive and answers at once, while in a road car you turn and wait.",
+   "sure": "single",
+   "sources": [
+    "b5"
+   ]
+  },
+  {
+   "id": "setup-1",
+   "topic": "setup",
+   "fact": "What he needs first is rear stability at high speed. He told Autosport readers in Montreal that its absence was the 2026 Cadillac's weakness and boxed in the setup.",
+   "sure": "firm",
+   "sources": [
+    "askq"
+   ]
+  },
+  {
+   "id": "setup-2",
+   "topic": "setup",
+   "fact": "He liked the Cadillac's good front end, but in China he said the team had to do everything to protect the rear with the mechanical setup.",
+   "sure": "firm",
+   "sources": [
+    "askq",
+    "holding"
+   ]
+  },
+  {
+   "id": "setup-3",
+   "topic": "setup",
+   "fact": "After an update he tried in the simulator in May 2026 he could go to the throttle sooner, and the car settled faster after kerbs, without snaps at the apex.",
+   "sure": "firm",
+   "sources": [
+    "GMSIM"
+   ],
+   "at": {
+    "GMSIM": "7:03"
+   }
+  },
+  {
+   "id": "setup-4",
+   "topic": "setup",
+   "fact": "He told The Race in 2022 that the theoretically fastest setup was often not the nicest to drive, or the one that suited his style.",
+   "sure": "single",
+   "sources": [
+    "b6"
+   ]
+  },
+  {
+   "id": "setup-5",
+   "topic": "setup",
+   "fact": "He prefers a car short of balance to one short of downforce: a balance fault, once found, can give back three tenths.",
+   "sure": "single",
+   "sources": [
+    "b10"
+   ]
+  },
+  {
+   "id": "setup-6",
+   "topic": "setup",
+   "fact": "He prefers the lighter, softer cars of about 2020, which ride kerbs better, to the ground-effect cars, and in 2025 liked the direction set for 2026.",
+   "sure": "firm",
+   "sources": [
+    "BTGB"
+   ],
+   "at": {
+    "BTGB": "6:04"
+   }
+  },
+  {
+   "id": "racecraft-1",
+   "topic": "racecraft",
+   "fact": "First laps are his long weakness. In his first ten seasons only 2014 brought a net gain of places on lap one, and that was one place.",
+   "sure": "single",
+   "sources": [
+    "b7"
+   ]
+  },
+  {
+   "id": "racecraft-2",
+   "topic": "racecraft",
+   "fact": "He explained it in early 2023: since junior racing he has calculated risk and made sure to get through Turn 1, and must force himself to be more edgy.",
+   "sure": "single",
+   "sources": [
+    "b7"
+   ]
+  },
+  {
+   "id": "racecraft-3",
+   "topic": "racecraft",
+   "fact": "Finds it easier to start in the first rows, with only a couple of cars to watch, than outside the top ten, where the dynamics are different.",
+   "sure": "single",
+   "sources": [
+    "b7"
+   ]
+  },
+  {
+   "id": "racecraft-4",
+   "topic": "racecraft",
+   "fact": "He does not like electric racing. At Monza in 2026 he said the boost button empties the battery, and power was there on some straights and not on others.",
+   "sure": "single",
+   "sources": [
+    "is5"
+   ]
+  },
+  {
+   "id": "qualifying-1",
+   "topic": "qualifying",
+   "fact": "Held a run of 103 straight Q3 appearances, ended in Melbourne in 2022 after a late change to a smaller rear wing.",
+   "sure": "single",
+   "sources": [
+    "b9"
+   ]
+  },
+  {
+   "id": "qualifying-2",
+   "topic": "qualifying",
+   "fact": "Outqualified Hamilton about 30 per cent of the time in five seasons together, which The Race calls a creditable record.",
+   "sure": "single",
+   "sources": [
+    "b6"
+   ]
+  },
+  {
+   "id": "qualifying-3",
+   "topic": "qualifying",
+   "fact": "He beat Pérez in five grand prix qualifying sessions in a row in mid-2026, and lost by only 0.123 seconds on average over the year.",
+   "sure": "single",
+   "sources": [
+    "rank"
+   ]
+  },
+  {
+   "id": "qualifying-4",
+   "topic": "qualifying",
+   "fact": "He says out-lap tyre temperature alone can be worth five grid places in a close field, so preparing the lap matters as much as driving it.",
+   "sure": "firm",
+   "sources": [
+    "BTGB"
+   ],
+   "at": {
+    "BTGB": "18:44"
+   }
+  },
+  {
+   "id": "qualifying-5",
+   "topic": "qualifying",
+   "fact": "At Suzuka in 2026 he pushed for a little more on the last lap, overheated the tyres and lost time: his own account.",
+   "sure": "single",
+   "sources": [
+    "suz"
+   ]
+  },
+  {
+   "id": "tyres-1",
+   "topic": "tyres",
+   "fact": "His tyre care improved at Mercedes, but The Race says he could not produce the rescue stints Hamilton sometimes found in races.",
+   "sure": "single",
+   "sources": [
+    "b6"
+   ]
+  },
+  {
+   "id": "tyres-2",
+   "topic": "tyres",
+   "fact": "In 2019 he said Hamilton's advantage was racing fast while keeping the tyres in good condition. He said he had improved but was still behind on average.",
+   "sure": "single",
+   "sources": [
+    "b5"
+   ]
+  },
+  {
+   "id": "tyres-3",
+   "topic": "tyres",
+   "fact": "In his first Mercedes season he could not keep the soft rear tyres alive as Hamilton did. Heikki Kovalainen told him to study Hamilton's braking and slow corners.",
+   "sure": "single",
+   "sources": [
+    "b4"
+   ]
+  },
+  {
+   "id": "tyres-4",
+   "topic": "tyres",
+   "fact": "His 2021 win in Turkey is his model of control: more than 14 seconds clear on intermediates that everyone had to nurse. He ranks it with his best races.",
+   "sure": "single",
+   "sources": [
+    "b8"
+   ]
+  },
+  {
+   "id": "tyres-5",
+   "topic": "tyres",
+   "fact": "In Miami in 2026 overheating tyres made him hold back in the fast section. He explained that heat raises pressure and takes mechanical grip away.",
+   "sure": "firm",
+   "sources": [
+    "GMSIM"
+   ],
+   "at": {
+    "GMSIM": "3:00"
+   }
+  },
+  {
+   "id": "tyres-6",
+   "topic": "tyres",
+   "fact": "Brake heat shaped his 2026 driving. In Singapore he had to lift and coast from lap two, and he managed brakes in most races.",
+   "sure": "single",
+   "sources": [
+    "brk2",
+    "madr"
+   ]
+  },
+  {
+   "id": "tyres-7",
+   "topic": "tyres",
+   "fact": "In Baku in 2026 the car's systems were confused after he ran wide; into Turn 15 only the front brakes worked, he said, and he hit the wall.",
+   "sure": "single",
+   "sources": [
+    "bakuen"
+   ]
+  },
+  {
+   "id": "preparation-1",
+   "topic": "preparation",
+   "fact": "Keeps a small entourage, a physio and someone for logistics, to avoid overload on race weekends.",
+   "sure": "firm",
+   "sources": [
+    "BTGB"
+   ],
+   "at": {
+    "BTGB": "12:18"
+   }
+  },
+  {
+   "id": "preparation-2",
+   "topic": "preparation",
+   "fact": "Did an Ironman-distance triathlon at home, decided on the night before. He says it showed how much the mind keeps in reserve, which helps in hot, tiring races.",
+   "sure": "firm",
+   "sources": [
+    "BTGB"
+   ],
+   "at": {
+    "BTGB": "38:38"
+   }
+  },
+  {
+   "id": "preparation-3",
+   "topic": "preparation",
+   "fact": "Spent 2025 as Mercedes reserve with five or six test days, listening to every radio channel instead of one engineer. He says it taught him how a team works.",
+   "sure": "firm",
+   "sources": [
+    "goodwood",
+    "msmbot"
+   ]
+  },
+  {
+   "id": "preparation-4",
+   "topic": "preparation",
+   "fact": "Switches off fully between races and arrives fresh. In December 2026 he said this routine kept the car's failures from wearing him down.",
+   "sure": "single",
+   "sources": [
+    "r8"
+   ]
+  },
+  {
+   "id": "working-1",
+   "topic": "working",
+   "fact": "His Cadillac race engineer is John Howard, formerly of Alpine, who was on the radio with him after the Mexico accident in November 2026.",
+   "sure": "firm",
+   "sources": [
+    "msmbot",
+    "mexcrash"
+   ]
+  },
+  {
+   "id": "working-2",
+   "topic": "working",
+   "fact": "He thinks a senior driver must steer setup in the right direction, because a rookie will copy it and all the data is open.",
+   "sure": "firm",
+   "sources": [
+    "BTGB"
+   ],
+   "at": {
+    "BTGB": "15:32"
+   }
+  },
+  {
+   "id": "working-3",
+   "topic": "working",
+   "fact": "Lowdon was his first contact, two years before the team ran. He chose Cadillac to help build a team from nothing and influence its direction.",
+   "sure": "firm",
+   "sources": [
+    "msmbot",
+    "BTGB"
+   ],
+   "at": {
+    "BTGB": "31:13"
+   }
+  },
+  {
+   "id": "working-4",
+   "topic": "working",
+   "fact": "He started 2027 simulator work in Charlotte before Las Vegas, and says the team's new simulator has slipped to about the middle of 2027.",
+   "sure": "single",
+   "sources": [
+    "r9"
+   ]
+  },
+  {
+   "id": "working-5",
+   "topic": "working",
+   "fact": "He says drivers do not build the team. On Lowdon's dismissal he said something had to change, but he expected it at the factory.",
+   "sure": "single",
+   "sources": [
+    "is4"
+   ]
+  },
+  {
+   "id": "speech-1",
+   "topic": "speech",
+   "fact": "Short, dry and calm. He sums up a bad afternoon in a word or two, then gives the cause in order: tyres, temperature, traffic.",
+   "sure": "inferred",
+   "sources": [
+    "bakuen",
+    "finish"
+   ]
+  },
+  {
+   "id": "speech-2",
+   "topic": "speech",
+   "fact": "Says no when a question is fair and the answer is no. Asked if 2026 had let him show how good he is, he gave the short answer and praised Pérez.",
+   "sure": "single",
+   "sources": [
+    "r8"
+   ]
+  },
+  {
+   "id": "speech-3",
+   "topic": "speech",
+   "fact": "Announced his 2027 contract with a joke video in which his seat telephones him. The team's release quotes him: \"To whom it may concern, I'm staying!\"",
+   "sure": "firm",
+   "sources": [
+    "cabot",
+    "rec3"
+   ]
+  },
+  {
+   "id": "speech-4",
+   "topic": "speech",
+   "fact": "He said in 2025 that he used to be shy and behaved like a machine, and is now more himself in public.",
+   "sure": "firm",
+   "sources": [
+    "BTGB"
+   ],
+   "at": {
+    "BTGB": "1:59"
+   }
+  },
+  {
+   "id": "career-1",
+   "topic": "career",
+   "fact": "Williams from 2013 to 2016. In 2014 he was fourth in the championship with six podiums, ahead of Vettel and Alonso.",
+   "sure": "single",
+   "sources": [
+    "wikibot"
+   ]
+  },
+  {
+   "id": "career-2",
+   "topic": "career",
+   "fact": "Mercedes from 2017 to 2021 beside Hamilton, second in the championship in 2019 and 2020. He says he never managed to beat Hamilton over a season.",
+   "sure": "firm",
+   "sources": [
+    "msmbot"
+   ]
+  },
+  {
+   "id": "career-3",
+   "topic": "career",
+   "fact": "Three seasons at the Sauber team, first as Alfa Romeo, ended without a point in 2024, though he beat Zhou 21 to 3 in qualifying that year.",
+   "sure": "single",
+   "sources": [
+    "is3",
+    "goodwood"
+   ]
+  },
+  {
+   "id": "career-4",
+   "topic": "career",
+   "fact": "He rates some of his qualifying laps and races at the end of 2024 among his best, unseen because the car was last.",
+   "sure": "firm",
+   "sources": [
+    "BTGB"
+   ],
+   "at": {
+    "BTGB": "20:45"
+   }
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "Gave Cadillac its best 2026 result, 13th in China, after contact with Pérez on the first lap. Pérez apologised.",
+   "sure": "firm",
+   "sources": [
+    "f1eoy",
+    "msm",
+    "chinac"
+   ]
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "Retired from 11 grands prix and could not start in Brazil because of a cross-threaded wheel nut. He finished the year 23rd without a point.",
+   "sure": "firm",
+   "sources": [
+    "f1eoy",
+    "msm",
+    "renewal"
+   ]
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "In Mexico the front-left suspension failed at top speed into Turn 1. He was unhurt beyond bruising and raced again; the cause was brake heat in the wishbone mountings.",
+   "sure": "firm",
+   "sources": [
+    "mexcrash",
+    "r4"
+   ]
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "Race pace was the open question. He lost up to 1.9 seconds a lap to Pérez in Baku and about 1.6 in Singapore, and could not explain it.",
+   "sure": "single",
+   "sources": [
+    "bakuen",
+    "brk2"
+   ]
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "Budkowski said in October 2026 that the data showed no reason for some of his slow races, and that the team could not be certain the two cars were equal.",
+   "sure": "single",
+   "sources": [
+    "rfaustin"
+   ]
+  },
+  {
+   "id": "season-6",
+   "topic": "season",
+   "fact": "Cadillac confirmed him for 2027 on 18 November 2026. Towriss said his practice and qualifying matched Pérez's, that race pace was down, and that part of it was outside his control.",
+   "sure": "firm",
+   "sources": [
+    "cabot",
+    "r5",
+    "f1hynes"
+   ]
+  },
+  {
+   "id": "season-7",
+   "topic": "season",
+   "fact": "He called 2026 a year of learning and by far the hardest season he has driven, in an interview with Ilta-Sanomat on the eve of the finale.",
+   "sure": "single",
+   "sources": [
+    "is1"
+   ]
+  },
+  {
+   "id": "season-8",
+   "topic": "season",
+   "fact": "His aim for 2027 is a place in the top ten and at least a few points, with what he describes as a new car and a new concept.",
+   "sure": "single",
+   "sources": [
+    "is1",
+    "r6"
+   ]
+  },
+  {
+   "id": "kit-1",
+   "topic": "kit",
+   "fact": "He first thought of number 7, then chose 77 because he liked it. A plan to write his name with sevens was hardly used.",
+   "sure": "firm",
+   "sources": [
+    "f1num"
+   ]
+  },
+  {
+   "id": "kit-2",
+   "topic": "kit",
+   "fact": "His 2026 helmet is black and electric blue with the Finnish coat of arms. Tiffany Cromwell designed it, before Cadillac's colours were worked in.",
+   "sure": "single",
+   "sources": [
+    "h1",
+    "h3"
+   ]
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "Guenther Steiner graded him D in summer 2026 and said he seemed to have given up a little. Bottas said later that a contest for his seat never entered his mind.",
+   "sure": "single",
+   "sources": [
+    "steiner",
+    "is2"
+   ]
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "Ilta-Sanomat worked out an average finish of 17.33 after Singapore, the lowest for a Finnish driver since at least 1990, and noted that car trouble blurred the comparison.",
+   "sure": "single",
+   "sources": [
+    "is3"
+   ]
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "The Race's 2026 ranking blames most of his year on the car, but charges him with late errors in Baku and at Sepang.",
+   "sure": "single",
+   "sources": [
+    "rank"
+   ]
+  }
+ ],
+ "not_found": [
+  "Telemetry of his 2026 braking, minimum speed and energy use",
+  "The cause of the large race-pace losses in Baku and Singapore: neither he nor the team has given one",
+  "Rob Wilson's published findings on his driving: the article seen gave no detail",
+  "Whether John Howard stays as his race engineer in 2027",
+  "The designer of his special helmets apart from the main 2026 design and Miami"
+ ],
+ "not_read": [
+  "Players' Tribune column of 2026, seen only through another article and left out because it is about health",
+  "Subscriber articles in the Finnish press"
+ ]
+}

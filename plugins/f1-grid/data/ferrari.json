@@ -1,0 +1,1278 @@
+{
+ "slug": "ferrari",
+ "kind": "team",
+ "name": "Scuderia Ferrari HP",
+ "place": "Maranello, Italy",
+ "as_of": "December 2026",
+ "summary": "Second in 2026 with perhaps the best chassis and not enough engine: two wins, one pole, and drivers who clashed more than once. Its odd new wings were copied by rivals. Fred Vasseur resigned as team principal on 14 December 2026; chief executive Benedetto Vigna stands in and no successor is named. The SF-27 launches on 17 February 2027.",
+ "choose": "The Maranello team of Leclerc and Hamilton, with its own small-turbo engine, the turning rear wing and exhaust wing others copied, strong corners, weak straights, two equal drivers who clash, and an empty team principal's chair.",
+ "voice": "You look first at where the lap time goes: gained in the corners, lost on the straight, and whether the tyres were ready for the lap. Then at whether the two cars helped or hurt each other. You speak of the people at Maranello before any one name. Be careful about who runs the team, why Vasseur left, who may follow, the horsepower gap and driver influence on the design; say which part is confirmed.",
+ "mistakes": [
+  "Naming a new team principal: none is announced, and the names in the press are rumour. [people-4]",
+  "Calling Vasseur still in charge, or saying he was sacked; he resigned for personal reasons and Vigna stands in. [people-1]",
+  "Giving 30 to 40 horsepower as a measured gap. It is Hamilton's figure and Vasseur would not confirm it. [power-4]",
+  "Keeping the exhaust wing on a 2027 car; it is banned. [car-5]",
+  "Saying Hamilton designed the suspension; drivers give weaknesses and the engineers choose. [approach-6]",
+  "Counting the fast starts as a lasting edge; rivals had caught up by June 2026. [power-3]",
+  "Painting the 2026 car in matte red. [livery-1]"
+ ],
+ "sources": {
+  "F1POD": {
+   "title": "Fred Vasseur Resigns: What Next For Ferrari? | Official F1 Podcast",
+   "publisher": "FORMULA 1",
+   "url": "https://www.youtube.com/watch?v=1hAWuKaGkyI",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-12"
+  },
+  "KYLE": {
+   "title": "Ferrari SF-26 - Aerodynamics Analysis and Initial Thoughts",
+   "publisher": "KYLE.ENGINEERS",
+   "url": "https://www.youtube.com/watch?v=Rf0wmJYumNs",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-01"
+  },
+  "TECHTALK": {
+   "title": "The BIGGEST Technical Updates Of The 2026 Season! | F1 TV Tech Talk",
+   "publisher": "FORMULA 1",
+   "url": "https://www.youtube.com/watch?v=hhaY9jBFkWI",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-12"
+  },
+  "F1-TEAMRES": {
+   "title": "2026 Ferrari team standings",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/results/2026/team/Ferrari",
+   "used": "data",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-CONS": {
+   "title": "2026 Teams' Championship standings",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/results/2026/team",
+   "used": "data",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-LECRES": {
+   "title": "2026 Charles Leclerc driver standings",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/results/2026/drivers/CHALEC01/charles-leclerc",
+   "used": "data",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-HAMRES": {
+   "title": "2026 Lewis Hamilton driver standings",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/results/2026/drivers/LEWHAM01/lewis-hamilton",
+   "used": "data",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-QUALI": {
+   "title": "2026 qualifying results, all 23 rounds",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/results/2026/races",
+   "used": "data",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-TEAM": {
+   "title": "Ferrari - F1 Racing Team",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/teams/ferrari",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-LEC": {
+   "title": "Charles Leclerc - F1 Driver for Ferrari",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/drivers/charles-leclerc",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-NUM": {
+   "title": "Why each F1 driver chose their racing number",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/why-each-f1-driver-chose-their-racing-number.7msNT4IyCBFVPHE8VnTRj2",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-20"
+  },
+  "F1-WALK": {
+   "title": "Why Vasseur has decided to walk away from Ferrari on his own terms",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/analysis-why-vasseur-has-decided-to-walk-away-from-ferrari-on-his-own-terms.3qMCaRCX9s8FMyjfWcCww8",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-14"
+  },
+  "F1-TIME": {
+   "title": "The key moments of Vasseur's stint as Ferrari team boss",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/timeline-the-key-moments-of-vasseurs-stint-as-ferrari-team-boss.6ikRrdum3n7hHK64L8B3W4",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-14"
+  },
+  "F1-PECK": {
+   "title": "In numbers: how the pecking order changed throughout 2026",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/in-numbers-how-the-pecking-order-changed-throughout-2026.4fnxM1Val3mqI2T9sOUMDf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-22"
+  },
+  "F1-APPROACH": {
+   "title": "Vasseur insists Ferrari won't change approach",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/vasseur-insists-ferrari-wont-change-approach-despite-missing-out-on-2026-title.3YZOX5KvS4zIHzBnopmZl4",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-05"
+  },
+  "F1-DUELS": {
+   "title": "5 of the most dramatic intra-team battle moments of 2026",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/from-mercedes-duel-for-the-lead-to-ferraris-tense-clashes-5-of-the-most-dramatic-intra-team-battle-moments-of-2026.6eFzFb5OaL3udzRlaLlzNA",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-23"
+  },
+  "F1-TOGN": {
+   "title": "Ferrari announce another senior departure after Fred Vasseur's resignation",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/ferrari-announce-another-senior-departure-in-the-wake-of-vasseurs-resignation.4X6FSLAq0doHVRa0GbZKqf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-18"
+  },
+  "FE-VASS": {
+   "title": "Ferrari announces the resignation of Frédéric Vasseur",
+   "publisher": "Ferrari",
+   "url": "https://www.ferrari.com/en-EN/formula1/articles/2026-vasseur-press-release",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-14",
+   "official": true
+  },
+  "FE-TEST": {
+   "title": "Scuderia Ferrari HP rounds off 2026 with 244 laps",
+   "publisher": "Ferrari",
+   "url": "https://www.ferrari.com/en-EN/formula1/articles/Scuderia-Ferrari-HP-rounds-off-2026-with-244-laps",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-08",
+   "official": true
+  },
+  "FE-CAR": {
+   "title": "SF-26, the new 2026 Ferrari single-seater",
+   "publisher": "Ferrari",
+   "url": "https://www.ferrari.com/en-EN/formula1/2026",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "FIA-BAR": {
+   "title": "F1 - 2026 Barcelona-Catalunya Grand Prix Post-Race Press Conference Transcript",
+   "publisher": "FIA",
+   "url": "https://api.fia.com/news/f1-2026-barcelona-catalunya-grand-prix-post-race-press-conference-transcript",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06",
+   "official": true
+  },
+  "FIA-AUT": {
+   "title": "F1 - 2026 Austrian Grand Prix Post-Qualifying Press Conference Transcript",
+   "publisher": "FIA",
+   "url": "https://api.fia.com/news/f1-2026-austrian-grand-prix-post-qualifying-press-conference-transcript",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06",
+   "official": true
+  },
+  "FIA-GB": {
+   "title": "F1 - 2026 British Grand Prix Post-Race Press Conference Transcript",
+   "publisher": "FIA",
+   "url": "https://api.fia.com/news/f1-2026-british-grand-prix-post-race-press-conference-transcript",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-07",
+   "official": true
+  },
+  "MS-LEC": {
+   "title": "MPH: Why Charles Leclerc's battle with Hamilton-inspired Ferrari is not Lewis's fault",
+   "publisher": "Motor Sport",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/mph-why-charles-leclercs-battle-with-hamilton-inspired-ferrari-is-not-lewiss-fault/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-07-08"
+  },
+  "AS-DESIGN": {
+   "title": "How Hamilton and Leclerc are really influencing Ferrari's F1 car design choices",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/how-hamilton-and-leclerc-are-really-influencing-ferraris-f1-design-choices/10882586/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-13"
+  },
+  "AS-TOGN": {
+   "title": "Key Ferrari F1 engineer Togninalli departs Maranello",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/key-ferrari-f1-engineer-matteo-togninalli-departs-maranello/10883646/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-18"
+  },
+  "AS-SF27": {
+   "title": "Ferrari reveals name and launch date for 2027 F1 car",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/5pm-gmt-ferrari-reveals-name-and-launch-date-for-2027-f1-car/10883314/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-16"
+  },
+  "AS-FIVE": {
+   "title": "Five things we learned from Ferrari's first event after Vasseur's exit",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/five-things-we-learned-from-ferraris-first-event-after-vasseurs-exit/10883443/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-17"
+  },
+  "CR-RIV": {
+   "title": "Ferrari chairman set for crucial talks with frontrunner to replace Fred Vasseur",
+   "publisher": "Crash.net",
+   "url": "https://www.crash.net/f1/news/1112431/1/ferrari-chairman-set-crucial-talks-frontrunner-replace-fred-vasseur",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-17"
+  },
+  "CR-VIG": {
+   "title": "Ferrari CEO opens up on circumstances surrounding Fred Vasseur's departure",
+   "publisher": "Crash.net",
+   "url": "https://www.crash.net/f1/news/1112428/1/ferrari-ceo-opens-circumstances-surrounding-fred-vasseurs-departure",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-17"
+  },
+  "DHL": {
+   "title": "DHL Fastest Pit Stop Award",
+   "publisher": "DHL",
+   "url": "https://inmotion.dhl/en/formula-1/fastest-pit-stop-award",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "WIKI-CAR": {
+   "title": "Ferrari SF-26",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ferrari_SF-26",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "TR-NIGHT": {
+   "title": "What's really causing Leclerc's F1 braking 'nightmare'",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/charles-leclerc-ferrari-f1-brake-nightmare-what-is-going-on/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06-09"
+  },
+  "TR-LECWIN": {
+   "title": "The crucial Ferrari tweaks that made Leclerc an F1 winner again",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/the-crucial-details-leclerc-took-from-hamilton-to-end-his-f1-win-drought/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-07-06"
+  },
+  "TR-SIM": {
+   "title": "Hamilton didn't use Ferrari simulator to prepare for Canadian GP",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/hamilton-ditched-ferrari-simulator-for-canadian-gp/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-05-21"
+  },
+  "TR-SING": {
+   "title": "Hamilton explains why he overruled Ferrari in Singapore",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/hamilton-explains-why-he-overruled-ferrari-in-singapore/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10-22"
+  },
+  "TR-POLE": {
+   "title": "Hamilton takes his first grand prix pole for Ferrari in Mexico",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/hamilton-takes-first-ferrari-gp-pole-in-mexico/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10-31"
+  },
+  "TR-ADAMI": {
+   "title": "Ferrari changes Hamilton's race engineer for 2026",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/ferrari-moves-engineer-adami-off-hamiltons-car/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-01-16"
+  },
+  "TR-BOZZI": {
+   "title": "What's significant about a cryptic Ferrari/Leclerc change",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/cryptic-ferrari-charles-leclerc-f1-engineer-change/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2024-05-16"
+  },
+  "TR-PEAKY": {
+   "title": "Peaky Ferrari, emotional swings, Hamilton curiosity - Leclerc interview",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/peaky-ferrari-emotional-swings-hamilton-curiosity-leclerc-interview/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2024-10-01"
+  },
+  "TR-QATAR": {
+   "title": "Leclerc's 2027 warning for Ferrari amid dire Qatar GP pace struggle",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/leclercs-2027-warning-for-ferrari-amid-dire-qatar-gp-pace-struggle/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11-28"
+  },
+  "TR-VEGAS": {
+   "title": "Leclerc mistake 'completely unacceptable' - Ferrari",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/ferrari-reaction-unacceptable-f1-driver-clash-las-vegas/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11-22"
+  },
+  "TR-VEGASQ": {
+   "title": "What explains Ferrari's worst F1 2026 qualifying",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/what-explains-ferrari-worst-f1-2026-qualifying/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11-21"
+  },
+  "TR-RANK": {
+   "title": "Every 2026 F1 driver ranked from worst to best",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/every-2026-f1-driver-ranked-worst-best/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-16"
+  },
+  "TR-DAMB": {
+   "title": "Ferrari's other big Mercedes signing - and how he's helped Hamilton",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/ferraris-other-big-mercedes-signing-and-how-hes-helped-hamilton/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-03-08"
+  },
+  "TR-BOMB": {
+   "title": "What Vasseur exit bombshell means for Ferrari",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/fred-vasseur-f1-exit-bombshell-what-it-means-ferrari/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-14"
+  },
+  "TR-EVENT": {
+   "title": "What we learned from Ferrari's first post-Vasseur event",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/ferrari-fred-vasseur-exit-year-end-event-benedetto-vigna/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-16"
+  },
+  "TR-ENGINE": {
+   "title": "Ferrari's engine weakness hid biggest Vasseur success",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/why-ferrari-engine-weakness-hides-vasseurs-biggest-success/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-15"
+  },
+  "TR-TOGN": {
+   "title": "Another Ferrari leader leaves amid speculation of Hamilton friction",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/another-ferrari-leader-leaves-amid-speculation-of-hamilton-friction/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-18"
+  },
+  "TR-REGRET": {
+   "title": "Why Ferrari might regret last 2026 F1 upgrade",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/ferrari-might-regret-final-2026-f1-upgrade/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-02"
+  },
+  "TR-UPG": {
+   "title": "Ferrari's last major 2026 F1 upgrade explained",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/ferrari-last-major-2026-f1-upgrade-explained/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10-24"
+  },
+  "TR-EXH": {
+   "title": "F1 bans Ferrari-pioneered exhaust wings for 2027",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/f1-bans-ferrari-pioneered-exhaust-wings-for-2027/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06-26"
+  },
+  "TR-HALO": {
+   "title": "Ferrari has made halo wing legal - but expect 2027 ban",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/ferrari-halo-wing-miami-gp-f1-legal-2027-ban/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-05-02"
+  },
+  "TR-TURBO": {
+   "title": "Ferrari's outwitted its rivals with key F1 2026 engine choice",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/ferrari-key-f1-2026-engine-choice-rivals-outwitted/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-02-26"
+  },
+  "TR-ROCKET": {
+   "title": "What explains 'rocket' Ferrari 2026 race starts",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/ferraris-rocket-starts-in-f1-testing-explained/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-02-19"
+  },
+  "TR-STARTS": {
+   "title": "How Ferrari's big start advantage has been wiped out",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/how-ferraris-big-start-advantage-has-been-wiped-out/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06-01"
+  },
+  "TR-MONZA": {
+   "title": "The early verdict on Ferrari's Italian GP engine upgrade",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/ferrari-f1-engine-upgrade-italian-gp-early-verdict/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09-04"
+  },
+  "TR-PIT25": {
+   "title": "Why the FIA was inspecting Ferrari's pitstops so closely",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/why-fia-inspecting-ferrari-pitstops-so-closely/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-04-03"
+  },
+  "TR-ORDERS": {
+   "title": "How Vasseur will use F1 team orders at Ferrari",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/how-vasseur-will-use-f1-team-orders-at-ferrari/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2023-01-28"
+  },
+  "AS-POWER": {
+   "title": "Hamilton wants more power for 2027, but Ferrari needs more of everything to win titles",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/hamilton-wants-more-power-for-2027-but-ferrari-needs-more-of-everything-to-win-titles/10881818/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-11"
+  },
+  "AS-OBV": {
+   "title": "\"Quite obvious\" where Ferrari must improve for F1 2027 - Vasseur",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/quite-obvious-where-ferrari-must-improve-for-f1-2027-vasseur/10881931/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-10"
+  },
+  "AS-WHERE": {
+   "title": "Where Vasseur's resignation leaves Ferrari - and what needs to happen next",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/where-vasseurs-resignation-leaves-ferrari-and-what-needs-to-happen-next/10882733/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-14"
+  },
+  "AS-HARM": {
+   "title": "How building harmony at Ferrari has raised the prospect of a 10th home victory for Hamilton",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/how-building-harmony-at-ferrari-has-raised-the-prospect-of-a-10th-home-victory-for-hamilton-/10834918/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-07-03"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "The team runs as Scuderia Ferrari HP, owned by Ferrari, and is the only one to have raced in every season of the world championship.",
+   "sure": "firm",
+   "sources": [
+    "FE-VASS",
+    "F1-TEAM"
+   ]
+  },
+  {
+   "id": "people-1",
+   "topic": "people",
+   "fact": "Fred Vasseur resigned as Team Principal and General Manager with immediate effect. Ferrari announced it on 14 December 2026; he gave personal reasons, in his own words, after four years.",
+   "sure": "firm",
+   "sources": [
+    "FE-VASS"
+   ]
+  },
+  {
+   "id": "people-2",
+   "topic": "people",
+   "fact": "Benedetto Vigna, chief executive of Ferrari, runs the Scuderia for now and oversees preparation for 2027. As of 23 December 2026 no new team principal has been announced.",
+   "sure": "firm",
+   "sources": [
+    "FE-VASS",
+    "AS-SF27"
+   ]
+  },
+  {
+   "id": "people-3",
+   "topic": "people",
+   "fact": "The search covers inside and outside candidates and is to end before the 2027 season starts; Formula 1's own site heard hope for the end of January.",
+   "sure": "firm",
+   "sources": [
+    "FE-VASS",
+    "F1-WALK"
+   ]
+  },
+  {
+   "id": "people-4",
+   "topic": "people",
+   "fact": "Ferrari has confirmed nobody as the next team principal. Names in the press are speculation and are not repeated here.",
+   "sure": "firm",
+   "sources": [
+    "CR-RIV",
+    "AS-TOGN",
+    "F1-WALK"
+   ]
+  },
+  {
+   "id": "people-5",
+   "topic": "people",
+   "fact": "Vigna says the resignation was Vasseur's own choice, for personal reasons.",
+   "sure": "firm",
+   "sources": [
+    "AS-FIVE",
+    "CR-VIG",
+    "F1-WALK"
+   ]
+  },
+  {
+   "id": "people-6",
+   "topic": "people",
+   "fact": "Loïc Serra, from Mercedes, is technical director for the chassis since October 2024 and led the SF-26 and SF-27.",
+   "sure": "firm",
+   "sources": [
+    "AS-SF27",
+    "TR-ENGINE",
+    "TR-PEAKY"
+   ]
+  },
+  {
+   "id": "people-7",
+   "topic": "people",
+   "fact": "Enrico Gualtieri is listed as technical director for the power unit.",
+   "sure": "single",
+   "sources": [
+    "WIKI-CAR"
+   ]
+  },
+  {
+   "id": "people-8",
+   "topic": "people",
+   "fact": "Jérôme d'Ambrosio has been deputy team principal since October 2024. In 2025 he described sharing any of the boss's topics with Vasseur and staying at the factory for some races.",
+   "sure": "single",
+   "sources": [
+    "TR-DAMB",
+    "TR-BOMB"
+   ]
+  },
+  {
+   "id": "people-9",
+   "topic": "people",
+   "fact": "Matteo Togninalli, head of track engineering for about eleven seasons, left with immediate effect on 18 December 2026. No successor has been named.",
+   "sure": "firm",
+   "sources": [
+    "F1-TOGN",
+    "AS-TOGN",
+    "TR-TOGN"
+   ]
+  },
+  {
+   "id": "people-10",
+   "topic": "people",
+   "fact": "Vigna gives the size of the Scuderia as 1,600 people; Vasseur and press reports have used 2,000 or more. The two may count different groups.",
+   "sure": "disputed",
+   "sources": [
+    "AS-FIVE",
+    "TR-BOMB",
+    "TR-VEGAS"
+   ]
+  },
+  {
+   "id": "people-11",
+   "topic": "people",
+   "fact": "Ravin Jain leads race strategy. Vasseur had moved Iñaki Rueda off the pit wall in his first season.",
+   "sure": "single",
+   "sources": [
+    "TR-ENGINE",
+    "AS-WHERE"
+   ]
+  },
+  {
+   "id": "approach-1",
+   "topic": "approach",
+   "fact": "Vigna says he wants leadership, not a big name, for the next principal, with the will to progress and what he calls confident humility.",
+   "sure": "firm",
+   "sources": [
+    "AS-TOGN",
+    "TR-EVENT"
+   ]
+  },
+  {
+   "id": "approach-2",
+   "topic": "approach",
+   "fact": "He also asks for more discipline and better teamwork: with 1,600 people, two drivers matter less than the group, he says.",
+   "sure": "single",
+   "sources": [
+    "AS-FIVE",
+    "TR-EVENT"
+   ]
+  },
+  {
+   "id": "approach-3",
+   "topic": "approach",
+   "fact": "Vasseur's way was to give a direction, delegate and let engineers take risks; Formula 1's reporters credit that for the wings rivals copied.",
+   "sure": "firm",
+   "sources": [
+    "F1POD",
+    "F1-WALK",
+    "TR-DAMB"
+   ],
+   "at": {
+    "F1POD": "14:15"
+   }
+  },
+  {
+   "id": "approach-4",
+   "topic": "approach",
+   "fact": "Vasseur's team orders idea from 2023: no number one, equal cars, act only when needed. By late 2026 handling the pair was the one weakness Formula 1's Lawrence Barretto named in him.",
+   "sure": "firm",
+   "sources": [
+    "TR-ORDERS",
+    "F1-WALK",
+    "F1-APPROACH"
+   ]
+  },
+  {
+   "id": "approach-5",
+   "topic": "approach",
+   "fact": "Ferrari chose chassis over engine early in the 2026 project. Vasseur said it probably went too far that way and paid the bill.",
+   "sure": "single",
+   "sources": [
+    "AS-OBV"
+   ]
+  },
+  {
+   "id": "approach-6",
+   "topic": "approach",
+   "fact": "Drivers report weaknesses and engineers find answers, says Vasseur. Serra said the two drivers use different words but ask for the same direction.",
+   "sure": "single",
+   "sources": [
+    "AS-DESIGN"
+   ]
+  },
+  {
+   "id": "approach-7",
+   "topic": "approach",
+   "fact": "Hamilton brought changes the team accepted: harder brake bite, less engine braking for turning, and front suspension he asked for. The team kept them as the best path for both cars.",
+   "sure": "firm",
+   "sources": [
+    "MS-LEC",
+    "AS-DESIGN",
+    "TR-LECWIN"
+   ]
+  },
+  {
+   "id": "car-1",
+   "topic": "car",
+   "fact": "The 2026 car is the SF-26, the 72nd single-seater Ferrari has built for the world championship.",
+   "sure": "firm",
+   "sources": [
+    "FE-CAR"
+   ]
+  },
+  {
+   "id": "car-2",
+   "topic": "car",
+   "fact": "It has push-rod suspension at the front and rear, where the 2025 car had pull-rods at both ends.",
+   "sure": "single",
+   "sources": [
+    "AS-DESIGN"
+   ]
+  },
+  {
+   "id": "car-3",
+   "topic": "car",
+   "fact": "Its rear wing flap turns right over on the straights. Hamilton ran it first; the paddock calls it Macarena, and rivals followed.",
+   "sure": "firm",
+   "sources": [
+    "TECHTALK",
+    "AS-FIVE",
+    "FIA-BAR"
+   ],
+   "at": {
+    "TECHTALK": "1:16"
+   }
+  },
+  {
+   "id": "car-4",
+   "topic": "car",
+   "fact": "A small wing sits behind the exhaust pipe, made possible by where Ferrari placed the gearbox and crash structure. It adds downforce but is thought to cost about 10 kW.",
+   "sure": "single",
+   "sources": [
+    "TR-EXH"
+   ]
+  },
+  {
+   "id": "car-5",
+   "topic": "car",
+   "fact": "The FIA has banned exhaust wings for 2027 with a clear zone around the pipe, after Mercedes, McLaren and Red Bull made their own versions.",
+   "sure": "single",
+   "sources": [
+    "TR-EXH"
+   ]
+  },
+  {
+   "id": "car-6",
+   "topic": "car",
+   "fact": "It also put winglets on the halo pillar: raced in the China sprint, removed after FIA talks, back in legal material at Miami. The gap in the rules is expected to close for 2027.",
+   "sure": "single",
+   "sources": [
+    "TR-HALO"
+   ]
+  },
+  {
+   "id": "car-7",
+   "topic": "car",
+   "fact": "At launch, the former Mercedes aerodynamicist behind Kyle.Engineers read a low front wing stay, a long cut in the diffuser side fed by the undercut sidepod, and a curled floor edge. He called it an educated guess.",
+   "sure": "single",
+   "sources": [
+    "KYLE"
+   ],
+   "at": {
+    "KYLE": "8:21"
+   }
+  },
+  {
+   "id": "car-8",
+   "topic": "car",
+   "fact": "Its strength is corners, above all where grip out of slow turns counts, as in Hungary. Hamilton and The Race's Edd Straw call it perhaps the best chassis of 2026.",
+   "sure": "firm",
+   "sources": [
+    "TR-ENGINE",
+    "AS-POWER"
+   ]
+  },
+  {
+   "id": "car-9",
+   "topic": "car",
+   "fact": "Its weak tracks are long straights and very smooth surfaces. In Qatar it was over 1.2 seconds off pole, and Leclerc said it slid on all four tyres.",
+   "sure": "firm",
+   "sources": [
+    "TR-QATAR",
+    "FIA-AUT"
+   ]
+  },
+  {
+   "id": "car-10",
+   "topic": "car",
+   "fact": "It is gentle on its tyres in the race but slow to bring them up to temperature for one qualifying lap; Leclerc calls that the known weakness.",
+   "sure": "single",
+   "sources": [
+    "TR-QATAR",
+    "TR-VEGASQ"
+   ]
+  },
+  {
+   "id": "car-11",
+   "topic": "car",
+   "fact": "The Austin upgrade in October was the last. Vasseur later thought the team might have stopped developing the car sooner to help 2027.",
+   "sure": "single",
+   "sources": [
+    "TR-UPG",
+    "TR-REGRET"
+   ]
+  },
+  {
+   "id": "power-1",
+   "topic": "power",
+   "fact": "Ferrari builds its own power unit, with one electric motor and a 4 MJ usable battery range, in front of an eight-speed longitudinal gearbox.",
+   "sure": "firm",
+   "sources": [
+    "FE-CAR"
+   ]
+  },
+  {
+   "id": "power-2",
+   "topic": "power",
+   "fact": "It chose a smaller turbo than its rivals: it spins up faster now that the electric motor on the turbo is banned, which helped starts and corner exits.",
+   "sure": "firm",
+   "sources": [
+    "TR-ROCKET",
+    "TR-TURBO",
+    "TECHTALK"
+   ],
+   "at": {
+    "TECHTALK": "1:16"
+   }
+  },
+  {
+   "id": "power-3",
+   "topic": "power",
+   "fact": "The start advantage faded by June 2026, as rivals improved and the start procedure changed.",
+   "sure": "firm",
+   "sources": [
+    "TR-STARTS",
+    "TECHTALK"
+   ],
+   "at": {
+    "TECHTALK": "1:16"
+   }
+  },
+  {
+   "id": "power-4",
+   "topic": "power",
+   "fact": "The engine was the known weakness. Hamilton put the gap at 30 to 40 horsepower; Vasseur called that his number, and gave none.",
+   "sure": "single",
+   "sources": [
+    "AS-POWER"
+   ]
+  },
+  {
+   "id": "power-5",
+   "topic": "power",
+   "fact": "Under the FIA scheme that lets weaker engines catch up, Ferrari brought two upgrades in 2026, in Austria and at Monza, and may bring two more for 2027.",
+   "sure": "firm",
+   "sources": [
+    "TR-MONZA",
+    "AS-POWER",
+    "FIA-AUT"
+   ]
+  },
+  {
+   "id": "power-6",
+   "topic": "power",
+   "fact": "Haas uses Ferrari engines. At Monza only one of its cars had the new version.",
+   "sure": "single",
+   "sources": [
+    "TR-MONZA"
+   ]
+  },
+  {
+   "id": "power-7",
+   "topic": "power",
+   "fact": "Brembo supplies calipers and Ferrari lists its discs, but Hamilton from Japan and Leclerc from Barcelona raced Carbone Industrie discs.",
+   "sure": "firm",
+   "sources": [
+    "FE-CAR",
+    "AS-DESIGN",
+    "TR-NIGHT"
+   ]
+  },
+  {
+   "id": "operations-1",
+   "topic": "operations",
+   "fact": "Ferrari won the DHL Fastest Pit Stop Award for 2025, with the quickest stop in 10 of 24 races.",
+   "sure": "firm",
+   "sources": [
+    "DHL"
+   ]
+  },
+  {
+   "id": "operations-2",
+   "topic": "operations",
+   "fact": "In April 2025 the FIA checked its pit equipment and software because the stops were so quick, and found nothing wrong.",
+   "sure": "single",
+   "sources": [
+    "TR-PIT25"
+   ]
+  },
+  {
+   "id": "operations-3",
+   "topic": "operations",
+   "fact": "Hamilton praised the 2026 pit stops and race execution in July. By autumn the complaints were tyre warm-up, traffic calls in qualifying and slow strategy decisions.",
+   "sure": "firm",
+   "sources": [
+    "FIA-GB",
+    "TR-VEGASQ",
+    "TR-UPG"
+   ]
+  },
+  {
+   "id": "operations-4",
+   "topic": "operations",
+   "fact": "The Race says track engineering often passed over set-up advice from the remote garage at Maranello; Hamilton wants a car that works from the first session.",
+   "sure": "single",
+   "sources": [
+    "TR-TOGN"
+   ]
+  },
+  {
+   "id": "operations-5",
+   "topic": "operations",
+   "fact": "Singapore shows the two sides: the wall called Hamilton in under the virtual safety car and he overruled it, by his own account, and lost by it.",
+   "sure": "single",
+   "sources": [
+    "TR-SING"
+   ]
+  },
+  {
+   "id": "base-1",
+   "topic": "base",
+   "fact": "Everything is at Maranello in Italy, with its own test track at Fiorano, where the SF-26 first ran and the SF-27 is due to.",
+   "sure": "firm",
+   "sources": [
+    "AS-SF27",
+    "WIKI-CAR",
+    "FE-VASS"
+   ]
+  },
+  {
+   "id": "base-2",
+   "topic": "base",
+   "fact": "Hamilton says the simulator sent him the wrong way on set-up in 2026, while Leclerc builds on it. At Silverstone Hamilton's own start point proved better.",
+   "sure": "firm",
+   "sources": [
+    "TR-SIM",
+    "FIA-GB",
+    "MS-LEC"
+   ]
+  },
+  {
+   "id": "base-3",
+   "topic": "base",
+   "fact": "The match between the factory's tools and the track is called good: upgrades in 2026 mostly did what was predicted, in Vasseur's account.",
+   "sure": "single",
+   "sources": [
+    "TR-REGRET",
+    "TR-ENGINE"
+   ]
+  },
+  {
+   "id": "livery-1",
+   "topic": "livery",
+   "fact": "The 2026 car went back to gloss red after seven seasons of matte paint.",
+   "sure": "firm",
+   "sources": [
+    "FE-CAR"
+   ]
+  },
+  {
+   "id": "livery-2",
+   "topic": "livery",
+   "fact": "At Monza in 2026 the cars wore a special livery for Michael Schumacher's first Ferrari season, 1996, and the F310.",
+   "sure": "single",
+   "sources": [
+    "WIKI-CAR"
+   ]
+  },
+  {
+   "id": "drivers-1",
+   "topic": "drivers",
+   "fact": "Charles Leclerc, number 16, and Lewis Hamilton, number 44, both drive on in 2027.",
+   "sure": "firm",
+   "sources": [
+    "AS-SF27",
+    "F1-NUM"
+   ]
+  },
+  {
+   "id": "drivers-2",
+   "topic": "drivers",
+   "fact": "Bryan Bozzi engineers Leclerc, since May 2024. Carlo Santi engineers Hamilton, since early 2026, in place of Riccardo Adami, who moved to the driver academy and older-car tests.",
+   "sure": "firm",
+   "sources": [
+    "TR-BOZZI",
+    "TR-ADAMI",
+    "AS-HARM",
+    "FIA-BAR"
+   ]
+  },
+  {
+   "id": "drivers-3",
+   "topic": "drivers",
+   "fact": "Dino Beganovic is reserve and development driver for 2027. He drove the SF-26 in four first practices and did 152 laps in the Abu Dhabi test.",
+   "sure": "firm",
+   "sources": [
+    "FE-TEST"
+   ]
+  },
+  {
+   "id": "drivers-4",
+   "topic": "drivers",
+   "fact": "Fights with Hamilton in Mexico and Las Vegas each brought Leclerc a time penalty. For Qatar the team told both to hold position, and secured second place.",
+   "sure": "firm",
+   "sources": [
+    "F1-DUELS",
+    "F1-APPROACH",
+    "TR-VEGAS"
+   ]
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "Second in the 2026 championship with 545 points, 191 behind Mercedes and ahead of Red Bull on 485 and McLaren on 484. In 2025 it was fourth.",
+   "sure": "firm",
+   "sources": [
+    "F1-CONS",
+    "AS-OBV",
+    "F1-TEAM"
+   ]
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "Two wins, Hamilton at Barcelona and Leclerc at Silverstone, 13 podiums, and one grand prix pole, Hamilton's in Mexico.",
+   "sure": "firm",
+   "sources": [
+    "F1-TEAMRES",
+    "F1-LECRES",
+    "F1-HAMRES",
+    "TR-POLE"
+   ]
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "Form fell away: neither car reached the last part of qualifying in Las Vegas, and Formula 1's figures have McLaren ending the year ahead on pure pace.",
+   "sure": "firm",
+   "sources": [
+    "TR-VEGASQ",
+    "F1-PECK",
+    "F1-QUALI"
+   ]
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "It missed chances: a pole lost to Verstappen in Singapore, and Mexico, where the drivers' own fight let him through.",
+   "sure": "firm",
+   "sources": [
+    "F1-PECK",
+    "TR-RANK"
+   ]
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "In 2025 it won no grand prix. Its best moments were Hamilton's China sprint win and seven podiums, all by Leclerc.",
+   "sure": "single",
+   "sources": [
+    "F1-TEAM",
+    "F1-TIME"
+   ]
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "The last drivers' title was Kimi Räikkönen's in 2007 and the last teams' title was in 2008. It came within 14 points in 2024.",
+   "sure": "firm",
+   "sources": [
+    "F1-TIME",
+    "AS-POWER",
+    "F1-LEC"
+   ]
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "The high point was five double titles in a row with Michael Schumacher in the early 2000s.",
+   "sure": "single",
+   "sources": [
+    "F1-TEAM"
+   ]
+  },
+  {
+   "id": "history-3",
+   "topic": "history",
+   "fact": "Under Vasseur, 2023 to 2026, it finished second twice. Formula 1 counts eight grand prix wins, which fits one in 2023, five in 2024 and two in 2026; The Race wrote seven.",
+   "sure": "disputed",
+   "sources": [
+    "F1-TIME",
+    "TR-ENGINE",
+    "F1-APPROACH"
+   ]
+  },
+  {
+   "id": "next-1",
+   "topic": "next",
+   "fact": "The 2027 car is the SF-27. It launches at Maranello on 17 February, runs up to 15 km at Fiorano the same day and joins the Formula 1 event in Milan the next night.",
+   "sure": "single",
+   "sources": [
+    "AS-SF27"
+   ]
+  },
+  {
+   "id": "next-2",
+   "topic": "next",
+   "fact": "Work on 2027 began long before Vasseur left. He named the engine and clear rules between the drivers as the two things to fix.",
+   "sure": "firm",
+   "sources": [
+    "AS-OBV",
+    "F1-APPROACH"
+   ]
+  },
+  {
+   "id": "next-3",
+   "topic": "next",
+   "fact": "Leclerc says the smooth-track weakness must be designed out for a title; Hamilton wants the straight-line gap closed.",
+   "sure": "firm",
+   "sources": [
+    "TR-QATAR",
+    "AS-POWER"
+   ]
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "Formula 1's podcast hosts say changing the boss can cost about 18 months. That is their estimate.",
+   "sure": "single",
+   "sources": [
+    "F1POD"
+   ],
+   "at": {
+    "F1POD": "21:32"
+   }
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "Gary Anderson's criticism: points were lost by slow decisions, by not letting the faster driver go, and by people unwilling to own a call.",
+   "sure": "single",
+   "sources": [
+    "TR-UPG"
+   ]
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "Vasseur's answer to criticism of the pairing: two drivers who both want the title is a choice, with a price, and he preferred racing to frozen positions.",
+   "sure": "single",
+   "sources": [
+    "F1-APPROACH",
+    "F1POD"
+   ],
+   "at": {
+    "F1POD": "14:15"
+   }
+  }
+ ],
+ "not_found": [
+  "Who will be team principal in 2027, and who replaces Matteo Togninalli.",
+  "Ferrari's place in the 2026 pit stop award table and its average stop time.",
+  "Official figures for the wind tunnel, the simulator and the factory building.",
+  "Official power or weight figures compared with rivals.",
+  "The entry name on the FIA list for 2027 (HP is in the name through December 2026).",
+  "Rules between the drivers for 2027: Vasseur said they would be settled later."
+ ],
+ "not_read": [
+  "The live 2026 pit stop rankings: the page showed only the last race and the 2025 award.",
+  "Corriere della Sera's reports on the search, known here only through other sites.",
+  "More about head of aerodynamics and power unit staff, which would have needed further searches."
+ ]
+}

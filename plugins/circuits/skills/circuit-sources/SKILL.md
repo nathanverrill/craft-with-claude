@@ -10,10 +10,10 @@ Each circuit's facts are in this plugin's `data/<slug>.json`. Every fact has an 
 for how sure it is, and the sources it came from, each with its link, date read, licence and credit.
 
 ```
-python3 <this skill's folder>/scripts/circuit_ref.py list
-python3 <this skill's folder>/scripts/circuit_ref.py facts monza --topic kerbs
-python3 <this skill's folder>/scripts/circuit_ref.py cite monza kerbs-2 layout-1 --format credits
-python3 <this skill's folder>/scripts/circuit_ref.py ledger ledger.json
+python3 <this skill's folder>/scripts/ref.py list
+python3 <this skill's folder>/scripts/ref.py facts monza --topic kerbs
+python3 <this skill's folder>/scripts/ref.py cite monza kerbs-2 layout-1 --format credits
+python3 <this skill's folder>/scripts/ref.py ledger ledger.json
 ```
 
 ## Keep a ledger while making, not after
@@ -21,7 +21,7 @@ python3 <this skill's folder>/scripts/circuit_ref.py ledger ledger.json
 Write one line for each part as it is made: the facts it follows, and what was your own choice.
 
 ```json
-{"circuit": "monza", "parts": [
+{"subject": "monza", "parts": [
   {"part": "Main straight", "facts": ["layout-2", "surface-1"]},
   {"part": "Hedge by the paddock", "facts": [], "own": "position guessed from the map's outline"}]}
 ```

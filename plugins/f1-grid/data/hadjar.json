@@ -1,0 +1,1132 @@
+{
+ "slug": "hadjar",
+ "name": "Isack Hadjar",
+ "kind": "driver",
+ "place": "France; Oracle Red Bull Racing",
+ "as_of": "December 2026",
+ "summary": "French-Algerian driver, 22, eighth in 2026 in his first Red Bull season: third on the grid at his debut, three podiums, and pole in Abu Dhabi ahead of Verstappen. One lap is his strength; Sundays are not there yet. He adapts rather than insisting on a style, says bluntly what the car is doing, and has already signed for 2027.",
+ "choose": "One-lap driver who brakes later and squares off a corner when the rear will not hold, asks for quiet radio in a bad race and all the information in a good one, scolds himself first, and still lacks long-run tyre life.",
+ "voice": "You start with what the car lets you do at each corner, and change the shape of the corner when the rear will not hold. You say flatly when something is bad, including your own driving, and take no comfort from praise without points. You compare everything with the driver in the next garage. Be careful with counts against Verstappen, since sources differ, and keep one-lap speed apart from race pace, where he was behind most of 2026.",
+ "mistakes": [
+  "Saying he beat Verstappen over the 2026 season in races; he never finished ahead when both saw the flag [views-2].",
+  "Quoting one number for his qualifying wins over Verstappen; sources give six or seven [qualifying-5].",
+  "Treating Monaco 2026 as a race he finished third on the road; the podium was given, taken away and given back [season-5].",
+  "Giving him his 2025 Racing Bulls engineer, Pierre, in 2026; at Red Bull it is Richard Wood [working-1].",
+  "Reading his fall to eighth in Abu Dhabi as tyre wear alone; he and the team spoke of lost rear downforce [season-9].",
+  "Saying he missed races through a crash; it was a wrist fractured on a punch bag [season-6].",
+  "Calling Zandvoort 2025 a Red Bull podium; he was driving for Racing Bulls [career-4]."
+ ],
+ "sources": {
+  "f1isa": {
+   "title": "Isack Hadjar - F1 Driver for Red Bull Racing",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/drivers/isack-hadjar",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "rn_wing": {
+   "title": "Exclusive: Isack Hadjar believes first F1 win is 'one front wing' away",
+   "publisher": "RacingNews365",
+   "used": "read",
+   "url": "https://racingnews365.com/exclusive-isack-hadjar-believes-first-f1-win-is-one-front-wing-away",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "r_polelap": {
+   "title": "The key details in Hadjar's Verstappen-beating Abu Dhabi pole lap",
+   "publisher": "The Race",
+   "used": "read",
+   "url": "https://www.the-race.com/formula-1/the-key-details-behind-hadjars-verstappen-beating-abu-dhabi-pole-lap/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "pf_data": {
+   "title": "Isack Hadjar telemetry data under microscope as key Red Bull decision emerges",
+   "publisher": "PlanetF1",
+   "used": "read",
+   "url": "https://www.planetf1.com/f1-data/isack-hadjar-max-verstappen-red-bull-data-f1-2026-abu-dhabi-grand-prix",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "windsor-stills": {
+   "title": "2026 F1 driving style comparisons 2 by Peter Windsor",
+   "publisher": "Peter Windsor",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=BJuhfCcYntw",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026"
+  },
+  "windsor-ad": {
+   "title": "2026 F1 Abu Dhabi GP - full analysis with Peter Windsor",
+   "publisher": "Peter Windsor",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=A4IQ_Loarq4",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-12"
+  },
+  "btg-hadjar": {
+   "title": "Isack Hadjar & Laurent Mekies: Trust, Teamwork & Targets | F1 Beyond The Grid Podcast",
+   "publisher": "Formula 1",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=1PeGlTMz3hg",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-09",
+   "official": true
+  },
+  "tb-hadjar": {
+   "title": "Isack Hadjar's FIRST INTERVIEW as an Oracle Red Bull Racing Driver! | Talking Bull",
+   "publisher": "Oracle Red Bull Racing",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=YTP2dQthnag",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-01",
+   "official": true
+  },
+  "r_slump": {
+   "title": "Isack Hadjar's Abu Dhabi GP slump explained",
+   "publisher": "The Race",
+   "used": "read",
+   "url": "https://www.the-race.com/formula-1/isack-hadjar-abu-dhabi-gp-f1-slump-explained/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "rn_embar": {
+   "title": "Isack Hadjar reveals 'very embarrassing' experience in 'undrivable' Red Bull",
+   "publisher": "RacingNews365",
+   "used": "read",
+   "url": "https://racingnews365.com/isack-hadjar-reveals-very-embarrassing-experience-in-undrivable-red-bull",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "a_undriv": {
+   "title": "Isack Hadjar rues ‘undriveable’ Red Bull after set-up changes lead to Free Practice struggles in the 2026 United States Grand Prix",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/hadjar-rues-undriveable-red-bull-after-set-up-changes-lead-to-austin-struggles.3JtCn8kuzY4KVD6cjNFnAl",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "r_gain": {
+   "title": "Hadjar says Red Bull made clear performance gain with car during his absence",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/09/27/hadjar-says-red-bull-made-clear-performance-gain-with-car-during-his-absence/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "a_mex": {
+   "title": "Max Verstappen reveals what 'killed my lap' as he assesses Red Bull's Mexico City GP Qualifying performance",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/verstappen-reveals-what-killed-my-lap-as-he-assesses-red-bulls-mexico-city-gp-qualifying-performance.6aGB9J2CrK0d9IyF2f7b6q",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "r_clutch": {
+   "title": "Hadjar urges Red Bull to redesign clutch after another poor start",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/10/25/hadjar-urges-red-bull-to-redesign-clutch-after-another-poor-start/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "a_austin": {
+   "title": "How ‘everything went wrong’ for Red Bull in United States Grand Prix as Max Verstappen rues ‘too many issues’",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/how-everything-went-wrong-for-red-bull-in-united-states-gp-as-verstappen-rues-too-many-issues.6x0g7TJYZGjpf6BTASvdNd",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "a_sgrec": {
+   "title": "'Happy with the overall pace' - Isack Hadjar reflects on 2026 Formula 1 Singapore Grand Prix recovery drive from the back",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/happy-with-the-overall-pace-hadjar-reflects-on-singapore-grand-prix-recovery-drive-from-the-back.7ol9hiQ2qfWaLNMUXJyDsZ",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "rf_swap": {
+   "title": "Hadjar kept asking Red Bull if they would reverse his position swap with Verstappen",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/11/10/hadjar-repeatedly-asked-red-bull-if-they-would-reverse-his-position-swap-with-verstappen/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "a_sp": {
+   "title": "Max Verstappen reflects on 'challenging' Sao Paulo GP as he charges from P21 to the podium",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/verstappen-reflects-on-challenging-sao-paulo-gp-as-he-charges-from-p21-to-the-podium.4g4jMP9fsJQwWOCfDLitK9",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "r_order": {
+   "title": "Red Bull ordered Hadjar not to pass Verstappen in unbroadcast message",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/09/28/red-bull-ordered-hadjar-not-to-pass-verstappen-in-unbroadcast-message/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rf_wing": {
+   "title": "Hadjar says unfortunate timing caused his front wing to “explode” in Las Vegas",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/11/26/hadjar-says-unfortunate-timing-caused-his-front-wing-to-explode-in-las-vegas/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rf_pits": {
+   "title": "Red Bull using Hadjar to delay Antonelli in pits was “fair play” – Mercedes",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/12/06/red-bull-using-hadjar-to-delay-antonelli-in-pits-was-fair-play-mercedes/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "f1half": {
+   "title": "HALF TERM REPORT: Red Bull’s best and worst moments from 2026 so far and driver head-to-heads",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/half-term-report-red-bulls-best-and-worst-moments-from-2026-so-far-and-driver-head-to-heads.4dgRezawb01d6p6NKE4T8w",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "btg-mekies": {
+   "title": "Laurent Mekies: Relishing Red Bull Challenge | F1 Beyond The Grid Podcast",
+   "publisher": "Formula 1",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=ADjpL-YeW-k",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-03"
+  },
+  "f_more": {
+   "title": "‘I want a bit more of that’ – Isack Hadjar reacts to securing maiden pole in Abu Dhabi",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/i-want-a-bit-more-of-that-hadjar-reacts-to-securing-maiden-pole-in-abu-dhabi.3ng51OdgSzJuTz65h9aVOH",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rn_thump": {
+   "title": "Red Bull explain how Isack Hadjar thumped Max Verstappen in stunning upset",
+   "publisher": "RacingNews365",
+   "used": "read",
+   "url": "https://racingnews365.com/red-bull-explain-how-isack-hadjar-thumped-max-verstappen-in-stunning-upset",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rf_season": {
+   "title": "How impressive was Hadjar’s first season alongside Verstappen?",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/12/17/how-impressive-was-hadjars-first-season-alongside-verstappen/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r_rank": {
+   "title": "Every 2026 F1 driver ranked from worst to best",
+   "publisher": "The Race",
+   "used": "read",
+   "url": "https://www.the-race.com/formula-1/every-2026-f1-driver-ranked-worst-best/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "msmcost": {
+   "title": "Red Bull’s RB22 reveals the cost of its pursuit of aerodynamic stability",
+   "publisher": "Motor Sport Magazine",
+   "used": "read",
+   "url": "https://www.motorsportmagazine.com/archive/article/february2027/16/red-bulls-rb22-reveals-the-cost-of-its-pursuit-of-aerodynamic-stability/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r_embar": {
+   "title": "Hadjar told Red Bull his car’s performance was “embarrassing” and “just c***”",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/03/10/hadjar-told-red-bull-his-cars-performance-was-embarrassing-and-just-c/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "gp_learn": {
+   "title": "'I learned more in a year alongside Verstappen than in any other season'",
+   "publisher": "GPblog",
+   "used": "read",
+   "url": "https://www.gpblog.com/en/news/i-learned-more-in-a-year-alongside-verstappen-than-in-any-other-season",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "a_owe": {
+   "title": "Laurent Mekies admits ‘we owe him one’ after Red Bull issues ruin Isack Hadjar’s Singapore weekend",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/mekies-admits-we-owe-him-one-after-red-bull-issues-ruin-hadjars-singapore-weekend.3SefuqCazWON4v6nv9gz6h",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "rbisa": {
+   "title": "Isack Hadjar | Oracle Red Bull Racing",
+   "publisher": "Oracle Red Bull Racing",
+   "used": "read",
+   "url": "https://www.redbullracing.com/int-en/drivers/isack-hadjar",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "fs2": {
+   "title": "How Hadjar and Bortoleto are approaching title-deciding Abu Dhabi showdown",
+   "publisher": "Feeder Series",
+   "used": "read",
+   "url": "https://feederseries.net/2024/12/05/how-hadjar-and-bortoleto-are-approaching-title-deciding-abu-dhabi-showdown/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "f1drv": {
+   "title": "2026 DRIVERS' STANDINGS",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/results/2026/drivers",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "b_wrap": {
+   "title": "Oracle Red Bull Racing: Best Moments of the 2026 F1 Season",
+   "publisher": "Oracle Red Bull Racing",
+   "used": "read",
+   "url": "https://www.redbullracing.com/int-en/2026-f1-season-highlights-wrapped",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "r_monaco": {
+   "title": "Hadjar regains Monaco GP podium as FIA Court of Appeal reinstates Gasly’s penalties",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/09/04/hadjar-regains-monaco-gp-podium-as-fia-court-of-appeal-reinstates-gasly-penalties/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r_wrist": {
+   "title": "Hadjar says injured wrist is “still going to be painful for a while” after comeback",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/09/23/hadjar-says-injured-wrist-is-still-its-going-to-be-painful-for-a-while-after-comeback/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "wdrv": {
+   "title": "2026 Formula One World Championship",
+   "publisher": "Wikipedia",
+   "used": "read",
+   "url": "https://en.wikipedia.org/wiki/2026_Formula_One_World_Championship",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "a_sepang": {
+   "title": "Laurent Mekies explains why Max Verstappen’s ‘milestone’ Bahrain Grand Prix victory meant so much to Red Bull",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/mekies-explains-why-verstappens-milestone-bahrain-gp-victory-meant-so-much-to-red-bull.5Gl4kO0FOg77Dcr18hkabd",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "f_qatar": {
+   "title": "'An unfortunate sequence' – Laurent Mekies clarifies how friendly fire from Isack Hadjar compromised Max Verstappen’s race in Qatar Grand Prix",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/an-unfortunate-sequence-mekies-clarifies-how-friendly-fire-from-hadjar-compromised-verstappens-race-in-qatar.6FXQdF8JzPNNbJwlEBjsOK",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rn_pride": {
+   "title": "Isack Hadjar denies pride after F1 battle against Max Verstappen",
+   "publisher": "RacingNews365",
+   "used": "read",
+   "url": "https://racingnews365.com/isack-hadjar-denies-pride-after-f1-battle-against-max-verstappen",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "rn_helmet": {
+   "title": "Isack Hadjar blasts 'out of this world' with special astronaut-themed helmet",
+   "publisher": "RacingNews365",
+   "used": "read",
+   "url": "https://racingnews365.com/isack-hadjar-blasts-out-of-this-world-with-special-astronaut-themed-helmet",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "Isack Hadjar, born in Paris on 28 September 2004, French-Algerian, races for Oracle Red Bull Racing.",
+   "sure": "firm",
+   "sources": [
+    "f1isa"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "To December 2026 he has four Formula 1 podiums and one pole; no win.",
+   "sure": "firm",
+   "sources": [
+    "f1isa",
+    "rn_wing"
+   ]
+  },
+  {
+   "id": "driving-1",
+   "topic": "driving",
+   "fact": "At Turn 5 on his Abu Dhabi 2026 pole lap he says he drove more of a V, giving up minimum speed because he knew the rear would not hold.",
+   "sure": "firm",
+   "sources": [
+    "r_polelap"
+   ]
+  },
+  {
+   "id": "driving-2",
+   "topic": "driving",
+   "fact": "Telemetry readings differ on that corner: PlanetF1 says he carried more minimum speed than Verstappen; The Race quotes him saying he gave speed up for a V-shaped line.",
+   "sure": "disputed",
+   "sources": [
+    "pf_data",
+    "r_polelap"
+   ]
+  },
+  {
+   "id": "driving-3",
+   "topic": "driving",
+   "fact": "On that lap he braked about eight metres later than Verstappen for Turn 5 and seven metres later for the last corner.",
+   "sure": "single",
+   "sources": [
+    "r_polelap"
+   ]
+  },
+  {
+   "id": "driving-4",
+   "topic": "driving",
+   "fact": "He says he kept moving brake migration rearward earlier than usual that session, because the car would not rotate.",
+   "sure": "firm",
+   "sources": [
+    "r_polelap"
+   ]
+  },
+  {
+   "id": "driving-5",
+   "topic": "driving",
+   "fact": "He was back on the power sooner than Verstappen at Turn 14, and close to the wall on the way out.",
+   "sure": "single",
+   "sources": [
+    "r_polelap"
+   ]
+  },
+  {
+   "id": "driving-6",
+   "topic": "driving",
+   "fact": "Peter Windsor, from a Miami 2026 still, puts him about two tyre widths further inside than Piastri: a driver who shortens the corner, as Verstappen does.",
+   "sure": "single",
+   "sources": [
+    "windsor-stills"
+   ],
+   "at": {
+    "windsor-stills": "8:13"
+   }
+  },
+  {
+   "id": "driving-7",
+   "topic": "driving",
+   "fact": "Windsor says his technique was unchanged on pole day and very like Verstappen's, and that he learned from him where Ricciardo and Perez did not.",
+   "sure": "single",
+   "sources": [
+    "windsor-ad"
+   ],
+   "at": {
+    "windsor-ad": "12:31"
+   }
+  },
+  {
+   "id": "driving-8",
+   "topic": "driving",
+   "fact": "Windsor finds him less reliant on late braking than Russell.",
+   "sure": "single",
+   "sources": [
+    "windsor-ad"
+   ],
+   "at": {
+    "windsor-ad": "14:31"
+   }
+  },
+  {
+   "id": "driving-9",
+   "topic": "driving",
+   "fact": "He says he looks at Verstappen's data and sees nothing he could not reproduce; the gap is how often, over about 15 corners, Verstappen does it.",
+   "sure": "firm",
+   "sources": [
+    "btg-hadjar"
+   ],
+   "at": {
+    "btg-hadjar": "12:30"
+   }
+  },
+  {
+   "id": "driving-10",
+   "topic": "driving",
+   "fact": "He says he has never had the same car two years running, so he keeps no habits and simply adapts.",
+   "sure": "firm",
+   "sources": [
+    "tb-hadjar"
+   ],
+   "at": {
+    "tb-hadjar": "34:52"
+   }
+  },
+  {
+   "id": "setup-1",
+   "topic": "setup",
+   "fact": "What upsets him most is a rear that lets go: in Abu Dhabi he nearly lost the car in the almost flat Turns 2 and 3.",
+   "sure": "firm",
+   "sources": [
+    "r_slump",
+    "rn_embar"
+   ]
+  },
+  {
+   "id": "setup-2",
+   "topic": "setup",
+   "fact": "In Austin 2026 a setup change between sessions overheated his front tyres in the first sector; he called the car undriveable, and Waché agreed the direction had to be undone.",
+   "sure": "firm",
+   "sources": [
+    "a_undriv"
+   ]
+  },
+  {
+   "id": "setup-3",
+   "topic": "setup",
+   "fact": "On return in Baku he said the handling on the brakes and the balance through the corner had taken a clear step since Budapest.",
+   "sure": "firm",
+   "sources": [
+    "r_gain"
+   ]
+  },
+  {
+   "id": "setup-4",
+   "topic": "setup",
+   "fact": "He says he wants nothing changed on his steering wheel; he is fully adapted to it.",
+   "sure": "firm",
+   "sources": [
+    "btg-hadjar"
+   ],
+   "at": {
+    "btg-hadjar": "2:49"
+   }
+  },
+  {
+   "id": "setup-5",
+   "topic": "setup",
+   "fact": "In Mexico 2026 he said the car was fast but not drivable for him, and that he drove badly.",
+   "sure": "firm",
+   "sources": [
+    "a_mex"
+   ]
+  },
+  {
+   "id": "setup-6",
+   "topic": "setup",
+   "fact": "He asked Red Bull to redesign the clutch after Austin: he says he follows the start procedure and it gives more than he asked for.",
+   "sure": "firm",
+   "sources": [
+    "r_clutch",
+    "a_austin"
+   ]
+  },
+  {
+   "id": "racecraft-1",
+   "topic": "racecraft",
+   "fact": "In Monaco 2026 he held off Russell with five cylinders working after the red flag, and stayed within five seconds of Gasly.",
+   "sure": "firm",
+   "sources": [
+    "btg-hadjar"
+   ],
+   "at": {
+    "btg-hadjar": "15:16"
+   }
+  },
+  {
+   "id": "racecraft-2",
+   "topic": "racecraft",
+   "fact": "From the pit lane in Singapore 2026 he finished tenth; he says flat-out running on soft tyres, without saving, was what he enjoyed.",
+   "sure": "firm",
+   "sources": [
+    "a_sgrec"
+   ]
+  },
+  {
+   "id": "racecraft-3",
+   "topic": "racecraft",
+   "fact": "In Brazil he let Verstappen past at once when told, then kept asking on the radio whether the places would be swapped back.",
+   "sure": "firm",
+   "sources": [
+    "rf_swap",
+    "a_sp"
+   ]
+  },
+  {
+   "id": "racecraft-4",
+   "topic": "racecraft",
+   "fact": "In Baku 2026 he was told by radio not to pass Verstappen, a message the broadcast left out.",
+   "sure": "single",
+   "sources": [
+    "r_order"
+   ]
+  },
+  {
+   "id": "racecraft-5",
+   "topic": "racecraft",
+   "fact": "In Las Vegas 2026 he fought for the lead until his front wing failed after the safety car; he says he was one front wing from a win.",
+   "sure": "firm",
+   "sources": [
+    "rn_wing",
+    "rf_wing"
+   ]
+  },
+  {
+   "id": "racecraft-6",
+   "topic": "racecraft",
+   "fact": "In Abu Dhabi he drove past the waiting Antonelli in the pits, which let Verstappen take the lead; Mercedes called it fair play.",
+   "sure": "single",
+   "sources": [
+    "rf_pits"
+   ]
+  },
+  {
+   "id": "qualifying-1",
+   "topic": "qualifying",
+   "fact": "He qualified third in Melbourne 2026, on his first start for Red Bull, and was not satisfied with it.",
+   "sure": "single",
+   "sources": [
+    "f1half",
+    "btg-mekies"
+   ],
+   "at": {
+    "btg-mekies": "34:35"
+   }
+  },
+  {
+   "id": "qualifying-2",
+   "topic": "qualifying",
+   "fact": "He led all three parts of Abu Dhabi 2026 qualifying and took pole in 1:23.956, 0.208 seconds clear of Verstappen.",
+   "sure": "firm",
+   "sources": [
+    "f_more",
+    "pf_data"
+   ]
+  },
+  {
+   "id": "qualifying-3",
+   "topic": "qualifying",
+   "fact": "It was Red Bull's first pole by anyone but Verstappen since Perez in Miami 2023.",
+   "sure": "single",
+   "sources": [
+    "r_polelap"
+   ]
+  },
+  {
+   "id": "qualifying-4",
+   "topic": "qualifying",
+   "fact": "He says a final Q3 lap needs a surgeon's precision, and that lap after lap in a simulator builds it.",
+   "sure": "firm",
+   "sources": [
+    "tb-hadjar"
+   ],
+   "at": {
+    "tb-hadjar": "16:52"
+   }
+  },
+  {
+   "id": "qualifying-5",
+   "topic": "qualifying",
+   "fact": "How often he out-qualified Verstappen in 2026 is counted differently: seven times by Formula 1 and RacingNews365, six by RaceFans.",
+   "sure": "disputed",
+   "sources": [
+    "f1isa",
+    "rn_thump",
+    "rf_season"
+   ]
+  },
+  {
+   "id": "qualifying-6",
+   "topic": "qualifying",
+   "fact": "The Race puts his average gap to Verstappen in qualifying at 0.18 seconds.",
+   "sure": "single",
+   "sources": [
+    "r_rank"
+   ]
+  },
+  {
+   "id": "qualifying-7",
+   "topic": "qualifying",
+   "fact": "That pole lap worked because the front tyres stayed in temperature into the last sector, he says; Motor Sport adds that the cooling track brought the car to him.",
+   "sure": "firm",
+   "sources": [
+    "r_polelap",
+    "msmcost"
+   ]
+  },
+  {
+   "id": "tyres-1",
+   "topic": "tyres",
+   "fact": "He names his weak point himself: the first stint with a heavy car, where he uses up the tyres too early.",
+   "sure": "firm",
+   "sources": [
+    "btg-hadjar"
+   ],
+   "at": {
+    "btg-hadjar": "20:04"
+   }
+  },
+  {
+   "id": "tyres-2",
+   "topic": "tyres",
+   "fact": "He worked on race pace through the autumn; in Austin he ran a long first stint on softs at Antonelli's pace and felt comfortable.",
+   "sure": "firm",
+   "sources": [
+    "a_austin"
+   ]
+  },
+  {
+   "id": "tyres-3",
+   "topic": "tyres",
+   "fact": "In Baku his engineer had him lift at Turns 1, 3 and 15 to protect soft tyres, and they outlasted Verstappen's mediums.",
+   "sure": "single",
+   "sources": [
+    "r_order"
+   ]
+  },
+  {
+   "id": "tyres-4",
+   "topic": "tyres",
+   "fact": "He says that on one lap the car sticks, but races always feel a bit too long for it.",
+   "sure": "firm",
+   "sources": [
+    "r_slump"
+   ]
+  },
+  {
+   "id": "preparation-1",
+   "topic": "preparation",
+   "fact": "He raced in Formula 1 esports on F1 2020 and qualified for the professional draft, but real racing came first.",
+   "sure": "firm",
+   "sources": [
+    "tb-hadjar"
+   ],
+   "at": {
+    "tb-hadjar": "15:02"
+   }
+  },
+  {
+   "id": "preparation-2",
+   "topic": "preparation",
+   "fact": "He moved to London in January 2026 and, Mekies says, was at the factory every other day and in the simulator as often as possible.",
+   "sure": "single",
+   "sources": [
+    "btg-mekies"
+   ],
+   "at": {
+    "btg-mekies": "32:36"
+   }
+  },
+  {
+   "id": "preparation-3",
+   "topic": "preparation",
+   "fact": "He tested his mending wrist with over 100 simulator laps in one day before racing in Baku.",
+   "sure": "firm",
+   "sources": [
+    "btg-hadjar"
+   ],
+   "at": {
+    "btg-hadjar": "2:20"
+   }
+  },
+  {
+   "id": "preparation-4",
+   "topic": "preparation",
+   "fact": "He first drove Suzuka for real on his 2025 race weekend, after the simulator only, and scored his first points there.",
+   "sure": "firm",
+   "sources": [
+    "tb-hadjar"
+   ],
+   "at": {
+    "tb-hadjar": "5:06"
+   }
+  },
+  {
+   "id": "working-1",
+   "topic": "working",
+   "fact": "His race engineer at Red Bull in 2026 was Richard Wood; at Racing Bulls in 2025 it was an engineer he calls Pierre.",
+   "sure": "firm",
+   "sources": [
+    "r_embar",
+    "rf_swap",
+    "r_order",
+    "tb-hadjar"
+   ],
+   "at": {
+    "tb-hadjar": "11:00"
+   }
+  },
+  {
+   "id": "working-2",
+   "topic": "working",
+   "fact": "He wants a quiet radio when a race is going wrong and as much information as possible when it is going well.",
+   "sure": "firm",
+   "sources": [
+    "tb-hadjar"
+   ],
+   "at": {
+    "tb-hadjar": "11:26"
+   }
+  },
+  {
+   "id": "working-3",
+   "topic": "working",
+   "fact": "Mekies says he sticks to describing what he feels, and does not yet explain the cause as Verstappen does.",
+   "sure": "single",
+   "sources": [
+    "btg-mekies"
+   ],
+   "at": {
+    "btg-mekies": "38:32"
+   }
+  },
+  {
+   "id": "working-4",
+   "topic": "working",
+   "fact": "Mekies said in September 2026 that his feedback, work with engineers, race pace and tyre management improved each time he drove.",
+   "sure": "single",
+   "sources": [
+    "btg-hadjar"
+   ],
+   "at": {
+    "btg-hadjar": "30:10"
+   }
+  },
+  {
+   "id": "working-5",
+   "topic": "working",
+   "fact": "He says he learned more in one year beside Verstappen than in any other, above all how to drive the car and work with engineers.",
+   "sure": "firm",
+   "sources": [
+    "gp_learn"
+   ]
+  },
+  {
+   "id": "working-6",
+   "topic": "working",
+   "fact": "After Singapore 2026 he praised his mechanics, who changed major parts all weekend for one point; Mekies said the team owed him one.",
+   "sure": "firm",
+   "sources": [
+    "a_owe"
+   ]
+  },
+  {
+   "id": "speech-1",
+   "topic": "speech",
+   "fact": "He is blunt on the radio and after: in Australia 2026 he told the team the car's performance was embarrassing.",
+   "sure": "firm",
+   "sources": [
+    "r_embar"
+   ]
+  },
+  {
+   "id": "speech-2",
+   "topic": "speech",
+   "fact": "He is as hard on himself: he called his Abu Dhabi race very embarrassing and apologised for running wide in front of Verstappen in Brazil.",
+   "sure": "firm",
+   "sources": [
+    "r_slump",
+    "a_sp"
+   ]
+  },
+  {
+   "id": "speech-3",
+   "topic": "speech",
+   "fact": "He says the pressure he puts on himself is far greater than any from outside.",
+   "sure": "firm",
+   "sources": [
+    "btg-hadjar"
+   ],
+   "at": {
+    "btg-hadjar": "21:03"
+   }
+  },
+  {
+   "id": "career-1",
+   "topic": "career",
+   "fact": "A Red Bull junior since 2022, he was fourth in Formula 3 that year, 14th in Formula 2 in 2023 and runner-up in 2024 with Campos.",
+   "sure": "firm",
+   "sources": [
+    "tb-hadjar",
+    "rbisa",
+    "fs2",
+    "f1isa"
+   ],
+   "at": {
+    "tb-hadjar": "21:00"
+   }
+  },
+  {
+   "id": "career-2",
+   "topic": "career",
+   "fact": "He says 2024 was his last chance: without a strong Formula 2 year he would have had to give up on Formula 1.",
+   "sure": "firm",
+   "sources": [
+    "tb-hadjar"
+   ],
+   "at": {
+    "tb-hadjar": "22:00"
+   }
+  },
+  {
+   "id": "career-3",
+   "topic": "career",
+   "fact": "He crashed on the formation lap of his first Grand Prix, Australia 2025, and qualified strongly in China a week later.",
+   "sure": "firm",
+   "sources": [
+    "tb-hadjar"
+   ],
+   "at": {
+    "tb-hadjar": "4:19"
+   }
+  },
+  {
+   "id": "career-4",
+   "topic": "career",
+   "fact": "His first podium was third at Zandvoort in 2025 for Racing Bulls; he calls it his only perfect weekend.",
+   "sure": "firm",
+   "sources": [
+    "btg-hadjar",
+    "f1isa"
+   ],
+   "at": {
+    "btg-hadjar": "17:15"
+   }
+  },
+  {
+   "id": "career-5",
+   "topic": "career",
+   "fact": "He rooted for Senna as a boy and came to admire Prost for using his head; one of his nicknames is Petit Prost.",
+   "sure": "firm",
+   "sources": [
+    "tb-hadjar"
+   ],
+   "at": {
+    "tb-hadjar": "24:00"
+   }
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "He finished 2026 eighth with 130 points from 20 Grands Prix: three podiums, one pole, 16 finishes in the top ten.",
+   "sure": "firm",
+   "sources": [
+    "f1drv",
+    "f1isa"
+   ]
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "His 2026 podiums were third places in Monaco, Baku and São Paulo.",
+   "sure": "firm",
+   "sources": [
+    "b_wrap",
+    "a_sp"
+   ]
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "Baku, his first race back, he called his first proper podium, on pure pace.",
+   "sure": "firm",
+   "sources": [
+    "r_gain"
+   ]
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "His Australian debut for the team ended on lap 11 with a failed power unit.",
+   "sure": "single",
+   "sources": [
+    "r_embar"
+   ]
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "Monaco's third place was taken away five days later when Gasly's penalties were lifted, and returned in September by the FIA Court of Appeal.",
+   "sure": "firm",
+   "sources": [
+    "b_wrap",
+    "r_monaco"
+   ]
+  },
+  {
+   "id": "season-6",
+   "topic": "season",
+   "fact": "He missed the Dutch, Italian and Spanish (Madrid) races with a wrist fractured hitting a punch bag without wraps; Lawson drove his car.",
+   "sure": "firm",
+   "sources": [
+    "btg-hadjar",
+    "r_wrist",
+    "wdrv"
+   ],
+   "at": {
+    "btg-hadjar": "2:49"
+   }
+  },
+  {
+   "id": "season-7",
+   "topic": "season",
+   "fact": "Trouble followed him in autumn: a battery fault in Malaysia, power unit and gearbox failures in Singapore, a throttle map stuck in Austin.",
+   "sure": "firm",
+   "sources": [
+    "a_owe",
+    "a_sepang",
+    "a_austin"
+   ]
+  },
+  {
+   "id": "season-8",
+   "topic": "season",
+   "fact": "In Qatar he ran wide on lap one and his gravel damaged Verstappen's car; his own front wing misbehaved and he finished eighth.",
+   "sure": "single",
+   "sources": [
+    "f_qatar"
+   ]
+  },
+  {
+   "id": "season-9",
+   "topic": "season",
+   "fact": "From pole in Abu Dhabi he finished eighth: his medium stint collapsed from lap 23, he says from vanishing rear load, not tyres.",
+   "sure": "firm",
+   "sources": [
+    "r_slump",
+    "rn_embar"
+   ]
+  },
+  {
+   "id": "season-10",
+   "topic": "season",
+   "fact": "He says he did a little better than he expected of a first year, and that he takes no pride in it because he was not faster.",
+   "sure": "firm",
+   "sources": [
+    "rn_pride"
+   ]
+  },
+  {
+   "id": "kit-1",
+   "topic": "kit",
+   "fact": "He races number 6.",
+   "sure": "firm",
+   "sources": [
+    "f1isa",
+    "rbisa"
+   ]
+  },
+  {
+   "id": "kit-2",
+   "topic": "kit",
+   "fact": "His usual helmet carries equations of Schrödinger, Planck and Einstein, a nod to his physicist father.",
+   "sure": "single",
+   "sources": [
+    "rn_helmet"
+   ]
+  },
+  {
+   "id": "kit-3",
+   "topic": "kit",
+   "fact": "In Abu Dhabi 2026 he wore a helmet made with the French astronaut Sophie Adenot, with her mission patch.",
+   "sure": "single",
+   "sources": [
+    "rn_helmet"
+   ]
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "RaceFans finds he scored just under 30 percent of Red Bull's points in the races he started, against 7.2 percent for Tsunoda in 2025.",
+   "sure": "single",
+   "sources": [
+    "rf_season"
+   ]
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "He never finished a 2026 Grand Prix ahead of Verstappen when both reached the flag; The Race counts him behind on almost 92 percent of shared laps.",
+   "sure": "firm",
+   "sources": [
+    "r_polelap",
+    "r_rank",
+    "f1half"
+   ]
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "Norris said Hadjar was sometimes better in qualifying but struggled a lot in races; The Race still ranked him tenth of the year.",
+   "sure": "single",
+   "sources": [
+    "r_polelap",
+    "r_rank"
+   ]
+  },
+  {
+   "id": "views-4",
+   "topic": "views",
+   "fact": "Waché called winning his next step, and Hadjar says he aims to win in 2027.",
+   "sure": "single",
+   "sources": [
+    "rn_wing"
+   ]
+  }
+ ],
+ "not_found": [
+  "Telemetry of his steering, brake and throttle beyond Abu Dhabi 2026 qualifying.",
+  "Whether Richard Wood stays his race engineer in 2027.",
+  "His own reason for choosing number 6.",
+  "What brake migration and differential settings he runs, beyond his remark about moving migration to the rear.",
+  "Any 2027 pay or contract length; only the 2027 seat is confirmed."
+ ],
+ "not_read": [
+  "Auto Hebdo's interview on habits being the worst thing (the site refused the fetch).",
+  "Autosport's 2026 pieces (refused).",
+  "Red Bull's own page on the space helmet (it returned an empty page)."
+ ]
+}

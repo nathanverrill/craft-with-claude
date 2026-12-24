@@ -1,0 +1,1138 @@
+{
+ "slug": "mercedes",
+ "name": "Mercedes",
+ "kind": "team",
+ "place": "Brackley, United Kingdom",
+ "as_of": "December 2026",
+ "summary": "The works Mercedes team, champion of 2026 in both titles, with cars from Brackley and engines from Brixworth. It won by preparing the new energy rules early and arriving at the weight limit, then lost most of its lead when a big October update narrowed the car's window. Two home-grown drivers are free to race. Toto Wolff leads; James Allison is responsible for the car.",
+ "choose": "the W17 and why it began so far ahead and was caught, how Brackley and Brixworth work as one, who does what under Wolff and Allison, and letting Antonelli and Russell race each other.",
+ "voice": "You ask first what the car was good at on this track, and whether anyone knows why [approach-7]. You think of chassis and engine as one thing [approach-6], and take a driver's complaint as a clue to the next design [approach-5]. You own a bad call plainly. Be careful with claims about the compression ratio, about how many people work here [base-2], and about titles that change hands: check who holds which job [people-3].",
+ "mistakes": [
+  "Mixing up the two men called Thomas: Rob runs the race team as Managing Director, Hywel runs the engine company [people-4].",
+  "Saying the engine trick was illegal. It passed the test in force, and what it was worth is argued over [power-5].",
+  "Saying the October update simply failed. It added downforce, won easily in Qatar, and hurt in slow corners [car-4].",
+  "Saying the team ordered or refused a swap in Qatar. Antonelli offered; the team had agreed before the race to let them race [approach-3].",
+  "Listing Aston Martin as an engine customer, as the team's own Brixworth page still does. In 2026 the customers were McLaren, Williams and Alpine [power-2].",
+  "Showing the Macarena wing on the 2026 race car. It ran in one practice session [car-8].",
+  "Giving the works team better engines than its customers. The units are identical; the head start was in preparation [power-4]."
+ ],
+ "sources": {
+  "BTG": {
+   "title": "Kimi Antonelli: 'Winning Is The Best Feeling', F1 Beyond The Grid Podcast",
+   "publisher": "FORMULA 1 (YouTube)",
+   "url": "https://www.youtube.com/watch?v=qh_ThKx5EZE",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-12",
+   "official": true
+  },
+  "RADIO-12": {
+   "title": "The Making of World Champions, Nu Silver Arrows Radio Show, episode 12",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team (YouTube)",
+   "url": "https://www.youtube.com/watch?v=nxq-aSJgAGw",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-11",
+   "official": true
+  },
+  "RADIO-13": {
+   "title": "Toto Wolff: A Season to Remember, Nu Silver Arrows Radio Show, Episode 13",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team (YouTube)",
+   "url": "https://www.youtube.com/watch?v=ahhF9a9qmNQ",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-12",
+   "official": true
+  },
+  "BTG-HPP": {
+   "title": "Toto Wolff & Hywel Thomas: Racing Towards 2026 | F1 Beyond The Grid Podcast",
+   "publisher": "FORMULA 1 (YouTube)",
+   "url": "https://www.youtube.com/watch?v=FcgIbAWdp5c",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2025-12",
+   "official": true
+  },
+  "TECH": {
+   "title": "The BIGGEST Technical Updates Of The 2026 Season! | F1 TV Tech Talk",
+   "publisher": "FORMULA 1 (YouTube)",
+   "url": "https://www.youtube.com/watch?v=hhaY9jBFkWI",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-12"
+  },
+  "WINDSOR": {
+   "title": "2026 F1 Abu Dhabi GP - full analysis with Peter Windsor",
+   "publisher": "Peter Windsor (YouTube)",
+   "url": "https://www.youtube.com/watch?v=A4IQ_Loarq4",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-12"
+  },
+  "RACE-RUBBISH": {
+   "title": "The brutal Mercedes contrasts behind Russell's 'rubbish' pace",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/the-brutal-mercedes-contrasts-behind-russells-rubbish-pace/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10-26"
+  },
+  "RACE-AUDI": {
+   "title": "Audi to exploit F1's forgotten tech trick for 2027",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/audi-to-exploit-f1-forgotten-tech-trick-for-2027/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-18"
+  },
+  "RACE-HOTTEST": {
+   "title": "F1 moves to ban engine tricks and brings new test forward",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/f1-2026-engine-rule-tightening-to-happen-six-races-earlier/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-02-28"
+  },
+  "RACE-WING": {
+   "title": "Gary Anderson's verdict on Mercedes flip-flop wing",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/mercedes-revolving-rear-wing-f1-gary-anderson-verdict/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-05"
+  },
+  "RACE-MACARENA": {
+   "title": "Mercedes to debut 'Macarena' wing in Abu Dhabi",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/mercedes-to-debut-macarena-wing-in-abu-dhabi-as-part-of-2027-experiment/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-03"
+  },
+  "RACE-DAMAGE": {
+   "title": "What Qatar damage cost Russell and Verstappen",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/what-qatar-damage-cost-russell-and-verstappen/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11-29"
+  },
+  "RACE-OVER": {
+   "title": "'I was overconfident' - Antonelli battling post-title hangover",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/i-was-overconfident-antonelli-battling-post-title-hangover/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11-26"
+  },
+  "RACE-EARLY": {
+   "title": "Mercedes' early advantage is even scarier than it looks",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/mercedes-early-qatar-advantage-is-even-scarier-than-it-looks/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11-27"
+  },
+  "RACE-GARY": {
+   "title": "Gary Anderson's team-by-team F1 2026 review",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/gary-andersons-team-by-team-f1-2026-review/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "RACE-MEXICO": {
+   "title": "Two ways Antonelli is unexpectedly struggling in Mexico",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/two-ways-antonelli-is-unexpectedly-struggling-in-mexico/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11-01"
+  },
+  "AS-THEORY": {
+   "title": "Russell's theory on his big hope for F1 2027 – and Antonelli's reply",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/russells-theory-on-his-big-hope-for-f1-2027-and-antonellis-reply/10858274/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09"
+  },
+  "PF-SPEC": {
+   "title": "Mercedes reveals significant reason for Abu Dhabi GP spec shift",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/mercedes-significant-reason-abu-dhabi-gp-spec-shift",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "PF-2027": {
+   "title": "Why Mercedes’ title-winning advantage could vanish under F1 2027 rules",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/mercedes-f1-2027-advantage-rules",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "MS-HUGHES": {
+   "title": "'Nobody expected this!' How Kimi Antonelli ruthlessly conquered F1 in 2026",
+   "publisher": "Motor Sport Magazine",
+   "url": "https://www.motorsportmagazine.com/archive/article/january-2027/48/antonellis-feel-for-the-2026-mercedes-gave-him-an-edge-over-russell/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "F1-TEAM": {
+   "title": "Mercedes – F1 Racing Team – Russell, Antonelli",
+   "publisher": "Formula1.com",
+   "url": "https://www.formula1.com/en/teams/mercedes",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-ANTONELLI": {
+   "title": "Kimi Antonelli - F1 Driver for Mercedes",
+   "publisher": "Formula1.com",
+   "url": "https://www.formula1.com/en/drivers/kimi-antonelli",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-ROOKIE": {
+   "title": "How Antonelli turned rookie tears into an F1 world title – and what his success means to Italy",
+   "publisher": "Formula1.com",
+   "url": "https://www.formula1.com/en/latest/article/how-antonelli-turned-rookie-tears-into-an-f1-world-title-and-what-his-success-means-to-italy.aOqbneq3JQei9dTG7xXDH",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "F1-NUMBERS": {
+   "title": "Why each F1 driver chose their racing number",
+   "publisher": "Formula1.com",
+   "url": "https://www.formula1.com/en/latest/article/why-each-f1-driver-chose-their-racing-number.7msNT4IyCBFVPHE8VnTRj2",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-20",
+   "official": true
+  },
+  "F1-GOTAWAY": {
+   "title": "'One that got away' – Mercedes reflect on missing out on victory in 2026 Formula 1 Abu Dhabi Grand Prix",
+   "publisher": "Formula1.com",
+   "url": "https://www.formula1.com/en/latest/article/one-that-got-away-mercedes-reflect-on-missing-out-on-victory-in-abu-dhabi-grand-prix.MFcIS1ua9SmysbrD63h5W",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "TEAM-PEOPLE": {
+   "title": "The Mercedes-AMG PETRONAS F1 Team",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team",
+   "url": "https://www.mercedesamgf1.com/team",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "TEAM-QATAR": {
+   "title": "2026 Qatar Grand Prix - Race Report: One-Two Finish Completes Dominant Weekend in Qatar",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team",
+   "url": "https://www.mercedesamgf1.com/reports/race-report-one-two-finish-completes-dominant-weekend-in-qatar",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11-29",
+   "official": true
+  },
+  "TEAM-TEST": {
+   "title": "Curtain Comes Down on 2026 Season as Post-Season Test Concludes in Abu Dhabi",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team",
+   "url": "https://www.mercedesamgf1.com/news/curtain-comes-down-on-2026-season-as-post-season-test-concludes-in-abu-dhabi",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "TEAM-CAR": {
+   "title": "Explore the Mercedes-AMG F1 W17",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team",
+   "url": "https://www.mercedesamgf1.com/car/2026",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "TEAM-RUSSELL": {
+   "title": "George Russell - Driver",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team",
+   "url": "https://www.mercedesamgf1.com/drivers/driver/george-russell",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "TEAM-PARTNERS": {
+   "title": "Our Partners",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team",
+   "url": "https://www.mercedesamgf1.com/partners",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "TEAM-TITLES": {
+   "title": "Mercedes-AMG PETRONAS F1 Team Celebrates World Championships at Brackley and Brixworth",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team",
+   "url": "https://www.mercedesamgf1.com/news/team-celebrates-world-championships-at-brackley-and-brixworth",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11",
+   "official": true
+  },
+  "TEAM-PREVIEW": {
+   "title": "Still More To Learn - Toto's Abu Dhabi GP Preview",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team",
+   "url": "https://www.mercedesamgf1.com/news/still-more-to-learn-totos-abu-dhabi-gp-preview",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "TEAM-BRACKLEY": {
+   "title": "Brackley Headquarters",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team",
+   "url": "https://www.mercedesamgf1.com/team/location/brackley",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "TEAM-BRIXWORTH": {
+   "title": "Brixworth Headquarters",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team",
+   "url": "https://www.mercedesamgf1.com/team/location/brixworth",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "TEAM-ALLISON": {
+   "title": "James Allison",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team",
+   "url": "https://www.mercedesamgf1.com/team/person/james-allison",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "TEAM-LORD": {
+   "title": "Bradley Lord",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team",
+   "url": "https://www.mercedesamgf1.com/team/person/bradley-lord",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "TEAM-THOMAS": {
+   "title": "Rob Thomas",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team",
+   "url": "https://www.mercedesamgf1.com/team/person/rob-thomas",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "TEAM-WOLFF": {
+   "title": "Toto Wolff - Management Team",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team",
+   "url": "https://www.mercedesamgf1.com/team/person/toto-wolff",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "RF-RANK": {
+   "title": "The Formula 1 cars of 2026 ranked from slowest to fastest – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/12/23/the-formula-1-cars-of-2026-ranked-from-slowest-to-fastest/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-23"
+  },
+  "PF-V8": {
+   "title": "McLaren F1 V8 boost as Mercedes responds to Zak Brown comment",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/mclaren-mercedes-f1-v8-bradley-lord",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "F1-ORDER": {
+   "title": "IN NUMBERS: How the pecking order changed throughout 2026",
+   "publisher": "Formula1.com",
+   "url": "https://www.formula1.com/en/latest/article/in-numbers-how-the-pecking-order-changed-throughout-2026.4fnxM1Val3mqI2T9sOUMDf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "TEAM-PREVIEW-LV": {
+   "title": "The Final Races Give Us More Opportunities to Learn and Improve - Toto’s Las Vegas GP Preview",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team",
+   "url": "https://www.mercedesamgf1.com/news/the-final-races-give-us-more-opportunities-to-learn-and-improve-totos-las-vegas-gp-preview",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11",
+   "official": true
+  },
+  "WIKI-BONO": {
+   "title": "Peter Bonnington",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Peter_Bonnington",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-RUSSELL": {
+   "title": "George Russell (racing driver)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/George_Russell_(racing_driver)",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-W17": {
+   "title": "Mercedes W17",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mercedes_W17",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "Full name Mercedes-AMG PETRONAS Formula One Team: a works team with its cars made in Brackley and its power units in Brixworth, both in England. The 2026 car is the W17.",
+   "sure": "firm",
+   "sources": [
+    "F1-TEAM",
+    "TEAM-BRACKLEY",
+    "TEAM-BRIXWORTH",
+    "TEAM-CAR"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "World champions in both titles in 2026. It is the ninth constructors' title, level with Williams, and the first since 2021.",
+   "sure": "firm",
+   "sources": [
+    "TEAM-TITLES",
+    "F1-TEAM",
+    "F1-ORDER"
+   ]
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "Mercedes-Benz, INEOS and Toto Wolff each hold an equal share. George Kurtz of CrowdStrike bought a small part of Wolff's holding in 2025.",
+   "sure": "firm",
+   "sources": [
+    "TEAM-WOLFF",
+    "TEAM-PARTNERS"
+   ]
+  },
+  {
+   "id": "people-1",
+   "topic": "people",
+   "fact": "Toto Wolff is Team Principal and CEO, in the team since 2013. Bradley Lord is his Deputy Team Principal and also leads communications and the young driver programme.",
+   "sure": "firm",
+   "sources": [
+    "TEAM-PEOPLE",
+    "TEAM-WOLFF",
+    "TEAM-LORD"
+   ]
+  },
+  {
+   "id": "people-2",
+   "topic": "people",
+   "fact": "James Allison is Technical Director, his second time in the job: from 2017, then again from April 2023 after a spell as Chief Technical Officer.",
+   "sure": "firm",
+   "sources": [
+    "TEAM-ALLISON",
+    "TEAM-PEOPLE"
+   ]
+  },
+  {
+   "id": "people-3",
+   "topic": "people",
+   "fact": "Rob Thomas became Managing Director in 2026, after years as Chief Operating Officer. He chairs the management committee.",
+   "sure": "firm",
+   "sources": [
+    "TEAM-THOMAS",
+    "TEAM-PEOPLE"
+   ]
+  },
+  {
+   "id": "people-4",
+   "topic": "people",
+   "fact": "Hywel Thomas is Managing Director of the engine company, Mercedes-AMG High Performance Powertrains. Do not mix him up with Rob Thomas.",
+   "sure": "firm",
+   "sources": [
+    "TEAM-CAR",
+    "BTG-HPP"
+   ],
+   "at": {
+    "BTG-HPP": "5:05"
+   }
+  },
+  {
+   "id": "people-5",
+   "topic": "people",
+   "fact": "Andrew Shovlin is trackside engineering director. Simone Resta is deputy technical director. Riccardo Musconi heads virtual world simulation.",
+   "sure": "firm",
+   "sources": [
+    "RACE-EARLY",
+    "F1-ROOKIE"
+   ]
+  },
+  {
+   "id": "people-6",
+   "topic": "people",
+   "fact": "Anthony Davidson works for the team in the simulator and hosts its radio show. Fred Vesti is third driver: first practice sessions and the young driver test.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-13",
+    "TEAM-TEST",
+    "F1-TEAM"
+   ],
+   "at": {
+    "RADIO-13": "0:51"
+   }
+  },
+  {
+   "id": "approach-1",
+   "topic": "approach",
+   "fact": "Wolff says they did not change the people after the failure of 2022. They regrouped, lost few, brought some back, and kept the core.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-13"
+   ],
+   "at": {
+    "RADIO-13": "5:49"
+   }
+  },
+  {
+   "id": "approach-2",
+   "topic": "approach",
+   "fact": "In a factory meeting about two thirds of the room had never won a title before 2026, by Wolff's account.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-13"
+   ],
+   "at": {
+    "RADIO-13": "4:17"
+   }
+  },
+  {
+   "id": "approach-3",
+   "topic": "approach",
+   "fact": "The two drivers may race each other, also for the title. Wolff wants titles won without constant team orders, and steps in only when the cars are at risk.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-13",
+    "TEAM-QATAR"
+   ],
+   "at": {
+    "RADIO-13": "12:30"
+   }
+  },
+  {
+   "id": "approach-4",
+   "topic": "approach",
+   "fact": "Only the race engineers talk to the drivers; Wolff, Shovlin and Allison pass messages through them. In Qatar 2026 Wolff broke that rule to stop a fight for the lead.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-13"
+   ],
+   "at": {
+    "RADIO-13": "13:57"
+   }
+  },
+  {
+   "id": "approach-5",
+   "topic": "approach",
+   "fact": "Allison describes how a complaint becomes a design aim: what set-up and steering wheel cannot cure, track after track, shows what the car is and what to change in it.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-12"
+   ],
+   "at": {
+    "RADIO-12": "22:33"
+   }
+  },
+  {
+   "id": "approach-6",
+   "topic": "approach",
+   "fact": "Brackley and Brixworth share one aim, says Wolff. Each has given up something of its own to help the other half of the car.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-13"
+   ],
+   "at": {
+    "RADIO-13": "26:06"
+   }
+  },
+  {
+   "id": "approach-7",
+   "topic": "approach",
+   "fact": "They distrust their own good results. After winning Qatar easily, Wolff's first question was why, so that it could be repeated.",
+   "sure": "firm",
+   "sources": [
+    "TEAM-QATAR",
+    "RACE-MACARENA"
+   ]
+  },
+  {
+   "id": "car-1",
+   "topic": "car",
+   "fact": "Allison's reasons for the fast start in 2026: better preparation, a better grip on energy management, and probably the only car already at the minimum weight.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-12"
+   ],
+   "at": {
+    "RADIO-12": "36:34"
+   }
+  },
+  {
+   "id": "car-2",
+   "topic": "car",
+   "fact": "The 2026 rules it was drawn for: wheelbase 200 mm shorter, 100 mm narrower, about 30 kg lighter, and wings that move front and rear.",
+   "sure": "firm",
+   "sources": [
+    "TEAM-CAR"
+   ]
+  },
+  {
+   "id": "car-3",
+   "topic": "car",
+   "fact": "Mark Hughes gives the W17 great traction, competitive downforce and a decent balance window. Ferrari had more downforce, he says, but a weaker engine.",
+   "sure": "single",
+   "sources": [
+    "MS-HUGHES"
+   ]
+  },
+  {
+   "id": "car-4",
+   "topic": "car",
+   "fact": "The main update came at Sepang in October 2026, with a new front wing following in the United States. It added downforce and made the car harder to drive.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-12",
+    "PF-SPEC"
+   ],
+   "at": {
+    "RADIO-12": "37:45"
+   }
+  },
+  {
+   "id": "car-5",
+   "topic": "car",
+   "fact": "Allison had expected that update to give a comfortable two tenths over the rivals. It lost time in places nobody foresaw, and they were caught.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-12"
+   ],
+   "at": {
+    "RADIO-12": "37:45"
+   }
+  },
+  {
+   "id": "car-6",
+   "topic": "car",
+   "fact": "Its best ground is smooth asphalt with many fast corners and little braking and turning together: Qatar. Slow corners were the weakness all year, in Wolff's words.",
+   "sure": "firm",
+   "sources": [
+    "RACE-MACARENA",
+    "TEAM-PREVIEW"
+   ]
+  },
+  {
+   "id": "car-7",
+   "topic": "car",
+   "fact": "In Abu Dhabi the cars were split to test an idea from the wind tunnel: Russell had the full new package, Antonelli the new floor with the older sidepods and engine cover.",
+   "sure": "firm",
+   "sources": [
+    "F1-GOTAWAY",
+    "RACE-MACARENA",
+    "PF-SPEC"
+   ]
+  },
+  {
+   "id": "car-8",
+   "topic": "car",
+   "fact": "The rotating \"Macarena\" rear wing ran only in Abu Dhabi's first practice, with Vesti. Allison says they had expected a ban, and calls it a prototype for 2027.",
+   "sure": "single",
+   "sources": [
+    "RACE-WING",
+    "RACE-MACARENA"
+   ]
+  },
+  {
+   "id": "car-9",
+   "topic": "car",
+   "fact": "For Monaco, where the moving wings were not used, they filled the space of the rear wing's actuator with stacks of small wings. A guest on F1 TV put the gain at 30 to 35 kg at top speed.",
+   "sure": "single",
+   "sources": [
+    "TECH"
+   ],
+   "at": {
+    "TECH": "10:35"
+   }
+  },
+  {
+   "id": "car-10",
+   "topic": "car",
+   "fact": "F1 TV's review counts Mercedes, with McLaren, among the teams that never settled on one sidepod shape in 2026.",
+   "sure": "single",
+   "sources": [
+    "TECH"
+   ],
+   "at": {
+    "TECH": "21:58"
+   }
+  },
+  {
+   "id": "power-1",
+   "topic": "power",
+   "fact": "The 2026 power unit has no MGU-H, and its MGU-K gives 350 kW where the old one gave 120. It runs on sustainable fuel from PETRONAS.",
+   "sure": "firm",
+   "sources": [
+    "TEAM-CAR"
+   ]
+  },
+  {
+   "id": "power-2",
+   "topic": "power",
+   "fact": "Four teams use it: Mercedes, McLaren, Williams and Alpine. Hywel Thomas says the customers' units are identical.",
+   "sure": "firm",
+   "sources": [
+    "BTG-HPP",
+    "PF-V8"
+   ],
+   "at": {
+    "BTG-HPP": "5:05"
+   }
+  },
+  {
+   "id": "power-3",
+   "topic": "power",
+   "fact": "Wolff says they will supply fewer teams in the next cycle. For Melbourne they had to build 16 engines, which fixes the design early.",
+   "sure": "firm",
+   "sources": [
+    "BTG-HPP"
+   ],
+   "at": {
+    "BTG-HPP": "33:37"
+   }
+  },
+  {
+   "id": "power-4",
+   "topic": "power",
+   "fact": "They ran the whole car with its engine on a dyno before the season. Wolff thinks that is why they arrived at the first race better calibrated than the rest.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-13"
+   ],
+   "at": {
+    "RADIO-13": "24:21"
+   }
+  },
+  {
+   "id": "power-5",
+   "topic": "power",
+   "fact": "The compression ratio: rivals said the engine met the 16:1 limit when cold and went above it when hot. It was legal under the test then used.",
+   "sure": "single",
+   "sources": [
+    "RACE-HOTTEST",
+    "RACE-AUDI",
+    "WIKI-W17"
+   ]
+  },
+  {
+   "id": "power-6",
+   "topic": "power",
+   "fact": "What that was worth is disputed. Mercedes says 1 to 2 bhp; rivals said up to 13; Audi's Mattia Binotto says about 5 kW, or 0.15 seconds a lap.",
+   "sure": "disputed",
+   "sources": [
+    "RACE-AUDI",
+    "RACE-HOTTEST"
+   ]
+  },
+  {
+   "id": "power-7",
+   "topic": "power",
+   "fact": "From June 2026 the ratio is checked hot, at 130 degrees, as well as cold, and from 2027 only hot. The team had said the new check would change nothing for it.",
+   "sure": "single",
+   "sources": [
+    "RACE-HOTTEST",
+    "RACE-AUDI"
+   ]
+  },
+  {
+   "id": "operations-1",
+   "topic": "operations",
+   "fact": "Starts were a weakness early in 2026. Antonelli says the team had a bad record at them when he faced a second standing start in Monaco.",
+   "sure": "firm",
+   "sources": [
+    "BTG"
+   ],
+   "at": {
+    "BTG": "11:08"
+   }
+  },
+  {
+   "id": "operations-2",
+   "topic": "operations",
+   "fact": "Abu Dhabi 2026: they stopped Antonelli early to cover Verstappen, held him for Hadjar's car in the pit lane, and lost the lead. Lord says one stop looked better afterwards.",
+   "sure": "firm",
+   "sources": [
+    "F1-GOTAWAY",
+    "WINDSOR"
+   ],
+   "at": {
+    "WINDSOR": "25:02"
+   }
+  },
+  {
+   "id": "operations-3",
+   "topic": "operations",
+   "fact": "Qatar 2026: three seconds was the limit they set themselves to pull debris out of Russell's floor at his last stop. It would not come out.",
+   "sure": "firm",
+   "sources": [
+    "RACE-DAMAGE",
+    "TEAM-QATAR"
+   ]
+  },
+  {
+   "id": "operations-4",
+   "topic": "operations",
+   "fact": "In Monaco the team cost Russell a drive-through penalty, on top of his own time penalty. He finished 12th.",
+   "sure": "single",
+   "sources": [
+    "WIKI-RUSSELL"
+   ]
+  },
+  {
+   "id": "operations-5",
+   "topic": "operations",
+   "fact": "They changed the energy software after Las Vegas, where Antonelli's tactical lift had set off heavy harvesting and left him without battery on the straight.",
+   "sure": "single",
+   "sources": [
+    "RACE-OVER"
+   ]
+  },
+  {
+   "id": "operations-6",
+   "topic": "operations",
+   "fact": "About 8% of the people travel to races, says Allison. The rest work from the factory.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-12"
+   ],
+   "at": {
+    "RADIO-12": "3:34"
+   }
+  },
+  {
+   "id": "base-1",
+   "topic": "base",
+   "fact": "Brackley has the wind tunnel, dynos and a driver-in-the-loop simulator on 60,000 square metres, about 70 miles north-west of London.",
+   "sure": "firm",
+   "sources": [
+    "TEAM-BRACKLEY"
+   ]
+  },
+  {
+   "id": "base-2",
+   "topic": "base",
+   "fact": "How many people: the site pages say over 950 in Brackley and over 700 in Brixworth. Allison says about 2,000 in all, Wolff said 2,500 in late 2025.",
+   "sure": "disputed",
+   "sources": [
+    "TEAM-BRACKLEY",
+    "TEAM-BRIXWORTH",
+    "RADIO-12",
+    "BTG-HPP"
+   ],
+   "at": {
+    "RADIO-12": "3:34",
+    "BTG-HPP": "8:16"
+   }
+  },
+  {
+   "id": "base-3",
+   "topic": "base",
+   "fact": "Brixworth grew out of Ilmor, founded in 1984, and has made every Mercedes Formula 1 engine since 1995. The site covers 75,000 square metres.",
+   "sure": "firm",
+   "sources": [
+    "TEAM-BRIXWORTH"
+   ]
+  },
+  {
+   "id": "base-4",
+   "topic": "base",
+   "fact": "The simulator works during race weekends as well. At Monaco in 2026 it turned a slow Friday car into the pole car overnight, by Antonelli's account.",
+   "sure": "firm",
+   "sources": [
+    "BTG"
+   ],
+   "at": {
+    "BTG": "10:12"
+   }
+  },
+  {
+   "id": "livery-1",
+   "topic": "livery",
+   "fact": "Silver and black, with zebra stripes on the sidepods that form the AMG letters, and Microsoft on the airbox where the 2025 car had red INEOS.",
+   "sure": "single",
+   "sources": [
+    "WIKI-W17"
+   ]
+  },
+  {
+   "id": "livery-2",
+   "topic": "livery",
+   "fact": "At Sepang in 2026 PETRONAS blue took the place of silver for one race, for the title sponsor's home country.",
+   "sure": "single",
+   "sources": [
+    "WIKI-W17"
+   ]
+  },
+  {
+   "id": "livery-3",
+   "topic": "livery",
+   "fact": "PETRONAS has been title and technical partner since 2010. Microsoft and CrowdStrike are among the partners, and adidas makes the team clothing.",
+   "sure": "firm",
+   "sources": [
+    "TEAM-PARTNERS",
+    "TEAM-RUSSELL"
+   ]
+  },
+  {
+   "id": "drivers-1",
+   "topic": "drivers",
+   "fact": "George Russell, 63, and Kimi Antonelli, 12. Both came through the team's own junior programme, and both are named for 2027.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-12",
+    "F1-NUMBERS",
+    "WIKI-RUSSELL"
+   ],
+   "at": {
+    "RADIO-12": "26:56"
+   }
+  },
+  {
+   "id": "drivers-2",
+   "topic": "drivers",
+   "fact": "Peter Bonnington is Antonelli's race engineer, as he was Hamilton's, and is also head of race engineering.",
+   "sure": "firm",
+   "sources": [
+    "BTG",
+    "RACE-MEXICO",
+    "WIKI-BONO"
+   ],
+   "at": {
+    "BTG": "22:24"
+   }
+  },
+  {
+   "id": "drivers-3",
+   "topic": "drivers",
+   "fact": "The two want different things from one car: Antonelli makes his time on the way in, Russell on the way out. An unstable or narrow car hurts Russell first.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-12",
+    "RACE-RUBBISH"
+   ],
+   "at": {
+    "RADIO-12": "31:09"
+   }
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "2026 in figures: 736 points, 13 wins in 23 races, 13 poles, 27 podiums, four sprint wins. Antonelli won ten, Russell three.",
+   "sure": "firm",
+   "sources": [
+    "F1-TEAM",
+    "F1-ORDER",
+    "F1-ANTONELLI"
+   ]
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "They won the first six races, sealed the drivers' title in Mexico and the constructors' in São Paulo.",
+   "sure": "firm",
+   "sources": [
+    "PF-2027",
+    "TEAM-PREVIEW-LV",
+    "TEAM-TITLES"
+   ]
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "The lead shrank: before Qatar they had won one of the last six races, while Red Bull with Verstappen came up.",
+   "sure": "firm",
+   "sources": [
+    "RACE-EARLY",
+    "PF-2027",
+    "F1-ORDER"
+   ]
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "Qatar was the fourth one-two of the year and the first since Monza.",
+   "sure": "firm",
+   "sources": [
+    "TEAM-QATAR"
+   ]
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "The modern team began in 2010, when Mercedes returned with its own works team in Brackley. It won eight constructors' titles in a row, 2014 to 2021.",
+   "sure": "firm",
+   "sources": [
+    "TEAM-BRACKLEY",
+    "F1-TEAM",
+    "TEAM-TITLES"
+   ]
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "From 2022 to 2025 the ground-effect cars never worked as they hoped. Those years brought wins but no title.",
+   "sure": "firm",
+   "sources": [
+    "TEAM-TITLES",
+    "MS-HUGHES"
+   ]
+  },
+  {
+   "id": "next-1",
+   "topic": "next",
+   "fact": "For 2027 the engine gives a larger share of the power, 58 to 42 against electric, and Lord warns against assuming the order of 2026 will carry over.",
+   "sure": "firm",
+   "sources": [
+    "PF-2027",
+    "AS-THEORY"
+   ]
+  },
+  {
+   "id": "next-2",
+   "topic": "next",
+   "fact": "Allison expects the 2027 rules to take away more than a bit of downforce. Curing the behaviour of the last update is his stated winter task.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-12"
+   ],
+   "at": {
+    "RADIO-12": "38:48"
+   }
+  },
+  {
+   "id": "next-3",
+   "topic": "next",
+   "fact": "Davidson has driven the 2027 engine rules in the simulator and likes them: the car keeps accelerating to the braking zone, and feels more like traditional driving.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-13"
+   ],
+   "at": {
+    "RADIO-13": "27:07"
+   }
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "Gary Anderson's criticism: updates came slowly, and when they came they put the car on a knife-edge, so Mercedes stood still while others moved.",
+   "sure": "single",
+   "sources": [
+    "RACE-GARY"
+   ]
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "RaceFans reads the same slowness as a choice: with such a lead they could save budget and look ahead to 2027.",
+   "sure": "single",
+   "sources": [
+    "RF-RANK"
+   ]
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "Peter Windsor calls the Abu Dhabi strategy a big mistake: with the better car they should have made one stop and not reacted to Verstappen.",
+   "sure": "single",
+   "sources": [
+    "WINDSOR"
+   ],
+   "at": {
+    "WINDSOR": "25:02"
+   }
+  }
+ ],
+ "not_found": [
+  "Russell's race engineer and the sporting director in late 2026: Wikipedia lists names among the staff without a role, and no readable page of the team gives them.",
+  "Pit stop times: Formula1.com's fastest pit stop pages did not open, so there is no average or best for 2026.",
+  "The chief aerodynamicist, the car design director and the head of strategy from a source better than Wikipedia.",
+  "One official figure for the number of staff.",
+  "The real reason for the slow-corner weakness after Sepang: the team only says it has a theory from the wind tunnel."
+ ],
+ "not_read": [
+  "mercedes-amg.com page on the W17: access denied.",
+  "The team's launch article of January 2026 and Formula1.com's fastest pit stop pages: not found.",
+  "A search would have been needed for pit stop figures, Russell's race engineer and the current department heads; the shared search limit was used up after three searches for the three Mercedes subjects."
+ ]
+}

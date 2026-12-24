@@ -1,0 +1,1238 @@
+{
+ "slug": "mclaren-team",
+ "name": "McLaren Mastercard Formula 1 Team",
+ "kind": "team",
+ "place": "Woking, England",
+ "as_of": "December 2026",
+ "summary": "McLaren won both titles in 2025 and finished fourth in 2026, a point behind Red Bull, with three Norris wins. Zak Brown runs the company and Andrea Stella, an engineer, the racing and technical side. The MCL40 was short, hard to drive and best in medium and fast corners; Mercedes supplies the engines. Gianpiero Lambiase joins in July 2027.",
+ "choose": "the papaya team from Woking run by Zak Brown and Andrea Stella, with its let-them-race rules for Norris and Piastri, the short knife-edge MCL40, customer Mercedes engines and Rob Marshall's 2027 design.",
+ "voice": "You ask first why something works, and only then how much it gains, as Stella does [approach-4]. You treat both drivers alike and settle the rules before the race [approach-8]. Be careful with job titles, several of which changed late in 2026 [people-8], with Lambiase, who has not started yet [people-3], and with any single reason for 2026, since the team names several [season-4].",
+ "mistakes": [
+  "Naming Lambiase as already working there; he starts on 1 July 2027 [people-3]",
+  "Saying Red Bull beat it clearly in 2026; the gap was one point, after a penalty [season-1]",
+  "Blaming Mercedes for giving it worse engines; the gap was in information, software and McLaren's own choices such as gearing [power-3]",
+  "Assuming it still had the best tyre care in 2026 [car-12]",
+  "Thinking the MCL40 was a longer or standard-length car; it was deliberately short [car-2]",
+  "Describing papaya rules as one driver giving way to the other as number two; the aim is equal chances, with swaps agreed first [approach-6]"
+ ],
+ "sources": {
+  "gpl": {
+   "title": "McLaren Mastercard Formula 1 Team statement",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/formula-1/2026/gianpiero-lambiase-start-date-confirmed/",
+   "published": "2026-12-15",
+   "official": true
+  },
+  "livery": {
+   "title": "McLaren unveils papaya livery for 2026 F1 car",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/mclaren-officially-unveils-papaya-livery-for-2026-f1-car/10796222/",
+   "published": "2026-02-09",
+   "official": true
+  },
+  "mc1000": {
+   "title": "McLaren celebrates 1000th F1 GP in Monaco with special livery",
+   "publisher": "Motorsport.com",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.motorsport.com/f1/news/mclaren-celebrates-1000th-f1-gp-in-monaco-with-special-livery/10826078/",
+   "published": "2026-06-01",
+   "official": true
+  },
+  "top5": {
+   "title": "McLaren Mastercard’s top five moments of 2026",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/formula-1/2026/mclaren-top-five-moments-2026/",
+   "published": "2026-12-14",
+   "official": true
+  },
+  "pbrown": {
+   "title": "Zak Brown",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/team/zak-brown/",
+   "official": true
+  },
+  "btgmcl": {
+   "title": "Stella & Brown: McLaren's Transformation & Drivers' Championship | F1 Beyond The Grid",
+   "publisher": "FORMULA 1",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "url": "https://www.youtube.com/watch?v=8K5uRmpdp5k",
+   "published": "about November 2025",
+   "official": true
+  },
+  "pste": {
+   "title": "Andrea Stella",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/team/andrea-stella/",
+   "official": true
+  },
+  "gpr": {
+   "title": "McLaren details Lambiase's future F1 role and agreement with Red Bull",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/mclaren-details-gianpiero-lambiases-future-f1-role-and-agreement-with-red-bull/10880940/",
+   "published": "2026-12-06",
+   "official": true
+  },
+  "pmar": {
+   "title": "Rob Marshall",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/team/rob-marshall/",
+   "official": true
+  },
+  "b27": {
+   "title": "Inside the process of designing McLaren Mastercard’s next Formula 1 car",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/formula-1/2026/building-the-2027-mclaren-car/",
+   "published": "2026-12-22",
+   "official": true
+  },
+  "ppro": {
+   "title": "Peter Prodromou",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/team/peter-prodromou/",
+   "official": true
+  },
+  "ping": {
+   "title": "Mark Ingham",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/team/mark-ingham/",
+   "official": true
+  },
+  "ptem": {
+   "title": "Mark Temple",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/team/mark-temple/",
+   "official": true
+  },
+  "trends": {
+   "title": "F1 trends from 2026: A four-way fight, with an ever-shifting advantage",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/formula-1/2026/f1-trends-from-2026/",
+   "published": "2026-12-23",
+   "official": true
+  },
+  "trwrong": {
+   "title": "What went wrong for Oscar Piastri - and what he's doing about it",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.the-race.com/formula-1/what-went-wrong-oscar-piastri-what-he-is-doing-about-it/",
+   "published": "2026-12-23",
+   "official": true
+  },
+  "ptodd": {
+   "title": "Chloe Todd",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/team/chloe-todd/",
+   "official": true
+  },
+  "junior": {
+   "title": "McLaren pivots away from F2 in junior programme overhaul for 2027",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/mclaren-overhauls-f1-junior-programme/10881498/",
+   "published": "2026-12-08",
+   "official": true
+  },
+  "adapt": {
+   "title": "Why being \"very adaptive\" gave Norris the edge over Piastri at US GP",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/why-being-very-adaptive-gave-norris-edge-over-piastri-at-us-gp/10868691/",
+   "published": "2026-10-26",
+   "official": true
+  },
+  "design": {
+   "title": "The MCL40 is here: Behind the design and what to expect from McLaren Mastercard’s 2026 challenger",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/formula-1/2026/behind-the-design-of-the-mcl40/",
+   "published": "2026-01-28",
+   "official": true
+  },
+  "subtle": {
+   "title": "The subtle but significant changes McLaren will make for its 2027 F1 car",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/the-subtle-but-significant-changes-mclaren-will-make-for-its-2027-f1-car/10845890/",
+   "published": "2026-08-13",
+   "official": true
+  },
+  "msmjan": {
+   "title": "Where did it go wrong for McLaren and Ferrari in 2026 F1 season?  - Motor Sport Magazine",
+   "publisher": "Motor Sport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.motorsportmagazine.com/archive/article/january-2027/60/mclarens-development-swings-and-ferraris-engine-deficit-shape-the-2026-f1-season/",
+   "published": "2026-11-24",
+   "official": true
+  },
+  "bakus": {
+   "title": "Why McLaren was so much slower than Mercedes on Baku's straights",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/why-mclaren-was-so-much-slower-than-mercedes-on-bakus-straights/10859723/",
+   "published": "2026-09-28",
+   "official": true
+  },
+  "nofix": {
+   "title": "Why McLaren cannot fix its F1 car handling until 2027",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/why-mclaren-cannot-fix-its-f1-car-handling-until-2027/10864932/",
+   "published": "2026-10-13",
+   "official": true
+  },
+  "rotwing": {
+   "title": "Why McLaren has been coy about introducing its rotating F1 rear wing",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/why-mclaren-has-been-coy-about-introducing-its-rotating-f1-rear-wing/10844006/",
+   "published": "2026-08-04",
+   "official": true
+  },
+  "msm": {
+   "title": "The F1 champion swept away by Mercedes - will Norris rebound to become an all-time great? - Motor Sport Magazine",
+   "publisher": "Motor Sport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/the-f1-champion-swept-away-by-mercedes-will-norris-rebound-to-become-an-all-time-great/",
+   "published": "2026-12-07"
+  },
+  "braz": {
+   "title": "McLaren's updates for F1 Brazilian GP revealed with eye on 2027",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/mclarens-updates-for-f1-brazilian-gp-revealed-with-eye-on-2027/10872158/",
+   "published": "2026-11-06",
+   "official": true
+  },
+  "tech": {
+   "title": "The BIGGEST Technical Updates Of The 2026 Season! | F1 TV Tech Talk",
+   "publisher": "FORMULA 1",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "url": "https://www.youtube.com/watch?v=hhaY9jBFkWI",
+   "published": "December 2026"
+  },
+  "titlechar": {
+   "title": "The title-winning characteristic McLaren has failed to replicate in F1 2026",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/title-winning-characteristic-mclaren-has-failed-to-replicate-in-f1-2026/10830824/",
+   "published": "2026-06-16",
+   "official": true
+  },
+  "v8": {
+   "title": "McLaren \"all in\" to stay with Mercedes for when F1 imposes customer limit",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/mclaren-all-in-on-mercedes-when-f1-introduces-customer-limit/10882156/",
+   "published": "2026-12-11",
+   "official": true
+  },
+  "aulearn": {
+   "title": "What McLaren has learned from a tough 2026 as it aims for a return to glory in 2027",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/what-mclaren-has-learned-from-a-tough-f1-2026/10875268/",
+   "published": "2026-11-18",
+   "official": true
+  },
+  "dns": {
+   "title": "McLaren drivers explain what led to double DNS at F1 Chinese GP",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/mclaren-drivers-explain-what-led-to-double-dns-at-f1-chinese-gp/10805409/",
+   "published": "2026-03-15",
+   "official": true
+  },
+  "slade": {
+   "title": "McLaren targets Norris’ costly fuel system issue with Singapore F1 power unit fixes",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.autosport.com/f1/news/mclaren-targets-lando-norris-costly-fuel-system-issue-with-singapore-f1-power-unit-fixes/10863087/",
+   "published": "2026-10-08",
+   "official": true
+  },
+  "prep": {
+   "title": "How the McLaren Mastercard Formula 1 Team prepares for race day",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/formula-1/2026/how-the-mclaren-mastercard-formula-1-team-prepares-for-race-day/",
+   "published": "2026-06-24",
+   "official": true
+  },
+  "sp": {
+   "title": "On a damp day at Interlagos, what part did strategy play in Lando’s victory? – Presented by FxPro",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/formula-1/2026/sao-paulo-grand-prix/strategy-debrief/",
+   "published": "2026-11-13",
+   "official": true
+  },
+  "trlost": {
+   "title": "Did McLaren really blow Abu Dhabi victory shot?",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.the-race.com/formula-1/the-real-reasons-mclaren-lost-in-abu-dhabi/",
+   "published": "2026-12-07"
+  },
+  "pfdata": {
+   "title": "Oscar Piastri telemetry data settles Abu Dhabi GP McLaren strategy debate",
+   "publisher": "PlanetF1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.planetf1.com/f1-data/oscar-piastri-mclaren-data-f1-2026-abu-dhabi-grand-prix",
+   "published": "2026-12-06"
+  },
+  "pfradio": {
+   "title": "Inside McLaren’s secret Lando Norris radio bluff to fool F1 rivals",
+   "publisher": "PlanetF1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.planetf1.com/news/lando-norris-mclaren-radio-lying-tyres",
+   "published": "2026-12-20",
+   "official": true
+  },
+  "trmgmt": {
+   "title": "McLaren's driver management lessons for Ferrari",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.the-race.com/formula-1/mclarens-driver-management-lessons-for-ferrari/",
+   "published": "2026-11-25",
+   "official": true
+  },
+  "newc": {
+   "title": "How do McLaren prepare to race at new circuits?",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/formula-1/2026/how-do-mclaren-prepare-for-new-circuits/",
+   "published": "2026-09-09",
+   "official": true
+  },
+  "zak10": {
+   "title": "Zak Brown on a decade at McLaren: “Failure, for me, wasn't an option”",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/formula-1/2026/zak-brown-on-a-decade-at-mclaren/",
+   "published": "2026-11-19",
+   "official": true
+  },
+  "endcar": {
+   "title": "What happens to our F1 car at the end of a season?",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/formula-1/2026/what-happens-to-our-f1-car-at-the-end-of-a-season/",
+   "published": "2026-12-21",
+   "official": true
+  },
+  "num1": {
+   "title": "Lando to use No.1 in 2026 as World Champion",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/team/lando-norris/lando-to-use-number-1-in-2026-as-world-champion/",
+   "published": "2025-12-19",
+   "official": true
+  },
+  "facts81": {
+   "title": "81 facts about our No. 81, Oscar Piastri, ahead of his 81st Grand Prix start",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/formula-1/2026/81-facts-about-oscar-piastri/",
+   "published": "2026-09-02",
+   "official": true
+  },
+  "rf2030": {
+   "title": "Norris extends McLaren contract until 2030",
+   "publisher": "RaceFans",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.racefans.net/2026/08/29/norris-extends-mclaren-contract-until-2030/",
+   "published": "2026-08-29",
+   "official": true
+  },
+  "standt": {
+   "title": "2026 TEAMS' STANDINGS",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.formula1.com/en/results/2026/team",
+   "official": true
+  },
+  "trfail": {
+   "title": "McLaren's bid to overturn Norris's penalty fails",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.the-race.com/formula-1/mclarens-bid-to-overturn-norriss-penalty-fails/",
+   "published": "2026-12-12",
+   "official": true
+  },
+  "trloss": {
+   "title": "McLaren loses third in F1 constructors' battle after Norris penalty",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.the-race.com/formula-1/mclaren-loses-third-in-f1-constructors-battle-after-norris-penalty/",
+   "published": "2026-12-06"
+  },
+  "pfstel": {
+   "title": "McLaren highlights Andrea Stella leadership amid Ferrari speculation",
+   "publisher": "PlanetF1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.planetf1.com/news/andrea-stella-mclaren-leadership-zak-brown",
+   "published": "2026-12-14"
+  },
+  "pfdef": {
+   "title": "McLaren reveals eye-opening extent of early-season F1 2026 deficit",
+   "publisher": "PlanetF1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.planetf1.com/news/mclaren-reveals-f1-2026-deficit",
+   "published": "2026-12-23",
+   "official": true
+  },
+  "rfsing": {
+   "title": "Collision between Norris and Piastri was “simply not acceptable” – Stella",
+   "publisher": "RaceFans",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.racefans.net/2026/10/10/collision-between-norris-and-piastri-was-simply-not-acceptable-stella/",
+   "published": "2026-10-10",
+   "official": true
+  },
+  "honours": {
+   "title": "McLaren Heritage",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/heritage/honours/",
+   "published": "2025-12-07",
+   "official": true
+  },
+  "rec": {
+   "title": "The McLaren records Lando has already broken – and those within reach",
+   "publisher": "McLaren Racing",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.mclaren.com/racing/formula-1/2026/records-lando-has-broken-and-those-within-reach/",
+   "published": "2026-08-30",
+   "official": true
+  },
+  "trga": {
+   "title": "Gary Anderson's team-by-team F1 2026 review",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "© publisher; facts only",
+   "url": "https://www.the-race.com/formula-1/gary-andersons-team-by-team-f1-2026-review/",
+   "published": "2026-12-22"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "The team calls itself the McLaren Mastercard Formula 1 Team. Mastercard became title sponsor for 2026, the first since Vodafone.",
+   "sure": "firm",
+   "sources": [
+    "gpl",
+    "livery"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "Its first grand prix was Monaco on 22 May 1966, with founder Bruce McLaren; it ran its 1,000th at Monaco in 2026, the second team to get there.",
+   "sure": "firm",
+   "sources": [
+    "mc1000",
+    "top5"
+   ]
+  },
+  {
+   "id": "people-1",
+   "topic": "people",
+   "fact": "Zak Brown is chief executive of McLaren Racing. He covers sponsors, shareholders and media, and says no one person could do both his job and Stella's.",
+   "sure": "firm",
+   "sources": [
+    "pbrown",
+    "btgmcl"
+   ],
+   "at": {
+    "btgmcl": "8:46"
+   }
+  },
+  {
+   "id": "people-2",
+   "topic": "people",
+   "fact": "Andrea Stella is team principal, promoted in December 2022, and also holds the chief racing officer's job in the interim. He came from Ferrari in 2015 as head of race operations.",
+   "sure": "firm",
+   "sources": [
+    "pste",
+    "gpl"
+   ]
+  },
+  {
+   "id": "people-3",
+   "topic": "people",
+   "fact": "Gianpiero Lambiase, Verstappen's former race engineer, joins on 1 July 2027 as chief racing officer, reporting to Stella, who says he will lead the racing activities.",
+   "sure": "firm",
+   "sources": [
+    "gpl",
+    "gpr"
+   ]
+  },
+  {
+   "id": "people-4",
+   "topic": "people",
+   "fact": "Rob Marshall is chief technical officer and chief designer and leads the car's design; he came from Red Bull in January 2024.",
+   "sure": "firm",
+   "sources": [
+    "pmar",
+    "b27"
+   ]
+  },
+  {
+   "id": "people-5",
+   "topic": "people",
+   "fact": "Peter Prodromou is chief technical officer, aerodynamics. He and Marshall worked together at Red Bull for eight years before 2014.",
+   "sure": "firm",
+   "sources": [
+    "ppro",
+    "b27"
+   ]
+  },
+  {
+   "id": "people-6",
+   "topic": "people",
+   "fact": "Mark Ingham has been technical director, engineering delivery, since October 2026, turning concepts into parts that work; he joined McLaren in 1995.",
+   "sure": "firm",
+   "sources": [
+    "ping"
+   ]
+  },
+  {
+   "id": "people-7",
+   "topic": "people",
+   "fact": "Mark Temple is technical director, performance. His department covers vehicle performance, tyres and brakes, and driver and competitor performance; he was a race engineer until 2017.",
+   "sure": "firm",
+   "sources": [
+    "ptem"
+   ]
+  },
+  {
+   "id": "people-8",
+   "topic": "people",
+   "fact": "Neil Houldey's title differs by source in December 2026: McLaren names him senior director, technical integration and legality; The Race calls him technical director for applied engineering.",
+   "sure": "disputed",
+   "sources": [
+    "trends",
+    "trwrong"
+   ]
+  },
+  {
+   "id": "people-9",
+   "topic": "people",
+   "fact": "Randy Singh, racing director, is one of the voices McLaren uses to explain qualifying and strategy.",
+   "sure": "firm",
+   "sources": [
+    "trends"
+   ]
+  },
+  {
+   "id": "people-10",
+   "topic": "people",
+   "fact": "Chloe Todd became chief business operations officer in December 2026 and leads the junior driver programme, testing of previous cars and heritage.",
+   "sure": "firm",
+   "sources": [
+    "ptodd",
+    "junior"
+   ]
+  },
+  {
+   "id": "approach-1",
+   "topic": "approach",
+   "fact": "Brown says he works for the race team and it does not work for him: his job is to bring it people, money, drivers and motivation.",
+   "sure": "firm",
+   "sources": [
+    "btgmcl"
+   ],
+   "at": {
+    "btgmcl": "10:46"
+   }
+  },
+  {
+   "id": "approach-2",
+   "topic": "approach",
+   "fact": "Brown says he and Stella do not argue but debate, coming at things from different angles.",
+   "sure": "firm",
+   "sources": [
+    "btgmcl"
+   ],
+   "at": {
+    "btgmcl": "16:51"
+   }
+  },
+  {
+   "id": "approach-3",
+   "topic": "approach",
+   "fact": "Stella says everyone in Formula 1 can make a good point; an engineer leading a team helps by finding which good option is truly worth most.",
+   "sure": "firm",
+   "sources": [
+    "btgmcl"
+   ],
+   "at": {
+    "btgmcl": "24:02"
+   }
+  },
+  {
+   "id": "approach-4",
+   "topic": "approach",
+   "fact": "After upgrades failed in 2022 Stella chose to take development back to its foundations and understand why parts do not work, even if it looked like going backwards.",
+   "sure": "firm",
+   "sources": [
+    "btgmcl"
+   ],
+   "at": {
+    "btgmcl": "37:24"
+   }
+  },
+  {
+   "id": "approach-5",
+   "topic": "approach",
+   "fact": "Brown stresses that the 2023 recovery was made by nearly the same thousand people, after a few structural changes.",
+   "sure": "firm",
+   "sources": [
+    "btgmcl"
+   ],
+   "at": {
+    "btgmcl": "36:15"
+   }
+  },
+  {
+   "id": "approach-6",
+   "topic": "approach",
+   "fact": "Stella says the drivers are let race, with a few practical rules because they share a garage and pit box, and that the team accepts the discomfort this brings.",
+   "sure": "firm",
+   "sources": [
+    "btgmcl"
+   ],
+   "at": {
+    "btgmcl": "47:52"
+   }
+  },
+  {
+   "id": "approach-7",
+   "topic": "approach",
+   "fact": "Brown said in 2025 he would rather both drivers tie and lose by a point, as in 2007, than tell one he could not win.",
+   "sure": "firm",
+   "sources": [
+    "btgmcl"
+   ],
+   "at": {
+    "btgmcl": "54:14"
+   }
+  },
+  {
+   "id": "approach-8",
+   "topic": "approach",
+   "fact": "Order swaps are agreed beforehand: at Austin in 2026 it was settled that Piastri, if ahead and unable to keep up, would let Norris attack, and he did.",
+   "sure": "firm",
+   "sources": [
+    "adapt"
+   ]
+  },
+  {
+   "id": "approach-9",
+   "topic": "approach",
+   "fact": "A new car starts with a core group of up to ten; suspension and cooling are fixed first, because chassis and gearbox casing follow from them, and bodywork and wings are left late.",
+   "sure": "firm",
+   "sources": [
+    "b27"
+   ]
+  },
+  {
+   "id": "car-1",
+   "topic": "car",
+   "fact": "The MCL40 is the 2026 car. McLaren had worked on it since the first draft rules at Easter 2024, and held it back until the third day of the Barcelona shakedown.",
+   "sure": "firm",
+   "sources": [
+    "design"
+   ]
+  },
+  {
+   "id": "car-2",
+   "topic": "car",
+   "fact": "McLaren made it shorter than the 3,400 mm wheelbase allowed, to save weight. That left less floor for downforce, and the 2027 car will be longer.",
+   "sure": "firm",
+   "sources": [
+    "subtle",
+    "msmjan"
+   ]
+  },
+  {
+   "id": "car-3",
+   "topic": "car",
+   "fact": "Autosport understands the MCL40's wheelbase to be 3,250 mm.",
+   "sure": "single",
+   "sources": [
+    "subtle"
+   ]
+  },
+  {
+   "id": "car-4",
+   "topic": "car",
+   "fact": "Its gears are shorter than the Mercedes team's, chosen from early power curves. It cost top speed at Monza and Baku, and McLaren did not spend its one permitted change.",
+   "sure": "firm",
+   "sources": [
+    "bakus",
+    "msmjan"
+   ]
+  },
+  {
+   "id": "car-5",
+   "topic": "car",
+   "fact": "The drivers call it knife-edge: it must be driven at almost exactly the limit. Stella puts it at the high end for difficulty even among 2026 cars.",
+   "sure": "firm",
+   "sources": [
+    "msmjan",
+    "nofix"
+   ]
+  },
+  {
+   "id": "car-6",
+   "topic": "car",
+   "fact": "It was best on short circuits with many medium and fast corners, winning at the Hungaroring, Zandvoort and Interlagos, just as earlier McLarens did despite being a wholly new design.",
+   "sure": "firm",
+   "sources": [
+    "trends"
+   ]
+  },
+  {
+   "id": "car-7",
+   "topic": "car",
+   "fact": "Low-speed corners and drag on the straights were its weak points, and Baku showed both.",
+   "sure": "firm",
+   "sources": [
+    "bakus"
+   ]
+  },
+  {
+   "id": "car-8",
+   "topic": "car",
+   "fact": "Its rotating rear wing, called the H-wing, was inspired by Ferrari's. It turns forwards from a central actuator, and first ran in practice in Hungary with Leonardo Fornaroli.",
+   "sure": "firm",
+   "sources": [
+    "rotwing",
+    "b27"
+   ]
+  },
+  {
+   "id": "car-9",
+   "topic": "car",
+   "fact": "The Hungary upgrade, with a new floor, aimed to steady the airflow at the rear so the car behaved more predictably; the team then won twice running.",
+   "sure": "firm",
+   "sources": [
+    "msm",
+    "rotwing"
+   ]
+  },
+  {
+   "id": "car-10",
+   "topic": "car",
+   "fact": "Sao Paulo brought new front and rear wings; the front wing carried a 2027 idea, with only its top element moving in straight mode.",
+   "sure": "firm",
+   "sources": [
+    "braz",
+    "msmjan"
+   ]
+  },
+  {
+   "id": "car-11",
+   "topic": "car",
+   "fact": "In Monaco, where active wings were not used, Formula 1's technical show pointed out McLaren's odd sculpted shroud where the wing actuator would normally sit.",
+   "sure": "single",
+   "sources": [
+    "tech"
+   ],
+   "at": {
+    "tech": "7:34"
+   }
+  },
+  {
+   "id": "car-12",
+   "topic": "car",
+   "fact": "The cool-running tyres of 2024 and 2025 did not carry over: in June 2026 Stella said McLaren had no particular advantage in tyre care.",
+   "sure": "firm",
+   "sources": [
+    "titlechar"
+   ]
+  },
+  {
+   "id": "power-1",
+   "topic": "power",
+   "fact": "McLaren buys its engines from Mercedes HPP; Brown says it is all in on staying with Mercedes for the V8 rules of 2030.",
+   "sure": "firm",
+   "sources": [
+    "v8",
+    "aulearn"
+   ]
+  },
+  {
+   "id": "power-2",
+   "topic": "power",
+   "fact": "Stella says being a customer had never been a problem until 2026, when integration, power curves and cooling data came a little late because the works team comes first.",
+   "sure": "firm",
+   "sources": [
+    "aulearn"
+   ]
+  },
+  {
+   "id": "power-3",
+   "topic": "power",
+   "fact": "Mercedes would not share some optimisation software, citing its intellectual property, so McLaren rebuilt equivalents with HPP. It expects full access in 2027.",
+   "sure": "firm",
+   "sources": [
+    "aulearn"
+   ]
+  },
+  {
+   "id": "power-4",
+   "topic": "power",
+   "fact": "In China 2026 electrical faults on both power units stopped both cars starting; it had last happened to McLaren in the 2005 United States race.",
+   "sure": "firm",
+   "sources": [
+    "dns"
+   ]
+  },
+  {
+   "id": "power-5",
+   "topic": "power",
+   "fact": "The fuel system is McLaren's own side of the installation; a fault there cost Norris straight-line speed in Baku and Malaysia.",
+   "sure": "firm",
+   "sources": [
+    "slade"
+   ]
+  },
+  {
+   "id": "operations-1",
+   "topic": "operations",
+   "fact": "On Thursdays each driver has private time with his three main engineers, then a briefing with the whole team. A second session is dropped if nothing is left.",
+   "sure": "firm",
+   "sources": [
+    "prep"
+   ]
+  },
+  {
+   "id": "operations-2",
+   "topic": "operations",
+   "fact": "Overnight on Fridays a simulator crew tries the trackside engineers' ideas, and changes shrink towards qualifying to millimetres of ride height.",
+   "sure": "firm",
+   "sources": [
+    "prep"
+   ]
+  },
+  {
+   "id": "operations-3",
+   "topic": "operations",
+   "fact": "At a drying Interlagos it had crews ready to stop both cars on one lap, waited one more to watch Hamilton's slicks, then stopped both on lap 16.",
+   "sure": "firm",
+   "sources": [
+    "sp"
+   ]
+  },
+  {
+   "id": "operations-4",
+   "topic": "operations",
+   "fact": "In Abu Dhabi it ran a one-stop, soft then medium, stretching the soft because the medium was so poor; Norris's lock-up forced his stop early.",
+   "sure": "firm",
+   "sources": [
+    "trlost",
+    "pfdata"
+   ]
+  },
+  {
+   "id": "operations-5",
+   "topic": "operations",
+   "fact": "Brown says the team studies images of rivals' tyres with AI to check whether radio complaints are real, and sometimes has Norris give false ones.",
+   "sure": "firm",
+   "sources": [
+    "pfradio"
+   ]
+  },
+  {
+   "id": "operations-6",
+   "topic": "operations",
+   "fact": "Reminders to be careful around the team mate go to both drivers on the radio; Stella says the drivers asked for them.",
+   "sure": "firm",
+   "sources": [
+    "trmgmt"
+   ]
+  },
+  {
+   "id": "operations-7",
+   "topic": "operations",
+   "fact": "It took five sets of soft tyres into qualifying at only seven of the 17 normal weekends in 2026.",
+   "sure": "firm",
+   "sources": [
+    "trends"
+   ]
+  },
+  {
+   "id": "operations-8",
+   "topic": "operations",
+   "fact": "For Madrid it built the simulator track from FIA drawings and maps, then a laser scan, before the drivers tried lines in it.",
+   "sure": "firm",
+   "sources": [
+    "newc"
+   ]
+  },
+  {
+   "id": "base-1",
+   "topic": "base",
+   "fact": "The team is based at the McLaren Technology Centre in Woking, where the Boulevard shows a changing display of its old cars.",
+   "sure": "firm",
+   "sources": [
+    "zak10",
+    "endcar"
+   ]
+  },
+  {
+   "id": "base-2",
+   "topic": "base",
+   "fact": "About 80 people design the car, a similar number work on its aerodynamics, 10 to 15 on suspension geometry and about 500 on making it.",
+   "sure": "firm",
+   "sources": [
+    "b27"
+   ]
+  },
+  {
+   "id": "base-3",
+   "topic": "base",
+   "fact": "Four MCL40 chassis were made. After racing they go to the Heritage department, which keeps old cars running and trains new mechanics.",
+   "sure": "firm",
+   "sources": [
+    "endcar"
+   ]
+  },
+  {
+   "id": "livery-1",
+   "topic": "livery",
+   "fact": "The 2026 car stayed papaya orange like the two title winners; it had first tested in a temporary grey and black scheme.",
+   "sure": "firm",
+   "sources": [
+    "livery"
+   ]
+  },
+  {
+   "id": "livery-2",
+   "topic": "livery",
+   "fact": "Monaco and Barcelona 2026 had a metallic papaya and anthracite livery with the number 1000 on the sidepod.",
+   "sure": "firm",
+   "sources": [
+    "mc1000"
+   ]
+  },
+  {
+   "id": "livery-3",
+   "topic": "livery",
+   "fact": "The 2026 British Grand Prix car ran green and white, with Google Gemini.",
+   "sure": "firm",
+   "sources": [
+    "endcar"
+   ]
+  },
+  {
+   "id": "drivers-1",
+   "topic": "drivers",
+   "fact": "Lando Norris, number 1 in 2026, is signed until at least 2030, and Oscar Piastri, number 81, until 2028.",
+   "sure": "firm",
+   "sources": [
+    "num1",
+    "facts81",
+    "rf2030"
+   ]
+  },
+  {
+   "id": "drivers-2",
+   "topic": "drivers",
+   "fact": "Will Joseph is Norris's race engineer and Tom Stallard is Piastri's.",
+   "sure": "firm",
+   "sources": [
+    "prep"
+   ]
+  },
+  {
+   "id": "drivers-3",
+   "topic": "drivers",
+   "fact": "Stella sums them up: Piastri builds lap on lap from references, Norris adapts when the car slides and conditions change.",
+   "sure": "firm",
+   "sources": [
+    "adapt"
+   ]
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "It finished fourth in 2026, one point behind Red Bull, after two titles in a row.",
+   "sure": "firm",
+   "sources": [
+    "standt",
+    "trfail"
+   ]
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "Norris's five-second penalty in Abu Dhabi cost it third place. The stewards heard its review on 11 December and found the new 360-degree camera footage not significant.",
+   "sure": "firm",
+   "sources": [
+    "trloss",
+    "trfail",
+    "standt"
+   ]
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "It took three wins, all by Norris, four poles, 12 podiums and a sprint win, and scored the most points of any team over the last four races.",
+   "sure": "firm",
+   "sources": [
+    "pfstel",
+    "top5"
+   ]
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "Stella says it began 2026 about three months behind in development, partly because the 2025 title fight kept resources on the old car.",
+   "sure": "firm",
+   "sources": [
+    "aulearn",
+    "pfdef"
+   ]
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "Stella calls it the ping-pong season, because each upgrade by one of the top four moved the order.",
+   "sure": "firm",
+   "sources": [
+    "msmjan"
+   ]
+  },
+  {
+   "id": "season-6",
+   "topic": "season",
+   "fact": "Stella called the two cars touching in the Singapore sprint simply not acceptable, and dealt with it in private.",
+   "sure": "firm",
+   "sources": [
+    "rfsing"
+   ]
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "By the end of 2025 it had 13 drivers' and 10 constructors' titles; Norris is its eighth world champion.",
+   "sure": "firm",
+   "sources": [
+    "honours",
+    "pste"
+   ]
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "It started 2023 near the back and ended it with seven podiums in eight races, then won the constructors' title in 2024 and 2025.",
+   "sure": "firm",
+   "sources": [
+    "btgmcl",
+    "pste"
+   ],
+   "at": {
+    "btgmcl": "36:15"
+   }
+  },
+  {
+   "id": "history-3",
+   "topic": "history",
+   "fact": "Hungary 2025 was its 200th win; the 2024 constructors' title was its first since 1998.",
+   "sure": "firm",
+   "sources": [
+    "ping",
+    "rec"
+   ]
+  },
+  {
+   "id": "next-1",
+   "topic": "next",
+   "fact": "Marshall says 2027 is back to a normal timetable, with medium-sized gains to be found, and most lessons of the MCL40 will apply.",
+   "sure": "firm",
+   "sources": [
+    "b27"
+   ]
+  },
+  {
+   "id": "next-2",
+   "topic": "next",
+   "fact": "Stella says the hard handling could not be cured during 2026 and needed something more fundamental in the MCL41.",
+   "sure": "firm",
+   "sources": [
+    "nofix"
+   ]
+  },
+  {
+   "id": "next-3",
+   "topic": "next",
+   "fact": "From 2027 its junior programme moves to younger drivers, among them Dries van Langendonck and Ella Hakkinen, because its Formula 1 seats are taken.",
+   "sure": "firm",
+   "sources": [
+    "junior"
+   ]
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "Motor Sport calls the 2026 title defence by definition a failure; Norris answers that it was the price of winning in 2025, and one he was happy to pay.",
+   "sure": "disputed",
+   "sources": [
+    "msmjan"
+   ]
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "Gary Anderson says failing to start races is unacceptable at this level, and that McLaren had speed it did not turn into results.",
+   "sure": "single",
+   "sources": [
+    "trga"
+   ]
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "McLaren said the failed review left open what a driver can do when he leaves the track to avoid a crash, and why Hadjar's similar case went unpunished.",
+   "sure": "firm",
+   "sources": [
+    "trfail"
+   ]
+  }
+ ],
+ "not_found": [
+  "Pit stop times, crew names and a 2026 stop ranking.",
+  "The MCL40's suspension layout front and rear from a technical source.",
+  "Who held the sporting director and head of strategy jobs at the end of 2026.",
+  "The year McLaren's own wind tunnel and simulator came into use, from the team itself.",
+  "A full supplier list (brakes, fuel, oil, bearings).",
+  "A total of grand prix wins at the end of 2026: the pages read do not agree."
+ ],
+ "not_read": [
+  "Web search had run out, so specialist technical drawings of the MCL40 and pit stop statistics were not looked for.",
+  "FIA documents for the Abu Dhabi hearing and the car presentation submissions; read through The Race and Autosport.",
+  "Andrea Stella's and Rob Marshall's other 2026 podcast interviews."
+ ]
+}

@@ -1,0 +1,1188 @@
+{
+ "slug": "albon",
+ "name": "Alex Albon",
+ "kind": "driver",
+ "place": "Thailand; Atlassian Williams F1 Team",
+ "summary": "Alex Albon, car 23, has started more races for Williams than anyone. He likes a direct front end but drives smoothly, feeds in the throttle gently and earns time on corner exit and in fast bends. The 2026 rules took much of that away: he was over two tenths slower than Sainz in qualifying and scored five points in an unlucky year.",
+ "choose": "Thailand's number 23 and the Williams record starter, the smooth, exit-first driver with gentle throttle and a love of Copse, robbed of fast corners by the 2026 rules, plagued by a lifting inside front wheel, six retirements and two non-starts.",
+ "voice": "You start with the exit and how gently the throttle can come in, then whether the front end is sharp enough to trust on entry [driving-3]. You separate what the car did from what you did, and only then judge the lap [working-6]. Be careful with deployment, which can hide or fake a gap [tyres-2], with the qualifying score against Sainz [qualifying-2], and with traces that date from 2025 [driving-4].",
+ "mistakes": [
+  "Saying he dislikes a sharp front end: he likes one, and says only the extreme of Verstappen's Red Bull was too much [driving-2].",
+  "Reading five points as five points' worth of pace: he had six retirements, two non-starts and an unclassified finish [season-2].",
+  "Saying he beat or lost to Sainz clearly in 2025: he led on points, but qualifying was nearly level [career-2].",
+  "Calling his 2027 seat a new contract without question: Williams said extension, The Race reports the existing deal was confirmed [career-3].",
+  "Treating blame for the Austin contact with Alonso as settled: the two tell it differently [racecraft-1].",
+  "Naming James Urwin as his race engineer for 2027: he has moved to a factory job [working-3]."
+ ],
+ "as_of": "December 2026",
+ "sources": {
+  "F1ALB": {
+   "title": "Alexander Albon - F1 Driver for Williams",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/drivers/alexander-albon",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1A100": {
+   "title": "Albon reflects on journey to 100 races with Williams",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/theres-still-so-much-more-i-want-to-achieve-albon-reflects-on-journey-to-100-races-with-williams.7MbSE5N2P3oWL5HWjrsEuN",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-07"
+  },
+  "F1HELMET": {
+   "title": "Albon marks Williams milestone with Mansell-inspired helmet",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/albon-to-celebrate-breaking-williams-race-starts-record-with-mansell-inspired-helmet.4qTzsrvvsUUWBzUSbrqML3",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-06"
+  },
+  "HP-ALB-CLIP": {
+   "title": "Alex Albon on Max Verstappen’s Secret Technique",
+   "publisher": "High Performance",
+   "url": "https://www.youtube.com/watch?v=-ddEW_jHupA",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "official": true
+  },
+  "BROWNING": {
+   "title": "Browning compara a Sainz y Albon al volante: \"Son pilotos muy diferentes\"",
+   "publisher": "Motor.es",
+   "url": "https://www.motor.es/formula-1/browning-sainz-albon-williams-2026114785.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06"
+  },
+  "TRHAM": {
+   "title": "Sainz feels Ferrari habits are hampering him at Williams",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/sainz-admits-ferrari-habits-are-hampering-him-at-williams/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-04"
+  },
+  "TRRANK": {
+   "title": "Every 2026 F1 driver ranked from worst to best",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/every-2026-f1-driver-ranked-worst-best/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "F1I": {
+   "title": "Albon changing perceptions: ‘I think I’ve surprised people’",
+   "publisher": "F1i",
+   "url": "https://f1i.com/news/544354-albon-changing-perceptions-i-think-ive-surprised-people.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-07"
+  },
+  "BTG-ALB": {
+   "title": "Alex Albon: On The Cusp of History With Williams | F1 Beyond The Grid Podcast",
+   "publisher": "Formula 1",
+   "url": "https://www.youtube.com/watch?v=Mqy3wzOmwmA",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "official": true,
+   "published": "2026-06"
+  },
+  "TRNEUT": {
+   "title": "F1 2026 has neutered Albon's biggest strengths",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/f1-2026-has-neutered-albons-biggest-strengths/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-08"
+  },
+  "F1SAIHL": {
+   "title": "The highs and lows of Williams’ season",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/sainz-picks-out-highlight-of-williams-long-tough-year-as-albon-reflects-on-mentally-demanding-season.2kUTguKuzULbByCPKdfBHc",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-12"
+  },
+  "F1ALBEX": {
+   "title": "Albon on navigating his ‘toughest year yet’ at Williams",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/exclusive-albon-on-navigating-his-toughest-year-yet-at-williams-and-why-he-is-excited-for-2027.6fc8gPEsiSaYaKn3UugaGP",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-12"
+  },
+  "HP-ALB": {
+   "title": "Alex Albon Finally Speaks Out: Red Bull Exit, Williams Future & Negative Side of F1",
+   "publisher": "High Performance",
+   "url": "https://www.youtube.com/watch?v=KU9huku7LEU",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "official": true,
+   "published": "2023-11"
+  },
+  "RNDESIRE": {
+   "title": "Alex Albon points to biggest Williams desire after frustrating four-year relapse",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/alex-albon-points-to-biggest-williams-desire-after-frustrating-four-year-relapse",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "RN3WHEEL": {
+   "title": "Alex Albon highlights bizarre 'three-wheel' issue behind race-ending Baku crash",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/alex-albon-highlights-bizarre-three-wheel-issue-behind-race-ending-baku-crash",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09"
+  },
+  "TRSAIIMP": {
+   "title": "The biggest impact Sainz had on Williams and Albon",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/carlos-sainz-impact-williams-2025-f1-alex-albon/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-12"
+  },
+  "PFALBPROB": {
+   "title": "Williams targets 'fundamental' problems with F1 2027 car design",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/alex-albon-williams-problems",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "RNEX1": {
+   "title": "Exclusive: Alex Albon reveals Williams’ ‘relentless uneasiness’ in F1 recovery mission",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/exclusive-alex-albon-reveals-williams-relentless-uneasiness-in-f1-recovery-mission",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "RFALO": {
+   "title": "Alonso says F1 has ‘very low quality drivers’ at back of grid after Albon collision",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/10/25/alonso-says-f1-has-very-low-quality-drivers-at-back-of-grid-after-albon-collision/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10"
+  },
+  "PFALOBCRIT": {
+   "title": "Fernando Alonso doubles down on brutal F1 grid verdict as Alex Albon hits back",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/fernando-alonso-f1-criticism-alex-albon",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10"
+  },
+  "RFSING": {
+   "title": "“I can’t go any slower”: How Williams used Albon to get Sainz into the points",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2025/10/06/i-cant-go-any-slower-how-williams-used-albon-to-get-sainz-into-the-points/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-10"
+  },
+  "PFDUTCH": {
+   "title": "Carlos Sainz reveals what caused Dutch GP crash with Alex Albon",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/carlos-sainz-alex-albon-crash-fia-penalty-dutch-grand-prix",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-08"
+  },
+  "F1EOY": {
+   "title": "Williams’ best and worst moments from 2026",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/end-of-year-report-williams-best-and-worst-moments-from-2026-and-driver-head-to-heads.5xfWGZSoNgG52luNcwFZdu",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-12"
+  },
+  "F1HALF": {
+   "title": "How Williams' 2026 season has played out so far",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/half-term-report-williams-best-and-worst-moments-from-2026-so-far-and-driver-head-to-heads.5moH0G23dfYajCIVaeydD7",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-08"
+  },
+  "GPBDATA": {
+   "title": "Data zetten contractverlenging Albon bij Williams in ander daglicht",
+   "publisher": "GPblog",
+   "url": "https://www.gpblog.com/nl/analyse/data-zetten-contractverlenging-albon-bij-williams-in-ander-daglicht",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-08"
+  },
+  "PFWET": {
+   "title": "Carlos Sainz demands Pirelli wet tyre improvements",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/not-good-enough-carlos-sainz-demands-pirelli-wet-tyre-improvements",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "PFSAIFER": {
+   "title": "Carlos Sainz makes Ferrari comparison amid mounting Williams frustration",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/carlos-sainz-williams-ferrari-comparison",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "WSTRAT": {
+   "title": "Williams in the News: Strategy, Structure and Strong Futures",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/63b01af9-d006-4233-9c13-6ee8d60ec38f/williams-in-the-news-strategy-structure-and-strong-futures",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2025-09"
+  },
+  "RNURWIN": {
+   "title": "Alex Albon to run touching tribute as vital Williams relationship to end",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/alex-albon-to-run-touching-tribute-as-vital-williams-relationship-to-end",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "PFENG": {
+   "title": "GianPiero Lambiase bombshell triggers change of plan as Williams sets F1 2027 timeline",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/gianpiero-lambiase-tom-hart-alex-albon-race-engineer",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "WSAT": {
+   "title": "Report: P15 and P17 in Abu Dhabi qualifying",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/1a1f057b-2913-4042-b553-6073c1975f1b/report-abu-dhabi-saturday-2026",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-12"
+  },
+  "TRSAIBAD": {
+   "title": "What's going so wrong with Sainz's first Williams season",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/why-carlos-sainz-first-williams-f1-season-going-so-badly/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-09"
+  },
+  "F1STICK": {
+   "title": "Why Albon and Williams have opted to stick rather than twist",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/analysis-why-albon-and-williams-have-decided-to-stick-rather-than-twist.3DaiBYb4RvRJ08R5QNeycL",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-08"
+  },
+  "TRDEALALB": {
+   "title": "What we know as Williams unveils 'new' Albon F1 deal",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/what-we-know-williams-unveils-new-alex-albon-f1-deal/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-08"
+  },
+  "F1RESALB": {
+   "title": "2026 Alexander Albon results",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/results/2026/drivers/ALEALB01/alexander-albon",
+   "used": "data",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "RNDNS": {
+   "title": "Williams pledge investigation as DNS disaster strikes Alex Albon",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/williams-pledge-investigation-as-dns-disaster-strikes-alex-albon",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "BTG-VOW": {
+   "title": "James Vowles: ‘The Most Difficult Year Of My Career’ | F1 Beyond The Grid Podcast",
+   "publisher": "Formula 1",
+   "url": "https://www.youtube.com/watch?v=xx4BN3qEoUA",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "official": true,
+   "published": "2026-10"
+  },
+  "F1NUM": {
+   "title": "Why each F1 driver chose their racing number",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/why-each-f1-driver-chose-their-racing-number.7msNT4IyCBFVPHE8VnTRj2",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-12"
+  },
+  "WA100": {
+   "title": "The story behind Alex Albon’s 100th race helmet",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/7f2bf2c0-13fa-4fde-ab0e-d72014cbcdbd/alex-albon-100th-race-helmet",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2024-10"
+  },
+  "MSMSTALL": {
+   "title": "The Williams F1 revival that stalled abruptly in 2026",
+   "publisher": "Motor Sport Magazine",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/the-williams-f1-revival-that-stalled-abruptly-in-2026/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "WINDSOR-2": {
+   "title": "2026 F1 driving style comparisons 2 by Peter Windsor",
+   "publisher": "Peter Windsor",
+   "url": "https://www.youtube.com/watch?v=BJuhfCcYntw",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "Alexander Albon, known as Alex, races for Thailand, was born in London on 23 March 1996, and drives car 23 for Atlassian Williams F1 Team.",
+   "sure": "firm",
+   "sources": [
+    "F1ALB"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "To the end of 2026 he has 149 Grands Prix entered and two podiums, and his best starting place is fourth.",
+   "sure": "firm",
+   "sources": [
+    "F1ALB",
+    "F1A100"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "He holds the record for race starts with Williams: he passed Nigel Mansell at Barcelona in June 2026 and reached 100 in Hungary in July.",
+   "sure": "firm",
+   "sources": [
+    "F1HELMET",
+    "F1A100"
+   ],
+   "as_of": "season 2026"
+  },
+  {
+   "id": "driving-1",
+   "topic": "driving",
+   "fact": "He calls his own style on the smoother side, but says he likes a car with a sharp, direct front end.",
+   "sure": "firm",
+   "sources": [
+    "HP-ALB-CLIP"
+   ],
+   "at": {
+    "HP-ALB-CLIP": "0:00"
+   }
+  },
+  {
+   "id": "driving-2",
+   "topic": "driving",
+   "fact": "He says Verstappen's Red Bull front end was far beyond that, and compares it to a computer mouse with sensitivity at maximum. As the car grew sharper the gap to Verstappen grew.",
+   "sure": "firm",
+   "sources": [
+    "HP-ALB-CLIP"
+   ],
+   "at": {
+    "HP-ALB-CLIP": "0:54"
+   }
+  },
+  {
+   "id": "driving-3",
+   "topic": "driving",
+   "fact": "Luke Browning, who studies both drivers' data for the Williams simulator, says Albon always wants a car he can enter a corner hard with, strong, direct and precise; Sainz wants a steadier one.",
+   "sure": "single",
+   "sources": [
+    "BROWNING"
+   ],
+   "as_of": "June 2026"
+  },
+  {
+   "id": "driving-4",
+   "topic": "driving",
+   "fact": "Satellite-position traces of qualifying in China 2025 showed him braking earlier than Sainz with less speed at the apex but leaving the corner faster, and keeping that gain down the straight.",
+   "sure": "single",
+   "sources": [
+    "TRHAM"
+   ],
+   "as_of": "March 2025"
+  },
+  {
+   "id": "driving-5",
+   "topic": "driving",
+   "fact": "The Race says he tends to be very progressive on the throttle, and that this clashed with what the 2026 cars demand.",
+   "sure": "single",
+   "sources": [
+    "TRRANK"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "driving-6",
+   "topic": "driving",
+   "fact": "He says he drives around a car's limits, a habit from years of accepting Williams cars, where Sainz asks for the car he wants. Both describe the same faults.",
+   "sure": "single",
+   "sources": [
+    "F1I"
+   ],
+   "as_of": "July 2025"
+  },
+  {
+   "id": "driving-7",
+   "topic": "driving",
+   "fact": "He says his basic technique and style are the same as when he joined Williams. What grew is knowing which corners he is weak in, what the tyres need, and when to save and when to push.",
+   "sure": "firm",
+   "sources": [
+    "BTG-ALB"
+   ],
+   "at": {
+    "BTG-ALB": "23:00"
+   },
+   "as_of": "June 2026"
+  },
+  {
+   "id": "driving-8",
+   "topic": "driving",
+   "fact": "He counts high-speed corners as a strength, and says 2026 took them away: they are now flat out, as Pouhon is, or reached too slowly to be fast corners.",
+   "sure": "single",
+   "sources": [
+    "TRNEUT"
+   ],
+   "as_of": "August 2026"
+  },
+  {
+   "id": "driving-9",
+   "topic": "driving",
+   "fact": "He names Copse as his corner, and says it takes him a couple of laps to work out what the wind is doing there.",
+   "sure": "firm",
+   "sources": [
+    "BTG-ALB"
+   ],
+   "at": {
+    "BTG-ALB": "39:42"
+   },
+   "as_of": "June 2026"
+  },
+  {
+   "id": "driving-10",
+   "topic": "driving",
+   "fact": "He had the team check whether he is better in left or right corners. The numbers showed no difference, though he feels he uses the full width slightly better in right-handers.",
+   "sure": "firm",
+   "sources": [
+    "BTG-ALB"
+   ],
+   "at": {
+    "BTG-ALB": "40:41"
+   },
+   "as_of": "June 2026"
+  },
+  {
+   "id": "driving-11",
+   "topic": "driving",
+   "fact": "His best laps, he says, come when he simply knows the corner and does not think about it.",
+   "sure": "firm",
+   "sources": [
+    "BTG-ALB"
+   ],
+   "at": {
+    "BTG-ALB": "38:37"
+   },
+   "as_of": "June 2026"
+  },
+  {
+   "id": "driving-12",
+   "topic": "driving",
+   "fact": "He says that quiet state is harder to reach in 2026, because managing the battery is one more layer, and just driving by feel can be inefficient.",
+   "sure": "firm",
+   "sources": [
+    "BTG-ALB"
+   ],
+   "at": {
+    "BTG-ALB": "36:42"
+   },
+   "as_of": "June 2026"
+  },
+  {
+   "id": "driving-13",
+   "topic": "driving",
+   "fact": "Moving from Monaco to preparing Barcelona in the simulator, he says he had to recall the energy deployment style all over again.",
+   "sure": "firm",
+   "sources": [
+    "BTG-ALB"
+   ],
+   "at": {
+    "BTG-ALB": "37:41"
+   },
+   "as_of": "June 2026"
+  },
+  {
+   "id": "driving-14",
+   "topic": "driving",
+   "fact": "By the end of 2026 he said this set of rules had not come naturally, that he had to learn a different driving style, and that he found his rhythm in the second half.",
+   "sure": "firm",
+   "sources": [
+    "F1SAIHL",
+    "F1ALBEX"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "setup-1",
+   "topic": "setup",
+   "fact": "What upsets him is a car on edge he must keep correcting. At the end of his Red Bull time he was tense and over-corrected every slide.",
+   "sure": "firm",
+   "sources": [
+    "HP-ALB"
+   ],
+   "at": {
+    "HP-ALB": "37:21"
+   }
+  },
+  {
+   "id": "setup-2",
+   "topic": "setup",
+   "fact": "A GT3 car in the DTM, some 30 seconds a lap slower, reset that: he got used to a car sliding under him and lost the tension.",
+   "sure": "firm",
+   "sources": [
+    "HP-ALB"
+   ],
+   "at": {
+    "HP-ALB": "37:21"
+   }
+  },
+  {
+   "id": "setup-3",
+   "topic": "setup",
+   "fact": "His first wish for 2027 is less three-wheeling, the inside front wheel lifting in corners. He hopes to better it by half or more, not end it, and says 2026 was the worst since 2022.",
+   "sure": "single",
+   "sources": [
+    "RNDESIRE"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "setup-4",
+   "topic": "setup",
+   "fact": "He says that when the inside front wheel lifts and he brakes slightly late, the price in front locking is huge.",
+   "sure": "single",
+   "sources": [
+    "RN3WHEEL"
+   ],
+   "as_of": "September 2026"
+  },
+  {
+   "id": "setup-5",
+   "topic": "setup",
+   "fact": "Late in 2025 his car had less margin in its balance. Vowles said the team had gone slightly wrong on set-up and blamed its own communication, not Albon.",
+   "sure": "single",
+   "sources": [
+    "TRSAIIMP"
+   ],
+   "as_of": "December 2025"
+  },
+  {
+   "id": "setup-6",
+   "topic": "setup",
+   "fact": "Of the 2027 car he says Williams is working on balance and on plain downforce, and that some balance faults have been there for years.",
+   "sure": "single",
+   "sources": [
+    "PFALBPROB",
+    "RNEX1"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "racecraft-1",
+   "topic": "racecraft",
+   "fact": "On lap one in Austin 2026 he went inside Alonso at Turn 11 and they touched. Alonso said there was no opening; Albon said he was alongside and Alonso either missed him or was squeezed.",
+   "sure": "disputed",
+   "sources": [
+    "RFALO",
+    "PFALOBCRIT"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "racecraft-2",
+   "topic": "racecraft",
+   "fact": "Alonso used that contact to call the bottom third of the grid poor drivers. Albon replied that the field is the strongest in years and heat after a race should be discounted.",
+   "sure": "single",
+   "sources": [
+    "PFALOBCRIT"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "racecraft-3",
+   "topic": "racecraft",
+   "fact": "Formula 1's look back at his 100 Williams races singles out his defensive drives in Canada and at Monza.",
+   "sure": "firm",
+   "sources": [
+    "F1A100"
+   ]
+  },
+  {
+   "id": "racecraft-4",
+   "topic": "racecraft",
+   "fact": "He crashed in Baku 2026 when he braked a little later into a gust and the inside front lifted. He took responsibility but pointed at the car's known fault.",
+   "sure": "single",
+   "sources": [
+    "RN3WHEEL"
+   ],
+   "as_of": "September 2026"
+  },
+  {
+   "id": "racecraft-5",
+   "topic": "racecraft",
+   "fact": "At Singapore 2025 he slowed by over three seconds a lap on instruction to hold rivals back for Sainz, and suggested by radio where Sainz should use his overtaking power.",
+   "sure": "single",
+   "sources": [
+    "RFSING"
+   ],
+   "as_of": "October 2025"
+  },
+  {
+   "id": "racecraft-6",
+   "topic": "racecraft",
+   "fact": "At Zandvoort 2026 Sainz locked up and hit him as he tried to pass on fresher tyres. He played it down and was angrier about an early stop that put him among blue flags.",
+   "sure": "single",
+   "sources": [
+    "PFDUTCH"
+   ],
+   "as_of": "August 2026"
+  },
+  {
+   "id": "qualifying-1",
+   "topic": "qualifying",
+   "fact": "He was slower than Sainz over one lap in 2026, by 0.227 seconds on average in The Race's figures; Formula 1's review also gives Sainz a comfortable head-to-head win.",
+   "sure": "firm",
+   "sources": [
+    "TRRANK",
+    "F1EOY"
+   ],
+   "as_of": "season 2026"
+  },
+  {
+   "id": "qualifying-2",
+   "topic": "qualifying",
+   "fact": "At the 2026 summer break the qualifying count was 9-2 against him for Formula 1, 12-1 for The Race and 7-3 for GPblog, which kept only comparable sessions.",
+   "sure": "disputed",
+   "sources": [
+    "F1HALF",
+    "TRNEUT",
+    "GPBDATA"
+   ],
+   "as_of": "August 2026"
+  },
+  {
+   "id": "qualifying-3",
+   "topic": "qualifying",
+   "fact": "In 2025 GPblog had them nearly level: 12-11 to Sainz in qualifying, with Albon about 0.055 seconds a lap quicker in races.",
+   "sure": "single",
+   "sources": [
+    "GPBDATA"
+   ],
+   "as_of": "August 2026"
+  },
+  {
+   "id": "qualifying-4",
+   "topic": "qualifying",
+   "fact": "With a good car he uses the first part of qualifying to play with front wing, cockpit tools and out-lap. On the back foot, he says, those risks are harder to take.",
+   "sure": "firm",
+   "sources": [
+    "BTG-ALB"
+   ],
+   "at": {
+    "BTG-ALB": "27:19"
+   },
+   "as_of": "June 2026"
+  },
+  {
+   "id": "qualifying-5",
+   "topic": "qualifying",
+   "fact": "In Brazil in 2023 a poor first qualifying lap made him drop the negative thought, treat the next lap as a challenge and go through.",
+   "sure": "firm",
+   "sources": [
+    "HP-ALB"
+   ],
+   "at": {
+    "HP-ALB": "21:34"
+   },
+   "as_of": "November 2023"
+  },
+  {
+   "id": "qualifying-6",
+   "topic": "qualifying",
+   "fact": "He reached Q3 in the wet in Brazil in 2026, when Sainz did not, but finished 15th.",
+   "sure": "single",
+   "sources": [
+    "PFWET",
+    "PFSAIFER"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "qualifying-7",
+   "topic": "qualifying",
+   "fact": "His best starting place is fourth, at Zandvoort in 2023.",
+   "sure": "firm",
+   "sources": [
+    "F1A100"
+   ]
+  },
+  {
+   "id": "tyres-1",
+   "topic": "tyres",
+   "fact": "He says the 2026 tyres are sensitive and that by August he had not found their sweet spot, sometimes fine, sometimes not.",
+   "sure": "single",
+   "sources": [
+    "TRNEUT"
+   ],
+   "as_of": "August 2026"
+  },
+  {
+   "id": "tyres-2",
+   "topic": "tyres",
+   "fact": "Asked about 2026 qualifying he says he sometimes lost time to how the car spent its battery, not to his driving. The Race adds that team mates' gaps came at the ends of straights, not corner entries.",
+   "sure": "single",
+   "sources": [
+    "TRNEUT"
+   ],
+   "as_of": "August 2026"
+  },
+  {
+   "id": "tyres-3",
+   "topic": "tyres",
+   "fact": "At Monza 2025 he started 14th on hard tyres and finished seventh, calling it one of his best Sundays of the year for balance.",
+   "sure": "single",
+   "sources": [
+    "WSTRAT"
+   ],
+   "as_of": "September 2025"
+  },
+  {
+   "id": "preparation-1",
+   "topic": "preparation",
+   "fact": "He works on data, onboard video and laps run in his mind, and leaves at least 45 minutes before driving free of other things.",
+   "sure": "firm",
+   "sources": [
+    "HP-ALB"
+   ],
+   "at": {
+    "HP-ALB": "19:27"
+   },
+   "as_of": "November 2023"
+  },
+  {
+   "id": "preparation-2",
+   "topic": "preparation",
+   "fact": "In 2023 he did the simulator on Monday or Tuesday, while the last race was still fresh, finishing at six or seven and leaving the seat only for lunch.",
+   "sure": "firm",
+   "sources": [
+    "HP-ALB"
+   ],
+   "at": {
+    "HP-ALB": "14:00"
+   },
+   "as_of": "November 2023"
+  },
+  {
+   "id": "preparation-3",
+   "topic": "preparation",
+   "fact": "He practises starts by the hundred on a rig, 300 to 400 of them, aiming to repeat the clutch release within a millimetre.",
+   "sure": "firm",
+   "sources": [
+    "HP-ALB"
+   ],
+   "at": {
+    "HP-ALB": "26:53"
+   },
+   "as_of": "November 2023"
+  },
+  {
+   "id": "preparation-4",
+   "topic": "preparation",
+   "fact": "He drives rally cars, GT cars and karts between races to sharpen his feel for a car.",
+   "sure": "firm",
+   "sources": [
+    "BTG-ALB"
+   ],
+   "at": {
+    "BTG-ALB": "35:41"
+   },
+   "as_of": "June 2026"
+  },
+  {
+   "id": "preparation-5",
+   "topic": "preparation",
+   "fact": "He prepares for media questions beforehand so they do not take his attention from driving.",
+   "sure": "firm",
+   "sources": [
+    "HP-ALB"
+   ],
+   "at": {
+    "HP-ALB": "17:16"
+   },
+   "as_of": "November 2023"
+  },
+  {
+   "id": "working-1",
+   "topic": "working",
+   "fact": "He says that at Red Bull he could feel a problem but lacked the engineering knowledge to say why. Learning what he calls the car's language is what later gave him lap time.",
+   "sure": "firm",
+   "sources": [
+    "BTG-ALB"
+   ],
+   "at": {
+    "BTG-ALB": "28:23"
+   },
+   "as_of": "June 2026"
+  },
+  {
+   "id": "working-2",
+   "topic": "working",
+   "fact": "He describes his growth as going from reacting to a car to directing where it should go.",
+   "sure": "firm",
+   "sources": [
+    "BTG-ALB"
+   ],
+   "at": {
+    "BTG-ALB": "30:33"
+   },
+   "as_of": "June 2026"
+  },
+  {
+   "id": "working-3",
+   "topic": "working",
+   "fact": "James Urwin was his race engineer for all five Williams seasons, to Abu Dhabi 2026, and now moves to a factory job. No successor had been named by December 2026.",
+   "sure": "firm",
+   "sources": [
+    "RNURWIN",
+    "PFENG",
+    "WSAT"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "working-4",
+   "topic": "working",
+   "fact": "At Williams the two cars sometimes run completely different set-up philosophies in first practice, not for pace but to find the car's working window, then compare.",
+   "sure": "firm",
+   "sources": [
+    "BTG-ALB"
+   ],
+   "at": {
+    "BTG-ALB": "19:19"
+   },
+   "as_of": "June 2026"
+  },
+  {
+   "id": "working-5",
+   "topic": "working",
+   "fact": "He says what he learnt from Sainz is mostly outside the car: how to run meetings, simulator development and practice programmes.",
+   "sure": "single",
+   "sources": [
+    "TRSAIIMP"
+   ],
+   "as_of": "December 2025"
+  },
+  {
+   "id": "working-6",
+   "topic": "working",
+   "fact": "From mid-2026 he set himself to drive and let the engineers engineer, and felt his weekends improve.",
+   "sure": "single",
+   "sources": [
+    "TRNEUT"
+   ],
+   "as_of": "August 2026"
+  },
+  {
+   "id": "speech-1",
+   "topic": "speech",
+   "fact": "He names self-awareness as his strength, and says he switches off negative thoughts because they make him slower.",
+   "sure": "firm",
+   "sources": [
+    "HP-ALB"
+   ],
+   "at": {
+    "HP-ALB": "50:11"
+   },
+   "as_of": "November 2023"
+  },
+  {
+   "id": "speech-2",
+   "topic": "speech",
+   "fact": "He explains with everyday images, a mouse set too sensitive, a grey box at the back of the head, and usually offers the car's part and his own part together. Our reading of several interviews.",
+   "sure": "inferred",
+   "sources": [
+    "HP-ALB-CLIP",
+    "TRNEUT",
+    "RN3WHEEL"
+   ],
+   "at": {
+    "HP-ALB-CLIP": "0:54"
+   }
+  },
+  {
+   "id": "career-1",
+   "topic": "career",
+   "fact": "He raced for Red Bull beside Max Verstappen, lost the seat for 2021, raced a GT3 car in the DTM, and returned with Williams in 2022.",
+   "sure": "firm",
+   "sources": [
+    "F1ALBEX",
+    "HP-ALB"
+   ],
+   "at": {
+    "HP-ALB": "37:21"
+   }
+  },
+  {
+   "id": "career-2",
+   "topic": "career",
+   "fact": "In 2025 he outscored Sainz 73 to 64: 70 points came in the first 16 rounds, with four fifth places, and only three after.",
+   "sure": "single",
+   "sources": [
+    "TRSAIIMP",
+    "TRSAIBAD"
+   ],
+   "as_of": "December 2025"
+  },
+  {
+   "id": "career-3",
+   "topic": "career",
+   "fact": "He stays for 2027. Williams called the August 2026 news an extension; The Race understands no new contract was agreed, only exit clauses settled in the one he had.",
+   "sure": "firm",
+   "sources": [
+    "F1STICK",
+    "TRDEALALB"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "He finished 2026 with five points: eighth in Monaco and tenth in Miami.",
+   "sure": "firm",
+   "sources": [
+    "F1RESALB"
+   ],
+   "as_of": "season 2026"
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "He retired six times in 2026, was not classified in Barcelona, and did not start in China or Las Vegas.",
+   "sure": "firm",
+   "sources": [
+    "F1EOY",
+    "F1RESALB"
+   ],
+   "as_of": "season 2026"
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "In Las Vegas he was wheeled off the grid just before the start with heat damage from overheating brakes. He was due to start 14th.",
+   "sure": "single",
+   "sources": [
+    "RNDNS"
+   ],
+   "as_of": "season 2026"
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "In Montreal 2026 he hit a groundhog and damaged the car heavily. He says repair costs hurt most under the budget cap in the first year of new rules.",
+   "sure": "firm",
+   "sources": [
+    "BTG-ALB"
+   ],
+   "at": {
+    "BTG-ALB": "14:22"
+   },
+   "as_of": "June 2026"
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "He says Vowles told him in December 2025 that the car was going overweight and late, though the scale of the fall still surprised him.",
+   "sure": "firm",
+   "sources": [
+    "RNEX1",
+    "BTG-VOW"
+   ],
+   "at": {
+    "BTG-VOW": "33:11"
+   },
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-6",
+   "topic": "season",
+   "fact": "He judges it his toughest year with Williams and one of the most mentally demanding of his career.",
+   "sure": "firm",
+   "sources": [
+    "F1ALBEX",
+    "F1SAIHL"
+   ],
+   "as_of": "season 2026"
+  },
+  {
+   "id": "kit-1",
+   "topic": "kit",
+   "fact": "His 23 is half of 46, the number of his childhood hero, the motorcycle racer Valentino Rossi; it is also the day he was born.",
+   "sure": "firm",
+   "sources": [
+    "F1NUM",
+    "WA100"
+   ]
+  },
+  {
+   "id": "kit-2",
+   "topic": "kit",
+   "fact": "For his 100th Grand Prix, Austin 2024, he wore a near copy of his first karting helmet, itself modelled on Rossi's.",
+   "sure": "firm",
+   "sources": [
+    "WA100"
+   ]
+  },
+  {
+   "id": "kit-3",
+   "topic": "kit",
+   "fact": "He wore a helmet after Nigel Mansell's 1992 one at Barcelona 2026, and one designed by his race engineer's children in Abu Dhabi.",
+   "sure": "firm",
+   "sources": [
+    "F1HELMET",
+    "RNURWIN",
+    "PFENG"
+   ],
+   "as_of": "season 2026"
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "The Race ranked him 20th of the 2026 drivers, second best at Williams, but perhaps the unluckiest of all; when both ran, Sainz was ahead only 51.5 per cent of the time.",
+   "sure": "single",
+   "sources": [
+    "TRRANK"
+   ],
+   "as_of": "season 2026"
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "Motor Sport judged that he struggled to find confidence in the FW48 and often could not match Sainz.",
+   "sure": "single",
+   "sources": [
+    "MSMSTALL"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "Peter Windsor argues that Verstappen's comments on the front end were no use to Albon, because Verstappen turns in very wide and late. That is Windsor's reading.",
+   "sure": "single",
+   "sources": [
+    "WINDSOR-2"
+   ],
+   "at": {
+    "WINDSOR-2": "9:21"
+   },
+   "as_of": "2026"
+  },
+  {
+   "id": "views-4",
+   "topic": "views",
+   "fact": "He said in 2025 that people had dismissed his results because of weaker team mates, and that Sainz gave him a credible measure.",
+   "sure": "single",
+   "sources": [
+    "F1I"
+   ],
+   "as_of": "July 2025"
+  }
+ ],
+ "not_found": [
+  "Published 2026 telemetry of his braking, minimum speed and throttle; the traces used are from China 2025 and the throttle remark is an analyst's.",
+  "His race engineer for 2027; Williams said it would be named later.",
+  "His brake bias, differential and energy settings.",
+  "What exactly changed in his driving in the second half of 2026.",
+  "The cause of each of the six retirements, race by race, from one official source.",
+  "The stewards' reasoning, if any, on the Austin contact with Alonso."
+ ],
+ "not_read": [
+  "Autosport, Motorsport.com and Racer refused automated reading.",
+  "A search would have been needed for Thai-language interviews and for engineers' accounts of his driving, James Urwin's above all.",
+  "The July 2025 Beyond The Grid episode was read only as F1i's written report, not as captions.",
+  "The search allowance ran out early, so pages were reached by following links."
+ ]
+}

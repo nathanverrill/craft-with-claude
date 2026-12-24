@@ -1,0 +1,6 @@
+{
+  "name": "f1-grid",
+  "description": "Reference agents for the 11 Formula 1 teams and 23 drivers of 2026-27, for Craft with Claude: over 2,200 facts from interviews, transcripts, technical articles and official pages, each with an id, how sure it is, its sources and the minute in a video. A shared script turns the facts used into a list of sources.",
+  "version": "1.0.0",
+  "license": "MIT"
+}

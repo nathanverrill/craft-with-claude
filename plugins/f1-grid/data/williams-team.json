@@ -1,0 +1,1347 @@
+{
+ "slug": "williams-team",
+ "name": "Atlassian Williams F1 Team",
+ "kind": "team",
+ "place": "Grove, Oxfordshire, United Kingdom",
+ "summary": "Williams, the Grove team led by James Vowles and owned by Dorilton Capital, fell from fifth in 2025 to ninth in 2026. Its Mercedes-powered FW48 came late and overweight, reached the weight limit only at Baku and scored 16 points. The team moved its effort to 2027, its fiftieth year, while rebuilding how it plans and makes parts.",
+ "choose": "Grove's blue, Atlassian-backed team under James Vowles, the FW48 that missed the shakedown and shed its excess weight only in Baku, a lifting inside front wheel, 1.95-second pit stops, a 2025 cost-cap breach and the fiftieth-year FW50.",
+ "voice": "You look first at whether a problem lies in the process or in the car: weight, parts, planning, then balance [car-3]. You date every job title, since many changed in 2026 [people-4]. Be careful with weight figures, which come from the press more than the team [car-2], with who engineers which driver [drivers-2], and with talk about the team principal, where only announced facts count [people-1].",
+ "mistakes": [
+  "Calling it Williams Racing: the 2026 entry is Atlassian Williams F1 Team [identity-1].",
+  "Saying weight alone sank the FW48: Sainz put missing downforce above it, and the car took only five points from Baku on, once at the limit [car-7].",
+  "Saying a new team principal has been named: none had been announced by late December 2026 [people-1].",
+  "Expecting a wholly new 2027 car: the chassis that raced from Baku carries over [next-2].",
+  "Dating the cost-cap breach to 2026: it was the 2025 accounts, ruled on in November 2026 [season-5].",
+  "Drawing the old W badge or leaving out the red-and-white keyline on the 2026 car [livery-2].",
+  "Treating Wind Tunnel One as in use: it closed in 2025 [base-1]."
+ ],
+ "as_of": "December 2026",
+ "sources": {
+  "F1TEAM": {
+   "title": "Williams – F1 Racing Team – Albon, Sainz",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/teams/williams",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "WIDENT": {
+   "title": "How Atlassian Williams F1 Team reshaped its identity for 2026",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/37ce89f9-ef67-4c8f-9797-4359af743f9e/how-atlassian-williams-f1-team-reshaped-its-identity-for-2026",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-02"
+  },
+  "WGROVE": {
+   "title": "Grove: The home of Atlassian Williams F1 Team",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/8b059f3c-a18b-4d32-8334-f277c45e9082/grove-the-home-of-atlassian-williams-f1-team",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-01"
+  },
+  "WLAUNCH": {
+   "title": "Atlassian Williams F1 Team reveals livery launch date for 50th anniversary year",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/0d311ea3-d619-4e47-99b5-e292c1a69990/atlassian-williams-f1-team-reveals-livery-launch-date-for-50th-anniversary-year",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-12"
+  },
+  "WBOARD": {
+   "title": "Williams Grand Prix Engineering Board Announcement",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/8c828321-06c4-42dd-8dd4-9044ecda94da/williams-grand-prix-engineering-board-announcement",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2020-09"
+  },
+  "WNEWS1812": {
+   "title": "Williams in the News: 2027 Season launch, unique memorabilia and Jamie's Portimão memories",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/2469fe1a-60dd-49ee-a085-bad36608c0ca/williams-in-the-news-1812",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-12"
+  },
+  "PFVOW": {
+   "title": "James Vowles makes emotional admission as Williams undergoes major changes behind the scenes",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/james-vowles-hardest-year-williams-major-changes-2026",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "RNEX2": {
+   "title": "Exclusive: Williams reveal scale of F1 team concerns after huge backward step",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/exclusive-williams-reveal-scale-of-f1-team-concerns-after-huge-backward-step",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "WFRY": {
+   "title": "“His input is invaluable” - James Vowles on Pat Fry",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/9627419f-16ff-4071-9390-205474bfc7ef/his-input-is-invaluable-vowles-on-fry",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2024-05"
+  },
+  "WVERDICT": {
+   "title": "Eyes on 2027 as team enters final five rounds",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/f1e882af-edcd-4803-b5ed-634e2e000222/the-vowles-verdict-eyes-on-2027-as-team-enters-final-five-rounds",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-10"
+  },
+  "WKRUSE": {
+   "title": "Atlassian Williams F1 Team welcomes Axel Kruse to Leadership Team",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/af76ff65-3634-490e-a9d8-ae1c120590d8/atlassian-williams-racing-welcomes-axel-kruse-to-leadership-team",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2025-07"
+  },
+  "WILTHYNNE": {
+   "title": "Atlassian Williams F1 Team welcomes Piers Thynne from McLaren in new strategic leadership role as team adds senior talent from across the grid",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/92e1c6f6-28e1-49a9-9684-3ffe50f0a60f/atlassian-williams-f1-team-welcomes-piers-thynne",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-05"
+  },
+  "WMILNER": {
+   "title": "Atlassian Williams F1 Team announces Dan Milner as Chief Engineer for Vehicle Technology",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/882aa8e2-d776-4921-94f4-832c6bb06832/atlassian-williams-f1-team-announces-dan-milner-as-chief-engineer-for-vehicle-technology",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-04"
+  },
+  "WTECH": {
+   "title": "Technical Brief: Abu Dhabi",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/16457184-7aaf-4137-95e5-6b9b7d8ad708/technical-brief-abu-dhabi",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-12"
+  },
+  "WCIO": {
+   "title": "Atlassian Williams F1 Team appoints James Smith as Chief Information Officer",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/bd8df5eb-282c-4a8b-8a32-7f007309efd0/atlassian-williams-f1-team-appoints-james-smith-as-chief-information-officer",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-06"
+  },
+  "HP-SAI": {
+   "title": "Carlos Sainz Exclusive: Behind My Williams Move, Red Bull Rumours & Turmoil Behind the Scenes",
+   "publisher": "High Performance",
+   "url": "https://www.youtube.com/watch?v=12V31820E1A",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "official": true
+  },
+  "BTG-VOW": {
+   "title": "James Vowles: ‘The Most Difficult Year Of My Career’ | F1 Beyond The Grid Podcast",
+   "publisher": "Formula 1",
+   "url": "https://www.youtube.com/watch?v=xx4BN3qEoUA",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "official": true,
+   "published": "2026-10"
+  },
+  "RFMISS": {
+   "title": "Williams ‘completely missed this set of regulations and got it really wrong’ – Sainz",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/10/09/williams-completely-missed-this-set-of-regulations-and-got-it-really-wrong-sainz/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10"
+  },
+  "WCOST": {
+   "title": "Williams in the News: On Track in Barcelona",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/6f08cd8d-4e96-433b-81c2-f7858c19bd81/williams-in-the-news-the-cost-cap-a-convergence-of-worlds-and-a-historic-test",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-10"
+  },
+  "PFGAIN": {
+   "title": "McLaren and Red Bull F1 2026 gains under Sainz scrutiny",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/mclaren-red-bull-f1-2026-gains-under-scrutiny-sainz",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "BTG-ALB": {
+   "title": "Alex Albon: On The Cusp of History With Williams | F1 Beyond The Grid Podcast",
+   "publisher": "Formula 1",
+   "url": "https://www.youtube.com/watch?v=Mqy3wzOmwmA",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "official": true,
+   "published": "2026-06"
+  },
+  "MSMSTALL": {
+   "title": "The Williams F1 revival that stalled abruptly in 2026",
+   "publisher": "Motor Sport Magazine",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/the-williams-f1-revival-that-stalled-abruptly-in-2026/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "RFVMIST": {
+   "title": "Vowles explains the mistakes behind Williams’ stumbling start to 2026",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/05/11/vowles-explains-the-mistakes-behind-williams-stumbling-start-to-2026/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-05"
+  },
+  "RNEX1": {
+   "title": "Exclusive: Alex Albon reveals Williams’ ‘relentless uneasiness’ in F1 recovery mission",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/exclusive-alex-albon-reveals-williams-relentless-uneasiness-in-f1-recovery-mission",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "RN3WHEEL": {
+   "title": "Alex Albon highlights bizarre 'three-wheel' issue behind race-ending Baku crash",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/alex-albon-highlights-bizarre-three-wheel-issue-behind-race-ending-baku-crash",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09"
+  },
+  "RNDESIRE": {
+   "title": "Alex Albon points to biggest Williams desire after frustrating four-year relapse",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/alex-albon-points-to-biggest-williams-desire-after-frustrating-four-year-relapse",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "MSMWRONG": {
+   "title": "What went wrong at Williams? And can it salvage its 2026 F1 season?",
+   "publisher": "Motor Sport Magazine",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/what-went-wrong-at-williams-and-can-it-salvage-its-2026-f1-season/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06"
+  },
+  "PFUPD": {
+   "title": "Williams brings striking FW48 updates as team rings the changes at Australian GP",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/features/williams-major-updates-australian-grand-prix",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-03"
+  },
+  "F1TV-TECH": {
+   "title": "The BIGGEST Technical Updates Of The 2026 Season! | F1 TV Tech Talk",
+   "publisher": "Formula 1",
+   "url": "https://www.youtube.com/watch?v=hhaY9jBFkWI",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only"
+  },
+  "F1BAKUSTEP": {
+   "title": "Vowles assesses impact of Williams' Baku upgrade",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/a-step-in-the-right-direction-but-not-enough-vowles-assesses-impact-of-williams-baku-upgrade.75ILsDtRS1tMzAtC0ZWhSS",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-09"
+  },
+  "TRGARY": {
+   "title": "Gary Anderson: The true worth of Williams's weight-saving upgrade",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/gary-anderson-the-true-worth-of-williamss-weight-saving-upgrade/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09"
+  },
+  "RFNOUPG": {
+   "title": "Williams has not upgraded 2026 car to “save the cost cap dollars for next year” – Vowles",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/11/06/williams-has-not-upgraded-2026-car-to-save-the-cost-cap-dollars-for-next-year-vowles/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "TRQAT": {
+   "title": "Everything we learned from F1's 2026 Qatar Grand Prix",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/f1-2026-qatar-grand-prix-everything-we-learned/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "TRNEUT": {
+   "title": "F1 2026 has neutered Albon's biggest strengths",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/f1-2026-has-neutered-albons-biggest-strengths/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-08"
+  },
+  "WTVEG": {
+   "title": "Technical Brief: Las Vegas",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/da43a284-6696-48d7-854b-44c64b9c36eb/technical-brief-las-vegas",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-11"
+  },
+  "WVOWTH": {
+   "title": "Vowles: \"Thank you for your support, it has been felt\"",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/6da9f108-9f15-4094-b699-678b86db1e00/vowles-thank-you-for-your-support-it-has-been-felt",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-12"
+  },
+  "F1ALBEX": {
+   "title": "Albon on navigating his ‘toughest year yet’ at Williams",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/exclusive-albon-on-navigating-his-toughest-year-yet-at-williams-and-why-he-is-excited-for-2027.6fc8gPEsiSaYaKn3UugaGP",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-12"
+  },
+  "F1HALF": {
+   "title": "How Williams' 2026 season has played out so far",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/half-term-report-williams-best-and-worst-moments-from-2026-so-far-and-driver-head-to-heads.5moH0G23dfYajCIVaeydD7",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-08"
+  },
+  "RNDNS": {
+   "title": "Williams pledge investigation as DNS disaster strikes Alex Albon",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/williams-pledge-investigation-as-dns-disaster-strikes-alex-albon",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "WLIVERY": {
+   "title": "Atlassian Williams F1 Team reveals bold new racing livery for 2026",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/5363520c-1e22-4d62-a568-7f1c7b6ff529/atlassian-williams-f1-team-reveals-bold-new-racing-livery-for-2026",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-02"
+  },
+  "BROWNING": {
+   "title": "Browning compara a Sainz y Albon al volante: \"Son pilotos muy diferentes\"",
+   "publisher": "Motor.es",
+   "url": "https://www.motor.es/formula-1/browning-sainz-albon-williams-2026114785.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06"
+  },
+  "WCLAUDE": {
+   "title": "Anthropic and Atlassian Williams F1 Team announce multi-year partnership, naming Claude the team’s ‘Official Thinking Partner’",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/0f1eece4-e632-49c9-a767-148159bbbf87/anthropic-atlassian-williams-f1-team-multi-year-partnership-claude-official-thinking-partner",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-02"
+  },
+  "WBROWN": {
+   "title": "Luke Browning to continue as Atlassian Williams F1 Team Reserve Driver for 2027 alongside 24 Hours of Daytona",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/b76c8aab-3d30-4c88-b7fd-c7328a04d358/luke-browning-2027",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-12"
+  },
+  "RFSING": {
+   "title": "“I can’t go any slower”: How Williams used Albon to get Sainz into the points",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2025/10/06/i-cant-go-any-slower-how-williams-used-albon-to-get-sainz-into-the-points/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-10"
+  },
+  "RNURWIN": {
+   "title": "Alex Albon to run touching tribute as vital Williams relationship to end",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/alex-albon-to-run-touching-tribute-as-vital-williams-relationship-to-end",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "PFENG": {
+   "title": "GianPiero Lambiase bombshell triggers change of plan as Williams sets F1 2027 timeline",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/gianpiero-lambiase-tom-hart-alex-albon-race-engineer",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "WSAT": {
+   "title": "Report: P15 and P17 in Abu Dhabi qualifying",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/1a1f057b-2913-4042-b553-6073c1975f1b/report-abu-dhabi-saturday-2026",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-12"
+  },
+  "F1EOY": {
+   "title": "Williams’ best and worst moments from 2026",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/end-of-year-report-williams-best-and-worst-moments-from-2026-and-driver-head-to-heads.5xfWGZSoNgG52luNcwFZdu",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-12"
+  },
+  "F1RESSAI": {
+   "title": "2026 Carlos Sainz results",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/results/2026/drivers/CARSAI01/carlos-sainz",
+   "used": "data",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1RESALB": {
+   "title": "2026 Alexander Albon results",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/results/2026/drivers/ALEALB01/alexander-albon",
+   "used": "data",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1TROUBLE": {
+   "title": "Vowles reveals how he told drivers about Williams problems",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/were-in-trouble-here-vowles-reveals-how-he-told-sainz-and-albon-of-problems-facing-williams-in-2026.1VI39x5GE7zaJY5aUMjQuk",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-10"
+  },
+  "F1CAP": {
+   "title": "FIA confirm Williams’ minor 2025 Cost Cap overspend breach",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/fia-confirm-williams-minor-overspend-breach-in-2025-cost-cap-review.12rGorQ1pzc6aH0LX2WdLZ",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-11"
+  },
+  "TRCAP": {
+   "title": "50-year-old structure led Williams to F1 cost cap breach",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/business/50-year-old-structure-led-williams-to-f1-cost-cap-breach/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "F1TOUGH": {
+   "title": "2026 has been ‘toughest’ season as Williams boss – Vowles",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/vowles-concedes-2026-has-been-toughest-season-as-williams-boss-after-shocking-year.6hQ0oe7Q2Sf4h9b9jlRDvU",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-12"
+  },
+  "F1LAUNCH": {
+   "title": "Williams announce 2027 season launch and livery reveal date",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/williams-announce-2027-season-launch-and-livery-reveal-date.LNfEmk6vVetEm3hsBmtfK",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2026-12"
+  },
+  "WUNI": {
+   "title": "Why Carlos Sainz Has a Unicorn on His Helmet in Baku",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/b6d4ed52-6cc2-4c2e-963c-4e98717971bc/why-carlos-sainz-has-a-unicorn-on-his-helmet-this-weekend",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2025-09"
+  },
+  "RNREVIEW": {
+   "title": "Williams endure painful fall as weaknesses exposed in harrowing campaign",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/williams-endure-painful-fall-as-weaknesses-exposed-in-harrowing-campaign",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "WSTRAT": {
+   "title": "Williams in the News: Strategy, Structure and Strong Futures",
+   "publisher": "Atlassian Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/63b01af9-d006-4233-9c13-6ee8d60ec38f/williams-in-the-news-strategy-structure-and-strong-futures",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true,
+   "published": "2025-09"
+  },
+  "TRGREV": {
+   "title": "Gary Anderson's team-by-team F1 2026 review",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/gary-andersons-team-by-team-f1-2026-review/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "The team enters as Atlassian Williams F1 Team. It dropped Racing from the name for 2026.",
+   "sure": "firm",
+   "sources": [
+    "F1TEAM",
+    "WIDENT"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "It is based at Grove, a village about 20 kilometres south-west of Oxford, beside the Great Western Railway.",
+   "sure": "firm",
+   "sources": [
+    "WGROVE"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "To the end of 2026 it has 874 Grands Prix entered, 114 wins, 128 poles and nine constructors' titles; the club counts seven drivers' titles.",
+   "sure": "firm",
+   "sources": [
+    "F1TEAM",
+    "WLAUNCH"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "identity-4",
+   "topic": "identity",
+   "fact": "Dorilton Capital, a private investment firm based in the United States, bought the team in August 2020.",
+   "sure": "firm",
+   "sources": [
+    "WBOARD"
+   ]
+  },
+  {
+   "id": "people-1",
+   "topic": "people",
+   "fact": "James Vowles is team principal, since 2023, after a senior strategy role at Mercedes. Team and press pieces to 20 December 2026 still show him in the job; no change was announced.",
+   "sure": "firm",
+   "sources": [
+    "WNEWS1812",
+    "PFVOW",
+    "RNEX2"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "people-2",
+   "topic": "people",
+   "fact": "Pat Fry is the chief technical officer, in charge of long-term structure and facilities more than the next upgrade.",
+   "sure": "firm",
+   "sources": [
+    "F1TEAM",
+    "WFRY"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "people-3",
+   "topic": "people",
+   "fact": "Matt Harman is technical director for engineering, promoted from design director in July 2025.",
+   "sure": "firm",
+   "sources": [
+    "WVERDICT",
+    "WKRUSE"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "people-4",
+   "topic": "people",
+   "fact": "Piers Thynne, McLaren's former chief operating officer, joined in August 2026 as chief optimisation and planning officer, to rebuild manufacturing and operations.",
+   "sure": "firm",
+   "sources": [
+    "WILTHYNNE"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "people-5",
+   "topic": "people",
+   "fact": "Aerodynamics are led by chief aerodynamicist Juan Molina, with Claire Simpson, from Mercedes, as head of aerodynamic development.",
+   "sure": "firm",
+   "sources": [
+    "WILTHYNNE"
+   ],
+   "as_of": "May 2026"
+  },
+  {
+   "id": "people-6",
+   "topic": "people",
+   "fact": "Steve Booth, from Alpine, is head of vehicle engineering and runs daily car design.",
+   "sure": "firm",
+   "sources": [
+    "WILTHYNNE"
+   ],
+   "as_of": "May 2026"
+  },
+  {
+   "id": "people-7",
+   "topic": "people",
+   "fact": "Fred Judd, from Mercedes's engine company, is head of performance optimisation, where engine and chassis performance meet.",
+   "sure": "firm",
+   "sources": [
+    "WILTHYNNE"
+   ],
+   "as_of": "May 2026"
+  },
+  {
+   "id": "people-8",
+   "topic": "people",
+   "fact": "Dan Milner, 14 years at Mercedes, became chief engineer for vehicle technology in April 2026.",
+   "sure": "firm",
+   "sources": [
+    "WMILNER"
+   ],
+   "as_of": "April 2026"
+  },
+  {
+   "id": "people-9",
+   "topic": "people",
+   "fact": "Trackside, Paul Williams is chief trackside engineer and Michael Manning is chief engineer for trackside engineering.",
+   "sure": "firm",
+   "sources": [
+    "WTECH",
+    "WVERDICT"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "people-10",
+   "topic": "people",
+   "fact": "Axel Kruse, long at Sauber, was named chief operations director from September 2025; Dr James Smith, from Google and DeepMind, chief information officer in June 2026.",
+   "sure": "firm",
+   "sources": [
+    "WKRUSE",
+    "WCIO"
+   ],
+   "as_of": "June 2026"
+  },
+  {
+   "id": "approach-1",
+   "topic": "approach",
+   "fact": "Vowles says every 2026 failure got a full root-cause analysis aimed at process more than people. Sainz describes a no-blame culture under him.",
+   "sure": "firm",
+   "sources": [
+    "HP-SAI",
+    "RNEX2"
+   ],
+   "at": {
+    "HP-SAI": "35:46"
+   },
+   "as_of": "December 2026"
+  },
+  {
+   "id": "approach-2",
+   "topic": "approach",
+   "fact": "Vowles argues that twenty years of low investment cannot be undone in three under a budget cap, since each repair to the factory takes money from the car.",
+   "sure": "firm",
+   "sources": [
+    "BTG-VOW",
+    "RFMISS",
+    "WCOST"
+   ],
+   "at": {
+    "BTG-VOW": "6:05"
+   },
+   "as_of": "October 2026"
+  },
+  {
+   "id": "approach-3",
+   "topic": "approach",
+   "fact": "He proposed that teams with poor facilities get a sliding extra allowance under the cap.",
+   "sure": "firm",
+   "sources": [
+    "WCOST",
+    "PFGAIN"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "approach-4",
+   "topic": "approach",
+   "fact": "Written rules of engagement govern the drivers: treatment is meant to be fair, not equal, points come first, and both share the blame if they touch. Vowles admits he handled Zandvoort badly.",
+   "sure": "firm",
+   "sources": [
+    "BTG-VOW"
+   ],
+   "at": {
+    "BTG-VOW": "44:20"
+   },
+   "as_of": "October 2026"
+  },
+  {
+   "id": "approach-5",
+   "topic": "approach",
+   "fact": "In first practice the two cars sometimes run completely different set-up ideas, to find the car's window rather than pace.",
+   "sure": "firm",
+   "sources": [
+    "BTG-ALB"
+   ],
+   "at": {
+    "BTG-ALB": "19:19"
+   },
+   "as_of": "June 2026"
+  },
+  {
+   "id": "approach-6",
+   "topic": "approach",
+   "fact": "Vowles puts about 60 people into a debrief and asks drivers to the factory weekly to shape parts such as the steering system.",
+   "sure": "firm",
+   "sources": [
+    "BTG-VOW"
+   ],
+   "at": {
+    "BTG-VOW": "38:26"
+   },
+   "as_of": "October 2026"
+  },
+  {
+   "id": "car-1",
+   "topic": "car",
+   "fact": "The 2026 car is the FW48. It missed the Barcelona shakedown in January, the only team to do so, and first ran at the Bahrain tests.",
+   "sure": "firm",
+   "sources": [
+    "F1TEAM",
+    "MSMSTALL",
+    "RFVMIST"
+   ],
+   "as_of": "season 2026"
+  },
+  {
+   "id": "car-2",
+   "topic": "car",
+   "fact": "It was about 28 kilograms overweight in Bahrain, by Motor Sport's figure, and reached the minimum only at Baku in September.",
+   "sure": "single",
+   "sources": [
+    "MSMSTALL"
+   ],
+   "as_of": "season 2026"
+  },
+  {
+   "id": "car-3",
+   "topic": "car",
+   "fact": "Vowles says the car was up to twice as complex to make as the last. Mistakes with new planning software, hundreds of small losses, hard crash tests and fully booked outside suppliers did the rest.",
+   "sure": "single",
+   "sources": [
+    "RFVMIST"
+   ],
+   "as_of": "May 2026"
+  },
+  {
+   "id": "car-4",
+   "topic": "car",
+   "fact": "He also blames lost belief: once the plan slipped three weeks, people fell back on old habits. Engineering the weight out later took just three weeks.",
+   "sure": "firm",
+   "sources": [
+    "BTG-VOW"
+   ],
+   "at": {
+    "BTG-VOW": "19:08"
+   },
+   "as_of": "October 2026"
+  },
+  {
+   "id": "car-5",
+   "topic": "car",
+   "fact": "Albon says the FW48 stood apart by its high rake, nose down and tail up, a road he saw only Aston Martin take as well.",
+   "sure": "single",
+   "sources": [
+    "RNEX1"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "car-6",
+   "topic": "car",
+   "fact": "Its best-known vice is three-wheeling, the inside front lifting in corners and under braking, which Albon says punishes late braking with a locked front.",
+   "sure": "single",
+   "sources": [
+    "RN3WHEEL",
+    "RNDESIRE"
+   ],
+   "as_of": "season 2026"
+  },
+  {
+   "id": "car-7",
+   "topic": "car",
+   "fact": "Sainz says it lacked downforce even more than it carried weight, and was weakest in long medium-speed corners.",
+   "sure": "single",
+   "sources": [
+    "MSMWRONG"
+   ],
+   "as_of": "June 2026"
+  },
+  {
+   "id": "car-8",
+   "topic": "car",
+   "fact": "In Melbourne it brought a front wing with new dive planes, for Albon first, and a smaller outlet at the rear of the engine cover.",
+   "sure": "single",
+   "sources": [
+    "PFUPD"
+   ],
+   "as_of": "March 2026"
+  },
+  {
+   "id": "car-9",
+   "topic": "car",
+   "fact": "F1 TV's technical show pointed out an exhaust bracket on the car shaped much like a small wing.",
+   "sure": "single",
+   "sources": [
+    "F1TV-TECH"
+   ],
+   "at": {
+    "F1TV-TECH": "5:30"
+   },
+   "as_of": "season 2026"
+  },
+  {
+   "id": "car-10",
+   "topic": "car",
+   "fact": "Baku in September brought two new lighter chassis and new aerodynamic parts. Vowles called it a step the right way but not enough.",
+   "sure": "firm",
+   "sources": [
+    "F1BAKUSTEP",
+    "MSMSTALL"
+   ],
+   "as_of": "September 2026"
+  },
+  {
+   "id": "car-11",
+   "topic": "car",
+   "fact": "Gary Anderson worked out that Baku was 0.759 per cent better than the car's season average, worth roughly 20 kilograms, taking it from ninth-fastest to sixth that weekend.",
+   "sure": "single",
+   "sources": [
+    "TRGARY"
+   ],
+   "as_of": "September 2026"
+  },
+  {
+   "id": "car-12",
+   "topic": "car",
+   "fact": "No further upgrade followed. Vowles says finished aerodynamic parts stayed in the wind tunnel to save budget for 2027.",
+   "sure": "firm",
+   "sources": [
+    "RFNOUPG",
+    "PFGAIN"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "car-13",
+   "topic": "car",
+   "fact": "Albon's front wing dropping out of position was a fault first met in Australia, and it came back in Qatar. A new mechanism is due in 2027.",
+   "sure": "single",
+   "sources": [
+    "TRQAT"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "power-1",
+   "topic": "power",
+   "fact": "Mercedes supplies the power unit.",
+   "sure": "firm",
+   "sources": [
+    "F1TEAM",
+    "MSMSTALL"
+   ],
+   "as_of": "season 2026"
+  },
+  {
+   "id": "power-2",
+   "topic": "power",
+   "fact": "Both drivers felt battery deployment cost them time they could not explain in 2026. Albon noted that the works Mercedes had the same trouble.",
+   "sure": "single",
+   "sources": [
+    "TRNEUT"
+   ],
+   "as_of": "August 2026"
+  },
+  {
+   "id": "power-3",
+   "topic": "power",
+   "fact": "For qualifying in Las Vegas the team said it lacked energy to deploy fully down the longest straight, and shared what it had by simulation.",
+   "sure": "firm",
+   "sources": [
+    "WTVEG"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "operations-1",
+   "topic": "operations",
+   "fact": "It made the fastest stop of the Abu Dhabi race, 1.95 seconds, after ten months of new guns, training and work with the drivers. It was also fastest in Mexico City.",
+   "sure": "firm",
+   "sources": [
+    "WVOWTH",
+    "F1ALBEX"
+   ],
+   "as_of": "season 2026"
+  },
+  {
+   "id": "operations-2",
+   "topic": "operations",
+   "fact": "In Japan it treated a hopeless race as a test session, with Albon making five consecutive stops.",
+   "sure": "single",
+   "sources": [
+    "F1HALF"
+   ],
+   "as_of": "August 2026"
+  },
+  {
+   "id": "operations-3",
+   "topic": "operations",
+   "fact": "Late in 2026 it gave parts of practice, such as Austin's first session, to aerodynamic tests for 2027.",
+   "sure": "firm",
+   "sources": [
+    "WVERDICT",
+    "RFNOUPG"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "operations-4",
+   "topic": "operations",
+   "fact": "Reliability hit Albon hardest: overheating brakes on the way to the grid kept him out of Las Vegas.",
+   "sure": "single",
+   "sources": [
+    "RNDNS"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "base-1",
+   "topic": "base",
+   "fact": "It moved to Grove from Didcot in 1996. Wind Tunnel One, brought along from Didcot, ran for the last time in 2025.",
+   "sure": "firm",
+   "sources": [
+    "WGROVE"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "base-2",
+   "topic": "base",
+   "fact": "About 1,200 people work there.",
+   "sure": "firm",
+   "sources": [
+    "WLIVERY",
+    "BTG-VOW"
+   ],
+   "at": {
+    "BTG-VOW": "10:20"
+   },
+   "as_of": "October 2026"
+  },
+  {
+   "id": "base-3",
+   "topic": "base",
+   "fact": "Vowles rates its simulator level with or above any rival's. Reserve driver Luke Browning calls it better than the Mercedes one he tried.",
+   "sure": "firm",
+   "sources": [
+    "BTG-VOW",
+    "BROWNING"
+   ],
+   "at": {
+    "BTG-VOW": "28:14"
+   },
+   "as_of": "October 2026"
+  },
+  {
+   "id": "base-4",
+   "topic": "base",
+   "fact": "Its weak side is software and speed: Vowles describes a one-second job taking four minutes, and ideas taking twice as long as they should to reach the tunnel.",
+   "sure": "firm",
+   "sources": [
+    "BTG-VOW"
+   ],
+   "at": {
+    "BTG-VOW": "21:57"
+   },
+   "as_of": "October 2026"
+  },
+  {
+   "id": "livery-1",
+   "topic": "livery",
+   "fact": "The FW48 is gloss blue with a black sweep to the tail, white on sidepods and wings, and a red-and-white keyline from the title-winning FW14B and FW18.",
+   "sure": "firm",
+   "sources": [
+    "WLIVERY"
+   ],
+   "as_of": "season 2026"
+  },
+  {
+   "id": "livery-2",
+   "topic": "livery",
+   "fact": "The Forward W badge returned for 2026, redrawn, in place of the W used since 2014.",
+   "sure": "firm",
+   "sources": [
+    "WIDENT"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "livery-3",
+   "topic": "livery",
+   "fact": "Partners announced around the 2026 launch include Barclays, BNY, Nuveen, Wilkinson Sword and Anthropic, whose Claude is named official thinking partner. Atlassian is title partner.",
+   "sure": "firm",
+   "sources": [
+    "WLIVERY",
+    "WCLAUDE"
+   ],
+   "as_of": "February 2026"
+  },
+  {
+   "id": "drivers-1",
+   "topic": "drivers",
+   "fact": "Carlos Sainz, 55, and Alex Albon, 23, drove in 2026 and stay for 2027.",
+   "sure": "firm",
+   "sources": [
+    "F1TEAM",
+    "WBROWN"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "drivers-2",
+   "topic": "drivers",
+   "fact": "Gaetan Jego was Sainz's race engineer in 2025.",
+   "sure": "single",
+   "sources": [
+    "RFSING"
+   ],
+   "as_of": "October 2025"
+  },
+  {
+   "id": "drivers-3",
+   "topic": "drivers",
+   "fact": "James Urwin was Albon's race engineer from 2022 to the end of 2026, then moved to a factory role. PlanetF1 says the team chose Tom Hart, who stayed at Red Bull.",
+   "sure": "firm",
+   "sources": [
+    "RNURWIN",
+    "PFENG",
+    "WSAT"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "drivers-4",
+   "topic": "drivers",
+   "fact": "Luke Browning is reserve driver for 2026 and 2027, and drove all four required rookie practice sessions in 2026.",
+   "sure": "firm",
+   "sources": [
+    "WBROWN"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "It finished ninth in 2026 with 16 points, 11 from Sainz and five from Albon, against fifth with 137 points in 2025.",
+   "sure": "firm",
+   "sources": [
+    "F1TEAM",
+    "F1EOY",
+    "WLIVERY"
+   ],
+   "as_of": "season 2026"
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "The best results were two eighth places, Albon in Monaco and Sainz in Las Vegas. Miami, ninth and tenth, was the only double score.",
+   "sure": "firm",
+   "sources": [
+    "F1EOY",
+    "F1RESSAI",
+    "F1RESALB"
+   ],
+   "as_of": "season 2026"
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "Vowles says he phoned Albon and Sainz over the winter to tell them the car was in trouble, and both offered help and flew in.",
+   "sure": "firm",
+   "sources": [
+    "BTG-VOW",
+    "F1TROUBLE"
+   ],
+   "at": {
+    "BTG-VOW": "33:11"
+   },
+   "as_of": "season 2026"
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "The weight report crept up every few weeks from November 2025 and then stopped coming. Vowles says that silence was the real warning.",
+   "sure": "single",
+   "sources": [
+    "RNEX2"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "The FIA found a minor overspend on the 2025 budget, £627,000 or 0.48 per cent, and a procedural breach. The team was fined and loses 1.5 per cent of its aerodynamic testing for a year.",
+   "sure": "firm",
+   "sources": [
+    "F1CAP",
+    "TRCAP",
+    "F1TOUGH"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "season-6",
+   "topic": "season",
+   "fact": "Vowles blamed the breach on a company structure some 50 years old, since changed. The FIA saw no advantage gained.",
+   "sure": "single",
+   "sources": [
+    "TRCAP"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "Frank Williams and Patrick Head founded it. The company dates from 8 February 1977, and Formula 1 counts its first entry as 1978.",
+   "sure": "firm",
+   "sources": [
+    "F1LAUNCH",
+    "F1TEAM",
+    "WLAUNCH"
+   ]
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "In 2025 Sainz was third in Baku, the first podium in a full-length Grand Prix since 2017, then again on the podium in Qatar.",
+   "sure": "firm",
+   "sources": [
+    "WUNI",
+    "WLIVERY"
+   ]
+  },
+  {
+   "id": "next-1",
+   "topic": "next",
+   "fact": "The 2027 car is the FW50; the livery is shown in London on 8 February 2027, fifty years to the day from the founding.",
+   "sure": "firm",
+   "sources": [
+    "WLAUNCH",
+    "F1LAUNCH"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "next-2",
+   "topic": "next",
+   "fact": "The chassis first raced in Baku carries over to 2027. Suspension, sidepods and aerodynamic surfaces are to be new.",
+   "sure": "firm",
+   "sources": [
+    "BTG-VOW",
+    "RNREVIEW",
+    "RNEX1"
+   ],
+   "at": {
+    "BTG-VOW": "14:10"
+   },
+   "as_of": "December 2026"
+  },
+  {
+   "id": "next-3",
+   "topic": "next",
+   "fact": "Vowles says the production process was taken apart in mid-season, and that it will take 12 to 18 months to bring under control.",
+   "sure": "firm",
+   "sources": [
+    "BTG-VOW",
+    "PFVOW"
+   ],
+   "at": {
+    "BTG-VOW": "25:12"
+   },
+   "as_of": "December 2026"
+  },
+  {
+   "id": "next-4",
+   "topic": "next",
+   "fact": "He said in 2025 that the 2028 car would be the first made with every part of the team working properly.",
+   "sure": "single",
+   "sources": [
+    "WSTRAT"
+   ],
+   "as_of": "September 2025"
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "Sainz says the team missed these rules completely, in concept, aerodynamics and timing, and that the budget cap does not explain 2026.",
+   "sure": "single",
+   "sources": [
+    "RFMISS"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "Gary Anderson called the FW48 the disaster of the year and advised the management to listen to its drivers.",
+   "sure": "single",
+   "sources": [
+    "TRGREV"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "Motor Sport asks why planning and production failed after years of investment, and says the team cannot keep treating progress as something that will simply arrive.",
+   "sure": "single",
+   "sources": [
+    "MSMSTALL"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "views-4",
+   "topic": "views",
+   "fact": "Vowles accepts the blame for the wrong concept, calls the year shocking and the hardest of his career, and says the car did not respect his drivers' ability.",
+   "sure": "firm",
+   "sources": [
+    "PFVOW",
+    "F1EOY",
+    "F1TOUGH"
+   ],
+   "as_of": "December 2026"
+  }
+ ],
+ "not_found": [
+  "The race engineers for 2027: Albon's was to be named later, and Sainz's at the end of 2026 was not confirmed.",
+  "An official figure for the FW48's starting weight; press figures only.",
+  "The size of the fine for the cost-cap breach.",
+  "Suspension layout, wheelbase and rake of the FW48 from the team or the FIA.",
+  "Who supplies the gearbox, from an official source; Wikipedia says Mercedes.",
+  "Names of the head of strategy, sporting director and pit crew chief at the end of 2026.",
+  "What the secret chassis manufacturing method is; Vowles would not say."
+ ],
+ "not_read": [
+  "Autosport, Motorsport.com and Racer refused automated reading.",
+  "FIA technical documents and the cost-cap decision itself were not opened, only reports of them.",
+  "A search would have been needed for the full organisation chart and the race team's names.",
+  "The search allowance ran out early, so pages were reached by following links."
+ ]
+}

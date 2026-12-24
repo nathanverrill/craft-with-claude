@@ -206,7 +206,7 @@ For anything more than a simple shape, name who should design and build it, in a
 
 > "Build Fallingwater on a lake that looks like Monet's water lilies. Have Trixie Mattel decorate the inside, and hang paintings by famous artists on the walls."
 
-Or name no one: Claude picks the builder whose style fits best. There are 113 agents, two of them reviewers (`anatomy` and `world-check`) and one a mapping expert (`gis`). Their skills are in `.claude/skills/` and their research in `docs/`. [docs/README.md](README.md) explains how they fit together and how to add one.
+Or name no one: Claude picks the builder whose style fits best. There are 172 agents, two of them reviewers (`anatomy` and `world-check`) and one a mapping expert (`gis`). Their skills are in `.claude/skills/` and their research in `docs/`. [docs/README.md](README.md) explains how they fit together and how to add one.
 
 | Kind                           | Agents                                                                                                             | What they do                                                                                  |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
@@ -244,6 +244,8 @@ How it fits together, briefly:
 | `painters` (3)       | `dali`, `lichtenstein`, `mondrian`                                                                                                               |
 | `formula-1` (6)      | `f1` checks the 2026 rules; `rwanda`, `mclaren`, `williams` and `partners` style the Rwanda circuit, team looks and partner displays; `adamsapple` (AdamsApple) converts real and game tracks to blocks at one to one and makes them race. Shared skills: `iceboat-circuit` (an ice-boat course, only when asked) and `f1-car` (an F1 car in blocks) |
 | `circuit-designers` (34) | People: `alan-wilson`, `barnard`, `berti`, `bowen`, `brawn`, `carsten`, `craig-wilson`, `fernandez`, `hellmund`, `hugenholtz`, `hughes`, `macdonald`, `noghes`, `peter-wright`, `pinheiro`, `puricelli`, `sanson`, `schwantz`, `sicking`, `symonds`, `tilke`, `wahl`, `whiting`, `willshire`, `wurz`, `zaffelli`. Firms: `aecom`, `asymptote`, `fabg`, `hok`, `iedm`, `klai`, `mirorivera`, `populous`. Each designs or reviews a racing circuit, its safety or its buildings in that person's or firm's way |
+| `circuits` (25) | `albert-park`, `bahrain`, `baku`, `bugesera`, `cota`, `hungaroring`, `interlagos`, `istanbul-park`, `jeddah`, `las-vegas`, `lusail`, `madring`, `marina-bay`, `mexico-city`, `miami`, `monaco`, `montreal`, `monza`, `portimao`, `red-bull-ring`, `shanghai`, `silverstone`, `spa`, `suzuka`, `yas-marina`. What is really at a circuit, how big, since when and according to whom, and the sources of what was built |
+| `f1-grid` (34) | `albon`, `alonso`, `alpine`, `antonelli`, `aston-martin`, `audi`, `bearman`, `bortoleto`, `bottas`, `cadillac`, `camara`, `colapinto`, `ferrari`, `gasly`, `haas`, `hadjar`, `hamilton`, `hulkenberg`, `lawson`, `leclerc`, `lindblad`, `mclaren-team`, `mercedes`, `norris`, `ocon`, `perez`, `piastri`, `racing-bulls`, `red-bull`, `russell`, `sainz`, `stroll`, `verstappen`, `williams-team`. How a driver drives and races, or how a team and its car work, with the source and minute behind each claim |
 | `clockmakers` (12)   | Clocks with gears: `harrison`, `clickspring`; tower clocks: `grimthorpe`, `pugin`; watches: `breguet`, `philippe`, `lange`, `daniels`, `dufour`, `journe`, `voutilainen`, `smith` |
 
 From your own copy, use `/plugin marketplace add ./`. Plugin agents carry the plugin's name (`architects:hadid`), but asking for "Zaha Hadid" still works.
@@ -495,6 +497,8 @@ Every agent is written from public material (videos, interviews, books, official
 | `willshire` | Ben Willshire (plugin `circuit-designers`) | [docs/circuit-designers/willshire.md](circuit-designers/willshire.md) | 20 linked sources |
 | `wurz` | Alexander Wurz (plugin `circuit-designers`) | [docs/circuit-designers/wurz.md](circuit-designers/wurz.md) | 14 linked sources |
 | `zaffelli` | Jarno Zaffelli (plugin `circuit-designers`) | [docs/circuit-designers/zaffelli.md](circuit-designers/zaffelli.md) | 23 linked sources |
+| `circuits` | Circuit references: 25 pages, one for each | [docs/circuits/](circuits/) | 742 sources, each with its date and licence |
+| `f1-grid` | Drivers and teams: 34 pages, one for each | [docs/grid/](grid/) | 1540 sources, each with its date and licence |
 | `fraser`       | Greig Fraser                                                           | [docs/designers/fraser.md](designers/fraser.md)             | 12 linked sources |
 | `kimchi`       | Kim Chi                                                                | [docs/designers/kimchi.md](designers/kimchi.md)             | 16 linked sources |
 | `lichtenstein` | Roy Lichtenstein                                                       | [docs/designers/lichtenstein.md](designers/lichtenstein.md) | 43 linked sources |

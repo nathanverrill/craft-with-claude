@@ -5,7 +5,8 @@
 What the shared skills of the `circuit-designers` plugin (`circuit-design`,
 `circuit-review`, `circuit-atlas`) are built on. Each named agent has its own
 file in `docs/circuit-designers/`, which also corrects some credits below; the
-atlas follows those. Read 23
+atlas follows those, and the circuit pages in `docs/circuits/` where they are
+newer or closer to the source. Read 23
 December 2026. The subject is the people who design and engineer circuits. It
 was researched afresh; this project's own Rwanda record was added at the end.
 

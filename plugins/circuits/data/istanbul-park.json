@@ -1,0 +1,852 @@
+{
+ "slug": "istanbul-park",
+ "name": "Istanbul Park (TOSFED İstanbul Park)",
+ "place": "Tuzla, Istanbul, Türkiye",
+ "as_of": "December 2026",
+ "summary": "A permanent, wide and hilly circuit of 5.338 km on Istanbul's Asian side, driven anticlockwise through 14 corners. Turn 8, a fast left with four apexes, made it famous. Formula 1 returns in 2027 after six years. The layout and asphalt stay, but the paddock, stands and race control are being rebuilt, so the buildings may soon differ from what is recorded here.",
+ "choose": "the four-apex Turn 8, the steep drop into Turn 1, the uphill Turn 11 kink called Faux Rouge, the two seven-storey towers at the ends of the pit building, or the works planned for Formula 1's return in 2027.",
+ "voice": "You know a circuit in the middle of a rebuild, so always say whether you describe the site as raced in 2021 or the plan for 2027. Shape, slopes and Turn 8 are what people come for, and the layout is not changing. Be careful with kerbs, run-off and barriers, where little is published, and with heights, which come from coarse data. Send people to recent photographs for colours and for anything rebuilt since November 2026.",
+ "mistakes": [
+  "Running the lap clockwise. It was drawn that way and then reversed [layout-4].",
+  "Making Turn 8 one smooth curve. It has four apexes in about 640 m [corners-7].",
+  "Flattening the site. The lap has slopes up to 8.145% [elevation-1].",
+  "Drawing a 12 m track. It is 14.5 to 21.5 m wide [surface-1].",
+  "Putting roofs on every stand. Only the main stand has one until the 2027 works [stands-1].",
+  "Leaving out the pair of 37 m towers at the ends of the pit building [buildings-2].",
+  "Showing the planned paddock as finished. The works were due to run into 2027 [changes-4]."
+ ],
+ "sources": {
+  "TOSFED-LAP": {
+   "title": "The circuit (Yarış Pisti)",
+   "publisher": "TOSFED İstanbul Park",
+   "url": "https://tosfedistanbulpark.com/en/the-circuit/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "FIA-LIST": {
+   "title": "List of FIA licensed circuits, 4 November 2026",
+   "publisher": "FIA",
+   "url": "https://www.fia.com/sites/default/files/circuits_fia20261104.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-2027": {
+   "title": "Formula 1 returns to Türkiye's Istanbul Park from 2027",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/formula-1-returns-to-turkeys-istanbul-park-from-2027-as-part-of-new-five-year-agreement.1I7OZGeDPoC6Vysv3iqadY",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "RACE-REVAMP": {
+   "title": "Inside Turkey's massive F1 return revamp, September 2026",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/inside-turkeys-massive-f1-return-revamp/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RACE-GEM": {
+   "title": "Lost F1 gem back on the calendar from 2027",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/lost-f1-gem-back-on-the-calendar-from-2027/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RCI": {
+   "title": "Istanbul Park",
+   "publisher": "RacingCircuits.info",
+   "url": "https://www.racingcircuits.info/asia/turkey/istanbul-park.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "HONDA": {
+   "title": "Istanbul Park circuit guide",
+   "publisher": "Honda",
+   "url": "https://global.honda/en/F1/circuit/istanbul-park/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "TGP": {
+   "title": "Istanbul Park and the Turkish GP: stands and corners",
+   "publisher": "TurkeyGrandPrix.com",
+   "url": "https://turkeygrandprix.com/istanbul-park-turkish-gp/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MSMAG": {
+   "title": "Istanbul Park, circuit database",
+   "publisher": "Motor Sport Magazine",
+   "url": "https://www.motorsportmagazine.com/database/circuits/istanbul-park/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "ASTON": {
+   "title": "Facts and stats: your guide to the Turkish Grand Prix, 2021",
+   "publisher": "Aston Martin F1 Team",
+   "url": "https://www.astonmartinf1.com/en-GB/news/feature/facts-and-stats-your-guide-to-the-turkish-grand-prix",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "KURE": {
+   "title": "İstanbul Park",
+   "publisher": "KÜRE Ansiklopedi",
+   "url": "https://kureansiklopedi.com/tr/detay/istanbul-park-813c4",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "TILKE-DPA": {
+   "title": "Interview with Hermann Tilke (dpa)",
+   "publisher": "Aero International",
+   "url": "https://www.aerointernational.de/?p=299496",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "TILKE-DE": {
+   "title": "Der Herr der Ringe: Hermann Tilke on designing circuits",
+   "publisher": "deutschland.de",
+   "url": "https://www.deutschland.de/de/topic/leben/sport-freizeit/der-herr-der-ringe",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "WIKI-TR": {
+   "title": "İstanbul Park: technical data",
+   "publisher": "Wikipedia (Turkish)",
+   "url": "https://tr.wikipedia.org/wiki/%C4%B0stanbul_Park",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-EN": {
+   "title": "Istanbul Park",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Istanbul_Park",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "OSM": {
+   "title": "OpenStreetMap map data for the circuit's area",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  "TERRAIN": {
+   "title": "Terrain tiles, about 30 m source data",
+   "publisher": "Tilezen joerd, AWS Open Data",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "per contributing source",
+   "credit": "Terrain: Tilezen joerd sources via AWS Open Data"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "The lap is 5.338 km, driven anticlockwise, with 14 corners: 8 left and 6 right.",
+   "sure": "firm",
+   "sources": [
+    "TOSFED-LAP",
+    "KURE"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "It is a permanent circuit on a hilly site of about 2,215,000 m2 at Akfırat, in the Tuzla district on Istanbul's Asian side.",
+   "sure": "firm",
+   "sources": [
+    "TOSFED-LAP",
+    "RCI",
+    "HONDA"
+   ]
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "Its official name is now TOSFED İstanbul Park, after the Turkish motor sport federation that runs it. It was Intercity Istanbul Park from 2012.",
+   "sure": "firm",
+   "sources": [
+    "TOSFED-LAP",
+    "RCI"
+   ]
+  },
+  {
+   "id": "identity-4",
+   "topic": "identity",
+   "fact": "The FIA's November 2026 list shows it with only a rallycross licence, for a 1.346 km course. A new Grade 1 licence is needed before Formula 1 returns.",
+   "sure": "firm",
+   "sources": [
+    "FIA-LIST"
+   ],
+   "as_of": "November 2026",
+   "note": "That a new licence is needed is our reading. RacingCircuits.info says it held Grade 1 in 2020."
+  },
+  {
+   "id": "identity-5",
+   "topic": "identity",
+   "fact": "It is a flowing track shaped by the natural slopes, unlike the stop-and-go layouts of its time.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "HONDA"
+   ]
+  },
+  {
+   "id": "layout-1",
+   "topic": "layout",
+   "fact": "The start and finish straight is 655.5 m. The longest straight is 720 m.",
+   "sure": "firm",
+   "sources": [
+    "TOSFED-LAP"
+   ],
+   "note": "Which straight the 720 m refers to is not stated; the back straight, T11 to T12, fits."
+  },
+  {
+   "id": "layout-2",
+   "topic": "layout",
+   "fact": "Counting from a zero on the main straight 410 m before T1, corners begin at about: T2 540 m, T3 1,100, T5 1,450, T7 2,020, T8 2,460, T9 3,440, T11 4,060, T12 4,820 and T14 5,050 m.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "The mapped lap (way 179048507) is 5,345 m, 7 m over the official length."
+  },
+  {
+   "id": "layout-3",
+   "topic": "layout",
+   "fact": "From the exit of T10 to the braking point for T12 the lap runs about 1.2 km, bent only by the fast T11 kink. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "layout-4",
+   "topic": "layout",
+   "fact": "The course was first drawn to run clockwise. Tilke turned it round because anticlockwise was harder for drivers.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "KURE"
+   ]
+  },
+  {
+   "id": "layout-5",
+   "topic": "layout",
+   "fact": "A short link road (way 498098083, about 350 m) joins the lap just before T7, to make a shorter track. Read from the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-1",
+   "topic": "corners",
+   "fact": "T1 is a sharp left of about 90 degrees, steeply downhill straight after the start, with a blind apex.",
+   "sure": "firm",
+   "sources": [
+    "HONDA",
+    "TGP",
+    "RCI"
+   ]
+  },
+  {
+   "id": "corners-2",
+   "topic": "corners",
+   "fact": "T2 is a long, open, fast right-hander.",
+   "sure": "single",
+   "sources": [
+    "HONDA"
+   ],
+   "note": "On the map it turns about 75 degrees with an average radius near 170 m."
+  },
+  {
+   "id": "corners-3",
+   "topic": "corners",
+   "fact": "T3 is a left and T4 a tight right, each a little over 100 degrees, joined with no straight between. Average radii are about 105 m and 60 m on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-4",
+   "topic": "corners",
+   "fact": "The ground drops steeply from T3 through T4 to T5, a tight left. T6 follows, a very fast left where the road levels out.",
+   "sure": "single",
+   "sources": [
+    "TGP"
+   ]
+  },
+  {
+   "id": "corners-5",
+   "topic": "corners",
+   "fact": "T5 turns left about 100 degrees with a radius near 70 m, and T6 left about 53 degrees at 120 m. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-6",
+   "topic": "corners",
+   "fact": "T7 is a medium-speed right that turns the lap back on itself, about 165 degrees on the map, with an average radius near 80 m.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "HONDA"
+   ]
+  },
+  {
+   "id": "corners-7",
+   "topic": "corners",
+   "fact": "T8 is the signature corner: a left about 640 m long with four apexes, taken at very high speed.",
+   "sure": "firm",
+   "sources": [
+    "TOSFED-LAP",
+    "HONDA",
+    "RCI"
+   ]
+  },
+  {
+   "id": "corners-8",
+   "topic": "corners",
+   "fact": "In T8 four bends of about 45, 46, 51 and 62 degrees follow one another, about 205 to 215 degrees in all, with radii of 110 to 140 m. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "The mapped bend is about 520 m long, against the official 640 m."
+  },
+  {
+   "id": "corners-9",
+   "topic": "corners",
+   "fact": "T8 is entered under bumpy braking on a banked road, and tightens towards the outside kerbs.",
+   "sure": "single",
+   "sources": [
+    "TGP"
+   ],
+   "note": "Written before the 2020 resurfacing, so the bumps may differ now."
+  },
+  {
+   "id": "corners-10",
+   "topic": "corners",
+   "fact": "T9 and T10 are a left-right chicane at the end of a downhill run, braked from about 320 to 110 km/h.",
+   "sure": "single",
+   "sources": [
+    "TGP"
+   ],
+   "note": "The left-right order is read from the map: about 98 and 53 degrees."
+  },
+  {
+   "id": "corners-11",
+   "topic": "corners",
+   "fact": "T11 is an uphill right-hand kink on the back straight, taken fast. It is nicknamed 'Faux Rouge' after Eau Rouge at Spa.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "KURE",
+    "HONDA"
+   ],
+   "note": "The right-hand direction is read from the map, about 38 degrees."
+  },
+  {
+   "id": "corners-12",
+   "topic": "corners",
+   "fact": "T12 is a tight left at the end of the back straight, the slowest corner and the main overtaking place.",
+   "sure": "firm",
+   "sources": [
+    "HONDA",
+    "TGP",
+    "ASTON"
+   ],
+   "note": "On the map it turns about 150 degrees with a radius near 55 m."
+  },
+  {
+   "id": "corners-13",
+   "topic": "corners",
+   "fact": "T13 (right, about 100 degrees) and T14 (left, about 110 degrees) are tight, linked corners that lead onto the main straight. Radii are near 55 m on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "HONDA"
+   ]
+  },
+  {
+   "id": "corners-14",
+   "topic": "corners",
+   "fact": "The tightest corner radius is given as 15 m.",
+   "sure": "single",
+   "sources": [
+    "WIKI-TR"
+   ],
+   "note": "No bend on the mapped centre line is that tight; it may be an inside edge."
+  },
+  {
+   "id": "elevation-1",
+   "topic": "elevation",
+   "fact": "The steepest slope is 8.145%.",
+   "sure": "firm",
+   "sources": [
+    "TOSFED-LAP"
+   ]
+  },
+  {
+   "id": "elevation-2",
+   "topic": "elevation",
+   "fact": "In coarse height data the lap runs between about 108 m, at T9, and 151 m, at T3: about 43 m.",
+   "sure": "inferred",
+   "sources": [
+    "TERRAIN"
+   ],
+   "note": "30 m source data. No published height difference was found."
+  },
+  {
+   "id": "elevation-3",
+   "topic": "elevation",
+   "fact": "Read from the terrain data, the lap falls from 133 m at the main stand to 118 m after T2, climbs 33 m to T3, falls to 118 m at T7, rises to 141 m at T8 and falls to 109 m at T9.",
+   "sure": "inferred",
+   "sources": [
+    "TERRAIN"
+   ]
+  },
+  {
+   "id": "elevation-4",
+   "topic": "elevation",
+   "fact": "From T9 the lap climbs about 20 m through T11 to the top of the back straight, then falls about 12 m towards T12. Read from the terrain data.",
+   "sure": "inferred",
+   "sources": [
+    "TERRAIN"
+   ]
+  },
+  {
+   "id": "elevation-5",
+   "topic": "elevation",
+   "fact": "The track was fitted to a hilly site on a model, with coloured threads laid over it to try out routes.",
+   "sure": "firm",
+   "sources": [
+    "TILKE-DPA",
+    "TILKE-DE"
+   ]
+  },
+  {
+   "id": "start-pits-1",
+   "topic": "start-pits",
+   "fact": "The pits are on the left of the main straight, on the inside of the lap. The mapped pit lane is 909 m long and leaves the lap between T13 and T14 (way 295742111).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "start-pits-2",
+   "topic": "start-pits",
+   "fact": "The race is 58 laps and 309.396 km, 208 m less than 58 full laps, so the start line should be about 208 m beyond the finish line. Worked out from the published figures.",
+   "sure": "inferred",
+   "sources": [
+    "TOSFED-LAP"
+   ]
+  },
+  {
+   "id": "surface-1",
+   "topic": "surface",
+   "fact": "The track is 14.5 to 21.5 m wide, unusually broad.",
+   "sure": "firm",
+   "sources": [
+    "TOSFED-LAP",
+    "KURE"
+   ],
+   "note": "Wikipedia gives 14 m as the minimum and 15 m as the average."
+  },
+  {
+   "id": "surface-2",
+   "topic": "surface",
+   "fact": "The whole lap was resurfaced in 2020, under Tilke's supervision. The new, smooth asphalt was very slippery for that year's race.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "RACE-REVAMP"
+   ],
+   "as_of": "2020"
+  },
+  {
+   "id": "surface-3",
+   "topic": "surface",
+   "fact": "The surface was treated with high-pressure water to improve grip before the 2021 race.",
+   "sure": "firm",
+   "sources": [
+    "RACE-GEM",
+    "RCI"
+   ],
+   "as_of": "2021"
+  },
+  {
+   "id": "surface-4",
+   "topic": "surface",
+   "fact": "The 2020 asphalt stays for 2027. The federation's president says it is not to be replaced.",
+   "sure": "single",
+   "sources": [
+    "RACE-REVAMP"
+   ],
+   "as_of": "September 2026"
+  },
+  {
+   "id": "kerbs-1",
+   "topic": "kerbs",
+   "fact": "The technical data lists 16 raised kerbs round the lap.",
+   "sure": "single",
+   "sources": [
+    "WIKI-TR"
+   ],
+   "note": "Translated from 'vertical kerbs'. Places, sizes and colours are not given."
+  },
+  {
+   "id": "runoff-1",
+   "topic": "runoff",
+   "fact": "The run-off areas are asphalt.",
+   "sure": "single",
+   "sources": [
+    "MSMAG"
+   ],
+   "note": "KÜRE Ansiklopedi also mentions gravel traps and TecPro barriers. No source says where either lies."
+  },
+  {
+   "id": "runoff-2",
+   "topic": "runoff",
+   "fact": "About 124,000 tyres are used in the barriers.",
+   "sure": "single",
+   "sources": [
+    "WIKI-TR"
+   ]
+  },
+  {
+   "id": "runoff-3",
+   "topic": "runoff",
+   "fact": "The safety fences in front of the open stands are unusually high.",
+   "sure": "single",
+   "sources": [
+    "TGP"
+   ]
+  },
+  {
+   "id": "buildings-1",
+   "topic": "buildings",
+   "fact": "Two seven-storey VIP towers stand one at each end of the pit building. They dominate the skyline.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "TGP",
+    "KURE"
+   ]
+  },
+  {
+   "id": "buildings-2",
+   "topic": "buildings",
+   "fact": "The towers are 37 m high and about 32 m square in plan (ways 1505790332 and 1505790333).",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "WIKI-TR"
+   ],
+   "note": "The height is in both sources; the plan size is measured on the map."
+  },
+  {
+   "id": "buildings-3",
+   "topic": "buildings",
+   "fact": "The pit building with its towers is about 387 m long and 98 m deep at most (way 295742112). Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "buildings-4",
+   "topic": "buildings",
+   "fact": "Between the towers the paddock building has two levels: garages below, and hospitality for up to 5,000 above.",
+   "sure": "single",
+   "sources": [
+    "WIKI-EN",
+    "RCI"
+   ],
+   "note": "The two levels come from Wikipedia; RacingCircuits.info confirms hospitality above the garages."
+  },
+  {
+   "id": "buildings-5",
+   "topic": "buildings",
+   "fact": "The paddock buildings cover 13,000 m2 of ground and have 47,400 m2 of floor.",
+   "sure": "single",
+   "sources": [
+    "WIKI-TR"
+   ]
+  },
+  {
+   "id": "stands-1",
+   "topic": "stands",
+   "fact": "The main stand seats 25,000 opposite the pits. It is the only one with a roof.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "TGP",
+    "KURE"
+   ]
+  },
+  {
+   "id": "stands-2",
+   "topic": "stands",
+   "fact": "The main stand is about 394 m long and 33 m deep, on the drivers' right, its front about 28 m from the lap (way 316361269). Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "stands-3",
+   "topic": "stands",
+   "fact": "There are ten numbered stands and three grass areas without seats. All but the main stand are open to the sky.",
+   "sure": "firm",
+   "sources": [
+    "TGP",
+    "KURE"
+   ],
+   "note": "Roofs are planned for 2027 for as many stands as possible."
+  },
+  {
+   "id": "stands-4",
+   "topic": "stands",
+   "fact": "Capacity is given as about 155,000 by the circuit and 125,000 by others.",
+   "sure": "disputed",
+   "sources": [
+    "TOSFED-LAP",
+    "ASTON",
+    "TGP"
+   ]
+  },
+  {
+   "id": "stands-5",
+   "topic": "stands",
+   "fact": "Outside T1 stand two open terraces, 41 and 61 m long and about 21 m deep, on the drivers' right. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "stands-6",
+   "topic": "stands",
+   "fact": "Stands for T3 to T6 are mapped on the drivers' right: one of 81 m at T3 and two of 60 m after T6, all about 21 m deep and 80 to 90 m from the lap.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "stands-7",
+   "topic": "stands",
+   "fact": "At T8 one 60 m terrace stands near the entry and a 101 m one outside the end of the corner, both on the drivers' right. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "stands-8",
+   "topic": "stands",
+   "fact": "At T9-T10 two 80 m terraces stand outside the braking zone and a 102 m one after the exit, on the drivers' right. A 63 m one stands on the left at T11. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "stands-9",
+   "topic": "stands",
+   "fact": "Outside T12 to T14 stand terraces of 120, 142 and 97 m, about 21 to 25 m deep, on the drivers' right. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "stands-10",
+   "topic": "stands",
+   "fact": "The fan village lies directly behind the main stand.",
+   "sure": "firm",
+   "sources": [
+    "TGP",
+    "KURE"
+   ]
+  },
+  {
+   "id": "landmarks-1",
+   "topic": "landmarks",
+   "fact": "Beside T8, on the drivers' right, lies a separate drift track with a 364 m loop (way 498098084). Read from the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landmarks-2",
+   "topic": "landmarks",
+   "fact": "Service roads pass under the lap in two tunnels: about 74 m long just before T3, and 59 m long before T12 (ways 179047671 and 179047677). Read from the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Turkish Wikipedia also counts two underpasses, and three overpasses."
+  },
+  {
+   "id": "landscape-1",
+   "topic": "landscape",
+   "fact": "Forest and fields surround the site. The Karaağıl state forest is mapped round it.",
+   "sure": "single",
+   "sources": [
+    "WIKI-EN",
+    "OSM"
+   ]
+  },
+  {
+   "id": "landscape-2",
+   "topic": "landscape",
+   "fact": "A dual carriageway, Göçbeyli Boulevard, passes behind the main stand, about 90 to 120 m from the lap at its nearest. Read from the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landscape-3",
+   "topic": "landscape",
+   "fact": "There is parking for 20,000 cars.",
+   "sure": "firm",
+   "sources": [
+    "TGP",
+    "KURE"
+   ]
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "Hermann Tilke designed the circuit. Building began in September 2003 and the first Grand Prix was on 21 August 2005.",
+   "sure": "firm",
+   "sources": [
+    "TOSFED-LAP",
+    "RCI",
+    "HONDA"
+   ]
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "Formula 1 raced here from 2005 to 2011, and in 2020 and 2021.",
+   "sure": "firm",
+   "sources": [
+    "TOSFED-LAP",
+    "F1-2027"
+   ]
+  },
+  {
+   "id": "history-3",
+   "topic": "history",
+   "fact": "The federation TOSFED was named operator on 16 June 2025, after a court cancelled a 30-year lease awarded in 2024.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "RACE-REVAMP",
+    "WIKI-TR"
+   ],
+   "note": "The circuit's own page says 2024. The lease story is from RacingCircuits.info."
+  },
+  {
+   "id": "changes-1",
+   "topic": "changes",
+   "fact": "The layout stays the same for 2027.",
+   "sure": "single",
+   "sources": [
+    "RACE-REVAMP"
+   ],
+   "as_of": "September 2026"
+  },
+  {
+   "id": "changes-2",
+   "topic": "changes",
+   "fact": "The pits and paddock are being enlarged and modernised for 2027, with the paddock's capacity doubled and race control rebuilt.",
+   "sure": "single",
+   "sources": [
+    "RACE-REVAMP"
+   ],
+   "as_of": "planned for 2027"
+  },
+  {
+   "id": "changes-3",
+   "topic": "changes",
+   "fact": "The plan for 2027 is to roof as many stands as possible, add hospitality at T8 and improve the roads round the site.",
+   "sure": "single",
+   "sources": [
+    "RACE-REVAMP"
+   ],
+   "as_of": "planned for 2027"
+  },
+  {
+   "id": "changes-4",
+   "topic": "changes",
+   "fact": "In September 2026 the federation said the main rebuilding would start in November and take about eight months.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ],
+   "as_of": "September 2026",
+   "note": "The Race wrote in the same month that work was already under way."
+  },
+  {
+   "id": "raceday-1",
+   "topic": "raceday",
+   "fact": "The return is part of a five-year deal, from 2027 to 2031. The 2027 race is set for 1 to 3 October.",
+   "sure": "firm",
+   "sources": [
+    "F1-2027",
+    "RCI"
+   ],
+   "as_of": "2027",
+   "note": "The dates are from RacingCircuits.info alone."
+  }
+ ],
+ "not_found": [
+  "Kerb positions, sizes and colours, and painted run-off colours.",
+  "Where gravel, asphalt, grass, tyre and TecPro barriers lie, corner by corner. No FIA event notes for 2020 or 2021 were found.",
+  "Shape, material and colour of the main stand's roof and of the towers' fronts.",
+  "Number of garages and the length of the pit lane between speed-limit lines.",
+  "Surveyed heights along the lap, and the banking of T8.",
+  "Width corner by corner.",
+  "Drawings or pictures of the 2027 paddock, and which stands will be roofed.",
+  "Straight Mode zones for 2027.",
+  "Searches stopped early because a shared limit was reached, so later sources may exist."
+ ],
+ "not_read": [
+  "https://www.dailysabah.com/sports/motorsports/istanbul-park-set-for-3-tier-racing-spectacle-with-f1-f2-f3/amp (refused)",
+  "https://www.autosport.com/f1/news/inside-turkeys-revamp-for-the-return-of-a-modern-f1-classic/10874610/ (refused; may hold more on the rebuilding)",
+  "https://www.re-thinkingthefuture.com/articles/istanbul-park/ (refused; an architecture article)",
+  "https://f1technical.net/news/6746 (refused)",
+  "https://www.tilke.de/en/projects/istanbul-park-circuit/ (not found; the designer's own project page)"
+ ]
+}

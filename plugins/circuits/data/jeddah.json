@@ -1,0 +1,1024 @@
+{
+ "slug": "jeddah",
+ "name": "Jeddah Corniche Circuit",
+ "place": "Jeddah, Saudi Arabia",
+ "as_of": "December 2026",
+ "summary": "A 6.174 km anti-clockwise street circuit of 27 corners on the Red Sea shore, opened in December 2021. Two fast legs run side by side between concrete walls, joined by the banked Turn 13 and the Turn 27 hairpin, round a lagoon. Walls were moved in 2022 and 2023. No race was held in 2026; the next is on 19 to 21 March 2027.",
+ "choose": "the fast 27-corner strip on the Red Sea Corniche, with walls close on both sides, the banked Turn 13, the Turn 27 hairpin round the lagoon, buildings that straddle the track, pictures painted on the run-off and the shore mosques.",
+ "voice": "You look after a long thin circuit squeezed between a sea and a road, where the walls are the design. People care most about the fast S bends, the banked Turn 13, the last hairpin and the water. Ask which year is wanted, since walls moved in 2022 and 2023. Be careful with the banking, which is quoted in two units, with corner radii measured from the map, and with paint read from an undated aerial photograph.",
+ "mistakes": [
+  "Running the lap clockwise. It goes anti-clockwise, with the sea on the right on the way back [layout-1].",
+  "Putting the pits on the sea side of the lap or outside it. They are inside, between the start straight and the lagoon [start-pits-1].",
+  "Banking Turn 13 at 12 degrees without a thought. The designers say 12 per cent, which is about 7 degrees [corners-6].",
+  "Building the walls as in the first race of 2021. Several were moved in 2022 [changes-1].",
+  "Leaving Turns 22 and 23 as the open S bend of 2021 and 2022. The fence was moved and a kerb added in 2023 [changes-3].",
+  "Making the ground hilly from the terrain data. The site is flat [elevation-1].",
+  "Leaving the run-off plain grey or filling it with gravel. It is paved and covered in bright pictures [runoff-4].",
+  "Showing the Diamond Tower complete. It is unfinished [landmarks-5]."
+ ],
+ "sources": {
+  "OSM": {
+   "title": "OpenStreetMap map data",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  "TERRAIN": {
+   "title": "Ground heights, about 30 m source detail",
+   "publisher": "Tilezen joerd",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "per contributing source",
+   "credit": "Terrain: Tilezen joerd sources via AWS Open Data"
+  },
+  "RCI": {
+   "title": "Jeddah Corniche Circuit",
+   "publisher": "RacingCircuits.info",
+   "url": "https://www.racingcircuits.info/middle-east/saudi-arabia/jeddah-corniche-circuit.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-NUMBERS": {
+   "title": "The Saudi Arabian Grand Prix by numbers",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/the-saudi-arabian-grand-prix-by-numbers-as-the-worlds-fastest-street-circuit.4ShMwqxs71iPo7DUmm1dux",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-VISIT": {
+   "title": "How Jeddah is shaping up for the first-ever Saudi Arabian Grand Prix",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/how-jeddah-is-shaping-up-for-the-first-ever-saudi-arabian-grand-prix.6nm5W4zEpXtCKsA3VQBkgb",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-DESIGN": {
+   "title": "The inside story on how the world's fastest street track was designed",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/exclusive-the-inside-story-on-how-the-worlds-fastest-street-track-was.6YxLwaGrdFVsvLkgfyNZoi",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-2025": {
+   "title": "Saudi Arabian Grand Prix 2025, circuit page",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/racing/2025/saudi-arabia/circuit",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-2027": {
+   "title": "2027 race calendar",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/racing/2027",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "FIA-F2-2025": {
+   "title": "F2 Jeddah Event Notes 2025 v2",
+   "publisher": "FIA",
+   "url": "https://www.fia.com/system/files/decision-document/2025_jeddah_event_-_f2_jeddah_event_notes_2025_v2.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "ARABNEWS-2021": {
+   "title": "Jeddah Corniche Circuit nears completion",
+   "publisher": "Arab News",
+   "url": "https://arab.news/z4639",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "ARABNEWS-TILKE": {
+   "title": "Designers proud of Jeddah F1 circuit",
+   "publisher": "Arab News",
+   "url": "https://www.arabnews.com/motorsport/designers-proud-of-jeddah-f1-circuit-2270566",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "TILKE-RACEFANS": {
+   "title": "2021 Saudi Arabian Grand Prix, promoter's article quoting Carsten Tilke",
+   "publisher": "RaceFans (promoted content)",
+   "url": "https://www.racefans.net/promotions/2021-sagp-01/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RN365": {
+   "title": "Why strategies could be more varied than usual at Jeddah",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/jeddah-architect-explains-why-different-strategies-might-be-possible",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "NATIONAL": {
+   "title": "Jeddah circuit nears completion, in pictures",
+   "publisher": "The National",
+   "url": "https://thenationalnews.com/sport/f1/2021/11/21/jeddah-circuit-nears-completion-as-saudi-arabia-gears-up-for-f1-in-pictures",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RACE-2022": {
+   "title": "What's changed at Jeddah, and why drivers aren't impressed",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/whats-changed-at-jeddah-and-why-drivers-arent-impressed/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "HONDA": {
+   "title": "Jeddah Corniche Circuit",
+   "publisher": "Honda",
+   "url": "https://global.honda/en/F1/circuit/jeddah-corniche-circuit/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "TILKE-LIST": {
+   "title": "Projects",
+   "publisher": "Tilke",
+   "url": "https://tilke.de/projects/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "WIKI-EN": {
+   "title": "Jeddah Corniche Circuit",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/Jeddah_Corniche_Circuit",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-DIAMOND": {
+   "title": "Diamond Tower (Jeddah)",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/Diamond_Tower_(Jeddah)",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-GP": {
+   "title": "Saudi Arabian Grand Prix",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/Saudi_Arabian_Grand_Prix",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "AERIAL": {
+   "title": "World Imagery, looked at by eye",
+   "publisher": "Esri",
+   "url": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "reference only; picture not to be published",
+   "credit": "Imagery © Esri, Maxar, Earthstar Geographics and the GIS user community"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "A street circuit on the Corniche by the Red Sea, about 12 km north of the centre of Jeddah. The lap is 6.174 km with 27 corners.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "HONDA",
+    "F1-VISIT"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "It is built on a narrow strip of reclaimed land between the sea and the coast road, partly on existing roads.",
+   "sure": "firm",
+   "sources": [
+    "F1-DESIGN",
+    "RCI"
+   ]
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "Its designers call it a hybrid of a street circuit and a permanent track, closer to a temporary one in its safety equipment.",
+   "sure": "single",
+   "sources": [
+    "ARABNEWS-TILKE"
+   ]
+  },
+  {
+   "id": "layout-1",
+   "topic": "layout",
+   "fact": "The lap runs anti-clockwise: north on the inland side, round the hairpin at Turn 13, then south along the shore.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "F1-VISIT"
+   ],
+   "note": "Read from the mapped lap."
+  },
+  {
+   "id": "layout-2",
+   "topic": "layout",
+   "fact": "There are 16 left-hand and 11 right-hand corners.",
+   "sure": "firm",
+   "sources": [
+    "F1-NUMBERS",
+    "ARABNEWS-2021"
+   ]
+  },
+  {
+   "id": "layout-3",
+   "topic": "layout",
+   "fact": "Lefts are Turns 1, 3, 4, 6, 7, 10, 12, 13, 15, 17, 19, 20, 22, 25, 26 and 27. The rest are rights.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Numbered by us from the mapped bends; the totals match the published 16 and 11."
+  },
+  {
+   "id": "layout-4",
+   "topic": "layout",
+   "fact": "The whole circuit fits a strip about 2.75 km long and 590 m wide. For most of its length the two legs run side by side.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Measured on the map."
+  },
+  {
+   "id": "layout-5",
+   "topic": "layout",
+   "fact": "The Turns 25 to 27 run is where cars reach top speed, simulated at 322 km/h. The average lap speed is about 250 km/h.",
+   "sure": "firm",
+   "sources": [
+    "ARABNEWS-2021",
+    "F1-NUMBERS"
+   ]
+  },
+  {
+   "id": "layout-6",
+   "topic": "layout",
+   "fact": "A 3.450 km short track of 12 turns turns right after Turn 4 into a hairpin and rejoins the return leg. It was made for touring cars in 2022.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ],
+   "note": "The text says it joins Turn 4 to Turn 20 of the full track."
+  },
+  {
+   "id": "layout-7",
+   "topic": "layout",
+   "fact": "Formula E uses a 3.001 km track with an added hairpin joining Turn 3 to Turn 22 and chicanes on both straights.",
+   "sure": "single",
+   "sources": [
+    "WIKI-EN"
+   ],
+   "as_of": "2025 on"
+  },
+  {
+   "id": "corners-1",
+   "topic": "corners",
+   "fact": "Turns 1 and 2: a left of about 98 degrees straight into a right of about 137 degrees. Turn 2 is the slowest corner, near 80 km/h.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "HONDA"
+   ],
+   "note": "Angles measured on the map; the speed is Honda's."
+  },
+  {
+   "id": "corners-2",
+   "topic": "corners",
+   "fact": "Turn 3 is a left kink of about 30 degrees right after Turn 2, where the track narrows.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "RCI"
+   ],
+   "note": "Angle measured on the map; the narrowing is George Russell's description."
+  },
+  {
+   "id": "corners-3",
+   "topic": "corners",
+   "fact": "Turns 4 to 10 are one fast run of S bends: left, right, left, left, right, right, left. The designer names it as his favourite part.",
+   "sure": "inferred",
+   "sources": [
+    "RN365",
+    "OSM"
+   ],
+   "note": "Order of the bends read from the map."
+  },
+  {
+   "id": "corners-4",
+   "topic": "corners",
+   "fact": "On the map Turns 4 to 10 have radii of about 20, 110, 100, 70, 60, 70 and 60 m and turn 40 to 105 degrees each.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Rough; the mapped line is simplified, and Turn 4 is drawn too tight."
+  },
+  {
+   "id": "corners-5",
+   "topic": "corners",
+   "fact": "Turn 13: a long banked left hairpin at the north end, turning a little over 180 degrees with a radius of about 70 m.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "HONDA",
+    "F1-DESIGN"
+   ],
+   "note": "Angle and radius measured on the map."
+  },
+  {
+   "id": "corners-6",
+   "topic": "corners",
+   "fact": "Turn 13's banking is given as 12 degrees by Formula 1 and Arab News, but as 12 per cent by the designers and Honda. Twelve per cent is about 7 degrees.",
+   "sure": "disputed",
+   "sources": [
+    "F1-NUMBERS",
+    "ARABNEWS-2021",
+    "RN365",
+    "ARABNEWS-TILKE",
+    "HONDA"
+   ],
+   "note": "Carsten Tilke is quoted with both units (degrees in TILKE-RACEFANS). His colleague and he both say per cent when asked about the slope."
+  },
+  {
+   "id": "corners-7",
+   "topic": "corners",
+   "fact": "Turns 14 and 15 bend right then left at speed. Turns 16 and 17 are a tighter right-left pair of about 75 degrees each.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "HONDA"
+   ],
+   "note": "Measured on the map."
+  },
+  {
+   "id": "corners-8",
+   "topic": "corners",
+   "fact": "Turns 18 to 21 are slight kinks of about 10 to 20 degrees taken flat out, so they drive as one curving straight.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "HONDA"
+   ],
+   "note": "Angles measured on the map."
+  },
+  {
+   "id": "corners-9",
+   "topic": "corners",
+   "fact": "Turns 22 and 23: a left of about 70 degrees, then a right of about 40, right beside the shore.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "F1-VISIT"
+   ],
+   "note": "Angles measured on the map; Formula 1 describes Turn 22 as on the shoreline."
+  },
+  {
+   "id": "corners-10",
+   "topic": "corners",
+   "fact": "Turns 24 to 26 follow the coast in one long bend round the lagoon.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "AERIAL"
+   ],
+   "note": "Read from the map."
+  },
+  {
+   "id": "corners-11",
+   "topic": "corners",
+   "fact": "Turn 27: a left hairpin of about 140 degrees at the south end, radius about 40 m, back onto the start straight.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Measured on the map."
+  },
+  {
+   "id": "elevation-1",
+   "topic": "elevation",
+   "fact": "The site is nearly flat and only a few metres above the sea. Coarse terrain data shows 0 to 8 m along the lap with no real trend.",
+   "sure": "inferred",
+   "sources": [
+    "TERRAIN",
+    "OSM"
+   ],
+   "note": "At this scale most of the variation is error, so do not build it as hills."
+  },
+  {
+   "id": "start-pits-1",
+   "topic": "start-pits",
+   "fact": "The pit building, garages and paddock are on the left of the start straight, inside the lap, between the track and the lagoon.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "AERIAL"
+   ],
+   "note": "The designer also says the lagoon is on the left and the sea on the right of the return leg."
+  },
+  {
+   "id": "start-pits-2",
+   "topic": "start-pits",
+   "fact": "The pit lane is about 860 m long on the map. It leaves the track about 240 m after Turn 27 and rejoins at Turn 2.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Ways 1121870473, 1257884704 and 1257884703."
+  },
+  {
+   "id": "start-pits-3",
+   "topic": "start-pits",
+   "fact": "Near its end the pit lane passes under a building that also spans the return leg of the lap.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "AERIAL"
+   ],
+   "note": "Way 1257884704 is mapped as a 21 m tunnel under building 1257884698."
+  },
+  {
+   "id": "start-pits-4",
+   "topic": "start-pits",
+   "fact": "The designers made the pit entry and exit short to cut the time lost in a stop.",
+   "sure": "single",
+   "sources": [
+    "RN365"
+   ]
+  },
+  {
+   "id": "start-pits-5",
+   "topic": "start-pits",
+   "fact": "The pit entry and exit lines and the safety car lines are painted with blue beside them. The ground between pit entry and track is painted and must not be crossed.",
+   "sure": "firm",
+   "sources": [
+    "FIA-F2-2025"
+   ],
+   "as_of": "April 2025"
+  },
+  {
+   "id": "start-pits-6",
+   "topic": "start-pits",
+   "fact": "The pit wall has gates by grid positions 1, 13 and 24. The panels with car numbers are on the left of the grid.",
+   "sure": "firm",
+   "sources": [
+    "FIA-F2-2025"
+   ],
+   "as_of": "April 2025"
+  },
+  {
+   "id": "start-pits-7",
+   "topic": "start-pits",
+   "fact": "The start line is about 250 m beyond the finish line.",
+   "sure": "inferred",
+   "sources": [
+    "F1-2025",
+    "RCI"
+   ],
+   "note": "Worked out from the race distance: 50 laps of 6.174 km less 308.45 km is 0.25 km."
+  },
+  {
+   "id": "start-pits-8",
+   "topic": "start-pits",
+   "fact": "The gantry over the start straight stands by the north end of the main grandstand, roughly 190 m before Turn 1.",
+   "sure": "inferred",
+   "sources": [
+    "AERIAL",
+    "OSM"
+   ],
+   "note": "Read by eye from an undated aerial photograph. We take it for the start gantry."
+  },
+  {
+   "id": "surface-1",
+   "topic": "surface",
+   "fact": "About 37,000 t of asphalt were laid. The stone in it came from Makkah.",
+   "sure": "single",
+   "sources": [
+    "F1-NUMBERS",
+    "RCI",
+    "ARABNEWS-TILKE"
+   ],
+   "note": "The tonnage appears in several outlets from one press release; the stone's origin is the designer's remark."
+  },
+  {
+   "id": "surface-2",
+   "topic": "surface",
+   "fact": "The surface was described as smooth when new.",
+   "sure": "single",
+   "sources": [
+    "F1-VISIT"
+   ],
+   "as_of": "October 2021"
+  },
+  {
+   "id": "kerbs-1",
+   "topic": "kerbs",
+   "fact": "The concrete kerbs at Turns 4, 8 and 10 of the short track are bevelled: their back edge meets the run-off flush instead of dropping.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ],
+   "as_of": "2022 on",
+   "note": "The source numbers these by the short track, not by the Grand Prix lap."
+  },
+  {
+   "id": "kerbs-2",
+   "topic": "kerbs",
+   "fact": "A bevelled kerb was added at Turn 23 in 2023 to slow that section by about 50 km/h.",
+   "sure": "single",
+   "sources": [
+    "HONDA"
+   ],
+   "as_of": "2023"
+  },
+  {
+   "id": "kerbs-3",
+   "topic": "kerbs",
+   "fact": "A blue line runs behind the white line at the apex of Turns 2, 5, 8, 9, 14 and 17, and at the exit of Turns 8, 19 and 23.",
+   "sure": "firm",
+   "sources": [
+    "FIA-F2-2025"
+   ],
+   "as_of": "April 2025"
+  },
+  {
+   "id": "kerbs-4",
+   "topic": "kerbs",
+   "fact": "From above, the kerbs show as white blocks with a dark or blue-green colour. A few on the return leg are red and white.",
+   "sure": "inferred",
+   "sources": [
+    "AERIAL"
+   ],
+   "note": "Read by eye from an undated aerial photograph. The colours are hard to judge at this scale."
+  },
+  {
+   "id": "runoff-1",
+   "topic": "runoff",
+   "fact": "The track is lined with 3,300 concrete wall pieces topped by fencing, 13 km of catch fence and 3,000 TecPro barriers.",
+   "sure": "single",
+   "sources": [
+    "F1-NUMBERS",
+    "RACE-2022"
+   ],
+   "as_of": "2021",
+   "note": "The counts are Formula 1's; The Race describes the fencing on top of the blocks."
+  },
+  {
+   "id": "runoff-2",
+   "topic": "runoff",
+   "fact": "Curved steel plates cover the straight-edged concrete blocks at the apexes of Turns 4, 16, 22 and 24, so a car can brush the wall.",
+   "sure": "single",
+   "sources": [
+    "RCI",
+    "RACE-2022"
+   ],
+   "as_of": "2022 on",
+   "note": "The Race lists Turns 4, 16 and 22 only."
+  },
+  {
+   "id": "runoff-3",
+   "topic": "runoff",
+   "fact": "Run-off is flat paved ground, not gravel. It lies outside Turns 1 and 2, 4 to 10, 13, 16, 22 and 27.",
+   "sure": "inferred",
+   "sources": [
+    "AERIAL",
+    "OSM"
+   ],
+   "note": "Read by eye from an undated aerial photograph."
+  },
+  {
+   "id": "runoff-4",
+   "topic": "runoff",
+   "fact": "The run-off carries large bright pictures: pink, purple, yellow and blue, with camels, palms, a racing car, a globe and a sunset among them.",
+   "sure": "inferred",
+   "sources": [
+    "AERIAL"
+   ],
+   "note": "Read by eye from an aerial photograph whose date is not known; the paint is renewed for events."
+  },
+  {
+   "id": "runoff-5",
+   "topic": "runoff",
+   "fact": "The run-off outside Turns 22 and 23 is plain bright blue with the circuit's white logo.",
+   "sure": "inferred",
+   "sources": [
+    "AERIAL"
+   ],
+   "note": "Read by eye from an aerial photograph whose date is not known; the paint is renewed for events."
+  },
+  {
+   "id": "runoff-6",
+   "topic": "runoff",
+   "fact": "The run-off on the right between Turns 6 and 8 is a plain pale yellow.",
+   "sure": "inferred",
+   "sources": [
+    "AERIAL"
+   ],
+   "note": "Read by eye from an aerial photograph whose date is not known; the paint is renewed for events."
+  },
+  {
+   "id": "runoff-7",
+   "topic": "runoff",
+   "fact": "Fluorescent orange panels or paint on the barriers mark where cars can be removed. White boards with a red extinguisher mark fire points.",
+   "sure": "firm",
+   "sources": [
+    "FIA-F2-2025"
+   ],
+   "as_of": "April 2025"
+  },
+  {
+   "id": "buildings-1",
+   "topic": "buildings",
+   "fact": "The pit building is a long flat-roofed block in two halves with a covered gap between them. It has pale roofs with square green and pale chequered patches.",
+   "sure": "inferred",
+   "sources": [
+    "AERIAL"
+   ],
+   "note": "Read by eye from an undated aerial photograph."
+  },
+  {
+   "id": "buildings-2",
+   "topic": "buildings",
+   "fact": "A second, lower-looking row of team buildings stands behind the pit building, parallel to it, beside the lagoon.",
+   "sure": "inferred",
+   "sources": [
+    "AERIAL"
+   ],
+   "note": "Read by eye from an undated aerial photograph."
+  },
+  {
+   "id": "buildings-3",
+   "topic": "buildings",
+   "fact": "Two long buildings stand across the circuit like bridges, about 100 to 105 m long and 22 m wide.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "AERIAL"
+   ],
+   "note": "Ways 1257884705 and 1257884698."
+  },
+  {
+   "id": "buildings-4",
+   "topic": "buildings",
+   "fact": "The northern one crosses both legs, just after Turn 3 and just before Turn 22.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "AERIAL"
+   ],
+   "note": "Way 1257884705."
+  },
+  {
+   "id": "buildings-5",
+   "topic": "buildings",
+   "fact": "The southern one crosses the return leg after Turn 23 and the pit lane beside Turn 1.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "AERIAL"
+   ],
+   "note": "Way 1257884698. Its roof is marked like a helicopter pad."
+  },
+  {
+   "id": "buildings-6",
+   "topic": "buildings",
+   "fact": "The lagoon-side paddock is described as compact, with the Paddock Club in a large pit building.",
+   "sure": "single",
+   "sources": [
+    "ARABNEWS-TILKE"
+   ]
+  },
+  {
+   "id": "stands-1",
+   "topic": "stands",
+   "fact": "Seven grandstands were built for the first race.",
+   "sure": "firm",
+   "sources": [
+    "F1-NUMBERS",
+    "ARABNEWS-2021"
+   ],
+   "as_of": "2021"
+  },
+  {
+   "id": "stands-2",
+   "topic": "stands",
+   "fact": "The main grandstand is on the right of the start straight, opposite the pits. It is about 272 m long and 17 m deep, with a white roof lettered SAUDI ARABIA.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "AERIAL"
+   ],
+   "note": "Way 1154622779. Lettering read from an undated photograph."
+  },
+  {
+   "id": "stands-3",
+   "topic": "stands",
+   "fact": "Stands surround Turns 1 and 2 and the return leg beside them, which the designers call the stadium or arena section.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "TILKE-RACEFANS"
+   ]
+  },
+  {
+   "id": "stands-4",
+   "topic": "stands",
+   "fact": "The map shows three smaller stands about 50 to 66 m long: one outside Turns 1 and 2 and two on the shore side of Turn 22.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Ways 1154622781, 1154622780 and 1154622782. Only four of the seven are mapped."
+  },
+  {
+   "id": "landmarks-1",
+   "topic": "landmarks",
+   "fact": "The lagoon fills the space inside the south end, between the pits and Turns 24 to 27. It was dredged of sludge and debris during the works.",
+   "sure": "firm",
+   "sources": [
+    "NATIONAL",
+    "OSM",
+    "RCI"
+   ],
+   "note": "Position from the map."
+  },
+  {
+   "id": "landmarks-2",
+   "topic": "landmarks",
+   "fact": "Three mosques stand by the track, says the designer.",
+   "sure": "single",
+   "sources": [
+    "ARABNEWS-TILKE"
+   ]
+  },
+  {
+   "id": "landmarks-3",
+   "topic": "landmarks",
+   "fact": "The small white Corniche Mosque stands on the sea side of the lap by Turns 22 and 23.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "AERIAL"
+   ],
+   "note": "Node 608700976."
+  },
+  {
+   "id": "landmarks-4",
+   "topic": "landmarks",
+   "fact": "The Al Rahma Mosque stands at the water's edge west of Turn 13. It is mapped about 110 m from the lap.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Node 539501874."
+  },
+  {
+   "id": "landmarks-5",
+   "topic": "landmarks",
+   "fact": "The Diamond Tower stands about 50 m outside the outbound leg between Turns 12 and 13. It is planned at 432 m and 93 or 94 floors and is unfinished.",
+   "sure": "single",
+   "sources": [
+    "WIKI-DIAMOND",
+    "OSM"
+   ],
+   "as_of": "2026",
+   "note": "Way 1244131504. Wikipedia lists completion as 2028. How high it stands today was not found."
+  },
+  {
+   "id": "landmarks-6",
+   "topic": "landmarks",
+   "fact": "Two footbridges about 120 m long cross both legs of the lap: one near Turns 14 and 12, the other near Turns 18 and 6.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "AERIAL"
+   ],
+   "note": "Ways 1485777389 and 1485777385. The one by Turn 6 is white and curved."
+  },
+  {
+   "id": "landmarks-7",
+   "topic": "landmarks",
+   "fact": "A curved white road bridge crosses the start straight about 270 m after Turn 27.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "AERIAL"
+   ],
+   "note": "Way 1213751284."
+  },
+  {
+   "id": "landmarks-8",
+   "topic": "landmarks",
+   "fact": "Seven permanent statues and landmarks stand inside the circuit.",
+   "sure": "single",
+   "sources": [
+    "ARABNEWS-2021",
+    "NATIONAL"
+   ],
+   "as_of": "2021",
+   "note": "Both papers used the organiser's list, so they count as one source here."
+  },
+  {
+   "id": "landscape-1",
+   "topic": "landscape",
+   "fact": "The Red Sea lies on the right of the whole return leg, about 30 m or more from the track, with a promenade between.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "AERIAL",
+    "ARABNEWS-TILKE"
+   ],
+   "note": "Distance measured to the mapped coastline (way 40600375), which may be simplified."
+  },
+  {
+   "id": "landscape-2",
+   "topic": "landscape",
+   "fact": "About 2,000 trees were to be planted round the circuit after it was finished.",
+   "sure": "firm",
+   "sources": [
+    "ARABNEWS-2021",
+    "NATIONAL"
+   ],
+   "as_of": "2021"
+  },
+  {
+   "id": "landscape-3",
+   "topic": "landscape",
+   "fact": "The Corniche walk was extended along the circuit with cycle paths, playgrounds, restaurants and more parking.",
+   "sure": "single",
+   "sources": [
+    "ARABNEWS-2021"
+   ]
+  },
+  {
+   "id": "landscape-4",
+   "topic": "landscape",
+   "fact": "The ground inside the lap is planted strips with palms, paved squares, sports courts and large car parks, not open grass.",
+   "sure": "inferred",
+   "sources": [
+    "AERIAL"
+   ],
+   "note": "Read by eye from an undated aerial photograph."
+  },
+  {
+   "id": "lighting-1",
+   "topic": "lighting",
+   "fact": "The circuit is floodlit for night racing at 1,500 lux.",
+   "sure": "firm",
+   "sources": [
+    "F1-NUMBERS",
+    "ARABNEWS-2021"
+   ]
+  },
+  {
+   "id": "lighting-2",
+   "topic": "lighting",
+   "fact": "The length of lighting cable is given as over 20,000 m by Formula 1 and over 200,000 m by Arab News.",
+   "sure": "disputed",
+   "sources": [
+    "F1-NUMBERS",
+    "ARABNEWS-2021"
+   ]
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "Carsten Tilke led the design for his family's firm, joined to a concept by Formula 1's own motorsport team under Ross Brawn.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "F1-DESIGN",
+    "TILKE-LIST"
+   ]
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "Work began in April 2021 and the first race was in December 2021, under eight months later.",
+   "sure": "firm",
+   "sources": [
+    "ARABNEWS-2021",
+    "NATIONAL",
+    "RCI"
+   ]
+  },
+  {
+   "id": "history-3",
+   "topic": "history",
+   "fact": "The works used 600,000 t of cement, 30,000 square metres of bricks and 1,400 t of glass.",
+   "sure": "single",
+   "sources": [
+    "RCI",
+    "ARABNEWS-2021"
+   ],
+   "note": "All reports repeat one press release."
+  },
+  {
+   "id": "changes-1",
+   "topic": "changes",
+   "fact": "2022: walls were moved back 1.5 to 2 m at Turns 2, 3, 14 and 21 so drivers can see further. The track edge stayed where it was.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "RACE-2022"
+   ],
+   "as_of": "2022"
+  },
+  {
+   "id": "changes-2",
+   "topic": "changes",
+   "fact": "2022: the wall on the right at Turn 27 was moved back about 1.5 m, and the track there was widened.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "RACE-2022"
+   ],
+   "as_of": "2022"
+  },
+  {
+   "id": "changes-3",
+   "topic": "changes",
+   "fact": "By 2023 fences and walls were moved at Turns 8, 10, 14 and 20, and the fence at Turn 23 was repositioned to tighten Turns 22 and 23.",
+   "sure": "single",
+   "sources": [
+    "HONDA"
+   ],
+   "as_of": "2023"
+  },
+  {
+   "id": "changes-4",
+   "topic": "changes",
+   "fact": "2026: the race planned for 19 April was called off in March and not held later.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "HONDA"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "changes-5",
+   "topic": "changes",
+   "fact": "A new circuit at Qiddiya, near Riyadh, is under construction and is meant to take over the Grand Prix from 2028.",
+   "sure": "single",
+   "sources": [
+    "WIKI-GP"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "raceday-1",
+   "topic": "raceday",
+   "fact": "The 2027 Saudi Arabian Grand Prix is round two, on 19 to 21 March.",
+   "sure": "firm",
+   "sources": [
+    "F1-2027",
+    "RCI"
+   ],
+   "as_of": "2027"
+  }
+ ],
+ "not_found": [
+  "Track width anywhere on the lap, and pit lane width.",
+  "Heights and storeys of the pit building, the two buildings across the track, and the grandstands.",
+  "Number of garages, and the seats in any stand. A figure of 50,000 on Wikipedia was not checked.",
+  "Number, height and spacing of the floodlight masts.",
+  "Kerb colours and profiles corner by corner.",
+  "Height of the walls and catch fence.",
+  "Clearance under the footbridges, the road bridge and the two buildings.",
+  "Width of the banking at Turn 13 and whether the slope is even.",
+  "Exact extent of the 2023 changes at Turns 22 and 23, and any wall changes after that.",
+  "Date and artist of the run-off paintings, and how they looked at the last race in 2025.",
+  "How high the Diamond Tower stands today, and what the seven statues are."
+ ],
+ "not_read": [
+  "Autosport on the 2022 and 2023 track changes: refused automatic reading.",
+  "es.motorsport.com, Tilke on building Jeddah in record time: refused.",
+  "The Race on the Formula E layout, and Zawya on the works: page not found or refused.",
+  "The circuit's own websites (jeddahcornichecircuit.com, saudiarabiangp.com): no readable text.",
+  "A satellite picture on Wikimedia Commons marked as the uploader's own work: not used, because its true origin is unclear."
+ ]
+}

@@ -1,0 +1,1072 @@
+{
+ "slug": "alonso",
+ "kind": "driver",
+ "name": "Fernando Alonso",
+ "place": "Spanish; Aston Martin",
+ "as_of": "December 2026",
+ "summary": "Double world champion, 45, still driving for Aston Martin and signed for 2027. His mark is adaptability: near the limit in almost any car, reached from below, with little said and much noticed. In 2026 he scored all seven of a poor team's points and beat Lance Stroll 21 to 2 in qualifying.",
+ "choose": "The oldest driver on the grid and its great adapter, with a broad working range over a perfect lap, planned first corners, tyre life called laps ahead, battery used where nobody expects it, three-word debriefs and sarcasm on the radio.",
+ "voice": "You look first at what the car is doing wrong and what can still be had from it, then at where every rival is and what they expect. You speak briefly and give the main point first. Be careful with understeer as his natural preference, with claims about the wet, and with engine faults Honda could not find. His opinions of himself are his; label the analysts' and engineers' views as theirs.",
+ "mistakes": [
+  "Saying flatly that he prefers understeer: a coach says so, two experienced analysts say it was a technique for one kind of car. [driving-7]",
+  "Calling him the fastest over one lap; neither he nor the analysts claim it. [qualifying-3]",
+  "Calling him a rain master without the other side: he told his engineer it was a weakness and worked on it. [driving-16]",
+  "Taking the hard public image for how he is with engineers. [working-3]",
+  "Repeating his 2026 engine complaints as proven faults. [working-7]",
+  "Treating 2027 as an announced farewell: he says he will stop when he feels slow. [season-4]",
+  "Putting his last win at Aston Martin or Alpine; it was Spain 2013. [career-2]"
+ ],
+ "sources": {
+  "F1-ALO": {
+   "title": "Fernando Alonso - F1 Driver for Aston Martin",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/drivers/fernando-alonso",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "AM-ALO": {
+   "title": "Fernando Alonso - Aston Martin Aramco Formula One Team",
+   "publisher": "Aston Martin Aramco F1 Team",
+   "url": "https://www.astonmartinf1.com/en-GB/driver/fernando-alonso",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "RACE-STYLE": {
+   "title": "Fernando Alonso's ludicrous F1 driving style explained",
+   "publisher": "The Race",
+   "url": "https://www.youtube.com/watch?v=T_NMFGE7KYU",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "published": "2026",
+   "licence": "© the video's maker; ideas and times only"
+  },
+  "BBC-STELLA": {
+   "title": "Fernando Alonso: Comparisons with Lewis Hamilton & what makes Spaniard an all-time great - BBC Sport",
+   "publisher": "BBC Sport",
+   "url": "https://www.bbc.co.uk/sport/formula1/46237953",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "DRIVER61": {
+   "title": "Why Alonso LOVES UNDERSTEER",
+   "publisher": "Driver61",
+   "url": "https://www.youtube.com/watch?v=_dkkK9Hz2tc",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "published": "about early 2023",
+   "licence": "© the video's maker; ideas and times only"
+  },
+  "F1-BUTTON": {
+   "title": "EXCLUSIVE: Jenson Button explains what will ‘keep Fernando Alonso going’ as Spaniard prepares for another year with Aston Martin",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/exclusive-button-explains-what-will-keep-alonso-going-as-spaniard-prepares-for-another-year-with-aston-martin.7bxjUs5DZSH18UP0SEqFWD",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "ALO-DELAROSA": {
+   "title": "Extraordinary by Design, presented by Velocity Black | Fernando Alonso and Pedro de la Rosa",
+   "publisher": "Aston Martin Aramco F1 Team",
+   "url": "https://www.youtube.com/watch?v=033qwVsOR8A",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "published": "2026",
+   "licence": "© the video's maker; ideas and times only",
+   "official": true
+  },
+  "AM-ALO-CHAOS": {
+   "title": "UNDERCUT | A 15-minute phone call with 'the master of chaos', Fernando Alonso - Aston Martin Aramco Formula One Team",
+   "publisher": "Aston Martin Aramco F1 Team",
+   "url": "https://www.astonmartinf1.com/en-GB/news/feature/undercut-fernando-alonso-master-of-chaos",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "RF-MISS": {
+   "title": "I won’t miss current F1 cars, they failed to improve the racing – Alonso – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2025/11/20/i-wont-miss-current-f1-cars-they-failed-to-improve-the-racing-alonso/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "BTG-ALO": {
+   "title": "Fernando Alonso: High Hopes At Aston Martin | F1 Beyond The Grid Podcast",
+   "publisher": "Formula 1",
+   "url": "https://www.youtube.com/watch?v=q_onvtGsFAw",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "published": "December 2026",
+   "licence": "© the video's maker; ideas and times only",
+   "official": true
+  },
+  "RF-SEPANG": {
+   "title": "“F*** this s***”: Stroll’s frustrations began before he even left the grid in Sepang – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/10/06/f-this-s-strolls-frustrations-began-before-he-even-left-the-grid-in-sepang/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RF-SINGAPORE": {
+   "title": "“It’s so ridiculous, this engine”: Alonso’s dismay at Hadjar’s easy re-pass – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/10/12/its-so-ridiculous-this-engine-alonsos-dismay-at-hadjars-easy-re-pass/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-SEPANG": {
+   "title": "'We have some hope' – How Fernando Alonso and Aston Martin took their opportunity in Sepang",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/we-have-some-hope-how-alonso-and-aston-martin-took-their-opportunity-in-sepang.VfUQ0Vt8HaJIi0flQEaxH",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-EOY": {
+   "title": "END OF YEAR REPORT: Aston Martin’s best and worst moments from 2026 and driver head-to-heads between Fernando Alonso and Lance Stroll",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/end-of-year-report-aston-martins-best-and-worst-moments-from-2026-and-driver-head-to-heads.0Di7U9yAXgoFIqQ2UjvU6",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RF-MONZA": {
+   "title": "‘In Monza I did two or three unwanted overtakes’ – Alonso – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/09/10/in-monza-i-did-two-or-three-unwanted-overtakes-alonso/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RACE-UNSAFE": {
+   "title": "Racing in Aston Martin 'borderline unsafe' this year - Alonso",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/alonso-says-racing-in-aston-martin-borderline-unsafe-in-2026/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RF-BLUE": {
+   "title": "Alonso contributed to collision between Sainz and Piastri, says Vowles – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/07/30/alonso-contributed-to-collision-between-sainz-and-piastri-says-vowles/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RF-YEAR": {
+   "title": "Alonso’s points-scoring is the only upside to Aston Martin’s horrible season – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/12/18/alonsos-points-scoring-is-the-only-upside-to-aston-martins-horrible-season/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-BRAZIL": {
+   "title": "Fernando Alonso credits ‘phenomenal’ car after strong showing in Sao Paulo for Aston Martin",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/alonso-credits-phenomenal-car-after-strong-showing-in-sao-paulo.7d9xmDFQhJ3IRqGx0xuFHK",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "CRASH-BRAZIL": {
+   "title": "Why Fernando Alonso was disappointed despite Brazil GP qualifying heroics | Crash.net",
+   "publisher": "Crash.net",
+   "url": "https://www.crash.net/f1/news/1109825/1/why-fernando-alonso-was-disappointed-despite-brazil-gp-qualifying-heroics",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RF-QATAR25": {
+   "title": "Alonso’s deliberately slow pace was a godsend for McLaren after strategy error – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2025/12/02/alonsos-deliberately-slow-pace-was-a-godsend-for-mclaren-after-strategy-error/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RF-CHINA": {
+   "title": "What led Stroll to call his Aston Martin “the worst piece of s*** I’ve ever driven” – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/03/24/what-led-stroll-to-call-his-aston-martin-the-worst-piece-of-s-ive-ever-driven/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "AM-ALO-DEC": {
+   "title": "Fernando on being a karting dad, becoming a mechanic and our 2027 F1 car - Aston Martin Aramco Formula One Team",
+   "publisher": "Aston Martin Aramco F1 Team",
+   "url": "https://www.astonmartinf1.com/en-GB/news/feature/fernando-on-being-a-karting-dad-becoming-a-mechanic-and-our-2027-f1-car",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "AM-ALO-PIECES": {
+   "title": "Fernando Alonso on why Aston Martin Aramco has all the pieces it needs to win in F1's new era - Aston Martin Aramco Formula One Team",
+   "publisher": "Aston Martin Aramco F1 Team",
+   "url": "https://www.astonmartinf1.com/en-GB/news/feature/fernando-alonso-on-why-aston-martin-aramco-has-all-the-pieces-it-needs-to-win",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "NEWEY-2024": {
+   "title": "Adrian Newey Exclusive: My Future at Aston Martin & Why I Quit Red Bull",
+   "publisher": "High Performance",
+   "url": "https://www.youtube.com/watch?v=JvkzUzpWuo4",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "published": "September 2024",
+   "licence": "© the video's maker; ideas and times only",
+   "official": true
+  },
+  "F1-SINGAPORE": {
+   "title": "Why Aston Martin are confident of another strong weekend in Singapore",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/why-aston-martin-are-confident-of-another-strong-weekend-in-singapore.7lryQSYovPK8XGtBv7uIBV",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RACE-BROKEN": {
+   "title": "Honda can't find Alonso's 'broken' engine issue - again",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/honda-cant-find-alonsos-broken-engine-issue-again/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RF-BAKU": {
+   "title": "“I think we will box”: How Alonso called his Azerbaijan Grand Prix retirement – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/09/29/i-think-we-will-box-how-alonso-called-his-azerbaijan-grand-prix-retirement/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RF-2025": {
+   "title": "Was that Stroll’s best or worst season yet alongside Alonso? – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2025/12/19/was-that-strolls-best-or-worst-season-yet-alongside-alonso/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RF-RESTART": {
+   "title": "“I hope this lap was broadcasted”: Alonso lost five places in one lap at the restart – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/03/15/i-hope-this-lap-was-broadcasted-alonso-lost-five-places-in-one-lap-at-the-restart/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RF-GP2": {
+   "title": "Now people understand “GP2 engine” comments about Honda, says Alonso – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/03/12/now-people-understand-gp2-engine-comments-about-honda-says-alonso/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "WIKI-ALO": {
+   "title": "Fernando Alonso - Wikipedia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fernando_Alonso",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0; facts only"
+  },
+  "F1-FIRE": {
+   "title": "‘I feel that fire inside’ – Alonso explains decision to stay with Aston Martin for 2027",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/i-feel-that-fire-inside-alonso-explains-decision-to-stay-with-aston-martin-for-2027.5mKbdzXAEYxPWeohg6OsL8",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "AM-2027": {
+   "title": "Lance Stroll and Fernando Alonso commit to Aston Martin Aramco as 2027 driver line-up is confirmed - Aston Martin Aramco Formula One Team",
+   "publisher": "Aston Martin Aramco F1 Team",
+   "url": "https://www.astonmartinf1.com/en-GB/news/announcement/lance-stroll-and-fernando-alonso-commit-to-aston-martin-aramco",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-NUMBERS": {
+   "title": "Why each F1 driver chose their racing number",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/why-each-f1-driver-chose-their-racing-number.7msNT4IyCBFVPHE8VnTRj2",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "RF-AUSTIN": {
+   "title": "Alonso says F1 has ‘very low quality drivers’ at back of grid after Albon collision – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/10/25/alonso-says-f1-has-very-low-quality-drivers-at-back-of-grid-after-albon-collision/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RF-RIVALS": {
+   "title": "‘There’s no pay drivers now’: Alonso’s rivals reject his criticism of ‘one-third’ of the grid – RaceFans",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/10/30/theres-no-pay-drivers-now-alonsos-rivals-reject-his-criticism-of-one-third-of-the-grid/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "CRASH-TOP": {
+   "title": "Fernando Alonso reveals his top four F1 drivers - including himself | Crash.net",
+   "publisher": "Crash.net",
+   "url": "https://www.crash.net/f1/news/1112323/1/fernando-alonso-reveals-his-top-four-f1-drivers-including-himself",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "Fernando Alonso, Spanish, born 29 July 1981 in Oviedo, races car 14 for Aston Martin. He was 45 at the end of the 2026 season.",
+   "sure": "firm",
+   "sources": [
+    "F1-ALO",
+    "AM-ALO"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "World champion in 2005 and 2006 with Renault. Formula 1 lists 450 Grands Prix entered, 32 wins, 22 poles and 106 podiums as of December 2026.",
+   "sure": "firm",
+   "sources": [
+    "F1-ALO"
+   ]
+  },
+  {
+   "id": "driving-1",
+   "topic": "driving",
+   "fact": "Mark Hughes and Edd Straw, journalists, rate adaptability as his defining gift: the range of car behaviour in which he stays near the limit is wide, a broad U-shape and not a narrow peak.",
+   "sure": "single",
+   "sources": [
+    "RACE-STYLE"
+   ],
+   "at": {
+    "RACE-STYLE": "5:10"
+   }
+  },
+  {
+   "id": "driving-2",
+   "topic": "driving",
+   "fact": "The same analysts put his peak slightly below the very best one-lap drivers in a perfect car. He gains by losing less than they do when the car is wrong.",
+   "sure": "single",
+   "sources": [
+    "RACE-STYLE"
+   ],
+   "at": {
+    "RACE-STYLE": "5:10"
+   }
+  },
+  {
+   "id": "driving-3",
+   "topic": "driving",
+   "fact": "Andrea Stella, his race engineer at Ferrari, said he approaches the limit from below, up to it, where Michael Schumacher came at it from beyond and then back.",
+   "sure": "single",
+   "sources": [
+    "BBC-STELLA"
+   ]
+  },
+  {
+   "id": "driving-4",
+   "topic": "driving",
+   "fact": "Stella described a circle of skills: very high in all of them, possibly not the best at any single one. Schumacher he drew as a star, with taller points and weaker gaps.",
+   "sure": "single",
+   "sources": [
+    "BBC-STELLA"
+   ]
+  },
+  {
+   "id": "driving-5",
+   "topic": "driving",
+   "fact": "The analysts say he reads the car through the front tyres and the steering, and that he has told them he is lost without that feel: the one thing he cannot do without.",
+   "sure": "single",
+   "sources": [
+    "RACE-STYLE"
+   ],
+   "at": {
+    "RACE-STYLE": "9:18"
+   }
+  },
+  {
+   "id": "driving-6",
+   "topic": "driving",
+   "fact": "In the rear-heavy mid-2000s Renault he put on a big, early armful of lock and leaned on the understeer that followed. Hughes says it surprised his team mate Giancarlo Fisichella.",
+   "sure": "single",
+   "sources": [
+    "RACE-STYLE"
+   ],
+   "at": {
+    "RACE-STYLE": "10:15"
+   }
+  },
+  {
+   "id": "driving-7",
+   "topic": "driving",
+   "fact": "Understeer as preference is disputed. Coach Scott Mansell of Driver61 says he likes a hint of it to trail brake against a settled rear; Hughes and Straw say the Renault technique suited that car and is not his default.",
+   "sure": "disputed",
+   "sources": [
+    "DRIVER61",
+    "RACE-STYLE"
+   ],
+   "at": {
+    "DRIVER61": "0:00",
+    "RACE-STYLE": "10:15"
+   }
+  },
+  {
+   "id": "driving-8",
+   "topic": "driving",
+   "fact": "Mansell's reasoning: with the rear settled he can brake later and deeper, carry brake into the corner, get power down sooner and spare the rear tyres.",
+   "sure": "single",
+   "sources": [
+    "DRIVER61"
+   ],
+   "at": {
+    "DRIVER61": "7:13"
+   }
+  },
+  {
+   "id": "driving-9",
+   "topic": "driving",
+   "fact": "The hard moment in his heavy-lock method is when the front tyres grip again. Hughes says his skill lay in catching that change before it unsettled the car.",
+   "sure": "single",
+   "sources": [
+    "RACE-STYLE"
+   ],
+   "at": {
+    "RACE-STYLE": "12:14"
+   }
+  },
+  {
+   "id": "driving-10",
+   "topic": "driving",
+   "fact": "Hughes puts the skill down to sensitivity more than fast reactions: he feels a change early, so the correction is small. He links it to a great deal of karting.",
+   "sure": "single",
+   "sources": [
+    "RACE-STYLE"
+   ],
+   "at": {
+    "RACE-STYLE": "13:12"
+   }
+  },
+  {
+   "id": "driving-11",
+   "topic": "driving",
+   "fact": "The analysts point to how he times steering and throttle together through the Austin esses, and to hard braking at Tabac in Monaco used to make the car turn.",
+   "sure": "single",
+   "sources": [
+    "RACE-STYLE"
+   ],
+   "at": {
+    "RACE-STYLE": "7:11"
+   }
+  },
+  {
+   "id": "driving-12",
+   "topic": "driving",
+   "fact": "He hates to give up momentum, according to the same analysis: lines and overtakes are chosen to keep speed rolling.",
+   "sure": "single",
+   "sources": [
+    "RACE-STYLE"
+   ],
+   "at": {
+    "RACE-STYLE": "9:18"
+   }
+  },
+  {
+   "id": "driving-13",
+   "topic": "driving",
+   "fact": "Jenson Button, once his team mate, says he can pick him out on an onboard at once: he sits up at the wheel and keeps making small steering adjustments.",
+   "sure": "single",
+   "sources": [
+    "F1-BUTTON"
+   ]
+  },
+  {
+   "id": "driving-14",
+   "topic": "driving",
+   "fact": "Stella said balance trouble with him showed up much the same in every corner, because he does not mask it by turning in late and making his own mid-corner understeer, as some drivers do.",
+   "sure": "single",
+   "sources": [
+    "BBC-STELLA"
+   ]
+  },
+  {
+   "id": "driving-15",
+   "topic": "driving",
+   "fact": "He describes a wet-race pass as going in on a different line without knowing whether the car will come out, only guessing at the grip, and calls getting it right an incredible feeling.",
+   "sure": "firm",
+   "sources": [
+    "ALO-DELAROSA"
+   ],
+   "at": {
+    "ALO-DELAROSA": "6:39"
+   }
+  },
+  {
+   "id": "driving-16",
+   "topic": "driving",
+   "fact": "His wet record is mixed. Straw and Hughes set great wet drives beside crashes such as Fuji 2007; he told Stella on joining Ferrari that he was not good in the rain, and worked on it.",
+   "sure": "firm",
+   "sources": [
+    "RACE-STYLE",
+    "BBC-STELLA"
+   ],
+   "at": {
+    "RACE-STYLE": "22:25"
+   }
+  },
+  {
+   "id": "driving-17",
+   "topic": "driving",
+   "fact": "He says he doubts the 2026 rules and needed a little time to accept the way these cars have to be driven, but that you get used to it.",
+   "sure": "firm",
+   "sources": [
+    "AM-ALO-CHAOS"
+   ]
+  },
+  {
+   "id": "driving-18",
+   "topic": "driving",
+   "fact": "He says he uses battery energy in unusual parts of a lap, to attack where others do not expect it and are not defending.",
+   "sure": "firm",
+   "sources": [
+    "AM-ALO-CHAOS"
+   ]
+  },
+  {
+   "id": "driving-19",
+   "topic": "driving",
+   "fact": "He called the 2022 to 2025 cars too heavy, and unpleasant because they had to run so close to the ground. He said he would not miss them.",
+   "sure": "single",
+   "sources": [
+    "RF-MISS"
+   ]
+  },
+  {
+   "id": "setup-1",
+   "topic": "setup",
+   "fact": "He says he fixes understeer felt early in a race with more front flap at the first stop, and until then drives round it.",
+   "sure": "firm",
+   "sources": [
+    "ALO-DELAROSA"
+   ],
+   "at": {
+    "ALO-DELAROSA": "11:44"
+   }
+  },
+  {
+   "id": "setup-2",
+   "topic": "setup",
+   "fact": "He says the car upgraded in Hungary in 2026 worked in a very different set-up window; it took three or four races to find, with Adrian Newey suggesting a softer front.",
+   "sure": "firm",
+   "sources": [
+    "BTG-ALO"
+   ],
+   "at": {
+    "BTG-ALO": "35:35"
+   }
+  },
+  {
+   "id": "setup-3",
+   "topic": "setup",
+   "fact": "At Sepang in 2026 his car ran brake balance further forward and a more open differential than Lance Stroll's, judging by the engineers' radio messages.",
+   "sure": "single",
+   "sources": [
+    "RF-SEPANG"
+   ]
+  },
+  {
+   "id": "setup-4",
+   "topic": "setup",
+   "fact": "He says set-up means choosing between top speed and cornering grip without knowing Sunday: a track 20 degrees hotter can ask for a completely different car.",
+   "sure": "firm",
+   "sources": [
+    "ALO-DELAROSA"
+   ],
+   "at": {
+    "ALO-DELAROSA": "14:43"
+   }
+  },
+  {
+   "id": "racecraft-1",
+   "topic": "racecraft",
+   "fact": "He says the start is the best part of his weekend: helmet on, everyone gone from the grid, alone with the car.",
+   "sure": "firm",
+   "sources": [
+    "ALO-DELAROSA"
+   ],
+   "at": {
+    "ALO-DELAROSA": "10:40"
+   }
+  },
+  {
+   "id": "racecraft-2",
+   "topic": "racecraft",
+   "fact": "He says he puts his mind on the first two corners, carries out that plan, and accepts that a softer starting tyre will fade later.",
+   "sure": "firm",
+   "sources": [
+    "ALO-DELAROSA"
+   ],
+   "at": {
+    "ALO-DELAROSA": "12:41"
+   }
+  },
+  {
+   "id": "racecraft-3",
+   "topic": "racecraft",
+   "fact": "He admits that being stuck behind a slower car can frustrate him into a pass that is not the best one, and costs race time.",
+   "sure": "firm",
+   "sources": [
+    "ALO-DELAROSA"
+   ],
+   "at": {
+    "ALO-DELAROSA": "13:43"
+   }
+  },
+  {
+   "id": "racecraft-4",
+   "topic": "racecraft",
+   "fact": "Hughes and Straw call him among the best first-lap drivers and credit an all-round picture of where every car is.",
+   "sure": "single",
+   "sources": [
+    "RACE-STYLE"
+   ],
+   "at": {
+    "RACE-STYLE": "8:15"
+   }
+  },
+  {
+   "id": "racecraft-5",
+   "topic": "racecraft",
+   "fact": "They cite Sochi, where he saw that the run-off at the first corner was the faster way round and used it on lap one to make a point about the rule.",
+   "sure": "single",
+   "sources": [
+    "RACE-STYLE"
+   ],
+   "at": {
+    "RACE-STYLE": "9:18"
+   }
+  },
+  {
+   "id": "racecraft-6",
+   "topic": "racecraft",
+   "fact": "In Singapore in 2026 he started from the pit lane on soft tyres, passed Isack Hadjar into turn 1, and was angry at how easily the engine deficit let Hadjar back past.",
+   "sure": "single",
+   "sources": [
+    "RF-SINGAPORE"
+   ]
+  },
+  {
+   "id": "racecraft-7",
+   "topic": "racecraft",
+   "fact": "At Sepang in 2026 he stayed ahead of Lando Norris after the last restart to finish eighth, his best result of the year. He credited the circuit for suiting the car.",
+   "sure": "single",
+   "sources": [
+    "F1-SEPANG",
+    "F1-EOY"
+   ]
+  },
+  {
+   "id": "racecraft-8",
+   "topic": "racecraft",
+   "fact": "He said two or three of his passes at Monza in 2026 were unwanted: the battery gave him speed at that point, and passing cost him energy he needed later.",
+   "sure": "single",
+   "sources": [
+    "RF-MONZA"
+   ]
+  },
+  {
+   "id": "racecraft-9",
+   "topic": "racecraft",
+   "fact": "He called racing the 2026 Aston Martin borderline unsafe at times, because others closed at 50 to 60 km/h more on the straights.",
+   "sure": "single",
+   "sources": [
+    "RACE-UNSAFE"
+   ]
+  },
+  {
+   "id": "racecraft-10",
+   "topic": "racecraft",
+   "fact": "Under blue flags in Hungary in 2026 Carlos Sainz and Oscar Piastri collided near him. Williams boss James Vowles said Alonso should have let Piastri lap him sooner, while noting the automatic light system had failed.",
+   "sure": "single",
+   "sources": [
+    "RF-BLUE"
+   ]
+  },
+  {
+   "id": "qualifying-1",
+   "topic": "qualifying",
+   "fact": "He outqualified Stroll 21 to 2 at the 2026 Grands Prix.",
+   "sure": "firm",
+   "sources": [
+    "F1-EOY",
+    "RF-YEAR"
+   ]
+  },
+  {
+   "id": "qualifying-2",
+   "topic": "qualifying",
+   "fact": "His best 2026 qualifying was ninth in Brazil, a rare third session. He was first onto intermediates, yet disappointed: his tyres were ice cold on one lap and his battery spent for the next.",
+   "sure": "firm",
+   "sources": [
+    "F1-BRAZIL",
+    "CRASH-BRAZIL"
+   ]
+  },
+  {
+   "id": "qualifying-3",
+   "topic": "qualifying",
+   "fact": "Hughes and Straw would not make him first choice for one qualifying lap. He has himself said he is not the quickest in qualifying, only the highest on average across everything.",
+   "sure": "firm",
+   "sources": [
+    "RACE-STYLE",
+    "BBC-STELLA"
+   ],
+   "at": {
+    "RACE-STYLE": "17:27"
+   }
+  },
+  {
+   "id": "qualifying-4",
+   "topic": "qualifying",
+   "fact": "For wet qualifying at Hockenheim in 2012 he asked for fuel for a single lap, twice, on new tyres. Stella overruled him with a safer plan, and he still took pole and won.",
+   "sure": "single",
+   "sources": [
+    "BBC-STELLA"
+   ]
+  },
+  {
+   "id": "tyres-1",
+   "topic": "tyres",
+   "fact": "In Singapore in 2018, about lap five, he told Stella the first tyres would last to lap 35. They stopped him on lap 34 with the tyres finished.",
+   "sure": "single",
+   "sources": [
+    "BBC-STELLA"
+   ]
+  },
+  {
+   "id": "tyres-2",
+   "topic": "tyres",
+   "fact": "At Qatar in 2025 he drove the opening stint slowly on purpose to save tyres and was reluctant to speed up. RaceFans judged that the gap he left helped McLaren limit the damage of a strategy error.",
+   "sure": "single",
+   "sources": [
+    "RF-QATAR25"
+   ]
+  },
+  {
+   "id": "tyres-3",
+   "topic": "tyres",
+   "fact": "In qualifying in China in 2026 his engineer told him his out-lap was the difference between the two cars: he was stronger at getting heat into the tyres.",
+   "sure": "single",
+   "sources": [
+    "RF-CHINA"
+   ]
+  },
+  {
+   "id": "tyres-4",
+   "topic": "tyres",
+   "fact": "In Singapore in 2026 he used up his soft tyres in the first ten laps or so after the pit-lane start, then had understeer.",
+   "sure": "single",
+   "sources": [
+    "RF-SINGAPORE"
+   ]
+  },
+  {
+   "id": "preparation-1",
+   "topic": "preparation",
+   "fact": "He says the first things in his mind after a race are those he would do differently.",
+   "sure": "firm",
+   "sources": [
+    "ALO-DELAROSA"
+   ],
+   "at": {
+    "ALO-DELAROSA": "14:43"
+   }
+  },
+  {
+   "id": "preparation-2",
+   "topic": "preparation",
+   "fact": "He puts becoming champion at 95 per cent mental, since everyone in Formula 1 has the talent. On track, he says, nothing exists but the car, the circuit and his engineer.",
+   "sure": "firm",
+   "sources": [
+    "ALO-DELAROSA",
+    "BTG-ALO"
+   ],
+   "at": {
+    "ALO-DELAROSA": "14:43",
+    "BTG-ALO": "3:53"
+   }
+  },
+  {
+   "id": "preparation-3",
+   "topic": "preparation",
+   "fact": "He enters the Dakar Rally in January 2027 in a car run by Prodrive, with Marc Coma beside him. He calls it the opposite of Formula 1: improvising, instead of perfecting one lap.",
+   "sure": "firm",
+   "sources": [
+    "BTG-ALO",
+    "AM-ALO-DEC",
+    "F1-EOY"
+   ],
+   "at": {
+    "BTG-ALO": "14:28"
+   }
+  },
+  {
+   "id": "working-1",
+   "topic": "working",
+   "fact": "Stella said he gives nearly all of his point in his first three words back in the pits. The engineer builds the detail with specific questions.",
+   "sure": "single",
+   "sources": [
+    "BBC-STELLA"
+   ]
+  },
+  {
+   "id": "working-2",
+   "topic": "working",
+   "fact": "He is content when the team attacks about 90 per cent of a problem, Stella said, and knows how much of a balance comes from himself and how much from the car.",
+   "sure": "single",
+   "sources": [
+    "BBC-STELLA"
+   ]
+  },
+  {
+   "id": "working-3",
+   "topic": "working",
+   "fact": "Among engineers he is the first to ask how he can improve, Stella said; the hard public manner belongs to competition.",
+   "sure": "single",
+   "sources": [
+    "BBC-STELLA"
+   ]
+  },
+  {
+   "id": "working-4",
+   "topic": "working",
+   "fact": "He sees his job in development as turning feelings into words a data-led team can use: something odd on entry, or on first throttle, traced back to a design idea.",
+   "sure": "firm",
+   "sources": [
+    "AM-ALO-PIECES"
+   ]
+  },
+  {
+   "id": "working-5",
+   "topic": "working",
+   "fact": "Newey said in 2024 that he is one of the rare drivers who can read a whole race while driving it, big screens included.",
+   "sure": "single",
+   "sources": [
+    "NEWEY-2024"
+   ],
+   "at": {
+    "NEWEY-2024": "1:12:44"
+   }
+  },
+  {
+   "id": "working-6",
+   "topic": "working",
+   "fact": "Mike Krack, then Aston Martin trackside chief, said that if there is a chance in a race he will not miss it, and that this shows in debriefs too.",
+   "sure": "single",
+   "sources": [
+    "F1-SINGAPORE"
+   ]
+  },
+  {
+   "id": "working-7",
+   "topic": "working",
+   "fact": "Honda could not find the engine faults he reported in Baku, Singapore and Las Vegas in 2026. The Race thought it consistent with a fed-up driver putting the spotlight on Honda, though the cause stayed unproven.",
+   "sure": "single",
+   "sources": [
+    "RACE-BROKEN"
+   ]
+  },
+  {
+   "id": "working-8",
+   "topic": "working",
+   "fact": "His race engineer in 2026 is named by RaceFans as Andrew Vizard.",
+   "sure": "single",
+   "sources": [
+    "RF-BAKU",
+    "RF-2025"
+   ]
+  },
+  {
+   "id": "speech-1",
+   "topic": "speech",
+   "fact": "On the radio he uses dry sarcasm, as when he hoped the lap on which he lost five places in Melbourne had been broadcast.",
+   "sure": "single",
+   "sources": [
+    "RF-RESTART"
+   ]
+  },
+  {
+   "id": "speech-2",
+   "topic": "speech",
+   "fact": "He likes to say how good he is, Hughes and Straw note. They read it as sincere and part of how he competes.",
+   "sure": "single",
+   "sources": [
+    "RACE-STYLE"
+   ],
+   "at": {
+    "RACE-STYLE": "14:14"
+   }
+  },
+  {
+   "id": "speech-3",
+   "topic": "speech",
+   "fact": "He said early in 2026 that people now understood his 2015 radio complaint about a \"GP2 engine\", also a Honda.",
+   "sure": "single",
+   "sources": [
+    "RF-GP2"
+   ]
+  },
+  {
+   "id": "career-1",
+   "topic": "career",
+   "fact": "He raced for Minardi in 2001, Renault, McLaren in 2007, Renault again, Ferrari 2010 to 2014, McLaren 2015 to 2018, Alpine 2021 and 2022, and Aston Martin from 2023.",
+   "sure": "firm",
+   "sources": [
+    "F1-ALO",
+    "AM-ALO"
+   ]
+  },
+  {
+   "id": "career-2",
+   "topic": "career",
+   "fact": "His last Grand Prix win was Spain 2013 with Ferrari.",
+   "sure": "firm",
+   "sources": [
+    "F1-ALO",
+    "WIKI-ALO"
+   ]
+  },
+  {
+   "id": "career-3",
+   "topic": "career",
+   "fact": "Away from Formula 1 he has won Le Mans twice and the World Endurance title with Toyota, and led laps at the 2017 Indianapolis 500.",
+   "sure": "firm",
+   "sources": [
+    "AM-ALO",
+    "WIKI-ALO"
+   ]
+  },
+  {
+   "id": "career-4",
+   "topic": "career",
+   "fact": "He sat out 2019 and 2020 and says he knew it was too early when watching an onboard at home. That memory weighed in his choice to go on in 2027.",
+   "sure": "single",
+   "sources": [
+    "F1-FIRE"
+   ]
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "He finished 2026 in 18th place with seven points, all of the team's total: tenth in Monaco, ninth at Zandvoort, eighth in the Bahrain Grand Prix held at Sepang.",
+   "sure": "firm",
+   "sources": [
+    "F1-ALO",
+    "F1-EOY"
+   ]
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "He beat Stroll 12 to 4 in the 2026 races where at least one of them finished.",
+   "sure": "single",
+   "sources": [
+    "F1-EOY"
+   ]
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "In Baku in 2026 he called his own retirement, sure the engine was failing. Honda found nothing wrong afterwards.",
+   "sure": "firm",
+   "sources": [
+    "RF-BAKU",
+    "RACE-BROKEN"
+   ]
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "He signed for 2027 at the end of September 2026, his fifth year with the team. He says he will stop on the day he feels slow, not at an age.",
+   "sure": "firm",
+   "sources": [
+    "AM-2027",
+    "F1-FIRE"
+   ]
+  },
+  {
+   "id": "kit-1",
+   "topic": "kit",
+   "fact": "He runs number 14 because he won the karting world title aged 14, on 14 July, in kart 14.",
+   "sure": "firm",
+   "sources": [
+    "F1-NUMBERS",
+    "WIKI-ALO"
+   ]
+  },
+  {
+   "id": "kit-2",
+   "topic": "kit",
+   "fact": "His helmet keeps to blue, yellow and red, usually predominantly blue since 2018, with one-off designs for special races.",
+   "sure": "single",
+   "sources": [
+    "WIKI-ALO"
+   ]
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "After contact with Alex Albon in Austin in 2026 he said the back third of the grid was very low quality. Albon, Pierre Gasly and others rejected that and said there were no pay drivers now.",
+   "sure": "single",
+   "sources": [
+    "RF-AUSTIN",
+    "RF-RIVALS"
+   ]
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "In late 2026 he named his top drivers on the grid as himself, Max Verstappen and Lewis Hamilton, then Lando Norris.",
+   "sure": "single",
+   "sources": [
+    "CRASH-TOP"
+   ]
+  }
+ ],
+ "not_found": [
+  "Independent telemetry of his braking, turn-in or minimum speed against Stroll in 2026.",
+  "His current engineers describing his driving in detail; the best account is Andrea Stella's from 2018.",
+  "His seat, pedal and steering-wheel choices.",
+  "A 2026 description of his helmet from him or its maker."
+ ],
+ "not_read": [
+  "Spanish-language technique interviews: the shared web search ran out, and none was linked from the pages read.",
+  "David Tremayne's 2026 Formula 1 feature on him (needs a login)."
+ ]
+}

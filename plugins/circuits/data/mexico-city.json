@@ -1,0 +1,971 @@
+{
+ "slug": "mexico-city",
+ "name": "Autódromo Hermanos Rodríguez",
+ "place": "Iztacalco, Mexico City, Mexico",
+ "as_of": "December 2026",
+ "summary": "A flat, high-altitude lap of 4.304 km and 17 corners in a public sports park in eastern Mexico City, rebuilt by Tilke in 2015 over a 1959 circuit. It ends by running through a stadium, now Estadio GNP Seguros. Two thirds of the asphalt was renewed in 2026; the first sector is still to be done.",
+ "choose": "The high-altitude park circuit that runs through a concert stadium, the former Foro Sol with its orange roof, with what is left of the Peraltada, the Moisés Solana complex, the Recorte Rebaque, and the copper dome of the Palacio de los Deportes next door.",
+ "voice": "You know this place as a flat park track with one unforgettable room in it. People care most about the stadium section, the long straight and what became of the Peraltada. Be careful with the banking, for which sources disagree, with the stadium, which looked different before 2024, and with branches of tarmac that belong to the oval or Formula E. Much of the asphalt is new since 2026.",
+ "mistakes": [
+  "Sending the lap round the whole Peraltada: it turns off at Turn 12 and only the second half is used [corners-10].",
+  "Banking the last corner steeply: it is flat or nearly so today [elevation-3].",
+  "Building the stadium as it was before its rebuilding: since 2024 it has a large orange roof [landmarks-4].",
+  "Confusing the two stadiums: the lap goes through GNP Seguros, not the Harp Helú baseball ground [landmarks-9].",
+  "Putting the pits on the left: they are on the right, inside the lap [start-pits-1].",
+  "Adding the long hairpin after Turn 6: it went for 1986 [history-3].",
+  "Putting the podium at the pits: it is in the stadium [landmarks-6]."
+ ],
+ "sources": {
+  "GP-NAMES": {
+   "title": "Autódromo Hermanos Rodríguez, pieza clave en los 60 años de la Formula 1 en México",
+   "publisher": "Mexico City Grand Prix (CIE)",
+   "url": "https://mexicogp.mx/wp-content/uploads/files_mf/1664897614221003NombredelascurvasyrectasAHR.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "GP-TICKETS": {
+   "title": "Boletos generales",
+   "publisher": "Mexico City Grand Prix (CIE)",
+   "url": "https://mexicogp.mx/boletos-generales/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "TILKE-F1": {
+   "title": "Mexico uncovered: the inside story of Mexico City’s F1 return, interview with Christian Epp of Tilke",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/features/2015/4/mexico-uncovered--the-inside-story-of-mexico-city-s-f1-return.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-GUIDE": {
+   "title": "Circuit guide: Autodromo Hermanos Rodriguez",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-autodromo-hermanos-rodriguez.4D4Jzu2UDBia3HHmFa50zv",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MERC": {
+   "title": "Mexico City Grand Prix 2026",
+   "publisher": "Mercedes-AMG Petronas F1",
+   "url": "https://www.mercedesamgf1.com/races/mexico-city-grand-prix-2026",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "PF1": {
+   "title": "Autódromo Hermanos Rodríguez",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/tracks/autodromo-hermanos-rodriguez",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RCI": {
+   "title": "Mexico City",
+   "publisher": "RacingCircuits.info",
+   "url": "https://www.racingcircuits.info/north-america/mexico/mexico-city.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "XATAKA": {
+   "title": "La historia de la tesis de 1955 que inspiró el autódromo Hermanos Rodríguez",
+   "publisher": "Xataka México",
+   "url": "https://www.xataka.com.mx/especiales/historia-tesis-1955-que-inspiro-autodromo-hermanos-rodriguez-primera-unica-pista-formula-1-mexico",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "AUTOMOTO-2026": {
+   "title": "Aria rarefatta e un asfalto mai visto",
+   "publisher": "Automoto.it",
+   "url": "https://www.automoto.it/formula1/f1-gp-messico-2026-pirelli-anteprima-mescole-asfalto.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "CLARO-2026": {
+   "title": "El GP de México prepara mejoras para 2027 tras invertir 200 millones de pesos",
+   "publisher": "Claro Sports",
+   "url": "https://www.clarosports.com/motor/formula-1/el-gp-de-mexico-escucha-a-los-aficionados-y-prepara-mejoras-para-2027-tras-invertir-200-millones-de-pesos/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SOPITAS-2026": {
+   "title": "Más de 200 millones de pesos para remodelar el Hermanos Rodríguez",
+   "publisher": "Sopitas",
+   "url": "https://www.sopitas.com/desde-el-paddock/autodromo-hermanos-rodriguez-f1-remodelacion-gp-mexico/amp/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "AUTOCOSMOS-2026": {
+   "title": "El Autódromo Hermanos Rodríguez tendrá remodelaciones",
+   "publisher": "Autocosmos",
+   "url": "https://noticias.autocosmos.com.mx/2026/05/12/gran-premio-de-mexico-2026-el-autodromo-hermanos-rodriguez-tendra-remodelaciones",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "AP-2026": {
+   "title": "Mexico City’s F1 track to get $12M upgrade",
+   "publisher": "Associated Press, via WTOP",
+   "url": "https://wtop.com/sports/2026/05/mexico-citys-f1-track-to-get-12m-upgrade/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "UNIVERSAL-2024": {
+   "title": "GP de México: conoce las remodelaciones que le hicieron al estadio",
+   "publisher": "El Universal",
+   "url": "https://www.eluniversal.com.mx/deportes/gp-de-mexico-conoce-las-remodelaciones-que-le-hicieron-al-estadio/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "POLLSTAR-2024": {
+   "title": "Foro Sol upgrades, becomes Estadio GNP Seguros",
+   "publisher": "Pollstar",
+   "url": "https://news.pollstar.com/2024/08/15/foro-sol-upgrades-to-estadio-gnp-seguros/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "CHILANGO-2024": {
+   "title": "Así luce por dentro el nuevo Estadio GNP",
+   "publisher": "Chilango",
+   "url": "https://www.chilango.com/noticias/inauguran-el-estadio-gnp-antes-foro-sol-asi-luce-remodelado-fotos/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "FINANCIERO-2024": {
+   "title": "Hola, Estadio GNP; adiós Foro Sol",
+   "publisher": "El Financiero",
+   "url": "https://www.elfinanciero.com.mx/entretenimiento/2024/06/19/estadio-gnp-seguros-que-cambios-hay-en-el-renovado-foro-sol/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "ARCHDAILY-HARP": {
+   "title": "“Diablos Rojos” Alfredo Harp Helú Stadium",
+   "publisher": "ArchDaily",
+   "url": "https://www.archdaily.com/920011/alfredo-harp-helu-stadium-fgp-atelier",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "WIKI-ES": {
+   "title": "Autódromo Hermanos Rodríguez",
+   "publisher": "Wikipedia",
+   "url": "https://es.wikipedia.org/wiki/Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-EN": {
+   "title": "Autódromo Hermanos Rodríguez",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-PALACIO": {
+   "title": "Palacio de los Deportes",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Palacio_de_los_Deportes",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-PALACIO-ES": {
+   "title": "Palacio de los Deportes (México)",
+   "publisher": "Wikipedia",
+   "url": "https://es.wikipedia.org/wiki/Palacio_de_los_Deportes_(M%C3%A9xico)",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-HARP": {
+   "title": "Estadio Alfredo Harp Helú",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Estadio_Alfredo_Harp_Hel%C3%BA",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "OSM": {
+   "title": "OpenStreetMap map data",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  "TERRAIN": {
+   "title": "Terrain tiles",
+   "publisher": "Tilezen joerd sources via AWS Open Data",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "per contributing source",
+   "credit": "Terrain: Tilezen joerd sources via AWS Open Data"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "The lap is 4.304 km with 17 corners, the third shortest on the 2026 calendar.",
+   "sure": "firm",
+   "sources": [
+    "GP-NAMES",
+    "MERC",
+    "PF1"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "It is driven clockwise, with 10 corners to the right and 7 to the left. The count agrees with the map.",
+   "sure": "single",
+   "sources": [
+    "WIKI-ES",
+    "OSM"
+   ]
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "It stands in a public park, the Ciudad Deportiva Magdalena Mixhuca, in the living city, and is used by the public between events.",
+   "sure": "firm",
+   "sources": [
+    "TILKE-F1",
+    "PF1"
+   ]
+  },
+  {
+   "id": "identity-4",
+   "topic": "identity",
+   "fact": "No other lap on the calendar runs through a stadium: near its end the track threads between the stands of the former Foro Sol.",
+   "sure": "firm",
+   "sources": [
+    "TILKE-F1",
+    "RCI"
+   ]
+  },
+  {
+   "id": "layout-1",
+   "topic": "layout",
+   "fact": "Lap order: main straight; T1-3 Moisés Solana complex; Recta Jim Clark, the back straight; T4-5; T6 Recorte Rebaque; T7-11 esses; short straight; T12 Adrián Fernández; T13-16 stadium; T17 Nigel Mansell, back on to the straight.",
+   "sure": "firm",
+   "sources": [
+    "GP-NAMES",
+    "PF1"
+   ]
+  },
+  {
+   "id": "layout-2",
+   "topic": "layout",
+   "fact": "On the map the main straight heads about 98 degrees, just south of east. The back straight heads south-west, the esses climb north then west, and the stadium is at the north-west end.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "layout-3",
+   "topic": "layout",
+   "fact": "Mapped lengths: Turn 17 exit to Turn 1, 1,260 m; Turn 3 to 4, 650 m; Turn 6 to 7, 275 m; Turn 11 to 12, about 335 m.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Lap assembled from nine mapped ways, 4,312 m in all."
+  },
+  {
+   "id": "layout-4",
+   "topic": "layout",
+   "fact": "Published main straight lengths: “more than a kilometre” (the organiser), 1.2 km and 1.3 km (Wikipedia, English and Spanish).",
+   "sure": "disputed",
+   "sources": [
+    "GP-NAMES",
+    "WIKI-EN",
+    "WIKI-ES"
+   ]
+  },
+  {
+   "id": "corners-1",
+   "topic": "corners",
+   "fact": "T1 is a right of nearly 90 degrees, made deeper and tighter in 2015. T2 is a left, not quite as sharp, and T3 a right that mirrors it.",
+   "sure": "firm",
+   "sources": [
+    "TILKE-F1",
+    "PF1"
+   ]
+  },
+  {
+   "id": "corners-2",
+   "topic": "corners",
+   "fact": "Turns 1 to 3 are the Moisés Solana complex, after the Mexican driver and pelota player. The old first corner had a spiral of tightening radius.",
+   "sure": "firm",
+   "sources": [
+    "GP-NAMES"
+   ]
+  },
+  {
+   "id": "corners-3",
+   "topic": "corners",
+   "fact": "Mapped turns: T1 86 degrees right at 40 m average radius, T2 71 left at 36 m, T3 72 right at 44 m, all within about 200 m of track.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-4",
+   "topic": "corners",
+   "fact": "The straight from Turn 3 to Turn 4 is the Recta Jim Clark, for the first winner here.",
+   "sure": "firm",
+   "sources": [
+    "GP-NAMES"
+   ]
+  },
+  {
+   "id": "corners-5",
+   "topic": "corners",
+   "fact": "T4-5 is a left then a right. Turn 4 was called “la presidencial” because President López Mateos was said to keep a private garage of cars there.",
+   "sure": "firm",
+   "sources": [
+    "GP-NAMES",
+    "PF1"
+   ]
+  },
+  {
+   "id": "corners-6",
+   "topic": "corners",
+   "fact": "T6, the Recorte Rebaque, is a tight double-apex right named after Héctor Alonso Rebaque. The old hairpin carried on outward from about here, in a long U.",
+   "sure": "firm",
+   "sources": [
+    "GP-NAMES",
+    "PF1"
+   ]
+  },
+  {
+   "id": "corners-7",
+   "topic": "corners",
+   "fact": "Mapped turns: T4 95 degrees left at 36 m average radius, T5 113 right at 30 m, T6 132 right at 35 m.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-8",
+   "topic": "corners",
+   "fact": "T7 to T11 are the esses: left, right, left, right, left. Their 2015 line is almost a mirror image of the old one, because the circuit owns only a narrow strip of land there.",
+   "sure": "firm",
+   "sources": [
+    "TILKE-F1",
+    "PF1"
+   ]
+  },
+  {
+   "id": "corners-9",
+   "topic": "corners",
+   "fact": "Mapped esses: T7 65 degrees left at 53 m average radius, T8 38 right at 105 m, T9 61 left at 99 m, T10 67 right at 64 m, T11 46 left at 86 m.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-10",
+   "topic": "corners",
+   "fact": "T12 is a tight right of about 90 degrees with little run-off ahead, turning off the old line into the stadium. It is named after Adrián Fernández.",
+   "sure": "firm",
+   "sources": [
+    "GP-NAMES",
+    "PF1",
+    "TILKE-F1"
+   ]
+  },
+  {
+   "id": "corners-11",
+   "topic": "corners",
+   "fact": "T13 is a very tight left that almost doubles back, the slowest part of the lap. T14 is a right, T15 a slight left between the stands, T16 a fairly tight right out on to the old Peraltada.",
+   "sure": "firm",
+   "sources": [
+    "PF1",
+    "TILKE-F1"
+   ]
+  },
+  {
+   "id": "corners-12",
+   "topic": "corners",
+   "fact": "Mapped stadium turns: T12 78 degrees right at 37 m average radius, T13 132 left at 28 m, T14 79 right at 36 m, T15 19 left, T16 68 right at 34 m.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-13",
+   "topic": "corners",
+   "fact": "T17 is the second half of the old Peraltada, a flat-out right on to the main straight, named after Nigel Mansell in 2015 for his pass on Gerhard Berger in 1990.",
+   "sure": "firm",
+   "sources": [
+    "GP-NAMES",
+    "PF1",
+    "MERC"
+   ]
+  },
+  {
+   "id": "corners-14",
+   "topic": "corners",
+   "fact": "On the map the arc from Turn 16 to the straight is about 195 m long with an average radius near 100 m, turning 113 degrees.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "elevation-1",
+   "topic": "elevation",
+   "fact": "The circuit is at more than 2,200 m above sea level, the highest in Formula 1. Wikipedia gives 2,238 m.",
+   "sure": "single",
+   "sources": [
+    "F1-GUIDE",
+    "WIKI-EN"
+   ]
+  },
+  {
+   "id": "elevation-2",
+   "topic": "elevation",
+   "fact": "The ground is an old lake bed and practically flat. Coarse terrain data wavers between 2,230 and 2,250 m along the lap, most of it noise from stands and trees; draw it level.",
+   "sure": "inferred",
+   "sources": [
+    "TERRAIN",
+    "XATAKA"
+   ],
+   "note": "No surveyed profile was found."
+  },
+  {
+   "id": "elevation-3",
+   "topic": "elevation",
+   "fact": "Peraltada banking by the organiser: 13 degrees, cut to 8.5 for 1986. Wikipedia: 15, then 9, then 3 since 1992. Xataka: 15, 13, then 3, and none at all since 2015.",
+   "sure": "disputed",
+   "sources": [
+    "GP-NAMES",
+    "WIKI-ES",
+    "XATAKA"
+   ],
+   "note": "For today’s Turn 17 use none to 3 degrees."
+  },
+  {
+   "id": "start-pits-1",
+   "topic": "start-pits",
+   "fact": "Pits and paddock are on the right of the main straight as cars drive, inside the lap. The main stands face them from the left.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "GP-TICKETS"
+   ]
+  },
+  {
+   "id": "start-pits-2",
+   "topic": "start-pits",
+   "fact": "The start straight was moved 15 m to the right in 2015, so the existing Turn 17 grandstand would see it better.",
+   "sure": "firm",
+   "sources": [
+    "TILKE-F1"
+   ]
+  },
+  {
+   "id": "start-pits-3",
+   "topic": "start-pits",
+   "fact": "The mapped pit lane is about 795 m long, leaving on the right just as Turn 17 opens out and rejoining on the right of the straight, well before Turn 1 (ways 638504647 and 772763791).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "start-pits-4",
+   "topic": "start-pits",
+   "fact": "In 2015 a paddock tunnel was built under the track.",
+   "sure": "firm",
+   "sources": [
+    "TILKE-F1"
+   ]
+  },
+  {
+   "id": "surface-1",
+   "topic": "surface",
+   "fact": "Two thirds of the lap was resurfaced in 2026 at a cost of about 200 million pesos. Rain stopped the rest, which is still to be done.",
+   "sure": "firm",
+   "sources": [
+    "CLARO-2026",
+    "AUTOMOTO-2026"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "surface-2",
+   "topic": "surface",
+   "fact": "New asphalt in 2026 runs from Turn 7 to Turn 16 and from Turn 16 to Turn 1. The first sector, from Turn 1 to about Turn 7, keeps the older surface.",
+   "sure": "single",
+   "sources": [
+    "AUTOMOTO-2026"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "surface-3",
+   "topic": "surface",
+   "fact": "The 2026 layer is 6.5 cm thick, with Tilke advising and the FIA supervising. Expect a clean dark surface against an older, paler one in the first sector.",
+   "sure": "firm",
+   "sources": [
+    "SOPITAS-2026",
+    "AUTOCOSMOS-2026",
+    "AP-2026"
+   ],
+   "note": "The colour contrast is our expectation, not sourced."
+  },
+  {
+   "id": "surface-4",
+   "topic": "surface",
+   "fact": "The whole lap had been resurfaced in 2015.",
+   "sure": "firm",
+   "sources": [
+    "TILKE-F1",
+    "RCI"
+   ]
+  },
+  {
+   "id": "kerbs-1",
+   "topic": "kerbs",
+   "fact": "Kerbs, called lavaderos or pianos in Mexico, were to be maintained in the 2026 works. Whether they were repaired or replaced is not said.",
+   "sure": "single",
+   "sources": [
+    "AUTOCOSMOS-2026"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "kerbs-2",
+   "topic": "kerbs",
+   "fact": "Kerb use matters early in the lap: taking too much upsets the car.",
+   "sure": "single",
+   "sources": [
+    "F1-GUIDE"
+   ]
+  },
+  {
+   "id": "runoff-1",
+   "topic": "runoff",
+   "fact": "Turn 12 has a rather short run-off straight ahead.",
+   "sure": "single",
+   "sources": [
+    "PF1"
+   ]
+  },
+  {
+   "id": "runoff-2",
+   "topic": "runoff",
+   "fact": "At the second-to-last right in the stadium the wall is very close.",
+   "sure": "single",
+   "sources": [
+    "F1-GUIDE"
+   ]
+  },
+  {
+   "id": "runoff-3",
+   "topic": "runoff",
+   "fact": "Several corners were tightened in 2015 to make room for run-off.",
+   "sure": "single",
+   "sources": [
+    "TILKE-F1",
+    "WIKI-ES"
+   ]
+  },
+  {
+   "id": "runoff-4",
+   "topic": "runoff",
+   "fact": "The Peraltada was dropped because there was no room to widen its run-off: Epp says the FIA would not have allowed it at 320 km/h.",
+   "sure": "firm",
+   "sources": [
+    "TILKE-F1",
+    "RCI"
+   ]
+  },
+  {
+   "id": "buildings-1",
+   "topic": "buildings",
+   "fact": "The pit building, paddock, media centre and medical centre were all new in 2015. The old pits were pulled down from August 2014.",
+   "sure": "firm",
+   "sources": [
+    "TILKE-F1",
+    "RCI"
+   ]
+  },
+  {
+   "id": "buildings-2",
+   "topic": "buildings",
+   "fact": "On the map the paddock building is three storeys and about 303 by 40 m, tagged a pale “seashell” colour with a reddish roof (way 377679570).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "The colours are a mapper’s choice of names."
+  },
+  {
+   "id": "buildings-3",
+   "topic": "buildings",
+   "fact": "The front and fittings of the pit building, which holds the Paddock Club, were due for improvement in 2026, along with new asphalt in the paddock.",
+   "sure": "firm",
+   "sources": [
+    "SOPITAS-2026",
+    "AUTOCOSMOS-2026"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "buildings-4",
+   "topic": "buildings",
+   "fact": "The medical centre is mapped inside the lap on the approach to Turn 12, two storeys, about 26 by 17 m (way 377679579).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "stands-1",
+   "topic": "stands",
+   "fact": "Grandstands 1 and 2 (green zone) face the pits and grid; the top of 1 has private roofed boxes. Stand 2A (orange) is halfway down the main straight, 3A just before Turn 1.",
+   "sure": "firm",
+   "sources": [
+    "GP-TICKETS"
+   ],
+   "as_of": "organiser’s ticket page, read December 2026"
+  },
+  {
+   "id": "stands-2",
+   "topic": "stands",
+   "fact": "Stands 4, 5 and 5A (blue) surround Turns 1 to 3, with 5 facing them head on. Stands 6, 6A and 6B line the back straight.",
+   "sure": "firm",
+   "sources": [
+    "GP-TICKETS"
+   ],
+   "as_of": "organiser’s ticket page, read December 2026"
+  },
+  {
+   "id": "stands-3",
+   "topic": "stands",
+   "fact": "Stand 7 looks on the braking zone for Turn 4. Stands 8, 10, 11 and 12 look on Turns 4 to 8, the last three facing the back straight head on. Stand 9 looks towards the stadium entry.",
+   "sure": "firm",
+   "sources": [
+    "GP-TICKETS"
+   ],
+   "as_of": "organiser’s ticket page, read December 2026"
+  },
+  {
+   "id": "stands-4",
+   "topic": "stands",
+   "fact": "Stands 14 and 15 are in the stadium, 14 on the south side and 15 on the north.",
+   "sure": "firm",
+   "sources": [
+    "GP-TICKETS"
+   ],
+   "as_of": "organiser’s ticket page, read December 2026",
+   "note": "The page names Grada 14 Sur and Grada 15 Norte."
+  },
+  {
+   "id": "stands-5",
+   "topic": "stands",
+   "fact": "Tilke set a bank of grandstands where the old circuit ran at Turn 4, meant to join into one enclosed stand.",
+   "sure": "firm",
+   "sources": [
+    "TILKE-F1"
+   ],
+   "as_of": "2015"
+  },
+  {
+   "id": "stands-6",
+   "topic": "stands",
+   "fact": "Mapped stands left of the main straight: 177 by 17 m (way 377679571), 90 by 17 m (way 377679572) and 54 by 12 m (way 736211980).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landmarks-1",
+   "topic": "landmarks",
+   "fact": "The stadium opened as a concert ground on 10 November 1993, soon became the Foro Sol, and has been Estadio GNP Seguros since its rebuilding from February to August 2024.",
+   "sure": "firm",
+   "sources": [
+    "FINANCIERO-2024",
+    "POLLSTAR-2024",
+    "CHILANGO-2024"
+   ]
+  },
+  {
+   "id": "landmarks-2",
+   "topic": "landmarks",
+   "fact": "The stadium holds up to 65,000 for concerts. For the race its section was planned for about 30,000.",
+   "sure": "firm",
+   "sources": [
+    "POLLSTAR-2024",
+    "CHILANGO-2024",
+    "TILKE-F1"
+   ]
+  },
+  {
+   "id": "landmarks-3",
+   "topic": "landmarks",
+   "fact": "Architect Pepe Moyao designed the stadium and its 2024 renewal. It gained about 13,000 square metres of roof with arms that reach round the crowd, plus a mezzanine.",
+   "sure": "single",
+   "sources": [
+    "POLLSTAR-2024"
+   ]
+  },
+  {
+   "id": "landmarks-4",
+   "topic": "landmarks",
+   "fact": "The stadium’s new roof is orange and wide, and gathers rainwater. Every place now has a seat, and there are new panoramic lifts.",
+   "sure": "single",
+   "sources": [
+    "UNIVERSAL-2024",
+    "POLLSTAR-2024"
+   ],
+   "note": "The orange, the seats and the lifts are from El Universal, not Pollstar."
+  },
+  {
+   "id": "landmarks-5",
+   "topic": "landmarks",
+   "fact": "Mapped stadium: about 270 by 250 m overall (way 1315412542), with two big stands, 147 by 76 m each, one either side of the track (ways 377679562 and 1315400018).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landmarks-6",
+   "topic": "landmarks",
+   "fact": "The podium ceremony is held in the stadium, on a stage set up in front of the crowd, and the three cars park there.",
+   "sure": "firm",
+   "sources": [
+    "UNIVERSAL-2024",
+    "MERC",
+    "RCI"
+   ]
+  },
+  {
+   "id": "landmarks-7",
+   "topic": "landmarks",
+   "fact": "The Palacio de los Deportes, with its big copper dome, stands just outside the lap beyond Turn 17, about 290 m from the track (relation 20951534). It serves as a fan zone on race days.",
+   "sure": "firm",
+   "sources": [
+    "OSM",
+    "GP-TICKETS"
+   ],
+   "note": "The copper is from the next fact."
+  },
+  {
+   "id": "landmarks-8",
+   "topic": "landmarks",
+   "fact": "Its dome spans 120 m: a grid of square cushions, each a hyperbolic paraboloid of aluminium tube under copper-clad plywood, on large steel arches. Architects: Félix Candela, Enrique Castañeda and Antonio Peyri, 1966-68.",
+   "sure": "single",
+   "sources": [
+    "WIKI-PALACIO",
+    "WIKI-PALACIO-ES"
+   ]
+  },
+  {
+   "id": "landmarks-9",
+   "topic": "landmarks",
+   "fact": "Estadio Alfredo Harp Helú, the baseball ground inside the lap by Turns 1 to 3, opened on 23 March 2019 with 20,062 seats.",
+   "sure": "single",
+   "sources": [
+    "WIKI-HARP",
+    "WIKI-EN",
+    "OSM"
+   ]
+  },
+  {
+   "id": "landmarks-10",
+   "topic": "landmarks",
+   "fact": "The baseball ground’s architects are Francisco González Pulido (FGP Atelier) and Alonso de Garay (Taller ADG). Its roof is known as the trident.",
+   "sure": "single",
+   "sources": [
+    "ARCHDAILY-HARP",
+    "WIKI-HARP",
+    "OSM"
+   ]
+  },
+  {
+   "id": "landmarks-11",
+   "topic": "landmarks",
+   "fact": "The baseball roof measures about 215 by 170 m on the map and stands as near as 100 m to the right of the main straight (way 828705077).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landmarks-12",
+   "topic": "landmarks",
+   "fact": "Other mapped neighbours, left of the lap: the domed velodrome near Turn 11, 120 by 74 m (way 377679564), the round-roofed fencing hall and the 1964 Palillo stadium beside the main straight.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landmarks-13",
+   "topic": "landmarks",
+   "fact": "Five footbridges cross the track on the map: two over the main straight, two over the back straight, one near Turn 17.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Ways 736211972, 736211974, 736211970, 736211978 and 54241135."
+  },
+  {
+   "id": "landscape-1",
+   "topic": "landscape",
+   "fact": "The site was marsh and pools left from Lake Texcoco, and the subsoil had to be strengthened heavily before the track was laid.",
+   "sure": "single",
+   "sources": [
+    "XATAKA"
+   ]
+  },
+  {
+   "id": "landscape-2",
+   "topic": "landscape",
+   "fact": "The park is full of trees: the map marks 1,604 single trees in the area, 79 of them within 60 m of the lap.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Mapping is incomplete, so the real number is higher."
+  },
+  {
+   "id": "lighting-1",
+   "topic": "lighting",
+   "fact": "The 2024 stadium work added LED lighting inside and round it. No source describes floodlights along the lap.",
+   "sure": "single",
+   "sources": [
+    "POLLSTAR-2024"
+   ]
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "The circuit follows the 1955 thesis of civil engineer Óscar Fernández at the UNAM. Gilberto Valenzuela, head of the city’s works, had it built, and Fernández had no official part.",
+   "sure": "firm",
+   "sources": [
+    "XATAKA",
+    "GP-NAMES"
+   ]
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "It was built in 1959 as a 5 km lap, opened on 20 December, and was then called Magdalena Mixhuca.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "GP-NAMES"
+   ]
+  },
+  {
+   "id": "history-3",
+   "topic": "history",
+   "fact": "Architect Manuel Medina rebuilt it for 1986: hairpin dropped, middle curves cut and the Peraltada flattened.",
+   "sure": "firm",
+   "sources": [
+    "GP-NAMES",
+    "XATAKA"
+   ]
+  },
+  {
+   "id": "history-4",
+   "topic": "history",
+   "fact": "Christian Epp led the 2015 rebuilding for Tilke, which changed about half of the layout.",
+   "sure": "firm",
+   "sources": [
+    "TILKE-F1",
+    "GP-NAMES"
+   ]
+  },
+  {
+   "id": "changes-1",
+   "topic": "changes",
+   "fact": "2002: a first route through the Foro Sol, by D3 Motorsport Development, for Champ Car. 2006: a chicane and the full Peraltada instead. 2015: today’s stadium route.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ]
+  },
+  {
+   "id": "changes-2",
+   "topic": "changes",
+   "fact": "The organiser says the unfinished part of the resurfacing must still be completed, with no date. More toilets, shade and comfort for visitors are under study for 2027.",
+   "sure": "single",
+   "sources": [
+    "CLARO-2026"
+   ],
+   "as_of": "planned"
+  },
+  {
+   "id": "changes-3",
+   "topic": "changes",
+   "fact": "A one-mile oval uses the main straight and a flat bend from its middle to the back straight. Formula E uses its own shorter layouts, so not every paved branch belongs to the Formula 1 lap.",
+   "sure": "single",
+   "sources": [
+    "WIKI-EN",
+    "WIKI-ES"
+   ]
+  },
+  {
+   "id": "raceday-1",
+   "topic": "raceday",
+   "fact": "Zones are named by colour on tickets: green, orange, blue, pink, yellow, grey and brown.",
+   "sure": "firm",
+   "sources": [
+    "GP-TICKETS"
+   ],
+   "as_of": "organiser’s ticket page, read December 2026"
+  }
+ ],
+ "not_found": [
+  "Track width at any point.",
+  "Kerb colours, shapes and paint at each corner.",
+  "Type and colour of run-off at each corner (asphalt, grass or gravel).",
+  "Height of the pit building, its garage count and outside materials after the 2026 work.",
+  "Height of the stadium, its stands and roof.",
+  "Seat count of each grandstand, and which are permanent.",
+  "Position of the start line and the distance to Turn 1 from an official source.",
+  "A surveyed height profile of the lap.",
+  "The FIA circuit map for 2026."
+ ],
+ "not_read": [
+  "ESPN Deportes on the 2026 resurfacing (empty reply).",
+  "Pirelli’s 2026 preview (address not found); read through Automoto.it.",
+  "Tilke’s project page (address not found).",
+  "Obras on the 2015 works and on the baseball stadium (address not found).",
+  "Searches for the pit building, grandstand map and dome could not be run: the shared search budget was used up."
+ ]
+}

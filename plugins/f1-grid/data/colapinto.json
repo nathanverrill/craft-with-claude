@@ -1,0 +1,1303 @@
+{
+ "slug": "colapinto",
+ "name": "Franco Colapinto",
+ "kind": "driver",
+ "place": "Argentine; Alpine",
+ "summary": "Franco Colapinto, Alpine's number 43, finished his first full season in 2026 twelfth with 35 points and two sixth places. He is strongest on Sundays, slower to find his balance on Fridays and Saturdays, and works openly on repeating good weekends. A lighter chassis and new parts in Miami changed his year; a restart lock-up in Baku was its low point.",
+ "choose": "A corner, lap or race read as Alpine's second-season Argentine reads it, from a front end he can trust at turn-in and a tidy use of the battery to strong first laps, long stints and the hunt for one steady weekend after another.",
+ "voice": "You start from whether the car feels connected at the front, then at the apex and on the way out [driving-4] [driving-5]. You ask why a lap time does not match the feeling [working-4]. You trust your race pace, and you name your own mistakes plainly [racecraft-7]. Be careful with the wide turn-in idea, which is one analyst's reading of a photograph [driving-1], and with 2025 remarks about a different car [driving-7].",
+ "as_of": "December 2026",
+ "mistakes": [
+  "Calling him pointless at Alpine. That was 2025; he scored in nine Grands Prix in 2026 [season-1].",
+  "Saying he drives with a wide turn-in as a settled fact. It is Peter Windsor's reading of one picture [driving-1].",
+  "Blaming him for the Australian stop-go penalty. The team apologised for its own error [season-4].",
+  "Applying his 2025 trouble turning in to the A526 without saying it was another car and engine [driving-6].",
+  "Claiming the old chassis was broken. He refuses to say that [setup-8].",
+  "Softening Baku. He calls it a big mistake and says he was out of control [racecraft-7].",
+  "Saying he never beat Gasly in qualifying. He did so in Miami, among others [qualifying-4]."
+ ],
+ "sources": {
+  "a_about": {
+   "title": "About us",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/about-us",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "fcol": {
+   "title": "Franco Colapinto driver page",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/drivers/franco-colapinto",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "a_2027": {
+   "title": "Franco is ours for 2027",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/Franco-is-ours-for-2027",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-08-27",
+   "official": true
+  },
+  "ext27": {
+   "title": "Alpine announce Colapinto contract extension",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/alpine-announce-colapinto-contract-extension-as-team-confirms-unchanged-2027-line-up.DL3dVyZLJm5cHryWcHyPq",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-08-27",
+   "official": true
+  },
+  "momento": {
+   "title": "Colapinto on the hardest moment of his F1 career (in Spanish)",
+   "publisher": "Motorsport.com",
+   "url": "https://es.motorsport.com/f1/news/colapinto-momento-mas-duro-carrera-formula1/10838895/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-07-15",
+   "official": true
+  },
+  "WIN2": {
+   "title": "2026 F1 driving style comparisons 2",
+   "publisher": "Peter Windsor",
+   "url": "https://www.youtube.com/watch?v=BJuhfCcYntw",
+   "published": "2026",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only"
+  },
+  "min1": {
+   "title": "The differences between Gasly and Colapinto at the start of 2026 (in Spanish)",
+   "publisher": "Minuto Uno",
+   "url": "https://www.minutouno.com/deportes/gasly-saca-ventaja-alpine-cuales-son-las-diferencias-colapinto-el-arranque-la-f1-n6261202",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-03-30"
+  },
+  "colmon": {
+   "title": "Colapinto after Friday practice at Monza (in Spanish)",
+   "publisher": "Motorsport.com",
+   "url": "https://es.motorsport.com/f1/news/colapinto-declaraciones-viernes-monza-2026/10852345/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09-04",
+   "official": true
+  },
+  "mph": {
+   "title": "MPH: Last-placed Alpine could fight for wins in 2026. Two corners show why",
+   "publisher": "Motor Sport Magazine",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/mph-last-placed-alpine-could-fight-for-wins-in-2026-two-corners-show-why/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-08-08"
+  },
+  "lack": {
+   "title": "Colapinto explains what he's still lacking from Alpine's F1 car",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/franco-colapinto-explains-what-hes-still-lacking-from-alpines-f1-car/10725220/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-05-22",
+   "official": true
+  },
+  "a_franco": {
+   "title": "Franco: looking ahead to 2026",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/franco-looking-ahead-to-2026",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-03",
+   "official": true
+  },
+  "a_aus": {
+   "title": "Australian Grand Prix recap",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/australian-grand-prix-2026",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-03",
+   "official": true
+  },
+  "ausave": {
+   "title": "Colapinto's Australian Grand Prix turns viral with incredible save",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/franco-colapintos-australian-grand-prix-turns-viral-with-incredible-save-and-strange-on-screen-error/10803701/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-03-09"
+  },
+  "a_gbr": {
+   "title": "British Grand Prix recap",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/british-grand-prix-recap",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-07",
+   "official": true
+  },
+  "a_esp": {
+   "title": "Spanish Grand Prix recap",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/spanish-grand-prix-recap",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09",
+   "official": true
+  },
+  "BTG-COL": {
+   "title": "Franco Colapinto: How A Boy From Buenos Aires Made His F1 Breakthrough",
+   "publisher": "F1 Beyond The Grid",
+   "url": "https://www.youtube.com/watch?v=z5PJ3Eti3Cw",
+   "published": "about September 2025",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "official": true
+  },
+  "litj": {
+   "title": "Colapinto after qualifying in Japan (in Spanish)",
+   "publisher": "El Litoral",
+   "url": "https://www.ellitoral.com/deportes/gpdejapon-colapinto-calsificacion-alpine-f1_0_BMbj3evaDF.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-03-28"
+  },
+  "colcambio": {
+   "title": "Colapinto on what changed during 2026 (in Spanish)",
+   "publisher": "Motorsport.com",
+   "url": "https://es.motorsport.com/f1/news/colapinto-cambio-temporada-2026/10846241/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-08-14",
+   "official": true
+  },
+  "a_mia": {
+   "title": "Miami Grand Prix recap",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/miami-grand-prix-recap",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-05",
+   "official": true
+  },
+  "qatar": {
+   "title": "Alpine drivers reflect on struggles in Qatar GP",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/it-was-far-worse-than-we-thought-alpine-drivers-reflect-on-struggles-in-qatar-gp.7wxz0v6MS6AvpESiTgB5Yl",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11-30",
+   "official": true
+  },
+  "a_ita": {
+   "title": "Italian Grand Prix recap",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/italian-grand-prix-recap",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09",
+   "official": true
+  },
+  "a_chn": {
+   "title": "Chinese Grand Prix recap",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/chinese-grand-prix-2026",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-03",
+   "official": true
+  },
+  "a_bel": {
+   "title": "Belgian Grand Prix recap",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/belgian-grand-prix-recap",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-07",
+   "official": true
+  },
+  "apex": {
+   "title": "Audi's take on contentious Hulkenberg penalty in Sao Paulo GP",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/colapinto-never-hit-the-apex-audis-take-on-contentious-hulkenberg-penalty-in-sao-paulo-gp/10873551/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11-11"
+  },
+  "a_sao": {
+   "title": "Sao Paulo Grand Prix recap",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/sao-paulo-grand-prix-recap",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11",
+   "official": true
+  },
+  "spradio": {
+   "title": "Spanish GP 2026: Alpine team radio",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/2026-spanish-gp-alpine-team-radio",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09-17"
+  },
+  "a_aze": {
+   "title": "Azerbaijan Grand Prix recap",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/azerbaijan-grand-prix-recap",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09",
+   "official": true
+  },
+  "bakuFB": {
+   "title": "Briatore on Colapinto at the 2026 Azerbaijan Grand Prix",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/flavio-briatore-franco-colapinto-2026-azerbaijan-grand-prix",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09-27",
+   "official": true
+  },
+  "bench": {
+   "title": "Colapinto on Bahrain benching question after Azerbaijan crash",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/franco-colapinto-alpine-bahrain-benching-azerbaijan-crash",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10-01",
+   "official": true
+  },
+  "esp": {
+   "title": "Colapinto surprises in Q2 and starts ninth in Spain (in Spanish)",
+   "publisher": "El Ancasti",
+   "url": "https://www.elancasti.com.ar/deportes/que-vuelta-franco-colapinto-sorprendio-la-q2-y-largara-noveno-espana-n621427",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09-12"
+  },
+  "dunne": {
+   "title": "Why Alex Dunne could still replace Colapinto at Alpine",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/alex-dunne-franco-colapinto-f1-2028-alpine",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-19"
+  },
+  "capb": {
+   "title": "Colapinto out-qualifies his team mate in Barcelona (in Spanish)",
+   "publisher": "La Capital",
+   "url": "https://www.lacapital.com.ar/ovacion/franco-colapinto-clasifico-mejor-que-su-companero-barcelona-los-alpine-esta-vez-lejos-n10264357.html/amp",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06-13"
+  },
+  "gveg": {
+   "title": "Gasly reveals car issue in Las Vegas",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/gasly-reveals-car-issue-in-las-vegas-as-he-felt-he-could-challenge-for-the-win.yyZX6FzglV6KSXOeQBOJN",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11-23",
+   "official": true
+  },
+  "constante": {
+   "title": "Colapinto and the challenge of being constant in F1 (in Spanish)",
+   "publisher": "Motorsport.com",
+   "url": "https://es.motorsport.com/f1/news/colapinto-reto-ser-constante-formula1/10881421/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-08",
+   "official": true
+  },
+  "a_abu": {
+   "title": "Abu Dhabi Grand Prix recap",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/abu-dhabi-grand-prix-recap",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "a_test2": {
+   "title": "Mileage gains across the second pre-season test",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/mileage-gains-across-the-second-pre-season-test",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-02",
+   "official": true
+  },
+  "a_mal": {
+   "title": "Bahrain Grand Prix in Malaysia recap",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/bahrain-grand-prix-in-malaysia-recap",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10",
+   "official": true
+  },
+  "YPF": {
+   "title": "Franco Colapinto: The Challenge Of Stopping The Feeling (in Spanish)",
+   "publisher": "YPF",
+   "url": "https://www.youtube.com/watch?v=bmzPDb_46LE",
+   "published": "about November 2026",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "official": true
+  },
+  "keep": {
+   "title": "Colapinto set to keep Alpine F1 seat beyond initial evaluation",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/franco-colapinto-set-to-keep-alpine-f1-seat-beyond-initial-evaluation/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-06"
+  },
+  "anecd": {
+   "title": "Colapinto on Briatore after Canada (in Spanish)",
+   "publisher": "Motorsport.com",
+   "url": "https://es.motorsport.com/f1/news/reveladora-anecdota-colapinto-briatore-todos-contento-menos-el/10844976/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-08-09",
+   "official": true
+  },
+  "a_frankly": {
+   "title": "Frankly speaking: in conversation with Franco Colapinto",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/frankly-speaking-in-conversation-with-franco-colapinto",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "preview": {
+   "title": "Team preview: Alpine, 2026",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/team-preview-alpine-all-you-need-to-know-about-the-team-ahead-of-the-2026-f1.5FmcKhczVt6tTLVrzxL7lH",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-01-22"
+  },
+  "pf1half": {
+   "title": "Alpine F1 2026 half-season review",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/features/alpine-f1-2026-half-season-review",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-08-08"
+  },
+  "gpfnl": {
+   "title": "Gasly beat team mate Colapinto in 2026, but the gap is small (in Dutch)",
+   "publisher": "GPFans",
+   "url": "https://www.gpfans.com/nl/f1-nieuws/1094388/data-laat-zien-gasly-klopte-teammaat-colapinto-in-2026-maar-verschil-is-klein/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-18"
+  },
+  "mono": {
+   "title": "Colapinto's last visit of the year to the Alpine factory (in Spanish)",
+   "publisher": "Motorsport.com",
+   "url": "https://es.motorsport.com/f1/news/colapinto-visita-fabrica-alpine-mono-punch/10883175/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-16"
+  },
+  "a_can": {
+   "title": "Canadian Grand Prix recap",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/canadian-grand-prix-recap",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-05",
+   "official": true
+  },
+  "a_veg": {
+   "title": "Las Vegas Grand Prix recap",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/las-vegas-grand-prix-recap",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11",
+   "official": true
+  },
+  "a_sin": {
+   "title": "Singapore Grand Prix recap",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/singapore-grand-prix-recap",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10",
+   "official": true
+  },
+  "a_usa": {
+   "title": "United States Grand Prix recap",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/united-states-grand-prix-recap",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10",
+   "official": true
+  },
+  "mex2": {
+   "title": "Double penalty costs Alpine all its Mexican GP points",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/double-penalty-costs-alpine-all-its-mexican-gp-points/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "a_mex": {
+   "title": "Mexico City Grand Prix recap",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/mexico-city-grand-prix-recap",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11",
+   "official": true
+  },
+  "g200": {
+   "title": "Gasly keen to make 'big jump forward' with Alpine after 'special' 200th race",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/gasly-keen-to-make-big-jump-forward-with-alpine-after-special-200th-race.1k10Sp5EeGSwXmxTW4D4Fy",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-07",
+   "official": true
+  },
+  "number": {
+   "title": "Why each F1 driver chose their racing number",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/why-each-f1-driver-chose-their-racing-number.7msNT4IyCBFVPHE8VnTRj2",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-20",
+   "official": true
+  },
+  "a_recap": {
+   "title": "Season recap: the year in review",
+   "publisher": "Alpine F1 Team",
+   "url": "https://www.alpinef1.com/news/season-recap-the-year-in-review",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "ban": {
+   "title": "Norris calls for Colapinto race ban",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/lando-norris-franco-colapinto-race-ban-azerbaijan-grand-prix-2026",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09-27"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "He is an Argentine driver who races car number 43 for Alpine; 2026 was his first complete Formula 1 season.",
+   "sure": "firm",
+   "sources": [
+    "a_about",
+    "fcol"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "Alpine confirmed on 27 August 2026 that he stays beside Gasly in 2027.",
+   "sure": "firm",
+   "sources": [
+    "a_2027",
+    "ext27"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "He became the first Argentine to race in F1 since Gaston Mazzacane in 2001 when Williams called him up for Monza 2024.",
+   "sure": "firm",
+   "sources": [
+    "fcol",
+    "momento"
+   ]
+  },
+  {
+   "id": "driving-1",
+   "topic": "driving",
+   "fact": "Peter Windsor, comparing one photograph from Canada 2026, says he turns in very wide and brakes in a straight line, where Verstappen uses less road and gets a straighter exit.",
+   "sure": "single",
+   "sources": [
+    "WIN2"
+   ],
+   "at": {
+    "WIN2": "6:07"
+   }
+  },
+  {
+   "id": "driving-2",
+   "topic": "driving",
+   "fact": "In the same picture Windsor sees no steering lock on yet at that point, and reads him as still braking or waiting to put power on over the loaded left rear.",
+   "sure": "single",
+   "sources": [
+    "WIN2"
+   ],
+   "at": {
+    "WIN2": "7:08"
+   }
+  },
+  {
+   "id": "driving-3",
+   "topic": "driving",
+   "fact": "Windsor says he is quick when front, rear and new tyres are all good, and less convincing in a bad car. It is a view from pictures, not data.",
+   "sure": "single",
+   "sources": [
+    "WIN2"
+   ],
+   "at": {
+    "WIN2": "6:07"
+   }
+  },
+  {
+   "id": "driving-4",
+   "topic": "driving",
+   "fact": "At Suzuka 2026 he said the big problems were at the front of the car, and that curing them took grip from the rear.",
+   "sure": "single",
+   "sources": [
+    "min1"
+   ]
+  },
+  {
+   "id": "driving-5",
+   "topic": "driving",
+   "fact": "At Monza he described a worse session as a more disconnected car: less grip at the apex of slow corners and poorer combined traction.",
+   "sure": "firm",
+   "sources": [
+    "colmon"
+   ]
+  },
+  {
+   "id": "driving-6",
+   "topic": "driving",
+   "fact": "In July 2025 he said he lacked confidence and struggled to turn in and come into corners. That was the Renault-powered A525, whose energy recovery upset slow-corner braking.",
+   "sure": "single",
+   "sources": [
+    "mph"
+   ]
+  },
+  {
+   "id": "driving-7",
+   "topic": "driving",
+   "fact": "In May 2025 he said street tracks need confidence built up lap by lap, and that what he lacked was time in the car rather than one kind of corner.",
+   "sure": "firm",
+   "sources": [
+    "lack"
+   ]
+  },
+  {
+   "id": "driving-8",
+   "topic": "driving",
+   "fact": "He says the 2026 car slides more because it has less downforce, and delivers its power very differently, with 350 kW from the battery against 120 before.",
+   "sure": "firm",
+   "sources": [
+    "a_franco"
+   ]
+  },
+  {
+   "id": "driving-9",
+   "topic": "driving",
+   "fact": "At the 2026 opener he swerved between Lawson's almost stationary car and the wall at the start; he called it very lucky and \"quite sketchy\".",
+   "sure": "firm",
+   "sources": [
+    "a_aus",
+    "ausave"
+   ]
+  },
+  {
+   "id": "driving-10",
+   "topic": "driving",
+   "fact": "The team also recorded quick catches of oversteer out of Luffield at Silverstone and at 255 km/h on Madrid's banked corner.",
+   "sure": "firm",
+   "sources": [
+    "a_gbr",
+    "a_esp"
+   ]
+  },
+  {
+   "id": "setup-1",
+   "topic": "setup",
+   "fact": "In 2025 he said the car was set up very much to Gasly's liking, that he needed different tools, and that he sometimes found his own set-up a bit too late.",
+   "sure": "firm",
+   "sources": [
+    "BTG-COL"
+   ],
+   "at": {
+    "BTG-COL": "37:55"
+   },
+   "note": "continues at 38:48"
+  },
+  {
+   "id": "setup-2",
+   "topic": "setup",
+   "fact": "He says he joined Alpine in 2025 in a car developed and driven by others, without any say in what he wanted from it.",
+   "sure": "firm",
+   "sources": [
+    "BTG-COL"
+   ],
+   "at": {
+    "BTG-COL": "34:38"
+   }
+  },
+  {
+   "id": "setup-3",
+   "topic": "setup",
+   "fact": "He says Alpine was harder to adapt to than Williams, where more than a year in the simulator had taught him the car's balance problems and the engineers' reasons.",
+   "sure": "firm",
+   "sources": [
+    "BTG-COL"
+   ],
+   "at": {
+    "BTG-COL": "35:43"
+   }
+  },
+  {
+   "id": "setup-4",
+   "topic": "setup",
+   "fact": "He says a second F1 car is trickier than the first, since you now know what a car can give and miss it.",
+   "sure": "firm",
+   "sources": [
+    "BTG-COL"
+   ],
+   "at": {
+    "BTG-COL": "36:49"
+   }
+  },
+  {
+   "id": "setup-5",
+   "topic": "setup",
+   "fact": "In Japan 2026 the balance he worked on one day was the opposite the next, which he said makes it very hard to follow.",
+   "sure": "single",
+   "sources": [
+    "min1"
+   ]
+  },
+  {
+   "id": "setup-6",
+   "topic": "setup",
+   "fact": "He says these cars must be in the right operating window in every small detail, and that at Suzuka his was not.",
+   "sure": "single",
+   "sources": [
+    "litj"
+   ]
+  },
+  {
+   "id": "setup-7",
+   "topic": "setup",
+   "fact": "From Miami 2026 he had a new, lighter chassis and new parts, and says the half tenth he had been losing in every corner disappeared.",
+   "sure": "firm",
+   "sources": [
+    "colcambio",
+    "a_mia"
+   ]
+  },
+  {
+   "id": "setup-8",
+   "topic": "setup",
+   "fact": "He will not say the old chassis was faulty: when many things change at once, he argues, nobody can name the one reason.",
+   "sure": "firm",
+   "sources": [
+    "colcambio"
+   ]
+  },
+  {
+   "id": "setup-9",
+   "topic": "setup",
+   "fact": "In Qatar he said he got the front flap change a bit wrong at the pit stops and struggled with balance in the second and third stints.",
+   "sure": "firm",
+   "sources": [
+    "qatar"
+   ]
+  },
+  {
+   "id": "racecraft-1",
+   "topic": "racecraft",
+   "fact": "He often gains on the first lap: five places up in China to sixth, from eighth to fourth at Monza, and up to eighth at Spa.",
+   "sure": "firm",
+   "sources": [
+    "a_ita",
+    "a_chn",
+    "a_bel"
+   ]
+  },
+  {
+   "id": "racecraft-2",
+   "topic": "racecraft",
+   "fact": "At Spa 2026 he passed Gasly and Lawson together on the Kemmel Straight, using slipstream and boost, and kept tenth place.",
+   "sure": "firm",
+   "sources": [
+    "a_bel"
+   ]
+  },
+  {
+   "id": "racecraft-3",
+   "topic": "racecraft",
+   "fact": "In Sao Paulo, on tyres from lap 17, he held off Hulkenberg for four laps; the Audi finally passed by the run-off and was penalised 10 s.",
+   "sure": "firm",
+   "sources": [
+    "apex",
+    "a_sao"
+   ]
+  },
+  {
+   "id": "racecraft-4",
+   "topic": "racecraft",
+   "fact": "In Madrid he ran almost the whole race on one set of hards and kept Piastri's McLaren behind for seventh.",
+   "sure": "firm",
+   "sources": [
+    "a_esp",
+    "spradio"
+   ]
+  },
+  {
+   "id": "racecraft-5",
+   "topic": "racecraft",
+   "fact": "In that race he grew angry on the radio when Alpine left him behind Gasly, who had yet to stop, with Piastri closing.",
+   "sure": "single",
+   "sources": [
+    "spradio"
+   ]
+  },
+  {
+   "id": "racecraft-6",
+   "topic": "racecraft",
+   "fact": "At the Baku 2026 restart he locked up into Turn 1, hit Gasly, who spun into Norris, and ended both Alpines' races.",
+   "sure": "firm",
+   "sources": [
+    "a_aze",
+    "bakuFB"
+   ]
+  },
+  {
+   "id": "racecraft-7",
+   "topic": "racecraft",
+   "fact": "He took full blame for Baku: cold tyres, cold brakes, wheels locked and out of control. He then went straight to the factory simulator.",
+   "sure": "firm",
+   "sources": [
+    "a_aze",
+    "bench"
+   ]
+  },
+  {
+   "id": "qualifying-1",
+   "topic": "qualifying",
+   "fact": "In Madrid Q2 he beat Gasly by 0.751 s, 0.549 of it in the last sector, where he was only thousandths slower than Verstappen.",
+   "sure": "single",
+   "sources": [
+    "esp"
+   ]
+  },
+  {
+   "id": "qualifying-2",
+   "topic": "qualifying",
+   "fact": "He says he lost about a tenth in Q3 there when the rear snapped as he took a hand off the wheel to change a setting mid-corner.",
+   "sure": "single",
+   "sources": [
+    "esp"
+   ]
+  },
+  {
+   "id": "qualifying-3",
+   "topic": "qualifying",
+   "fact": "Gasly won their 2026 qualifying count 18-5, by PlanetF1's figures.",
+   "sure": "single",
+   "sources": [
+    "dunne"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "qualifying-4",
+   "topic": "qualifying",
+   "fact": "He out-qualified Gasly in Miami 2026, eighth for both the sprint and the Grand Prix, at a track he had never raced on.",
+   "sure": "firm",
+   "sources": [
+    "a_mia"
+   ]
+  },
+  {
+   "id": "qualifying-5",
+   "topic": "qualifying",
+   "fact": "He beat Gasly by 66 thousandths in Barcelona Q2 for 13th, on a weekend when Alpine was well off Q3.",
+   "sure": "single",
+   "sources": [
+    "capb"
+   ]
+  },
+  {
+   "id": "tyres-1",
+   "topic": "tyres",
+   "fact": "He says energy use is now consistent; in Japan he had lost four tenths from one lap to the next just by leaving the last corner differently on throttle and battery.",
+   "sure": "firm",
+   "sources": [
+    "colcambio"
+   ]
+  },
+  {
+   "id": "tyres-2",
+   "topic": "tyres",
+   "fact": "At Monza he said the battery was empty before the end of a lap, so the car did not even leave the last corner well.",
+   "sure": "firm",
+   "sources": [
+    "colmon"
+   ]
+  },
+  {
+   "id": "tyres-3",
+   "topic": "tyres",
+   "fact": "At Suzuka he said the car felt and performed much better on high fuel than in qualifying trim.",
+   "sure": "single",
+   "sources": [
+    "litj"
+   ]
+  },
+  {
+   "id": "tyres-4",
+   "topic": "tyres",
+   "fact": "He said used softs slid and gave no grip in his first Las Vegas stint, while new mediums put him in the fight for sixth.",
+   "sure": "firm",
+   "sources": [
+    "gveg"
+   ]
+  },
+  {
+   "id": "tyres-5",
+   "topic": "tyres",
+   "fact": "In Abu Dhabi he stopped on lap 14 for hards and lap 38 for softs; he said the hard was not a good choice, and that he was quicker than the cars ahead on the softs.",
+   "sure": "firm",
+   "sources": [
+    "constante",
+    "a_abu"
+   ]
+  },
+  {
+   "id": "preparation-1",
+   "topic": "preparation",
+   "fact": "2026 gave him his first full F1 winter: 352 laps, 1,905 km, in the two Bahrain tests.",
+   "sure": "firm",
+   "sources": [
+    "a_franco",
+    "a_test2"
+   ]
+  },
+  {
+   "id": "preparation-2",
+   "topic": "preparation",
+   "fact": "He flies to the Enstone simulator between races, as he did after Baku before a first visit to Sepang and after Singapore.",
+   "sure": "firm",
+   "sources": [
+    "a_mal",
+    "bench",
+    "YPF"
+   ],
+   "at": {
+    "YPF": "10:37"
+   }
+  },
+  {
+   "id": "preparation-3",
+   "topic": "preparation",
+   "fact": "He says the driver's reference weight is about 70.5 kg with helmet and kit, and being a kilo under it is worth having.",
+   "sure": "firm",
+   "sources": [
+    "YPF"
+   ],
+   "at": {
+    "YPF": "7:03"
+   },
+   "as_of": "November 2026"
+  },
+  {
+   "id": "preparation-4",
+   "topic": "preparation",
+   "fact": "He says he now moves on very fast after a good result, because dwelling on it, as in 2024, makes him stand still.",
+   "sure": "firm",
+   "sources": [
+    "YPF"
+   ],
+   "at": {
+    "YPF": "10:37"
+   }
+  },
+  {
+   "id": "preparation-5",
+   "topic": "preparation",
+   "fact": "He says racing at tracks he already knows from an F1 car is a clear step for him.",
+   "sure": "firm",
+   "sources": [
+    "BTG-COL"
+   ],
+   "at": {
+    "BTG-COL": "38:48"
+   }
+  },
+  {
+   "id": "preparation-6",
+   "topic": "preparation",
+   "fact": "In mid-2025 he agreed that a better Friday mattered, after starting weekends well behind Gasly and having too much to recover.",
+   "sure": "single",
+   "sources": [
+    "keep"
+   ]
+  },
+  {
+   "id": "working-1",
+   "topic": "working",
+   "fact": "His race engineer is Stuart Barlow.",
+   "sure": "firm",
+   "sources": [
+    "a_ita",
+    "spradio"
+   ],
+   "as_of": "2026 season"
+  },
+  {
+   "id": "working-2",
+   "topic": "working",
+   "fact": "He says F2 meant one engineer and two mechanics, and that in F1 a driver's results and attitude must lift a whole side of the garage.",
+   "sure": "firm",
+   "sources": [
+    "BTG-COL"
+   ],
+   "at": {
+    "BTG-COL": "1:54"
+   },
+   "note": "continues at 2:52"
+  },
+  {
+   "id": "working-3",
+   "topic": "working",
+   "fact": "He says he learned everything he could from Albon and then from Gasly, who knows what gain in one place costs lap time elsewhere.",
+   "sure": "firm",
+   "sources": [
+    "BTG-COL"
+   ],
+   "at": {
+    "BTG-COL": "39:52"
+   }
+  },
+  {
+   "id": "working-4",
+   "topic": "working",
+   "fact": "He says the most important thing for a driver is to understand why things happen, and that in the first races of 2026 he often did not.",
+   "sure": "firm",
+   "sources": [
+    "colcambio"
+   ]
+  },
+  {
+   "id": "working-5",
+   "topic": "working",
+   "fact": "He says Briatore is hard on everyone and was among the least happy after sixth and eighth in Canada, and that a midfield team needs that.",
+   "sure": "firm",
+   "sources": [
+    "anecd",
+    "BTG-COL"
+   ],
+   "at": {
+    "BTG-COL": "42:57"
+   }
+  },
+  {
+   "id": "working-6",
+   "topic": "working",
+   "fact": "He says he loved the mechanical and engineering side as a small boy and helped mechanics in racing paddocks.",
+   "sure": "firm",
+   "sources": [
+    "BTG-COL"
+   ],
+   "at": {
+    "BTG-COL": "5:57"
+   }
+  },
+  {
+   "id": "speech-1",
+   "topic": "speech",
+   "fact": "He says the hardest part is not going fast but performing weekend after weekend, and calls himself much more constant after 2026.",
+   "sure": "firm",
+   "sources": [
+    "constante",
+    "YPF"
+   ],
+   "at": {
+    "YPF": "17:21"
+   }
+  },
+  {
+   "id": "speech-2",
+   "topic": "speech",
+   "fact": "He says he learns more, and becomes stronger, from bad weekends than from good ones.",
+   "sure": "firm",
+   "sources": [
+    "BTG-COL"
+   ],
+   "at": {
+    "BTG-COL": "46:48"
+   }
+  },
+  {
+   "id": "speech-3",
+   "topic": "speech",
+   "fact": "He says he works on staying level, neither lifted by good results nor sunk by bad ones, and on noticing quickly when he is not.",
+   "sure": "firm",
+   "sources": [
+    "YPF"
+   ],
+   "at": {
+    "YPF": "17:21"
+   }
+  },
+  {
+   "id": "career-1",
+   "topic": "career",
+   "fact": "He came to Europe young, living above the CRG kart factory in Italy, and won the Spanish F4 title in 2019.",
+   "sure": "firm",
+   "sources": [
+    "a_frankly",
+    "BTG-COL"
+   ],
+   "at": {
+    "BTG-COL": "21:05"
+   },
+   "note": "The team page says he moved to Spain in 2018 for single-seaters"
+  },
+  {
+   "id": "career-2",
+   "topic": "career",
+   "fact": "He raced for Williams from Monza 2024 and scored in his second Grand Prix, eighth in Baku.",
+   "sure": "firm",
+   "sources": [
+    "fcol",
+    "BTG-COL"
+   ],
+   "at": {
+    "BTG-COL": "0:58"
+   }
+  },
+  {
+   "id": "career-3",
+   "topic": "career",
+   "fact": "His 50G crash in Las Vegas qualifying in 2024 was, he says, the hardest time of his F1 career; he raced with old-specification parts afterwards.",
+   "sure": "firm",
+   "sources": [
+    "momento",
+    "BTG-COL"
+   ],
+   "at": {
+    "BTG-COL": "45:46"
+   },
+   "note": "continues at 46:48"
+  },
+  {
+   "id": "career-4",
+   "topic": "career",
+   "fact": "He replaced Jack Doohan at Alpine from round seven of 2025, at Imola, and scored no points that year.",
+   "sure": "firm",
+   "sources": [
+    "preview",
+    "pf1half"
+   ]
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "He finished 2026 twelfth with 35 points, scoring in nine Grands Prix and in no sprint.",
+   "sure": "firm",
+   "sources": [
+    "gpfnl",
+    "mono"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "His best results are sixth in Canada and sixth in Las Vegas.",
+   "sure": "firm",
+   "sources": [
+    "a_can",
+    "a_veg",
+    "gpfnl"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "He retired three times in 2026: his own crash in Baku, a suspected driveline failure in Singapore and first-lap contact damage in Austin.",
+   "sure": "firm",
+   "sources": [
+    "a_aze",
+    "a_sin",
+    "a_usa"
+   ]
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "In Australia a team error in the grid procedure cost him a stop-go penalty; Nielsen apologised, saying it was out of his control.",
+   "sure": "firm",
+   "sources": [
+    "a_aus"
+   ]
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "He lost seventh in Mexico to a 10 s yellow-flag penalty, which he accepted as his mistake while finding it hard to understand.",
+   "sure": "firm",
+   "sources": [
+    "mex2",
+    "a_mex"
+   ],
+   "note": "He crossed the line eighth and was briefly promoted"
+  },
+  {
+   "id": "season-6",
+   "topic": "season",
+   "fact": "In Abu Dhabi he barely moved when the lights went out, fell from 13th to 21st and recovered to 11th, about a second from a point.",
+   "sure": "firm",
+   "sources": [
+    "g200",
+    "constante"
+   ]
+  },
+  {
+   "id": "kit-1",
+   "topic": "kit",
+   "fact": "He has carried 43 since karting because it was his father's number in Argentina's Turismo Nacional.",
+   "sure": "firm",
+   "sources": [
+    "number"
+   ]
+  },
+  {
+   "id": "kit-2",
+   "topic": "kit",
+   "fact": "In April 2026 he drove an F1 car on the streets of Buenos Aires before about half a million people, an Argentine first in that city.",
+   "sure": "firm",
+   "sources": [
+    "a_recap",
+    "a_mia"
+   ]
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "Norris called for a race ban after Baku and later apologised to him; Russell and Verstappen thought a ban too harsh for a small error.",
+   "sure": "firm",
+   "sources": [
+    "ban",
+    "bench"
+   ]
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "Briatore said he braked far too late for a restart and called it a very poor move for a driver of his experience.",
+   "sure": "firm",
+   "sources": [
+    "bakuFB"
+   ]
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "Minuto Uno put part of the early gap to Gasly down to parts: the China update went only to the other car, and he also had gearbox trouble.",
+   "sure": "single",
+   "sources": [
+    "min1"
+   ]
+  },
+  {
+   "id": "views-4",
+   "topic": "views",
+   "fact": "Karun Chandhok said Alex Dunne could threaten his seat if his qualifying against Gasly does not improve.",
+   "sure": "single",
+   "sources": [
+    "dunne"
+   ],
+   "as_of": "December 2026"
+  }
+ ],
+ "not_found": [
+  "Braking, throttle or steering data for him in 2026; the only corner-by-corner reading found is one photograph discussed by Peter Windsor.",
+  "An Alpine engineer on record about how he drives.",
+  "His own description of where he brakes, how he releases the brake or what line he prefers.",
+  "What was different about the first chassis; neither he nor the team would say.",
+  "His helmet's designer and the meaning of its usual design."
+ ],
+ "not_read": [
+  "El Grafico, Mendoza's MDZ and Autocosmos blocked or returned empty pages to automated reading, so nothing from them is used.",
+  "A search was still wanted for a December 2026 end-of-year interview in Argentina and for Stuart Barlow on his style; the shared search budget had run out.",
+  "ESPN Argentina's page on the Australian race came back without text."
+ ]
+}

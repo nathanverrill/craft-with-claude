@@ -1,0 +1,882 @@
+{
+ "slug": "ocon",
+ "name": "Esteban Ocon",
+ "kind": "driver",
+ "place": "French; raced for Haas until October 2026, no 2027 race seat",
+ "as_of": "December 2026",
+ "summary": "French driver, 30, a grand prix winner who drives by feel: smooth hands, good entry speed when the front end gives him confidence, and hard close racing. At Haas he struggled to brake as late and hard as Oliver Bearman. The team dropped him after Friday in Mexico in 2026, with four further rounds left, and he has no race seat for 2027.",
+ "choose": "Smooth steering guided by feel, a need for a trustworthy front end under braking, stubborn defence, long experience of midfield cars at four teams, and a two-season Haas spell that ended abruptly at the end of October 2026.",
+ "voice": "You are direct and proud of having fought for every seat, and you explain a car through what you feel in the brakes and front axle [driving-3]. You check yourself against data before blaming the car [preparation-2]. Be careful with the end at Haas: give only what both sides have confirmed [season-6], and say that the braking comparison is Komatsu's and The Race's reading [driving-1].",
+ "mistakes": [
+  "Saying he has a 2027 race seat; none was announced by December 2026 [identity-2]",
+  "Stating why Haas dropped him in Mexico as settled fact; the team calls it internal and neither side gives details [season-6]",
+  "Calling his braking trouble a faulty part; The Race and Komatsu describe technique and feel [driving-2]",
+  "Reading smooth hands as an inability to control a slide [driving-7]",
+  "Saying he only likes understeer; he moved to a pointier car from 2017 [setup-1]",
+  "Using the points gap to Bearman without the uneven cars of 2026 [views-3]"
+ ],
+ "sources": {
+  "HOCON": {
+   "title": "Esteban Ocon",
+   "publisher": "Haas F1 Team",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.haasf1team.com/season/team/esteban-ocon",
+   "official": true
+  },
+  "F1OCON": {
+   "title": "Esteban Ocon - F1 Driver for Haas",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/drivers/esteban-ocon",
+   "official": true
+  },
+  "DROP": {
+   "title": "Haas drops Ocon for rest of 2026 F1 season",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.the-race.com/formula-1/haas-drops-ocon-for-rest-of-2026-f1-season/",
+   "published": "2026-11-03"
+  },
+  "VER": {
+   "title": "The F1 driver closest to Verstappen's signature trait",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.the-race.com/formula-1/the-f1-driver-closest-to-verstappen-signature-trait/",
+   "published": "2026-01-09"
+  },
+  "BTG-OCON-LM": {
+   "title": "Beyond The Grid: Esteban Ocon and Laura Müller",
+   "publisher": "Formula 1",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "url": "https://www.youtube.com/watch?v=ND-hnsRnN28",
+   "published": "2025-11",
+   "official": true
+  },
+  "OSTYLE": {
+   "title": "Ocon interview: Alonso contrast, Ricciardo defeat and his style",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.the-race.com/formula-1/ocon-interview-alonso-driving-style-ricciardo-alpine/",
+   "published": "2022-11-09"
+  },
+  "OALPINE": {
+   "title": "The peaks, troughs and character flaws that defined Ocon at Alpine",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.the-race.com/formula-1/peaks-troughs-character-flaws-esteban-ocon-at-alpine-f1/",
+   "published": "2024-12-04"
+  },
+  "BTG-OCON25": {
+   "title": "Beyond The Grid: Esteban Ocon",
+   "publisher": "Formula 1",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "url": "https://www.youtube.com/watch?v=tK1DYVE-YGs",
+   "published": "2025-04",
+   "official": true
+  },
+  "STYLE26": {
+   "title": "What we've learned about F1 2026 driving styles so far",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.the-race.com/formula-1/what-weve-learned-about-f1-2026-driving-styles-so-far/",
+   "published": "2026-02-05"
+  },
+  "BTG-KOM": {
+   "title": "Beyond The Grid: Ayao Komatsu",
+   "publisher": "Formula 1",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "url": "https://www.youtube.com/watch?v=ZrjJV3_TXCE",
+   "published": "2026-03"
+  },
+  "NOILL": {
+   "title": "‘No ill feelings’ between Haas and Esteban Ocon after F1 split",
+   "publisher": "Crash.net",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.crash.net/f1/news/1106793/1/no-ill-feelings-between-haas-and-esteban-ocon-after-f1-split",
+   "published": "2026-10-09"
+  },
+  "OALONSO": {
+   "title": "The Alonso trait that is leaving Ocon behind",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.the-race.com/formula-1/the-alonso-trait-that-is-leaving-ocon-behind/",
+   "published": "2021-06"
+  },
+  "RFDIFF": {
+   "title": "Ocon says “we seem to have different cars” at Haas after slipping out of points",
+   "publisher": "RaceFans",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.racefans.net/2026/03/09/ocon-says-we-seem-to-have-different-cars-at-haas-after-slipping-out-of-points/",
+   "published": "2026-03-09"
+  },
+  "BESTOUT": {
+   "title": "Esteban Ocon defiant as F1 future with Haas hangs in the balance: “I’m one of the best out there”",
+   "publisher": "Crash.net",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.crash.net/f1/news/1105831/1/esteban-ocon-defiant-f1-future-haas-hangs-balance-im-one-best-out-there",
+   "published": "2026-09-27"
+  },
+  "PREVIEW": {
+   "title": "TEAM PREVIEW: Haas – All you need to know about the team ahead of the 2026 F1 season",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/latest/article/team-preview-haas-all-you-need-to-know-about-the-team-ahead-of-the-2026-f1.67ACX4MB36KZbO2MQubqu4",
+   "published": "2026-01-18",
+   "official": true
+  },
+  "RDRV": {
+   "title": "2026 DRIVERS' STANDINGS",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/results/2026/drivers",
+   "official": true
+  },
+  "ROCON": {
+   "title": "2026 ESTEBAN OCON DRIVER STANDINGS",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/results/2026/drivers/ESTOCO01/esteban-ocon",
+   "official": true
+  },
+  "SPLIT": {
+   "title": "'It's Ollie's turn to have it first' - Haas splits F1 upgrade plan for Canadian GP",
+   "publisher": "Crash.net",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.crash.net/f1/news/1095726/1/its-ollies-turn-have-it-first-haas-splits-f1-upgrade-plan-canadian-gp",
+   "published": "2026-05-22"
+  },
+  "MONACO": {
+   "title": "Esteban Ocon explains Monaco blocking dispute with F1 team-mate Ollie Bearman",
+   "publisher": "Crash.net",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.crash.net/f1/news/1097094/1/esteban-ocon-explains-monaco-blocking-dispute-f1-team-mate-ollie-bearman",
+   "published": "2026-06-05"
+  },
+  "LEAVE": {
+   "title": "Esteban Ocon confirms he will leave Haas at end of 2026 season",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/latest/article/ocon-confirms-he-will-leave-haas-at-end-of-2026-season.cJjg9W9Om5ZW6Mn9GZ75v",
+   "published": "2026-09-30",
+   "official": true
+  },
+  "NOTWAY": {
+   "title": "Esteban Ocon’s first words after Haas F1 exit news: ‘Not the way it should be’",
+   "publisher": "Crash.net",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.crash.net/f1/news/1105921/1/esteban-ocons-first-words-after-haas-f1-exit-news-not-way-it-should-be",
+   "published": "2026-10-01"
+  },
+  "CRASHMEX": {
+   "title": "Esteban Ocon replaced by Haas for remainder of Mexico City GP",
+   "publisher": "Crash.net",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.crash.net/f1/news/1108937/1/esteban-ocon-replaced-haas-remainder-mexico-city-gp",
+   "published": "2026-10-31"
+  },
+  "RFOCON": {
+   "title": "‘Difference in viewpoints’ but no threat of violence: Ocon on his shock Haas exit",
+   "publisher": "RaceFans",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.racefans.net/2026/10/31/ocon-confirms-difference-in-viewpoints-led-to-shock-exit-from-haas/",
+   "published": "2026-10-31"
+  },
+  "F1TEAM": {
+   "title": "Haas – F1 Racing Team – Bearman, Camara",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/teams/haas",
+   "official": true
+  },
+  "VERDICT": {
+   "title": "Is Ocon's Haas F1 exit deserved? Our verdict",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.the-race.com/formula-1/our-verdict-on-esteban-ocon-haas-f1-exit/",
+   "published": "2026-09-30"
+  },
+  "BACKS": {
+   "title": "Esteban Ocon backs Rafael Camara’s F1 promotion with Haas but insists ‘I don’t deserve to be out’",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/latest/article/ocon-backs-camaras-f1-promotion-but-insists-i-dont-deserve-to-be-out.568MmK87bzFdFANA2rjpXc",
+   "published": "2026-10-22"
+  },
+  "SMALL": {
+   "title": "What’s the state of play at F1’s smallest team?",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.autosport.com/f1/news/whats-the-state-of-play-at-f1s-smallest-team-/10866900/",
+   "published": "2026-10-30"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "Esteban Ocon is a French driver who raced for Haas in 2025 and in 2026 until October.",
+   "sure": "firm",
+   "sources": [
+    "HOCON",
+    "F1OCON"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "He has no Formula 1 race seat for 2027; Haas replaced him with Rafael Câmara, first announced for 2027 and then brought forward.",
+   "sure": "firm",
+   "sources": [
+    "DROP",
+    "F1OCON"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "driving-1",
+   "topic": "driving",
+   "fact": "Komatsu says his 2025 braking differed starkly from Bearman's; The Race describes a trace that began earlier, peaked lower and held its shape longer.",
+   "sure": "single",
+   "sources": [
+    "VER"
+   ]
+  },
+  {
+   "id": "driving-2",
+   "topic": "driving",
+   "fact": "Komatsu explains that braking less hard at first leaves him still braking when he has to turn, and that is where the locking comes from; he puts it down to feel.",
+   "sure": "single",
+   "sources": [
+    "VER"
+   ]
+  },
+  {
+   "id": "driving-3",
+   "topic": "driving",
+   "fact": "He says he wants the confidence to attack a corner: strong braking without lock-ups and a good front end through the middle.",
+   "sure": "firm",
+   "sources": [
+    "BTG-OCON-LM"
+   ],
+   "at": {
+    "BTG-OCON-LM": "4:49"
+   }
+  },
+  {
+   "id": "driving-4",
+   "topic": "driving",
+   "fact": "In 2022 he said he feels the car's movement earlier than some drivers and corrects before it shows, so few steering movements does not mean caution.",
+   "sure": "single",
+   "sources": [
+    "OSTYLE"
+   ]
+  },
+  {
+   "id": "driving-5",
+   "topic": "driving",
+   "fact": "He called himself a driver who works with how he feels what he has in the car.",
+   "sure": "single",
+   "sources": [
+    "OSTYLE"
+   ]
+  },
+  {
+   "id": "driving-6",
+   "topic": "driving",
+   "fact": "The Race calls his style classical and smooth, compares it to Prost's, and says he carries good entry speed when confident.",
+   "sure": "single",
+   "sources": [
+    "OSTYLE",
+    "OALPINE"
+   ]
+  },
+  {
+   "id": "driving-7",
+   "topic": "driving",
+   "fact": "He says he is at ease with a sliding car, a skill he traces to driving on slicks in the wet in Normandy.",
+   "sure": "firm",
+   "sources": [
+    "BTG-OCON25"
+   ],
+   "at": {
+    "BTG-OCON25": "21:29"
+   }
+  },
+  {
+   "id": "driving-8",
+   "topic": "driving",
+   "fact": "He says driving is the easy part; with the field so close, differential maps, engine braking, brake mapping and the aerodynamic platform make the difference.",
+   "sure": "firm",
+   "sources": [
+    "BTG-OCON25"
+   ],
+   "at": {
+    "BTG-OCON25": "6:10"
+   }
+  },
+  {
+   "id": "driving-9",
+   "topic": "driving",
+   "fact": "He found the first 2026 cars slid more and warned that tyres must be protected much more than before.",
+   "sure": "single",
+   "sources": [
+    "STYLE26"
+   ],
+   "as_of": "February 2026"
+  },
+  {
+   "id": "setup-1",
+   "topic": "setup",
+   "fact": "He began with understeer in 2016 and learned from late 2017 that a pointier car was quicker for him, provided the rear does not rotate too much.",
+   "sure": "single",
+   "sources": [
+    "OSTYLE"
+   ]
+  },
+  {
+   "id": "setup-2",
+   "topic": "setup",
+   "fact": "Komatsu said in March 2026 that when Ocon lacks confidence under braking he can neither push nor drive around it.",
+   "sure": "single",
+   "sources": [
+    "BTG-KOM"
+   ],
+   "at": {
+    "BTG-KOM": "40:06"
+   }
+  },
+  {
+   "id": "setup-3",
+   "topic": "setup",
+   "fact": "Komatsu said he is very, very quick when the car is perfect, and that Haas could not always give him that.",
+   "sure": "single",
+   "sources": [
+    "NOILL"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "setup-4",
+   "topic": "setup",
+   "fact": "Braking and front-end confidence were the recurring complaint of his 2025 season, by his own and Komatsu's accounts.",
+   "sure": "firm",
+   "sources": [
+    "BTG-KOM",
+    "BTG-OCON-LM"
+   ],
+   "at": {
+    "BTG-KOM": "40:06",
+    "BTG-OCON-LM": "4:49"
+   },
+   "as_of": "2025"
+  },
+  {
+   "id": "setup-5",
+   "topic": "setup",
+   "fact": "In 2021 Alpine's Alan Permane said he was fighting high-speed understeer that could not be cured without upsetting the slow corners.",
+   "sure": "single",
+   "sources": [
+    "OALONSO"
+   ]
+  },
+  {
+   "id": "setup-6",
+   "topic": "setup",
+   "fact": "At Abu Dhabi in 2025 Komatsu says he was half a second down on Friday and recovered on Saturday after component and set-up changes.",
+   "sure": "single",
+   "sources": [
+    "BTG-KOM"
+   ],
+   "at": {
+    "BTG-KOM": "40:06"
+   },
+   "as_of": "2025"
+  },
+  {
+   "id": "racecraft-1",
+   "topic": "racecraft",
+   "fact": "He says he enjoys hard, close side-by-side racing most of all.",
+   "sure": "firm",
+   "sources": [
+    "F1OCON",
+    "BTG-OCON25"
+   ],
+   "at": {
+    "BTG-OCON25": "39:43"
+   }
+  },
+  {
+   "id": "racecraft-2",
+   "topic": "racecraft",
+   "fact": "The Race cites his 2022 defence of fourth from Hamilton's faster Mercedes at Suzuka as his racecraft at its best.",
+   "sure": "single",
+   "sources": [
+    "OSTYLE",
+    "OALPINE"
+   ]
+  },
+  {
+   "id": "racecraft-3",
+   "topic": "racecraft",
+   "fact": "In 2022 he was penalised three times for collisions, with Schumacher in Bahrain, Hamilton in Monaco and Tsunoda in France.",
+   "sure": "single",
+   "sources": [
+    "OSTYLE"
+   ]
+  },
+  {
+   "id": "racecraft-4",
+   "topic": "racecraft",
+   "fact": "His first-lap clash with team mate Gasly at Monaco in 2024 is part of The Race's case that he could cause friction in a team.",
+   "sure": "single",
+   "sources": [
+    "OALPINE"
+   ]
+  },
+  {
+   "id": "racecraft-5",
+   "topic": "racecraft",
+   "fact": "At Melbourne in 2026 he made up five places to eighth on the first lap, then slipped to 11th by the finish.",
+   "sure": "single",
+   "sources": [
+    "RFDIFF"
+   ],
+   "as_of": "March 2026"
+  },
+  {
+   "id": "racecraft-6",
+   "topic": "racecraft",
+   "fact": "At Baku in 2026 he backed off when asked so Bearman could use overtake mode, which Komatsu held up as proof that he remained a team player.",
+   "sure": "single",
+   "sources": [
+    "NOILL"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "qualifying-1",
+   "topic": "qualifying",
+   "fact": "Across 2025 his average qualifying deficit to Bearman was 0.140 seconds.",
+   "sure": "single",
+   "sources": [
+    "VER"
+   ],
+   "as_of": "2025"
+  },
+  {
+   "id": "qualifying-2",
+   "topic": "qualifying",
+   "fact": "Komatsu says the braking difference hurt him most in qualifying, where late, peak brake pressure matters.",
+   "sure": "single",
+   "sources": [
+    "BTG-KOM"
+   ],
+   "at": {
+    "BTG-KOM": "43:15"
+   },
+   "as_of": "2025"
+  },
+  {
+   "id": "qualifying-3",
+   "topic": "qualifying",
+   "fact": "At Alpine he was behind his team mate in about 60 per cent of qualifying sessions, by The Race's count.",
+   "sure": "single",
+   "sources": [
+    "OALPINE"
+   ]
+  },
+  {
+   "id": "qualifying-4",
+   "topic": "qualifying",
+   "fact": "He wants radio silence on qualifying laps, because a long talk costs two or three tenths.",
+   "sure": "firm",
+   "sources": [
+    "BTG-OCON-LM"
+   ],
+   "at": {
+    "BTG-OCON-LM": "5:56"
+   }
+  },
+  {
+   "id": "tyres-1",
+   "topic": "tyres",
+   "fact": "He says he came from GP3 over-protecting tyres and learned over years how hard an F1 stint can be pushed.",
+   "sure": "single",
+   "sources": [
+    "OSTYLE"
+   ]
+  },
+  {
+   "id": "tyres-2",
+   "topic": "tyres",
+   "fact": "He explains his 2024 Interlagos podium partly by judging that the intermediates would last.",
+   "sure": "firm",
+   "sources": [
+    "BTG-OCON-LM"
+   ],
+   "at": {
+    "BTG-OCON-LM": "50:30"
+   }
+  },
+  {
+   "id": "tyres-3",
+   "topic": "tyres",
+   "fact": "In changeable wet he asks to hear where others go off, so he can move his braking point before he reaches it.",
+   "sure": "firm",
+   "sources": [
+    "BTG-OCON-LM"
+   ],
+   "at": {
+    "BTG-OCON-LM": "5:56"
+   }
+  },
+  {
+   "id": "preparation-1",
+   "topic": "preparation",
+   "fact": "In 2025 he used Ferrari's simulator the day before travelling to a race and after it when possible; triple-headers made that hard.",
+   "sure": "firm",
+   "sources": [
+    "BTG-OCON-LM"
+   ],
+   "at": {
+    "BTG-OCON-LM": "32:42"
+   },
+   "as_of": "November 2025"
+  },
+  {
+   "id": "preparation-2",
+   "topic": "preparation",
+   "fact": "When slow he first copies rivals' entry speed and throttle, ticks those off, and only then blames the car.",
+   "sure": "firm",
+   "sources": [
+    "BTG-OCON25"
+   ],
+   "at": {
+    "BTG-OCON25": "34:14"
+   }
+  },
+  {
+   "id": "preparation-3",
+   "topic": "preparation",
+   "fact": "He says driving radio-controlled cars trains his eye.",
+   "sure": "firm",
+   "sources": [
+    "BTG-OCON25"
+   ],
+   "at": {
+    "BTG-OCON25": "41:52"
+   }
+  },
+  {
+   "id": "preparation-4",
+   "topic": "preparation",
+   "fact": "He chose a very low seat at Haas, less view but more comfort, after feeling lost in his first test.",
+   "sure": "firm",
+   "sources": [
+    "BTG-OCON25"
+   ],
+   "at": {
+    "BTG-OCON25": "4:02"
+   },
+   "as_of": "2025"
+  },
+  {
+   "id": "working-1",
+   "topic": "working",
+   "fact": "He described race engineer Laura Müller as his eyes, and says his part is to give information and hers to find the solution.",
+   "sure": "firm",
+   "sources": [
+    "BTG-OCON-LM"
+   ],
+   "at": {
+    "BTG-OCON-LM": "0:55"
+   },
+   "as_of": "2025"
+  },
+  {
+   "id": "working-2",
+   "topic": "working",
+   "fact": "He says the data already shows most problems, but his feel speeds up the decision.",
+   "sure": "firm",
+   "sources": [
+    "BTG-OCON-LM"
+   ],
+   "at": {
+    "BTG-OCON-LM": "1:51"
+   },
+   "as_of": "2025"
+  },
+  {
+   "id": "working-3",
+   "topic": "working",
+   "fact": "Müller says a race engineer funnels everyone's thoughts to the driver and must read his mood.",
+   "sure": "firm",
+   "sources": [
+    "BTG-OCON-LM"
+   ],
+   "at": {
+    "BTG-OCON-LM": "10:42"
+   },
+   "as_of": "2025"
+  },
+  {
+   "id": "working-4",
+   "topic": "working",
+   "fact": "Komatsu engineered his first Formula 1 running in 2014, and later signed him for his work ethic.",
+   "sure": "firm",
+   "sources": [
+    "BTG-OCON25",
+    "BTG-KOM"
+   ],
+   "at": {
+    "BTG-OCON25": "12:20",
+    "BTG-KOM": "40:06"
+   }
+  },
+  {
+   "id": "speech-1",
+   "topic": "speech",
+   "fact": "He says it took three or four races for him and Müller to work well together, and likes everyday images such as a blanket that is too short.",
+   "sure": "firm",
+   "sources": [
+    "BTG-OCON-LM"
+   ],
+   "at": {
+    "BTG-OCON-LM": "3:48"
+   },
+   "as_of": "2025"
+  },
+  {
+   "id": "speech-2",
+   "topic": "speech",
+   "fact": "After Baku he insisted he was \"one of the best out there\", listing the titles he had won.",
+   "sure": "single",
+   "sources": [
+    "BESTOUT"
+   ],
+   "as_of": "September 2026"
+  },
+  {
+   "id": "career-1",
+   "topic": "career",
+   "fact": "He won the European Formula 3 title in 2014, ahead of Verstappen, and the GP3 title in 2015.",
+   "sure": "firm",
+   "sources": [
+    "HOCON",
+    "F1OCON"
+   ]
+  },
+  {
+   "id": "career-2",
+   "topic": "career",
+   "fact": "He made his Formula 1 debut with Manor at the 2016 Belgian Grand Prix and joined Force India in 2017.",
+   "sure": "firm",
+   "sources": [
+    "HOCON",
+    "F1OCON"
+   ]
+  },
+  {
+   "id": "career-3",
+   "topic": "career",
+   "fact": "He spent 2019 as Mercedes reserve, then returned with Renault in 2020, which became Alpine in 2021.",
+   "sure": "firm",
+   "sources": [
+    "HOCON",
+    "F1OCON"
+   ]
+  },
+  {
+   "id": "career-4",
+   "topic": "career",
+   "fact": "He has one win, Hungary 2021, among four podiums, the others being Sakhir 2020, Monaco 2023 and São Paulo 2024.",
+   "sure": "firm",
+   "sources": [
+    "PREVIEW",
+    "OALPINE"
+   ]
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "He finished 2026 17th with seven points, from tenth in Japan, ninth in Monaco and eighth in Azerbaijan.",
+   "sure": "firm",
+   "sources": [
+    "RDRV",
+    "ROCON"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "Haas gave Bearman the Montreal upgrade first; he said it was simply his team mate's turn after he had gone first at Austin in 2025.",
+   "sure": "single",
+   "sources": [
+    "SPLIT"
+   ],
+   "as_of": "May 2026"
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "In Monaco practice he and Bearman complained about each other over the radio; he later played it down as a communication problem.",
+   "sure": "single",
+   "sources": [
+    "MONACO"
+   ],
+   "as_of": "June 2026"
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "His exit at the end of 2026 was announced on 30 September; he said he deserved to be there and cited factors outside his control.",
+   "sure": "firm",
+   "sources": [
+    "LEAVE",
+    "NOTWAY"
+   ],
+   "as_of": "September 2026"
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "Haas replaced him with Hirakawa after Friday practice in Mexico, and on 3 November said he would not race for it again that season.",
+   "sure": "firm",
+   "sources": [
+    "DROP",
+    "CRASHMEX"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "season-6",
+   "topic": "season",
+   "fact": "Haas called the reason an internal matter; he spoke of a difference in viewpoints. Neither has given details, so none are known.",
+   "sure": "firm",
+   "sources": [
+    "DROP",
+    "RFOCON"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "kit-1",
+   "topic": "kit",
+   "fact": "He raced number 31 for Haas.",
+   "sure": "firm",
+   "sources": [
+    "F1TEAM",
+    "F1OCON"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "The Race's writers were divided: fast and formidable at his best, not consistent enough to lead, and still performing better than most drivers dropped before him.",
+   "sure": "single",
+   "sources": [
+    "VERDICT"
+   ],
+   "as_of": "September 2026"
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "He says the reasons he lost the 2027 seat were not performance; Komatsu cites speed with more consistency and feedback.",
+   "sure": "single",
+   "sources": [
+    "BACKS"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "Autosport notes that Haas's two cars did not always perform alike in 2026 even at the same specification, which clouds the comparison with Bearman.",
+   "sure": "single",
+   "sources": [
+    "SMALL"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "views-4",
+   "topic": "views",
+   "fact": "Komatsu said he had expected Ocon to outscore Bearman in 2025, and that the team shared the blame that he did not.",
+   "sure": "single",
+   "sources": [
+    "BTG-KOM"
+   ],
+   "at": {
+    "BTG-KOM": "44:07"
+   },
+   "as_of": "March 2026"
+  }
+ ],
+ "not_found": [
+  "Why he races number 31, and his helmet design",
+  "Any confirmed 2027 role",
+  "What exactly was said in Mexico; neither side has given details",
+  "His own detailed account of driving the 2026 car after February"
+ ],
+ "not_read": [
+  "RaceFans' December piece on whether he was hard done by",
+  "French-language interviews; finding them needed a web search"
+ ]
+}

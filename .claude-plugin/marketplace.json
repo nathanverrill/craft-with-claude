@@ -46,6 +46,16 @@
       "name": "circuit-designers",
       "source": "./plugins/circuit-designers",
       "description": "The people and firms behind real racing circuits, for Craft with Claude: 34 named agents, from Hermann Tilke, John Hugenholtz, Jarno Zaffelli and Clive Bowen to Monza's and Monaco's founders, the safety engineers, and firms such as AECOM, HOK and Populous. Each designs or reviews a circuit, its safety or its buildings in one person's or firm's way. Shared skills draw a lap, check it against FIA planning figures and tell who made each circuit."
+    },
+    {
+      "name": "circuits",
+      "source": "./plugins/circuits",
+      "description": "Reference agents for 25 Formula 1 circuits (the 2027 calendar and Rwanda's proposed Bugesera), for Craft with Claude: over 2,000 facts about corners, sizes, surfaces, buildings, stands, landmarks and changes, each with an id, how sure it is and its sources. A shared script turns the facts used into the list of sources for what was built."
+    },
+    {
+      "name": "f1-grid",
+      "source": "./plugins/f1-grid",
+      "description": "Reference agents for the 11 Formula 1 teams and 23 drivers of 2026-27, for Craft with Claude: over 2,200 facts from interviews, transcripts, technical articles and official pages, each with an id, how sure it is, its sources and the minute in a video. A shared script turns the facts used into a list of sources."
     }
   ]
 }

@@ -1,0 +1,1154 @@
+{
+ "slug": "haas",
+ "name": "TGR Haas F1 Team",
+ "kind": "team",
+ "place": "Banbury, England, and Kannapolis, United States",
+ "as_of": "December 2026",
+ "summary": "The smallest team on the 2026 grid: American-owned, raced from Banbury, with Ferrari power, Dallara manufacture and Toyota's name and support. Under Ayao Komatsu it started 2026 strongly, lost its way with one upgrade, recovered at Monza and beat Audi to seventh by three points at the last race. Two young Ferrari academy drivers, Bearman and Câmara, lead it into 2027.",
+ "choose": "The grid's smallest team, built on partners, with Ferrari power and wind tunnel, Dallara manufacture, Toyota as title partner, Ayao Komatsu's plain-spoken leadership, a red, black and white VF-26 and seventh place in 2026.",
+ "voice": "You speak plainly, as Komatsu does: say what went wrong, who decides and what was learned [approach-1]. You are proud of doing much with about 400 people [identity-3]. Be careful with staff below the technical director, whose posts were last confirmed in January 2025 [people-5], with the simulator's present state [base-2], and with Ocon's exit, where only the team's short statement is confirmed [drivers-2].",
+ "mistakes": [
+  "Calling it MoneyGram Haas in 2026; the title partner is Toyota Gazoo Racing [identity-1]",
+  "Giving it a Toyota engine; the power unit is Ferrari's [power-1]",
+  "Naming Guenther Steiner as team principal; Komatsu took over in January 2024 [people-1]",
+  "Listing only Bearman and Ocon for 2026; Hirakawa and Câmara raced too [drivers-3]",
+  "Calling it a Ferrari B-team as fact; it buys parts, and Komatsu rejects the label [next-2]",
+  "Saying the Montreal upgrade lifted the car; the team went back and rebuilt from the older one [car-4]"
+ ],
+ "sources": {
+  "HB27": {
+   "title": "TGR Haas F1 Team Confirms Ollie Bearman for the 2027 FIA Formula 1 World Championship",
+   "publisher": "Haas F1 Team",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.haasf1team.com/news/tgr-haas-f1-team-confirms-ollie-bearman-2027-fia-formula-1-world-championship",
+   "published": "2026-11",
+   "official": true
+  },
+  "CHALL": {
+   "title": "The challenges facing Haas ahead of F1 2026",
+   "publisher": "Motorsport.com",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.motorsport.com/f1/news/the-challenges-facing-haas-ahead-of-f1-2026/10790994/",
+   "published": "2026-01-19"
+  },
+  "F1TEAM": {
+   "title": "Haas – F1 Racing Team – Bearman, Camara",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/teams/haas",
+   "official": true
+  },
+  "PREVIEW": {
+   "title": "TEAM PREVIEW: Haas – All you need to know about the team ahead of the 2026 F1 season",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/latest/article/team-preview-haas-all-you-need-to-know-about-the-team-ahead-of-the-2026-f1.67ACX4MB36KZbO2MQubqu4",
+   "published": "2026-01-18",
+   "official": true
+  },
+  "SMALL": {
+   "title": "What’s the state of play at F1’s smallest team?",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.autosport.com/f1/news/whats-the-state-of-play-at-f1s-smallest-team-/10866900/",
+   "published": "2026-10-30"
+  },
+  "HKOM": {
+   "title": "Ayao Komatsu",
+   "publisher": "Haas F1 Team",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.haasf1team.com/season/team/ayao-komatsu",
+   "official": true
+  },
+  "BTG-KOM": {
+   "title": "Beyond The Grid: Ayao Komatsu",
+   "publisher": "Formula 1",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "url": "https://www.youtube.com/watch?v=ZrjJV3_TXCE",
+   "published": "2026-03",
+   "official": true
+  },
+  "STAFF": {
+   "title": "Haas makes “huge” changes to F1 team personnel ahead of new season",
+   "publisher": "Motorsport.com",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.motorsport.com/f1/news/haas-makes-huge-changes-to-f1-team-personnel-ahead-of-new-season/10690305/",
+   "published": "2025-01-21"
+  },
+  "BTG-OCON-LM": {
+   "title": "Beyond The Grid: Esteban Ocon and Laura Müller",
+   "publisher": "Formula 1",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "url": "https://www.youtube.com/watch?v=ND-hnsRnN28",
+   "published": "2025-11"
+  },
+  "DATA": {
+   "title": "Lo que no se vio del debut de Cámara en F1: los datos que invitan al optimismo",
+   "publisher": "Motorsport.com",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://es.motorsport.com/f1/news/analisis-datos-debut-rafa-camara-brasil/10873513/",
+   "published": "2026-11-10"
+  },
+  "SHOOT": {
+   "title": "Why one F1 test day decided a 2027 driver choice",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.the-race.com/formula-1/why-one-f1-test-day-decided-2027-haas-driver-choice/",
+   "published": "2026-10-16"
+  },
+  "SPEC": {
+   "title": "VF-26",
+   "publisher": "Haas F1 Team",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.haasf1team.com/season/machine/vf-26",
+   "official": true
+  },
+  "VF26RF": {
+   "title": "Haas ‘faces bigger challenge than rivals’ as it reveals new 2026 F1 car",
+   "publisher": "RaceFans",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.racefans.net/2026/01/19/haas-faces-bigger-challenge-than-rivals-as-its-reveals-new-2026-f1-car/",
+   "published": "2026-01-19"
+  },
+  "SILV": {
+   "title": "How Silverstone played its part in Bearman’s learning curve",
+   "publisher": "Autosport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.autosport.com/f1/news/how-silverstone-played-its-part-in-bearmans-learning-curve-/10833440/",
+   "published": "2026-06-30"
+  },
+  "FAC-KOM": {
+   "title": "Ayao Komatsu on Bearman, Câmara and the 2026 season",
+   "publisher": "The Fast And The Curious",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "url": "https://www.youtube.com/watch?v=BEe9mTlwXjM",
+   "published": "2026-11",
+   "official": true
+  },
+  "TECHTALK": {
+   "title": "F1 TV Tech Talk (Italian Grand Prix updates)",
+   "publisher": "Formula 1",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "url": "https://www.youtube.com/watch?v=hhaY9jBFkWI",
+   "published": "2026-09"
+  },
+  "WING": {
+   "title": "Gary Anderson's verdict on first 2027 flip-flop F1 wing",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.the-race.com/formula-1/haas-first-2027-flip-flop-f1-wing-gary-anderson-verdict/",
+   "published": "2026-11-29"
+  },
+  "WINGPF1": {
+   "title": "Major Abu Dhabi Grand Prix development push revealed as spy shot breaks cover",
+   "publisher": "PlanetF1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.planetf1.com/news/haas-rear-wing-abu-dhabi-grand-prix-2026-upgrade",
+   "published": "2026-12-03"
+  },
+  "TOYOTA": {
+   "title": "Toyota's bigger 2026 F1 deal with Haas explained",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.the-race.com/formula-1/toyotas-real-intentions-for-the-haas-f1-team/",
+   "published": "2026-01-12"
+  },
+  "EATEN": {
+   "title": "Haas handed biting 'eaten alive' warning as Bearman hits out",
+   "publisher": "PlanetF1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.planetf1.com/news/haas-oliver-bearman-eaten-alive-warning",
+   "published": "2026-12-01"
+  },
+  "STOP20": {
+   "title": "Oliver Bearman feels Haas 'giving it away' in Audi fight after pit-stop disaster",
+   "publisher": "RacingNews365",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://racingnews365.com/oliver-bearman-feels-haas-giving-it-away-in-audi-fight-after-pit-stop-disaster",
+   "published": "2026-11-10"
+  },
+  "P7": {
+   "title": "‘No better way to finish the season’ – Ayao Komatsu praises Haas for beating Audi to teams’ P7 in Abu Dhabi",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/latest/article/no-better-way-to-finish-the-season-komatsu-praises-haas-for-beating-audi-to-teams-p7-in-abu-dhabi.7AGZnvRKqCd4jC5P3gAYX1",
+   "published": "2026-12-07"
+  },
+  "ADRACE": {
+   "title": "Abu Dhabi Grand Prix: Race Recap",
+   "publisher": "Haas F1 Team",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.haasf1team.com/news/abu-dhabi-grand-prix-race-recap-7",
+   "published": "2026-12-06",
+   "official": true
+  },
+  "QUNDER": {
+   "title": "Why Ollie Bearman believes Haas ‘threw away’ crucial opportunity for points in Qatar",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/latest/article/why-bearman-believes-haas-threw-away-crucial-opportunity-for-points-in-qatar.4z71PZoWFlMnLYn1z7yFJW",
+   "published": "2026-11"
+  },
+  "RFSET": {
+   "title": "Haas admit set-up mistake on Bearman’s car made one session a “total waste of time”",
+   "publisher": "RaceFans",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.racefans.net/2026/10/03/haas-admit-set-up-mistake-on-bearmans-car-made-one-session-a-total-waste-of-time/",
+   "published": "2026-10-03"
+  },
+  "BTEAM": {
+   "title": "Komatsu rejects Haas Ferrari B-team claims over Camara",
+   "publisher": "GPblog",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.gpblog.com/en/news/komatsu-hits-back-at-ferrari-b-team-claims-after-haas-sign-second-ferrari-junior",
+   "published": "2026-10-19"
+  },
+  "TGR": {
+   "title": "Haas to rebrand as TGR Haas F1 next year in expanded deal with Toyota",
+   "publisher": "RaceFans",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.racefans.net/2025/12/04/haas-to-compete-as-tgr-haas-f1-next-year-in-expanded-deal-with-toyota/",
+   "published": "2025-12-04"
+  },
+  "LIV": {
+   "title": "From a Michael Schumacher special to a Godzilla takeover – The best special liveries of the 2026 F1 season",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/latest/article/from-a-michael-schumacher-special-to-a-godzilla-takeover-the-best-special-liveries-of-the-2026-f1-season.oYPKeDlmd3VRDbW0s0uUk",
+   "published": "2026-12",
+   "official": true
+  },
+  "H2H": {
+   "title": "IN NUMBERS: The Qualifying and race head-to-heads between Formula 1 team mates in 2026",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/latest/article/in-numbers-the-qualifying-and-race-head-to-heads-between-team-mates-so-far-in-2026.D8AYcVEPGOs8OjIiVisZw",
+   "official": true
+  },
+  "DROP": {
+   "title": "Haas drops Ocon for rest of 2026 F1 season",
+   "publisher": "The Race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.the-race.com/formula-1/haas-drops-ocon-for-rest-of-2026-f1-season/",
+   "published": "2026-11-03"
+  },
+  "ADTEST": {
+   "title": "Abu Dhabi Post-Season Test Recap",
+   "publisher": "Haas F1 Team",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.haasf1team.com/news/abu-dhabi-post-season-test-recap-0",
+   "published": "2026-12",
+   "official": true
+  },
+  "RDRV": {
+   "title": "2026 DRIVERS' STANDINGS",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/results/2026/drivers",
+   "official": true
+  },
+  "RCAM": {
+   "title": "2026 RAFAEL CAMARA DRIVER STANDINGS",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/results/2026/drivers/RAFCAM01/rafael-camara",
+   "official": true
+  },
+  "RTEAMS": {
+   "title": "2026 TEAMS' STANDINGS",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/results/2026/team",
+   "official": true
+  },
+  "RTEAM": {
+   "title": "2026 HAAS F1 TEAM TEAM STANDINGS",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/results/2026/team/Haas-Ferrari",
+   "official": true
+  },
+  "STATE": {
+   "title": "The state of play at Haas after three rounds of the 2026 season",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/latest/article/the-state-of-play-at-haas-after-three-rounds-of-the-2026-season.3G15teoYvJ7j4LxNjtu8dN",
+   "published": "2026-04-26",
+   "official": true
+  },
+  "MSM": {
+   "title": "Bearman shines in 2026 as Haas F1 development struggles take their toll - Motor Sport Magazine",
+   "publisher": "Motor Sport",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/bearman-shines-in-2026-as-haas-f1-development-struggles-take-their-toll/",
+   "published": "2026-12-21"
+  },
+  "FISH": {
+   "title": "'A small fish in a big pond' - Why final F1 race showdown is so important for Haas",
+   "publisher": "RacingNews365",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://racingnews365.com/a-small-fish-in-a-big-pond-why-final-f1-race-showdown-is-so-important-for-haas",
+   "published": "2026-12-05"
+  },
+  "PECK": {
+   "title": "IN NUMBERS: How the pecking order changed throughout 2026",
+   "publisher": "Formula 1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.formula1.com/en/latest/article/in-numbers-how-the-pecking-order-changed-throughout-2026.4fnxM1Val3mqI2T9sOUMDf",
+   "published": "2026-12"
+  },
+  "DOOHAN": {
+   "title": "Jack Doohan issues Haas F1 2027 status update after Super Formula test",
+   "publisher": "PlanetF1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.planetf1.com/news/jack-doohan-haas-f1-2027-reserve-driver",
+   "published": "2026-12-15"
+  },
+  "SATO": {
+   "title": "Kokoro Sato to Race in 2027 F1 Academy Season",
+   "publisher": "Haas F1 Team",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.haasf1team.com/news/kokoro-sato-race-2027-f1-academy-season",
+   "published": "2026-12",
+   "official": true
+  },
+  "PF1HALF": {
+   "title": "Haas' financial limits leave F1 2026 campaign at risk",
+   "publisher": "PlanetF1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.planetf1.com/features/haas-f1-2026-half-season-review"
+  },
+  "PUNCH": {
+   "title": "Bearman admits Austria form was a “punch in the face” as Haas struggles emerge",
+   "publisher": "Crash.net",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://www.crash.net/f1/news/1099977/1/bearman-admits-austria-form-was-punch-face-haas-struggles-emerge",
+   "published": "2026-07-02"
+  },
+  "DROPX": {
+   "title": "Exclusive: Oliver Bearman reveals ‘unexpected drop’ in rollercoaster Haas campaign",
+   "publisher": "RacingNews365",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "url": "https://racingnews365.com/exclusive-oliver-bearman-reveals-unexpected-drop-in-rollercoaster-haas-campaign",
+   "published": "2026-12-23"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "The team raced 2026 as TGR Haas F1 Team, taking Toyota Gazoo Racing's name as title partner in place of MoneyGram.",
+   "sure": "firm",
+   "sources": [
+    "HB27",
+    "CHALL"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "It is an American entry based at Kannapolis, North Carolina, with its race factory at Banbury in England.",
+   "sure": "firm",
+   "sources": [
+    "F1TEAM",
+    "PREVIEW"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "With around 400 people it is the smallest team on the grid, and it runs slightly below the cost cap.",
+   "sure": "single",
+   "sources": [
+    "SMALL"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "people-1",
+   "topic": "people",
+   "fact": "Ayao Komatsu has been team principal since January 2024, when he replaced Guenther Steiner; he had been director of engineering.",
+   "sure": "firm",
+   "sources": [
+    "HKOM",
+    "PREVIEW"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "people-2",
+   "topic": "people",
+   "fact": "Komatsu, born in Tokyo and trained at Loughborough, began at BAR Honda in 2003, went to Renault in 2006 and engineered Petrov and Grosjean.",
+   "sure": "firm",
+   "sources": [
+    "HKOM"
+   ]
+  },
+  {
+   "id": "people-3",
+   "topic": "people",
+   "fact": "Gene Haas, founder of Haas Automation, owns the team; Komatsu says they speak every day of a race weekend.",
+   "sure": "firm",
+   "sources": [
+    "BTG-KOM"
+   ],
+   "at": {
+    "BTG-KOM": "22:58"
+   }
+  },
+  {
+   "id": "people-4",
+   "topic": "people",
+   "fact": "Andrea De Zordo is technical director, Komatsu's own choice, promoted from chief designer in 2024.",
+   "sure": "firm",
+   "sources": [
+    "BTG-KOM",
+    "STAFF"
+   ],
+   "at": {
+    "BTG-KOM": "5:14"
+   },
+   "as_of": "March 2026"
+  },
+  {
+   "id": "people-5",
+   "topic": "people",
+   "fact": "In January 2025 Tom Coupland was chief designer and Jonathan Heal his deputy, with the factory technical group kept stable.",
+   "sure": "single",
+   "sources": [
+    "STAFF"
+   ],
+   "as_of": "January 2025"
+  },
+  {
+   "id": "people-6",
+   "topic": "people",
+   "fact": "For 2025 Francesco Nenci became chief race engineer, Mark Lowe the first sporting director and Carine Cridelich the first head of strategy.",
+   "sure": "single",
+   "sources": [
+    "STAFF"
+   ],
+   "as_of": "January 2025"
+  },
+  {
+   "id": "people-7",
+   "topic": "people",
+   "fact": "Laura Müller was Ocon's race engineer and then engineered Câmara on his debut in Brazil.",
+   "sure": "firm",
+   "sources": [
+    "BTG-OCON-LM",
+    "DATA"
+   ],
+   "at": {
+    "BTG-OCON-LM": "10:42"
+   },
+   "as_of": "November 2026"
+  },
+  {
+   "id": "people-8",
+   "topic": "people",
+   "fact": "Ronan O'Hare was promoted from performance engineer to be Bearman's race engineer for 2025.",
+   "sure": "single",
+   "sources": [
+    "STAFF"
+   ],
+   "as_of": "January 2025"
+  },
+  {
+   "id": "approach-1",
+   "topic": "approach",
+   "fact": "Komatsu says the team's problem before 2024 was communication and structure, not technical ability; everyone must know why a decision is made, even if they disagree.",
+   "sure": "firm",
+   "sources": [
+    "BTG-KOM"
+   ],
+   "at": {
+    "BTG-KOM": "4:13"
+   }
+  },
+  {
+   "id": "approach-2",
+   "topic": "approach",
+   "fact": "Komatsu describes his own job as a facilitator who listens.",
+   "sure": "firm",
+   "sources": [
+    "BTG-KOM"
+   ],
+   "at": {
+    "BTG-KOM": "2:07"
+   }
+  },
+  {
+   "id": "approach-3",
+   "topic": "approach",
+   "fact": "At Melbourne in 2025 the car was about six tenths off in fast corners; Komatsu took responsibility for a short-cut fix, tested back to back and raced by Suzuka.",
+   "sure": "firm",
+   "sources": [
+    "BTG-KOM"
+   ],
+   "at": {
+    "BTG-KOM": "9:13"
+   },
+   "as_of": "2025"
+  },
+  {
+   "id": "approach-4",
+   "topic": "approach",
+   "fact": "He changed the trackside crew for 2025 on purpose, a year ahead of the new rules, promoting young engineers from within.",
+   "sure": "firm",
+   "sources": [
+    "BTG-KOM",
+    "STAFF"
+   ],
+   "at": {
+    "BTG-KOM": "7:23"
+   }
+  },
+  {
+   "id": "approach-5",
+   "topic": "approach",
+   "fact": "It developed the 2025 and 2026 cars in parallel rather than give up on 2025 early.",
+   "sure": "firm",
+   "sources": [
+    "BTG-KOM",
+    "SMALL"
+   ],
+   "at": {
+    "BTG-KOM": "57:11"
+   },
+   "as_of": "2026"
+  },
+  {
+   "id": "approach-6",
+   "topic": "approach",
+   "fact": "It chose its second 2027 driver by a private test at Portimão in its 2025 car against three others; Komatsu says he picked the quickest.",
+   "sure": "single",
+   "sources": [
+    "SHOOT"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "approach-7",
+   "topic": "approach",
+   "fact": "Komatsu says speed cannot be taught but tyre management and racecraft partly can, so the test looked for speed.",
+   "sure": "single",
+   "sources": [
+    "SMALL"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "car-1",
+   "topic": "car",
+   "fact": "The 2026 car is the VF-26, the team's 11th Formula 1 chassis.",
+   "sure": "firm",
+   "sources": [
+    "SPEC",
+    "VF26RF"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "car-2",
+   "topic": "car",
+   "fact": "Its published specification lists Brembo brakes with brake-by-wire, ZF Sachs and Öhlins dampers, BBS wheels, an AP Racing clutch and a width of 1,900 mm.",
+   "sure": "firm",
+   "sources": [
+    "SPEC"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "car-3",
+   "topic": "car",
+   "fact": "Autosport reports it wanted a stiff platform with little rake, which cost drivability.",
+   "sure": "single",
+   "sources": [
+    "SILV"
+   ],
+   "as_of": "June 2026"
+  },
+  {
+   "id": "car-4",
+   "topic": "car",
+   "fact": "The Montreal package, with a new floor and sidepods, went in the wrong direction; the team returned to the earlier car and rebuilt from there.",
+   "sure": "firm",
+   "sources": [
+    "SMALL",
+    "FAC-KOM"
+   ],
+   "at": {
+    "FAC-KOM": "3:14"
+   },
+   "as_of": "2026"
+  },
+  {
+   "id": "car-5",
+   "topic": "car",
+   "fact": "The Italian Grand Prix package squared off the roll hoop's outer shape, narrowed the engine cover's tail and rearranged the cooling.",
+   "sure": "single",
+   "sources": [
+    "TECHTALK"
+   ],
+   "at": {
+    "TECHTALK": "17:52"
+   },
+   "as_of": "September 2026"
+  },
+  {
+   "id": "car-6",
+   "topic": "car",
+   "fact": "Its two cars did not always perform alike at the same specification in 2026; Komatsu had not found the full cause but saw no split after Monza.",
+   "sure": "single",
+   "sources": [
+    "SMALL"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "car-7",
+   "topic": "car",
+   "fact": "It ran a rear wing whose flap rotates over, meant for 2027, on Bearman's car in Qatar practice and again in Abu Dhabi.",
+   "sure": "firm",
+   "sources": [
+    "WING",
+    "WINGPF1"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "car-8",
+   "topic": "car",
+   "fact": "Bearman named fast corners as the car's weak point in 2026.",
+   "sure": "single",
+   "sources": [
+    "WINGPF1"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "power-1",
+   "topic": "power",
+   "fact": "Ferrari supplies the power unit, listed as the 067/6, with the gearbox and steering.",
+   "sure": "firm",
+   "sources": [
+    "SPEC",
+    "F1TEAM"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "power-2",
+   "topic": "power",
+   "fact": "Komatsu lists three partners: Ferrari for power unit, gearbox and suspension, Dallara for chassis and manufacture, and Toyota.",
+   "sure": "firm",
+   "sources": [
+    "BTG-KOM"
+   ],
+   "at": {
+    "BTG-KOM": "30:03"
+   },
+   "as_of": "March 2026"
+  },
+  {
+   "id": "power-3",
+   "topic": "power",
+   "fact": "Toyota supports the old-car test programme, a simulator in Britain and some manufacture at Cologne.",
+   "sure": "firm",
+   "sources": [
+    "BTG-KOM",
+    "TOYOTA"
+   ],
+   "at": {
+    "BTG-KOM": "30:03"
+   },
+   "as_of": "2026"
+  },
+  {
+   "id": "power-4",
+   "topic": "power",
+   "fact": "Komatsu says the Toyota deal is about growing people, and that a Toyota engine or works team is not the target.",
+   "sure": "single",
+   "sources": [
+    "TOYOTA"
+   ],
+   "as_of": "January 2026"
+  },
+  {
+   "id": "operations-1",
+   "topic": "operations",
+   "fact": "Bearman says its pit stops have been slow for years because of inferior equipment, not the mechanics.",
+   "sure": "single",
+   "sources": [
+    "EATEN"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "operations-2",
+   "topic": "operations",
+   "fact": "A stop of about 20 seconds in Brazil cost Bearman a top-ten place, and a later unsafe release brought a five-second penalty.",
+   "sure": "single",
+   "sources": [
+    "STOP20"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "operations-3",
+   "topic": "operations",
+   "fact": "In Abu Dhabi it stopped Bearman on the same lap as Hülkenberg and kept him ahead; Komatsu praised the crew's work.",
+   "sure": "firm",
+   "sources": [
+    "P7",
+    "ADRACE"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "operations-4",
+   "topic": "operations",
+   "fact": "In Qatar it let Audi undercut Bearman, losing tenth place; he said avoiding that was the one thing it needed to do.",
+   "sure": "firm",
+   "sources": [
+    "EATEN",
+    "QUNDER"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "operations-5",
+   "topic": "operations",
+   "fact": "It admitted a set-up mistake that made one Sepang practice session a waste for Bearman.",
+   "sure": "single",
+   "sources": [
+    "RFSET"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "operations-6",
+   "topic": "operations",
+   "fact": "Its pit wall grew from three seats to six in 2025.",
+   "sure": "single",
+   "sources": [
+    "CHALL"
+   ],
+   "as_of": "January 2026"
+  },
+  {
+   "id": "base-1",
+   "topic": "base",
+   "fact": "It keeps a design office at Maranello and uses Ferrari's wind tunnel.",
+   "sure": "firm",
+   "sources": [
+    "BTEAM",
+    "SMALL"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "base-2",
+   "topic": "base",
+   "fact": "With Toyota it was building its first own driver-in-loop simulator at Banbury; Komatsu expected it to run properly by May or June 2026.",
+   "sure": "firm",
+   "sources": [
+    "TOYOTA",
+    "CHALL"
+   ],
+   "as_of": "January 2026"
+  },
+  {
+   "id": "base-3",
+   "topic": "base",
+   "fact": "Until then it used Toyota's simulator at Epsom, and Ferrari's at Maranello.",
+   "sure": "single",
+   "sources": [
+    "SMALL"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "base-4",
+   "topic": "base",
+   "fact": "Its programme for testing older cars, begun in 2025 with Toyota, trains staff and assesses drivers.",
+   "sure": "firm",
+   "sources": [
+    "SHOOT",
+    "TGR"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "livery-1",
+   "topic": "livery",
+   "fact": "The 2026 livery gave more room to Toyota's Gazoo Racing look.",
+   "sure": "single",
+   "sources": [
+    "VF26RF"
+   ],
+   "as_of": "January 2026"
+  },
+  {
+   "id": "livery-2",
+   "topic": "livery",
+   "fact": "It ran Godzilla liveries at Suzuka, keeping red, black and white, and at Austin in ice blue.",
+   "sure": "firm",
+   "sources": [
+    "LIV"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "drivers-1",
+   "topic": "drivers",
+   "fact": "Oliver Bearman raced the whole of 2026 and led the team.",
+   "sure": "firm",
+   "sources": [
+    "HB27",
+    "H2H"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "drivers-2",
+   "topic": "drivers",
+   "fact": "Esteban Ocon was replaced from the Saturday in Mexico and did not return; Haas gave no details beyond calling it an internal matter.",
+   "sure": "firm",
+   "sources": [
+    "DROP",
+    "F1TEAM"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "drivers-3",
+   "topic": "drivers",
+   "fact": "Reserve driver Ryō Hirakawa stepped in for the Mexico race and scored a point on his debut.",
+   "sure": "firm",
+   "sources": [
+    "ADTEST",
+    "RDRV"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "drivers-4",
+   "topic": "drivers",
+   "fact": "Rafael Câmara raced the last four rounds.",
+   "sure": "firm",
+   "sources": [
+    "ADRACE",
+    "RCAM"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "It finished seventh in 2026 with 32 points, three ahead of Audi.",
+   "sure": "firm",
+   "sources": [
+    "RTEAMS",
+    "ADRACE"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "Bearman scored 24 of the points, Ocon seven and Hirakawa one.",
+   "sure": "firm",
+   "sources": [
+    "RDRV",
+    "RTEAM"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "It was fourth after three rounds with 18 points, helped by reliability and one of the highest totals of test laps.",
+   "sure": "firm",
+   "sources": [
+    "STATE",
+    "MSM"
+   ],
+   "as_of": "April 2026"
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "It then went eight rounds without a grand prix point, from Barcelona until Baku.",
+   "sure": "firm",
+   "sources": [
+    "SMALL",
+    "MSM"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "Baku, with Ocon eighth and Bearman ninth, was its only double points finish of the year.",
+   "sure": "firm",
+   "sources": [
+    "H2H",
+    "FISH"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "season-6",
+   "topic": "season",
+   "fact": "By Formula 1's figures it was weakest over one lap at Monaco, Hungary, Sepang and in Brazil, and ended the year about a second from Mercedes.",
+   "sure": "single",
+   "sources": [
+    "PECK"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "It entered Formula 1 in 2016 and was eighth in each of its first two seasons.",
+   "sure": "firm",
+   "sources": [
+    "PREVIEW",
+    "HKOM"
+   ]
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "Its best championship is fifth in 2018; it was last in 2021 and 2023.",
+   "sure": "firm",
+   "sources": [
+    "PREVIEW",
+    "CHALL"
+   ]
+  },
+  {
+   "id": "history-3",
+   "topic": "history",
+   "fact": "Its only pole is Kevin Magnussen's in Brazil in 2022.",
+   "sure": "firm",
+   "sources": [
+    "PREVIEW",
+    "BTG-OCON-LM"
+   ],
+   "at": {
+    "BTG-OCON-LM": "53:28"
+   }
+  },
+  {
+   "id": "history-4",
+   "topic": "history",
+   "fact": "Under Komatsu it was seventh in 2024 with 58 points and eighth in 2025 with 79.",
+   "sure": "firm",
+   "sources": [
+    "PREVIEW",
+    "VF26RF"
+   ]
+  },
+  {
+   "id": "next-1",
+   "topic": "next",
+   "fact": "Bearman and Câmara are its 2027 drivers, both from Ferrari's academy.",
+   "sure": "firm",
+   "sources": [
+    "HB27"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "next-2",
+   "topic": "next",
+   "fact": "Komatsu rejects the label of a Ferrari B-team and says he and Gene Haas alone chose the drivers.",
+   "sure": "single",
+   "sources": [
+    "BTEAM"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "next-3",
+   "topic": "next",
+   "fact": "Reserve Jack Doohan expects to stay for 2027, but the deal was not final in mid-December.",
+   "sure": "single",
+   "sources": [
+    "DOOHAN"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "next-4",
+   "topic": "next",
+   "fact": "Toyota-backed Kokoro Sato will carry its colours in F1 Academy in 2027.",
+   "sure": "firm",
+   "sources": [
+    "SATO"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "next-5",
+   "topic": "next",
+   "fact": "Komatsu expects a clearly larger budget in 2027 and plans to invest it in the team.",
+   "sure": "firm",
+   "sources": [
+    "FAC-KOM",
+    "SMALL"
+   ],
+   "at": {
+    "FAC-KOM": "12:39"
+   },
+   "as_of": "November 2026"
+  },
+  {
+   "id": "next-6",
+   "topic": "next",
+   "fact": "Komatsu wants to lead the midfield on merit within three to five years, and puts challenging for podiums and wins five to ten years away.",
+   "sure": "firm",
+   "sources": [
+    "FAC-KOM"
+   ],
+   "at": {
+    "FAC-KOM": "15:38"
+   },
+   "as_of": "November 2026"
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "PlanetF1 gave its half-season five out of ten, blaming money and the failed upgrade.",
+   "sure": "single",
+   "sources": [
+    "PF1HALF"
+   ],
+   "as_of": "August 2026"
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "Bearman said in July that rivals had out-developed it, with only one real upgrade by then.",
+   "sure": "single",
+   "sources": [
+    "PUNCH"
+   ],
+   "as_of": "July 2026"
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "Bearman says its early points came partly from rivals' misfortune and that he never thought that form would last.",
+   "sure": "single",
+   "sources": [
+    "DROPX"
+   ],
+   "as_of": "December 2026"
+  }
+ ],
+ "not_found": [
+  "Confirmation that the Banbury simulator is running",
+  "Current names for chief race engineer, sporting director and head of strategy later than January 2025",
+  "Pit-stop times for the season",
+  "The VF-26's exact livery colours as codes",
+  "The name or launch date of the 2027 car"
+ ],
+ "not_read": [
+  "Team news archive before November 2026",
+  "Anything that needed a further web search, mainly staff changes during 2026"
+ ]
+}

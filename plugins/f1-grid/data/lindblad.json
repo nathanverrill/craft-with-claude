@@ -1,0 +1,1177 @@
+{
+ "slug": "lindblad",
+ "name": "Arvid Lindblad",
+ "kind": "driver",
+ "place": "Great Britain",
+ "as_of": "December 2026",
+ "summary": "Britain's youngest Formula 1 driver and the only full-time rookie of 2026, at Racing Bulls. He reached Q3 sixteen times, scored 38 points and finished 11th. He likes a sharp front end, builds up to a qualifying lap in steps and is quick over one lap; making tyres last in races is what he is still learning, mostly from Lawson.",
+ "choose": "Lindblad's own way of driving and learning, early turn-in and a sharp nose over understeer, commitment released a little each session until the last Q lap, strong rookie qualifying, pushy racing, and tyre stints still being learned.",
+ "voice": "You want the nose to go where you point it and would rather catch the rear than wait for the front. You judge yourself on process, hard, and set the weekend's target from first practice. You build up lap by lap and save the full commitment for the last run. Be careful with claims that you are simply faster than Lawson [qualifying-1], and with the birthplace, which sources give differently [identity-2].",
+ "mistakes": [
+  "Calling him slow because Lawson scored far more. He was slightly quicker on average in qualifying [qualifying-1]",
+  "Saying he set the rookie record for Q3 appearances. He finished one short of Hamilton's 17 [qualifying-3]",
+  "Describing him as a very late braker. The analyst who compared them says that is not where his time comes from [driving-4]",
+  "Saying he won in Formula 1 or stood on a podium. Sixth in Monaco was his best [season-2]",
+  "Blaming him for the Mexico crash with Piastri. The stewards penalised Piastri [racecraft-8]",
+  "Giving his F2 season as a title fight. He was sixth, with two wins [career-5]"
+ ],
+ "sources": {
+  "BTG-LAW": {
+   "title": "Liam Lawson: Thriving Under Pressure | F1 Beyond The Grid Podcast",
+   "publisher": "Formula 1",
+   "url": "https://www.youtube.com/watch?v=gpgHGEl2lOA",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-12"
+  },
+  "BTG-LIN": {
+   "title": "Arvid Lindblad | Fast, Fresh & Fearless | F1 Beyond The Grid Podcast",
+   "publisher": "Formula 1",
+   "url": "https://www.youtube.com/watch?v=WR9_1khpen8",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-04",
+   "official": true
+  },
+  "UTS-LIN": {
+   "title": "Silverstone debut and racing with Lewis Hamilton: Arvid Lindblad",
+   "publisher": "Up To Speed",
+   "url": "https://www.youtube.com/watch?v=F97AfNdizq0",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-07",
+   "official": true
+  },
+  "BTG-PERM": {
+   "title": "Alan Permane: Lawson, Lindblad & Leading Racing Bulls | F1 Beyond The Grid Podcast",
+   "publisher": "Formula 1",
+   "url": "https://www.youtube.com/watch?v=iOB8rhRTgQI",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-07"
+  },
+  "FACTORY": {
+   "title": "EXCLUSIVE Access To F1 Factory",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.youtube.com/watch?v=86WLA2vLzAE",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-05",
+   "official": true
+  },
+  "WINDSOR-STYLE": {
+   "title": "2026 F1 driving style comparisons 2",
+   "publisher": "Peter Windsor",
+   "url": "https://www.youtube.com/watch?v=BJuhfCcYntw",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026"
+  },
+  "WINDSOR-ABU": {
+   "title": "2026 F1 Abu Dhabi GP - full analysis with Peter Windsor",
+   "publisher": "Peter Windsor",
+   "url": "https://www.youtube.com/watch?v=A4IQ_Loarq4",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-12"
+  },
+  "RB-P5": {
+   "title": "History Made. Eyes Forward.",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-p5-constructors",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "RB-LIN": {
+   "title": "Arvid Lindblad",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/team/vcarb-arvid-lindblad",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "RB-SILV": {
+   "title": "Arvid Lindblad special helmet for Silverstone",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-arvid-lindblad-first-home-race-helmet",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-07",
+   "official": true
+  },
+  "RB-DIWALI": {
+   "title": "Arvid Lindblad celebrates Diwali with Indian-inspired helmet",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-arvid-linblad-celebrates-diwali-indian-inspired-helmet",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11",
+   "official": true
+  },
+  "D-AUS": {
+   "title": "2026 Grand Prix debrief, Australia",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-australian-grand-prix-debrief",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "D-MIA": {
+   "title": "2026 Grand Prix debrief, Miami",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-miami-grand-prix-debrief",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "D-MON": {
+   "title": "2026 Grand Prix debrief, Monaco",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-monaco-grand-prix-debrief",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "D-AUT": {
+   "title": "2026 Grand Prix debrief, Austria",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-austrian-grand-prix-debrief",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "D-AZE": {
+   "title": "2026 Grand Prix debrief, Azerbaijan",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-azerbaijan-grand-prix-debrief",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "D-SEP": {
+   "title": "2026 Grand Prix debrief, Bahrain GP at Sepang",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-bahrain-grand-prix-debrief",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "D-MEX": {
+   "title": "2026 Grand Prix debrief, Mexico City",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-mexico-city-grand-prix-debrief",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "D-BRA": {
+   "title": "2026 Grand Prix debrief, Brazil",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-brazil-grand-prix-debrief",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "D-LV": {
+   "title": "2026 Grand Prix debrief, Las Vegas",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-las-vegas-grand-prix-debrief",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "F1-LIN": {
+   "title": "Arvid Lindblad driver page",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/drivers/arvid-lindblad",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-RLIN": {
+   "title": "2026 results, Arvid Lindblad",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/results/2026/drivers/ARVLIN01/arvid-lindblad",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "F1-ABUQ": {
+   "title": "How Racing Bulls bounced back from a challenging Friday to reach Q3 in Abu Dhabi",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/how-racing-bulls-bounced-back-from-a-challenging-friday-to-reach-q3-in-abu-dhabi.UJbX5NTrAlbGCzYhvQoMH",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "F1-SAD": {
+   "title": "Lindblad assesses sad ending to rookie season",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/just-a-shame-lindblad-assesses-sad-ending-to-rookie-season-after-abu-dhabi-dnf.67XVMEP1VhxtLKsn3Vmwcq",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "F1-ORDER": {
+   "title": "In numbers: how the pecking order changed throughout 2026",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/in-numbers-how-the-pecking-order-changed-throughout-2026.4fnxM1Val3mqI2T9sOUMDf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "F1-NUM": {
+   "title": "Why each F1 driver chose their racing number",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/why-each-f1-driver-chose-their-racing-number.7msNT4IyCBFVPHE8VnTRj2",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "F1-INTRA": {
+   "title": "5 of the most dramatic intra-team battle moments of 2026",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/from-mercedes-duel-for-the-lead-to-ferraris-tense-clashes-5-of-the-most-dramatic-intra-team-battle-moments-of-2026.6eFzFb5OaL3udzRlaLlzNA",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "F1-MON": {
+   "title": "Lawson and Lindblad praise performance after Monaco double points",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/a-big-turnaround-lawson-and-lindblad-praise-racing-bulls-performance-after-monaco-double-points-finish.kcmkqXQQfKKhcUG2fYaey",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06",
+   "official": true
+  },
+  "RF-PIA": {
+   "title": "Piastri loses points finish after Lindblad collision",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/11/02/piastri-loses-points-finish-after-10-second-penalty-for-lindblad-collision/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "RF-DITHER": {
+   "title": "Only one F1 team would have dithered over re-signing Lawson",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/12/19/only-one-f1-team-would-have-dithered-over-re-signing-lawson-after-a-season-like-that/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "RF-BAKU": {
+   "title": "Stewards explain decision not to penalise Lindblad",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/09/26/stewards-explains-decision-not-to-penalise-lindblad-for-colliding-with-lawson/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09"
+  },
+  "RF-SPIN": {
+   "title": "Lindblad on spin behind Safety Car",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/11/22/lindblad-still-struggling-to-understand-how-he-spun-out-behind-safety-car/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "RF-POD": {
+   "title": "Lindblad felt a podium was possible",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/11/24/maybe-im-delusional-but-i-genuinely-feel-like-a-podium-was-possible-lindblad/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "RF-LIN25": {
+   "title": "Lindblad on what he learned in F2",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2025/12/26/lindblad-many-things-i-learned-this-year-may-not-translate-to-formula-1/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-12"
+  },
+  "TR-RANK": {
+   "title": "Every 2026 F1 driver ranked from worst to best",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/every-2026-f1-driver-ranked-worst-best/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "MS-UNSURE": {
+   "title": "Lindblad unsure if he's entirely ready for F1",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/arvid-lindblad-unsure-if-hes-entirely-ready-for-f1-despite-praise-from-racing-bulls/10793599/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-01"
+  },
+  "PF-VERD": {
+   "title": "Points don't tell the story, Lindblad",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/liam-lawson-points-verdict-arvid-lindblad",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "PF-QUAL": {
+   "title": "F1 2026 head-to-head qualifying statistics",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/f1-2026-head-to-head-qualifying-statistics-teammates",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "PF-ENG": {
+   "title": "F1 race engineers and driver pairings",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/f1-race-engineers-driver-pairings",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-01"
+  },
+  "BBC-25": {
+   "title": "Isack Hadjar joining Red Bull and Arvid Lindblad gets 2026 F1 drive",
+   "publisher": "BBC Sport",
+   "url": "https://www.bbc.co.uk/sport/formula1/articles/c5y0rlx05l4o",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-12"
+  },
+  "BBC-26": {
+   "title": "Arvid Lindblad, Britain's youngest ever F1 driver",
+   "publisher": "BBC Sport",
+   "url": "https://www.bbc.co.uk/sport/formula1/articles/c1kgz78klv9o",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-03"
+  },
+  "FS-PATH": {
+   "title": "The path Lindblad took to earn his 2026 Racing Bulls F1 seat",
+   "publisher": "Feeder Series",
+   "url": "https://feederseries.net/2025/12/02/the-path-lindblad-took-to-earn-his-2026-racing-bulls-f1-seat/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-12"
+  },
+  "FS-OCE": {
+   "title": "How Lindblad made the difference in title-winning FR Oceania campaign",
+   "publisher": "Feeder Series",
+   "url": "https://feederseries.net/2025/02/09/how-lindblad-made-the-difference-in-title-winning-fr-oceania-campaign/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-02"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "British driver, born 8 August 2007, number 41, promoted to Racing Bulls for 2026.",
+   "sure": "firm",
+   "sources": [
+    "RB-LIN",
+    "F1-LIN"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "Birthplace is given as London by Formula 1, and as Virginia Water, Surrey, by the team and the BBC.",
+   "sure": "disputed",
+   "sources": [
+    "F1-LIN",
+    "RB-LIN",
+    "BBC-25"
+   ]
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "Britain's youngest Formula 1 driver, 18 at his debut in Australia, and its first with Indian heritage; his father is Swedish.",
+   "sure": "single",
+   "sources": [
+    "BBC-26",
+    "BBC-25"
+   ]
+  },
+  {
+   "id": "driving-1",
+   "topic": "driving",
+   "fact": "Says he prefers a car on the oversteer side, on its nose, and dislikes understeer, which he thinks is slow.",
+   "sure": "firm",
+   "sources": [
+    "BTG-LIN"
+   ],
+   "at": {
+    "BTG-LIN": "28:00"
+   }
+  },
+  {
+   "id": "driving-2",
+   "topic": "driving",
+   "fact": "His ideal is close to neutral, with the front turning quicker and quicker until the rear becomes the limit.",
+   "sure": "firm",
+   "sources": [
+    "BTG-LIN"
+   ],
+   "at": {
+    "BTG-LIN": "28:00"
+   }
+  },
+  {
+   "id": "driving-3",
+   "topic": "driving",
+   "fact": "Peter Windsor's trackside reading at Monaco: Lindblad stays nearer the inside, turns in earlier, shortens the corner and uses less road than Lawson.",
+   "sure": "single",
+   "sources": [
+    "WINDSOR-STYLE"
+   ],
+   "at": {
+    "WINDSOR-STYLE": "9:21"
+   }
+  },
+  {
+   "id": "driving-4",
+   "topic": "driving",
+   "fact": "Windsor says he drives round the front of the car, is less prone to sudden oversteer or locking the inside front, and is not an especially late braker.",
+   "sure": "single",
+   "sources": [
+    "WINDSOR-STYLE"
+   ],
+   "at": {
+    "WINDSOR-STYLE": "11:36"
+   }
+  },
+  {
+   "id": "driving-5",
+   "topic": "driving",
+   "fact": "Says he feels a simulator through his hands but a real car through the seat.",
+   "sure": "firm",
+   "sources": [
+    "BTG-LIN"
+   ],
+   "at": {
+    "BTG-LIN": "34:03"
+   }
+  },
+  {
+   "id": "driving-6",
+   "topic": "driving",
+   "fact": "Disagrees that speed is fixed by 17. He believes feeling can be improved, and that driving other kinds of car helps build it.",
+   "sure": "firm",
+   "sources": [
+    "BTG-LIN"
+   ],
+   "at": {
+    "BTG-LIN": "33:09"
+   }
+  },
+  {
+   "id": "driving-7",
+   "topic": "driving",
+   "fact": "Found F2 more physical than F1, with no power steering and heavy brakes. In F1 the load is on the neck and fitness.",
+   "sure": "firm",
+   "sources": [
+    "BTG-LIN"
+   ],
+   "at": {
+    "BTG-LIN": "1:03"
+   }
+  },
+  {
+   "id": "driving-8",
+   "topic": "driving",
+   "fact": "After Austria he said he had struggled with braking at low speed, and on the hard tyre.",
+   "sure": "firm",
+   "sources": [
+    "D-AUT"
+   ]
+  },
+  {
+   "id": "setup-1",
+   "topic": "setup",
+   "fact": "Lawson says they feel the same things and want the same set-up. Lindblad also runs the unusual steering feel Lawson likes.",
+   "sure": "single",
+   "sources": [
+    "BTG-LAW"
+   ],
+   "at": {
+    "BTG-LAW": "34:56"
+   }
+  },
+  {
+   "id": "setup-2",
+   "topic": "setup",
+   "fact": "In Miami he had little grip on the medium tyre; on the hard he was comfortable at once and his pace improved.",
+   "sure": "firm",
+   "sources": [
+    "D-MIA"
+   ]
+  },
+  {
+   "id": "setup-3",
+   "topic": "setup",
+   "fact": "Struggled with drivability, the way power arrives, late in the wet Brazilian race while trying to hold off Hulkenberg.",
+   "sure": "firm",
+   "sources": [
+    "D-BRA"
+   ]
+  },
+  {
+   "id": "racecraft-1",
+   "topic": "racecraft",
+   "fact": "Permane calls him really pushy, and says the team has told him to pick his battles.",
+   "sure": "single",
+   "sources": [
+    "BTG-PERM"
+   ],
+   "at": {
+    "BTG-PERM": "38:08"
+   }
+  },
+  {
+   "id": "racecraft-2",
+   "topic": "racecraft",
+   "fact": "Ran third on the first lap of his debut in Melbourne, and says he grew calmer the nearer the race came.",
+   "sure": "firm",
+   "sources": [
+    "BTG-LIN"
+   ],
+   "at": {
+    "BTG-LIN": "7:07"
+   }
+  },
+  {
+   "id": "racecraft-3",
+   "topic": "racecraft",
+   "fact": "Compared that first lap to karting at Hooton Park, going for every gap.",
+   "sure": "firm",
+   "sources": [
+    "BTG-LIN"
+   ],
+   "at": {
+    "BTG-LIN": "11:17"
+   }
+  },
+  {
+   "id": "racecraft-4",
+   "topic": "racecraft",
+   "fact": "At Sepang he went from 22nd to ninth on the first lap and finished tenth.",
+   "sure": "firm",
+   "sources": [
+    "D-SEP"
+   ]
+  },
+  {
+   "id": "racecraft-5",
+   "topic": "racecraft",
+   "fact": "In Baku he passed Bearman into Turn 3, then beat Ocon to seventh on the line by saving battery for the last run.",
+   "sure": "firm",
+   "sources": [
+    "D-AZE"
+   ]
+  },
+  {
+   "id": "racecraft-6",
+   "topic": "racecraft",
+   "fact": "He spun Lawson at a Baku restart, was not penalised, and apologised. He said Ocon had moved late and left him nowhere to go.",
+   "sure": "firm",
+   "sources": [
+    "F1-INTRA",
+    "RF-BAKU",
+    "D-AZE"
+   ]
+  },
+  {
+   "id": "racecraft-7",
+   "topic": "racecraft",
+   "fact": "In Austria he passed Lawson when the team wanted them to hold position; the order was put right at the next stops.",
+   "sure": "single",
+   "sources": [
+    "BTG-PERM"
+   ],
+   "at": {
+    "BTG-PERM": "43:06"
+   }
+  },
+  {
+   "id": "racecraft-8",
+   "topic": "racecraft",
+   "fact": "In Mexico Piastri was given ten seconds for hitting him. The stewards found that Lindblad had eased his brakes and left room.",
+   "sure": "firm",
+   "sources": [
+    "RF-PIA",
+    "D-MEX"
+   ]
+  },
+  {
+   "id": "qualifying-1",
+   "topic": "qualifying",
+   "fact": "The Race puts his average qualifying pace about 0.08 seconds ahead of Lawson's, and calls his qualifying outstanding for a rookie.",
+   "sure": "single",
+   "sources": [
+    "TR-RANK"
+   ]
+  },
+  {
+   "id": "qualifying-2",
+   "topic": "qualifying",
+   "fact": "Lost the Grand Prix qualifying count to Lawson 11-9, and beat stand-in Tsunoda 3-0.",
+   "sure": "single",
+   "sources": [
+    "PF-QUAL"
+   ]
+  },
+  {
+   "id": "qualifying-3",
+   "topic": "qualifying",
+   "fact": "Reached Q3 sixteen times, one short of the rookie record of 17 that Hamilton set in 2007. He said he was upset to miss it.",
+   "sure": "firm",
+   "sources": [
+    "F1-SAD",
+    "F1-ORDER"
+   ]
+  },
+  {
+   "id": "qualifying-4",
+   "topic": "qualifying",
+   "fact": "Describes commitment as holding a horse's reins: he lets go a little each session and fully only on the last qualifying lap.",
+   "sure": "firm",
+   "sources": [
+    "BTG-LIN"
+   ],
+   "at": {
+    "BTG-LIN": "34:03"
+   }
+  },
+  {
+   "id": "qualifying-5",
+   "topic": "qualifying",
+   "fact": "Lawson says his strength is progress through a session: he can start qualifying behind and finish level or faster.",
+   "sure": "single",
+   "sources": [
+    "BTG-LAW"
+   ],
+   "at": {
+    "BTG-LAW": "33:58"
+   }
+  },
+  {
+   "id": "qualifying-6",
+   "topic": "qualifying",
+   "fact": "At Suzuka he missed second practice and much of third, was about 0.4 seconds off after his first Q2 run, then went through and knocked out Verstappen.",
+   "sure": "firm",
+   "sources": [
+    "BTG-LIN"
+   ],
+   "at": {
+    "BTG-LIN": "23:22"
+   }
+  },
+  {
+   "id": "qualifying-7",
+   "topic": "qualifying",
+   "fact": "He found that Suzuka lap in committed first-sector corners, at the hairpin, and in Turn 13 without spoiling the line for 14, where the tyres overheat.",
+   "sure": "firm",
+   "sources": [
+    "BTG-LIN"
+   ],
+   "at": {
+    "BTG-LIN": "25:19"
+   }
+  },
+  {
+   "id": "qualifying-8",
+   "topic": "qualifying",
+   "fact": "He also credits careful energy use on that lap: he had more left for the straights although he was quicker in the corners.",
+   "sure": "firm",
+   "sources": [
+    "BTG-LIN"
+   ],
+   "at": {
+    "BTG-LIN": "26:08"
+   }
+  },
+  {
+   "id": "qualifying-9",
+   "topic": "qualifying",
+   "fact": "Peter Windsor praised his Abu Dhabi qualifying lap after a badly disrupted practice.",
+   "sure": "single",
+   "sources": [
+    "WINDSOR-ABU"
+   ],
+   "at": {
+    "WINDSOR-ABU": "16:37"
+   }
+  },
+  {
+   "id": "qualifying-10",
+   "topic": "qualifying",
+   "fact": "Called ninth in Abu Dhabi probably his best qualifying of the year, and said it helps him to know a track already.",
+   "sure": "firm",
+   "sources": [
+    "F1-ABUQ"
+   ]
+  },
+  {
+   "id": "qualifying-11",
+   "topic": "qualifying",
+   "fact": "Says he does his own thing in qualifying and looks at Lawson's data mainly when behind. He calls raw pace the natural part.",
+   "sure": "single",
+   "sources": [
+    "PF-VERD"
+   ]
+  },
+  {
+   "id": "tyres-1",
+   "topic": "tyres",
+   "fact": "Says races are where he learns most from Lawson: working the tyres, and how to approach the distance.",
+   "sure": "single",
+   "sources": [
+    "PF-VERD"
+   ]
+  },
+  {
+   "id": "tyres-2",
+   "topic": "tyres",
+   "fact": "The Race notes he took time to get the best from tyres in long stints, and was behind Lawson on 70% of racing laps.",
+   "sure": "single",
+   "sources": [
+    "TR-RANK"
+   ]
+  },
+  {
+   "id": "tyres-3",
+   "topic": "tyres",
+   "fact": "His tyres wore more than Lawson's at Sepang, by the team's account.",
+   "sure": "firm",
+   "sources": [
+    "D-SEP"
+   ]
+  },
+  {
+   "id": "tyres-4",
+   "topic": "tyres",
+   "fact": "In Monaco he started 15th, ran a very long first stint, mostly in traffic, changed tyres free under the red flag and finished sixth.",
+   "sure": "firm",
+   "sources": [
+    "D-MON"
+   ]
+  },
+  {
+   "id": "tyres-5",
+   "topic": "tyres",
+   "fact": "In Mexico Permane said he gained up to 0.4 seconds a lap while saving tyres, until the collision with Piastri.",
+   "sure": "firm",
+   "sources": [
+    "D-MEX"
+   ]
+  },
+  {
+   "id": "tyres-6",
+   "topic": "tyres",
+   "fact": "Said the most useful thing F2 taught him was to manage other tasks while driving, expecting the 2026 power units to need it.",
+   "sure": "single",
+   "sources": [
+    "RF-LIN25"
+   ]
+  },
+  {
+   "id": "preparation-1",
+   "topic": "preparation",
+   "fact": "Uses the Faenza simulator to learn new circuits and set his reference points, as before Canada.",
+   "sure": "firm",
+   "sources": [
+    "FACTORY"
+   ],
+   "at": {
+    "FACTORY": "7:50"
+   }
+  },
+  {
+   "id": "preparation-2",
+   "topic": "preparation",
+   "fact": "Sets his expectation from the order in first practice, and sees no sense in being disappointed at missing what was never possible.",
+   "sure": "firm",
+   "sources": [
+    "UTS-LIN"
+   ],
+   "at": {
+    "UTS-LIN": "24:40"
+   }
+  },
+  {
+   "id": "preparation-3",
+   "topic": "preparation",
+   "fact": "Went into 2026 with no result target, only goals for himself: the basics, the procedures, and getting stuck in.",
+   "sure": "firm",
+   "sources": [
+    "BTG-LIN"
+   ],
+   "at": {
+    "BTG-LIN": "13:25"
+   }
+  },
+  {
+   "id": "preparation-4",
+   "topic": "preparation",
+   "fact": "Said Silverstone felt familiar the first time he drove it, because he had done so many laps in the F1 game.",
+   "sure": "firm",
+   "sources": [
+    "UTS-LIN"
+   ],
+   "at": {
+    "UTS-LIN": "8:24"
+   }
+  },
+  {
+   "id": "working-1",
+   "topic": "working",
+   "fact": "Oliver Rowland has coached him since he was seven, on driving, mentality and the media.",
+   "sure": "firm",
+   "sources": [
+    "BTG-LIN"
+   ],
+   "at": {
+    "BTG-LIN": "16:24"
+   }
+  },
+  {
+   "id": "working-2",
+   "topic": "working",
+   "fact": "Says Rowland taught him lines, braking and feel, not set-up.",
+   "sure": "firm",
+   "sources": [
+    "BTG-LIN"
+   ],
+   "at": {
+    "BTG-LIN": "46:41"
+   }
+  },
+  {
+   "id": "working-3",
+   "topic": "working",
+   "fact": "After his first test Tim Goss called his feedback simple and clear, and him calm and professional, for a car with new energy management.",
+   "sure": "single",
+   "sources": [
+    "MS-UNSURE"
+   ]
+  },
+  {
+   "id": "working-4",
+   "topic": "working",
+   "fact": "Before his debut Permane praised his speed, his many questions and his debriefs.",
+   "sure": "single",
+   "sources": [
+    "BBC-26"
+   ]
+  },
+  {
+   "id": "working-5",
+   "topic": "working",
+   "fact": "Antonio Ortiz, his 2025 Oceania engineer, called him very demanding and keen on detail, improving the car and himself at the same time.",
+   "sure": "single",
+   "sources": [
+    "FS-OCE"
+   ]
+  },
+  {
+   "id": "working-6",
+   "topic": "working",
+   "fact": "His race engineer is Pierre Hamelin, by PlanetF1's January 2026 list; he had earlier worked with Hadjar and Lawson.",
+   "sure": "single",
+   "sources": [
+    "PF-ENG"
+   ]
+  },
+  {
+   "id": "speech-1",
+   "topic": "speech",
+   "fact": "Asked about Permane's remark that he is harsh on himself, he half agreed: he learns nothing unless he is honest, but tries to keep a balance.",
+   "sure": "firm",
+   "sources": [
+    "BTG-LIN"
+   ],
+   "at": {
+    "BTG-LIN": "28:51"
+   }
+  },
+  {
+   "id": "speech-2",
+   "topic": "speech",
+   "fact": "Plays results down: of a good points finish he said he was happy but not over the moon.",
+   "sure": "firm",
+   "sources": [
+    "UTS-LIN"
+   ],
+   "at": {
+    "UTS-LIN": "23:42"
+   }
+  },
+  {
+   "id": "speech-3",
+   "topic": "speech",
+   "fact": "Takes the blame quickly. After spinning behind the Las Vegas Safety Car he said it was his fault and apologised, while unsure of the cause.",
+   "sure": "firm",
+   "sources": [
+    "D-LV",
+    "RF-SPIN"
+   ]
+  },
+  {
+   "id": "career-1",
+   "topic": "career",
+   "fact": "Rowland set up a kart team around him in 2017, and he was British champion in 2018.",
+   "sure": "firm",
+   "sources": [
+    "BTG-LIN",
+    "FS-PATH"
+   ],
+   "at": {
+    "BTG-LIN": "47:45"
+   }
+  },
+  {
+   "id": "career-2",
+   "topic": "career",
+   "fact": "Met Helmut Marko at a kart race and joined the Red Bull programme at 13, at the end of 2020.",
+   "sure": "firm",
+   "sources": [
+    "BTG-LIN",
+    "FS-PATH"
+   ],
+   "at": {
+    "BTG-LIN": "51:31"
+   }
+  },
+  {
+   "id": "career-3",
+   "topic": "career",
+   "fact": "In F3 in 2024 he won four races, including the opener in Bahrain and both at Silverstone.",
+   "sure": "firm",
+   "sources": [
+    "BTG-LIN",
+    "RB-LIN"
+   ],
+   "at": {
+    "BTG-LIN": "49:43"
+   }
+  },
+  {
+   "id": "career-4",
+   "topic": "career",
+   "fact": "Won the 2025 Formula Regional Oceania title with six wins, sent there to earn the licence points he needed for F1.",
+   "sure": "firm",
+   "sources": [
+    "FS-OCE",
+    "RB-LIN"
+   ]
+  },
+  {
+   "id": "career-5",
+   "topic": "career",
+   "fact": "Spent one year in F2, 2025 with Campos: a sprint win in Jeddah, a feature win in Barcelona, and sixth overall.",
+   "sure": "firm",
+   "sources": [
+    "FS-PATH",
+    "RB-LIN"
+   ]
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "Scored on his debut, eighth in Australia for four points.",
+   "sure": "firm",
+   "sources": [
+    "F1-RLIN",
+    "D-AUS"
+   ]
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "Finished the year 11th with 38 points; sixth in Monaco was his best result.",
+   "sure": "firm",
+   "sources": [
+    "F1-RLIN",
+    "F1-MON"
+   ]
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "Scored in six races running in mid-season, and became the youngest British driver to score in Formula 1.",
+   "sure": "firm",
+   "sources": [
+    "RB-P5"
+   ]
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "Scored in none of the last seven races, with retirements in Mexico, Las Vegas, Qatar and Abu Dhabi.",
+   "sure": "firm",
+   "sources": [
+    "F1-RLIN"
+   ]
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "Said crashes in Madrid and Baku cost him rhythm and confidence, which were only returning by Mexico.",
+   "sure": "firm",
+   "sources": [
+    "D-MEX",
+    "TR-RANK"
+   ]
+  },
+  {
+   "id": "season-6",
+   "topic": "season",
+   "fact": "Qualified sixth in Las Vegas, started fifth and fought Norris and Russell before his spin. He thought a podium was possible.",
+   "sure": "firm",
+   "sources": [
+    "D-LV",
+    "RF-POD"
+   ]
+  },
+  {
+   "id": "season-7",
+   "topic": "season",
+   "fact": "His answer to the points gap: three grid penalties and other trouble in six races, so the total does not tell the whole story.",
+   "sure": "single",
+   "sources": [
+    "PF-VERD"
+   ]
+  },
+  {
+   "id": "kit-1",
+   "topic": "kit",
+   "fact": "His number 41 was suggested by someone at Red Bull because it looks like his initials, A L, and is rarely used.",
+   "sure": "firm",
+   "sources": [
+    "F1-NUM"
+   ]
+  },
+  {
+   "id": "kit-2",
+   "topic": "kit",
+   "fact": "Wore a Silverstone helmet drawn as a map of his journey, made with the artist Navinder Nangla.",
+   "sure": "firm",
+   "sources": [
+    "RB-SILV",
+    "UTS-LIN"
+   ],
+   "at": {
+    "UTS-LIN": "26:35"
+   }
+  },
+  {
+   "id": "kit-3",
+   "topic": "kit",
+   "fact": "Wore a Diwali helmet in Brazil with rangoli, oil lamps, lotus and phulkari embroidery patterns.",
+   "sure": "firm",
+   "sources": [
+    "RB-DIWALI"
+   ]
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "Windsor's opinion in mid-season was that, lap for lap, Lindblad will always be the quicker of the two. Results over a race distance in 2026 went the other way.",
+   "sure": "single",
+   "sources": [
+    "WINDSOR-STYLE"
+   ],
+   "at": {
+    "WINDSOR-STYLE": "10:30"
+   }
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "RaceFans and The Race agree on the picture: striking one-lap pace, with Lawson usually ahead in the races.",
+   "sure": "firm",
+   "sources": [
+    "RF-DITHER",
+    "TR-RANK"
+   ]
+  }
+ ],
+ "not_found": [
+  "Telemetry from a reliable publisher comparing his braking and minimum speeds with Lawson's",
+  "His preferred brake bias, differential or engine-braking settings",
+  "The designer and meaning of his standard 2026 helmet. Only the special ones are explained",
+  "How much simulator time he does between races",
+  "A late-2026 interview as long as his April podcast on how his driving changed over the year"
+ ],
+ "not_read": [
+  "No web search was available, so pages were found only by following links from known sites",
+  "Autocar's December 2025 interview, seen only as quoted by RaceFans",
+  "Karting and F4 paddock press from 2018 to 2023 would have needed a search"
+ ]
+}

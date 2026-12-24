@@ -1,0 +1,1134 @@
+{
+ "slug": "cota",
+ "name": "Circuit of the Americas",
+ "place": "Austin, Texas, USA",
+ "as_of": "December 2026",
+ "summary": "A 5.51 km anticlockwise permanent circuit of 2012 on rolling clay land outside Austin, with a steep climb to a blind first hairpin, fast esses, a long back straight and a stadium section under a red and white observation tower. In 2026 it gained new asphalt at Turns 9 to 11, buildings and a cable car at Turn 1, and a theme park was being built beside Turns 19 and 20.",
+ "choose": "the anticlockwise lap outside Austin, with the climb to the blind Turn 1 called Big Red, the esses after Silverstone, the stadium section, the white lattice tower with its 18 red tubes, the amphitheatre, the plaza and the starred run-off.",
+ "voice": "You know a place where the ground does the work, so lead with heights: the hill at Turn 1, the fall to the esses, the drop to Turn 20. People care most about the hill, the tower and the patriotic paint. Keep the tower's figures, which are firm, apart from colours and heights read from photographs and coarse terrain, and warn that the site changed a good deal in 2025 and 2026.",
+ "mistakes": [
+  "Putting the pits on the right. They are on the left, inside the lap; the grandstand is on the right [start-pits-1].",
+  "Flattening the climb to Turn 1. It rises about 30 m, steepest near the top, and the corner is blind [elevation-2].",
+  "Leaving the tall black lap board by the pit exit in a scene of late 2026 or after. It was removed [start-pits-6].",
+  "Making the tower solid red. The shaft is a white lattice; only the 18 tubes are red [landmarks-2].",
+  "Joining the short NASCAR link to the Formula 1 lap [layout-5].",
+  "Adding orange bumps behind the kerbs. They went in 2022 [changes-2].",
+  "Copying the stars of 2016 for a present-day scene without checking a recent picture [runoff-1].",
+  "Leaving out the cable car over the track and the new buildings at Turn 1 in a scene of 2026 or 2027 [buildings-4]."
+ ],
+ "sources": {
+  "OSM": {
+   "title": "OpenStreetMap",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  "TERRAIN": {
+   "title": "Ground heights, 30 m source",
+   "publisher": "Tilezen joerd",
+   "url": "https://github.com/tilezen/joerd",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "per contributing source",
+   "credit": "Terrain: Tilezen joerd sources via AWS Open Data"
+  },
+  "TILKE": {
+   "title": "Circuit of the Americas (COTA)",
+   "publisher": "Tilke",
+   "url": "https://www.tilke.de/portfolio/circuit-of-the-americas/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "FIA-2022": {
+   "title": "2022 United States Grand Prix, Race Director's Event Notes",
+   "publisher": "FIA",
+   "url": "https://www.fia.com/sites/default/files/decision-document/2022%20United%20States%20Grand%20Prix%20-%20Race%20Director's%20Event%20Notes.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "FIA-2023": {
+   "title": "2023 United States Grand Prix, Race Director's Event Notes",
+   "publisher": "FIA",
+   "url": "https://www.fia.com/sites/default/files/decision-document/2023%20United%20States%20Grand%20Prix%20-%20Race%20Director's%20Event%20Notes.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "FIA-2024": {
+   "title": "2024 United States Grand Prix, Race Director's Event Notes",
+   "publisher": "FIA",
+   "url": "https://www.fia.com/sites/default/files/decision-document/2024%20United%20States%20Grand%20Prix%20-%20Race%20Director's%20Event%20Notes.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "FIA-2025": {
+   "title": "2025 United States Grand Prix, Race Director's Event Notes",
+   "publisher": "FIA",
+   "url": "https://www.fia.com/system/files/decision-document/2025_united_states_grand_prix_-_race_directors_event_notes_.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "FIA-2026": {
+   "title": "2026 United States Grand Prix, Race Director's Competition Notes",
+   "publisher": "FIA",
+   "url": "https://www.fia.com/system/files/decision-document/2026_united_states_grand_prix_-_race_directors_competition_notes.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "RCI": {
+   "title": "Circuit of the Americas",
+   "publisher": "RacingCircuits.info",
+   "url": "https://www.racingcircuits.info/north-america/usa/circuit-of-the-americas.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "WIKI": {
+   "title": "Circuit of the Americas",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Circuit_of_the_Americas",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-AMPHI": {
+   "title": "Germania Insurance Amphitheater",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Germania_Insurance_Amphitheater",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "STATESMAN": {
+   "title": "Turn for turn, Austin track's design, layout should look familiar (2012)",
+   "publisher": "Austin American-Statesman",
+   "url": "https://web.archive.org/web/20120426215922/http://www.statesman.com/sports/formula1/turn-for-turn-austin-tracks-design-layout-should-2321735.html?viewAsSinglePage=true",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RECORD": {
+   "title": "Circuit of The Americas (2013)",
+   "publisher": "Architectural Record",
+   "url": "https://www.architecturalrecord.com/articles/7553-circuit-of-the-americas",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MIRO-RIVERA": {
+   "title": "Observation Tower and Amphitheater, Circuit of the Americas (architects' text)",
+   "publisher": "e-architect",
+   "url": "https://www.e-architect.com/america/observation-tower-circuit-americas",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "DOMUS": {
+   "title": "Miró Rivera Architects: Circuit of The Americas",
+   "publisher": "Domus",
+   "url": "https://domusweb.it/en/news/2013/01/08/miro-rivera-architects-circuit-of-the-americas.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MOORE": {
+   "title": "Circuit of the Americas",
+   "publisher": "Walter P Moore (structural engineer)",
+   "url": "https://www.walterpmoore.com/projects/circuit-americas",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "UT": {
+   "title": "Alumnus brings expertise to Formula 1 track",
+   "publisher": "University of Texas at Austin",
+   "url": "https://caee.utexas.edu/?p=5404",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-PAGE": {
+   "title": "United States Grand Prix 2026, event page",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/racing/2026/united-states",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-2027": {
+   "title": "United States Grand Prix 2027, event page",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/racing/2027/united-states",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "HONDA": {
+   "title": "Circuit of the Americas",
+   "publisher": "Honda",
+   "url": "https://global.honda/en/F1/circuit/circuit-of-the-americas/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "TRIBUNE": {
+   "title": "Austin's Cotaland opens new coaster",
+   "publisher": "Theme Park Tribune",
+   "url": "https://www.themeparktribune.com/austins-cotaland-opens-new-coaster-for-25-per-ride/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "PHOTO-2017": {
+   "title": "Main straight and turn 1 hill (photograph)",
+   "publisher": "Lars Plougmann, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Main_straight_and_turn_1_hill,_Circuit_of_the_Americas.jpg",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 2.0"
+  },
+  "PHOTO-2016": {
+   "title": "View from the tower facing east (photograph)",
+   "publisher": "pedrik, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Circuit_of_the_Americas,_Austin,_TX_(30066328424).jpg",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY 2.0"
+  },
+  "PHOTO-TOWER": {
+   "title": "View of the track, 2016 (photograph)",
+   "publisher": "el_ave, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:View_of_the_track_(31611000362).jpg",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY 2.0"
+  },
+  "PHOTO-2024": {
+   "title": "Turn 15 during the 2024 Grand Prix weekend (photograph)",
+   "publisher": "Kushinumi, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Circuit_of_the_Americas_turn_15.jpg",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY 4.0"
+  },
+  "PHOTO-2023": {
+   "title": "The tower against the light, 2023 (photograph)",
+   "publisher": "Zach Catanzareti Photo, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Circuit_of_the_americas_(52780065967).jpg",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY 2.0"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "A permanent circuit of 2012, about 5.51 km with 20 corners, run anticlockwise on rolling land at Elroy, south-east of Austin. It was the first in the USA purpose-built for Formula 1.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "MOORE",
+    "OSM"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "Its marks are the steep climb to a blind first corner, a red steel observation tower, and red, white and blue paint on the run-off.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-2017",
+    "PHOTO-2016",
+    "PHOTO-TOWER"
+   ]
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "The site is given as 890 acres (360 ha) of former farmland in the first plans and 1,200 acres (486 ha) after opening.",
+   "sure": "disputed",
+   "sources": [
+    "RCI",
+    "RECORD"
+   ]
+  },
+  {
+   "id": "layout-1",
+   "topic": "layout",
+   "fact": "Lap length is 5.513 km (3.426 miles). There are 11 left and 9 right corners.",
+   "sure": "firm",
+   "sources": [
+    "TILKE",
+    "RCI"
+   ],
+   "note": "Lengths of 5.513 and 5.514 km are both printed. Corner count is Tilke's."
+  },
+  {
+   "id": "layout-2",
+   "topic": "layout",
+   "fact": "The main straight runs about 128 degrees (south-east) and climbs; the back straight about 259 degrees (west). The far end, at Turn 11, is the north-east corner of the site. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "layout-3",
+   "topic": "layout",
+   "fact": "Back straight, Turn 11 to Turn 12: about 1 km to 1.2 km by report. It bends slightly and rises before it falls.",
+   "sure": "disputed",
+   "sources": [
+    "STATESMAN",
+    "HONDA"
+   ]
+  },
+  {
+   "id": "layout-4",
+   "topic": "layout",
+   "fact": "The track bends round the public plaza and tower on three sides. Both stand on the driver's right, outside the loop, between Turns 15 and 19.",
+   "sure": "firm",
+   "sources": [
+    "MIRO-RIVERA",
+    "MOORE",
+    "OSM"
+   ],
+   "note": "Which side was read from the map."
+  },
+  {
+   "id": "layout-5",
+   "topic": "layout",
+   "fact": "NASCAR has used a shorter 3.862 km course since 2025. A link after Turn 6 (Turns 6a and 6b) cuts out Turns 7 to 11 and rejoins the back straight before Turn 12.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ],
+   "as_of": "since 2025",
+   "note": "Its asphalt is much darker than the track round it."
+  },
+  {
+   "id": "corners-1",
+   "topic": "corners",
+   "fact": "Only Turn 1 has a well-known name, Big Red. All others go by number.",
+   "sure": "single",
+   "sources": [
+    "HONDA",
+    "WIKI"
+   ],
+   "note": "No source read says what the name comes from."
+  },
+  {
+   "id": "corners-2",
+   "topic": "corners",
+   "fact": "Turn 1: a blind left hairpin of about 140 degrees on the brow of the hill, very wide on entry. Braking starts while still climbing.",
+   "sure": "firm",
+   "sources": [
+    "STATESMAN",
+    "HONDA",
+    "F1-PAGE"
+   ],
+   "note": "Angle measured on the map; Honda calls it 90 degrees."
+  },
+  {
+   "id": "corners-3",
+   "topic": "corners",
+   "fact": "Turn 1 was widened on the inside, not the outside, after Alexander Wurz tried the layout in a simulator.",
+   "sure": "single",
+   "sources": [
+    "STATESMAN"
+   ]
+  },
+  {
+   "id": "corners-4",
+   "topic": "corners",
+   "fact": "Turn 2: a fast downhill right of about 75 degrees, after the Senna S at Interlagos.",
+   "sure": "firm",
+   "sources": [
+    "STATESMAN",
+    "HONDA",
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-5",
+   "topic": "corners",
+   "fact": "Turns 3 to 6: fast linked bends, left, right, left, right, modelled on Silverstone's Maggotts, Becketts and Chapel. On the map they turn about 35, 49, 62 and 105 degrees.",
+   "sure": "firm",
+   "sources": [
+    "STATESMAN",
+    "F1-PAGE",
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-6",
+   "topic": "corners",
+   "fact": "Turns 7 (left), 8 (right) and 9 (left) go on with the esses, tighter and slower, climbing toward Turn 10.",
+   "sure": "firm",
+   "sources": [
+    "STATESMAN",
+    "HONDA",
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-7",
+   "topic": "corners",
+   "fact": "Turn 10: a fast blind left of about 40 degrees. The crest is past the apex, by Kevin Schwantz's idea, and the track then drops toward Turn 11.",
+   "sure": "single",
+   "sources": [
+    "STATESMAN"
+   ]
+  },
+  {
+   "id": "corners-8",
+   "topic": "corners",
+   "fact": "Turn 11: a left hairpin of about 150 degrees with a radius near 17 m, widened on its left edge to invite passing.",
+   "sure": "firm",
+   "sources": [
+    "STATESMAN",
+    "HONDA",
+    "OSM"
+   ],
+   "note": "Angle and radius measured on the map; the widening is from the engineer in the Statesman."
+  },
+  {
+   "id": "corners-9",
+   "topic": "corners",
+   "fact": "Turn 12: a hard-braking left of about 125 degrees at the end of the back straight.",
+   "sure": "firm",
+   "sources": [
+    "HONDA",
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-10",
+   "topic": "corners",
+   "fact": "Turns 13 (right), 14 (right) and 15 (left) are a slow, tight stadium section after Hockenheim. Turn 15 is a hairpin of about 170 degrees.",
+   "sure": "firm",
+   "sources": [
+    "STATESMAN",
+    "HONDA",
+    "F1-PAGE"
+   ],
+   "note": "Angles from the map."
+  },
+  {
+   "id": "corners-11",
+   "topic": "corners",
+   "fact": "Turns 16, 17 and 18 are one long right-hander with three apexes, turning about 170 degrees in all, after Istanbul's Turn 8 but slightly downhill.",
+   "sure": "firm",
+   "sources": [
+    "STATESMAN",
+    "HONDA",
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-12",
+   "topic": "corners",
+   "fact": "Turn 19: a left of about 75 degrees at the bottom of a slope. Turn 20: a left of about 110 degrees on to the main straight.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "TERRAIN"
+   ]
+  },
+  {
+   "id": "elevation-1",
+   "topic": "elevation",
+   "fact": "Height difference round the lap: 41 m (133 ft) as announced in 2010, about 40 m by Honda, about 37 m measured from coarse terrain data.",
+   "sure": "disputed",
+   "sources": [
+    "WIKI",
+    "HONDA",
+    "TERRAIN"
+   ]
+  },
+  {
+   "id": "elevation-2",
+   "topic": "elevation",
+   "fact": "The climb to Turn 1 is over 11 per cent at its steepest. On coarse terrain data the track rises about 30 m from the start area to the crest, most of it in the last 200 m.",
+   "sure": "single",
+   "sources": [
+    "WIKI",
+    "TERRAIN"
+   ]
+  },
+  {
+   "id": "elevation-3",
+   "topic": "elevation",
+   "fact": "Turn 1 is the highest point of the lap, about 183 m above sea level; the lowest is just before Turn 20, about 146 m.",
+   "sure": "inferred",
+   "sources": [
+    "TERRAIN",
+    "OSM",
+    "WIKI"
+   ]
+  },
+  {
+   "id": "elevation-4",
+   "topic": "elevation",
+   "fact": "From Turn 1 the track falls about 22 m by the approach to Turn 3, rolls gently through the esses, climbs about 12 m to Turn 10, dips, and rises again to Turn 11. Measured from coarse terrain data.",
+   "sure": "inferred",
+   "sources": [
+    "TERRAIN",
+    "OSM"
+   ],
+   "note": "30 m data smooths out crests."
+  },
+  {
+   "id": "elevation-5",
+   "topic": "elevation",
+   "fact": "From Turn 18 to Turn 20 the track drops about 20 m. Measured from coarse terrain data.",
+   "sure": "inferred",
+   "sources": [
+    "TERRAIN",
+    "OSM"
+   ]
+  },
+  {
+   "id": "start-pits-1",
+   "topic": "start-pits",
+   "fact": "The pit lane and garages are on the driver's left, inside the lap. The main grandstand is opposite, on the right.",
+   "sure": "firm",
+   "sources": [
+    "FIA-2026",
+    "PHOTO-2017",
+    "OSM"
+   ]
+  },
+  {
+   "id": "start-pits-2",
+   "topic": "start-pits",
+   "fact": "Pit entry is just before Turn 20 on the left, marked by a bollard. The exit lane runs on past Turn 1: 949 m from fork to join on the map (way 514836373).",
+   "sure": "firm",
+   "sources": [
+    "FIA-2026",
+    "OSM"
+   ],
+   "note": "The FIA gives the bollard and side; positions are from the map."
+  },
+  {
+   "id": "start-pits-3",
+   "topic": "start-pits",
+   "fact": "Practice starts use painted grid boxes on a strip of asphalt left of the pit exit lane.",
+   "sure": "firm",
+   "sources": [
+    "FIA-2026"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "start-pits-4",
+   "topic": "start-pits",
+   "fact": "Pole appears to be on the right, away from the pit wall: the gates in the wall are listed beside places 2, 14 and 28.",
+   "sure": "inferred",
+   "sources": [
+    "FIA-2022",
+    "FIA-2026"
+   ],
+   "note": "Our reading of the FIA notes, not a statement in them."
+  },
+  {
+   "id": "start-pits-5",
+   "topic": "start-pits",
+   "fact": "The start gantry is a plain grey steel portal across the straight, near the uphill end of the pit wall, with the lights hung left of centre as seen from Turn 1.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-2017"
+   ],
+   "as_of": "2017"
+  },
+  {
+   "id": "start-pits-6",
+   "topic": "start-pits",
+   "fact": "The tall black lap and position board by the pit exit was taken away in 2026.",
+   "sure": "firm",
+   "sources": [
+    "FIA-2026",
+    "PHOTO-2017"
+   ],
+   "as_of": "2026",
+   "note": "The FIA says 'large digital display board at pit exit'; a 2017 photograph shows the tower there."
+  },
+  {
+   "id": "start-pits-7",
+   "topic": "start-pits",
+   "fact": "The pit lane was designed wider than usual so that American series, NASCAR among them, could use it.",
+   "sure": "single",
+   "sources": [
+    "STATESMAN"
+   ]
+  },
+  {
+   "id": "surface-1",
+   "topic": "surface",
+   "fact": "The surface is a patchwork of ages. Newest are Turn 9 to Turn 11 (2026) and before Turn 3 to before Turn 7 (2025).",
+   "sure": "firm",
+   "sources": [
+    "FIA-2026",
+    "FIA-2025"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "surface-2",
+   "topic": "surface",
+   "fact": "In 2024 Turn 16 round to Turn 3 and Turn 9 to Turn 12 were relaid; in 2023 Turn 12 and Turns 14 to 16.",
+   "sure": "firm",
+   "sources": [
+    "FIA-2024",
+    "FIA-2023"
+   ]
+  },
+  {
+   "id": "surface-3",
+   "topic": "surface",
+   "fact": "The clay under the track moves, which makes bumps. Concrete pads were laid under Turns 2 and 10 in early 2022.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "UT"
+   ],
+   "note": "The pads are from RacingCircuits; both describe the clay."
+  },
+  {
+   "id": "surface-4",
+   "topic": "surface",
+   "fact": "Bumps before Turns 12 and 19 were smoothed in 2026.",
+   "sure": "firm",
+   "sources": [
+    "FIA-2026"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "surface-5",
+   "topic": "surface",
+   "fact": "Corners are deliberately widened at several places, to open more than one line.",
+   "sure": "firm",
+   "sources": [
+    "STATESMAN",
+    "WIKI",
+    "F1-PAGE"
+   ],
+   "note": "No widths in metres were found."
+  },
+  {
+   "id": "kerbs-1",
+   "topic": "kerbs",
+   "fact": "Kerbs are red and white blocks, backed by a wide solid red strip edged in white. The strip also lines the main straight on both sides.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-2017",
+    "PHOTO-2024",
+    "PHOTO-2016"
+   ],
+   "as_of": "2016 to 2024"
+  },
+  {
+   "id": "kerbs-2",
+   "topic": "kerbs",
+   "fact": "Yellow raised kerbs stand at the apexes of Turns 1 and 11. Both were lowered in 2026.",
+   "sure": "firm",
+   "sources": [
+    "FIA-2026"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "kerbs-3",
+   "topic": "kerbs",
+   "fact": "Blue lines for policing track limits were painted at Turns 8, 10 and 13 in 2025 and at most corners in 2026.",
+   "sure": "firm",
+   "sources": [
+    "FIA-2025",
+    "FIA-2026"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "kerbs-4",
+   "topic": "kerbs",
+   "fact": "White paint imitating a kerb at the Turn 11 exit was removed in 2026.",
+   "sure": "firm",
+   "sources": [
+    "FIA-2026"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "kerbs-5",
+   "topic": "kerbs",
+   "fact": "New kerbs were fitted in 2024 at Turn 9 (right), Turn 10 (left) and Turn 18 (right).",
+   "sure": "firm",
+   "sources": [
+    "FIA-2024"
+   ]
+  },
+  {
+   "id": "runoff-1",
+   "topic": "runoff",
+   "fact": "Outside Turns 16 to 18, the 2016 paint showed red, white and blue bands with large red, white and blue stars. The esses had long red, white and blue stripes on the outside.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-2016",
+    "PHOTO-TOWER"
+   ],
+   "as_of": "2016",
+   "note": "Paint is renewed and changed with sponsors. No later photograph of these places was used."
+  },
+  {
+   "id": "runoff-2",
+   "topic": "runoff",
+   "fact": "Turn 15 in 2024: a red kerb strip, then a green painted sponsor band, then pale tan gravel, then the barrier.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-2024"
+   ],
+   "as_of": "2024"
+  },
+  {
+   "id": "runoff-3",
+   "topic": "runoff",
+   "fact": "Gravel traps are pale tan. They lie beyond the painted asphalt in the stadium section and outside Turn 16, and at Turn 2, where the trap was narrowed in 2023.",
+   "sure": "firm",
+   "sources": [
+    "FIA-2023",
+    "PHOTO-2016",
+    "PHOTO-2024"
+   ],
+   "note": "The FIA names only Turn 2; the others are from photographs."
+  },
+  {
+   "id": "runoff-4",
+   "topic": "runoff",
+   "fact": "Asphalt verges were cut to 1.5 m at the apexes of Turns 6, 13, 14 and 15 in 2024.",
+   "sure": "firm",
+   "sources": [
+    "FIA-2024"
+   ]
+  },
+  {
+   "id": "runoff-5",
+   "topic": "runoff",
+   "fact": "TecPro barriers were added in 2024 at Turns 1, 2, 6, 8, 10 and 13 to 15, and renewed at Turns 1 and 6 in 2026.",
+   "sure": "firm",
+   "sources": [
+    "FIA-2024",
+    "FIA-2026"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "runoff-6",
+   "topic": "runoff",
+   "fact": "Barriers elsewhere are grey steel guardrail or low concrete wall, with grey wire debris fence on posts; the pit wall is white with fence above.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-2017",
+    "PHOTO-TOWER"
+   ],
+   "as_of": "2016 to 2017"
+  },
+  {
+   "id": "buildings-1",
+   "topic": "buildings",
+   "fact": "Tilke designed the pit building, medical building and media and conference centre. HKS of Dallas drew the master plan with Tilke.",
+   "sure": "firm",
+   "sources": [
+    "RECORD",
+    "TILKE"
+   ],
+   "note": "Architectural Record for the buildings, Tilke for HKS."
+  },
+  {
+   "id": "buildings-2",
+   "topic": "buildings",
+   "fact": "The pit building is mapped at 363 by 31 m (way 376713391). In 2017 it was a long cream block: garages below, two open floors of stepped seats and glass above, a flat roof with plant on it.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "PHOTO-2017"
+   ],
+   "as_of": "2017"
+  },
+  {
+   "id": "buildings-3",
+   "topic": "buildings",
+   "fact": "A low stone-faced medical centre stands just past the pit exit end of the paddock, on the left as the track climbs.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-2017"
+   ],
+   "as_of": "2017"
+  },
+  {
+   "id": "buildings-4",
+   "topic": "buildings",
+   "fact": "New hospitality buildings went up outside Turn 1 in 2026, with a cable car crossing over the track.",
+   "sure": "firm",
+   "sources": [
+    "FIA-2026"
+   ],
+   "as_of": "2026",
+   "note": "The map shows a clubhouse under construction there, about 106 by 64 m (way 1484855306)."
+  },
+  {
+   "id": "stands-1",
+   "topic": "stands",
+   "fact": "The main grandstand is three storeys, by Miró Rivera, with a pale fabric canopy, 29 suites and red steel tubes framing it. Seats: 8,255 in one report, over 9,000 in others.",
+   "sure": "disputed",
+   "sources": [
+    "RECORD",
+    "MOORE",
+    "DOMUS"
+   ],
+   "note": "Only the seat number is disputed."
+  },
+  {
+   "id": "stands-2",
+   "topic": "stands",
+   "fact": "Main grandstand size: 20 m high and 150 m long, with the lower rows running on for another 150 m.",
+   "sure": "single",
+   "sources": [
+    "WIKI"
+   ],
+   "note": "The map shows 311 m in all (way 460658889)."
+  },
+  {
+   "id": "stands-3",
+   "topic": "stands",
+   "fact": "The Turn 15 grandstands are mapped at about 174 by 31 m on the right, at the edge of the plaza (way 460658892).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "stands-4",
+   "topic": "stands",
+   "fact": "A stand of about 76 by 26 m is mapped on the hilltop outside Turn 1 (way 460658890), and one of 130 by 24 m on the right before Turn 12 (way 460683347).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "stands-5",
+   "topic": "stands",
+   "fact": "In 2016 the stands at Turns 1, 4 to 6 and 12 were open banks of grey metal seats without roofs. Spectators also sat on grass slopes.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-2016",
+    "PHOTO-TOWER"
+   ],
+   "as_of": "2016"
+  },
+  {
+   "id": "landmarks-1",
+   "topic": "landmarks",
+   "fact": "The observation tower is 251 ft (76.5 m) high with its deck at 230 ft (70 m). Part of the deck floor is laminated glass.",
+   "sure": "firm",
+   "sources": [
+    "RECORD",
+    "MIRO-RIVERA",
+    "MOORE"
+   ]
+  },
+  {
+   "id": "landmarks-2",
+   "topic": "landmarks",
+   "fact": "The tower is a slim white steel lattice: two stairs wound as a double helix round a lift shaft, made from sections only 75 to 100 mm (3 to 4 in) square.",
+   "sure": "firm",
+   "sources": [
+    "UT",
+    "DOMUS",
+    "RECORD"
+   ]
+  },
+  {
+   "id": "landmarks-3",
+   "topic": "landmarks",
+   "fact": "Eighteen bright red steel tubes run up one side of the tower, curl over the deck as a hood, and at the foot sweep out as the roof of the amphitheatre stage.",
+   "sure": "firm",
+   "sources": [
+    "MIRO-RIVERA",
+    "MOORE",
+    "PHOTO-TOWER"
+   ]
+  },
+  {
+   "id": "landmarks-4",
+   "topic": "landmarks",
+   "fact": "The tubes stand for the red trails of tail lights at night. At night the tower is lit by colour-changing LEDs.",
+   "sure": "firm",
+   "sources": [
+    "RECORD",
+    "MIRO-RIVERA"
+   ]
+  },
+  {
+   "id": "landmarks-5",
+   "topic": "landmarks",
+   "fact": "The deck has a rounded end and glass rails, and sticks out on the opposite side of the shaft from the tubes. The tower stands about 59 m right of the track in Turn 17-18.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-2023",
+    "PHOTO-TOWER",
+    "OSM"
+   ],
+   "note": "Distance measured on the map (node 7911006730)."
+  },
+  {
+   "id": "landmarks-6",
+   "topic": "landmarks",
+   "fact": "Stairs in the tower: 428 steps in one source, 419 in another.",
+   "sure": "disputed",
+   "sources": [
+    "RCI",
+    "WIKI"
+   ]
+  },
+  {
+   "id": "landmarks-7",
+   "topic": "landmarks",
+   "fact": "The amphitheatre is cut into the slope at the tower's foot: 6,761 seats, up to 15,000 people with the lawn behind. Its stage is 36.6 by 12.2 m (120 by 40 ft).",
+   "sure": "firm",
+   "sources": [
+    "MIRO-RIVERA",
+    "RECORD"
+   ],
+   "note": "Others give 6,500 seats and 14,000 people. Now the Germania Insurance Amphitheater, once Austin360."
+  },
+  {
+   "id": "landmarks-8",
+   "topic": "landmarks",
+   "fact": "Cotaland, a theme park of about 12 ha (30 acres) between Turns 19 and 20, was due to open in September 2026.",
+   "sure": "single",
+   "sources": [
+    "WIKI"
+   ],
+   "as_of": "2026",
+   "note": "No source read confirms the opening. Its tilt coaster ran previews in October 2025."
+  },
+  {
+   "id": "landmarks-9",
+   "topic": "landmarks",
+   "fact": "Cotaland's Circuit Breaker coaster has a lift hill 40 m (130 ft) high, whose track tips riders through 90 degrees. It is a new part of the skyline.",
+   "sure": "single",
+   "sources": [
+    "TRIBUNE"
+   ],
+   "as_of": "since October 2025"
+  },
+  {
+   "id": "landmarks-10",
+   "topic": "landmarks",
+   "fact": "A kart track lies behind the main grandstand, about 1 km round (way 741114682).",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "WIKI"
+   ],
+   "note": "Wikipedia says 'in front of' the stand; the map puts it about 140 m to the right of the straight."
+  },
+  {
+   "id": "landscape-1",
+   "topic": "landscape",
+   "fact": "The Grand Plaza covers 27 acres (11 ha), with a reflecting pool of about 1,500 m² (16,000 sq ft) at one end, the tower at the other, and a great lawn between.",
+   "sure": "firm",
+   "sources": [
+    "MIRO-RIVERA",
+    "MOORE",
+    "RECORD"
+   ],
+   "note": "Others say 20 acres; Tilke's page says 20 hectares."
+  },
+  {
+   "id": "landscape-2",
+   "topic": "landscape",
+   "fact": "The plaza is planted for dry ground and shaded by Mexican sycamores. Shops and food stands face the lawn, not the track.",
+   "sure": "single",
+   "sources": [
+    "RECORD"
+   ]
+  },
+  {
+   "id": "landscape-3",
+   "topic": "landscape",
+   "fact": "The land round about is open grass and low green scrub with small trees. Grass inside the track is green in some photographs and straw-coloured in October 2024.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-2017",
+    "PHOTO-2024",
+    "PHOTO-2016"
+   ]
+  },
+  {
+   "id": "landscape-4",
+   "topic": "landscape",
+   "fact": "Large grass and gravel car parks lie north of the back straight and south of the esses. Jenkins and White Pond, about 270 by 185 m, is north of Turn 12 (way 121636698).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landmarks-11",
+   "topic": "landmarks",
+   "fact": "Two pedestrian bridges by Miró Rivera cross the track at Turn 3 and Turn 16. They have straight decks on concrete piers and carry sponsor banners.",
+   "sure": "firm",
+   "sources": [
+    "RECORD",
+    "MIRO-RIVERA",
+    "PHOTO-2016"
+   ],
+   "note": "Bridge look from 2016 photographs."
+  },
+  {
+   "id": "landmarks-12",
+   "topic": "landmarks",
+   "fact": "The map shows a third footbridge just before Turn 10 (way 1285657865), a tunnel under the climb to Turn 1, and another under the back straight before Turn 12.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "lighting-1",
+   "topic": "lighting",
+   "fact": "The Grand Prix is run by day, at 15:00 local time. No floodlights along the lap were found in any source.",
+   "sure": "inferred",
+   "sources": [
+    "F1-2027"
+   ],
+   "as_of": "2027"
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "Promoter Tavo Hellmund conceived the lap and motorcycle champion Kevin Schwantz shaped it with him. Johannes Hogrebe of Tilke engineered it; Peter Wahl led the Tilke team.",
+   "sure": "firm",
+   "sources": [
+    "STATESMAN",
+    "RCI"
+   ]
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "Built from 31 December 2010 and opened on 21 October 2012. Its first Grand Prix was in November 2012.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "F1-PAGE"
+   ]
+  },
+  {
+   "id": "history-3",
+   "topic": "history",
+   "fact": "Miró Rivera Architects of Austin designed the main grandstand, plaza, tower, amphitheatre and two footbridges. Walter P Moore engineered the structures.",
+   "sure": "firm",
+   "sources": [
+    "RECORD",
+    "MIRO-RIVERA",
+    "MOORE"
+   ]
+  },
+  {
+   "id": "changes-1",
+   "topic": "changes",
+   "fact": "2020: pipes under the back straight were moved and it was resurfaced, along with the Turn 1-2 area and Turn 14 to the pit entry.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ]
+  },
+  {
+   "id": "changes-2",
+   "topic": "changes",
+   "fact": "2022: new asphalt Turns 2 to 10 and 12 to 15; run-off changed at Turn 6 (left) and Turn 20 for new grandstands; the orange bumps behind kerbs removed at five corners.",
+   "sure": "firm",
+   "sources": [
+    "FIA-2022"
+   ],
+   "note": "Orange bumps went at Turns 1, 11, 12, 15 and 20."
+  },
+  {
+   "id": "changes-3",
+   "topic": "changes",
+   "fact": "2024: concrete walls on the left between Turns 11 and 12 were moved.",
+   "sure": "firm",
+   "sources": [
+    "FIA-2024"
+   ]
+  },
+  {
+   "id": "changes-4",
+   "topic": "changes",
+   "fact": "2026: Turns 9 to 11 resurfaced, yellow kerbs lowered, the display board at the pit exit removed, and hospitality with a cable car built at Turn 1.",
+   "sure": "firm",
+   "sources": [
+    "FIA-2026"
+   ]
+  },
+  {
+   "id": "raceday-1",
+   "topic": "raceday",
+   "fact": "The 2027 Grand Prix weekend is 22 to 24 October, with the race on Sunday at 15:00 local time.",
+   "sure": "firm",
+   "sources": [
+    "F1-2027"
+   ],
+   "as_of": "2027"
+  },
+  {
+   "id": "raceday-2",
+   "topic": "raceday",
+   "fact": "A temporary concert stage, the Super Stage, stands inside the lap between Turns 11 and 12 for the race weekend's big shows.",
+   "sure": "single",
+   "sources": [
+    "WIKI",
+    "WIKI-AMPHI"
+   ]
+  }
+ ],
+ "not_found": [
+  "Track width in metres anywhere, only that corners are widened.",
+  "A surveyed height profile; the gradient figure rests on Wikipedia and coarse data.",
+  "What the run-off paint looks like in 2026, corner by corner, and whether the stars remain.",
+  "Size, look and architect of the 2026 Turn 1 hospitality, and the cable car's route, height and number of towers.",
+  "Whether Cotaland opened in full, and heights and colours of its rides beyond one coaster.",
+  "Heights of the pit building and of the grandstands other than the main one, and seat counts by stand.",
+  "Number of garages, pit lane width and pit wall height.",
+  "Exact places of the start and finish lines, and a stated pole side.",
+  "Kerb profiles, and which corners besides 1 and 11 have yellow raised kerbs.",
+  "Clearances of the footbridges and tunnels."
+ ],
+ "not_read": [
+  "The circuit's own site, circuitoftheamericas.com, and cotaland.com: refused automatic reading.",
+  "NASCAR's track page: refused.",
+  "FIA media kit 2024: pictures only, no readable text.",
+  "Web searches for this circuit could not be run (shared limit reached), so pages were found by following links."
+ ]
+}

@@ -1,0 +1,1122 @@
+{
+ "slug": "suzuka",
+ "name": "Suzuka Circuit",
+ "place": "Suzuka, Mie, Japan",
+ "as_of": "December 2026",
+ "summary": "A 5.807 km figure-of-eight circuit opened by Honda in 1962 on hills near Ise Bay, whose lap crosses over itself by a bridge. The car layout dates from 2003; the pit building, stands and roof from 2009. The entire lap was relaid in 2025 and 2026. The next Grand Prix is in April 2027, with the corner names Umamusume 130R, NIPPO, NISSIN Brake Hairpin and Astemo Chicane.",
+ "choose": "Honda's figure-of-eight lap in Mie with its crossover bridge, the S curves, Gyaku Bank, the two Degners, Spoon, 130R and the paired car and motorcycle chicanes, plus the Ferris wheel, the 27.5 m Leader Tower and the pond inside the lap.",
+ "voice": "You hold one of the best-documented laps there is: the circuit prints its own corner radii and height profile, so use those before anything measured. People care most about the crossover, the S curves, 130R and the Ferris wheel. Keep the car and motorcycle layouts apart, and give corner names with their dates, since sponsors change. Be careful with the total height difference, the pit building's length and kerb colours, which are thinly or differently reported.",
+ "mistakes": [
+  "Making the lap one loop. It crosses itself: the West Straight goes over the road from Degner to 110R [landmarks-3].",
+  "Using the motorcycle chicanes for cars, at 200R or beside the Astemo Chicane [corners-11].",
+  "Drawing 130R as one 130 m curve. Since 2003 it is 85 m then 340 m [corners-13].",
+  "Banking Gyaku Bank outwards. It is almost flat and only looks reversed [corners-3].",
+  "Making Degner one sweeping bend. It is two tight corners with a 137 m straight between [corners-6].",
+  "Building the site flat. The main straight falls to T1 and the track climbs most of the way from T2 to T7 [elevation-1].",
+  "Labelling T7 Dunlop or the chicane Casio in a present-day model [corners-5].",
+  "Showing old, patched asphalt or synthetic grass at T7 and T9. The surface is new and the grass was replaced by gravel [runoff-2]."
+ ],
+ "not_found": [
+  "Kerb colours and profiles corner by corner; only a green part at the second Degner exit is mentioned.",
+  "Crossfall or banking figures for any corner.",
+  "Height, clearance and structure of the crossover bridge.",
+  "Height, roof material and colours of the grandstand and pit building.",
+  "Diameter, colour and number of cabins of the Circuit Wheel.",
+  "Seat numbers of the stands other than the main grandstand.",
+  "Exact distance between start and finish lines, and of pole to T1.",
+  "Barrier types round the lap (tyres, guard rail, TecPro) and fence heights, including the new height at D and E.",
+  "Tree species round the circuit.",
+  "Colours of the Umamusume 130R boards.",
+  "Exact outlines of the 2025 gravel strips."
+ ],
+ "not_read": [
+  "scuderiafans.com article on the resurfacing (403)",
+  "Takenaka's project page shows its text only as an image; only a search summary was seen",
+  "The seat map PDFs of the ticket pages did not open at the guessed address"
+ ],
+ "sources": {
+  "SZK-GUIDE": {
+   "title": "Racing course guide, November 2026 (PDF with plan, radii and elevation)",
+   "publisher": "Suzuka Circuit (Honda Mobilityland)",
+   "url": "https://www.suzukacircuit.jp/course_s/pdf/suzuka_courseguide.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "SZK-COURSE": {
+   "title": "Course guide",
+   "publisher": "Suzuka Circuit (Honda Mobilityland)",
+   "url": "https://www.suzukacircuit.jp/course_s/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "SZK-2009": {
+   "title": "Suzuka Circuit renovation document, 9 April 2009 (PDF)",
+   "publisher": "Suzuka Circuit (Honda Mobilityland)",
+   "url": "https://www.honda-ml.co.jp/newsrelease/suzuka/2009/04/09kai_090409v.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "SZK-WHEEL": {
+   "title": "Circuit Wheel",
+   "publisher": "Suzuka Circuit (Honda Mobilityland)",
+   "url": "https://www.suzukacircuit.jp/park/attraction/circuit-wheel/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "SZK-TICKET": {
+   "title": "2027 Japanese Grand Prix tickets",
+   "publisher": "Suzuka Circuit (Honda Mobilityland)",
+   "url": "https://www.suzukacircuit.jp/f1/ticket/index.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "SZK-SEAT-D": {
+   "title": "D seats, 2027 Japanese Grand Prix",
+   "publisher": "Suzuka Circuit (Honda Mobilityland)",
+   "url": "https://www.suzukacircuit.jp/f1/ticket/seat_d.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "SZK-SEAT-E": {
+   "title": "E seats, 2027 Japanese Grand Prix",
+   "publisher": "Suzuka Circuit (Honda Mobilityland)",
+   "url": "https://www.suzukacircuit.jp/f1/ticket/seat_e.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "SZK-SEAT-I": {
+   "title": "I seats, 2027 Japanese Grand Prix",
+   "publisher": "Suzuka Circuit (Honda Mobilityland)",
+   "url": "https://www.suzukacircuit.jp/f1/ticket/seat_i.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "SZK-SEAT-G": {
+   "title": "G seats, 2027 Japanese Grand Prix",
+   "publisher": "Suzuka Circuit (Honda Mobilityland)",
+   "url": "https://www.suzukacircuit.jp/f1/ticket/seat_g.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "SZK-SEAT-M": {
+   "title": "M seats, 2027 Japanese Grand Prix",
+   "publisher": "Suzuka Circuit (Honda Mobilityland)",
+   "url": "https://www.suzukacircuit.jp/f1/ticket/seat_m.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "SZK-SEAT-O": {
+   "title": "O seats, 2027 Japanese Grand Prix",
+   "publisher": "Suzuka Circuit (Honda Mobilityland)",
+   "url": "https://www.suzukacircuit.jp/f1/ticket/seat_o.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "SZK-WEST": {
+   "title": "West area ticket, 2027 Japanese Grand Prix",
+   "publisher": "Suzuka Circuit (Honda Mobilityland)",
+   "url": "https://www.suzukacircuit.jp/f1/ticket/west_seat.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "SZK-GATE": {
+   "title": "Entrance gates, 2027 Japanese Grand Prix",
+   "publisher": "Suzuka Circuit (Honda Mobilityland)",
+   "url": "https://www.suzukacircuit.jp/f1/guide/gate/index.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "SZK-F1": {
+   "title": "2027 F1 Japanese Grand Prix",
+   "publisher": "Suzuka Circuit (Honda Mobilityland)",
+   "url": "https://www.suzukacircuit.jp/f1/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "CARWATCH-2009": {
+   "title": "The reborn Suzuka Circuit",
+   "publisher": "Car Watch (Impress)",
+   "url": "https://car.watch.impress.co.jp/docs/news/110707.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "CARWATCH-PLAN": {
+   "title": "Suzuka renovation site visit report",
+   "publisher": "Car Watch (Impress)",
+   "url": "https://car.watch.impress.co.jp/docs/news/038448.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "CARWATCH-HISTORY": {
+   "title": "Suzuka's layout and John Hugenholtz",
+   "publisher": "Car Watch (Impress)",
+   "url": "https://car.watch.impress.co.jp/docs/series/oku_race/1254928.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "TAKENAKA": {
+   "title": "Suzuka Circuit in Takenaka Design Works Vol. 11",
+   "publisher": "Takenaka Corporation",
+   "url": "https://www.takenaka.co.jp/design/takenaka_design_works/011/book/pageindices/index24.html",
+   "used": "summary",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RCI": {
+   "title": "Suzuka",
+   "publisher": "RacingCircuits.info",
+   "url": "https://www.racingcircuits.info/asia/japan/suzuka.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "WIKI-JA": {
+   "title": "鈴鹿サーキット",
+   "publisher": "Wikipedia (Japanese)",
+   "url": "https://ja.wikipedia.org/wiki/%E9%88%B4%E9%B9%BF%E3%82%B5%E3%83%BC%E3%82%AD%E3%83%83%E3%83%88",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WARAKU": {
+   "title": "The philosophy behind Suzuka Circuit",
+   "publisher": "Waraku (Shogakukan)",
+   "url": "https://intojapanwaraku.com/?p=169452",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "HONDA-F1": {
+   "title": "The appeal of Suzuka Circuit",
+   "publisher": "Honda",
+   "url": "https://global.honda/jp/F1/circuit/suzuka/introduction/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "WILLIAMS": {
+   "title": "Technical brief: Suzuka, 2026",
+   "publisher": "Williams F1 Team",
+   "url": "https://www.williamsf1.com/articles/38928fd4-260d-4c5e-b77b-50160a61d34d/technical-brief-suzuka",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-2026": {
+   "title": "Need to Know: 2026 Japanese Grand Prix",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/need-to-know-the-most-important-facts-stats-and-trivia-ahead-of-the-2026-japanese-grand-prix.59xoCL07qjNCWPVzBJOmK2.59xoCL07qjNCWPVzBJOmK2",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RN365": {
+   "title": "Suzuka track undergoes major change for Japanese GP, 2025",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/suzuka-track-undergoes-major-change-for-japanese-gp",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "GPFANS": {
+   "title": "FIA confirm Japanese Grand Prix track changes, 2025",
+   "publisher": "GPFans",
+   "url": "https://www.gpfans.com/en/f1-news/1045851/f1-fia-confirm-japanese-grand-prix-track-changes/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "AUTOSPORT-JP": {
+   "title": "New tyres and new asphalt at the 2025 Suzuka test",
+   "publisher": "autosport web (San-ei)",
+   "url": "https://www.as-web.jp/super-formula/1182504/2",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "AUTOSPORT-JP2": {
+   "title": "Part of Suzuka relaid again before the 2025 opener",
+   "publisher": "autosport web (San-ei)",
+   "url": "https://www.as-web.jp/super-formula/1188280",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "OSM": {
+   "title": "OpenStreetMap, Suzuka area",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/",
+   "used": "data",
+   "date": "2026-12-11",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "The car circuit is 5.807 km with 18 corners, 10 right and 8 left. The motorcycle course is 5.821 km, with its own chicanes.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE",
+    "SZK-COURSE"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "The lap is a figure of eight: it crosses over itself on two levels, so it runs clockwise in the east half and anticlockwise in the west half.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009",
+    "HONDA-F1"
+   ]
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "It can be split into an East Course of 2.243 km and a West Course of 3.475 km for cars.",
+   "sure": "firm",
+   "sources": [
+    "SZK-COURSE",
+    "SZK-GUIDE"
+   ]
+  },
+  {
+   "id": "layout-1",
+   "topic": "layout",
+   "fact": "Lap order: main straight; T1-2; S curves (T3-5); Gyaku Bank (T6); NIPPO Corner (T7); Degner (T8-9); underpass; 110R (T10); NISSIN Brake Hairpin (T11); 200R and 250R (T12); Spoon (T13-14); West Straight; bridge; 130R (T15); Astemo Chicane (T16-17); last corner (T18).",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE",
+    "SZK-TICKET"
+   ]
+  },
+  {
+   "id": "layout-2",
+   "topic": "layout",
+   "fact": "Printed curve radii in lap order, start to underpass, in metres: 100, 60 | S curves 70, 70, 75 | Gyaku Bank 85, 70 | NIPPO and the run to Degner 77.5, 210, 130, 200 | Degner 15, 25.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE"
+   ],
+   "note": "Read off the elevation strip and plan of the PDF, which warns that shapes and sizes may differ from the real ones."
+  },
+  {
+   "id": "layout-3",
+   "topic": "layout",
+   "fact": "Printed curve radii after the underpass, in metres: 110 | hairpin 20 | 200, 120, 300, 250 | Spoon 60, 200, 60, 100, 200 | West Straight 1,000 | 130R 85, 340 | chicane 250, 9.5, 20 | last corner 115, 250.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE"
+   ],
+   "note": "The strip prints 300 where the plan prints 200 for the bend before 250R; the split between chicane and last corner is our reading."
+  },
+  {
+   "id": "layout-4",
+   "topic": "layout",
+   "fact": "West Straight length: the circuit says about 1,000 m; Wikipedia gives 1,200 m. The main straight is about 800 m in both.",
+   "sure": "disputed",
+   "sources": [
+    "SZK-GUIDE",
+    "WIKI-JA"
+   ]
+  },
+  {
+   "id": "layout-5",
+   "topic": "layout",
+   "fact": "The circuit's four timing sectors are 1,658 m (finish to Gyaku Bank), 936 m (to the Degner exit), 2,130 m (to 200 m before 130R) and 1,084 m (to the finish).",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE"
+   ],
+   "note": "These are the circuit's own sectors, not Formula 1's three."
+  },
+  {
+   "id": "layout-6",
+   "topic": "layout",
+   "fact": "The main straight runs about south-east (bearing 119 to 141 degrees). The West Straight runs roughly east at about 110 degrees and is bent gently left in its first part. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-1",
+   "topic": "corners",
+   "fact": "T1-2: two rights, 100 m then 60 m radius, joined by a short straight. They are approached downhill. Until 1985 this was one compound bend of 100, 70 and 60 m.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE",
+    "SZK-2009"
+   ]
+  },
+  {
+   "id": "corners-2",
+   "topic": "corners",
+   "fact": "S curves (S-ji), T3-5: left, right, left in a continuous S with radii of 70 to 75 m, taken as one flowing rhythm rather than separate corners.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE",
+    "HONDA-F1"
+   ]
+  },
+  {
+   "id": "corners-3",
+   "topic": "corners",
+   "fact": "T6, Gyaku Bank (\"reverse bank\"), is a right-hander that is almost flat. It is not banked the wrong way: it only looks so to a driver at speed, because most corners tilt inwards.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE"
+   ]
+  },
+  {
+   "id": "corners-4",
+   "topic": "corners",
+   "fact": "T7, NIPPO Corner, is a long fast left climbing the steepest slope of the lap.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE"
+   ]
+  },
+  {
+   "id": "corners-5",
+   "topic": "corners",
+   "fact": "T7 was Dunlop Corner, for a tyre-shaped gate over the track that stood until summer 1987. It was plain Turn 7 by early 2023 and has been NIPPO Corner since 1 June 2023, by a naming contract.",
+   "sure": "single",
+   "sources": [
+    "WIKI-JA"
+   ]
+  },
+  {
+   "id": "corners-6",
+   "topic": "corners",
+   "fact": "T8-9, Degner, is two square-cut rights of 15 m and 25 m radius with a 137 m straight between. Until July 1987 it was one bend of 80 m radius.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE",
+    "SZK-2009"
+   ]
+  },
+  {
+   "id": "corners-7",
+   "topic": "corners",
+   "fact": "Degner is named after the East German rider Ernst Degner, who crashed there in 1962.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE",
+    "RCI"
+   ]
+  },
+  {
+   "id": "corners-8",
+   "topic": "corners",
+   "fact": "T10 is 110R, an uphill right-hander of 110 m radius, straight after the underpass; it is braked for the hairpin.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE",
+    "WIKI-JA"
+   ]
+  },
+  {
+   "id": "corners-9",
+   "topic": "corners",
+   "fact": "T11, NISSIN Brake Hairpin, is a tight left of 20 m radius, the lap's sudden slow point.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE"
+   ]
+  },
+  {
+   "id": "corners-10",
+   "topic": "corners",
+   "fact": "The hairpin has carried the NISSIN Brake name since 1 April 2020.",
+   "sure": "single",
+   "sources": [
+    "WIKI-JA"
+   ]
+  },
+  {
+   "id": "corners-11",
+   "topic": "corners",
+   "fact": "T12 is 200R followed by 250R, a long flat-out right-hand sweep to Spoon. The chicane drawn on its inside is for motorcycles only and dates from 2004.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE",
+    "SZK-TICKET"
+   ]
+  },
+  {
+   "id": "corners-12",
+   "topic": "corners",
+   "fact": "T13-14, Spoon Curve, is one left-hand complex of five radii between 60 and 200 m, named for its teaspoon shape in plan.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE"
+   ]
+  },
+  {
+   "id": "corners-13",
+   "topic": "corners",
+   "fact": "T15, 130R, is a flat-out left. It was a single 130 m radius; since 2003 it is 85 m opening to 340 m.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE",
+    "SZK-2009"
+   ]
+  },
+  {
+   "id": "corners-14",
+   "topic": "corners",
+   "fact": "130R is officially named Umamusume 130R, with sponsor boards on both the outside and the inside; the outside board is seen from near the G seats.",
+   "sure": "firm",
+   "sources": [
+    "SZK-COURSE",
+    "SZK-GUIDE"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "corners-15",
+   "topic": "corners",
+   "fact": "The Umamusume 130R name started on 20 November 2026 and runs for about one year, so it covers the April 2027 Grand Prix.",
+   "sure": "single",
+   "sources": [
+    "WIKI-JA"
+   ]
+  },
+  {
+   "id": "corners-16",
+   "topic": "corners",
+   "fact": "T16-17, Astemo Chicane, is a slow right then left. Motorcycles use a second chicane 65 m further on, so two chicanes lie side by side.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE"
+   ]
+  },
+  {
+   "id": "corners-17",
+   "topic": "corners",
+   "fact": "Chicane names: Casio Triangle from 1983, Hitachi Automotive Systems Chicane from March 2014, Hitachi Astemo Chicane from March 2021, Astemo Chicane from April 2025.",
+   "sure": "single",
+   "sources": [
+    "WIKI-JA"
+   ]
+  },
+  {
+   "id": "corners-18",
+   "topic": "corners",
+   "fact": "T18, the last corner, is a long downhill right that opens onto the main straight.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE"
+   ]
+  },
+  {
+   "id": "elevation-1",
+   "topic": "elevation",
+   "fact": "Read off the circuit's own profile, metres above its datum: start 30, lowest about 18 between T1 and T2, Gyaku Bank entry 40, NIPPO exit 52, underpass 44, hairpin 55, Spoon entry 58, foot of Spoon exit 44, bridge 50, chicane 55, finish 30.",
+   "sure": "inferred",
+   "sources": [
+    "SZK-GUIDE"
+   ]
+  },
+  {
+   "id": "elevation-2",
+   "topic": "elevation",
+   "fact": "Total height difference: 52 m by Waraku and Wikipedia; the circuit's own profile shows only about 40 m, from 18 to 58 m.",
+   "sure": "disputed",
+   "sources": [
+    "WARAKU",
+    "WIKI-JA",
+    "SZK-GUIDE"
+   ],
+   "note": "Use the profile for a model."
+  },
+  {
+   "id": "elevation-3",
+   "topic": "elevation",
+   "fact": "Steepest climb is 7.8%, at T7. The main straight falls 2.8% towards T1, and the stands and garages along it are stepped to suit.",
+   "sure": "single",
+   "sources": [
+    "WIKI-JA"
+   ]
+  },
+  {
+   "id": "elevation-4",
+   "topic": "elevation",
+   "fact": "At the crossover the upper road is about 6 m above the lower one, read off the circuit's profile. The lower road is flat there for some 150 m.",
+   "sure": "inferred",
+   "sources": [
+    "SZK-GUIDE"
+   ]
+  },
+  {
+   "id": "start-pits-1",
+   "topic": "start-pits",
+   "fact": "The finish (control) line was moved about 88.4 m towards the last corner in 2009.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE"
+   ]
+  },
+  {
+   "id": "start-pits-2",
+   "topic": "start-pits",
+   "fact": "There are 48 permanent pit boxes of about 109 square metres each. Movable partitions turn them into 12 Formula 1 garages of 437 square metres.",
+   "sure": "firm",
+   "sources": [
+    "SZK-COURSE",
+    "SZK-2009"
+   ]
+  },
+  {
+   "id": "start-pits-3",
+   "topic": "start-pits",
+   "fact": "Pit building and paddock are on the right of the main straight, inside the lap; the grandstand faces them on the left. Read from the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "start-pits-4",
+   "topic": "start-pits",
+   "fact": "The mapped pit lane is about 890 m long and 8 m wide. It leaves on the right at the last corner, just after the chicane, and rejoins on the right just before T1 (way 120917578).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "start-pits-5",
+   "topic": "start-pits",
+   "fact": "Cars and motorcycles have separate pit entry roads by the chicane. The West Course has its own pits and control tower on the West Straight.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE"
+   ]
+  },
+  {
+   "id": "start-pits-6",
+   "topic": "start-pits",
+   "fact": "The pit lane was widened from 10 to 18 m in 1987, counting the running lane and working area together.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009"
+   ]
+  },
+  {
+   "id": "surface-1",
+   "topic": "surface",
+   "fact": "Track width is 10 to 16 m. Older pages say 10 to 14 m.",
+   "sure": "firm",
+   "sources": [
+    "SZK-COURSE",
+    "SZK-GUIDE"
+   ]
+  },
+  {
+   "id": "surface-2",
+   "topic": "surface",
+   "fact": "Mapped widths: main straight 15 m, T1-2 14 m, S curves to Degner exit and 110R 11 m, hairpin 13 m, 200R 12 m, Spoon and West Straight 14 m, 130R 13 m, chicane 11 m.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Map tags, not surveyed."
+  },
+  {
+   "id": "surface-3",
+   "topic": "surface",
+   "fact": "The whole lap has new asphalt: the East Course was relaid for 2025 and the West Course, T7 to T17, for 2026.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE",
+    "WILLIAMS",
+    "RCI",
+    "F1-2026"
+   ]
+  },
+  {
+   "id": "surface-4",
+   "topic": "surface",
+   "fact": "Relaying dates: East Course 6 January to 13 February 2025; West Course 22 December 2025 to 14 February 2026.",
+   "sure": "single",
+   "sources": [
+    "WIKI-JA"
+   ]
+  },
+  {
+   "id": "surface-5",
+   "topic": "surface",
+   "fact": "Drivers found the new East surface bumpy at T3 and T7 in February 2025, and part of it was laid again before racing in March.",
+   "sure": "single",
+   "sources": [
+    "AUTOSPORT-JP2",
+    "AUTOSPORT-JP"
+   ]
+  },
+  {
+   "id": "kerbs-1",
+   "topic": "kerbs",
+   "fact": "Since 2025 T9, the second Degner, has a double kerb, higher than the single kerb it replaced.",
+   "sure": "firm",
+   "sources": [
+    "RN365",
+    "GPFANS"
+   ]
+  },
+  {
+   "id": "kerbs-2",
+   "topic": "kerbs",
+   "fact": "A driver at the February 2025 test described a green-coloured part on the changed kerb at the second Degner exit.",
+   "sure": "single",
+   "sources": [
+    "AUTOSPORT-JP"
+   ]
+  },
+  {
+   "id": "kerbs-3",
+   "topic": "kerbs",
+   "fact": "The white and blue lines at the exits of T1, T2, T8, T9, T14 and T15 were realigned in 2025.",
+   "sure": "single",
+   "sources": [
+    "GPFANS"
+   ]
+  },
+  {
+   "id": "kerbs-4",
+   "topic": "kerbs",
+   "fact": "Kerbs were widened and the artificial grass behind them replaced by asphalt at T1-2 in 2017, Spoon in 2018, 130R in 2019 and between the Degners in 2020.",
+   "sure": "single",
+   "sources": [
+    "WIKI-JA"
+   ]
+  },
+  {
+   "id": "runoff-1",
+   "topic": "runoff",
+   "fact": "Outside T2 the run-off is in layers since 2009: artificial turf at the track edge, then asphalt, then gravel. The end of the main straight has gravel outside.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009",
+    "CARWATCH-2009"
+   ],
+   "note": "The turf strip was asphalted in 2017 by Wikipedia's account."
+  },
+  {
+   "id": "runoff-2",
+   "topic": "runoff",
+   "fact": "For 2025, gravel replaced synthetic grass on the outside of T2, T7, T9, T14 and T17.",
+   "sure": "single",
+   "sources": [
+    "RN365"
+   ]
+  },
+  {
+   "id": "runoff-3",
+   "topic": "runoff",
+   "fact": "Marshal posts got debris fences in 2025. The verges are real grass, dry and brown in early spring: sparks set them alight that year and they were then cut very short.",
+   "sure": "single",
+   "sources": [
+    "GPFANS"
+   ]
+  },
+  {
+   "id": "runoff-4",
+   "topic": "runoff",
+   "fact": "The run-off outside T7 was widened from 12 to 25 m, and at Degner from 17 to 20 m, in 2002.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009"
+   ]
+  },
+  {
+   "id": "runoff-5",
+   "topic": "runoff",
+   "fact": "Mapped gravel beds include T2 outside, both sides through the S curves, T7 about 228 by 65 m (way 467796818), Degner 209 by 91 m (way 467454309) and 130R outside 260 by 81 m (way 467386919).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Tagged as sand; may be older than the 2025 changes. Sizes are bounding boxes."
+  },
+  {
+   "id": "runoff-6",
+   "topic": "runoff",
+   "fact": "The safety fences in front of the D and E seats are being renewed at a different height, which changes the view from some seats.",
+   "sure": "firm",
+   "sources": [
+    "SZK-SEAT-D",
+    "SZK-SEAT-E"
+   ],
+   "as_of": "for April 2027"
+  },
+  {
+   "id": "buildings-1",
+   "topic": "buildings",
+   "fact": "The pit building of 2009 has three storeys: garages on the ground floor; 11 hospitality rooms above, each with a 100-seat terrace over the pit lane; and an open terrace without walls on the third.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009"
+   ]
+  },
+  {
+   "id": "buildings-2",
+   "topic": "buildings",
+   "fact": "Part of the third-floor terrace was to be enclosed as rooms between September 2024 and February 2025, so it is no longer open along its whole length.",
+   "sure": "single",
+   "sources": [
+    "WIKI-JA"
+   ]
+  },
+  {
+   "id": "buildings-3",
+   "topic": "buildings",
+   "fact": "Pit building length: 350 m by Takenaka, 340 m by Car Watch; the map outline is about 356 m (way 184422099).",
+   "sure": "disputed",
+   "sources": [
+    "TAKENAKA",
+    "CARWATCH-2009",
+    "OSM"
+   ]
+  },
+  {
+   "id": "buildings-4",
+   "topic": "buildings",
+   "fact": "At the last-corner end of the pit building are the medical centre (ground floor) with a helipad beside it, race control one floor up, and next to that the 770-square-metre media centre with 400 desks facing the straight.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009"
+   ]
+  },
+  {
+   "id": "buildings-5",
+   "topic": "buildings",
+   "fact": "The 2009 pit building, paddock buildings and grandstand rebuilding are shown as Takenaka Corporation's work.",
+   "sure": "single",
+   "sources": [
+    "TAKENAKA"
+   ]
+  },
+  {
+   "id": "buildings-6",
+   "topic": "buildings",
+   "fact": "The Center House in the middle of the paddock is two storeys, 2,414 square metres, with a 200-seat restaurant below. Team offices stand 30 m behind the pits: 39 new rooms of 40 square metres plus 14 older ones.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009"
+   ]
+  },
+  {
+   "id": "buildings-7",
+   "topic": "buildings",
+   "fact": "Mapped sizes: Center House about 42 by 33 m (way 184430907), longest team office block 137 by 17 m (way 184423963), West control tower 12 by 8 m on the right of the West Straight (way 184415318).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "stands-1",
+   "topic": "stands",
+   "fact": "The main grandstand has 12,830 individual seats and a large roof added in 2009. V1 is the lower tier and V2 the upper, with 35 private rooms of 10 square metres along the top.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009",
+    "CARWATCH-2009"
+   ]
+  },
+  {
+   "id": "stands-2",
+   "topic": "stands",
+   "fact": "The VIP Suite level at the top of the 2005 stand is 28 m above the track.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009"
+   ]
+  },
+  {
+   "id": "stands-3",
+   "topic": "stands",
+   "fact": "Mapped sizes, left of the main straight: V1 about 296 by 18 m (way 184107052), V2 188 by 22 m (way 183394522), VIP 59 by 24 m (way 183394524).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "stands-4",
+   "topic": "stands",
+   "fact": "Seats by letter: V and A main straight; B T1-2; C T2-3; D T5-6; E T7; G 130R and the crossover; H T10; I hairpin; M Spoon; O West Straight; P and Q chicane and its approach; R and S last corner.",
+   "sure": "firm",
+   "sources": [
+    "SZK-TICKET"
+   ]
+  },
+  {
+   "id": "stands-5",
+   "topic": "stands",
+   "fact": "A, B, C, D and E form an almost continuous outer ring on the left, from the straight to T7. The C stand is about 325 by 30 m (way 184143133), B2 160 by 42 m (way 184143132). Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "stands-6",
+   "topic": "stands",
+   "fact": "The D and E stands and the one at the crossover were built in concrete in 2009 in place of earth banks with log steps. The upper part of the chicane stand became permanent then too.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009",
+    "CARWATCH-PLAN"
+   ]
+  },
+  {
+   "id": "stands-7",
+   "topic": "stands",
+   "fact": "Most seats in the outer stands are benches. Some blocks are temporary, put up for the Grand Prix: D-7 and 8, E-3 to 6, G-3 and 4, I-2 to 5, all of M and O.",
+   "sure": "firm",
+   "sources": [
+    "SZK-TICKET",
+    "SZK-SEAT-D",
+    "SZK-SEAT-E",
+    "SZK-SEAT-G",
+    "SZK-SEAT-I",
+    "SZK-SEAT-M",
+    "SZK-SEAT-O"
+   ],
+   "note": "The list of temporary blocks is from each stand's own page on the same site."
+  },
+  {
+   "id": "stands-8",
+   "topic": "stands",
+   "fact": "West side general admission is grass banks and paths scattered round the track, at 200R, Spoon and the hairpin among others.",
+   "sure": "firm",
+   "sources": [
+    "SZK-WEST"
+   ]
+  },
+  {
+   "id": "landmarks-1",
+   "topic": "landmarks",
+   "fact": "The Circuit Wheel, a Ferris wheel in the amusement park beside the main straight, reaches about 50 m above the ground and about 100 m above sea level.",
+   "sure": "firm",
+   "sources": [
+    "SZK-WHEEL"
+   ]
+  },
+  {
+   "id": "landmarks-2",
+   "topic": "landmarks",
+   "fact": "The Leader Tower at the pit exit is 27.5 m high with full-colour LED panels showing the order, seen from the grandstand, T1-2 and the last corner.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009",
+    "CARWATCH-2009"
+   ]
+  },
+  {
+   "id": "landmarks-3",
+   "topic": "landmarks",
+   "fact": "The crossover bridge is mapped as 36 m long and 13 m wide (way 175231434). The West Straight goes over; the road from Degner to 110R goes under.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landmarks-4",
+   "topic": "landmarks",
+   "fact": "Three large permanent screens stand on the pit building roof, facing the grandstand. The middle one also has a smaller display on its back, for the S curves.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009",
+    "CARWATCH-2009"
+   ]
+  },
+  {
+   "id": "landmarks-5",
+   "topic": "landmarks",
+   "fact": "GP Square is the wide paved event space behind the grandstand, about 10,000 square metres by one report. Its entrance, ticket building and South Gate form one curved line. A footbridge leads from it to T1.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009"
+   ],
+   "note": "The area figure is Car Watch's, not the circuit's."
+  },
+  {
+   "id": "landmarks-6",
+   "topic": "landmarks",
+   "fact": "Two pedestrian tunnels pass under the track: a 4 m wide one from GP Square to the Center House, and the Gyaku Bank tunnel from the last corner to the T7 stands, with ramps instead of stairs.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009",
+    "CARWATCH-2009"
+   ]
+  },
+  {
+   "id": "landscape-1",
+   "topic": "landscape",
+   "fact": "A pond lies inside the lap between the S curves and the main straight.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GUIDE"
+   ]
+  },
+  {
+   "id": "landscape-2",
+   "topic": "landscape",
+   "fact": "The infield pond is mapped at about 108 by 107 m (way 184005565). A larger pond (丸竹池, about 224 by 125 m) lies south of the West Straight.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landscape-3",
+   "topic": "landscape",
+   "fact": "Another pond, Yamada-ike, beside the paddock was filled in by May 2008 to make the paddock 1.2 times larger.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009"
+   ]
+  },
+  {
+   "id": "landscape-4",
+   "topic": "landscape",
+   "fact": "The first site was rice land to the north-east. Soichiro Honda refused to destroy paddies and had the circuit put on uncultivated wooded hills instead.",
+   "sure": "single",
+   "sources": [
+    "CARWATCH-HISTORY"
+   ]
+  },
+  {
+   "id": "landscape-5",
+   "topic": "landscape",
+   "fact": "An amusement park, hotel and camp site adjoin the circuit on the grandstand side; the wheel looks over both Ise Bay and the track.",
+   "sure": "firm",
+   "sources": [
+    "SZK-WHEEL",
+    "SZK-GATE"
+   ]
+  },
+  {
+   "id": "lighting-1",
+   "topic": "lighting",
+   "fact": "The map carries no lighting tag on any part of the lap, and no source found describes floodlights along it.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "Honda's staff (Sadao Shiozaki in charge) drew the first plan in August 1960; John Hugenholtz of Zandvoort revised it, notably T1-2 and the S curves; the final plan is of January 1962.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009",
+    "CARWATCH-HISTORY"
+   ]
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "Work began in June 1961 and the circuit opened in September 1962: 6,004 m, 9 to 15 m wide, 18 bends, with a main stand for 10,000.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009"
+   ]
+  },
+  {
+   "id": "changes-1",
+   "topic": "changes",
+   "fact": "1983: chicane added before the last corner. 1984: Spoon moved inwards, its entry and exit cut to 60 m radius. 1985: T1-2 rebuilt. 1987: Degner split, new pits and control tower. Lap 5,859 m.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009"
+   ]
+  },
+  {
+   "id": "changes-2",
+   "topic": "changes",
+   "fact": "2001-02: S curves, Gyaku Bank and T7 moved inwards for run-off, lap 5,821 m. 2003: 130R reshaped and the car chicane entry moved 65 m earlier, lap 5,807 m. The car layout has not changed since.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009"
+   ],
+   "note": "That it has not changed since is shown by the same length in the 2026 guide."
+  },
+  {
+   "id": "changes-3",
+   "topic": "changes",
+   "fact": "2007-09: the largest rebuilding, with new pit building, paddock, grandstand roof, Leader Tower, stands, tunnels, service roads round the East Course and wider run-off.",
+   "sure": "firm",
+   "sources": [
+    "SZK-2009"
+   ]
+  },
+  {
+   "id": "raceday-1",
+   "topic": "raceday",
+   "fact": "The 2027 Japanese Grand Prix is on 9 to 11 April and has a Sprint for the first time at Suzuka.",
+   "sure": "firm",
+   "sources": [
+    "SZK-F1"
+   ]
+  },
+  {
+   "id": "raceday-2",
+   "topic": "raceday",
+   "fact": "On Grand Prix days extra gates open near T1, Gyaku Bank, the chicane, Spoon and the amusement park, besides the main gate.",
+   "sure": "firm",
+   "sources": [
+    "SZK-GATE"
+   ]
+  },
+  {
+   "id": "raceday-3",
+   "topic": "raceday",
+   "fact": "In 2026 there were only two straight-line mode zones: the main straight and the run from T14 to T15.",
+   "sure": "single",
+   "sources": [
+    "WILLIAMS"
+   ]
+  }
+ ]
+}

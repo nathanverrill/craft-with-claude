@@ -1,0 +1,1256 @@
+{
+ "slug": "racing-bulls",
+ "name": "Racing Bulls",
+ "kind": "team",
+ "place": "Faenza, Italy",
+ "as_of": "December 2026",
+ "summary": "Red Bull's second Formula 1 team, from Faenza with a branch in Milton Keynes. In 2026, with the VCARB 03 and drivers Lawson and Lindblad, it finished fifth with 116 points, its best ever. Its strengths were a forgiving car, upgrades that worked first time and the season's most fastest pit stops; the top four teams stayed out of reach.",
+ "choose": "Racing Bulls itself, the Faenza team that takes Red Bull's gearbox, suspension and steering, builds an easy car with a wide window, bolts upgrades on without back-to-back tests, wins pit stops and raises young drivers beside a benchmark.",
+ "voice": "You look first at what a small team can do perfectly: a car both drivers can use, parts that work as the numbers said, clean stops, both cars home. You are proud of fifth and honest that the top four are far off. You protect your independence from Red Bull Racing. Be careful with claims about who decides [approach-3], and with how much is shared, because the rules fix what may be [car-2].",
+ "mistakes": [
+  "Calling it the Red Bull junior team and nothing more. Its boss says it needs an experienced benchmark to develop anyone [approach-4]",
+  "Saying Red Bull Racing's boss picks its drivers. The team says he does not, though owners are consulted [approach-3]",
+  "Listing Jody Egginton or Andrea Landi as current staff. Fallows has been technical director since April 2026 [people-5]",
+  "Saying the car is a Red Bull in white. Aerodynamics and chassis are its own, some mechanical parts are bought [car-2]",
+  "Claiming it was the fastest midfield car all year. Alpine led that group early on [season-3]",
+  "Giving 115 points by adding Lawson's and Lindblad's. Tsunoda scored one at Monza [season-2]"
+ ],
+ "sources": {
+  "BTG-PERM": {
+   "title": "Alan Permane: Lawson, Lindblad & Leading Racing Bulls | F1 Beyond The Grid Podcast",
+   "publisher": "Formula 1",
+   "url": "https://www.youtube.com/watch?v=iOB8rhRTgQI",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-07",
+   "official": true
+  },
+  "FACTORY": {
+   "title": "EXCLUSIVE Access To F1 Factory",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.youtube.com/watch?v=86WLA2vLzAE",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-05",
+   "official": true
+  },
+  "KYLE": {
+   "title": "Ferrari SF-26 - Aerodynamics Analysis and Initial Thoughts",
+   "publisher": "KYLE.ENGINEERS",
+   "url": "https://www.youtube.com/watch?v=Rf0wmJYumNs",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026"
+  },
+  "RB-WRAP": {
+   "title": "2026 Season Wrapped",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-our-season-wrapped",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "RB-P5": {
+   "title": "History Made. Eyes Forward.",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-p5-constructors",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "RB-2027": {
+   "title": "Liam Lawson and Arvid Lindblad to continue in 2027",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2027-driver-line-up-announcement",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11",
+   "official": true
+  },
+  "RB-PERM": {
+   "title": "Alan Permane extends as Team Principal until 2031",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/alan-permane-extends-with-vcarb-2031",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11",
+   "official": true
+  },
+  "RB-PERRONE": {
+   "title": "Marco Perrone",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/team/vcarb-marco-perrone",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "RB-BAYER": {
+   "title": "Peter Bayer",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/team/vcarb-peter-bayer",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "RB-GOSS": {
+   "title": "Tim Goss",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/team/vcarb-tim-goss",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "RB-FORD": {
+   "title": "Ford, power unit manufacturer",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/partners/vcarb-ford-partner",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "RB-SIEMENS": {
+   "title": "Siemens, team partner",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/partners/vcarb-siemens-partner",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "RB-BARC": {
+   "title": "Barcelona GP football-inspired livery and kit",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-barcelona-gp-livery-and-kit-reveal",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06",
+   "official": true
+  },
+  "RB-TSOLOV": {
+   "title": "Nikola Tsolov F1 test",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-vcarb-f1-test-nikola-tsolov",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09",
+   "official": true
+  },
+  "D-BCN": {
+   "title": "2026 Grand Prix debrief, Barcelona",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-barcelona-grand-prix-debrief",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "D-AUT": {
+   "title": "2026 Grand Prix debrief, Austria",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-austrian-grand-prix-debrief",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "D-GBR": {
+   "title": "2026 Grand Prix debrief, Britain",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-british-grand-prix-debrief",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "D-HUN": {
+   "title": "2026 Grand Prix debrief, Hungary",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-hungarian-grand-prix-debrief",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "D-NED": {
+   "title": "2026 Grand Prix debrief, Netherlands",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-dutch-grand-prix-debrief",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "D-ITA": {
+   "title": "2026 Grand Prix debrief, Italy",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-italian-grand-prix-debrief",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "D-ESP": {
+   "title": "2026 Grand Prix debrief, Spain",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-spanish-grand-prix-debrief",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "D-SEP": {
+   "title": "2026 Grand Prix debrief, Bahrain GP at Sepang",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-bahrain-grand-prix-debrief",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "D-MEX": {
+   "title": "2026 Grand Prix debrief, Mexico City",
+   "publisher": "Visa Cash App Racing Bulls",
+   "url": "https://www.visacashapprb.com/int-en/2026-mexico-city-grand-prix-debrief",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "F1-TEAM": {
+   "title": "Racing Bulls team page",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/teams/racing-bulls",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-RLAW": {
+   "title": "2026 results, Liam Lawson",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/results/2026/drivers/LIALAW01/liam-lawson",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "F1-RLIN": {
+   "title": "2026 results, Arvid Lindblad",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/results/2026/drivers/ARVLIN01/arvid-lindblad",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "F1-RTEAM": {
+   "title": "2026 teams' standings",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/results/2026/team",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "F1-ABUF": {
+   "title": "Permane explains Racing Bulls' issues on toughest Friday of the year",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/permane-explains-racing-bulls-issues-on-toughest-friday-of-the-year-by-far-in-abu-dhabi.6sVgsj4oVi3hHCOrJI1Nzd",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "F1-ORDER": {
+   "title": "In numbers: how the pecking order changed throughout 2026",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/in-numbers-how-the-pecking-order-changed-throughout-2026.4fnxM1Val3mqI2T9sOUMDf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "F1-INTRA": {
+   "title": "5 of the most dramatic intra-team battle moments of 2026",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/from-mercedes-duel-for-the-lead-to-ferraris-tense-clashes-5-of-the-most-dramatic-intra-team-battle-moments-of-2026.6eFzFb5OaL3udzRlaLlzNA",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "F1-QAT": {
+   "title": "Racing Bulls drivers on opening lap contact in Qatar",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/a-bit-rude-to-say-the-least-racing-bulls-drivers-offer-verdict-on-opening-lap-contact-in-qatar-gp.4tmtUZKAYLopoDac84M87o",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11",
+   "official": true
+  },
+  "F1-MON": {
+   "title": "Lawson and Lindblad praise performance after Monaco double points",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/a-big-turnaround-lawson-and-lindblad-praise-racing-bulls-performance-after-monaco-double-points-finish.kcmkqXQQfKKhcUG2fYaey",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06",
+   "official": true
+  },
+  "F1-FAL": {
+   "title": "Dan Fallows to make F1 return as Racing Bulls' new Technical Director",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/dan-fallows-to-make-f1-return-as-racing-bulls-new-technical-director.3SGiHOhEOdyPOjcWiZ7ZvI",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-01",
+   "official": true
+  },
+  "RF-Q3": {
+   "title": "Tactical decision not to run in Q3 was a shame for Lawson",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/10/24/teams-tactical-decision-not-to-run-in-q3-was-a-shame-for-lawson/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10"
+  },
+  "RF-PERM": {
+   "title": "Everyone will be happy with 2027 line-up decision, Permane",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/11/07/everyone-will-be-happy-with-racing-bulls-decision-on-its-2027-driver-line-up-permane/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "RF-INTER": {
+   "title": "Lawson made sure Red Bull saw he helped Verstappen in Brazil",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/11/11/lawson-made-sure-red-bull-saw-he-helped-verstappen-at-interlagos/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "RF-KEEP": {
+   "title": "Racing Bulls keep Lawson and Lindblad",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/11/12/racing-bulls-keep-lawson-and-lindblad-as-tsolov-gets-red-bull-reserve-role/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "RF-DITHER": {
+   "title": "Only one F1 team would have dithered over re-signing Lawson",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/12/19/only-one-f1-team-would-have-dithered-over-re-signing-lawson-after-a-season-like-that/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "RF-SPEED": {
+   "title": "The Formula 1 cars of 2026 ranked",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/12/23/the-formula-1-cars-of-2026-ranked-from-slowest-to-fastest/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "RF-MIA": {
+   "title": "Racing Bulls should not have ordered Lawson to let Verstappen past",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/05/05/lawson-was-right-racing-bulls-should-not-have-ordered-him-to-let-verstappen-past/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-05"
+  },
+  "RF-VOW": {
+   "title": "Permane should talk up need for cost cap changes, Vowles",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/11/16/racing-bulls-boss-permane-should-talk-up-need-for-cost-cap-changes-vowles/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "TR-RANK": {
+   "title": "Every 2026 F1 driver ranked from worst to best",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/every-2026-f1-driver-ranked-worst-best/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "TR-GARY": {
+   "title": "Gary Anderson's team-by-team F1 2026 review",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/gary-andersons-team-by-team-f1-2026-review/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "TR-VERD": {
+   "title": "Our verdict on Lawson earning a 2027 F1 extension",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/liam-lawson-2027-f1-extension-our-verdict/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "TR-IMOLA": {
+   "title": "First images of 2026 Racing Bulls from Imola shakedown",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/racing-bulls-2026-f1-car-vcarb-03-revealed-imola-shakedown/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-01"
+  },
+  "MS-KEY": {
+   "title": "The key factor behind Racing Bulls' best ever F1 season in 2026",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/the-key-factor-behind-racing-bulls-best-ever-f1-season-in-2026/10883713/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "MS-PU": {
+   "title": "F1 power units 2027",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/f1-power-units-2027-all-engine-suppliers-and-contract-durations/10884593/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "AU-IMM": {
+   "title": "Racing Bulls insists that keeping Lawson doesn't contradict its mandate",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/racing-bulls-insists-that-keeping-lawson-does-not-contradict-its-mandate/10875102/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11"
+  },
+  "PF-ENG": {
+   "title": "F1 race engineers and driver pairings",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/f1-race-engineers-driver-pairings",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-01"
+  },
+  "PF-LAUNCH": {
+   "title": "F1 2027 car launch dates",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/f1-2027-car-launch-milan-event-pre-season-testing-bahrain",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "MEKIES": {
+   "title": "Laurent Mekies: Max, Yuki, and 2026! | Talking Bull",
+   "publisher": "Oracle Red Bull Racing",
+   "url": "https://www.youtube.com/watch?v=YLidbMFzljY",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2025"
+  },
+  "RF-LIVERY": {
+   "title": "Which team produced the best (and worst) special livery design of 2026?",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/12/20/which-team-produced-the-best-and-worst-special-livery-design-of-2026/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "RN-PU": {
+   "title": "Liam Lawson names biggest desire for Racing Bulls car improvement",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/liam-lawson-names-biggest-desire-for-racing-bulls-car-improvement",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "WP-TEAM": {
+   "title": "Racing Bulls",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Racing_Bulls",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "Enters as Visa Cash App Racing Bulls Formula One Team, and calls itself VCARB.",
+   "sure": "firm",
+   "sources": [
+    "F1-TEAM",
+    "RB-WRAP"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "Based in Faenza, Italy.",
+   "sure": "firm",
+   "sources": [
+    "F1-TEAM",
+    "BTG-PERM"
+   ],
+   "at": {
+    "BTG-PERM": "17:40"
+   }
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "Has a second site in Milton Keynes, England, for aerodynamics, the model shop, some car design, race engineers and strategists. Staff can choose which country to work in.",
+   "sure": "firm",
+   "sources": [
+    "BTG-PERM",
+    "F1-MON"
+   ],
+   "at": {
+    "BTG-PERM": "24:48"
+   }
+  },
+  {
+   "id": "people-1",
+   "topic": "people",
+   "fact": "Alan Permane is team principal and co-chief executive for sporting matters. In November 2026 his contract was extended to 2031.",
+   "sure": "firm",
+   "sources": [
+    "RB-PERM"
+   ]
+  },
+  {
+   "id": "people-2",
+   "topic": "people",
+   "fact": "Permane joined in January 2024 as racing director and became team principal in July 2025.",
+   "sure": "firm",
+   "sources": [
+    "RB-PERM"
+   ]
+  },
+  {
+   "id": "people-3",
+   "topic": "people",
+   "fact": "Peter Bayer, formerly of the FIA, joined in 2023 and is co-chief executive for the commercial side.",
+   "sure": "firm",
+   "sources": [
+    "RB-PERM",
+    "RB-BAYER"
+   ]
+  },
+  {
+   "id": "people-4",
+   "topic": "people",
+   "fact": "Tim Goss has been chief technical officer since October 2024. He was at McLaren, then at the FIA, where he helped shape the 2026 rules.",
+   "sure": "firm",
+   "sources": [
+    "RB-GOSS"
+   ]
+  },
+  {
+   "id": "people-5",
+   "topic": "people",
+   "fact": "Dan Fallows, once of Red Bull and Aston Martin, joined in April 2026 as technical director under Goss, in place of two deputy technical directors.",
+   "sure": "firm",
+   "sources": [
+    "F1-FAL",
+    "BTG-PERM"
+   ],
+   "at": {
+    "BTG-PERM": "15:32"
+   }
+  },
+  {
+   "id": "people-6",
+   "topic": "people",
+   "fact": "Marco Perrone is head of sporting direction. He joined in 2008 and used to run strategy.",
+   "sure": "firm",
+   "sources": [
+    "RB-PERRONE"
+   ]
+  },
+  {
+   "id": "people-7",
+   "topic": "people",
+   "fact": "Permane puts Faenza at about 600 people. Red Bull's Laurent Mekies, a former boss, spoke of about 700 for the whole team in late 2025.",
+   "sure": "disputed",
+   "sources": [
+    "BTG-PERM",
+    "MEKIES"
+   ],
+   "at": {
+    "BTG-PERM": "17:40",
+    "MEKIES": "59:14"
+   }
+  },
+  {
+   "id": "approach-1",
+   "topic": "approach",
+   "fact": "Permane sums up his career as finding performance. As team principal he now does it through people and money, and does not tell the aerodynamicists what to do.",
+   "sure": "firm",
+   "sources": [
+    "BTG-PERM"
+   ],
+   "at": {
+    "BTG-PERM": "3:57"
+   }
+  },
+  {
+   "id": "approach-2",
+   "topic": "approach",
+   "fact": "He says he is not a micromanager. He is mostly in Faenza and walks round the whole factory about once a month.",
+   "sure": "firm",
+   "sources": [
+    "BTG-PERM"
+   ],
+   "at": {
+    "BTG-PERM": "16:36"
+   }
+  },
+  {
+   "id": "approach-3",
+   "topic": "approach",
+   "fact": "Permane says driver choices are the team's and not Mekies's, but are made with his boss Oliver Mintzlaff and the shareholders.",
+   "sure": "firm",
+   "sources": [
+    "AU-IMM",
+    "RB-PERM"
+   ]
+  },
+  {
+   "id": "approach-4",
+   "topic": "approach",
+   "fact": "His case for keeping Lawson: a young driver cannot be developed without a benchmark, just as a new floor cannot be judged without a measurement.",
+   "sure": "single",
+   "sources": [
+    "AU-IMM"
+   ]
+  },
+  {
+   "id": "approach-5",
+   "topic": "approach",
+   "fact": "Permane wanted a bit of science in the 2027 choice, after what he saw as snap decisions in the past.",
+   "sure": "single",
+   "sources": [
+    "RF-PERM"
+   ]
+  },
+  {
+   "id": "approach-6",
+   "topic": "approach",
+   "fact": "The aim he gives the team is to do everything it can control perfectly.",
+   "sure": "firm",
+   "sources": [
+    "BTG-PERM"
+   ],
+   "at": {
+    "BTG-PERM": "49:15"
+   }
+  },
+  {
+   "id": "approach-7",
+   "topic": "approach",
+   "fact": "Permane opposes large changes to the cost cap and says big investments can be spread over years. Williams's James Vowles thinks he should argue for change.",
+   "sure": "single",
+   "sources": [
+    "RF-VOW"
+   ]
+  },
+  {
+   "id": "car-1",
+   "topic": "car",
+   "fact": "The 2026 car is the VCARB 03. Lawson gave it its first laps at a cold, wet Imola in January.",
+   "sure": "firm",
+   "sources": [
+    "F1-TEAM",
+    "TR-IMOLA"
+   ]
+  },
+  {
+   "id": "car-2",
+   "topic": "car",
+   "fact": "Takes Red Bull's gearbox, front and rear suspension and steering wheel, and shares its wind tunnel, as a customer.",
+   "sure": "firm",
+   "sources": [
+    "BTG-PERM"
+   ],
+   "at": {
+    "BTG-PERM": "23:43"
+   }
+  },
+  {
+   "id": "car-3",
+   "topic": "car",
+   "fact": "The first pictures showed an unusually shaped airbox over the driver's head.",
+   "sure": "single",
+   "sources": [
+    "TR-IMOLA"
+   ]
+  },
+  {
+   "id": "car-4",
+   "topic": "car",
+   "fact": "An aerodynamicist's channel notes floorboards whose elements push air upward, with one pushing outward ahead of them, and finds Ferrari's launch car a bit similar.",
+   "sure": "single",
+   "sources": [
+    "KYLE"
+   ],
+   "at": {
+    "KYLE": "8:21"
+   }
+  },
+  {
+   "id": "car-5",
+   "topic": "car",
+   "fact": "Development of the car began late, because the fight for sixth in 2025 ran to the last race. Permane says it left the team on the back foot.",
+   "sure": "single",
+   "sources": [
+    "MS-KEY"
+   ]
+  },
+  {
+   "id": "car-6",
+   "topic": "car",
+   "fact": "The car raced in Melbourne was very different from the one in the first test, where Permane says they struggled hugely.",
+   "sure": "single",
+   "sources": [
+    "MS-KEY"
+   ]
+  },
+  {
+   "id": "car-7",
+   "topic": "car",
+   "fact": "A major floor update in Canada changed the season. The team trusted it most in fast corners, which Barcelona then confirmed.",
+   "sure": "firm",
+   "sources": [
+    "MS-KEY",
+    "D-GBR"
+   ]
+  },
+  {
+   "id": "car-8",
+   "topic": "car",
+   "fact": "In Barcelona it was quick over a lap but poor in the race. New parts, a different set-up approach and work on driving fixed that from Austria.",
+   "sure": "firm",
+   "sources": [
+    "MS-KEY",
+    "BTG-PERM"
+   ],
+   "at": {
+    "BTG-PERM": "30:49"
+   }
+  },
+  {
+   "id": "car-9",
+   "topic": "car",
+   "fact": "At Spa both cars got a new brake duct and rear wing, but only one set of new cooling and bodywork was ready. Lindblad won it by qualifying ahead at Silverstone.",
+   "sure": "firm",
+   "sources": [
+    "BTG-PERM"
+   ],
+   "at": {
+    "BTG-PERM": "46:08"
+   }
+  },
+  {
+   "id": "car-10",
+   "topic": "car",
+   "fact": "The Race's writers call it a consistent, gentle car with a wide working window, easier than most to get the best from.",
+   "sure": "single",
+   "sources": [
+    "TR-RANK",
+    "TR-GARY"
+   ]
+  },
+  {
+   "id": "car-11",
+   "topic": "car",
+   "fact": "Lawson called it fun and more playful than the 2025 car. Its weakest area for him was the power unit.",
+   "sure": "firm",
+   "sources": [
+    "RN-PU",
+    "D-BCN"
+   ]
+  },
+  {
+   "id": "car-12",
+   "topic": "car",
+   "fact": "RaceFans ranks it fifth-fastest of 2026 and a real all-rounder, a fixture in Q3.",
+   "sure": "single",
+   "sources": [
+    "RF-SPEED"
+   ]
+  },
+  {
+   "id": "power-1",
+   "topic": "power",
+   "fact": "Uses the Red Bull Ford power unit, new in 2026 and made in Milton Keynes. Before that both Red Bull teams ran Hondas.",
+   "sure": "firm",
+   "sources": [
+    "F1-TEAM",
+    "MS-PU"
+   ]
+  },
+  {
+   "id": "power-2",
+   "topic": "power",
+   "fact": "Red Bull Racing uses the same power unit, and the pair are its only two teams.",
+   "sure": "firm",
+   "sources": [
+    "RB-FORD",
+    "MS-PU"
+   ]
+  },
+  {
+   "id": "power-3",
+   "topic": "power",
+   "fact": "That power unit won its first race at Sepang, in its first season, in the sister team's car.",
+   "sure": "firm",
+   "sources": [
+    "D-SEP"
+   ]
+  },
+  {
+   "id": "power-4",
+   "topic": "power",
+   "fact": "Designs with Siemens software: NX for design, Simcenter for simulation and Fibersim for composites. It counts up to 1,000 design changes a week.",
+   "sure": "firm",
+   "sources": [
+    "RB-SIEMENS"
+   ]
+  },
+  {
+   "id": "operations-1",
+   "topic": "operations",
+   "fact": "Won six DHL Fastest Pit Stop awards in 2026, more than any other team.",
+   "sure": "firm",
+   "sources": [
+    "RB-P5"
+   ]
+  },
+  {
+   "id": "operations-2",
+   "topic": "operations",
+   "fact": "Its best stops were 1.91 seconds for Lawson in Qatar and 1.99 for Lindblad in Hungary.",
+   "sure": "firm",
+   "sources": [
+    "RB-P5"
+   ]
+  },
+  {
+   "id": "operations-3",
+   "topic": "operations",
+   "fact": "Puts new parts straight on and races them: the Austin upgrade was checked by its numbers, with no back-to-back test. Permane credits good agreement between factory and track.",
+   "sure": "single",
+   "sources": [
+    "MS-KEY"
+   ]
+  },
+  {
+   "id": "operations-4",
+   "topic": "operations",
+   "fact": "In Hungary it moved Lawson to a two-stop race to cover Audi, and he came back from 11th to eighth on softs.",
+   "sure": "firm",
+   "sources": [
+    "D-HUN"
+   ]
+  },
+  {
+   "id": "operations-5",
+   "topic": "operations",
+   "fact": "In Austin it kept Lawson in the garage in Q3 to save tyres; he started ninth and finished ninth.",
+   "sure": "single",
+   "sources": [
+    "RF-Q3"
+   ]
+  },
+  {
+   "id": "operations-6",
+   "topic": "operations",
+   "fact": "At Silverstone the drivers had to hold position for about ten laps on mediums and were then free to race without touching. They came sixth and seventh.",
+   "sure": "firm",
+   "sources": [
+    "BTG-PERM",
+    "D-GBR"
+   ],
+   "at": {
+    "BTG-PERM": "45:05"
+   }
+  },
+  {
+   "id": "operations-7",
+   "topic": "operations",
+   "fact": "In Miami it ordered Lawson to give a place to Verstappen on lap 2. He objected but obeyed, and RaceFans judged the order wrong.",
+   "sure": "single",
+   "sources": [
+    "RF-MIA"
+   ]
+  },
+  {
+   "id": "base-1",
+   "topic": "base",
+   "fact": "Is building at Faenza so that it can make every part it can in house, apart from things like fuel cells and radiators.",
+   "sure": "firm",
+   "sources": [
+    "BTG-PERM"
+   ],
+   "at": {
+    "BTG-PERM": "18:39"
+   }
+  },
+  {
+   "id": "base-2",
+   "topic": "base",
+   "fact": "Has two simulators. The Italian one is the simpler and is used to prepare set-ups before a weekend.",
+   "sure": "firm",
+   "sources": [
+    "FACTORY"
+   ],
+   "at": {
+    "FACTORY": "4:59"
+   }
+  },
+  {
+   "id": "base-3",
+   "topic": "base",
+   "fact": "The Faenza factory paints the car and cuts its stickers in its own shop, and has a pit stop practice area.",
+   "sure": "firm",
+   "sources": [
+    "FACTORY"
+   ],
+   "at": {
+    "FACTORY": "0:01"
+   }
+  },
+  {
+   "id": "livery-1",
+   "topic": "livery",
+   "fact": "The 2026 car is white with blue details. It was shown with Red Bull's in Detroit on 15 January.",
+   "sure": "firm",
+   "sources": [
+    "RB-WRAP"
+   ]
+  },
+  {
+   "id": "livery-2",
+   "topic": "livery",
+   "fact": "Ran three special liveries: cherry blossom with brush lettering by Bisen Aoyagi in Japan, bright yellow in Miami and a football theme in Barcelona, with matching kit.",
+   "sure": "firm",
+   "sources": [
+    "RB-WRAP",
+    "RB-BARC",
+    "RF-LIVERY"
+   ]
+  },
+  {
+   "id": "drivers-1",
+   "topic": "drivers",
+   "fact": "Raced Liam Lawson and the rookie Arvid Lindblad in 2026, and keeps both for 2027.",
+   "sure": "firm",
+   "sources": [
+    "RB-2027",
+    "F1-TEAM"
+   ]
+  },
+  {
+   "id": "drivers-2",
+   "topic": "drivers",
+   "fact": "Yuki Tsunoda, the reserve, raced in the Netherlands, Italy and Spain while Lawson stood in at Red Bull.",
+   "sure": "firm",
+   "sources": [
+    "D-NED",
+    "D-ITA",
+    "D-ESP"
+   ]
+  },
+  {
+   "id": "drivers-3",
+   "topic": "drivers",
+   "fact": "Lindblad's race engineer is Pierre Hamelin in a January list. For Lawson that list says Ernesto Desiderio, but radio reports from Miami and Brazil name Alexandre Iliopoulos.",
+   "sure": "disputed",
+   "sources": [
+    "PF-ENG",
+    "RF-INTER"
+   ]
+  },
+  {
+   "id": "drivers-4",
+   "topic": "drivers",
+   "fact": "Gave first practice to Ayumu Iwasa in Austria and Nikola Tsolov in Mexico.",
+   "sure": "firm",
+   "sources": [
+    "D-AUT",
+    "D-MEX"
+   ]
+  },
+  {
+   "id": "drivers-5",
+   "topic": "drivers",
+   "fact": "Its drivers hit each other twice: Lindblad spun Lawson in Baku, and Lawson put Lindblad off in Qatar. Each apologised.",
+   "sure": "firm",
+   "sources": [
+    "F1-INTRA",
+    "F1-QAT"
+   ]
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "Fifth with 116 points, its best finish under any name, ahead of Alpine on 89.",
+   "sure": "firm",
+   "sources": [
+    "F1-RTEAM",
+    "RB-P5"
+   ]
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "The 116 divides as 77 from Lawson, 38 from Lindblad and one from Tsunoda's tenth place at Monza. That is our sum.",
+   "sure": "inferred",
+   "sources": [
+    "F1-RLAW",
+    "F1-RLIN",
+    "D-ITA"
+   ]
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "Began behind Alpine, with three points finishes in the first four rounds, and moved to the head of the midfield after the Canada update.",
+   "sure": "firm",
+   "sources": [
+    "MS-KEY",
+    "F1-ORDER"
+   ]
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "Lawson fifth and Lindblad sixth in Monaco brought 18 points, helped by a late red flag and others' penalties.",
+   "sure": "firm",
+   "sources": [
+    "F1-MON",
+    "RB-P5"
+   ]
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "Made 30 Q3 appearances, against 16 for Alpine and eight for Audi.",
+   "sure": "firm",
+   "sources": [
+    "F1-ORDER"
+   ]
+  },
+  {
+   "id": "season-6",
+   "topic": "season",
+   "fact": "Its race pace was rarely best of the midfield for long. Formula 1's analysis credits it with taking its chances.",
+   "sure": "firm",
+   "sources": [
+    "F1-ORDER",
+    "RB-P5"
+   ]
+  },
+  {
+   "id": "season-7",
+   "topic": "season",
+   "fact": "Abu Dhabi practice was the hardest Friday of its year, with a power unit change, two gearbox changes and a suspected rear suspension fault. Both cars still reached Q3.",
+   "sure": "firm",
+   "sources": [
+    "F1-ABUF"
+   ]
+  },
+  {
+   "id": "season-8",
+   "topic": "season",
+   "fact": "Scored points in 19 of the 23 rounds.",
+   "sure": "firm",
+   "sources": [
+    "F1-TEAM"
+   ]
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "Descends from Minardi, which entered in 1985 and which Red Bull bought more than 20 years ago.",
+   "sure": "firm",
+   "sources": [
+    "F1-TEAM",
+    "TR-GARY"
+   ]
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "Raced as Toro Rosso, then AlphaTauri, then RB, before Racing Bulls.",
+   "sure": "single",
+   "sources": [
+    "WP-TEAM"
+   ]
+  },
+  {
+   "id": "history-3",
+   "topic": "history",
+   "fact": "Has two wins. The latest was Pierre Gasly's at Monza in 2020, as AlphaTauri.",
+   "sure": "firm",
+   "sources": [
+    "F1-TEAM",
+    "RF-VOW"
+   ]
+  },
+  {
+   "id": "history-4",
+   "topic": "history",
+   "fact": "Vettel and Verstappen both came through it on the way to their titles.",
+   "sure": "single",
+   "sources": [
+    "TR-GARY"
+   ]
+  },
+  {
+   "id": "history-5",
+   "topic": "history",
+   "fact": "In 2025 it was sixth, and Isack Hadjar was third at Zandvoort.",
+   "sure": "firm",
+   "sources": [
+    "F1-TEAM"
+   ]
+  },
+  {
+   "id": "next-1",
+   "topic": "next",
+   "fact": "Its stated aim for 2027 is to close on the top four teams.",
+   "sure": "firm",
+   "sources": [
+    "RB-P5"
+   ]
+  },
+  {
+   "id": "next-2",
+   "topic": "next",
+   "fact": "Tsolov will be reserve to both Red Bull teams in 2027.",
+   "sure": "single",
+   "sources": [
+    "RF-KEEP"
+   ]
+  },
+  {
+   "id": "next-3",
+   "topic": "next",
+   "fact": "Tsolov tested its 2025 car at Imola in September 2026, covering 690 km.",
+   "sure": "firm",
+   "sources": [
+    "RB-TSOLOV"
+   ]
+  },
+  {
+   "id": "next-4",
+   "topic": "next",
+   "fact": "All teams' 2027 liveries are due at a joint show in Milan on 18 February 2027, before testing in Bahrain from 24 February.",
+   "sure": "single",
+   "sources": [
+    "PF-LAUNCH"
+   ]
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "Critics say it still serves Red Bull first, and took too long to re-sign Lawson. Others at The Race read the decision as proof that it now acts for itself.",
+   "sure": "firm",
+   "sources": [
+    "TR-VERD",
+    "RF-DITHER"
+   ]
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "Permane rejects Zak Brown's complaint about one owner having two teams, pointing to a deputy technical director who had to wait months before joining Red Bull.",
+   "sure": "firm",
+   "sources": [
+    "BTG-PERM"
+   ],
+   "at": {
+    "BTG-PERM": "21:35"
+   }
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "Gary Anderson's advice is small steps, and no more clashes between its drivers.",
+   "sure": "single",
+   "sources": [
+    "TR-GARY"
+   ]
+  }
+ ],
+ "not_found": [
+  "Suspension layout, wheelbase or weight of the VCARB 03 from the team itself",
+  "A current list of heads of aerodynamics, design and strategy confirmed by the team",
+  "The pit crew's members and training method",
+  "The size of the team's budget or how costs are split with Red Bull",
+  "The 2027 car's name confirmed by the team, or its launch date apart from the joint Milan show"
+ ],
+ "not_read": [
+  "No web search was available, so pages were found only by following links from known sites",
+  "Technical magazines' analysis of the VCARB 03 floor and sidepods would have needed a search",
+  "Italian press on the Faenza building work"
+ ]
+}

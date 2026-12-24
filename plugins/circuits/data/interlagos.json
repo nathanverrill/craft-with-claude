@@ -1,0 +1,1184 @@
+{
+ "slug": "interlagos",
+ "name": "Autódromo José Carlos Pace",
+ "place": "Interlagos, São Paulo, Brazil",
+ "as_of": "December 2026",
+ "summary": "A short, hilly, anticlockwise lap of 4.309 km and 15 corners in a natural bowl in the south of São Paulo, opened in 1940 and cut to its present shape in 1990. City-owned and busy all year. For 2026 it gained new asphalt in places, bigger permanent stands and a 225 m mural at Laranjinha.",
+ "choose": "The anticlockwise bowl in São Paulo with the downhill S do Senna, the climb from Junção to the pits, the tight infield of Ferradura, Laranjinha, Pinheirinho and Bico de Pato, the Kobra mural, and the kart track and drag strip beside Reta Oposta.",
+ "voice": "You know this place as a bowl: from the high stands almost the whole lap is in view, and the track keeps dropping into it and climbing out. People care most about the S do Senna and the long climb home. Be careful with the height difference and seat totals, where sources disagree, and with corner numbers, which some guides shift by one. Stands, asphalt and murals changed in 2026, so older photographs mislead.",
+ "mistakes": [
+  "Running the lap clockwise: it goes anticlockwise, with the pits on the left [start-pits-1].",
+  "Making it flat: it drops about 40 m from the straight to Turn 4 and climbs back [elevation-2].",
+  "Ending the pit lane at Turn 1: it runs on past Curva do Sol to Reta Oposta [start-pits-4].",
+  "Building the 7.96 km lap: that ended with the 1990 rebuilding [history-5].",
+  "Leaving the S do Senna without a permanent stand: sector D has had one since 2026 [stands-2].",
+  "Drawing the pit straight as a straight all the way from Junção: it bends left through Turns 13, 14 and 15 [corners-16].",
+  "Adding the chicane before the pits to the Formula 1 lap [changes-3]."
+ ],
+ "sources": {
+  "CITY-CIRCUIT": {
+   "title": "Circuito",
+   "publisher": "Autódromo de Interlagos, City of São Paulo",
+   "url": "https://prefeitura.sp.gov.br/web/autodromodeinterlagos/circuito",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "CITY-HISTORY": {
+   "title": "História",
+   "publisher": "Autódromo de Interlagos, City of São Paulo",
+   "url": "https://prefeitura.sp.gov.br/web/autodromodeinterlagos/historia",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "CITY-TIMELINE": {
+   "title": "Linha do tempo",
+   "publisher": "Autódromo de Interlagos, City of São Paulo",
+   "url": "https://prefeitura.sp.gov.br/web/autodromodeinterlagos/linhadotempo",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "CITY-ROOMS": {
+   "title": "Áreas cobertas",
+   "publisher": "Autódromo de Interlagos, City of São Paulo",
+   "url": "https://prefeitura.sp.gov.br/web/autodromodeinterlagos/areascobertas",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "CITY-KART": {
+   "title": "Kartódromo",
+   "publisher": "Autódromo de Interlagos, City of São Paulo",
+   "url": "https://prefeitura.sp.gov.br/web/autodromodeinterlagos/kartodromo",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "CITY-PARK": {
+   "title": "Parque Interlagos",
+   "publisher": "Autódromo de Interlagos, City of São Paulo",
+   "url": "https://prefeitura.sp.gov.br/web/autodromodeinterlagos/parque",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "CITY-SENNA": {
+   "title": "Circuito gratuito e interativo homenageia Ayrton Senna em Interlagos",
+   "publisher": "Autódromo de Interlagos, City of São Paulo",
+   "url": "https://capital.sp.gov.br/web/autodromodeinterlagos/e/noticias/29179/25307425",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "CITY-2035": {
+   "title": "Cidade de São Paulo garante Fórmula 1 até 2035",
+   "publisher": "Autódromo de Interlagos, City of São Paulo",
+   "url": "https://prefeitura.sp.gov.br/web/autodromodeinterlagos/e/noticias/29179/62569739",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "CITY-2026": {
+   "title": "GP de São Paulo de Fórmula 1 supera 317 mil espectadores",
+   "publisher": "Autódromo de Interlagos, City of São Paulo",
+   "url": "https://prefeitura.sp.gov.br/web/autodromodeinterlagos/e/noticias/29179/62592731",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "CITY-2025": {
+   "title": "Prefeitura investe quase R$ 500 milhões e transforma Interlagos",
+   "publisher": "City of São Paulo",
+   "url": "https://prefeitura.sp.gov.br/w/prefeitura-investe-quase-r-500-milh%C3%B5es-e-transforma-interlagos-em-palco-global-do-automobilismo-e-da-cultura",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "CITY-2023": {
+   "title": "Prefeitura moderniza pista, acessos e arquibancadas do Autódromo de Interlagos",
+   "publisher": "City of São Paulo",
+   "url": "https://prefeitura.sp.gov.br/w/noticia/prefeitura-moderniza-pista-acessos-e-arquibancadas-do-autodromo-de-interlagos-para-o-gp-sao-paulo-de-formula-1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "SPOBRAS-2016": {
+   "title": "SPObras on the Edifício de Apoio and Centro Operacional, 31 October 2016",
+   "publisher": "SPObras, City of São Paulo",
+   "url": "https://prefeitura.sp.gov.br/obras/w/sp_obras/225020",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "EFFECT": {
+   "title": "Autódromo de Interlagos “José Carlos Pace”",
+   "publisher": "Effect Arquitetura, on Archilovers",
+   "url": "https://www.archilovers.com/projects/321138/autodromo-de-interlagos-jose-carlos-pace.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1": {
+   "title": "São Paulo Grand Prix 2026, circuit page",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/racing/2026/brazil/circuit",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MERC": {
+   "title": "São Paulo Grand Prix 2026",
+   "publisher": "Mercedes-AMG Petronas F1",
+   "url": "https://www.mercedesamgf1.com/races/brazilian-grand-prix-2026",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SBT-2026": {
+   "title": "GP de São Paulo: veja mudanças no Autódromo de Interlagos",
+   "publisher": "SBT News",
+   "url": "https://sbtnews.sbt.com.br/noticia/brasil/gp-de-sao-paulo-veja-mudancas-no-autodromo-de-interlagos",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "TIMES-2026": {
+   "title": "Interlagos investe em expansão e terá quase 8 mil novos assentos",
+   "publisher": "Times Brasil CNBC",
+   "url": "https://timesbrasil.com.br/esportes/interlagos-investe-em-expansao-e-tera-quase-8-mil-novos-assentos-para-o-gp-de-sao-paulo-de-2026/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "LIBERAL-2026": {
+   "title": "Novo mural de Senna e arquibancadas ampliadas marcam novidades do GP de SP",
+   "publisher": "O Liberal",
+   "url": "https://www.oliberal.com/esportes/novo-mural-de-senna-e-arquibancadas-ampliadas-marcam-novidades-do-gp-de-sp-de-f1-1.1188433",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MANHA-2026": {
+   "title": "Kobra une Senna e moradores em mural de Interlagos",
+   "publisher": "Correio da Manhã",
+   "url": "https://www.correiodamanha.com.br/nacional/sao-paulo/2026/10/331467-kobra-une-senna-e-moradores-em-mural-de-interlagos.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "ISTOE-2025": {
+   "title": "Arquibancadas de Paris e R$ 500 mi de apoio prometem melhorar experiência do GP",
+   "publisher": "IstoÉ",
+   "url": "https://istoe.com.br/arquibancadas-de-paris-e-r-500-mi-de-apoio-prometem-melhorar-experiencia-do-gp-de-sp-de-f1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "TRIBUNA-2015": {
+   "title": "Com nova roupagem, Interlagos faz últimos ajustes",
+   "publisher": "Tribuna do Paraná",
+   "url": "https://www.tribunapr.com.br/esportes/com-nova-roupagem-interlagos-faz-ultimos-ajustes-antes-de-receber-pilotos-da-f1/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "GPFANS-2025": {
+   "title": "Interlagos layout including DRS zones and track changes",
+   "publisher": "GPFans",
+   "url": "https://www.gpfans.com/en/f1-news/1067124/f1-brazilian-grand-prix-2025-interlagos-layout-drs-zones-and-track-changes/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "PF1": {
+   "title": "Autódromo José Carlos Pace",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/tracks/autodromo-jose-carlos-pace",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RCI": {
+   "title": "Interlagos",
+   "publisher": "RacingCircuits.info",
+   "url": "https://www.racingcircuits.info/south-america/brazil/interlagos.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "WIKI-EN": {
+   "title": "Interlagos Circuit",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Interlagos_Circuit",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-PT": {
+   "title": "Autódromo José Carlos Pace",
+   "publisher": "Wikipedia",
+   "url": "https://pt.wikipedia.org/wiki/Aut%C3%B3dromo_Jos%C3%A9_Carlos_Pace",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "OSM": {
+   "title": "OpenStreetMap map data",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  "TERRAIN": {
+   "title": "Terrain tiles",
+   "publisher": "Tilezen joerd sources via AWS Open Data",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "per contributing source",
+   "credit": "Terrain: Tilezen joerd sources via AWS Open Data"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "The lap is 4.309 km and runs anticlockwise.",
+   "sure": "firm",
+   "sources": [
+    "CITY-CIRCUIT",
+    "MERC",
+    "PF1"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "It has 15 numbered corners. The map agrees: numbers 1 to 15, ten to the left and five to the right.",
+   "sure": "single",
+   "sources": [
+    "WIKI-EN",
+    "OSM"
+   ],
+   "note": "The city’s own page still says 11 curves, an older way of counting."
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "The ground is a natural bowl ringed by hills. The track was laid at the bottom and up its sides, so that spectators on the high ground saw almost 90% of the original lap.",
+   "sure": "firm",
+   "sources": [
+    "CITY-HISTORY"
+   ]
+  },
+  {
+   "id": "identity-4",
+   "topic": "identity",
+   "fact": "It belongs to the city of São Paulo, lies in the built-up south of the city, and also serves as a public park and festival ground.",
+   "sure": "firm",
+   "sources": [
+    "CITY-PARK",
+    "CITY-2025"
+   ]
+  },
+  {
+   "id": "identity-5",
+   "topic": "identity",
+   "fact": "Interlagos means between lakes: the district lies between the Guarapiranga and Billings reservoirs.",
+   "sure": "firm",
+   "sources": [
+    "CITY-TIMELINE",
+    "RCI"
+   ]
+  },
+  {
+   "id": "layout-1",
+   "topic": "layout",
+   "fact": "Lap order: uphill pit straight; T1-2 S do Senna; T3 Curva do Sol; Reta Oposta; T4-5 Descida do Lago; T6-7 Ferradura; T8 Laranjinha; T9 Pinheirinho; T10 Bico de Pato; T11 Mergulho; T12 Junção; T13 Café; T14 Subida dos Boxes; T15 Arquibancadas.",
+   "sure": "single",
+   "sources": [
+    "WIKI-EN",
+    "OSM"
+   ]
+  },
+  {
+   "id": "layout-2",
+   "topic": "layout",
+   "fact": "From Turn 12 to the braking point for Turn 1 is 1.2 km of full throttle, bending left all the way.",
+   "sure": "firm",
+   "sources": [
+    "MERC",
+    "GPFANS-2025",
+    "WIKI-EN"
+   ]
+  },
+  {
+   "id": "layout-3",
+   "topic": "layout",
+   "fact": "Mapped lengths: Turn 12 exit to Turn 1, 1,270 m; Turn 15 to Turn 1, about 505 m; Reta Oposta from Turn 3 to 4, 600 m; Turn 5 to 6, 310 m.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Lap assembled from 25 mapped ways, 4,308 m in all."
+  },
+  {
+   "id": "layout-4",
+   "topic": "layout",
+   "fact": "On the map the pit straight heads about 170 degrees, close to south. Reta Oposta runs back about 17 degrees, east of north, and the twisty part lies between them.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-1",
+   "topic": "corners",
+   "fact": "T1-2, the S do Senna, is a left then a right that drop downhill, each with its own angle and slope. Turn 1 is braked for on the way down.",
+   "sure": "firm",
+   "sources": [
+    "PF1",
+    "WIKI-EN",
+    "GPFANS-2025"
+   ],
+   "note": "The separate angles and slopes are from Wikipedia."
+  },
+  {
+   "id": "corners-2",
+   "topic": "corners",
+   "fact": "Mapped turns: T1 121 degrees left at 64 m average radius, 30 m at its tightest; T2 78 right at 48 m, 30 m at its tightest. They are only 25 m apart.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-3",
+   "topic": "corners",
+   "fact": "T3, Curva do Sol, is a long flat-out left on to Reta Oposta, alongside the pit exit. It got its name because drivers met the low afternoon sun head on.",
+   "sure": "firm",
+   "sources": [
+    "CITY-HISTORY",
+    "PF1"
+   ],
+   "note": "In the old layout it was driven the other way."
+  },
+  {
+   "id": "corners-4",
+   "topic": "corners",
+   "fact": "T4-5, Descida do Lago, is a double left going downhill towards the lake: braking for the first, on the throttle through the second.",
+   "sure": "firm",
+   "sources": [
+    "PF1",
+    "WIKI-EN",
+    "GPFANS-2025"
+   ],
+   "note": "The downhill is from Wikipedia and agrees with terrain data."
+  },
+  {
+   "id": "corners-5",
+   "topic": "corners",
+   "fact": "Mapped turns: T3 103 degrees left at 153 m average radius; T4 94 left at 64 m; T5 60 left at 140 m.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-6",
+   "topic": "corners",
+   "fact": "T6-7, Ferradura (horseshoe), is a fast right at the top of a climb from Turn 5.",
+   "sure": "single",
+   "sources": [
+    "PF1",
+    "WIKI-EN"
+   ],
+   "note": "Wikipedia calls the turn itself downhill; terrain data shows the ground still rising into it."
+  },
+  {
+   "id": "corners-7",
+   "topic": "corners",
+   "fact": "T8, Laranjinha, is a tight right that then falls away downhill. Its predecessor was the Curva do Laranja, after the slang for drivers who could not take it flat.",
+   "sure": "firm",
+   "sources": [
+    "CITY-HISTORY",
+    "PF1"
+   ]
+  },
+  {
+   "id": "corners-8",
+   "topic": "corners",
+   "fact": "T9, Pinheirinho, is a long slow left on level ground, named for a pair of pine trees that stood beside it.",
+   "sure": "firm",
+   "sources": [
+    "CITY-HISTORY",
+    "WIKI-EN",
+    "PF1"
+   ]
+  },
+  {
+   "id": "corners-9",
+   "topic": "corners",
+   "fact": "T10, Bico de Pato (duck’s bill), is a tight right hairpin named for its shape. It was first called Cotovelo, elbow.",
+   "sure": "firm",
+   "sources": [
+    "CITY-HISTORY",
+    "WIKI-EN"
+   ]
+  },
+  {
+   "id": "corners-10",
+   "topic": "corners",
+   "fact": "Slowest corner: the city’s history says Bico de Pato (T10), Wikipedia says Laranjinha (T8).",
+   "sure": "disputed",
+   "sources": [
+    "CITY-HISTORY",
+    "WIKI-EN"
+   ],
+   "note": "On the map Turn 10 is the tighter of the two."
+  },
+  {
+   "id": "corners-11",
+   "topic": "corners",
+   "fact": "Mapped turns: T6-7 131 degrees right at 97 m average radius; T8 134 right at 51 m; T9 171 left at 52 m; T10 150 right at 44 m, 23 m at its tightest.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-12",
+   "topic": "corners",
+   "fact": "T11, Mergulho (dive), is a sweeping left of constant radius running steeply downhill.",
+   "sure": "firm",
+   "sources": [
+    "PF1",
+    "WIKI-EN",
+    "CITY-HISTORY"
+   ]
+  },
+  {
+   "id": "corners-13",
+   "topic": "corners",
+   "fact": "T12, Junção (junction), is a harder left at the foot of the hill. It is named for the place where the infield rejoined the outer ring.",
+   "sure": "firm",
+   "sources": [
+    "CITY-HISTORY",
+    "PF1",
+    "WIKI-EN"
+   ]
+  },
+  {
+   "id": "corners-14",
+   "topic": "corners",
+   "fact": "Mapped turns: T11 103 degrees left at 111 m average radius; T12 98 left at 50 m, 26 m at its tightest.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-15",
+   "topic": "corners",
+   "fact": "T13, Café, is an uphill left kink. The name is unofficial: on the old long lap there was said to be time for a coffee between cars.",
+   "sure": "single",
+   "sources": [
+    "RCI",
+    "WIKI-EN"
+   ]
+  },
+  {
+   "id": "corners-16",
+   "topic": "corners",
+   "fact": "T14, Subida dos Boxes, is a long left climbing at about 10%. T15, Arquibancadas (grandstands), is a wide, very fast left on to the pit straight.",
+   "sure": "single",
+   "sources": [
+    "WIKI-EN"
+   ]
+  },
+  {
+   "id": "corners-17",
+   "topic": "corners",
+   "fact": "Mapped turns: T13 27 degrees left at 105 m average radius; T14 two bends of 11 and 47 degrees; T15 20 degrees left at 309 m.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "elevation-1",
+   "topic": "elevation",
+   "fact": "Height difference over the lap: the city gives about 56 m, highest at the S do Senna and lowest at the Curva do Lago. Coarse terrain data gives about 43 m.",
+   "sure": "disputed",
+   "sources": [
+    "CITY-CIRCUIT",
+    "TERRAIN"
+   ]
+  },
+  {
+   "id": "elevation-2",
+   "topic": "elevation",
+   "fact": "From the pit straight down to Turn 4 is a drop of 40 m; from Turn 12 up to Turn 1 is a climb of 33 m.",
+   "sure": "single",
+   "sources": [
+    "MERC"
+   ]
+  },
+  {
+   "id": "elevation-3",
+   "topic": "elevation",
+   "fact": "Terrain profile, metres above sea level: pit straight 786 to 788; Turn 3 about 774; Turn 4 750; Turn 5 745; Turn 8 771; Turn 9 760; Turn 10 774; Turn 12 751; Turn 14 780.",
+   "sure": "inferred",
+   "sources": [
+    "TERRAIN",
+    "OSM"
+   ],
+   "note": "30 m data, good to a few metres."
+  },
+  {
+   "id": "elevation-4",
+   "topic": "elevation",
+   "fact": "So the infield has two summits, by Turn 8 and Turn 10, with a dip of 10 m or more at Turn 9 between them, then falls more than 20 m to Turn 12.",
+   "sure": "inferred",
+   "sources": [
+    "TERRAIN"
+   ]
+  },
+  {
+   "id": "elevation-5",
+   "topic": "elevation",
+   "fact": "The circuit is some 800 m above sea level, second highest in Formula 1 after Mexico City. Coarse terrain data puts the pits at about 787 m.",
+   "sure": "single",
+   "sources": [
+    "MERC",
+    "TERRAIN"
+   ]
+  },
+  {
+   "id": "start-pits-1",
+   "topic": "start-pits",
+   "fact": "Pits and paddock are on the left of the straight as cars drive, on the inside of the lap. The main stands B and M are opposite, on the right.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "PF1"
+   ]
+  },
+  {
+   "id": "start-pits-2",
+   "topic": "start-pits",
+   "fact": "There are 23 garages of 216 square metres each.",
+   "sure": "firm",
+   "sources": [
+    "CITY-CIRCUIT"
+   ],
+   "note": "A 2015 plan spoke of 28; whether the count has changed since is not stated."
+  },
+  {
+   "id": "start-pits-3",
+   "topic": "start-pits",
+   "fact": "The pit lane is one of the longest in Formula 1. It starts before the pit straight and rejoins on the left after the Curva do Sol.",
+   "sure": "single",
+   "sources": [
+    "WIKI-EN",
+    "OSM"
+   ]
+  },
+  {
+   "id": "start-pits-4",
+   "topic": "start-pits",
+   "fact": "The mapped pit lane is 1,377 m long. It stays left of the track, cuts inside Turns 1 and 2, and joins Reta Oposta about 200 m after Turn 3 (way 33779109).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "start-pits-5",
+   "topic": "start-pits",
+   "fact": "The pit entry has had a chicane since the 2014 works, which rebuilt both entry and exit. The hillside behind Laranjinha was raised with a concrete wall to make room for it.",
+   "sure": "single",
+   "sources": [
+    "RCI",
+    "WIKI-EN"
+   ],
+   "note": "The word chicane is from Wikipedia."
+  },
+  {
+   "id": "start-pits-6",
+   "topic": "start-pits",
+   "fact": "The hatched area between the pit exit road and the track was removed in 2025.",
+   "sure": "single",
+   "sources": [
+    "GPFANS-2025"
+   ],
+   "as_of": "2025"
+  },
+  {
+   "id": "surface-1",
+   "topic": "surface",
+   "fact": "Track width varies between 12 and 15 m.",
+   "sure": "firm",
+   "sources": [
+    "CITY-CIRCUIT"
+   ]
+  },
+  {
+   "id": "surface-2",
+   "topic": "surface",
+   "fact": "The entire lap and pit lane were resurfaced in 2024, then scoured with high-pressure water, which took off the sheen.",
+   "sure": "single",
+   "sources": [
+    "WIKI-EN",
+    "WIKI-PT"
+   ]
+  },
+  {
+   "id": "surface-3",
+   "topic": "surface",
+   "fact": "For 2025 the long run from Turn 12 to Turn 1 and the part between Turns 3 and 4 were laid again.",
+   "sure": "single",
+   "sources": [
+    "GPFANS-2025"
+   ],
+   "as_of": "2025"
+  },
+  {
+   "id": "surface-4",
+   "topic": "surface",
+   "fact": "For 2026 new asphalt was laid from Turn 3 to the exit of Turn 5 and from the exit of Turn 8 to the exit of Turn 9.",
+   "sure": "single",
+   "sources": [
+    "SBT-2026"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "surface-5",
+   "topic": "surface",
+   "fact": "Some of the asphalt has rain grooves cut into it. The city had grooved areas overhauled in 2023, and a contract running to December 2026 adds more.",
+   "sure": "firm",
+   "sources": [
+    "CITY-2023",
+    "TIMES-2026",
+    "GPFANS-2025"
+   ],
+   "note": "Where the grooves are is not listed."
+  },
+  {
+   "id": "kerbs-1",
+   "topic": "kerbs",
+   "fact": "The yellow kerbs at Turns 2, 8 and 10 were lowered for 2026.",
+   "sure": "single",
+   "sources": [
+    "SBT-2026"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "kerbs-2",
+   "topic": "kerbs",
+   "fact": "Blue markings were added in 2026 to help police track limits.",
+   "sure": "single",
+   "sources": [
+    "SBT-2026"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "kerbs-3",
+   "topic": "kerbs",
+   "fact": "The white line at the exit of Turn 4 was moved in 2025.",
+   "sure": "single",
+   "sources": [
+    "GPFANS-2025"
+   ],
+   "as_of": "2025"
+  },
+  {
+   "id": "runoff-1",
+   "topic": "runoff",
+   "fact": "Strips of reinforced grass (grasscrete) near Turns 1, 4 and 12 were replaced with concrete in 2026.",
+   "sure": "single",
+   "sources": [
+    "SBT-2026"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "runoff-2",
+   "topic": "runoff",
+   "fact": "Run-off, edge strips and kerbs were painted with anti-skid paint in 2023, more than 30,000 square metres in all.",
+   "sure": "firm",
+   "sources": [
+    "CITY-2023"
+   ],
+   "as_of": "2023",
+   "note": "Colours are not given."
+  },
+  {
+   "id": "runoff-3",
+   "topic": "runoff",
+   "fact": "Run-off was enlarged in 2014 at the second part of the S do Senna, and earthworks made more room outside Curva do Sol.",
+   "sure": "firm",
+   "sources": [
+    "SPOBRAS-2016",
+    "RCI"
+   ]
+  },
+  {
+   "id": "runoff-4",
+   "topic": "runoff",
+   "fact": "A new debris fence went up between Turns 5 and 6 in 2026.",
+   "sure": "single",
+   "sources": [
+    "SBT-2026"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "runoff-5",
+   "topic": "runoff",
+   "fact": "The outside wall at Café has SAFER barriers, the energy-absorbing kind used on American ovals, in place of bare concrete.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ]
+  },
+  {
+   "id": "buildings-1",
+   "topic": "buildings",
+   "fact": "The Centro Operacional beside the garages has six floors, holding race control, VIP areas and four extra technical garages. It was finished in 2016.",
+   "sure": "firm",
+   "sources": [
+    "SPOBRAS-2016",
+    "TRIBUNA-2015"
+   ]
+  },
+  {
+   "id": "buildings-2",
+   "topic": "buildings",
+   "fact": "Effect Arquitetura designed the pit and paddock rebuilding: garages in a steel frame for height and span, the other buildings in precast concrete, and the main building mostly glass towards track and podium.",
+   "sure": "firm",
+   "sources": [
+    "EFFECT"
+   ]
+  },
+  {
+   "id": "buildings-3",
+   "topic": "buildings",
+   "fact": "The Edifício de Apoio, behind the garages, gives each team 210 square metres of offices and kitchens, up from 70. It was built in 2015, when the paddock was also made 2 m wider.",
+   "sure": "firm",
+   "sources": [
+    "SPOBRAS-2016",
+    "TRIBUNA-2015"
+   ]
+  },
+  {
+   "id": "buildings-4",
+   "topic": "buildings",
+   "fact": "On the map the pit and paddock block measures about 295 by 52 m, left of the straight, and ends some 60 m before Turn 1 (way 33779114).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "buildings-5",
+   "topic": "buildings",
+   "fact": "The Hospitality Center, behind the pits, covers 22,000 square metres and takes up to 6,000 people. It was partly open in 2024 and complete in 2025.",
+   "sure": "firm",
+   "sources": [
+    "CITY-2025",
+    "ISTOE-2025",
+    "TIMES-2026"
+   ]
+  },
+  {
+   "id": "buildings-6",
+   "topic": "buildings",
+   "fact": "The Tribuna de Honra is a closed glass-fronted room for 600 people on top of grandstand B, with floor-to-ceiling windows and a balcony room at each end.",
+   "sure": "firm",
+   "sources": [
+    "CITY-ROOMS"
+   ]
+  },
+  {
+   "id": "stands-1",
+   "topic": "stands",
+   "fact": "Fixed seats went from 21,794 to 29,606 with the 2026 works, 7,812 more, in sectors A, D and OTC. O Liberal reports 9,305 more in those sectors.",
+   "sure": "disputed",
+   "sources": [
+    "TIMES-2026",
+    "SBT-2026",
+    "LIBERAL-2026"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "stands-2",
+   "topic": "stands",
+   "fact": "Sector D, at the S do Senna, got its first permanent grandstand in 2026, with 5,358 seats.",
+   "sure": "firm",
+   "sources": [
+    "TIMES-2026",
+    "SBT-2026",
+    "LIBERAL-2026"
+   ],
+   "as_of": "November 2026",
+   "note": "The position is from O Liberal."
+  },
+  {
+   "id": "stands-3",
+   "topic": "stands",
+   "fact": "Sector A, along the climb to the pit straight, is the largest stand. It grew from 12,272 to 13,752 seats in 2026.",
+   "sure": "firm",
+   "sources": [
+    "TIMES-2026",
+    "SBT-2026",
+    "PF1"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "stands-4",
+   "topic": "stands",
+   "fact": "OTC stands for Orange Tree Club, the stand at Laranjinha. It grew from 650 to 1,624 seats in 2026.",
+   "sure": "firm",
+   "sources": [
+    "TIMES-2026",
+    "SBT-2026",
+    "LIBERAL-2026"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "stands-5",
+   "topic": "stands",
+   "fact": "Stands B, M and Pit Stop have roofs, which were being repaired and strengthened in 2026.",
+   "sure": "firm",
+   "sources": [
+    "TIMES-2026",
+    "MANHA-2026"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "stands-6",
+   "topic": "stands",
+   "fact": "Mapped stands right of the pit straight: one of 101 by 15 m (way 138550780), one of 59 by 23 m (way 138420848), then M, 162 by 21 m, before Turn 1 (way 138420844).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "stands-7",
+   "topic": "stands",
+   "fact": "Mapped terraces: 252 by 10 m on the outside of Turn 15 (way 189535474), and a new building of 180 by 41 m under construction outside Turns 1 and 2 (way 1563340820).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "The second is where sector D is described, but the map does not name it."
+  },
+  {
+   "id": "landmarks-1",
+   "topic": "landmarks",
+   "fact": "Eduardo Kobra’s mural Nós Somos São Paulo at Laranjinha is 225 m long and 8.17 m high. It opened on 29 October 2026.",
+   "sure": "firm",
+   "sources": [
+    "MANHA-2026",
+    "LIBERAL-2026",
+    "SBT-2026"
+   ],
+   "as_of": "October 2026",
+   "note": "Length and height are the city’s figures, via Correio da Manhã."
+  },
+  {
+   "id": "landmarks-2",
+   "topic": "landmarks",
+   "fact": "The mural sets Ayrton Senna beside a nurse, a city guard, a street sweeper, a pensioner and a schoolgirl, with city sights such as the Masp museum, the Sé cathedral and the Pacaembu stadium.",
+   "sure": "firm",
+   "sources": [
+    "MANHA-2026",
+    "LIBERAL-2026"
+   ]
+  },
+  {
+   "id": "landmarks-3",
+   "topic": "landmarks",
+   "fact": "Nosso Senna, at grandstand A, is a faceted, polished aluminium bust 3.5 m high, weighing 550 kg, by the driver’s niece Lalalli Senna. It arrived in November 2022.",
+   "sure": "firm",
+   "sources": [
+    "CITY-SENNA",
+    "CITY-PARK"
+   ]
+  },
+  {
+   "id": "landmarks-4",
+   "topic": "landmarks",
+   "fact": "José Carlos Pace has been buried at the circuit since August 2024, next to his bust.",
+   "sure": "single",
+   "sources": [
+    "WIKI-PT"
+   ]
+  },
+  {
+   "id": "landmarks-5",
+   "topic": "landmarks",
+   "fact": "The kart track Kartódromo Ayrton Senna, opened in 1970, is 1,150 m long with 12 corners. On the map it lies outside Reta Oposta, on the right.",
+   "sure": "firm",
+   "sources": [
+    "CITY-KART",
+    "OSM"
+   ]
+  },
+  {
+   "id": "landmarks-6",
+   "topic": "landmarks",
+   "fact": "A straight of the old circuit, the Retão, survives outside Reta Oposta as a 500 m drag strip with guard rails on both sides, in use since 2015.",
+   "sure": "firm",
+   "sources": [
+    "CITY-CIRCUIT",
+    "OSM"
+   ],
+   "note": "The position is from the map, way 769110801."
+  },
+  {
+   "id": "landmarks-7",
+   "topic": "landmarks",
+   "fact": "A vehicle tunnel under Reta Oposta links Gate G, behind the kart track, with the infield, where the hospital is.",
+   "sure": "firm",
+   "sources": [
+    "ISTOE-2025",
+    "OSM"
+   ],
+   "as_of": "2025",
+   "note": "Mapped as way 1262772384, about 80 m long. A second mapped tunnel passes under the pit straight."
+  },
+  {
+   "id": "landmarks-8",
+   "topic": "landmarks",
+   "fact": "A footbridge crosses the track on the map just before Turn 1 (way 189535484).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landmarks-9",
+   "topic": "landmarks",
+   "fact": "Five large round storage tanks, 33 to 47 m across, and two water towers stand on the map outside the climb, to the right of Turns 13 to 15.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landscape-1",
+   "topic": "landscape",
+   "fact": "A lake about 320 by 110 m lies outside Turn 12, on the right as cars drive (way 138417940).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landscape-2",
+   "topic": "landscape",
+   "fact": "In 2023 the city planted 1,703 saplings to screen the neighbours from noise.",
+   "sure": "firm",
+   "sources": [
+    "CITY-2023"
+   ]
+  },
+  {
+   "id": "landscape-3",
+   "topic": "landscape",
+   "fact": "A 3.5 km path for walking, running and cycling follows the edge of the grounds.",
+   "sure": "firm",
+   "sources": [
+    "CITY-PARK"
+   ]
+  },
+  {
+   "id": "landscape-4",
+   "topic": "landscape",
+   "fact": "Bursts of rain are typical, from drizzle to torrential storms, and the city is nicknamed the land of drizzle.",
+   "sure": "single",
+   "sources": [
+    "WIKI-EN"
+   ]
+  },
+  {
+   "id": "lighting-1",
+   "topic": "lighting",
+   "fact": "Floodlighting since 2018: twenty-one towers, each 9 m high, one about every 200 m, with lamps that can be turned.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ],
+   "note": "The Grand Prix is a daytime race."
+  },
+  {
+   "id": "lighting-2",
+   "topic": "lighting",
+   "fact": "The light panels that signal to drivers were set to a uniform height in 2026.",
+   "sure": "single",
+   "sources": [
+    "SBT-2026"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "The engineer Louis Romero Sanson laid the circuit out as part of a planned satellite town; the French planner Alfred Agache suggested the name. It opened on 12 May 1940.",
+   "sure": "firm",
+   "sources": [
+    "CITY-TIMELINE",
+    "CITY-HISTORY",
+    "RCI"
+   ]
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "The first lap was 7.96 km, with an outer ring of about 3.2 km that could be used alone.",
+   "sure": "firm",
+   "sources": [
+    "CITY-TIMELINE",
+    "CITY-CIRCUIT",
+    "RCI"
+   ]
+  },
+  {
+   "id": "history-3",
+   "topic": "history",
+   "fact": "Foreign models for the first design: the city names Indianapolis, Brooklands and Montlhéry; Formula 1 names Brooklands, Roosevelt Raceway and Montlhéry.",
+   "sure": "disputed",
+   "sources": [
+    "CITY-CIRCUIT",
+    "F1"
+   ]
+  },
+  {
+   "id": "history-4",
+   "topic": "history",
+   "fact": "It was renamed after José Carlos Pace in 1985.",
+   "sure": "firm",
+   "sources": [
+    "CITY-HISTORY"
+   ]
+  },
+  {
+   "id": "history-5",
+   "topic": "history",
+   "fact": "The 1990 rebuilding cut the lap to 4.325 km, with new pits and control tower. A new first corner dropped downhill past the old banked one to Curva do Sol, reversing the direction there.",
+   "sure": "firm",
+   "sources": [
+    "CITY-HISTORY",
+    "RCI"
+   ]
+  },
+  {
+   "id": "changes-1",
+   "topic": "changes",
+   "fact": "Planned next: a new footbridge, repaired railings and a rebuilt boundary wall at the Heineken Village, due in June 2027.",
+   "sure": "single",
+   "sources": [
+    "TIMES-2026"
+   ],
+   "as_of": "planned for June 2027"
+  },
+  {
+   "id": "changes-2",
+   "topic": "changes",
+   "fact": "The drag strip is being renewed with new paving, lighting and bank support.",
+   "sure": "firm",
+   "sources": [
+    "TIMES-2026",
+    "CITY-2025"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "changes-3",
+   "topic": "changes",
+   "fact": "Extra tarmac on the map is not part of the Formula 1 lap: a chicane left of the climb near Turn 14 (way 189535481) and a second line at Bico de Pato (way 638329117), added in 2014.",
+   "sure": "single",
+   "sources": [
+    "RCI",
+    "OSM"
+   ],
+   "note": "RCI has the chicane in use for the junior Stock Light cars only. Matching it to the mapped way is our reading."
+  },
+  {
+   "id": "raceday-1",
+   "topic": "raceday",
+   "fact": "Much is temporary: some grandstands and media facilities are put up for the Grand Prix and taken away after it.",
+   "sure": "firm",
+   "sources": [
+    "EFFECT"
+   ]
+  },
+  {
+   "id": "raceday-2",
+   "topic": "raceday",
+   "fact": "In 2025 modular stands from the Paris Olympics were put up on Reta Oposta.",
+   "sure": "single",
+   "sources": [
+    "ISTOE-2025"
+   ],
+   "as_of": "2025"
+  },
+  {
+   "id": "raceday-3",
+   "topic": "raceday",
+   "fact": "The 2026 race weekend drew more than 317,000 people over three days, and the contract now runs to 2035.",
+   "sure": "firm",
+   "sources": [
+    "CITY-2026",
+    "CITY-2035"
+   ],
+   "as_of": "November 2026"
+  }
+ ],
+ "not_found": [
+  "Kerb colours and shapes corner by corner, beyond yellow at Turns 2, 8 and 10.",
+  "Type and colour of run-off at each corner, and any gravel.",
+  "Height of the garages, the Hospitality Center and the grandstands.",
+  "Colours of the buildings, stands and seats.",
+  "Whether there are more than 23 garages since the 2014-16 works, and whether the paddock roof planned for 2017 was built.",
+  "Track width at a given corner.",
+  "A surveyed height profile, and the reason for the city’s 56 m.",
+  "Position of the start line and distance to Turn 1.",
+  "What the round tanks by the climb hold.",
+  "The FIA circuit map for 2026."
+ ],
+ "not_read": [
+  "Band on the 2024 and later works (403).",
+  "Gazeta de São Paulo on the 2026 works (403).",
+  "SPTuris press archive on the works (403).",
+  "Formula 1’s long circuit guide (address not found).",
+  "Grande Prêmio on the 2024 asphalt and kerb colours (403)."
+ ]
+}

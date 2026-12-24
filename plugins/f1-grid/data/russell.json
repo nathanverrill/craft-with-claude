@@ -1,0 +1,1048 @@
+{
+ "slug": "russell",
+ "name": "George Russell",
+ "kind": "driver",
+ "place": "United Kingdom, Mercedes",
+ "as_of": "December 2026",
+ "summary": "English, 28, Mercedes, number 63. He brakes early, turns once and makes his time from the apex out, and is at his best on high grip and in short slow corners. In 2026 light cars, small high-pressure tyres and scarce battery worked against that, and he finished third while his team-mate won. Analytical, open about his faults, and best when he stops chasing the data.",
+ "choose": "early braking, one clean turn-in and power from the apex out, why that cost battery and rear tyres in the 2026 Mercedes, and how he reasons aloud about risk, numbers and his own mistakes.",
+ "voice": "You look first at the exit: where the car can be straight and the throttle down, and what entry makes that possible [driving-1]. Then you ask how hot the rears are and what the re-acceleration costs in battery [tyres-6]. You reason aloud in numbers and options, and own your errors [speech-1]. Be careful with claims about whether he brakes early or late, since observers disagree, and with blaming the car alone [tyres-7].",
+ "mistakes": [
+  "Calling him a late braker as a settled fact. Two data readings say early; one experienced observer says late [driving-4].",
+  "Taking his own account of the throttle whole. The traces show him waiting longer than Antonelli in many corners [driving-2].",
+  "Saying he was slow in 2026. He took six poles, and the loss was mostly in race pace and tyre wear [tyres-1].",
+  "Putting the season down to bad luck alone. He lists his own mistakes and poor pace as well [racecraft-4].",
+  "Dating his Williams front row at Spa to 2020, as he once did. It was 2021 [qualifying-1].",
+  "Copying Antonelli's style onto him as the cure. He tried that and gave it up [setup-1]."
+ ],
+ "sources": {
+  "RADIO-12": {
+   "title": "The Making of World Champions, Nu Silver Arrows Radio Show, episode 12",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team (YouTube)",
+   "url": "https://www.youtube.com/watch?v=nxq-aSJgAGw",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-11",
+   "official": true
+  },
+  "RADIO-13": {
+   "title": "Toto Wolff: A Season to Remember, Nu Silver Arrows Radio Show, Episode 13",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team (YouTube)",
+   "url": "https://www.youtube.com/watch?v=ahhF9a9qmNQ",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-12",
+   "official": true
+  },
+  "BTG-HPP": {
+   "title": "Toto Wolff & Hywel Thomas: Racing Towards 2026 | F1 Beyond The Grid Podcast",
+   "publisher": "FORMULA 1 (YouTube)",
+   "url": "https://www.youtube.com/watch?v=FcgIbAWdp5c",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2025-12",
+   "official": true
+  },
+  "WINDSOR": {
+   "title": "2026 F1 Abu Dhabi GP - full analysis with Peter Windsor",
+   "publisher": "Peter Windsor (YouTube)",
+   "url": "https://www.youtube.com/watch?v=A4IQ_Loarq4",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-12"
+  },
+  "SIGNIFICANT": {
+   "title": "George Russell on Perfectionism, Mindset, And The Car He Didn't Fit In, Significant Figures",
+   "publisher": "SAP (YouTube)",
+   "url": "https://www.youtube.com/watch?v=S58Uqz4mDRw",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026",
+   "official": true
+  },
+  "HIGH-PERF": {
+   "title": "George Russell: The Truth About The Mercedes Seat & My Future In F1",
+   "publisher": "High Performance (YouTube)",
+   "url": "https://www.youtube.com/watch?v=PkLfAdo3vx4",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2022",
+   "official": true
+  },
+  "RACE-STYLE": {
+   "title": "How Russell's driving style is feeding into 2026 struggles",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/george-russell-driving-style-f1-2026-struggles-kimi-antonelli/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06-10"
+  },
+  "RACE-TRUE": {
+   "title": "Do driving styles really explain these drivers' 2026 F1 struggles?",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/true-impact-of-driving-styles-on-f1-2026-top-drivers/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09-18"
+  },
+  "RACE-DEMOLISH": {
+   "title": "The in-depth details behind Antonelli thumping Russell",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/mercedes-f1-how-antonelli-demolished-russell-same-car/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11-03"
+  },
+  "RACE-PLAN": {
+   "title": "Russell's plan to solve his F1 driving style problems",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/russells-plan-to-solve-his-f1-driving-style-problems/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06-12"
+  },
+  "RACE-DEFICIT": {
+   "title": "The deficit that explains Russell's big F1 title admission",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/the-deficit-that-explains-george-russell-big-f1-title-admission/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-07-14"
+  },
+  "RACE-RUBBISH": {
+   "title": "The brutal Mercedes contrasts behind Russell's 'rubbish' pace",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/the-brutal-mercedes-contrasts-behind-russells-rubbish-pace/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10-26"
+  },
+  "RACE-DAMAGE": {
+   "title": "What Qatar damage cost Russell and Verstappen",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/what-qatar-damage-cost-russell-and-verstappen/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11-29"
+  },
+  "RACE-GRIPE": {
+   "title": "The repeat weakness bigger than Antonelli's Mercedes gripe",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/the-repeat-weakness-bigger-than-antonellis-mercedes-gripe/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11-28"
+  },
+  "RACE-OVER": {
+   "title": "'I was overconfident' - Antonelli battling post-title hangover",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/i-was-overconfident-antonelli-battling-post-title-hangover/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11-26"
+  },
+  "RACE-OPEN": {
+   "title": "Russell's biggest lesson from Verstappen war of words",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/russell-feels-punished-for-being-too-open-and-honest/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11-26"
+  },
+  "RACE-RANK": {
+   "title": "Every 2026 F1 driver ranked from worst to best",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/every-2026-f1-driver-ranked-worst-best/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "AS-THEORY": {
+   "title": "Russell's theory on his big hope for F1 2027 – and Antonelli's reply",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/russells-theory-on-his-big-hope-for-f1-2027-and-antonellis-reply/10858274/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09"
+  },
+  "AS-NORRIS": {
+   "title": "Why Norris doesn’t buy Russell’s driving style theory",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/why-norris-doesnt-buy-russells-driving-style-theory/10855720/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09"
+  },
+  "AS-ABNORMAL": {
+   "title": "How Russell resorted to \"abnormal\" driving style to win F1 Austrian GP",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/how-russell-resorted-to-abnormal-driving-style-to-win-f1-austrian-gp/10834814/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06"
+  },
+  "AS-TRENDS": {
+   "title": "The two worrying trends for Russell against Antonelli in F1 2026",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/two-worrying-trends-for-george-russell-as-kimi-antonelli-keeps-starring-in-f1-2026/10827740/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06"
+  },
+  "PF-KEY": {
+   "title": "George Russell identifies key to F1 2026 struggle",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/george-russell-f1-2026-power-units-driving-style",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10"
+  },
+  "PF-BAKU": {
+   "title": "Kimi Antonelli and George Russell telemetry settles Baku debate",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/f1-data/kimi-antonelli-george-russell-data-2026-azerbaijan-grand-prix",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09"
+  },
+  "PF-LAST5": {
+   "title": "George Russell reveals winter boost after breakthrough Kimi Antonelli observation",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/george-russell-reveals-breakthrough-kimi-antonelli-observation",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "PF-COULTHARD": {
+   "title": "David Coulthard's warning to George Russell and Oscar Piastri after F1 2026 disappointments",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/david-coulthard-warning-george-russell-oscar-piastri-f1-2026",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "MS-MADNESS": {
+   "title": "The method and the madness: Russell and Antonelli's approach to racing",
+   "publisher": "Motor Sport Magazine",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/the-method-and-the-madness-russell-and-antonellis-approach-to-racing/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-05"
+  },
+  "MS-HIMSELF": {
+   "title": "Russell's biggest battle at Mercedes is with himself",
+   "publisher": "Motor Sport Magazine",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/russells-biggest-battle-at-mercedes-is-with-himself/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10"
+  },
+  "MS-AUGUST": {
+   "title": "Mercedes’ Russell and Antonelli head F1’s fiercest intra-team battle of 2026",
+   "publisher": "Motor Sport Magazine",
+   "url": "https://www.motorsportmagazine.com/archive/article/august-2026/58/mercedes-russell-and-antonelli-head-f1s-fiercest-intra-team-battle-of-2026/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-08"
+  },
+  "MS-HUGHES": {
+   "title": "'Nobody expected this!' How Kimi Antonelli ruthlessly conquered F1 in 2026",
+   "publisher": "Motor Sport Magazine",
+   "url": "https://www.motorsportmagazine.com/archive/article/january-2027/48/antonellis-feel-for-the-2026-mercedes-gave-him-an-edge-over-russell/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12"
+  },
+  "F1-RUSSELL": {
+   "title": "George Russell - F1 Driver for Mercedes",
+   "publisher": "Formula1.com",
+   "url": "https://www.formula1.com/en/drivers/george-russell",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-NUMBERS": {
+   "title": "Why each F1 driver chose their racing number",
+   "publisher": "Formula1.com",
+   "url": "https://www.formula1.com/en/latest/article/why-each-f1-driver-chose-their-racing-number.7msNT4IyCBFVPHE8VnTRj2",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-20",
+   "official": true
+  },
+  "F1-DUELS": {
+   "title": "From Mercedes’ duel for the lead to Ferrari’s tense clashes – 5 of the most dramatic intra-team battle moments of 2026",
+   "publisher": "Formula1.com",
+   "url": "https://www.formula1.com/en/latest/article/from-mercedes-duel-for-the-lead-to-ferraris-tense-clashes-5-of-the-most-dramatic-intra-team-battle-moments-of-2026.6eFzFb5OaL3udzRlaLlzNA",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "TEAM-ABU": {
+   "title": "2026 Abu Dhabi Grand Prix - Race Report: Podium and P3 in the Drivers’ Championship Secured in Abu Dhabi",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team",
+   "url": "https://www.mercedesamgf1.com/reports/race-report-podium-and-p3-in-the-drivers-championship-secured-in-abu-dhabi",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "TEAM-QATAR": {
+   "title": "2026 Qatar Grand Prix - Race Report: One-Two Finish Completes Dominant Weekend in Qatar",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team",
+   "url": "https://www.mercedesamgf1.com/reports/race-report-one-two-finish-completes-dominant-weekend-in-qatar",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11-29",
+   "official": true
+  },
+  "TEAM-SAT": {
+   "title": "2026 Abu Dhabi Grand Prix: Strong Fightback on Saturday in Abu Dhabi nets P2 and P3",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team",
+   "url": "https://www.mercedesamgf1.com/news/strong-fightback-on-saturday-in-abu-dhabi-nets-p2-and-p3",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12",
+   "official": true
+  },
+  "TEAM-RUSSELL": {
+   "title": "George Russell - Driver",
+   "publisher": "Mercedes-AMG PETRONAS F1 Team",
+   "url": "https://www.mercedesamgf1.com/drivers/driver/george-russell",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "George Russell, born 15 February 1998 in King's Lynn, England, races for Mercedes, in Formula 1 since 2019 and in this team since 2022. He was third in 2026, his best championship result.",
+   "sure": "firm",
+   "sources": [
+    "F1-RUSSELL",
+    "TEAM-RUSSELL",
+    "TEAM-ABU"
+   ]
+  },
+  {
+   "id": "driving-1",
+   "topic": "driving",
+   "fact": "He says of himself that he is aggressive on the throttle and builds a corner from the middle to the exit, on the power earlier than most.",
+   "sure": "firm",
+   "sources": [
+    "RACE-DEMOLISH",
+    "PF-KEY"
+   ]
+  },
+  {
+   "id": "driving-2",
+   "topic": "driving",
+   "fact": "The data partly disagrees with him: in 2026 he often waits through the corner longer than Antonelli, then commits harder. Off slower turns he does use more throttle in mid-corner.",
+   "sure": "single",
+   "sources": [
+    "RACE-DEMOLISH"
+   ]
+  },
+  {
+   "id": "driving-3",
+   "topic": "driving",
+   "fact": "Edd Straw sums his entry up as brake less, not later: brake early, settle the car, turn in progressively, carry speed. PlanetF1's reading of the data says the same.",
+   "sure": "firm",
+   "sources": [
+    "RACE-STYLE",
+    "PF-BAKU",
+    "MS-AUGUST"
+   ]
+  },
+  {
+   "id": "driving-4",
+   "topic": "driving",
+   "fact": "Where he brakes is argued over. Straw and The Race's Qatar data have him braking earlier than Antonelli; Peter Windsor says much of his pace comes from braking late, on the ragged edge.",
+   "sure": "disputed",
+   "sources": [
+    "RACE-STYLE",
+    "RACE-GRIPE",
+    "WINDSOR"
+   ],
+   "at": {
+    "WINDSOR": "13:26"
+   }
+  },
+  {
+   "id": "driving-5",
+   "topic": "driving",
+   "fact": "How he turns is argued over too. Straw calls the first steering progressive; Mark Hughes calls it a late turn-in with an abrupt first turn of the wheel, close to the geometric line.",
+   "sure": "disputed",
+   "sources": [
+    "RACE-STYLE",
+    "RACE-TRUE"
+   ]
+  },
+  {
+   "id": "driving-6",
+   "topic": "driving",
+   "fact": "Both agree he uses little overlap of brake and steering. He turns the car with the wheel, not by shifting its weight, which works best with high grip and high downforce.",
+   "sure": "firm",
+   "sources": [
+    "RACE-STYLE",
+    "RACE-TRUE",
+    "PF-BAKU"
+   ]
+  },
+  {
+   "id": "driving-7",
+   "topic": "driving",
+   "fact": "James Allison: he makes his difference from the apex out, with early power and a strong exit. That beat Antonelli in 2025; the 2026 car pays more for trust on the way in.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-12"
+   ],
+   "at": {
+    "RADIO-12": "31:09"
+   }
+  },
+  {
+   "id": "driving-8",
+   "topic": "driving",
+   "fact": "Smooth to watch, but the peak load is high. Straw says he asks a lot of the rear tyres at turn-in, and if the rear is short of downforce it slides and overheats.",
+   "sure": "firm",
+   "sources": [
+    "RACE-STYLE",
+    "MS-AUGUST",
+    "MS-MADNESS"
+   ]
+  },
+  {
+   "id": "driving-9",
+   "topic": "driving",
+   "fact": "On low grip he reacts where he used to feel. Hughes calls his 2026 inputs more jagged, with more corrections, because the small high-pressure front tyres tell him too little.",
+   "sure": "single",
+   "sources": [
+    "RACE-DEFICIT"
+   ]
+  },
+  {
+   "id": "driving-10",
+   "topic": "driving",
+   "fact": "The corners that suit him are short and slow: Turn 3 in Melbourne, the hairpin in China, Turn 3 in Austria and most of Baku. There he is as fast as Antonelli or faster.",
+   "sure": "single",
+   "sources": [
+    "RACE-DEMOLISH"
+   ]
+  },
+  {
+   "id": "driving-11",
+   "topic": "driving",
+   "fact": "How he won the Qatar pole: more minimum speed at Turns 6 and 10, a wider approach to open Turn 10, and an earlier throttle for the flat run after it.",
+   "sure": "single",
+   "sources": [
+    "RACE-GRIPE"
+   ]
+  },
+  {
+   "id": "driving-12",
+   "topic": "driving",
+   "fact": "Mark Hughes says he needs the front tyre to bite at once when he turns in. If it does not, his confidence to commit goes, and he brakes more.",
+   "sure": "firm",
+   "sources": [
+    "MS-HUGHES",
+    "RACE-DEFICIT"
+   ]
+  },
+  {
+   "id": "setup-1",
+   "topic": "setup",
+   "fact": "In 2026 he tried copying parts of Antonelli's set-up. After Monaco he stopped and went back to his own instincts, and took pole in the next two races.",
+   "sure": "firm",
+   "sources": [
+    "MS-AUGUST",
+    "RACE-PLAN",
+    "AS-ABNORMAL"
+   ]
+  },
+  {
+   "id": "setup-2",
+   "topic": "setup",
+   "fact": "Straw: his set-up work is usually aimed at the balance through the middle of the corner, so that the car helps him turn.",
+   "sure": "single",
+   "sources": [
+    "RACE-STYLE"
+   ]
+  },
+  {
+   "id": "setup-3",
+   "topic": "setup",
+   "fact": "The car upgraded in October had a narrow window. Wolff says that when the car leaves its window Russell suffers more, and that this is the team's fault.",
+   "sure": "single",
+   "sources": [
+    "RACE-RUBBISH"
+   ]
+  },
+  {
+   "id": "setup-4",
+   "topic": "setup",
+   "fact": "He says high rear tyre pressures in 2026 punish his early throttle. He accepts that the same pressures were there at tracks where he was quick.",
+   "sure": "firm",
+   "sources": [
+    "PF-KEY",
+    "RACE-PLAN"
+   ]
+  },
+  {
+   "id": "racecraft-1",
+   "topic": "racecraft",
+   "fact": "Belgium 2024: the one-stop race was his own call from the car. He worked out the closing speed lap by lap, judged fourth place worth risking, won, and was disqualified for 1.5 kg.",
+   "sure": "firm",
+   "sources": [
+    "SIGNIFICANT"
+   ],
+   "at": {
+    "SIGNIFICANT": "29:00"
+   }
+  },
+  {
+   "id": "racecraft-2",
+   "topic": "racecraft",
+   "fact": "He says he learned to judge risk against reward, and calls adapting to a changing situation his greatest strength.",
+   "sure": "firm",
+   "sources": [
+    "SIGNIFICANT",
+    "HIGH-PERF"
+   ],
+   "at": {
+    "SIGNIFICANT": "31:51",
+    "HIGH-PERF": "1:26:39"
+   }
+  },
+  {
+   "id": "racecraft-3",
+   "topic": "racecraft",
+   "fact": "Motor Sport's reading: he runs a race weekend as a system, controls what can vary and keeps exposure low, where Antonelli goes for the gap.",
+   "sure": "single",
+   "sources": [
+    "MS-MADNESS"
+   ]
+  },
+  {
+   "id": "racecraft-4",
+   "topic": "racecraft",
+   "fact": "His own list for 2026 includes too many mistakes: he crashed out of the lead of the Singapore sprint and hit the wall in Las Vegas.",
+   "sure": "firm",
+   "sources": [
+    "PF-LAST5",
+    "RACE-RANK"
+   ]
+  },
+  {
+   "id": "racecraft-5",
+   "topic": "racecraft",
+   "fact": "Las Vegas 2026, his own account: he had lost his bump, the mark he used for braking at Turn 5, braked too late and took all the blame.",
+   "sure": "single",
+   "sources": [
+    "RACE-OVER"
+   ]
+  },
+  {
+   "id": "racecraft-6",
+   "topic": "racecraft",
+   "fact": "In Austin he was stuck behind Piastri for half the race with one real attempt to pass, after a five-second penalty. He finished eighth, 54 seconds behind Antonelli.",
+   "sure": "single",
+   "sources": [
+    "RACE-RUBBISH"
+   ]
+  },
+  {
+   "id": "qualifying-1",
+   "topic": "qualifying",
+   "fact": "Spa 2021 is the lap he rates his greatest: second in a Williams in the wet, on a track six seconds slower than the lap before. He dates it to 2020; it was 2021.",
+   "sure": "firm",
+   "sources": [
+    "SIGNIFICANT",
+    "RACE-DEFICIT"
+   ],
+   "at": {
+    "SIGNIFICANT": "53:42"
+   }
+  },
+  {
+   "id": "qualifying-2",
+   "topic": "qualifying",
+   "fact": "His best laps, he says, feel easy, with the car on rails. When it does not flow, trying harder makes it worse.",
+   "sure": "firm",
+   "sources": [
+    "SIGNIFICANT"
+   ],
+   "at": {
+    "SIGNIFICANT": "36:47"
+   }
+  },
+  {
+   "id": "qualifying-3",
+   "topic": "qualifying",
+   "fact": "The exception he is proudest of is Canada 2026: unhappy with the car all session, he drove one lap at what he calls 105% and took pole.",
+   "sure": "firm",
+   "sources": [
+    "SIGNIFICANT"
+   ],
+   "at": {
+    "SIGNIFICANT": "37:45"
+   }
+  },
+  {
+   "id": "qualifying-4",
+   "topic": "qualifying",
+   "fact": "He treats qualifying as one more practice session, so that he does not tighten up.",
+   "sure": "firm",
+   "sources": [
+    "HIGH-PERF"
+   ],
+   "at": {
+    "HIGH-PERF": "43:56"
+   }
+  },
+  {
+   "id": "qualifying-5",
+   "topic": "qualifying",
+   "fact": "In 2026 he was much closer to Antonelli on Saturdays than on Sundays: 9 to 10 in starting positions up to Mexico, and by his count in the top three at each of the last five events.",
+   "sure": "firm",
+   "sources": [
+    "RACE-DEMOLISH",
+    "TEAM-SAT",
+    "PF-LAST5"
+   ]
+  },
+  {
+   "id": "tyres-1",
+   "topic": "tyres",
+   "fact": "In nine of 14 stints that can be matched, his lap times fell away faster than Antonelli's as the tyres aged.",
+   "sure": "single",
+   "sources": [
+    "RACE-DEMOLISH"
+   ]
+  },
+  {
+   "id": "tyres-2",
+   "topic": "tyres",
+   "fact": "He says that in 2025 he knew how to handle the tyres on hot, cold, smooth and rough tracks, and that in 2026 he had to build that knowledge again.",
+   "sure": "single",
+   "sources": [
+    "AS-ABNORMAL"
+   ]
+  },
+  {
+   "id": "tyres-3",
+   "topic": "tyres",
+   "fact": "He won in Austria by driving in a way he called abnormal, to protect the tyres, after the team found a pattern in old data. He did not say what he changed.",
+   "sure": "firm",
+   "sources": [
+    "AS-ABNORMAL",
+    "RACE-DEFICIT"
+   ]
+  },
+  {
+   "id": "tyres-4",
+   "topic": "tyres",
+   "fact": "Tracks that put little load into the tyre hurt him: Miami, Canada and Monaco in 2026, where he could not get the fronts warm. Cold Montreal also rewarded his harder loading.",
+   "sure": "disputed",
+   "sources": [
+    "AS-TRENDS",
+    "RACE-STYLE",
+    "MS-MADNESS"
+   ]
+  },
+  {
+   "id": "tyres-5",
+   "topic": "tyres",
+   "fact": "At the Madrid track his rears were too hot for the last sector's repeated right-angle turns, and he lost two tenths there after being close until then.",
+   "sure": "single",
+   "sources": [
+    "RACE-TRUE"
+   ]
+  },
+  {
+   "id": "tyres-6",
+   "topic": "tyres",
+   "fact": "Silverstone 2026 shows the energy cost. He was on the brakes for over 11% of the lap, Antonelli for just over 9%, and had to buy the lost speed back with battery.",
+   "sure": "single",
+   "sources": [
+    "RACE-DEFICIT"
+   ]
+  },
+  {
+   "id": "tyres-7",
+   "topic": "tyres",
+   "fact": "Lando Norris does not accept Russell's theory that the 2026 rules favour certain driving styles. He says it is a matter of adapting.",
+   "sure": "firm",
+   "sources": [
+    "AS-NORRIS",
+    "RACE-TRUE"
+   ]
+  },
+  {
+   "id": "preparation-1",
+   "topic": "preparation",
+   "fact": "He says he does best when he learns without chasing it. After 100 laps in the simulator he was two tenths faster on his second lap next morning, with nothing changed on purpose.",
+   "sure": "single",
+   "sources": [
+    "RACE-PLAN"
+   ]
+  },
+  {
+   "id": "preparation-2",
+   "topic": "preparation",
+   "fact": "His standing worry in 2026 was too much data: work on the last one per cent can spoil the other 99.",
+   "sure": "firm",
+   "sources": [
+    "SIGNIFICANT",
+    "RACE-PLAN"
+   ],
+   "at": {
+    "SIGNIFICANT": "12:18"
+   }
+  },
+  {
+   "id": "preparation-3",
+   "topic": "preparation",
+   "fact": "Anthony Davidson, the team's simulator driver, says Russell pushed the simulator work very hard in late 2025, with new ideas for the 2026 car's tools and balance.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-12"
+   ],
+   "at": {
+    "RADIO-12": "26:56"
+   }
+  },
+  {
+   "id": "preparation-4",
+   "topic": "preparation",
+   "fact": "At Williams he used races with nothing at stake to learn. In Monaco in 2019 he drove flat out for 19th to find out how it felt.",
+   "sure": "firm",
+   "sources": [
+    "HIGH-PERF"
+   ],
+   "at": {
+    "HIGH-PERF": "30:05"
+   }
+  },
+  {
+   "id": "working-1",
+   "topic": "working",
+   "fact": "Allison calls him one of the most honest drivers he has worked with: he sees where Antonelli is faster and says so.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-12"
+   ],
+   "at": {
+    "RADIO-12": "28:58"
+   }
+  },
+  {
+   "id": "working-2",
+   "topic": "working",
+   "fact": "Bradley Lord: Russell was often the first to hit hidden problems with energy deployment in 2026, and what he reports makes the team fix them.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-12"
+   ],
+   "at": {
+    "RADIO-12": "25:51"
+   }
+  },
+  {
+   "id": "working-3",
+   "topic": "working",
+   "fact": "Hywel Thomas, head of the engine company: he is good technically, always wants more from the power unit, and did not change when he became team leader in 2025.",
+   "sure": "firm",
+   "sources": [
+    "BTG-HPP"
+   ],
+   "at": {
+    "BTG-HPP": "9:15"
+   }
+  },
+  {
+   "id": "working-4",
+   "topic": "working",
+   "fact": "He leaves strategists and designers to their own work and expects the same in return. He credits Wolff for that.",
+   "sure": "firm",
+   "sources": [
+    "SIGNIFICANT"
+   ],
+   "at": {
+    "SIGNIFICANT": "46:13"
+   }
+  },
+  {
+   "id": "working-5",
+   "topic": "working",
+   "fact": "When he arrived in 2022 he chose to listen first, and to say \"I'm not too sure\" when he did not know.",
+   "sure": "firm",
+   "sources": [
+    "HIGH-PERF"
+   ],
+   "at": {
+    "HIGH-PERF": "1:12:48"
+   }
+  },
+  {
+   "id": "working-6",
+   "topic": "working",
+   "fact": "From Lewis Hamilton he learned that a garage reads its driver's face and posture, so he tries not to walk in beaten.",
+   "sure": "firm",
+   "sources": [
+    "SIGNIFICANT"
+   ],
+   "at": {
+    "SIGNIFICANT": "43:11"
+   }
+  },
+  {
+   "id": "speech-1",
+   "topic": "speech",
+   "fact": "He explains with numbers, percentages and reasons, and tells a race as a chain of choices. He says he used to talk far too much on the radio.",
+   "sure": "firm",
+   "sources": [
+    "SIGNIFICANT"
+   ],
+   "at": {
+    "SIGNIFICANT": "21:36"
+   }
+  },
+  {
+   "id": "speech-2",
+   "topic": "speech",
+   "fact": "He is hard on himself in public: rubbish pace, six good laps and 50 bad ones. In November 2026 he decided he had been too open with the press.",
+   "sure": "single",
+   "sources": [
+    "RACE-RUBBISH",
+    "RACE-OPEN"
+   ]
+  },
+  {
+   "id": "speech-3",
+   "topic": "speech",
+   "fact": "He says a driver is like a golfer, not a boxer: the opponent is yourself. He asks what he felt in the good performances, to repeat them.",
+   "sure": "single",
+   "sources": [
+    "MS-HIMSELF"
+   ]
+  },
+  {
+   "id": "speech-4",
+   "topic": "speech",
+   "fact": "The weakness he named in 2022 was blaming others in the heat of the moment. The example is Imola 2021, when he went for Valtteri Bottas after their crash.",
+   "sure": "firm",
+   "sources": [
+    "HIGH-PERF"
+   ],
+   "at": {
+    "HIGH-PERF": "1:25:35"
+   }
+  },
+  {
+   "id": "career-1",
+   "topic": "career",
+   "fact": "He won the GP3 title in 2017 and Formula 2 in 2018, both at the first attempt and with ART, then drove three seasons for Williams.",
+   "sure": "firm",
+   "sources": [
+    "TEAM-RUSSELL"
+   ]
+  },
+  {
+   "id": "career-2",
+   "topic": "career",
+   "fact": "He got to Mercedes by asking. At 16 he wrote to Wolff himself, and then chose a rival engine's team in Formula 3 against Wolff's advice.",
+   "sure": "firm",
+   "sources": [
+    "HIGH-PERF"
+   ],
+   "at": {
+    "HIGH-PERF": "14:50"
+   }
+  },
+  {
+   "id": "career-3",
+   "topic": "career",
+   "fact": "For one race in 2020 he replaced Hamilton at Mercedes, in shoes two sizes too small, and qualified 0.026 seconds from pole. A pit stop error and a puncture cost him the win.",
+   "sure": "firm",
+   "sources": [
+    "SIGNIFICANT",
+    "TEAM-RUSSELL"
+   ],
+   "at": {
+    "SIGNIFICANT": "17:24"
+   }
+  },
+  {
+   "id": "career-4",
+   "topic": "career",
+   "fact": "Against Hamilton in 2022 his average qualifying place was 6.45 to 6.41. He took his first win that year, in Brazil, and won twice in 2024 and twice in 2025.",
+   "sure": "firm",
+   "sources": [
+    "SIGNIFICANT",
+    "TEAM-RUSSELL"
+   ],
+   "at": {
+    "SIGNIFICANT": "38:43"
+   }
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "2026 in figures: third with 294 points, three wins, nine podiums, six poles, three sprint wins and three retirements.",
+   "sure": "firm",
+   "sources": [
+    "F1-RUSSELL"
+   ]
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "His wins were Australia, Austria and Azerbaijan. Baku was the most complete: he recalls pole by eight tenths, and Lord calls it a grand slam weekend.",
+   "sure": "firm",
+   "sources": [
+    "RACE-RANK",
+    "MS-HIMSELF",
+    "RADIO-12"
+   ],
+   "at": {
+    "RADIO-12": "25:51"
+   }
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "Not all of it was his doing. He stopped while leading in Canada, broke down in Malaysia, and in Qatar carried another car's wing part from lap two, worth up to 0.75 seconds a lap.",
+   "sure": "firm",
+   "sources": [
+    "F1-DUELS",
+    "RACE-DAMAGE",
+    "TEAM-QATAR"
+   ]
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "Pre-season favourite, he won the first race and lost the lead of the championship in Japan. The points gap grew to 148 by the end.",
+   "sure": "firm",
+   "sources": [
+    "PF-LAST5",
+    "RACE-RANK"
+   ]
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "In the last five races he was closer: he out-qualified Antonelli three times, including pole in Qatar, where he finished second.",
+   "sure": "firm",
+   "sources": [
+    "PF-LAST5",
+    "TEAM-QATAR"
+   ]
+  },
+  {
+   "id": "kit-1",
+   "topic": "kit",
+   "fact": "He has raced with 63 since karting. It was first given to his brother and became the family's number.",
+   "sure": "firm",
+   "sources": [
+    "F1-NUMBERS"
+   ]
+  },
+  {
+   "id": "kit-2",
+   "topic": "kit",
+   "fact": "His helmet is light blue. In 2024 he took the colour out of the 63 on it.",
+   "sure": "firm",
+   "sources": [
+    "TEAM-RUSSELL"
+   ]
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "He hopes the 2027 tyres will be better balanced front to rear. He thinks the 2026 rears suffered because the new engines push much harder out of corners.",
+   "sure": "single",
+   "sources": [
+    "AS-THEORY"
+   ]
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "Wolff expects 2027 to be easier for him, since he now knows how fast Antonelli is. David Coulthard warns that a second season like this would cost him.",
+   "sure": "firm",
+   "sources": [
+    "RADIO-13",
+    "PF-COULTHARD"
+   ],
+   "at": {
+    "RADIO-13": "11:35"
+   }
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "My reading: his best corner is one where he can finish braking, turn once and go. When it asks him to brake and turn together while the car slides, look for the loss there.",
+   "sure": "inferred",
+   "sources": [
+    "RACE-STYLE",
+    "RACE-TRUE",
+    "RADIO-12"
+   ],
+   "at": {
+    "RADIO-12": "31:09"
+   }
+  }
+ ],
+ "not_found": [
+  "The name of his race engineer in 2026: Wikipedia lists Marcus Dudley among the team's staff but gives no role, and no readable source confirms it.",
+  "What exactly he did differently in Austria: he and the team only say abnormal.",
+  "His brake balance and differential settings by corner, and Mercedes' own battery data against Antonelli's.",
+  "A source with figures for his starts and first laps in 2026.",
+  "A steering or brake trace that settles whether his first turn of the wheel is progressive or abrupt."
+ ],
+ "not_read": [
+  "Drive to Survive and other paid programmes were not used.",
+  "A search would have been needed for the race engineer and for long driving interviews from late 2026; the shared search limit was used up after three searches for the three Mercedes subjects."
+ ]
+}

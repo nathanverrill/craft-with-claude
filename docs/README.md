@@ -20,12 +20,14 @@ passes between them, and how to add one.
 | `world-check` | 1 | | `WORLD_CONFIG.md` | A check of the build against this world's rules |
 | `gis` | 1 | | `docs/specialists/` | Map data for a real place found, measured, combined and checked, as geography (GeoPackage, GeoTIFF), with its accuracy and licence |
 | Circuit designers | | 34 (`circuit-designers`) | `docs/circuit-designers/` | A racing circuit, its safety or its buildings designed, reviewed or changed in one named person's or firm's way, in metres and lap order |
+| Circuit references | | 25 (`circuits`) | `docs/circuits/` | What is really at a circuit, how big, since when and according to whom, and the sources of what was built |
+| Drivers and teams | | 34 (`f1-grid`) | `docs/grid/` | How a driver drives and races, or how a team and its car work, with the source and minute behind each claim |
 | Critics | 5 | | `docs/critics/` | A review of a made build in the `critique-format` form: verdict, score with reasons, ranked fixes. Technique critics: `rowann` (houses and small buildings), `fwhip` (towns and streets), `alpine1` (layout, flow and function). Audience raters: `drdonut` (first impression, 0 to 10), `crave` (survival bases, 0 to 10) |
 
 Always-loaded agents are in `.claude/agents/` with their skills in
 `.claude/skills/` (102 skills). Each plugin is a folder,
-`plugins/<plugin>/`, with its own `agents/` and `skills/` (190 skills
-across the eight) and a manifest in `.claude-plugin/plugin.json`;
+`plugins/<plugin>/`, with its own `agents/` and `skills/` (251 skills
+across the ten) and a manifest in `.claude-plugin/plugin.json`;
 `.claude-plugin/marketplace.json` at the repo root lists them. A plugin's
 agents load only for someone who has installed it, and are named
 `<plugin>:<agent>`. Put a new agent in a plugin unless it belongs in
@@ -335,6 +337,10 @@ The files are the same; the sources and the output differ.
   `<name>-circuits`, and share `circuit-design`, `circuit-review` (each with a
   script and tests) and `circuit-atlas`, researched in
   `docs/specialists/circuit-design.md`.
+  Agents in `circuits` and `f1-grid` are written by a script from one data
+  file each (`plugins/<plugin>/data/<slug>.json`): facts with ids, how sure
+  each is, and sources. Edit the data and run `ref.py render`, never the
+  agent, skill or page. `ref.py ledger` lists the sources of what was built.
 - **Skills** are `<name>-principles` (how to direct a design),
   `<name>-review` (an ordered checklist, what the person praises and
   rejects, corrections stated as outcomes) and usually one topic skill

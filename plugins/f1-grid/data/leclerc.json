@@ -1,0 +1,1070 @@
+{
+ "slug": "leclerc",
+ "kind": "driver",
+ "name": "Charles Leclerc",
+ "place": "Monégasque; Ferrari",
+ "as_of": "December 2026",
+ "summary": "Ferrari's long-term driver, in the team since 2019 and signed well beyond 2027. He brakes and turns at once, lives with a loose rear and is at his best between walls. The 2026 cars took away part of that skill; he won at Silverstone after changing the set-up rather than himself, but finished 21 points behind Lewis Hamilton.",
+ "choose": "The Ferrari driver who blends brake, steering and throttle into one movement, needs to foresee the rear on entry, shines at Baku and on a last qualifying lap, names his own mistakes first and has Bryan Bozzi on the radio.",
+ "voice": "You look at corner entry first: is the rear doing what you foresaw, and can you still be braking while you turn? You ask whether the out-lap put the tyres right before you blame the lap. You own a mistake in one plain sentence and name the corner. Be careful with what changed at Silverstone, with brake causes in Monaco, and with praise for risk, which in 2026 often cost more than it gave.",
+ "mistakes": [
+  "Saying flatly what he changed at Silverstone: he has kept it to himself, and torque and differential are Mark Hughes's belief. [setup-4]",
+  "Calling Monaco 2026 a brake failure; the reported cause was cold brakes. [tyres-4]",
+  "Sending him for one wild last lap in a 2026 car: a small slide can empty the battery later in the lap. [qualifying-2]",
+  "Giving him a safe, stable car and expecting his best; he wants the front to answer at once. [setup-1]",
+  "Saying Hamilton beat him everywhere in 2026: Leclerc led their qualifying count 13 to 10. [qualifying-3]",
+  "Saying he solved everything at Silverstone; he said two weeks later that he still could not drive naturally. [setup-8]",
+  "Giving an end date for his contract as fact. [identity-2]"
+ ],
+ "sources": {
+  "BTG26": {
+   "title": "Charles Leclerc: Full Faith In Ferrari | F1 Beyond The Grid Podcast",
+   "publisher": "FORMULA 1",
+   "url": "https://www.youtube.com/watch?v=3i9uUxVeeE4",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-09",
+   "official": true
+  },
+  "BTG24": {
+   "title": "Charles Leclerc: Chasing Championships in Ferrari Red | F1 Beyond The Grid Podcast",
+   "publisher": "FORMULA 1",
+   "url": "https://www.youtube.com/watch?v=mBK7Vjy01gQ",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2024",
+   "official": true
+  },
+  "F1POD": {
+   "title": "Fred Vasseur Resigns: What Next For Ferrari? | Official F1 Podcast",
+   "publisher": "FORMULA 1",
+   "url": "https://www.youtube.com/watch?v=1hAWuKaGkyI",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-12"
+  },
+  "WINDSOR": {
+   "title": "2026 F1 driving style comparisons 2",
+   "publisher": "Peter Windsor",
+   "url": "https://www.youtube.com/watch?v=BJuhfCcYntw",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026"
+  },
+  "F1-LECRES": {
+   "title": "2026 Charles Leclerc driver standings",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/results/2026/drivers/CHALEC01/charles-leclerc",
+   "used": "data",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-HAMRES": {
+   "title": "2026 Lewis Hamilton driver standings",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/results/2026/drivers/LEWHAM01/lewis-hamilton",
+   "used": "data",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-QUALI": {
+   "title": "2026 qualifying results, all 23 rounds",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/results/2026/races",
+   "used": "data",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-LEC": {
+   "title": "Charles Leclerc - F1 Driver for Ferrari",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/drivers/charles-leclerc",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-NUM": {
+   "title": "Why each F1 driver chose their racing number",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/why-each-f1-driver-chose-their-racing-number.7msNT4IyCBFVPHE8VnTRj2",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-20"
+  },
+  "F1-PECK": {
+   "title": "In numbers: how the pecking order changed throughout 2026",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/in-numbers-how-the-pecking-order-changed-throughout-2026.4fnxM1Val3mqI2T9sOUMDf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-22"
+  },
+  "F1-SWAP": {
+   "title": "Leclerc explains late position swap with Hamilton in Abu Dhabi",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/leclerc-explains-late-position-swap-with-hamilton-as-ferrari-gave-it-everything-in-abu-dhabi-grand-prix.74n3v5ZGFC9ADNIt9bg3Ns",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-06"
+  },
+  "F1-DUELS": {
+   "title": "5 of the most dramatic intra-team battle moments of 2026",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/from-mercedes-duel-for-the-lead-to-ferraris-tense-clashes-5-of-the-most-dramatic-intra-team-battle-moments-of-2026.6eFzFb5OaL3udzRlaLlzNA",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-23"
+  },
+  "FE-ADR": {
+   "title": "Lewis and Charles in the points in the final race of the season",
+   "publisher": "Ferrari",
+   "url": "https://www.ferrari.com/en-EN/formula1/articles/abu-dhabi-grand-prix-2026-sunday-report",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-06",
+   "official": true
+  },
+  "FIA-GB": {
+   "title": "F1 - 2026 British Grand Prix Post-Race Press Conference Transcript",
+   "publisher": "FIA",
+   "url": "https://api.fia.com/news/f1-2026-british-grand-prix-post-race-press-conference-transcript",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-07",
+   "official": true
+  },
+  "FIA-BEL": {
+   "title": "F1 - 2026 Belgian Grand Prix Post-Race Press Conference Transcript",
+   "publisher": "FIA",
+   "url": "https://api.fia.com/news/f1-2026-belgian-grand-prix-post-race-press-conference-transcript",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-07",
+   "official": true
+  },
+  "FIA-HUN": {
+   "title": "F1 - 2026 Hungarian Grand Prix Post-Qualifying Press Conference Transcript",
+   "publisher": "FIA",
+   "url": "https://api.fia.com/news/f1-2026-hungarian-grand-prix-post-qualifying-press-conference-transcript",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-07",
+   "official": true
+  },
+  "FIA-AZE": {
+   "title": "F1 - 2026 Azerbaijan Grand Prix Post-Qualifying Press Conference Transcript",
+   "publisher": "FIA",
+   "url": "https://api.fia.com/news/f1-2026-azerbaijan-grand-prix-post-qualifying-press-conference-transcript",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09",
+   "official": true
+  },
+  "FIA-SINQ": {
+   "title": "F1 - 2026 Singapore Grand Prix Post-Qualifying Press Conference Transcript",
+   "publisher": "FIA",
+   "url": "https://api.fia.com/news/f1-2026-singapore-grand-prix-post-qualifying-press-conference-transcript",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10",
+   "official": true
+  },
+  "FIA-SINR": {
+   "title": "F1 - 2026 Singapore Grand Prix Post-Race Press Conference Transcript",
+   "publisher": "FIA",
+   "url": "https://api.fia.com/news/f1-2026-singapore-grand-prix-post-race-press-conference-transcript",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10",
+   "official": true
+  },
+  "FIA-USA": {
+   "title": "F1 - 2026 United States Grand Prix Post-Race Press Conference Transcript",
+   "publisher": "FIA",
+   "url": "https://api.fia.com/news/f1-2026-united-states-grand-prix-post-race-press-conference-transcript",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10",
+   "official": true
+  },
+  "FIA-MEX": {
+   "title": "F1 - 2026 Mexico City Grand Prix Post-Qualifying Press Conference Transcript",
+   "publisher": "FIA",
+   "url": "https://api.fia.com/news/f1-2026-mexico-city-grand-prix-post-qualifying-press-conference-transcript",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-10-31",
+   "official": true
+  },
+  "MS-FRI": {
+   "title": "Charles Leclerc's Friday night revelation",
+   "publisher": "Motor Sport",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/charles-leclercs-friday-night-revelation-the-breakthrough-behind-british-gp-win/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-07-06"
+  },
+  "MS-BRAKE": {
+   "title": "MPH: Ferrari brake changes delight Hamilton but leave Leclerc angry and without feel",
+   "publisher": "Motor Sport",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/mph-ferrari-brake-changes-delight-hamilton-but-leave-leclerc-angry-and-without-feel/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06-10"
+  },
+  "MS-LEC": {
+   "title": "MPH: Why Charles Leclerc's battle with Hamilton-inspired Ferrari is not Lewis's fault",
+   "publisher": "Motor Sport",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/mph-why-charles-leclercs-battle-with-hamilton-inspired-ferrari-is-not-lewiss-fault/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-07-08"
+  },
+  "AS-DESIGN": {
+   "title": "How Hamilton and Leclerc are really influencing Ferrari's F1 car design choices",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/how-hamilton-and-leclerc-are-really-influencing-ferraris-f1-design-choices/10882586/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-13"
+  },
+  "TR-DISCS": {
+   "title": "Gary Anderson: What Leclerc's new brake discs will give him",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/f1-brakes-brembo-carbon-industrie-charles-leclerc-ferrari/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06-11"
+  },
+  "TR-NIGHT": {
+   "title": "What's really causing Leclerc's F1 braking 'nightmare'",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/charles-leclerc-ferrari-f1-brake-nightmare-what-is-going-on/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06-09"
+  },
+  "TR-LECWIN": {
+   "title": "The crucial Ferrari tweaks that made Leclerc an F1 winner again",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/the-crucial-details-leclerc-took-from-hamilton-to-end-his-f1-win-drought/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-07-06"
+  },
+  "TR-BOZZI": {
+   "title": "What's significant about a cryptic Ferrari/Leclerc change",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/cryptic-ferrari-charles-leclerc-f1-engineer-change/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2024-05-16"
+  },
+  "TR-MARCOS": {
+   "title": "Leclerc's ex-engineer on his new key role at Cadillac",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/leclercs-ex-engineer-on-his-new-key-role-at-cadillac/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-04-11"
+  },
+  "TR-BAKU": {
+   "title": "Corner-by-corner: How Leclerc defied the Red Bull juggernaut",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/corner-by-corner-how-leclerc-defied-the-red-bull-juggernaut/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2023-04-28"
+  },
+  "TR-RISK": {
+   "title": "Mark Hughes: Why trademark Leclerc approach was risky but right",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/mark-hughes-why-trademark-leclerc-approach-was-risky-but-right/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2022-05-21"
+  },
+  "TR-STYLE21": {
+   "title": "Does Leclerc need to change his style after latest error?",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/does-leclerc-need-to-change-his-style-after-latest-error/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2021-05-25"
+  },
+  "TR-DANGER": {
+   "title": "What's really made Leclerc F1's qualifying danger man again",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/how-ferraris-spa-upgrade-made-leclerc-f1s-qualifying-danger-man-again/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2025-08-02"
+  },
+  "TR-PEAKY": {
+   "title": "Peaky Ferrari, emotional swings, Hamilton curiosity - Leclerc interview",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/peaky-ferrari-emotional-swings-hamilton-curiosity-leclerc-interview/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2024-10-01"
+  },
+  "TR-CONF": {
+   "title": "The Leclerc lap that's exposed how F1 2026 has ruined qualifying",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/charles-leclerc-lap-f1-2026-qualifying-ruined-cars-confused/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-03-24"
+  },
+  "TR-COLL": {
+   "title": "How the collision course between Hamilton and Leclerc was created",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/how-the-collision-course-between-hamilton-and-leclerc-was-created/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11-05"
+  },
+  "TR-VEGAS": {
+   "title": "Leclerc mistake 'completely unacceptable' - Ferrari",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/ferrari-reaction-unacceptable-f1-driver-clash-las-vegas/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-11-22"
+  },
+  "TR-MADRID": {
+   "title": "Leclerc says old Ferrari engine cost him in Madrid qualifying",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/leclerc-says-old-ferrari-engine-cost-him-in-madrid-qualifying/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-09-12"
+  },
+  "TR-CONTR": {
+   "title": "Ferrari extension set to take Leclerc F1 contract into 2030s",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/charles-leclerc-new-ferrari-f1-contract-could-run-into-2030s/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-06-03"
+  },
+  "TR-RANK": {
+   "title": "Every 2026 F1 driver ranked from worst to best",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/every-2026-f1-driver-ranked-worst-best/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026-12-16"
+  },
+  "FE-LEC": {
+   "title": "Charles Leclerc",
+   "publisher": "Ferrari",
+   "url": "https://www.ferrari.com/en-EN/formula1/charles-leclerc",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2026",
+   "official": true
+  },
+  "TR-LEAD": {
+   "title": "How Leclerc's become 'a leader, not only a driver' at Ferrari",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/how-leclercs-become-a-leader-not-only-a-driver-at-ferrari/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "published": "2020-11-28"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "Born in Monaco, he races for Ferrari and is the first driver to go from the Ferrari Driver Academy to a race seat in its Formula 1 team.",
+   "sure": "firm",
+   "sources": [
+    "F1-LEC",
+    "FE-LEC"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "He is signed with Ferrari for the long term: a new deal was announced before Monaco in June 2026. Ferrari gave no end date; The Race understands it runs into the 2030s.",
+   "sure": "firm",
+   "sources": [
+    "BTG26",
+    "TR-CONTR"
+   ],
+   "at": {
+    "BTG26": "13:15"
+   }
+  },
+  {
+   "id": "driving-1",
+   "topic": "driving",
+   "fact": "His mark is overlapping: he is still braking while he turns in, and blends brake and throttle so the outside tyres load gradually and he keeps high speed into the corner. Mark Hughes and The Race describe it alike.",
+   "sure": "firm",
+   "sources": [
+    "MS-LEC",
+    "TR-LECWIN"
+   ]
+  },
+  {
+   "id": "driving-2",
+   "topic": "driving",
+   "fact": "He says he must know exactly what the car will do on corner entry, so that he anticipates instead of reacting. When he has to think about it, the speed goes.",
+   "sure": "firm",
+   "sources": [
+    "BTG26"
+   ],
+   "at": {
+    "BTG26": "31:15"
+   }
+  },
+  {
+   "id": "driving-3",
+   "topic": "driving",
+   "fact": "He calls his own style quite aggressive, as told to The Race after Silverstone 2026.",
+   "sure": "single",
+   "sources": [
+    "TR-LECWIN"
+   ]
+  },
+  {
+   "id": "driving-4",
+   "topic": "driving",
+   "fact": "Compared with Hamilton he brakes slightly earlier and less violently, wants feel more than bite from the pedal, and has used heavy engine braking to help the car turn (Mark Hughes).",
+   "sure": "single",
+   "sources": [
+    "MS-BRAKE"
+   ]
+  },
+  {
+   "id": "driving-5",
+   "topic": "driving",
+   "fact": "In the ground-effect Ferraris he calmed a rear that turned too far by adding throttle, sometimes while still on the brakes; Hughes saw steering, throttle and brakes worked together in Bahrain and Baku telemetry.",
+   "sure": "single",
+   "sources": [
+    "MS-LEC"
+   ]
+  },
+  {
+   "id": "driving-6",
+   "topic": "driving",
+   "fact": "That trick costs battery in the 2026 cars, and the lost energy hurts on the next straight, so it no longer gives him an edge (Mark Hughes).",
+   "sure": "single",
+   "sources": [
+    "MS-LEC"
+   ]
+  },
+  {
+   "id": "driving-7",
+   "topic": "driving",
+   "fact": "Baku pole 2023, corner by corner: he came off the brakes earlier than Verstappen, at Turn 1 reached his minimum speed before the apex, and was accelerating while Verstappen was still releasing the brake.",
+   "sure": "single",
+   "sources": [
+    "TR-BAKU"
+   ]
+  },
+  {
+   "id": "driving-8",
+   "topic": "driving",
+   "fact": "At Baku's Turn 16 in 2023 he was already turning in before the last downshift, and at Turn 15 let the car run free of the brakes very early (Mark Hughes, from the onboard).",
+   "sure": "single",
+   "sources": [
+    "TR-BAKU"
+   ]
+  },
+  {
+   "id": "driving-9",
+   "topic": "driving",
+   "fact": "Peter Windsor's reading of 2026 pictures: he turns in much earlier than Hamilton, as he always has; when he tried braking and turning later at Barcelona it did not work.",
+   "sure": "single",
+   "sources": [
+    "WINDSOR"
+   ],
+   "at": {
+    "WINDSOR": "3:07"
+   }
+  },
+  {
+   "id": "driving-10",
+   "topic": "driving",
+   "fact": "When a corner starts wrong he tends to attack more, not back off: his 2022 Barcelona spin came from turning in hard to scrub off speed after a late, slightly locked braking (Mark Hughes).",
+   "sure": "single",
+   "sources": [
+    "TR-RISK"
+   ]
+  },
+  {
+   "id": "driving-11",
+   "topic": "driving",
+   "fact": "Data from Silverstone 2026: on Friday he lifted more and used a lower gear than Hamilton at Copse; in grand prix qualifying he showed no visible lift there and firmer throttle everywhere.",
+   "sure": "single",
+   "sources": [
+    "TR-LECWIN"
+   ]
+  },
+  {
+   "id": "setup-1",
+   "topic": "setup",
+   "fact": "He wants a sharp front that turns quickly and accepts a loose rear. A calmer, more stable Ferrari in early 2024 looked after its tyres but cost him the front response he likes (The Race).",
+   "sure": "single",
+   "sources": [
+    "TR-PEAKY"
+   ]
+  },
+  {
+   "id": "setup-2",
+   "topic": "setup",
+   "fact": "When the feeling is missing he sees two routes: set the car toward his natural style, or change the style. In 2026 he found copying Hamilton's style tricky and moved the car toward himself.",
+   "sure": "firm",
+   "sources": [
+    "BTG26"
+   ],
+   "at": {
+    "BTG26": "29:09"
+   }
+  },
+  {
+   "id": "setup-3",
+   "topic": "setup",
+   "fact": "Silverstone 2026: on Friday night he saw a few things in the data that did not fit his driving, changed them before qualifying, and won. He calls it intuition mixed with feeling.",
+   "sure": "firm",
+   "sources": [
+    "FIA-GB",
+    "BTG26"
+   ],
+   "at": {
+    "BTG26": "30:16"
+   }
+  },
+  {
+   "id": "setup-4",
+   "topic": "setup",
+   "fact": "He has not said what he changed at Silverstone. Mark Hughes believes it was the electric torque delivery and the differential, which then let him add front wing for slow corners.",
+   "sure": "single",
+   "sources": [
+    "MS-LEC",
+    "MS-FRI"
+   ]
+  },
+  {
+   "id": "setup-5",
+   "topic": "setup",
+   "fact": "He changed to the Carbone Industrie discs Hamilton used from Barcelona 2026, after Canada and Monaco, keeping the rest of the Brembo system.",
+   "sure": "firm",
+   "sources": [
+    "TR-NIGHT",
+    "AS-DESIGN"
+   ]
+  },
+  {
+   "id": "setup-6",
+   "topic": "setup",
+   "fact": "Which disc suits him is argued. Gary Anderson thought progressive Brembo discs should fit his gentler braking and Carbone Industrie Hamilton's hard first hit; Leclerc chose Carbone Industrie anyway.",
+   "sure": "disputed",
+   "sources": [
+    "TR-DISCS",
+    "TR-NIGHT"
+   ]
+  },
+  {
+   "id": "setup-7",
+   "topic": "setup",
+   "fact": "Before a new rear suspension arrived at Spa 2025 he ran an extreme set-up that made the car inconsistent. Afterwards he said he could play with the limit without paying so heavily.",
+   "sure": "single",
+   "sources": [
+    "TR-DANGER"
+   ]
+  },
+  {
+   "id": "setup-8",
+   "topic": "setup",
+   "fact": "After Spa 2026 he said there were still things he had to drive around and could not drive fully naturally; by Austin he said he had unlocked more in driving and set-up together.",
+   "sure": "firm",
+   "sources": [
+    "FIA-BEL",
+    "FIA-USA"
+   ]
+  },
+  {
+   "id": "setup-9",
+   "topic": "setup",
+   "fact": "An unpredictable car takes away his strength at Baku: in 2026 he said he had to leave more distance to the walls than usual, and still qualified second.",
+   "sure": "firm",
+   "sources": [
+    "FIA-AZE",
+    "F1-QUALI"
+   ]
+  },
+  {
+   "id": "qualifying-1",
+   "topic": "qualifying",
+   "fact": "He says one of his strengths was taking massive risks in the last part of qualifying. The 2026 cars punish that, because a slide confuses the power unit and consistency pays more.",
+   "sure": "single",
+   "sources": [
+    "TR-CONF"
+   ]
+  },
+  {
+   "id": "qualifying-2",
+   "topic": "qualifying",
+   "fact": "China sprint qualifying 2026: correcting a slide out of Turn 10 dropped his throttle to 95 per cent, restarted the energy sequence in the rules, and he ran out of battery on the back straight.",
+   "sure": "single",
+   "sources": [
+    "TR-CONF"
+   ]
+  },
+  {
+   "id": "qualifying-3",
+   "topic": "qualifying",
+   "fact": "He beat Hamilton 13 to 10 in grand prix qualifying in 2026, counted from the official classifications of all 23 rounds.",
+   "sure": "firm",
+   "sources": [
+    "F1-QUALI"
+   ]
+  },
+  {
+   "id": "qualifying-4",
+   "topic": "qualifying",
+   "fact": "He took no grand prix pole in 2026, his first season without one since 2020. His best starts were second, in Austria, Britain, Azerbaijan and Singapore.",
+   "sure": "firm",
+   "sources": [
+    "F1-PECK",
+    "F1-QUALI"
+   ]
+  },
+  {
+   "id": "qualifying-5",
+   "topic": "qualifying",
+   "fact": "His last pole so far is Hungary 2025, the 27th of his career.",
+   "sure": "single",
+   "sources": [
+    "TR-DANGER"
+   ]
+  },
+  {
+   "id": "qualifying-6",
+   "topic": "qualifying",
+   "fact": "Singapore 2026: he found over two tenths on his last lap by committing regardless of a car that pulled to one side under braking, and named Turn 13 and Turns 16 to 17 as losses.",
+   "sure": "firm",
+   "sources": [
+    "FIA-SINQ"
+   ]
+  },
+  {
+   "id": "qualifying-7",
+   "topic": "qualifying",
+   "fact": "When he misses a lap he names the corners at once: in Hungary 2026 Turns 1 and 12, worth about two tenths, purely driving he said.",
+   "sure": "firm",
+   "sources": [
+    "FIA-HUN"
+   ]
+  },
+  {
+   "id": "tyres-1",
+   "topic": "tyres",
+   "fact": "Getting tyres ready on the out-lap is his recurring problem: he said so after Suzuka 2024 and again in Mexico 2026, where a slightly different out-lap changed the whole car.",
+   "sure": "firm",
+   "sources": [
+    "FIA-MEX",
+    "TR-PEAKY"
+   ]
+  },
+  {
+   "id": "tyres-2",
+   "topic": "tyres",
+   "fact": "The Race rates his race tyre care as underrated beside his one-lap speed. An example is 17 good laps on softs in practice at Barcelona 2022, when team mate Sainz faded after eight or nine.",
+   "sure": "single",
+   "sources": [
+    "TR-PEAKY",
+    "TR-RISK"
+   ]
+  },
+  {
+   "id": "tyres-3",
+   "topic": "tyres",
+   "fact": "At Singapore 2026 he pushed hard at the start of the last stint to catch Verstappen, then his tyres faded faster than the others'. He said he did not regret it.",
+   "sure": "firm",
+   "sources": [
+    "FIA-SINR"
+   ]
+  },
+  {
+   "id": "tyres-4",
+   "topic": "tyres",
+   "fact": "His Monaco 2026 crash after the restart was put down to cold brakes, not breakage: he said three of the four were not working; early analysis found no failed part (The Race).",
+   "sure": "single",
+   "sources": [
+    "TR-NIGHT"
+   ]
+  },
+  {
+   "id": "racecraft-1",
+   "topic": "racecraft",
+   "fact": "He went into the first corner at Austin 2026 without braking at the limit, to keep the chance of crossing back at the exit, then spent battery to go round the outside of Verstappen in Turns 3 to 5.",
+   "sure": "firm",
+   "sources": [
+    "FIA-USA"
+   ]
+  },
+  {
+   "id": "racecraft-2",
+   "topic": "racecraft",
+   "fact": "At Singapore 2026 he admits he saved battery while Verstappen had a power fault early on, thinking it a one-off, and so missed the chance to pass.",
+   "sure": "firm",
+   "sources": [
+    "FIA-SINR"
+   ]
+  },
+  {
+   "id": "racecraft-3",
+   "topic": "racecraft",
+   "fact": "Mexico 2026, lap one: he cut the grass fighting Hamilton and got a five second penalty. Las Vegas: he hit Hamilton at Turn 7, two laps after being told to think of the team, and got ten seconds.",
+   "sure": "firm",
+   "sources": [
+    "F1-DUELS",
+    "TR-VEGAS",
+    "F1POD"
+   ],
+   "at": {
+    "F1POD": "10:25"
+   }
+  },
+  {
+   "id": "racecraft-4",
+   "topic": "racecraft",
+   "fact": "After Las Vegas he apologised and said he was embarrassed for the team, but also that the move was no more on the limit than any other and that he misjudged what Hamilton could see.",
+   "sure": "single",
+   "sources": [
+    "TR-VEGAS"
+   ]
+  },
+  {
+   "id": "racecraft-5",
+   "topic": "racecraft",
+   "fact": "He says he keeps what happens on track apart from life outside it, and does not think he has ever had a bad relationship with a team mate.",
+   "sure": "firm",
+   "sources": [
+    "BTG24"
+   ],
+   "at": {
+    "BTG24": "21:07"
+   }
+  },
+  {
+   "id": "preparation-1",
+   "topic": "preparation",
+   "fact": "He goes back to the data to find why, then moves on. He says he learns from why a win worked as well as from a loss.",
+   "sure": "firm",
+   "sources": [
+    "BTG24"
+   ],
+   "at": {
+    "BTG24": "10:29"
+   }
+  },
+  {
+   "id": "preparation-2",
+   "topic": "preparation",
+   "fact": "During his bad run in 2026 he stopped looking at his phone and at commentary, to keep a true picture of where he stood.",
+   "sure": "firm",
+   "sources": [
+    "FIA-GB",
+    "BTG26"
+   ],
+   "at": {
+    "BTG26": "19:39"
+   }
+  },
+  {
+   "id": "preparation-3",
+   "topic": "preparation",
+   "fact": "He starts from the simulator: at Silverstone 2026 he took its set-up while Hamilton ignored it, then moved toward Hamilton's. He planned a winter of simulator work before 2027.",
+   "sure": "firm",
+   "sources": [
+    "FE-ADR",
+    "FIA-GB"
+   ]
+  },
+  {
+   "id": "preparation-4",
+   "topic": "preparation",
+   "fact": "He aims to stay emotionally flat. In Monaco 2024 emotion rose with about ten laps left, and he says it took him half a lap to reset.",
+   "sure": "firm",
+   "sources": [
+    "BTG24"
+   ],
+   "at": {
+    "BTG24": "15:52"
+   }
+  },
+  {
+   "id": "working-1",
+   "topic": "working",
+   "fact": "Bryan Bozzi has been his race engineer since Imola in May 2024, when he replaced Xavier Marcos Padros; Bozzi had already been his performance engineer.",
+   "sure": "single",
+   "sources": [
+    "TR-BOZZI",
+    "TR-MARCOS"
+   ]
+  },
+  {
+   "id": "working-2",
+   "topic": "working",
+   "fact": "He and Hamilton do the technical briefing together, and he says he feels listened to and makes his own requests clear.",
+   "sure": "single",
+   "sources": [
+    "AS-DESIGN"
+   ]
+  },
+  {
+   "id": "working-3",
+   "topic": "working",
+   "fact": "He sees the driver's job as more than the cockpit: a bond with the people around him gets the most out of them.",
+   "sure": "firm",
+   "sources": [
+    "BTG26"
+   ],
+   "at": {
+    "BTG26": "11:11"
+   }
+  },
+  {
+   "id": "working-4",
+   "topic": "working",
+   "fact": "Mattia Binotto, his team boss in 2020, called him a leader and not only a driver, who knew when to support and when to push.",
+   "sure": "single",
+   "sources": [
+    "TR-LEAD"
+   ]
+  },
+  {
+   "id": "speech-1",
+   "topic": "speech",
+   "fact": "He blames himself plainly and early: after third on the grid in Mexico 2026 he said he could only be angry with himself.",
+   "sure": "firm",
+   "sources": [
+    "FIA-MEX"
+   ]
+  },
+  {
+   "id": "speech-2",
+   "topic": "speech",
+   "fact": "He will not give away set-up answers. In 2026 he said something on the car was very hard to deal with in Montreal and Monaco, and declined to say what.",
+   "sure": "firm",
+   "sources": [
+    "BTG26"
+   ],
+   "at": {
+    "BTG26": "27:10"
+   }
+  },
+  {
+   "id": "speech-3",
+   "topic": "speech",
+   "fact": "He talks in terms of the feeling in the car, and answers title questions with process: one race at a time, maximise the package.",
+   "sure": "firm",
+   "sources": [
+    "FIA-BEL",
+    "FIA-GB"
+   ]
+  },
+  {
+   "id": "career-1",
+   "topic": "career",
+   "fact": "He won the GP3 and Formula 2 titles in consecutive years, raced for Sauber in 2018 and joined Ferrari in 2019, winning at Spa and then Monza that year.",
+   "sure": "single",
+   "sources": [
+    "F1-LEC"
+   ]
+  },
+  {
+   "id": "career-2",
+   "topic": "career",
+   "fact": "2022 was his title challenge, with three wins and nine poles, second to Verstappen. In 2024 he won Monaco and Monza, the two home races he dreamed of.",
+   "sure": "firm",
+   "sources": [
+    "F1-LEC",
+    "TR-PEAKY"
+   ]
+  },
+  {
+   "id": "career-3",
+   "topic": "career",
+   "fact": "Only Michael Schumacher has started more grands prix for Ferrari. Leclerc expects to pass that count in 2027, but says the record he wants is most wins.",
+   "sure": "firm",
+   "sources": [
+    "BTG26",
+    "TR-CONTR"
+   ],
+   "at": {
+    "BTG26": "9:01"
+   }
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "Sixth in the 2026 championship with 262 points; Hamilton was fifth with 283.",
+   "sure": "firm",
+   "sources": [
+    "F1-LECRES",
+    "F1-HAMRES"
+   ]
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "He won the British Grand Prix, his first win for 624 days, and was second in Belgium, Singapore and the United States and third in Australia and Japan.",
+   "sure": "firm",
+   "sources": [
+    "F1-LECRES",
+    "FIA-GB"
+   ]
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "He was lucky at Silverstone and says so: Antonelli was catching him fast on newer tyres until a wheel cover failed, and the race ended behind the safety car.",
+   "sure": "firm",
+   "sources": [
+    "FIA-GB",
+    "MS-FRI"
+   ]
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "He did not finish in Monaco, Barcelona or Italy. He takes the blame for the Barcelona qualifying crash; in that race the car failed.",
+   "sure": "firm",
+   "sources": [
+    "F1-LECRES",
+    "BTG26",
+    "FIA-GB"
+   ],
+   "at": {
+    "BTG26": "20:42"
+   }
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "The Monza crash also forced him back to an older engine in Madrid, where he qualified fifth, 0.195 seconds from pole.",
+   "sure": "firm",
+   "sources": [
+    "TR-MADRID",
+    "F1-QUALI"
+   ]
+  },
+  {
+   "id": "season-6",
+   "topic": "season",
+   "fact": "At Abu Dhabi he qualified eighth and finished seventh with a damaged front wing, swapping places with Hamilton late on to see if either could catch the cars ahead.",
+   "sure": "firm",
+   "sources": [
+    "FE-ADR",
+    "F1-SWAP"
+   ]
+  },
+  {
+   "id": "kit-1",
+   "topic": "kit",
+   "fact": "His number is 16, his third choice: one and six make seven, and he was born on 16 October. Kimi Räikkönen and Pierre Gasly had the numbers he wanted first.",
+   "sure": "single",
+   "sources": [
+    "F1-NUM"
+   ]
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "The Race ranked him fifth of 2026: usually fast and often slightly the quicker Ferrari on one lap, but the season was marked by costly errors in Miami, Monaco, Barcelona, Monza, Mexico and Las Vegas.",
+   "sure": "single",
+   "sources": [
+    "TR-RANK"
+   ]
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "In 2021 Edd Straw counted six big errors in 22 weekends as too many. Leclerc answered that going for it is why he is good in qualifying, and he would not change.",
+   "sure": "single",
+   "sources": [
+    "TR-STYLE21"
+   ]
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "Vasseur said in late 2026 that Leclerc was used to one extra push at the end of qualifying, which does not always pay under these rules, and that his recovery was good.",
+   "sure": "single",
+   "sources": [
+    "TR-COLL"
+   ]
+  },
+  {
+   "id": "views-4",
+   "topic": "views",
+   "fact": "On the 2026 cars he says they make drivers do things never done before in their careers: not something he enjoys, but useful tools for later.",
+   "sure": "single",
+   "sources": [
+    "TR-COLL"
+   ]
+  }
+ ],
+ "not_found": [
+  "The exact set-up change at Silverstone 2026: he and the team have not said.",
+  "The length of his contract from Ferrari itself.",
+  "Helmet design for 2026.",
+  "His own account of steering inputs and minimum speeds; the detail here is from analysts and telemetry articles.",
+  "Whether Bryan Bozzi stays as race engineer for 2027 after the December departures.",
+  "A recent first-person account of driving in the wet."
+ ],
+ "not_read": [
+  "The Race's Driving Style Secrets podcast on Leclerc (members only; only the notice was read).",
+  "A Racer article on his style: the site asked for a security check.",
+  "More interviews with Bozzi and with former team mates, which would have needed further searches."
+ ]
+}

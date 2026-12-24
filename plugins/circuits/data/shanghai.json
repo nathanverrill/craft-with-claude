@@ -1,0 +1,1138 @@
+{
+ "slug": "shanghai",
+ "name": "Shanghai International Circuit",
+ "place": "Jiading, Shanghai, China",
+ "as_of": "December 2026",
+ "summary": "A 5.451 km clockwise circuit of 2004 by Hermann Tilke's office, on piled-up former swamp north-west of Shanghai. It is known for two snail-shaped corner groups, a 1.2 km back straight into a hairpin, a grandstand with two bridges over the track, lotus-leaf roofs and team houses on a lake.",
+ "choose": "the clockwise circuit shaped like the character 上, with a tightening snail at Turns 1 to 4, a 1.2 km back straight to the Turn 14 hairpin, lotus-leaf stand roofs, twin lens-shaped bridges over the pit straight and lakeside team houses.",
+ "voice": "You care most about the two snails, the back straight and hairpin, and the main grandstand with its bridges. The best building source is a German architecture magazine from just before the opening in 2004, so say when a detail is that old. The land is nearly flat and every hill is man-made. Kerb colours and fence heights are not sourced, so ask for photographs.",
+ "mistakes": [
+  "Treating Turns 1 and 2 as two separate corners. It is one long right that keeps tightening [corners-1].",
+  "Making Turns 11 to 13 tighten as well. They open out [corners-9].",
+  "Putting the main grandstand on the pit side. It faces the pits from the other side of the track [start-pits-1].",
+  "Setting the lotus roofs all at one height. They alternate low and high and overlap [stands-7].",
+  "Putting the lotus roofs on the main grandstand. They are at the Turn 14 hairpin [stands-6].",
+  "Building real hills. The highest banks are about 7 m [elevation-3].",
+  "Reading the 12 m drop as certain. Another figure is under 7 m [elevation-1].",
+  "Using the 2004 to 2023 run-off with artificial grass. It was all removed in 2024 [runoff-3].",
+  "Drawing the character 上 exactly. The likeness is loose [identity-2]."
+ ],
+ "sources": {
+  "BAUWELT": {
+   "title": "Der Große Preis von China: Shanghai und die Formel-1-Rennstrecke (Bauwelt 25/2004)",
+   "publisher": "Bauwelt",
+   "url": "https://bauwelt.de/dl/793226/10792587_fad00f8f01.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SITE-GUIDE": {
+   "title": "上海国际赛车场 (long description of the circuit, corners and stands)",
+   "publisher": "6SQ forum",
+   "url": "https://www.6sq.net/question/302172",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SOHU-2004": {
+   "title": "上海赛道大模样已初现 九月开赛整装待发",
+   "publisher": "Sohu",
+   "url": "https://auto.sohu.com/2004/03/01/57/article219255794.shtml",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SINA-2004": {
+   "title": "关注上海赛车场：副看台亭亭而立“荷叶”状顶棚",
+   "publisher": "Sina",
+   "url": "http://f1.sina.com.cn/2004-03-01/1042792951.shtml",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MUSEUM": {
+   "title": "上海国际赛车场",
+   "publisher": "Shanghai Auto Museum",
+   "url": "https://www.shautomuseum.com/venues/info/around7",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "CITY": {
+   "title": "Shanghai International Circuit",
+   "publisher": "Shanghai Municipal Government",
+   "url": "https://english.shanghai.gov.cn/en-ScenicSpots/20240604/982f7320d1b542469c6ae795016f8933.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1": {
+   "title": "Chinese Grand Prix 2026, circuit page",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/racing/2026/china",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "PIRELLI-2026": {
+   "title": "The first Sprint of the season in Shanghai",
+   "publisher": "Pirelli",
+   "url": "https://press.pirelli.com/the-first-sprint-of-the-season-in-shanghai/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "PIRELLI-2025": {
+   "title": "A Chinese weekend that presents many challenges as well as something new",
+   "publisher": "Pirelli",
+   "url": "https://press.pirelli.com/a-chinese-weekend-that-presents-many-challenges-as-well-as-something-new/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RCI": {
+   "title": "Shanghai International Circuit",
+   "publisher": "RacingCircuits.info",
+   "url": "https://www.racingcircuits.info/asia/china/shanghai-international-circuit.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "GPBLOG": {
+   "title": "Shanghai circuit has been resurfaced",
+   "publisher": "GPblog",
+   "url": "https://www.gpblog.com/en/news/333317/shanghai-circuit-has-been-resurfaced-ahead-of-chinese-grand-prix.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "PLANETF1": {
+   "title": "Shanghai International Circuit guide",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/tracks/shanghai-international-circuit",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MCLAREN": {
+   "title": "Chinese Grand Prix",
+   "publisher": "McLaren Racing",
+   "url": "https://www.mclaren.com/racing/formula-1/2026/chinese-grand-prix/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MERCEDES": {
+   "title": "Chinese Grand Prix 2026",
+   "publisher": "Mercedes F1",
+   "url": "https://www.mercedesamgf1.com/races/chinese-grand-prix-2026",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MOTORSPORT-2009": {
+   "title": "Don't shoot the architect (interview with Hermann Tilke)",
+   "publisher": "Motor Sport Magazine",
+   "url": "https://www.motorsportmagazine.com/archive/article/november-2009/65/dont-shoot-architect/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RACEFANS-2024": {
+   "title": "RaceFans round-up, 18 April 2024: bumps eased at Shanghai",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2024/04/18/racefans-round-up-18-04-7/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SPEEDCAFE-2024": {
+   "title": "Chinese GP track 'painted', not resurfaced, ahead of F1 return",
+   "publisher": "Speedcafe",
+   "url": "https://speedcafe.com/chinese-gp-track-painted-not-resurfaced-ahead-of-f1-return/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "PITPASS-2017": {
+   "title": "Changes to Shanghai track for 2017",
+   "publisher": "Pitpass",
+   "url": "https://www.pitpass.com/58697/Changes-to-Shanghai-track-for-2017",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MCLAREN-2025": {
+   "title": "The Chinese GP briefing, 2025",
+   "publisher": "McLaren Racing",
+   "url": "https://www.mclaren.com/racing/formula-1/2025/chinese-grand-prix/the-chinese-gp-briefing-powered-by-google-cloud/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1DEST": {
+   "title": "Visiting the Shanghai International Circuit",
+   "publisher": "F1 Destinations",
+   "url": "https://f1destinations.com/shanghai-international-circuit/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "WIKI": {
+   "title": "Shanghai International Circuit",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/Shanghai_International_Circuit",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-ZH": {
+   "title": "上海国际赛车场",
+   "publisher": "Wikipedia (Chinese)",
+   "url": "https://zh.wikipedia.org/wiki/%E4%B8%8A%E6%B5%B7%E5%9B%BD%E9%99%85%E8%B5%9B%E8%BD%A6%E5%9C%BA",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-DE": {
+   "title": "Shanghai International Circuit",
+   "publisher": "Wikipedia (German)",
+   "url": "https://de.wikipedia.org/wiki/Shanghai_International_Circuit",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-GP2024": {
+   "title": "2024 Chinese Grand Prix",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/2024_Chinese_Grand_Prix",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-METRO": {
+   "title": "上海赛车场站",
+   "publisher": "Wikipedia (Chinese)",
+   "url": "https://zh.wikipedia.org/wiki/%E4%B8%8A%E6%B5%B7%E8%B5%9B%E8%BD%A6%E5%9C%BA%E7%AB%99",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "OSM": {
+   "title": "OpenStreetMap map data around the Shanghai International Circuit",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "The Grand Prix lap is 5.451 km, with 16 numbered corners, driven clockwise.",
+   "sure": "firm",
+   "sources": [
+    "F1",
+    "PIRELLI-2026",
+    "BAUWELT"
+   ],
+   "as_of": "2026",
+   "note": "Early descriptions count 14 bends, seven each way. Clockwise is from Bauwelt."
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "The lap is drawn after the Chinese character 上 (shang), the first in the city's name, meaning up or above. The match is loose.",
+   "sure": "firm",
+   "sources": [
+    "CITY",
+    "BAUWELT",
+    "F1",
+    "RCI"
+   ]
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "It is a permanent, purpose-built circuit in Anting, Jiading district, north-west of the city, on a site of 5.3 km².",
+   "sure": "firm",
+   "sources": [
+    "CITY",
+    "RCI",
+    "MUSEUM"
+   ]
+  },
+  {
+   "id": "identity-4",
+   "topic": "identity",
+   "fact": "Hermann Tilke and Peter Wahl of Tilke GmbH designed the track and buildings, with Ulrich Merres leading the project and Shanghai Xian Dai as local partner.",
+   "sure": "single",
+   "sources": [
+    "BAUWELT"
+   ],
+   "as_of": "2004",
+   "note": "Many other sources confirm Tilke alone."
+  },
+  {
+   "id": "layout-1",
+   "topic": "layout",
+   "fact": "The back straight between Turns 13 and 14 is about 1.2 km long; the closest figure is 1,175 m.",
+   "sure": "firm",
+   "sources": [
+    "F1",
+    "RCI",
+    "SITE-GUIDE"
+   ],
+   "note": "Pirelli's 2026 text swaps the two straights by mistake; the longer one does not hold the grid."
+  },
+  {
+   "id": "layout-2",
+   "topic": "layout",
+   "fact": "The track is 14 m wide in general.",
+   "sure": "single",
+   "sources": [
+    "BAUWELT",
+    "SITE-GUIDE"
+   ],
+   "as_of": "2004"
+  },
+  {
+   "id": "layout-3",
+   "topic": "layout",
+   "fact": "Width varies from 13 to 15 m, growing to 20 m at the Turn 14 and 15 hairpin.",
+   "sure": "single",
+   "sources": [
+    "SITE-GUIDE"
+   ],
+   "note": "Chinese Wikipedia gives the same figures."
+  },
+  {
+   "id": "layout-4",
+   "topic": "layout",
+   "fact": "The pit straight runs west-south-west, about 256 degrees, and the back straight runs south-east, about 147 degrees. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "layout-5",
+   "topic": "layout",
+   "fact": "The whole lap fits in a box of about 1,230 m east to west by 1,080 m north to south. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "layout-6",
+   "topic": "layout",
+   "fact": "There are nine track configurations in all, among them shorter loops and a motorcycle version of Turns 5 and 6.",
+   "sure": "firm",
+   "sources": [
+    "CITY",
+    "RCI"
+   ],
+   "note": "The count is the city government's; the versions are from RacingCircuits.info."
+  },
+  {
+   "id": "corners-1",
+   "topic": "corners",
+   "fact": "Turns 1 and 2 are one long right-hander that tightens like a snail shell, from a radius of 93.9 m to 31.8 m by Turn 3.",
+   "sure": "single",
+   "sources": [
+    "SITE-GUIDE"
+   ],
+   "note": "The shape is confirmed by Bauwelt and Formula 1. Only the radii rest on one page."
+  },
+  {
+   "id": "corners-2",
+   "topic": "corners",
+   "fact": "The right-hander of Turns 1 and 2 turns through about 300 degrees and the left of Turns 3 and 4 back through about 240 degrees. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-3",
+   "topic": "corners",
+   "fact": "The road climbs to Turn 1 and drops to the apex of Turn 2.",
+   "sure": "single",
+   "sources": [
+    "SITE-GUIDE",
+    "PLANETF1"
+   ],
+   "note": "The climb is from the site guide, the drop from PlanetF1."
+  },
+  {
+   "id": "corners-4",
+   "topic": "corners",
+   "fact": "Turn 3 is a slow left hairpin, and Turn 4 carries on left while the car drifts out to the right.",
+   "sure": "single",
+   "sources": [
+    "PLANETF1"
+   ]
+  },
+  {
+   "id": "corners-5",
+   "topic": "corners",
+   "fact": "Turn 5 is only a slight right bend of about 21 degrees on the way to Turn 6. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-6",
+   "topic": "corners",
+   "fact": "Turn 6 is a right-hand hairpin of 18.7 m radius, with plenty of run-off.",
+   "sure": "single",
+   "sources": [
+    "SITE-GUIDE"
+   ],
+   "note": "The run-off is from Wikipedia. The hairpin itself is confirmed by PlanetF1."
+  },
+  {
+   "id": "corners-7",
+   "topic": "corners",
+   "fact": "Turns 7 and 8 are two long fast sweeps, left then right, each of about 125 degrees with a radius of 75 to 95 m. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Formula 1 and Pirelli confirm the fast S."
+  },
+  {
+   "id": "corners-8",
+   "topic": "corners",
+   "fact": "Turn 9 is a left of about 116 degrees and Turn 10 a gentler left of about 69 degrees, close together, leading on to a straight of about 400 m. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-9",
+   "topic": "corners",
+   "fact": "Turns 11 to 13 are a second snail in reverse: a tight left, then a long right that opens from a radius of 8.8 m to 120.55 m.",
+   "sure": "single",
+   "sources": [
+    "SITE-GUIDE"
+   ],
+   "note": "McLaren confirms the two snails. The 8.8 m is for the tightest line."
+  },
+  {
+   "id": "corners-10",
+   "topic": "corners",
+   "fact": "The long right of Turns 12 and 13 turns through about 290 degrees before the back straight. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-11",
+   "topic": "corners",
+   "fact": "Turn 13 is slightly banked, the bank starting on the way round from Turn 12.",
+   "sure": "firm",
+   "sources": [
+    "PIRELLI-2026",
+    "PLANETF1"
+   ],
+   "as_of": "2026",
+   "note": "No angle is given anywhere we read."
+  },
+  {
+   "id": "corners-12",
+   "topic": "corners",
+   "fact": "Turn 14 is the narrowest corner, a right-hand hairpin of 10.07 m radius at the end of the back straight.",
+   "sure": "single",
+   "sources": [
+    "SITE-GUIDE"
+   ],
+   "note": "The hairpin is confirmed by Formula 1, PlanetF1 and Sohu."
+  },
+  {
+   "id": "corners-13",
+   "topic": "corners",
+   "fact": "Turn 15 is a slight right bend just after the hairpin, hardly a corner.",
+   "sure": "single",
+   "sources": [
+    "PLANETF1"
+   ],
+   "note": "The map gives about 23 degrees."
+  },
+  {
+   "id": "corners-14",
+   "topic": "corners",
+   "fact": "Turn 16, the last corner, is a medium-fast left on to the pit straight.",
+   "sure": "single",
+   "sources": [
+    "PLANETF1",
+    "SITE-GUIDE"
+   ],
+   "note": "The map gives 60 to 70 degrees."
+  },
+  {
+   "id": "elevation-1",
+   "topic": "elevation",
+   "fact": "The height range is given as 6.7 m, from 4.5 m to 11.24 m above datum, or as a drop of 11 to 12 m through Turns 1 to 4.",
+   "sure": "disputed",
+   "sources": [
+    "WIKI-ZH",
+    "SITE-GUIDE",
+    "SOHU-2004"
+   ],
+   "note": "The second reading may mistake the top level, 11.24 m, for the drop. Wikipedia places the high point at Turn 2."
+  },
+  {
+   "id": "elevation-2",
+   "topic": "elevation",
+   "fact": "The steepest climb is 3 per cent and the steepest descent 8 per cent.",
+   "sure": "single",
+   "sources": [
+    "WIKI-ZH"
+   ]
+  },
+  {
+   "id": "elevation-3",
+   "topic": "elevation",
+   "fact": "All the hills are man-made, up to 7 m high, and run beside the track through most of the corners.",
+   "sure": "single",
+   "sources": [
+    "BAUWELT"
+   ],
+   "as_of": "2004"
+  },
+  {
+   "id": "start-pits-1",
+   "topic": "start-pits",
+   "fact": "The pits are on the inside of the lap, to the right of cars on the pit straight. The main grandstand faces them from the left. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "start-pits-2",
+   "topic": "start-pits",
+   "fact": "The pit building has 36 garages at ground level, with guest lounges above that overlook the grid.",
+   "sure": "single",
+   "sources": [
+    "SITE-GUIDE"
+   ]
+  },
+  {
+   "id": "start-pits-3",
+   "topic": "start-pits",
+   "fact": "The pit building is about 322 m long and 31 m deep, two storeys, 12 to 16 m high, with six glass boxes spaced along it. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Way 156328694 and parts 1371944280 to 1371944285. Heights are the map's own tags."
+  },
+  {
+   "id": "start-pits-4",
+   "topic": "start-pits",
+   "fact": "Race control is on the ground floor of a round glass tower beside the pits, with timekeeping above it.",
+   "sure": "single",
+   "sources": [
+    "SITE-GUIDE"
+   ],
+   "note": "Bauwelt confirms that race control is in one of the two glass cylinders on the pit side."
+  },
+  {
+   "id": "start-pits-5",
+   "topic": "start-pits",
+   "fact": "The pit exit rejoins on the inside just before Turn 1, and the pit entry leaves the track near Turn 16. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Way 107371138, about 755 m."
+  },
+  {
+   "id": "surface-1",
+   "topic": "surface",
+   "fact": "Track and pit lane were completely resurfaced in August 2024. The asphalt is smoother and gives more grip than before.",
+   "sure": "firm",
+   "sources": [
+    "PIRELLI-2026",
+    "PIRELLI-2025",
+    "RCI",
+    "GPBLOG"
+   ],
+   "as_of": "since 2024"
+  },
+  {
+   "id": "surface-2",
+   "topic": "surface",
+   "fact": "Before the 2024 race, bumps were ground and patched where the ground over tunnels had sunk.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "RACEFANS-2024",
+    "SPEEDCAFE-2024"
+   ],
+   "as_of": "2024",
+   "note": "The tunnels are from RacingCircuits.info. The others name Turns 1, 3 and 8."
+  },
+  {
+   "id": "surface-3",
+   "topic": "surface",
+   "fact": "The surface was painted or coated for the 2024 race, before the new asphalt was laid.",
+   "sure": "single",
+   "sources": [
+    "SPEEDCAFE-2024"
+   ],
+   "as_of": "April 2024"
+  },
+  {
+   "id": "surface-4",
+   "topic": "surface",
+   "fact": "About 173,000 m² of asphalt was laid when the track was built.",
+   "sure": "single",
+   "sources": [
+    "F1DEST"
+   ],
+   "as_of": "2015",
+   "note": "From a sign seen on the circuit tour."
+  },
+  {
+   "id": "kerbs-1",
+   "topic": "kerbs",
+   "fact": "Drivers use the kerbs at Turns 11 and 12, at the exit of Turn 14 and at the exit of Turn 16.",
+   "sure": "single",
+   "sources": [
+    "WIKI",
+    "SITE-GUIDE",
+    "PLANETF1"
+   ],
+   "note": "No source read gives their colours or shapes."
+  },
+  {
+   "id": "kerbs-2",
+   "topic": "kerbs",
+   "fact": "Sausage kerbs, long raised humps, were added at the apex of Turns 3, 11 and 16 for 2025.",
+   "sure": "single",
+   "sources": [
+    "MCLAREN-2025"
+   ],
+   "as_of": "March 2025",
+   "note": "Whether they were there in 2026 was not found."
+  },
+  {
+   "id": "kerbs-3",
+   "topic": "kerbs",
+   "fact": "The raised humps at the corner apexes before that were taken out in 2024.",
+   "sure": "firm",
+   "sources": [
+    "RACEFANS-2024",
+    "SPEEDCAFE-2024"
+   ],
+   "as_of": "2024",
+   "note": "So there were none for the 2024 race only."
+  },
+  {
+   "id": "kerbs-4",
+   "topic": "kerbs",
+   "fact": "In 2017 extra kerb pieces were set behind the kerbs at Turns 2, 3 and 12, about 3 m long, 1 m wide and 50 mm higher than the kerb.",
+   "sure": "single",
+   "sources": [
+    "PITPASS-2017"
+   ],
+   "as_of": "2017",
+   "note": "Not checked for today."
+  },
+  {
+   "id": "runoff-1",
+   "topic": "runoff",
+   "fact": "The run-off areas are wide throughout.",
+   "sure": "single",
+   "sources": [
+    "WIKI-DE"
+   ]
+  },
+  {
+   "id": "runoff-2",
+   "topic": "runoff",
+   "fact": "Gravel replaced asphalt on the outer edge of the run-off at Turns 12 and 16 in 2024.",
+   "sure": "firm",
+   "sources": [
+    "RACEFANS-2024",
+    "SPEEDCAFE-2024"
+   ],
+   "as_of": "since 2024",
+   "note": "Speedcafe confirms that run-off changed, not where. The site guide also puts gravel beyond the Turn 14 hairpin."
+  },
+  {
+   "id": "runoff-3",
+   "topic": "runoff",
+   "fact": "All artificial grass was taken out in 2024.",
+   "sure": "firm",
+   "sources": [
+    "RACEFANS-2024",
+    "SPEEDCAFE-2024"
+   ],
+   "as_of": "since 2024"
+  },
+  {
+   "id": "runoff-4",
+   "topic": "runoff",
+   "fact": "New debris fencing was put up in 2024.",
+   "sure": "single",
+   "sources": [
+    "RACEFANS-2024"
+   ],
+   "as_of": "since 2024",
+   "note": "Its height and place are not given."
+  },
+  {
+   "id": "runoff-5",
+   "topic": "runoff",
+   "fact": "In 2017 grass-crete, a concrete grid with grass, was laid round Turn 2 between the track and the asphalt run-off. Extra tyres went into the barriers at Turns 1 and 8.",
+   "sure": "single",
+   "sources": [
+    "PITPASS-2017"
+   ],
+   "as_of": "2017",
+   "note": "Not checked for today."
+  },
+  {
+   "id": "runoff-6",
+   "topic": "runoff",
+   "fact": "There is grass beside the track at Turn 7.",
+   "sure": "single",
+   "sources": [
+    "WIKI-GP2024"
+   ],
+   "as_of": "2024",
+   "note": "A patch of it caught fire in 2024."
+  },
+  {
+   "id": "runoff-7",
+   "topic": "runoff",
+   "fact": "Tyre walls run for 6.5 km in all, made from about 174,000 tyres.",
+   "sure": "single",
+   "sources": [
+    "F1DEST"
+   ],
+   "as_of": "2015",
+   "note": "From a sign seen on the circuit tour."
+  },
+  {
+   "id": "buildings-1",
+   "topic": "buildings",
+   "fact": "Two lens-shaped bridges cross high over the pit straight, one at each end of the main grandstand.",
+   "sure": "firm",
+   "sources": [
+    "BAUWELT",
+    "SITE-GUIDE",
+    "RCI"
+   ]
+  },
+  {
+   "id": "buildings-2",
+   "topic": "buildings",
+   "fact": "The bridges are about 40 m up, and each is a clad steel truss 138 m long, weighing 3,000 tonnes.",
+   "sure": "firm",
+   "sources": [
+    "BAUWELT",
+    "SOHU-2004",
+    "SITE-GUIDE"
+   ],
+   "note": "The site guide says 38.4 m. Length and weight are from Sohu; the map gives 139 by 31 m."
+  },
+  {
+   "id": "buildings-3",
+   "topic": "buildings",
+   "fact": "The east bridge holds the media centre and the west bridge a restaurant. The west one is nearer Turn 1.",
+   "sure": "single",
+   "sources": [
+    "SITE-GUIDE"
+   ],
+   "note": "Bauwelt confirms one of each. Nearer Turn 1 is from the map."
+  },
+  {
+   "id": "buildings-4",
+   "topic": "buildings",
+   "fact": "Each bridge has a band of windows with rounded ends and an eye shape at each side.",
+   "sure": "single",
+   "sources": [
+    "BAUWELT"
+   ],
+   "as_of": "2004"
+  },
+  {
+   "id": "buildings-5",
+   "topic": "buildings",
+   "fact": "On the grandstand side the bridges rest on red round towers with stairs and lifts, on the pit side on wide glass cylinders.",
+   "sure": "single",
+   "sources": [
+    "BAUWELT"
+   ],
+   "as_of": "2004",
+   "note": "The map has the red towers 12 m across and the glass ones 31 m, all tagged 30 m high."
+  },
+  {
+   "id": "buildings-6",
+   "topic": "buildings",
+   "fact": "The team houses form a village by a lake behind the pits, modelled on Shanghai's Yu Garden.",
+   "sure": "firm",
+   "sources": [
+    "BAUWELT",
+    "RCI",
+    "MUSEUM"
+   ]
+  },
+  {
+   "id": "buildings-7",
+   "topic": "buildings",
+   "fact": "There are 26 team houses of about 200 m² each, standing in shallow water with stone-edged banks.",
+   "sure": "single",
+   "sources": [
+    "SOHU-2004",
+    "SITE-GUIDE"
+   ],
+   "as_of": "2004",
+   "note": "The map also has 26, each about 21 by 16 to 19 m."
+  },
+  {
+   "id": "buildings-8",
+   "topic": "buildings",
+   "fact": "The team houses have wide overhanging metal roofs and terraces over the water. They were described as silver-white with blue glass walls.",
+   "sure": "firm",
+   "sources": [
+    "BAUWELT",
+    "SOHU-2004"
+   ],
+   "as_of": "2004",
+   "note": "The colours are from Sohu, the roofs and terraces from Bauwelt."
+  },
+  {
+   "id": "buildings-9",
+   "topic": "buildings",
+   "fact": "A medical centre stands east of the pit lane and team houses.",
+   "sure": "single",
+   "sources": [
+    "BAUWELT"
+   ],
+   "as_of": "2004"
+  },
+  {
+   "id": "stands-1",
+   "topic": "stands",
+   "fact": "The main grandstand is roofed and just under 400 m long.",
+   "sure": "single",
+   "sources": [
+    "BAUWELT",
+    "SITE-GUIDE"
+   ]
+  },
+  {
+   "id": "stands-2",
+   "topic": "stands",
+   "fact": "It is 40.6 m deep and 40.42 m high to the roof, which reaches out up to 40 m. The seats rise from 2.74 m to 27 m above the ground.",
+   "sure": "single",
+   "sources": [
+    "SITE-GUIDE"
+   ],
+   "note": "The map tags the roof at 35 m."
+  },
+  {
+   "id": "stands-3",
+   "topic": "stands",
+   "fact": "The main grandstand's fixed seats are given as 28,400, 29,000 or 29,500.",
+   "sure": "disputed",
+   "sources": [
+    "SITE-GUIDE",
+    "F1DEST",
+    "BAUWELT"
+   ]
+  },
+  {
+   "id": "stands-4",
+   "topic": "stands",
+   "fact": "The main grandstand roof is a steel frame skinned in aluminium, its curved underside pierced by round red and yellow holes of different sizes.",
+   "sure": "firm",
+   "sources": [
+    "BAUWELT",
+    "MUSEUM"
+   ],
+   "note": "Bauwelt says red for luck and gold for power; the museum says Chinese lanterns."
+  },
+  {
+   "id": "stands-5",
+   "topic": "stands",
+   "fact": "The entrance side of the main grandstand is hung with nearly 13,000 m² of stainless-steel mesh, in 157 strips up to 30 m long.",
+   "sure": "single",
+   "sources": [
+    "BAUWELT"
+   ],
+   "as_of": "2004",
+   "note": "Woven by GKD of Düren."
+  },
+  {
+   "id": "stands-6",
+   "topic": "stands",
+   "fact": "Two covered stands, H and K, face each other across the Turn 14 hairpin, for about 20,000 people together.",
+   "sure": "single",
+   "sources": [
+    "BAUWELT",
+    "SITE-GUIDE"
+   ],
+   "note": "Bauwelt gives 10,500 each. The letters are in the site guide and the map."
+  },
+  {
+   "id": "stands-7",
+   "topic": "stands",
+   "fact": "The hairpin stands are covered by 26 round white membrane roofs shaped like lotus leaves, set alternately low and high so that they overlap.",
+   "sure": "firm",
+   "sources": [
+    "SINA-2004",
+    "BAUWELT",
+    "SOHU-2004"
+   ],
+   "note": "White is from the map."
+  },
+  {
+   "id": "stands-8",
+   "topic": "stands",
+   "fact": "Each lotus roof covers 700 to 750 m² and hangs from one mast, on about ten curved steel tubes, reaching out up to 24.3 m.",
+   "sure": "firm",
+   "sources": [
+    "BAUWELT",
+    "SINA-2004"
+   ],
+   "note": "Bauwelt gives 700 m² and the mast, Sina 750 m², the tubes and the reach."
+  },
+  {
+   "id": "stands-9",
+   "topic": "stands",
+   "fact": "The lotus roofs are 33 m across and stand about 24 m apart, 13 on each side of the hairpin. The low ones are 19 m high and the high ones 23.5 m. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Heights are the map's own tags. The side counts are ours."
+  },
+  {
+   "id": "stands-10",
+   "topic": "stands",
+   "fact": "Stand B looks on to Turns 1 to 4, C and D on to Turns 5 and 6, E on to Turns 11 to 13, and G on to the back straight.",
+   "sure": "single",
+   "sources": [
+    "SITE-GUIDE"
+   ],
+   "note": "The page is not dated; not all may stand today."
+  },
+  {
+   "id": "stands-11",
+   "topic": "stands",
+   "fact": "Grass banks for standing spectators include F, along the back straight, and J at Turn 14.",
+   "sure": "single",
+   "sources": [
+    "SITE-GUIDE"
+   ],
+   "note": "The map shows both, on the outside of the lap."
+  },
+  {
+   "id": "stands-12",
+   "topic": "stands",
+   "fact": "The circuit was laid out for about 200,000 people, most of them on banks and temporary stands.",
+   "sure": "firm",
+   "sources": [
+    "BAUWELT",
+    "RCI",
+    "MUSEUM"
+   ],
+   "as_of": "2004",
+   "note": "Bauwelt gives 205,500 as planned."
+  },
+  {
+   "id": "landmarks-1",
+   "topic": "landmarks",
+   "fact": "A metro station, Shanghai Circuit on Line 11, lies in an open sunken round plaza in front of the main grandstand. It opened in 2010.",
+   "sure": "single",
+   "sources": [
+    "WIKI-METRO"
+   ],
+   "note": "Formula 1 confirms the line and stop. On the map it is about 400 m south of the pit straight."
+  },
+  {
+   "id": "landmarks-2",
+   "topic": "landmarks",
+   "fact": "The Shanghai ring expressway passes about 400 m from the track near Turn 13. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Ways 106977596 and 106977628. The nearest point of the lap is just before the back straight."
+  },
+  {
+   "id": "landmarks-3",
+   "topic": "landmarks",
+   "fact": "The entrance plaza with its water features was renewed for the 2024 return, with planting, paths and parking, over 325,000 m² in all.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ],
+   "as_of": "2024"
+  },
+  {
+   "id": "landscape-1",
+   "topic": "landscape",
+   "fact": "The site was swamp and rice fields in the Yangtze delta, and is still ringed by canals.",
+   "sure": "firm",
+   "sources": [
+    "BAUWELT",
+    "RCI"
+   ]
+  },
+  {
+   "id": "landscape-2",
+   "topic": "landscape",
+   "fact": "Long ponds lie outside the back straight and outside the pit straight, most of them 115 to 160 m long and 30 to 60 m wide. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "For example ways 156311568 to 156311571, about 85 m from the back straight."
+  },
+  {
+   "id": "landscape-3",
+   "topic": "landscape",
+   "fact": "A green belt 50 m wide was planned round most of the site, with a broad band of car parks.",
+   "sure": "single",
+   "sources": [
+    "BAUWELT"
+   ],
+   "as_of": "2004",
+   "note": "Planned. Not checked as built."
+  },
+  {
+   "id": "landscape-4",
+   "topic": "landscape",
+   "fact": "Rows of trees are mapped round the circuit, 41 of them, without species.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "lighting-1",
+   "topic": "lighting",
+   "fact": "In 2004 a Milan lighting designer, Francesco Iannone, fitted the track with yellow and red lights to show the 上 shape from aircraft at night.",
+   "sure": "single",
+   "sources": [
+    "BAUWELT"
+   ],
+   "as_of": "2004",
+   "note": "Whether they still work was not found. The Grand Prix is a daytime race."
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "Work began in October 2002 and the circuit opened in June 2004. The first Grand Prix was on 26 September 2004.",
+   "sure": "single",
+   "sources": [
+    "WIKI-ZH"
+   ],
+   "note": "The site guide also gives October 2002. Formula 1 and RacingCircuits.info put the start in spring 2003, when the circuit itself was begun."
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "The number of concrete piles under the site is given as 55,000, about 43,000, or more than 40,000.",
+   "sure": "disputed",
+   "sources": [
+    "BAUWELT",
+    "WIKI-DE",
+    "MCLAREN"
+   ],
+   "note": "Bauwelt adds that they are 8 to 25 m long, with caps of 3 by 3 m."
+  },
+  {
+   "id": "history-3",
+   "topic": "history",
+   "fact": "The hills and run-off are built up with 343,000 m³ of polystyrene blocks over fly ash and lime, because earth would have been too heavy.",
+   "sure": "firm",
+   "sources": [
+    "BAUWELT",
+    "MOTORSPORT-2009"
+   ],
+   "as_of": "2004",
+   "note": "The volume is from Bauwelt alone. Tilke told Motor Sport Magazine the polystyrene is 14 m deep in places."
+  },
+  {
+   "id": "changes-1",
+   "topic": "changes",
+   "fact": "The Grand Prix layout has not changed since 2004. Only the shorter West circuit was altered, in 2012, when its double hairpin was eased.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ],
+   "as_of": "2024"
+  },
+  {
+   "id": "changes-2",
+   "topic": "changes",
+   "fact": "No Grand Prix was held here from 2020 to 2023. It returned in April 2024.",
+   "sure": "firm",
+   "sources": [
+    "MCLAREN",
+    "MERCEDES",
+    "PLANETF1"
+   ]
+  },
+  {
+   "id": "changes-3",
+   "topic": "changes",
+   "fact": "In April 2022 the big car park south of the circuit held a temporary hospital of tents with 13,800 beds.",
+   "sure": "single",
+   "sources": [
+    "WIKI-ZH"
+   ],
+   "as_of": "2022",
+   "note": "Not found when it was cleared."
+  },
+  {
+   "id": "raceday-1",
+   "topic": "raceday",
+   "fact": "The race is 56 laps. In 2026 the overtake detection and activation points were both on the way on to the pit straight.",
+   "sure": "firm",
+   "sources": [
+    "F1",
+    "MERCEDES"
+   ],
+   "as_of": "2026",
+   "note": "The points are from Mercedes alone."
+  }
+ ],
+ "not_found": [
+  "Kerb colours, shapes and heights at any corner.",
+  "Exactly where gravel, asphalt and grass lie at each corner today, beyond Turns 12 and 16, and any painted run-off.",
+  "Barrier types other than tyre walls and debris fencing, and all heights.",
+  "The angle of the banking at Turns 12 and 13.",
+  "A surveyed height profile of the lap.",
+  "The exact place of the start line and pole position's side.",
+  "Which open stands (B, C, D, E, G) still stand in 2026, and their sizes.",
+  "The names of the corners in Chinese, if any are used.",
+  "Tree species and the planting on the banks.",
+  "Whether the coloured track lights of 2004 still work, and the state of the kart track and driver-training ground shown on the 2004 plan.",
+  "Anything changed at the track between the 2025 and 2026 races. Only two web searches could be made before the shared limit was reached."
+ ],
+ "not_read": [
+  "The circuit's own old site, icsh.sh.cn: no answer. Archive copies were not used.",
+  "Baidu Baike on the circuit, 51GT3, Red Bull's circuit guide and the mesh maker GKD: refused automatic reading.",
+  "The FIA's 2015 preview document: too many requests.",
+  "PCauto's encyclopedia page: not available when tried.",
+  "Baosteel's architecture brochure: no longer at its address."
+ ]
+}

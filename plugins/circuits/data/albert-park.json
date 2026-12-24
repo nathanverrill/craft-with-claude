@@ -1,0 +1,1116 @@
+{
+ "slug": "albert-park",
+ "name": "Albert Park Circuit",
+ "place": "Melbourne, Australia",
+ "as_of": "December 2026",
+ "summary": "A 5.278 km clockwise circuit on the roads round Albert Park Lake, 3 km south of central Melbourne, used by Formula 1 since 1996 and faster and wider since 2021. Almost everything but the asphalt is temporary. The 1995 pit building was demolished in 2026; its timber-framed replacement is under construction, with new garages due for the April 2027 race and completion before the 2028 one.",
+ "choose": "Melbourne's lakeside park roads with Aughtie Drive, Lakeside Drive and Ross Gregory Drive, black swans and golf course, stands named after champions, the reshaped T6 and the timber pit building by Woods Bagot now replacing the 1995 one.",
+ "voice": "You keep two time lines apart: the track, unchanged in plan since 2021, and the pit building, which is a building site between the 2026 and 2028 races. Always ask which year is wanted. People care most about the lake, the skyline, the parkland trees and T6. Corner numbers above 8 changed in 2021, so translate old ones. Track width, the new building's height and stand positions for 2027 are not known here; say so. The map shows park roads, not the race track.",
+ "mistakes": [
+  "Building the old two-storey pits of 1995 for 2027. They were demolished in 2026 [buildings-1].",
+  "Showing the new timber pit building finished in 2027. Only the garages are due by then [buildings-3].",
+  "Including the chicane on Lakeside Drive, old T9-10. It went in 2021 [changes-1].",
+  "Following the public road from T3 to T5. The race track turns through a car park at T4 [corners-4].",
+  "Putting the lake on the left. The lap is clockwise and the water is inside, on the right [identity-4].",
+  "Leaving artificial turf and a raised kerb at the T6 exit. It is a sunken kerb, concrete strip and gravel since 2025 [runoff-1].",
+  "Drawing grandstands as fixed buildings. They are put up and taken down each year [stands-1]."
+ ],
+ "not_found": [
+  "Track width in metres.",
+  "Height, length and roof shape of the new pit building.",
+  "Exact state of the garages, pit wall and paddock for April 2027.",
+  "Kerb colours, and kerb types at every corner except T6-7.",
+  "Radii, camber angles and gradients.",
+  "Which corner carries which name, apart from the last four in one source.",
+  "The 2027 grandstand map, seat numbers per stand and stand colours.",
+  "Barrier and debris fence heights and the number of concrete blocks.",
+  "Exact positions of the footbridges over the track.",
+  "Tree species along the lap.",
+  "Depth and water level of the lake."
+ ],
+ "not_read": [
+  "Development Victoria's project pages and fact sheets (403)",
+  "sport.vic.gov.au and djsir.vic.gov.au pages on the project (403)",
+  "Woods Bagot's project page (403)",
+  "f1technical.net on 2026 changes (403)",
+  "motorsport.com and autosport.com articles on the layout (403)",
+  "The organiser's own circuit map, which was offline for updating",
+  "The organiser's 2025 visitor map address served a web page, not the map"
+ ],
+ "sources": {
+  "AGPC-FAQ": {
+   "title": "Ticketing questions, 2027 Australian Grand Prix",
+   "publisher": "Australian Grand Prix Corporation",
+   "url": "https://www.grandprix.com.au/en/tickets/faqs",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "AGPC-ACCESS": {
+   "title": "Accessible tickets, 2027 Australian Grand Prix",
+   "publisher": "Australian Grand Prix Corporation",
+   "url": "https://www.grandprix.com.au/en/tickets/accessibility",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "AGPC-LOCAL": {
+   "title": "Local resident and business information, 2027",
+   "publisher": "Australian Grand Prix Corporation",
+   "url": "https://www.grandprix.com.au/en/event/local-information",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "AGPC-STANDS": {
+   "title": "Grandstand information, 2023 (PDF)",
+   "publisher": "Australian Grand Prix Corporation",
+   "url": "https://media.ticketmaster.com/en-au/img/static/pdf/GP23_GrandstandInformation.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "PARKS": {
+   "title": "Albert Park",
+   "publisher": "Parks Victoria",
+   "url": "https://www.parks.vic.gov.au/places-to-see/parks/albert-park",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "AECOM": {
+   "title": "AECOM to deliver upgrade to Albert Park",
+   "publisher": "AECOM",
+   "url": "https://aecom.com/press-releases/aecom-to-deliver-upgrade-to-advance-albert-parks-future-as-iconic-f1-track-and-multi-use-community-sports-precinct/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "IEDM": {
+   "title": "Albert Park, Formula 1 Australian Grand Prix circuit",
+   "publisher": "iEDM",
+   "url": "https://iedm.com.au/projects/albert-park-f1-circuit",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "AUSTAD-DEC": {
+   "title": "Albert Park pit building takes shape ahead of 2027 Grand Prix",
+   "publisher": "Austadiums",
+   "url": "https://www.austadiums.com/news/1892/albert-park-pit-building-takes-shape-ahead-of-2027-f1-australian-grand-prix",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "AUSTAD-MAR": {
+   "title": "Demolition begins on Albert Park F1 pit building",
+   "publisher": "Austadiums",
+   "url": "https://www.austadiums.com/news/1700",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "AUSTAD-VENUE": {
+   "title": "About Albert Park Circuit",
+   "publisher": "Austadiums",
+   "url": "https://www.austadiums.com/stadiums/stadiums.php?id=176",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "AUSTAD-2025": {
+   "title": "Revamped precincts and increased capacity, 2025",
+   "publisher": "Austadiums",
+   "url": "https://www.austadiums.com/news/1508",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SC-DEMOLITION": {
+   "title": "Albert Park pit building demolition set to begin",
+   "publisher": "Speedcafe",
+   "url": "https://speedcafe.com/?p=1024354",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SC-LAYOUT": {
+   "title": "Full details of Albert Park modifications revealed",
+   "publisher": "Speedcafe",
+   "url": "https://speedcafe.com/full-details-of-albert-park-modifications-revealed/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SC-TURNS": {
+   "title": "FIA ratifies Australian GP corner changes",
+   "publisher": "Speedcafe",
+   "url": "https://speedcafe.com/fia-ratifies-australian-gp-corner-changes/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SC-SURFACE": {
+   "title": "Albert Park resurfacing complete",
+   "publisher": "Speedcafe",
+   "url": "https://speedcafe.com/albert-park-resurfacing-complete",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SC-T6": {
+   "title": "Australian GP confirms Albert Park changes at Turn 6",
+   "publisher": "Speedcafe",
+   "url": "https://speedcafe.com/australian-gp-confirms-albert-park-changes-to-avoid-turn-6-crash-repeat/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SC-T6-TREES": {
+   "title": "Albert Park changes, Turn 6",
+   "publisher": "Speedcafe",
+   "url": "https://speedcafe.com/albert-park-changes-turn-6-2025-australian-gp/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SC-MODE": {
+   "title": "Australian GP safety change reversed",
+   "publisher": "Speedcafe",
+   "url": "https://speedcafe.com/f1-news-2026-australian-grand-prix-fia-backflips-straight-mode-decision-albert-park-controversy/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RACE-2021": {
+   "title": "Australian GP revises circuit to boost overtaking",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/australian-gp-revises-f1-circuit-to-boost-overtaking/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RACE-T6": {
+   "title": "Two big track changes after Melbourne F1 crashes",
+   "publisher": "The Race",
+   "url": "https://the-race.com/formula-1/two-big-track-changes-melbourne-f1-crashes",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1I-T6": {
+   "title": "FIA confirms Albert Park safety changes",
+   "publisher": "F1i",
+   "url": "https://f1i.com/news/529981-fia-confirms-albert-park-safety-changes-ahead-of-2025-aussie-gp.html/amp",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-2021": {
+   "title": "Revealed: the track tweaks for Albert Park",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/revealed-the-track-tweaks-set-to-make-melbournes-albert-park-circuit-5.6usfQo5O6o4KsVi3WTAqFA",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-GUIDE": {
+   "title": "Circuit guide: Albert Park, 2026",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/circuit-guide-2026-australian-grand-prix-albert-park.19zPlhKhMbTaVNFIPKAAMa",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RCI": {
+   "title": "Albert Park, Melbourne",
+   "publisher": "RacingCircuits.info",
+   "url": "https://www.racingcircuits.info/australasia/australia/albert-park,-melbourne.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SI": {
+   "title": "Albert Park track guide, 2026",
+   "publisher": "Sports Illustrated",
+   "url": "https://www.si.com/onsi/f1/guides/f1-australian-grand-prix-albert-park-track-guide",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "HONDA": {
+   "title": "Australian Grand Prix 2026 preview",
+   "publisher": "Honda",
+   "url": "https://global.honda/en/F1/race/2026/Australia/preview/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "PLANETF1": {
+   "title": "First glimpse of new Australian GP pit building",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/first-glimpse-of-australian-gp-pit-building-upgrade-albert-park",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "PF1-MODES": {
+   "title": "Australian GP track map with Straight Mode zones",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/f1-2026-australian-grand-prix-straight-mode-zones-overtake-mode-albert-park",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "WOOD": {
+   "title": "Melbourne's new timber-waffle pit lane",
+   "publisher": "Wood Central",
+   "url": "https://woodcentral.com.au/melbournes-new-timberwaffle-pit-lane-locks-in-f1-for-next-decade/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "LIGHTSOUT": {
+   "title": "Albert Park ultimate track guide",
+   "publisher": "Lights Out",
+   "url": "https://lightsoutblog.com/albert-park-ultimate-track-guide",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "WIKI-CIRCUIT": {
+   "title": "Albert Park Circuit",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Albert_Park_Circuit",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-PARK": {
+   "title": "Albert Park and Lake",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Albert_Park_and_Lake",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "OSM": {
+   "title": "OpenStreetMap, Albert Park area",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  "TERRAIN": {
+   "title": "Terrain tiles, Albert Park area",
+   "publisher": "Tilezen joerd",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "per contributing source",
+   "credit": "Terrain: Tilezen joerd sources via AWS Open Data"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "The lap is 5.278 km with 14 corners. RacingCircuits.info rounds it to 5.280 km.",
+   "sure": "firm",
+   "sources": [
+    "F1-GUIDE",
+    "HONDA"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "It has had 14 corners since the 2021 works; before that it had 16. Old names and turn numbers above 8 do not match today's.",
+   "sure": "firm",
+   "sources": [
+    "SC-TURNS",
+    "RCI"
+   ]
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "A temporary parkland circuit: public park roads round Albert Park Lake, mainly Aughtie Drive and Lakeside Drive, joined by purpose-built pieces at the pits and the first and last corners.",
+   "sure": "firm",
+   "sources": [
+    "F1-GUIDE",
+    "RCI"
+   ]
+  },
+  {
+   "id": "identity-4",
+   "topic": "identity",
+   "fact": "It runs clockwise round the lake, so the water is on the drivers' right. The 1950s races ran the other way.",
+   "sure": "single",
+   "sources": [
+    "WIKI-CIRCUIT",
+    "LIGHTSOUT"
+   ]
+  },
+  {
+   "id": "layout-1",
+   "topic": "layout",
+   "fact": "Roads in lap order: Aughtie Drive (main straight and T1-3), Albert Road Drive (north), Lakeside Drive (north-east and east), Ross Gregory Drive (south), then Aughtie Drive again. Read from the map, which draws the park roads, not the race track.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "layout-2",
+   "topic": "layout",
+   "fact": "The main straight runs north-west at about 316 degrees, roughly 800 m from the last corner to T1. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "layout-3",
+   "topic": "layout",
+   "fact": "Mapped road distances: T1 to T3 about 700 m, T8 to T9 about 1,350 m, T10 to T11 about 700 m. Measured on the map, good to some tens of metres.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "layout-4",
+   "topic": "layout",
+   "fact": "The run along Lakeside Drive became the longest near-straight of the lap when its chicane was removed. It curves with the lake shore rather than running dead straight.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "SC-SURFACE"
+   ]
+  },
+  {
+   "id": "corners-1",
+   "topic": "corners",
+   "fact": "T1-2: a sharp right at the end of the main straight, straight into a sweeping left.",
+   "sure": "firm",
+   "sources": [
+    "SI",
+    "AGPC-STANDS"
+   ]
+  },
+  {
+   "id": "corners-2",
+   "topic": "corners",
+   "fact": "T3: heavy braking into a tight right, by one guide the busiest passing place of the lap. The inside was widened by up to 4 m and the camber changed in 2021.",
+   "sure": "firm",
+   "sources": [
+    "SI",
+    "RCI"
+   ]
+  },
+  {
+   "id": "corners-3",
+   "topic": "corners",
+   "fact": "T4 is a 90-degree left opened up from the exit of T3. T5 is a quick right.",
+   "sure": "single",
+   "sources": [
+    "SI"
+   ]
+  },
+  {
+   "id": "corners-4",
+   "topic": "corners",
+   "fact": "Between T3 and T5 the race track goes through a car park. The everyday road runs directly from T3 to T5 and misses T4; between T5 and T6 the race track is closed to ordinary traffic.",
+   "sure": "single",
+   "sources": [
+    "WIKI-CIRCUIT"
+   ]
+  },
+  {
+   "id": "corners-5",
+   "topic": "corners",
+   "fact": "T6 is a fast right whose inside was moved in by 7.5 m in 2021. Minimum speed was forecast to rise from about 149 to 219 km/h.",
+   "sure": "firm",
+   "sources": [
+    "SC-LAYOUT",
+    "F1-2021"
+   ]
+  },
+  {
+   "id": "corners-6",
+   "topic": "corners",
+   "fact": "T7 is the left kink that directly follows T6. It is still counted as a corner, by an FIA ruling in 2021.",
+   "sure": "firm",
+   "sources": [
+    "SC-T6",
+    "RACE-T6",
+    "SC-TURNS"
+   ]
+  },
+  {
+   "id": "corners-7",
+   "topic": "corners",
+   "fact": "T8 is a flat-out right-hand kink onto the long Lakeside Drive run.",
+   "sure": "single",
+   "sources": [
+    "SI"
+   ]
+  },
+  {
+   "id": "corners-8",
+   "topic": "corners",
+   "fact": "T9-10 is a very fast left-right sweep. These were T11 and T12 before 2021.",
+   "sure": "firm",
+   "sources": [
+    "SI",
+    "PF1-MODES"
+   ]
+  },
+  {
+   "id": "corners-9",
+   "topic": "corners",
+   "fact": "T11 (old T13) is a 90-degree right: Ross Gregory Drive was realigned and Lakeside Drive slightly extended to tighten it. The inside is 3 m wider and the camber was changed.",
+   "sure": "firm",
+   "sources": [
+    "SC-LAYOUT",
+    "RCI"
+   ]
+  },
+  {
+   "id": "corners-10",
+   "topic": "corners",
+   "fact": "T12 is a sweeping right, more open than T11.",
+   "sure": "firm",
+   "sources": [
+    "SI",
+    "AGPC-STANDS"
+   ]
+  },
+  {
+   "id": "corners-11",
+   "topic": "corners",
+   "fact": "T13 is a slow tight left, widened by 3.5 m on the drivers' right in 2021 with changed camber.",
+   "sure": "firm",
+   "sources": [
+    "SI",
+    "RCI"
+   ]
+  },
+  {
+   "id": "corners-12",
+   "topic": "corners",
+   "fact": "T14, the last corner, is a sweeping right onto the main straight. Pit entry is opposite the stands at T13 to T14.",
+   "sure": "firm",
+   "sources": [
+    "SI",
+    "AGPC-STANDS"
+   ]
+  },
+  {
+   "id": "corners-13",
+   "topic": "corners",
+   "fact": "Corner names exist but are rarely used; the last four are given as Ascari, Stewart, Senna and Prost. The main straight was named Walker Straight in 2018 after Ron Walker.",
+   "sure": "single",
+   "sources": [
+    "LIGHTSOUT"
+   ],
+   "note": "This source predates or ignores the renumbering; we could not match each name to a present turn."
+  },
+  {
+   "id": "elevation-1",
+   "topic": "elevation",
+   "fact": "The lap is almost flat.",
+   "sure": "firm",
+   "sources": [
+    "HONDA",
+    "RCI"
+   ]
+  },
+  {
+   "id": "elevation-2",
+   "topic": "elevation",
+   "fact": "Terrain data puts the ground along the lap mostly between about 4 and 14 m above sea level, but it includes tree tops and errors, so treat the lap as level at a few metres above the sea.",
+   "sure": "inferred",
+   "sources": [
+    "TERRAIN"
+   ],
+   "note": "Coarse data; do not take local bumps from it."
+  },
+  {
+   "id": "start-pits-1",
+   "topic": "start-pits",
+   "fact": "Pit building and paddock are on the right of the main straight, on the lake side. The Fangio stand faces them from the left. The pit side is read from the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "start-pits-2",
+   "topic": "start-pits",
+   "fact": "The pit lane was widened by 2 m in late 2020, by moving the pit wall towards the track.",
+   "sure": "firm",
+   "sources": [
+    "SC-LAYOUT",
+    "RACE-2021"
+   ]
+  },
+  {
+   "id": "start-pits-3",
+   "topic": "start-pits",
+   "fact": "The podium has moved: for 2027 it is opposite sections L and M of the Fangio stand.",
+   "sure": "firm",
+   "sources": [
+    "AGPC-FAQ"
+   ],
+   "as_of": "for April 2027"
+  },
+  {
+   "id": "start-pits-4",
+   "topic": "start-pits",
+   "fact": "A second pit lane with temporary garages was added in 2011 for the support races. It is separate from the Formula 1 pits.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ]
+  },
+  {
+   "id": "surface-1",
+   "topic": "surface",
+   "fact": "The entire lap was resurfaced between December 2021 and January 2022, for the first time since 1996. Nothing found says it has been relaid since.",
+   "sure": "firm",
+   "sources": [
+    "SC-SURFACE",
+    "RCI"
+   ]
+  },
+  {
+   "id": "surface-2",
+   "topic": "surface",
+   "fact": "Unlike most street tracks it is quite smooth, because the park roads were rebuilt for 1996. Formula 1's own guide nevertheless calls it bumpy.",
+   "sure": "single",
+   "sources": [
+    "WIKI-CIRCUIT"
+   ],
+   "note": "F1-GUIDE says it can be quite a bumpy ride."
+  },
+  {
+   "id": "surface-3",
+   "topic": "surface",
+   "fact": "The track is relatively narrow. No width in metres was found.",
+   "sure": "single",
+   "sources": [
+    "HONDA"
+   ]
+  },
+  {
+   "id": "surface-4",
+   "topic": "surface",
+   "fact": "On Lakeside Drive the everyday road has double centre lines and a short traffic island about every 50 m. These belong to the public road, not to the race.",
+   "sure": "single",
+   "sources": [
+    "WIKI-CIRCUIT"
+   ],
+   "note": "That the islands are taken out for the race is our assumption."
+  },
+  {
+   "id": "kerbs-1",
+   "topic": "kerbs",
+   "fact": "Since 2025 the whole exit kerb of T6, on into T7, is a negative kerb, one that dips below track level. It is about 90 m long. Before, some 50 m of it was a raised bevel.",
+   "sure": "firm",
+   "sources": [
+    "SC-T6",
+    "RACE-T6",
+    "F1I-T6"
+   ]
+  },
+  {
+   "id": "runoff-1",
+   "topic": "runoff",
+   "fact": "At the T6 exit, on the drivers' left, a half-metre concrete strip lies behind the kerb and then gravel. Artificial turf and a strip of grass there were removed for 2025. From track edge to gravel is about 1.5 m.",
+   "sure": "firm",
+   "sources": [
+    "SC-T6",
+    "RACE-T6"
+   ]
+  },
+  {
+   "id": "runoff-2",
+   "topic": "runoff",
+   "fact": "The tyre and TecPro barriers at the T6 exit were moved back 2 m, extended, and given a smoother taper for 2025.",
+   "sure": "single",
+   "sources": [
+    "SC-T6"
+   ]
+  },
+  {
+   "id": "runoff-3",
+   "topic": "runoff",
+   "fact": "Trees stand close behind the fence at T6. They set the limit to how far the gravel could be enlarged.",
+   "sure": "single",
+   "sources": [
+    "SC-T6-TREES"
+   ]
+  },
+  {
+   "id": "runoff-4",
+   "topic": "runoff",
+   "fact": "There is gravel outside T11 and T12.",
+   "sure": "single",
+   "sources": [
+    "SI"
+   ]
+  },
+  {
+   "id": "runoff-5",
+   "topic": "runoff",
+   "fact": "Along Lakeside Drive concrete barriers are put up each year close to the track, because the lake shore leaves no room there for run-off.",
+   "sure": "single",
+   "sources": [
+    "WIKI-CIRCUIT"
+   ]
+  },
+  {
+   "id": "runoff-6",
+   "topic": "runoff",
+   "fact": "Outside race time about 80% of the track edge has low chain-link park fencing. Race fences and barriers are put up only for the event.",
+   "sure": "single",
+   "sources": [
+    "WIKI-CIRCUIT"
+   ]
+  },
+  {
+   "id": "buildings-1",
+   "topic": "buildings",
+   "fact": "The pit building of 1995 no longer exists: demolition began in late March 2026, after that year's race, and was due to run to about late June.",
+   "sure": "firm",
+   "sources": [
+    "AUSTAD-MAR",
+    "SC-DEMOLITION"
+   ]
+  },
+  {
+   "id": "buildings-2",
+   "topic": "buildings",
+   "fact": "The old pit building was about 244 by 34 m, two storeys, on the right of the main straight. The map still showed it as a row of 37 by 32 m blocks (ways 321789092, 321789093, 321789095, 321789097, 993669986).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Outline of a demolished building; use it only for years up to 2026."
+  },
+  {
+   "id": "buildings-3",
+   "topic": "buildings",
+   "fact": "The new pit building is under construction. New garages are meant to serve the April 2027 race with a mix of new, existing and temporary facilities; the full building is due before the 2028 race.",
+   "sure": "firm",
+   "sources": [
+    "AUSTAD-DEC",
+    "PLANETF1"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "buildings-4",
+   "topic": "buildings",
+   "fact": "The new building will have 14 garages, 12 for teams and 2 for officials, plus race control, administration and media rooms.",
+   "sure": "firm",
+   "sources": [
+    "AUSTAD-DEC",
+    "PLANETF1"
+   ],
+   "as_of": "planned, complete by 2028"
+  },
+  {
+   "id": "buildings-5",
+   "topic": "buildings",
+   "fact": "Visible so far: timber frame rising on concrete slabs, with the first stage of the timber roof in place. Finishes are green precast concrete panels, green-toned garage doors and exposed timber.",
+   "sure": "single",
+   "sources": [
+    "AUSTAD-DEC"
+   ],
+   "as_of": "December 2026",
+   "note": "The source lists green precast panels and garage doors together; that the doors are green too is our reading."
+  },
+  {
+   "id": "buildings-6",
+   "topic": "buildings",
+   "fact": "Timber structure: nearly 2,000 cubic metres, 2,150 beams and columns of plantation oak, and 344 prefabricated floor or roof cassettes, usually 12 by 2.3 m.",
+   "sure": "single",
+   "sources": [
+    "AUSTAD-DEC"
+   ]
+  },
+  {
+   "id": "buildings-7",
+   "topic": "buildings",
+   "fact": "The design shows hospitality terraces framed in cross-laminated timber beams with full-height glass, looking over the track and the lake.",
+   "sure": "single",
+   "sources": [
+    "WOOD"
+   ],
+   "as_of": "planned"
+  },
+  {
+   "id": "buildings-8",
+   "topic": "buildings",
+   "fact": "Outside race week the building will be a sports centre with seven indoor courts, two more than before, and club rooms for the sports fields around it.",
+   "sure": "firm",
+   "sources": [
+    "AECOM",
+    "AUSTAD-DEC"
+   ],
+   "as_of": "planned"
+  },
+  {
+   "id": "buildings-9",
+   "topic": "buildings",
+   "fact": "Woods Bagot is the architect, Icon the head contractor and AECOM the engineer for all disciplines. The client is the state body Development Victoria.",
+   "sure": "firm",
+   "sources": [
+    "AECOM",
+    "PLANETF1"
+   ]
+  },
+  {
+   "id": "buildings-10",
+   "topic": "buildings",
+   "fact": "For the new building 26 trees were removed, and 120 are to be planted round it and in the park.",
+   "sure": "single",
+   "sources": [
+    "PLANETF1"
+   ]
+  },
+  {
+   "id": "buildings-11",
+   "topic": "buildings",
+   "fact": "A temporary hospitality building for about 2,500 guests stands in for the Paddock Club in 2027. The permanent one is to hold about 5,000.",
+   "sure": "firm",
+   "sources": [
+    "AUSTAD-DEC",
+    "PLANETF1"
+   ],
+   "as_of": "for April 2027"
+  },
+  {
+   "id": "stands-1",
+   "topic": "stands",
+   "fact": "The pit building is the only permanent race building. All grandstands, footbridges, suites and track fences are temporary and rebuilt every year.",
+   "sure": "single",
+   "sources": [
+    "AUSTAD-VENUE",
+    "WIKI-CIRCUIT"
+   ]
+  },
+  {
+   "id": "stands-2",
+   "topic": "stands",
+   "fact": "Stand sizes, sections and sight lines may change from year to year, so any layout must name its year.",
+   "sure": "firm",
+   "sources": [
+    "AGPC-FAQ"
+   ]
+  },
+  {
+   "id": "stands-3",
+   "topic": "stands",
+   "fact": "2023 stands, main straight and opening: Fangio facing the pits; Senna at the T14 exit; Moss before T1; Jones outside T1 and Brabham inside it; Hill outside T3; Ricciardo inside T3 to T4; Stewart at the T5 exit.",
+   "sure": "firm",
+   "sources": [
+    "AGPC-STANDS"
+   ],
+   "as_of": "2023"
+  },
+  {
+   "id": "stands-4",
+   "topic": "stands",
+   "fact": "2023 stands, rest of the lap: Button outside T8; Clark just past T8; Vettel and Webber at T11, Webber on the inside; Lauda on the left at T12; Schumacher between T13 and T14; Prost at T14 opposite the pit entry.",
+   "sure": "firm",
+   "sources": [
+    "AGPC-STANDS"
+   ],
+   "as_of": "2023"
+  },
+  {
+   "id": "stands-5",
+   "topic": "stands",
+   "fact": "For 2027 the organiser's pages name at least the Fangio, Jones (T1), Piastri, Hill, Waite, Lauda and Schumacher (T13) stands. The full 2027 map was not yet published.",
+   "sure": "firm",
+   "sources": [
+    "AGPC-ACCESS",
+    "AGPC-FAQ"
+   ],
+   "as_of": "December 2026"
+  },
+  {
+   "id": "stands-6",
+   "topic": "stands",
+   "fact": "An 840-seat stand was added at T6 in 2025.",
+   "sure": "single",
+   "sources": [
+    "AUSTAD-2025"
+   ]
+  },
+  {
+   "id": "stands-7",
+   "topic": "stands",
+   "fact": "Daily capacity is set at about 130,000, with some 53,000 of those in grandstands.",
+   "sure": "single",
+   "sources": [
+    "AUSTAD-VENUE"
+   ]
+  },
+  {
+   "id": "stands-8",
+   "topic": "stands",
+   "fact": "Roofs: in 2023 the Senna and Ricciardo stands had some covered seats, and the Hill stand had no roof.",
+   "sure": "firm",
+   "sources": [
+    "AGPC-STANDS"
+   ],
+   "as_of": "2023"
+  },
+  {
+   "id": "stands-9",
+   "topic": "stands",
+   "fact": "Footbridges over the track are numbered up to at least Overpass 7. Overpass 1 has lifts; 4, 6 and 7 have none.",
+   "sure": "firm",
+   "sources": [
+    "AGPC-ACCESS"
+   ],
+   "as_of": "for April 2027"
+  },
+  {
+   "id": "landmarks-1",
+   "topic": "landmarks",
+   "fact": "Melbourne Sports and Aquatic Centre stands left of the track between T2 and T3. Its main building is about 312 by 141 m and tagged 13 m high (way 154881920).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landmarks-2",
+   "topic": "landmarks",
+   "fact": "Lakeside Stadium lies on the right after T3, about 256 by 230 m overall (relation 15400771). Its two mapped stands are 96 by 25 m and 106 by 12 m, tagged 12 m high (ways 45381088, 154181818).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landmarks-3",
+   "topic": "landmarks",
+   "fact": "The city skyline is the backdrop seen across the park from much of the lap.",
+   "sure": "single",
+   "sources": [
+    "F1-GUIDE"
+   ]
+  },
+  {
+   "id": "landmarks-4",
+   "topic": "landmarks",
+   "fact": "A line of office and apartment towers along Queens Road and St Kilda Road stands east of Lakeside Drive, on the drivers' left, about 180 to 600 m away. Mapped heights reach about 77 to 85 m.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Tagged heights are often estimates."
+  },
+  {
+   "id": "landmarks-5",
+   "topic": "landmarks",
+   "fact": "Powerhouse Function Centre is a lakeside building on the right between T10 and T11, about 77 by 35 m (way 26811587).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landscape-1",
+   "topic": "landscape",
+   "fact": "The park is 225 hectares, 3 km south of the city centre. The lake is artificial, made from a natural lagoon between 1873 and 1880, and about 1.8 km long.",
+   "sure": "single",
+   "sources": [
+    "WIKI-PARK"
+   ]
+  },
+  {
+   "id": "landscape-2",
+   "topic": "landscape",
+   "fact": "Albert Park Lake is mapped at about 1,720 by 800 m overall (relation 346429), with a shoreline of about 6.6 km including islands.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landscape-3",
+   "topic": "landscape",
+   "fact": "Gunn Island and Mud Island are artificial islands in the northern part of the lake. Black swans breed on them, and reed beds that clean storm water lie at both ends.",
+   "sure": "single",
+   "sources": [
+    "WIKI-PARK"
+   ]
+  },
+  {
+   "id": "landscape-4",
+   "topic": "landscape",
+   "fact": "Mapped islands: Gunn Island about 166 by 72 m, Mud Island about 72 by 62 m. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landscape-5",
+   "topic": "landscape",
+   "fact": "The public golf course fills the ground left of Lakeside Drive, between the track and Queens Road, about 1,410 by 470 m (way 15865886).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landscape-6",
+   "topic": "landscape",
+   "fact": "Open sports ovals lie on both sides of the main straight and on the south side, with no other large buildings there. The area has about 4,500 mapped trees, some 190 within 30 m of the lap.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Trees are only partly mapped; species are not given."
+  },
+  {
+   "id": "landscape-7",
+   "topic": "landscape",
+   "fact": "A path runs round the lake with nine picnic areas, and boats, sailing and rowing use the water. The view from the southern end looks back to the city.",
+   "sure": "firm",
+   "sources": [
+    "PARKS"
+   ]
+  },
+  {
+   "id": "lighting-1",
+   "topic": "lighting",
+   "fact": "There has never been a night race. The latest starts were 17:00 in 2009 and 2010. No track floodlighting was found.",
+   "sure": "single",
+   "sources": [
+    "WIKI-CIRCUIT"
+   ]
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "Racing ran on the park roads from 1953 to 1958 on a 5.027 km lap. The present circuit opened for the 1996 Grand Prix.",
+   "sure": "single",
+   "sources": [
+    "RCI",
+    "WIKI-CIRCUIT",
+    "LIGHTSOUT"
+   ]
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "In 1996 much of the older road loop was reused, with a new main straight, permanent pits, and new first and last corners on open ground.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "F1-GUIDE"
+   ]
+  },
+  {
+   "id": "history-3",
+   "topic": "history",
+   "fact": "The 2021-22 changes were designed by iEDM for the Australian Grand Prix Corporation, with Tilke, the FIA and Formula 1 consulted. Downer was the contractor.",
+   "sure": "firm",
+   "sources": [
+    "IEDM",
+    "SC-SURFACE"
+   ]
+  },
+  {
+   "id": "changes-1",
+   "topic": "changes",
+   "fact": "2021: chicane at old T9-10 removed; T1 widened 2.5 m, T3 4 m, T6 7.5 m, old T13 3 m and old T15 3.5 m, all on the drivers' right; camber altered at T3, old T13 and old T15.",
+   "sure": "firm",
+   "sources": [
+    "SC-LAYOUT",
+    "F1-2021"
+   ]
+  },
+  {
+   "id": "changes-2",
+   "topic": "changes",
+   "fact": "2022: first race on the new layout, with new asphalt and a 5.278 km lap of 14 corners. The version before was 5.303 km with 16.",
+   "sure": "firm",
+   "sources": [
+    "SC-SURFACE",
+    "SC-TURNS",
+    "HONDA"
+   ]
+  },
+  {
+   "id": "changes-3",
+   "topic": "changes",
+   "fact": "2025: new kerb, gravel edge and barrier line at T6-7. The corner's line itself was not altered.",
+   "sure": "firm",
+   "sources": [
+    "RACE-T6",
+    "SC-T6",
+    "F1I-T6"
+   ]
+  },
+  {
+   "id": "changes-4",
+   "topic": "changes",
+   "fact": "2026 to 2028: the pit building is demolished and replaced.",
+   "sure": "firm",
+   "sources": [
+    "AUSTAD-MAR",
+    "AECOM"
+   ]
+  },
+  {
+   "id": "raceday-1",
+   "topic": "raceday",
+   "fact": "The 2027 race is on 1 to 4 April, with Australia's first Formula 1 Sprint.",
+   "sure": "firm",
+   "sources": [
+    "AGPC-LOCAL",
+    "AUSTAD-DEC"
+   ]
+  },
+  {
+   "id": "raceday-2",
+   "topic": "raceday",
+   "fact": "Stands, overpasses and fences go up over about three months before the race and are gone within nine weeks after it.",
+   "sure": "single",
+   "sources": [
+    "WIKI-CIRCUIT"
+   ]
+  },
+  {
+   "id": "raceday-3",
+   "topic": "raceday",
+   "fact": "In 2026 there were five Straight Mode zones: the main straight, T2 to 3, T5 to 6, T8 to 9 and T10 to 11.",
+   "sure": "firm",
+   "sources": [
+    "F1-GUIDE",
+    "PF1-MODES",
+    "SC-MODE"
+   ]
+  }
+ ]
+}

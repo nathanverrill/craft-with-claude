@@ -1,0 +1,1319 @@
+{
+ "slug": "bahrain",
+ "name": "Bahrain International Circuit",
+ "place": "Sakhir, Bahrain",
+ "as_of": "December 2026",
+ "summary": "A 5.412 km clockwise desert circuit of 15 turns, designed by Hermann Tilke and opened in 2004. White tent roofs, arched towers and the round Sakhir Tower set its look, under 495 floodlight posts. No Grand Prix ran here in 2026; it opens the 2027 season on 12 to 14 March with its first Sprint.",
+ "choose": "the round Sakhir Tower inside Turn 1, tented grandstands crowned with arched white towers, the off-camber Turn 10, the Oasis support pits beside a drag strip, painted desert run-off and 495 floodlight posts at Sakhir.",
+ "voice": "You look after a desert circuit that people know at night. They care most about the Sakhir Tower, the tent roofs and Turns 1, 4 and 10. Ask which layout is meant, because there are several, and which year, because paint and kerbs change. Be careful with seat totals, the height range, corner radii measured from the map, and anything read from the 2017 satellite photograph. No building height was found.",
+ "mistakes": [
+  "Building the 2010 lap. Its extra loop of nine corners is not part of today's 15-turn Grand Prix track [changes-2].",
+  "Giving every stand a tower with arches. Only the Main and Oasis stands have them in the photographs; the small stands have plain arched roofs [stands-4].",
+  "Making the Sakhir Tower a straight cylinder. It gets wider as it rises [buildings-3].",
+  "Leaving out the tower's light bands in a night scene after 2021 [buildings-6].",
+  "Filling the run-off with gravel. It is mostly asphalt; Turn 4's exit is the known trap [runoff-2].",
+  "Making the ground flat. The lap climbs from Turn 1 to Turn 4 and again to Turn 13 [elevation-3].",
+  "Putting the start and finish on one line. They are about 245 m apart [start-pits-1].",
+  "Greening the infield. Lawns are few and the rest is bare desert [landscape-3]."
+ ],
+ "sources": {
+  "OSM": {
+   "title": "OpenStreetMap map data",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  "TERRAIN": {
+   "title": "Ground heights, about 30 m source detail",
+   "publisher": "Tilezen joerd",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "per contributing source",
+   "credit": "Terrain: Tilezen joerd sources via AWS Open Data"
+  },
+  "BIC-HISTORY": {
+   "title": "History of BIC",
+   "publisher": "Bahrain International Circuit",
+   "url": "https://www.bahraingp.com/about-bahrain-international-circuit/history-of-bic/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "BIC-GP-HISTORY": {
+   "title": "Bahrain GP History",
+   "publisher": "Bahrain International Circuit",
+   "url": "https://www.bahraingp.com/blog/events/bahrain-gp-history/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "BIC-2027": {
+   "title": "Bahrain GP 2027",
+   "publisher": "Bahrain International Circuit",
+   "url": "https://www.bahraingp.com/blog/events/f1-2027/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "BIC-VENUES": {
+   "title": "Our Venues",
+   "publisher": "Bahrain International Circuit",
+   "url": "https://www.bahraingp.com/corporate/our-venues",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "BIC-TOURS": {
+   "title": "BIC Circuit Tours",
+   "publisher": "Bahrain International Circuit",
+   "url": "https://www.bahraingp.com/blog/experiences/vip-tours/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "BIC-KARTING": {
+   "title": "Karting",
+   "publisher": "Bahrain International Circuit",
+   "url": "https://www.bahraingp.com/karting/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "BIC-TOWER": {
+   "title": "F1 fans first to witness Bahrain's iconic BIC Tower in a whole new light",
+   "publisher": "Bahrain International Circuit",
+   "url": "https://www.bahraingp.com/blog/news/f1-fans-first-to-witness-bahrains-iconic-bic-tower-in-a-whole-new-light",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "BIC-MUSCO": {
+   "title": "BIC and Musco Lighting launch programme",
+   "publisher": "Bahrain International Circuit",
+   "url": "https://www.bahraingp.com/blog/news/bic-and-musco-lighting-launch-program-to-increase-youth-racing-opportunities",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "FIA-F3-2025": {
+   "title": "F3 Bahrain Event Notes 2025 v3",
+   "publisher": "FIA",
+   "url": "https://www.fia.com/system/files/decision-document/2025_sakhir_event_-_f3_bahrain_event_notes_2025_v3.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "FIA-F2-2025": {
+   "title": "F2 Bahrain Event Notes 2025 v3",
+   "publisher": "FIA",
+   "url": "https://www.fia.com/system/files/decision-document/2025_sakhir_event_-_f2_bahrain_event_notes_2025_v3.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "LSI": {
+   "title": "WBD leads lighting upgrade at Bahrain International Circuit",
+   "publisher": "LSi Online",
+   "url": "https://www.lsionline.com/news/wbd-leads-lighting-upgrade-at-bahrain-international-circuit",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MAB": {
+   "title": "Bahrain International Circuit 2021, project entry",
+   "publisher": "Media Architecture Biennale awards",
+   "url": "https://awards.mediaarchitecture.org/mab/project/323",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "CRASH-2004": {
+   "title": "What you may not know about the Bahrain circuit",
+   "publisher": "Crash.net",
+   "url": "https://crash.net/f1/news/48131/1/what-you-may-not-know-about-the-bahrain-circuit",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "GULFWEEKLY": {
+   "title": "Your at-a-glance guide to the Bahrain International Circuit in Sakhir",
+   "publisher": "Gulf Weekly",
+   "url": "https://www.gulfweekly.com/Articles/349614",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RCI": {
+   "title": "Bahrain International Circuit",
+   "publisher": "RacingCircuits.info",
+   "url": "https://www.racingcircuits.info/middle-east/bahrain/bahrain-international-circuit.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "HONDA": {
+   "title": "Bahrain International Circuit",
+   "publisher": "Honda",
+   "url": "https://global.honda/en/F1/circuit/bahrain-international-circuit/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-2025": {
+   "title": "Bahrain Grand Prix 2025, circuit page",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/racing/2025/bahrain/circuit",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-2020": {
+   "title": "Race Director announces barrier where Grosjean crashed will have tyres added",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/race-director-announces-barrier-where-grosjean-crashed-will-have-tyres-added.GVwQ893yXsXsnoZJORiey",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "GULFNEWS-2014": {
+   "title": "It's go, go, go for Bahrain's first night race",
+   "publisher": "Gulf News",
+   "url": "https://gulfnews.com/sport/motorsport/its-go-go-go-for-bahrains-first-night-race-1.1293996",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "WEC-2014": {
+   "title": "Lights! Action! Camera!",
+   "publisher": "FIA World Endurance Championship",
+   "url": "https://www.fiawec.com/en/news/lights-action-camera/2626",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "ALJAZEERA-2014": {
+   "title": "Bahrain 2014 to be a night race",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/amp/economy/2014/1/22/bahrain-2014-to-be-a-night-race",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RN365-2024": {
+   "title": "Bahrain officials make circuit repairs ahead of GP",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/bahrain-officials-take-repairs-action-ahead-of-gp",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "REUTERS-2024": {
+   "title": "Bahrain circuit finds concrete solution to drain cover problem",
+   "publisher": "Reuters, in The Star",
+   "url": "https://www.thestar.com.my/sport/motorsport/2024/02/28/motor-racing-bahrain-circuit-finds-concrete-solution-to-drain-cover-problem",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RACEFANS-2021": {
+   "title": "Turn four kerb changes could solve track limits problem",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/?p=449337",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SPEEDCAFE-2021": {
+   "title": "F1 race director details track limits for Bahrain",
+   "publisher": "Speedcafe",
+   "url": "https://speedcafe.com/f1-race-director-details-track-limits-for-bahrain/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "WIKI-DE": {
+   "title": "Bahrain International Circuit",
+   "publisher": "Wikipedia (German)",
+   "url": "https://de.wikipedia.org/wiki/Bahrain_International_Circuit",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-EN": {
+   "title": "Bahrain International Circuit",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/Bahrain_International_Circuit",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "PHOTO-SAT-2017": {
+   "title": "Satellite photograph, 2 November 2017 (SkySat)",
+   "publisher": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Bahrain_International_Circuit,_November_2,_2017_SkySat_(cropped).jpg",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0",
+   "credit": "Photograph on Wikimedia Commons (author on its page)"
+  },
+  "PHOTO-TOWER-2010": {
+   "title": "Photograph of the Sakhir Tower, January 2010",
+   "publisher": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Vip-tower-f1-bahrain.jpg",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Photograph on Wikimedia Commons (author on its page)"
+  },
+  "PHOTO-TOWER-2021": {
+   "title": "Photograph of the tower's top, 2021",
+   "publisher": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Bahrain_International_Circuit.jpg",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 2.0",
+   "credit": "Photograph on Wikimedia Commons (author on its page)"
+  },
+  "PHOTO-T1-2010": {
+   "title": "Photograph of Turn 1 from the tower, May 2010",
+   "publisher": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Bahrain-International-Circuit-curve-19-vip-tower.JPG",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Photograph on Wikimedia Commons (author on its page)"
+  },
+  "PHOTO-STAND-2010": {
+   "title": "Photograph of the Main Grandstand's rear, March 2010",
+   "publisher": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Bahrain_Grandstands_2010.jpg",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY 2.0",
+   "credit": "Photograph on Wikimedia Commons (author on its page)"
+  },
+  "PHOTO-STAND-2024": {
+   "title": "Photograph of the finish line and Main Grandstand, February 2024",
+   "publisher": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Bahrain_International_Circuit_before_the_F1_race_-_2024.jpg",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC0",
+   "credit": "Photograph on Wikimedia Commons (author on its page)"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "A permanent desert circuit at Sakhir with five FIA certified layouts. Formula 1 uses the 5.412 km Grand Prix track.",
+   "sure": "firm",
+   "sources": [
+    "BIC-HISTORY",
+    "BIC-GP-HISTORY"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "It lies about 27 km south-west of the centre of Manama.",
+   "sure": "single",
+   "sources": [
+    "WIKI-DE"
+   ]
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "The other layouts: Endurance 6.299 km, Outer 3.543 km, Paddock 3.705 km, Inner or Oasis 2.550 km, and a 2.500 km test oval. There is also a drag strip.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ],
+   "note": "The circuit's own page confirms the Endurance and Outer figures. Its count of five leaves out the oval or another."
+  },
+  {
+   "id": "layout-1",
+   "topic": "layout",
+   "fact": "The lap runs clockwise and has 15 turns: nine right and six left.",
+   "sure": "firm",
+   "sources": [
+    "BIC-GP-HISTORY",
+    "OSM"
+   ]
+  },
+  {
+   "id": "layout-2",
+   "topic": "layout",
+   "fact": "Rights are Turns 1, 3, 4, 6, 8, 12, 13, 14 and 15. Lefts are 2, 5, 7, 9, 10 and 11.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "as_of": "2026",
+   "note": "Read from the mapped lap (ways 4818385, 881756729, 881756728); it matches the circuit's count."
+  },
+  {
+   "id": "layout-3",
+   "topic": "layout",
+   "fact": "Straights: pit straight 1,090 m, Turns 3 to 4 555 m, Turns 10 to 11 680 m, and the last one 750 m.",
+   "sure": "single",
+   "sources": [
+    "CRASH-2004"
+   ],
+   "note": "The source calls the last one Turns 14 to 15, an old numbering; today it is Turns 13 to 14. Turn 4 moved after this was written."
+  },
+  {
+   "id": "layout-4",
+   "topic": "layout",
+   "fact": "The pit straight runs almost due north, bearing about 3 degrees. The straight from Turn 10 to 11 runs back south beside the paddock, about 200 m east of it.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "PHOTO-SAT-2017"
+   ],
+   "note": "Measured on the map and by eye."
+  },
+  {
+   "id": "layout-5",
+   "topic": "layout",
+   "fact": "The Outer Circuit leaves the Grand Prix lap at Turn 4 and rejoins near Turn 13, cutting out Turns 5 to 12.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "PHOTO-SAT-2017"
+   ],
+   "note": "Read from ways 881756725 and 881756731."
+  },
+  {
+   "id": "corners-1",
+   "topic": "corners",
+   "fact": "Turn 1 has been called the Michael Schumacher corner since 2014.",
+   "sure": "firm",
+   "sources": [
+    "HONDA",
+    "BIC-2027"
+   ]
+  },
+  {
+   "id": "corners-2",
+   "topic": "corners",
+   "fact": "Turn 1: tight right-hand hairpin of about 130 degrees at the north end of the pit straight, the heaviest braking and main passing place. Its centre line radius is about 15 m on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "HONDA"
+   ],
+   "note": "Angle and radius measured on the map; radii here are rough."
+  },
+  {
+   "id": "corners-3",
+   "topic": "corners",
+   "fact": "Turns 2 and 3: a left of about 60 degrees, then an open right of about 30 degrees, leading east up the hill.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "TERRAIN"
+   ],
+   "note": "Measured on the map."
+  },
+  {
+   "id": "corners-4",
+   "topic": "corners",
+   "fact": "Turn 4: a right of about 135 degrees at the north-east end of the lap, close to its highest ground. Radius about 45 m on the map, with a very wide exit.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "TERRAIN",
+    "PHOTO-SAT-2017"
+   ],
+   "note": "Measured on the map."
+  },
+  {
+   "id": "corners-5",
+   "topic": "corners",
+   "fact": "Turns 5, 6 and 7: fast left, right, left downhill, turning about 30, 77 and 62 degrees. Radii on the map are roughly 155, 60 and 75 m.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "TERRAIN"
+   ],
+   "note": "Measured on the map."
+  },
+  {
+   "id": "corners-6",
+   "topic": "corners",
+   "fact": "Turn 8: a right-hand hairpin of about 150 degrees, radius about 30 m, near the paddock side.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Measured on the map."
+  },
+  {
+   "id": "corners-7",
+   "topic": "corners",
+   "fact": "Turn 10 is a tight left, downhill and off-camber, braked for while still turning left through Turn 9.",
+   "sure": "firm",
+   "sources": [
+    "F1-2025",
+    "HONDA"
+   ]
+  },
+  {
+   "id": "corners-8",
+   "topic": "corners",
+   "fact": "Turn 9 bends left about 62 degrees, radius near 85 m. Turn 10 follows at once and turns about 120 degrees, radius near 11 m.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Measured on the map."
+  },
+  {
+   "id": "corners-9",
+   "topic": "corners",
+   "fact": "Turn 11: one long left of about 160 degrees, radius about 110 m overall and tighter at first, climbing away from the back straight.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "TERRAIN"
+   ],
+   "note": "Measured on the map."
+  },
+  {
+   "id": "corners-10",
+   "topic": "corners",
+   "fact": "Turn 12: a fast right of about 97 degrees, radius near 125 m, taken uphill.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "TERRAIN"
+   ],
+   "note": "Measured on the map."
+  },
+  {
+   "id": "corners-11",
+   "topic": "corners",
+   "fact": "Turn 13: a right of about 125 degrees, radius near 58 m, at the top of the hill. It starts the long downhill run to Turn 14.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "TERRAIN"
+   ],
+   "note": "Measured on the map."
+  },
+  {
+   "id": "corners-12",
+   "topic": "corners",
+   "fact": "Turns 14 and 15: a right of about 94 degrees, radius near 26 m, then a gentle right of about 28 degrees onto the pit straight.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Measured on the map."
+  },
+  {
+   "id": "elevation-1",
+   "topic": "elevation",
+   "fact": "The lap's height range is about 17 m. The steepest climb is 3.6 per cent and the steepest descent 5.6 per cent.",
+   "sure": "single",
+   "sources": [
+    "HONDA",
+    "WIKI-DE"
+   ]
+  },
+  {
+   "id": "elevation-2",
+   "topic": "elevation",
+   "fact": "On coarse terrain data the lap runs from about 6 m above sea level near Turn 1 to about 28 m near Turn 13, a range of 22 m.",
+   "sure": "inferred",
+   "sources": [
+    "TERRAIN",
+    "OSM"
+   ],
+   "note": "About 5 m more than the published range; use the shape, not the figure."
+  },
+  {
+   "id": "elevation-3",
+   "topic": "elevation",
+   "fact": "Shape of the lap's height: flat pit straight, a climb from Turn 1 to Turn 4, a descent to the back straight, a second climb from Turn 11 to Turn 13, then down to Turn 14.",
+   "sure": "inferred",
+   "sources": [
+    "TERRAIN",
+    "OSM"
+   ]
+  },
+  {
+   "id": "start-pits-1",
+   "topic": "start-pits",
+   "fact": "The start line is about 245 m further on than the finish line. The start line is about 460 m before Turn 1.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-SAT-2017",
+    "OSM",
+    "F1-2025"
+   ],
+   "note": "Measured on the 2017 photograph. It agrees with the race distance: 57 laps of 5.412 km less 308.238 km is 0.246 km."
+  },
+  {
+   "id": "start-pits-2",
+   "topic": "start-pits",
+   "fact": "The finish line is a chequered band of black and white squares across the track. Grid boxes are white, with yellow lines beside them.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-STAND-2024"
+   ],
+   "as_of": "February 2024",
+   "note": "Read from a photograph."
+  },
+  {
+   "id": "start-pits-3",
+   "topic": "start-pits",
+   "fact": "The pit lane is on the right, inside the lap. It leaves the track just after Turn 15 and rejoins on the right about 150 m before Turn 1.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Way 187123422, 775 m long on the map."
+  },
+  {
+   "id": "start-pits-4",
+   "topic": "start-pits",
+   "fact": "A bollard marks the pit entry; a car passing to its right is entering the pits. Dotted white lines cross both the entry and the exit.",
+   "sure": "firm",
+   "sources": [
+    "FIA-F3-2025",
+    "FIA-F2-2025"
+   ],
+   "as_of": "April 2025"
+  },
+  {
+   "id": "start-pits-5",
+   "topic": "start-pits",
+   "fact": "The pit wall has gates beside grid positions 6 and 18 and beside garage 30.",
+   "sure": "firm",
+   "sources": [
+    "FIA-F3-2025",
+    "FIA-F2-2025"
+   ],
+   "as_of": "April 2025"
+  },
+  {
+   "id": "start-pits-6",
+   "topic": "start-pits",
+   "fact": "The panels showing car numbers at the start are on the right-hand side of the grid.",
+   "sure": "firm",
+   "sources": [
+    "FIA-F3-2025"
+   ],
+   "as_of": "April 2025"
+  },
+  {
+   "id": "start-pits-7",
+   "topic": "start-pits",
+   "fact": "A second pit lane and paddock, for support races, lie at the Oasis complex on the back straight. Cars enter it at Turn 10.",
+   "sure": "firm",
+   "sources": [
+    "FIA-F3-2025",
+    "GULFWEEKLY",
+    "RCI"
+   ]
+  },
+  {
+   "id": "surface-1",
+   "topic": "surface",
+   "fact": "The Grand Prix track is 14 to 22 m wide. The inner track is 14 to 15 m wide and the outer 14 to 17 m.",
+   "sure": "single",
+   "sources": [
+    "GULFWEEKLY"
+   ],
+   "note": "A list given out by the circuit in 2004 has the same inner and outer widths (CRASH-2004)."
+  },
+  {
+   "id": "surface-2",
+   "topic": "surface",
+   "fact": "The racing surface uses hard grey stone (greywacke) shipped from Bayston Hill quarry in Shropshire, England.",
+   "sure": "single",
+   "sources": [
+    "WIKI-EN",
+    "RCI"
+   ],
+   "note": "RacingCircuits.info names only a Shropshire quarry."
+  },
+  {
+   "id": "surface-3",
+   "topic": "surface",
+   "fact": "The asphalt was laid in three courses: 60,000 t base, 30,000 t binder and 30,000 t wearing course.",
+   "sure": "single",
+   "sources": [
+    "CRASH-2004"
+   ],
+   "as_of": "2004"
+  },
+  {
+   "id": "surface-4",
+   "topic": "surface",
+   "fact": "The sand beside the track was sprayed with an adhesive to stop it blowing onto the asphalt.",
+   "sure": "single",
+   "sources": [
+    "WIKI-EN"
+   ],
+   "as_of": "2004"
+  },
+  {
+   "id": "kerbs-1",
+   "topic": "kerbs",
+   "fact": "Kerbs are red and white blocks, seen on the outside of the pit straight's end, the inside and exit of Turn 1, and Turns 2 and 3.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-T1-2010",
+    "PHOTO-SAT-2017",
+    "RACEFANS-2021"
+   ],
+   "as_of": "2010 and 2017",
+   "note": "Read from photographs. RaceFans also calls the Turn 4 exit kerb red and white."
+  },
+  {
+   "id": "kerbs-2",
+   "topic": "kerbs",
+   "fact": "A blue line runs behind the white edge line at the entry of Turns 4 and 6, and at the exit of Turns 2, 4, 10, 11, 13, 14 and 15.",
+   "sure": "firm",
+   "sources": [
+    "FIA-F3-2025",
+    "FIA-F2-2025"
+   ],
+   "as_of": "April 2025"
+  },
+  {
+   "id": "kerbs-3",
+   "topic": "kerbs",
+   "fact": "The kerb on the right side of Turn 3 was removed for 2025.",
+   "sure": "firm",
+   "sources": [
+    "FIA-F3-2025",
+    "FIA-F2-2025"
+   ],
+   "as_of": "April 2025"
+  },
+  {
+   "id": "runoff-1",
+   "topic": "runoff",
+   "fact": "The circuit gives 140,000 square metres of run-off and 4,100 m of tyre barriers, made of 82,000 tyres.",
+   "sure": "firm",
+   "sources": [
+    "BIC-HISTORY"
+   ]
+  },
+  {
+   "id": "runoff-2",
+   "topic": "runoff",
+   "fact": "Outside the exit of Turn 4 there is artificial grass and then a gravel trap. The gravel was extended for 2025.",
+   "sure": "firm",
+   "sources": [
+    "SPEEDCAFE-2021",
+    "FIA-F3-2025"
+   ],
+   "as_of": "April 2025"
+  },
+  {
+   "id": "runoff-3",
+   "topic": "runoff",
+   "fact": "Most run-off is grey asphalt, and beyond it pale sand-coloured ground. Gravel is rare.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-SAT-2017",
+    "PHOTO-T1-2010"
+   ],
+   "as_of": "2017",
+   "note": "Read from photographs."
+  },
+  {
+   "id": "runoff-4",
+   "topic": "runoff",
+   "fact": "The run-off on the left, outside the lap from Turn 7 to Turn 8, was painted as a field of blue and turquoise triangles.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-SAT-2017"
+   ],
+   "as_of": "2017",
+   "note": "Read from one photograph of November 2017; paint may have changed."
+  },
+  {
+   "id": "runoff-5",
+   "topic": "runoff",
+   "fact": "Large red lettering was painted on the ground: Arabic script on the inside just before Turn 8, and the word Bahrain in Latin script outside Turns 14 and 15.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-SAT-2017"
+   ],
+   "as_of": "2017",
+   "note": "Read from one photograph of November 2017; paint may have changed."
+  },
+  {
+   "id": "runoff-6",
+   "topic": "runoff",
+   "fact": "The strips beside the back straight, Turns 10 to 11, were painted with blue and white curling patterns.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-SAT-2017"
+   ],
+   "as_of": "2017",
+   "note": "Read from one photograph of November 2017; paint may have changed."
+  },
+  {
+   "id": "runoff-7",
+   "topic": "runoff",
+   "fact": "The barrier on the right between Turns 3 and 4 has two rows of tyres in front of the steel rail, added after the 2020 crash there.",
+   "sure": "single",
+   "sources": [
+    "F1-2020"
+   ],
+   "as_of": "December 2020",
+   "note": "The same work gave Turn 9 of the Outer track four rows with conveyor belt."
+  },
+  {
+   "id": "runoff-8",
+   "topic": "runoff",
+   "fact": "Fluorescent orange panels or paint on the barriers mark where stopped cars can be removed. White boards with a red extinguisher mark fire points on the fences.",
+   "sure": "firm",
+   "sources": [
+    "FIA-F3-2025",
+    "FIA-F2-2025"
+   ],
+   "as_of": "April 2025"
+  },
+  {
+   "id": "runoff-9",
+   "topic": "runoff",
+   "fact": "A short cut lies just before Turn 1, which the safety car may use if the corner is blocked. In 2010 it was asphalt round a green triangle.",
+   "sure": "firm",
+   "sources": [
+    "FIA-F3-2025",
+    "PHOTO-T1-2010"
+   ],
+   "as_of": "April 2025"
+  },
+  {
+   "id": "buildings-1",
+   "topic": "buildings",
+   "fact": "The Sakhir Tower has eight storeys, by the circuit's own account.",
+   "sure": "firm",
+   "sources": [
+    "BIC-TOWER",
+    "GULFWEEKLY",
+    "CRASH-2004",
+    "MAB"
+   ],
+   "note": "Crash.net said nine in 2004 and an award entry says ten; they may count the roof and ground differently."
+  },
+  {
+   "id": "buildings-2",
+   "topic": "buildings",
+   "fact": "The Sakhir Tower stands inside Turn 1, between the pit exit and Turn 3, with a balcony all the way round.",
+   "sure": "firm",
+   "sources": [
+    "BIC-VENUES",
+    "OSM"
+   ]
+  },
+  {
+   "id": "buildings-3",
+   "topic": "buildings",
+   "fact": "The tower is round and widens upwards: each balcony ring is larger than the one below.",
+   "sure": "firm",
+   "sources": [
+    "LSI",
+    "PHOTO-TOWER-2010"
+   ]
+  },
+  {
+   "id": "buildings-4",
+   "topic": "buildings",
+   "fact": "The tower has dark glass walls behind balconies edged with pale metal sun louvres. A ring of white peaked canopies with thin masts crowns the roof, with a Bahrain flag above.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-TOWER-2010",
+    "PHOTO-TOWER-2021"
+   ],
+   "as_of": "2021",
+   "note": "Read from photographs."
+  },
+  {
+   "id": "buildings-5",
+   "topic": "buildings",
+   "fact": "The tower's roof outline is about 38 m across on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Way 187123438; no height is mapped."
+  },
+  {
+   "id": "buildings-6",
+   "topic": "buildings",
+   "fact": "Permanent LED bands were fitted in 2021 to the handrails and louvres of the tower's top seven levels, with separate lights on the roof canopy and ground floor sunshade.",
+   "sure": "firm",
+   "sources": [
+    "BIC-TOWER",
+    "LSI"
+   ],
+   "as_of": "2021"
+  },
+  {
+   "id": "buildings-7",
+   "topic": "buildings",
+   "fact": "During a race the tower's screens show no red, yellow or green, so drivers cannot mistake them for warning lights.",
+   "sure": "single",
+   "sources": [
+    "LSI"
+   ],
+   "as_of": "2021"
+  },
+  {
+   "id": "buildings-8",
+   "topic": "buildings",
+   "fact": "The Paddock Club sits above the Formula 1 garages: six linked glass-walled halls.",
+   "sure": "firm",
+   "sources": [
+    "BIC-VENUES",
+    "PHOTO-SAT-2017"
+   ]
+  },
+  {
+   "id": "buildings-9",
+   "topic": "buildings",
+   "fact": "From above, the pit building is six white tent roofs in a row with beige gaps between them. It is about 400 m long by 31 m wide on the map.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-SAT-2017",
+    "OSM"
+   ],
+   "note": "Way 187123416, which includes the ends."
+  },
+  {
+   "id": "buildings-10",
+   "topic": "buildings",
+   "fact": "Behind the pits stand six matching two-part team blocks with beige roofs and white canopies, and trees on the side facing the pits.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-SAT-2017"
+   ],
+   "as_of": "2017",
+   "note": "Counted on one photograph. The circuit's old list says buildings for 18 teams."
+  },
+  {
+   "id": "buildings-11",
+   "topic": "buildings",
+   "fact": "The race control tower is at the south end of the pits and the media centre, for up to 500 people, is next to it.",
+   "sure": "inferred",
+   "sources": [
+    "BIC-TOURS",
+    "PHOTO-SAT-2017"
+   ],
+   "note": "The circuit says the two adjoin; the south end is read from the photograph, where a small canopied block stands."
+  },
+  {
+   "id": "buildings-12",
+   "topic": "buildings",
+   "fact": "The Oasis complex in the middle of the circuit has 12 suites with balconies above the second pit building.",
+   "sure": "firm",
+   "sources": [
+    "BIC-VENUES",
+    "GULFWEEKLY"
+   ]
+  },
+  {
+   "id": "stands-1",
+   "topic": "stands",
+   "fact": "The stands on sale for 2027 are Main, Turn 1, Beyon, University and Victory.",
+   "sure": "firm",
+   "sources": [
+    "BIC-2027"
+   ],
+   "as_of": "2027",
+   "note": "Beyon is the stand over the support pits, mapped as Batelco, its older sponsor name."
+  },
+  {
+   "id": "stands-2",
+   "topic": "stands",
+   "fact": "The Main Grandstand has 10,000 to 10,500 seats, with 34 corporate lounges along its top level.",
+   "sure": "single",
+   "sources": [
+    "CRASH-2004",
+    "GULFWEEKLY",
+    "BIC-VENUES"
+   ],
+   "note": "Lounges are the circuit's figure; the seat counts are press lists."
+  },
+  {
+   "id": "stands-3",
+   "topic": "stands",
+   "fact": "The Main Grandstand is on the left, outside the pit straight, facing the garages. It is about 350 m by 29 m on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Way 187123419."
+  },
+  {
+   "id": "stands-4",
+   "topic": "stands",
+   "fact": "The Main Grandstand's roof is a white tent of eight peaks, each rising inside an open square tower of white posts and pointed arches, like the wind towers of the Gulf.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-STAND-2010",
+    "PHOTO-SAT-2017"
+   ],
+   "note": "Read and counted from photographs; the wind tower likeness is our reading."
+  },
+  {
+   "id": "stands-5",
+   "topic": "stands",
+   "fact": "The Main Grandstand has blue seats, cream concrete, arched openings at the rear and two rows of glass boxes above the seats.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-STAND-2024",
+    "PHOTO-STAND-2010"
+   ],
+   "as_of": "2024",
+   "note": "Read from photographs."
+  },
+  {
+   "id": "stands-6",
+   "topic": "stands",
+   "fact": "The Oasis stand (Beyon, formerly Batelco) seats 3,000 and faces the back straight between Turns 10 and 11. It is about 244 m by 28 m on the map, with a white tent roof and five towers.",
+   "sure": "inferred",
+   "sources": [
+    "GULFWEEKLY",
+    "OSM",
+    "PHOTO-SAT-2017"
+   ],
+   "note": "Seats from Gulf Weekly; size from way 187123414; towers counted on the 2017 photograph."
+  },
+  {
+   "id": "stands-7",
+   "topic": "stands",
+   "fact": "The Turn 1 Grandstand is outside the end of the pit straight, about 205 m by 18 m on the map, with a pale arched truss roof and dark seats.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "PHOTO-T1-2010"
+   ],
+   "as_of": "2010",
+   "note": "Way 271535967; look read from a photograph."
+  },
+  {
+   "id": "stands-8",
+   "topic": "stands",
+   "fact": "Three University stands, each about 70 m by 18 m, stand outside the run from Turn 3 towards Turn 4. Two Victory stands of the same kind stand outside Turn 14.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "BIC-2027"
+   ],
+   "note": "Ways 271535984, 271535959, 271535961, 271535964 and 271535981."
+  },
+  {
+   "id": "stands-9",
+   "topic": "stands",
+   "fact": "Seating is given as 45,000 in the circuit's early figures. Wikipedia says 70,000. The record single-day crowd is 36,000, in 2023.",
+   "sure": "disputed",
+   "sources": [
+    "GULFWEEKLY",
+    "CRASH-2004",
+    "WIKI-EN",
+    "BIC-GP-HISTORY"
+   ],
+   "as_of": "2023"
+  },
+  {
+   "id": "landmarks-1",
+   "topic": "landmarks",
+   "fact": "The drag strip runs north to south between the paddock and the back straight. It is dark asphalt, almost black beside the paler lap.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-SAT-2017",
+    "OSM"
+   ],
+   "as_of": "2017",
+   "note": "Ways 271528378 and 271528411."
+  },
+  {
+   "id": "landmarks-2",
+   "topic": "landmarks",
+   "fact": "The drag strip's south end passes the lap just before Turn 14. The map marks it as a tunnel under the lap.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Ways 1251965005 and 1251965007. RacingCircuits.info says the strip crossed over the Grand Prix track, so check a photograph before building the crossing."
+  },
+  {
+   "id": "landmarks-3",
+   "topic": "landmarks",
+   "fact": "Roads pass under the lap at three places: the pit straight about 240 m before Turn 1, the approach to Turn 9, and just before Turn 14.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "GULFWEEKLY"
+   ],
+   "note": "Ways 4818401, 271528382, 415670602 and 415670603. Gulf Weekly confirms tunnels for people and vehicles."
+  },
+  {
+   "id": "landmarks-4",
+   "topic": "landmarks",
+   "fact": "The kart circuit, opened in 2011, is 1.414 km long with 14 turns and floodlights. It lies south-west of the start of the pit straight.",
+   "sure": "firm",
+   "sources": [
+    "BIC-KARTING",
+    "GULFWEEKLY"
+   ],
+   "note": "Position from the map, area 175224119."
+  },
+  {
+   "id": "landscape-1",
+   "topic": "landscape",
+   "fact": "The site is stony desert, pale beige, dotted with small shrubs. Rock was blasted to level it and about 2,000 t was crushed for use in the track.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ],
+   "note": "The colour and shrubs are read from the 2017 photograph."
+  },
+  {
+   "id": "landscape-2",
+   "topic": "landscape",
+   "fact": "The circuit counts 1,120 palm trees around the track.",
+   "sure": "firm",
+   "sources": [
+    "BIC-HISTORY"
+   ]
+  },
+  {
+   "id": "landscape-3",
+   "topic": "landscape",
+   "fact": "Green is kept to small irrigated places: lawns round the tower and inside Turns 1 to 3, and the pocket enclosed by Turns 8 to 11. The rest of the infield is bare.",
+   "sure": "inferred",
+   "sources": [
+    "PHOTO-SAT-2017",
+    "PHOTO-T1-2010"
+   ],
+   "as_of": "2017",
+   "note": "Read from photographs."
+  },
+  {
+   "id": "lighting-1",
+   "topic": "lighting",
+   "fact": "495 light posts stand around the Grand Prix track, 10 to 45 m high.",
+   "sure": "firm",
+   "sources": [
+    "BIC-HISTORY",
+    "GULFNEWS-2014",
+    "WEC-2014"
+   ]
+  },
+  {
+   "id": "lighting-2",
+   "topic": "lighting",
+   "fact": "The number of lights is reported as 4,500, 5,000 or 450. The cable is over 500 km.",
+   "sure": "disputed",
+   "sources": [
+    "GULFNEWS-2014",
+    "WEC-2014",
+    "ALJAZEERA-2014"
+   ],
+   "as_of": "2014"
+  },
+  {
+   "id": "lighting-3",
+   "topic": "lighting",
+   "fact": "Mapped masts stand about 46 m apart along the straights and mostly on the outside of the lap, about 25 to 45 m from the centre line.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Measured from 126 mapped masts within 120 m of the lap; the map holds only part of the 495."
+  },
+  {
+   "id": "lighting-4",
+   "topic": "lighting",
+   "fact": "Musco has worked on the circuit's lighting since 2004, starting with the drag strip.",
+   "sure": "firm",
+   "sources": [
+    "BIC-MUSCO"
+   ]
+  },
+  {
+   "id": "lighting-5",
+   "topic": "lighting",
+   "fact": "The night light system was first used in part in November 2013 and in full in 2014.",
+   "sure": "firm",
+   "sources": [
+    "GULFNEWS-2014",
+    "WEC-2014"
+   ],
+   "as_of": "2014"
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "Designed by Hermann Tilke. The first ground was broken in late 2002 and the circuit was handed over on 17 March 2004, after 496 days.",
+   "sure": "firm",
+   "sources": [
+    "BIC-HISTORY",
+    "RCI"
+   ],
+   "note": "The circuit says October 2002; Formula 1 says December."
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "The builders were WCT of Malaysia with the local firm Cebarco. Gordon Calder, a Scottish engineer, led the construction team.",
+   "sure": "single",
+   "sources": [
+    "RCI",
+    "WIKI-EN"
+   ],
+   "note": "RacingCircuits.info prints WBC; Wikipedia gives Cebarco-WCT."
+  },
+  {
+   "id": "history-3",
+   "topic": "history",
+   "fact": "It cost about 150 million US dollars.",
+   "sure": "firm",
+   "sources": [
+    "BIC-HISTORY"
+   ]
+  },
+  {
+   "id": "changes-1",
+   "topic": "changes",
+   "fact": "After the 2004 race Turn 4 was opened out into a wider corner, and the lap went from 5.417 to 5.412 km.",
+   "sure": "single",
+   "sources": [
+    "RCI",
+    "WIKI-EN"
+   ],
+   "as_of": "2005"
+  },
+  {
+   "id": "changes-2",
+   "topic": "changes",
+   "fact": "2010: the Grand Prix used the 6.299 km Endurance track of 24 turns, and never again.",
+   "sure": "firm",
+   "sources": [
+    "BIC-GP-HISTORY",
+    "RCI"
+   ],
+   "as_of": "2010",
+   "note": "The years since are read from RacingCircuits.info."
+  },
+  {
+   "id": "changes-3",
+   "topic": "changes",
+   "fact": "2020: the Sakhir Grand Prix used the 3.543 km Outer track of 11 turns.",
+   "sure": "firm",
+   "sources": [
+    "BIC-GP-HISTORY",
+    "RCI"
+   ],
+   "as_of": "2020"
+  },
+  {
+   "id": "changes-4",
+   "topic": "changes",
+   "fact": "2024: the drains at Turns 7 and 11 were filled with concrete and others welded after a cover lifted in testing.",
+   "sure": "firm",
+   "sources": [
+    "RN365-2024",
+    "REUTERS-2024"
+   ],
+   "as_of": "February 2024"
+  },
+  {
+   "id": "changes-5",
+   "topic": "changes",
+   "fact": "2025: drains beside the racing line were closed with cement and moved into the run-off, bumps on the start straight were repaired, and the white line at Turn 4 was moved.",
+   "sure": "firm",
+   "sources": [
+    "FIA-F3-2025",
+    "FIA-F2-2025"
+   ],
+   "as_of": "April 2025"
+  },
+  {
+   "id": "changes-6",
+   "topic": "changes",
+   "fact": "2026: no Grand Prix was held here. The race of that name ran at Sepang in Malaysia in October.",
+   "sure": "firm",
+   "sources": [
+    "BIC-2027",
+    "HONDA"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "raceday-1",
+   "topic": "raceday",
+   "fact": "The 2027 Grand Prix is the season opener, 12 to 14 March, with the circuit's first Sprint. Testing is there on 24 to 27 February.",
+   "sure": "firm",
+   "sources": [
+    "BIC-2027"
+   ],
+   "as_of": "2027"
+  },
+  {
+   "id": "raceday-2",
+   "topic": "raceday",
+   "fact": "An open space behind the Main Grandstand becomes the fan area, with pointed white and red tents.",
+   "sure": "firm",
+   "sources": [
+    "BIC-VENUES",
+    "PHOTO-STAND-2010"
+   ],
+   "note": "Tent shapes and colours are from a 2010 photograph."
+  },
+  {
+   "id": "raceday-3",
+   "topic": "raceday",
+   "fact": "About 600 marshals work the Grand Prix.",
+   "sure": "firm",
+   "sources": [
+    "BIC-HISTORY"
+   ]
+  }
+ ],
+ "not_found": [
+  "Height in metres of the Sakhir Tower, the Main Grandstand and its arched towers, or the pit building.",
+  "Kerb profile, width and colours corner by corner, and whether the run-off paint seen in 2017 is still there.",
+  "Track width at each corner; only the 14 to 22 m range is given.",
+  "Surveyed corner radii, cross slopes, and how far off-camber Turn 10 is.",
+  "Number of garages (a gate is named beside garage 30), garage door size and pit lane width.",
+  "Seats in the Turn 1, University and Victory stands.",
+  "Where each height of light post stands, and the colour of the light.",
+  "Whether the drag strip passes under or over the lap before Turn 14, and the clearance.",
+  "Clearances of the tunnels, and the design of the start gantry.",
+  "Any 2026 or 2027 track work beyond the 2025 FIA list."
+ ],
+ "not_read": [
+  "Autosport and Motorsport.com articles on the 2020 barrier change and the circuit's development plans: refused automatic reading.",
+  "agg-net.com, 'Tarmac deliver the right formula', on the stone from Bayston Hill: refused.",
+  "The FIA's 2025 Formula 1 event notes for Bahrain: not found; the Formula 2 and Formula 3 notes of the same weekend were read."
+ ]
+}

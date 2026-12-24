@@ -1,0 +1,874 @@
+{
+ "slug": "bugesera",
+ "name": "Bugesera (proposed, interim name RISE Motordrome)",
+ "place": "Bugesera, Rwanda",
+ "as_of": "December 2026; project facts date from October 2026",
+ "summary": "A proposed Formula 1 circuit about 40 km south of Kigali, not built and with no scaled plan found. The proposal is a 6 km, 17-corner, anti-clockwise lap over two hills beside a lake, with 197 m of climbing. Designers are Wurz Design and Tilke. Appearance facts here are readings of published renders, and all may change before the first race, expected in 2030 at the earliest.",
+ "choose": "Rwanda's proposed African Grand Prix venue, unbuilt, with render-based detail on the two hills and lake, the plunging banked T2, lake esses, striped run-off, petal-roofed stands, cone tower and round shore pavilions.",
+ "voice": "You never speak of this place as if it exists. Every answer says whether it is proposed in words by the designers or only seen in a render. Two things are solid: the numbers of the lap and the look of the lake side. The complete lap is visible only in one distant, tilted render, so any scaled layout is an interpretation and must be labelled as one. What stands there now is red earth, small farms and a dirt road.",
+ "mistakes": [
+  "Presenting the circuit as built, or a drawn lap as official. No scaled plan was found [identity-7].",
+  "Reading 197 m as the height of the hill. It is all climbs in a lap added up [elevation-1].",
+  "Treating 12% as 12 degrees of banking. It is about 7 degrees [corners-2].",
+  "Running the lap clockwise. It is anti-clockwise, which puts the pits on the left [start-pits-1].",
+  "Painting red-and-white kerbs. The renders show white lines and bands of yellow, red, green and orange [kerbs-1].",
+  "Making a steep green jungle. The ground today is red earth, small plots and thin woods, in the driest part of the country [landscape-1].",
+  "Setting a 2027 race here. It is not on that calendar and 2030 is the earliest date [changes-2]."
+ ],
+ "not_found": [
+  "A scaled plan, corner numbers after T3, and official corner names.",
+  "Track width, pit lane length, position of the start line in metres.",
+  "Lake name in any page that could be opened again.",
+  "Highest and lowest point of the track from a page that could be opened.",
+  "Size or height of any building, stand or the tower.",
+  "Material and meaning of the coloured bands.",
+  "Lighting plans, or whether a night race is intended.",
+  "Cost, building programme and the state of the works in December 2026.",
+  "Tree and water plant species at the site.",
+  "An environmental plan for the lake.",
+  "The architects named for individual buildings."
+ ],
+ "not_read": [
+  "Dar's own release of 13 October 2026 (404, moved or removed); it was the best official source",
+  "Three New Times articles on the site and layout (403)",
+  "Two Autosport articles from the launch (403)",
+  "Motorsport.com on the 2024 bid (403)",
+  "Tilke's page of projects in planning (server error)"
+ ],
+ "sources": {
+  "F1-HORTON": {
+   "title": "Inside Rwanda's plan for the African Grand Prix",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/hills-a-lake-and-a-roller-coaster-inside-rwandas-plan-for-the-african-grand-prix.76LEZDItQYH362QElcHoY1",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-BARRETTO": {
+   "title": "Everything we know about the all-new race in Rwanda",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/everything-we-know-about-f1s-all-new-race-in-rwanda.3Mde3s9FqIOTbkzKs0Puwo",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RACE-VISIT": {
+   "title": "Visiting the new Rwanda track: everything we learned",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/new-rwanda-f1-track-everything-we-learned-visiting/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RACE-IMAGE": {
+   "title": "What one image can't show you about the Rwanda track",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/what-one-image-cant-show-you-about-rwanda-f1-track/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RENDER": {
+   "title": "Aerial design render published October 2026, viewed as a picture",
+   "publisher": "The Race",
+   "url": "https://storage.ghost.io/c/dd/af/ddafbd99-2ccd-468c-b622-4b3cccf80b49/content/images/2026/10/African-Grand-Prix-render--1--1.jpg",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RENDER-TRACK": {
+   "title": "Track-level render with a car, viewed as a picture",
+   "publisher": "The Race",
+   "url": "https://storage.ghost.io/c/dd/af/ddafbd99-2ccd-468c-b622-4b3cccf80b49/content/images/size/w1200/2026/10/rwanda-car-landscape2-1.png",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RENDER-PITS": {
+   "title": "Second, simpler aerial render of pits and stands, viewed as a picture",
+   "publisher": "The Race",
+   "url": "https://storage.ghost.io/c/dd/af/ddafbd99-2ccd-468c-b622-4b3cccf80b49/content/images/size/w1000/2026/10/Screenshot-2026-10-14-at-12.17.55-1-1.png",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RENDER-HIGH": {
+   "title": "High aerial render of circuit, lake, airport and new district, viewed as a picture",
+   "publisher": "PlanetF1",
+   "url": "https://d3cm515ijfiu6w.cloudfront.net/wp-content/uploads/2026/10/14112603/african-grand-prix-rise-motordrome-2026-1320x742.jpg",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SITE-PHOTO": {
+   "title": "Photograph of the site, October 2026, viewed as a picture",
+   "publisher": "The Race",
+   "url": "https://storage.ghost.io/c/dd/af/ddafbd99-2ccd-468c-b622-4b3cccf80b49/content/images/size/w1000/2026/10/IMG_1351-1.jpg",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "PLANETF1": {
+   "title": "What we know about the new RISE Motordrome",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/rwanda-f1-circuit-rise-motordrome-design-layout",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "PLANETF1-T2": {
+   "title": "African Grand Prix iconic corner revealed",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/african-grand-prix-iconic-f1-corner",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "REUTERS": {
+   "title": "Rwanda's circuit set to be a fast, flowing roller-coaster",
+   "publisher": "Reuters, via TimesLIVE",
+   "url": "https://www.timeslive.co.za/motoring/2026-10-13-rwandas-f1-circuit-set-to-be-a-fast-flowing-roller-coaster/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SPEEDCAFE": {
+   "title": "New details emerge on Rwanda's African Grand Prix",
+   "publisher": "Speedcafe",
+   "url": "https://speedcafe.com/f1-news-2026-african-grand-prix-rwanda-announcement-details-track-details-information-when-where-why/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "ALJAZEERA": {
+   "title": "Rwanda to host a Grand Prix in 2030s",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/sports/2026/10/13/rwanda-to-host-a-grand-prix-in-2030s-as-formula-one-returns-to-africa",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "WIKI-BUGESERA": {
+   "title": "Bugesera District",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bugesera_District",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-GEOGRAPHY": {
+   "title": "Geography of Rwanda",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Geography_of_Rwanda",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "Proposed, not built. Formula 1 and Rwanda announced a 10-year deal on 13 October 2026 for an African Grand Prix from the early 2030s. No race date is set.",
+   "sure": "firm",
+   "sources": [
+    "F1-HORTON",
+    "REUTERS"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "The proposed circuit has the interim name RISE Motordrome. Speedcafe calls it Rwanda Motodrome.",
+   "sure": "firm",
+   "sources": [
+    "RACE-VISIT",
+    "PLANETF1"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "Proposed site: Bugesera, Eastern Province, about 40 km south of Kigali, beside the new Kigali International Airport, itself under construction and due in 2028.",
+   "sure": "firm",
+   "sources": [
+    "F1-BARRETTO",
+    "REUTERS"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "identity-4",
+   "topic": "identity",
+   "fact": "Proposed lap: 6 km, 17 corners, anti-clockwise.",
+   "sure": "firm",
+   "sources": [
+    "F1-HORTON",
+    "ALJAZEERA",
+    "SPEEDCAFE"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "identity-5",
+   "topic": "identity",
+   "fact": "The proposed circuit is planned to FIA Grade 1, the grade a Formula 1 race needs. It is to be a permanent venue used all year.",
+   "sure": "firm",
+   "sources": [
+    "F1-BARRETTO",
+    "ALJAZEERA"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "identity-6",
+   "topic": "identity",
+   "fact": "Proposed by two design firms: Tilke, lead consultant for the whole facility since mid-2026, and Alexander Wurz's Wurz Design, which shaped the track. Dar is a further engineering partner.",
+   "sure": "firm",
+   "sources": [
+    "F1-BARRETTO",
+    "PLANETF1"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "identity-7",
+   "topic": "identity",
+   "fact": "The proposed layout is settled in principle but can still be adjusted. No scaled plan or corner map was found; only renders show its shape.",
+   "sure": "firm",
+   "sources": [
+    "F1-BARRETTO",
+    "RACE-VISIT"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "layout-1",
+   "topic": "layout",
+   "fact": "Proposed setting: two hills with a lake below them. The track runs up and down between the hills and along the shore.",
+   "sure": "firm",
+   "sources": [
+    "F1-HORTON",
+    "PLANETF1"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "layout-2",
+   "topic": "layout",
+   "fact": "A high aerial render shows the whole proposed lap. The shape is an uneven loop: main straight and long back straight roughly parallel, joined by tight bends inland and by snaking curves along the lake.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER-HIGH"
+   ],
+   "as_of": "October 2026",
+   "note": "Seen small and at an angle; use it for order and shape, never for measurements."
+  },
+  {
+   "id": "layout-3",
+   "topic": "layout",
+   "fact": "Rendered lap order, first half, driven anti-clockwise: main straight, a gentle left leaving it, a long right-hand U-turn, a short climb inland, tight right-left bends at the inland tip, then the back straight.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER-HIGH",
+    "F1-HORTON"
+   ],
+   "as_of": "October 2026",
+   "note": "Our reading of the picture; directions at the inland tip are the least certain."
+  },
+  {
+   "id": "layout-4",
+   "topic": "layout",
+   "fact": "Rendered lap order, second half: a left hairpin ending the back straight, a right bend, a run down to a long left U-turn in the forest, then round the lake arm, the esses and the final long left.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER-HIGH",
+    "RENDER"
+   ],
+   "as_of": "October 2026",
+   "note": "Our reading of the picture."
+  },
+  {
+   "id": "layout-5",
+   "topic": "layout",
+   "fact": "Proposed longest straight: over 1 km, ending in hard braking for a hairpin.",
+   "sure": "firm",
+   "sources": [
+    "REUTERS",
+    "SPEEDCAFE"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "layout-6",
+   "topic": "layout",
+   "fact": "The proposed back straight follows what is now a dirt road. It drops steeply into a dip, then climbs steeply into the braking area. The low aerial render hides it, the high one shows it.",
+   "sure": "firm",
+   "sources": [
+    "PLANETF1",
+    "RACE-IMAGE"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "layout-7",
+   "topic": "layout",
+   "fact": "Three proposed corners combine braking and turning, from about 300 km/h to about 80 to 100 km/h, to invite passing.",
+   "sure": "single",
+   "sources": [
+    "RACE-IMAGE"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "corners-1",
+   "topic": "corners",
+   "fact": "Proposed T1, T2 and T3 are wide, open corners in sequence, meant to let drivers attack and defend in turn. Later turn numbers have not been published.",
+   "sure": "single",
+   "sources": [
+    "RACE-IMAGE"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "corners-2",
+   "topic": "corners",
+   "fact": "Proposed T2: taken downhill at top speed on a slope of 10.8%, into a deep dip with 12% banking, then up a climb of 14 to 15% where the driver sees only sky.",
+   "sure": "firm",
+   "sources": [
+    "RACE-IMAGE",
+    "PLANETF1"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "corners-3",
+   "topic": "corners",
+   "fact": "Proposed T2 banking eases on the way out, from 12% to 6% and then 4%.",
+   "sure": "single",
+   "sources": [
+    "RACE-IMAGE"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "corners-4",
+   "topic": "corners",
+   "fact": "Proposed T2 is meant to allow two cars side by side all the way through. Cars should leave it at about 240 km/h, still climbing.",
+   "sure": "single",
+   "sources": [
+    "PLANETF1",
+    "PLANETF1-T2"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "corners-5",
+   "topic": "corners",
+   "fact": "After T2 a proposed technical section uses the hills and changes of banking.",
+   "sure": "single",
+   "sources": [
+    "PLANETF1"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "corners-6",
+   "topic": "corners",
+   "fact": "A proposed corner in the forest, with nothing but trees and track, leads round the lake; a double right-hander over a hill follows. 'Forest corner' is the designer's description, not a confirmed name.",
+   "sure": "single",
+   "sources": [
+    "RACE-IMAGE"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "corners-7",
+   "topic": "corners",
+   "fact": "From a proposed 'canopy corner' the track crosses a crest where cars go light, drops towards the lake and meets a 10% compression before the fast esses.",
+   "sure": "single",
+   "sources": [
+    "RACE-IMAGE"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "corners-8",
+   "topic": "corners",
+   "fact": "The proposed lake esses come near the end of the lap: five or six linked fast corners with none taken flat out, so that one mistake spoils those after it.",
+   "sure": "single",
+   "sources": [
+    "RACE-IMAGE"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "corners-9",
+   "topic": "corners",
+   "fact": "In the render the last bend is a long left of about 180 degrees near the lake shore. The straight passes under a road bridge just after it.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER",
+    "RENDER-HIGH"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "elevation-1",
+   "topic": "elevation",
+   "fact": "Proposed climbing per lap: 197 m, the most on the calendar. This is all the climbs added together, not the height of a hill.",
+   "sure": "firm",
+   "sources": [
+    "F1-HORTON",
+    "RACE-VISIT",
+    "REUTERS"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "elevation-2",
+   "topic": "elevation",
+   "fact": "Proposed slopes on the back straight are about 12 to 13%, and up to nearly 15% in some places.",
+   "sure": "firm",
+   "sources": [
+    "PLANETF1",
+    "RACE-VISIT"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "elevation-3",
+   "topic": "elevation",
+   "fact": "Height of the proposed site: about 1,400 m in one report, 1,300 to 1,400 m from the designer. Formula 1's 1,500 m is for Kigali, not the site.",
+   "sure": "disputed",
+   "sources": [
+    "RACE-VISIT",
+    "PLANETF1",
+    "F1-HORTON"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "elevation-4",
+   "topic": "elevation",
+   "fact": "Proposed corner banking goes above 12% in places. No proposed corner falls away to the outside, although the render can look as if some do.",
+   "sure": "firm",
+   "sources": [
+    "RACE-VISIT",
+    "PLANETF1"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "start-pits-1",
+   "topic": "start-pits",
+   "fact": "In the render the pit building stands between the main straight and the lake, on the drivers' left, with the main grandstands opposite.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER",
+    "F1-HORTON"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "start-pits-2",
+   "topic": "start-pits",
+   "fact": "The rendered pit building is long, low and white, in two main sections with flat roofs whose edges are cut in waves. A brownish band runs below the roof.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "start-pits-3",
+   "topic": "start-pits",
+   "fact": "In the render a thin blue-green gantry crosses the main straight beside the pit building. Others cross the track in the lake curves and just after them.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "start-pits-4",
+   "topic": "start-pits",
+   "fact": "White grid markings are rendered on the main straight on the approach to the pit building, before the gantry in driving direction.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "start-pits-5",
+   "topic": "start-pits",
+   "fact": "The proposed paddock steps down the natural slope in terraces. Its buildings are to take their form from Rwandan villages, with a red-earth look.",
+   "sure": "firm",
+   "sources": [
+    "F1-HORTON",
+    "REUTERS"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "start-pits-6",
+   "topic": "start-pits",
+   "fact": "The rendered paddock holds curved, petal-roofed white pavilions round planted courts, clusters of round brown-roofed huts, and rows of white tents and trucks.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "surface-1",
+   "topic": "surface",
+   "fact": "Proposed surface: asphalt using local stone where possible, with good grip but not harsh on tyres, and good grip in rain. The mix is not decided.",
+   "sure": "single",
+   "sources": [
+    "PLANETF1"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "surface-2",
+   "topic": "surface",
+   "fact": "Rendered asphalt is very dark grey with a continuous white line along each edge.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER",
+    "RENDER-TRACK"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "kerbs-1",
+   "topic": "kerbs",
+   "fact": "Rendered track edge, from the asphalt outwards: white line, a narrow dark strip, a band of olive ground, a white kerb line, then coloured bands. No red-and-white kerb blocks are shown.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER-TRACK"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "runoff-1",
+   "topic": "runoff",
+   "fact": "Rendered coloured bands outside bends, from the track outwards: yellow, dark red, green, orange, then pale sand-coloured ground. The yellow band is the widest and the others are narrower.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER-TRACK"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "runoff-2",
+   "topic": "runoff",
+   "fact": "In the wide render the coloured bands follow the outside of nearly every bend and taper to nothing on the straights. Beyond them lies a broad pale area shaped like a crescent.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "runoff-3",
+   "topic": "runoff",
+   "fact": "What the rendered pale run-off is made of is not stated. It looks like gravel or pale paving.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "runoff-4",
+   "topic": "runoff",
+   "fact": "In the render, green verges with a grey service road and a fence line follow the track outside the run-off.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "buildings-1",
+   "topic": "buildings",
+   "fact": "A pale, smooth, cone-shaped tower with a rounded tip is rendered in the paddock behind the pit building. It is the tallest building shown, more than twice the height of the pits.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER",
+    "RENDER-PITS"
+   ],
+   "as_of": "October 2026",
+   "note": "Height ratio judged by eye."
+  },
+  {
+   "id": "buildings-2",
+   "topic": "buildings",
+   "fact": "Three groups of round buildings with brown domed or conical roofs are rendered on the lake shore. Each stands on pale curved terraces stepping down to the water; one has a short jetty.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "buildings-3",
+   "topic": "buildings",
+   "fact": "Four small courts in orange-brown, like sports courts, are rendered in a row behind the nearest shore pavilions, with pale paths winding up the slope.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "buildings-4",
+   "topic": "buildings",
+   "fact": "A pale road bridge is rendered over the main straight near the last bend. It links the outside road with the paddock.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "buildings-5",
+   "topic": "buildings",
+   "fact": "A small twisting track with a long white building beside it is rendered beyond the far loops. It is probably the kart track, but it carries no label.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "buildings-6",
+   "topic": "buildings",
+   "fact": "Also proposed on the site: a karting track, a driving experience centre, off-road courses and space for concerts.",
+   "sure": "firm",
+   "sources": [
+    "F1-HORTON",
+    "SPEEDCAFE"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "stands-1",
+   "topic": "stands",
+   "fact": "Proposed capacity is about 100,000. The two hills serve as natural grandstands, for about 35,000 to 40,000 people each.",
+   "sure": "firm",
+   "sources": [
+    "PLANETF1",
+    "SPEEDCAFE"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "stands-2",
+   "topic": "stands",
+   "fact": "Four large white roofs with soft wavy outlines, like clouds or petals, are rendered in a row opposite the pits. They stand on slim posts and shade the ground behind the seats as much as the seats.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER",
+    "RENDER-PITS"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "stands-3",
+   "topic": "stands",
+   "fact": "The rendered main grandstand is one long line of seating blocks stepping in a sawtooth line along the straight, in warm reds and browns.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "stands-4",
+   "topic": "stands",
+   "fact": "Small open stands are rendered at a few far corners and one low stand between the lake curves and the shore path.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "landmarks-1",
+   "topic": "landmarks",
+   "fact": "Proposed sights that identify the place in the render: the cone tower, the white petal roofs, the round shore pavilions, the striped bends and the lake.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "landmarks-2",
+   "topic": "landmarks",
+   "fact": "The new Kigali International Airport is the proposed circuit's large neighbour. The high render places its terminal and runways inland of the back straight, with one main road between them.",
+   "sure": "firm",
+   "sources": [
+    "F1-BARRETTO",
+    "REUTERS"
+   ],
+   "as_of": "October 2026",
+   "note": "Positions read from the render."
+  },
+  {
+   "id": "landmarks-3",
+   "topic": "landmarks",
+   "fact": "Beyond the main stands the high render shows a new district: ring-shaped, earth-coloured buildings, a sports ground and streets in curved rows. A golf course fills the peninsula across the water, reached by a winding pontoon bridge.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER-HIGH"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "landscape-1",
+   "topic": "landscape",
+   "fact": "The proposed site today, in a photograph: bare red-orange earth, scattered shrubs, small plots, a dirt road going down and up a slope, a few low houses, and belts of tall thin trees.",
+   "sure": "inferred",
+   "sources": [
+    "SITE-PHOTO"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "landscape-2",
+   "topic": "landscape",
+   "fact": "A narrow arm of the lake is rendered reaching in beside the esses, closed off by a low bank of pale stones. Green mats of water plants float along the shore.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "landscape-3",
+   "topic": "landscape",
+   "fact": "Dark woods are rendered round the lake arm and inside the left-hand loop; loose groups of trees and tall shrubs fill the ground by the pits.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "landscape-4",
+   "topic": "landscape",
+   "fact": "Small rectangular farm plots in orange-brown are rendered right of the main stands. A broad dry plain in tan and olive runs to low hills on the horizon.",
+   "sure": "inferred",
+   "sources": [
+    "RENDER"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "landscape-5",
+   "topic": "landscape",
+   "fact": "The land round the proposed site: eastern Rwanda is the lowest and driest part of the country, with savanna, plains, swamps and small lakes. 'Land of a thousand hills' fits the west and centre better.",
+   "sure": "single",
+   "sources": [
+    "WIKI-GEOGRAPHY"
+   ],
+   "as_of": "October 2026",
+   "note": "The last sentence is our reading."
+  },
+  {
+   "id": "landscape-6",
+   "topic": "landscape",
+   "fact": "Climate at the proposed site: rains from about February to May and October to December, dry from June to September. Bugesera is hotter and drier than the national average.",
+   "sure": "single",
+   "sources": [
+    "WIKI-GEOGRAPHY",
+    "WIKI-BUGESERA"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "landscape-7",
+   "topic": "landscape",
+   "fact": "The proposed design is meant to follow the natural ground instead of levelling it.",
+   "sure": "firm",
+   "sources": [
+    "RACE-VISIT",
+    "F1-HORTON"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "Before the proposed site was picked, a street circuit and Kigali's old airport were considered. The layout has been tried for thousands of laps in a simulator.",
+   "sure": "firm",
+   "sources": [
+    "RACE-IMAGE",
+    "F1-HORTON",
+    "SPEEDCAFE"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "The proposed race would be the first Formula 1 Grand Prix in Africa since Kyalami, South Africa, in 1993.",
+   "sure": "firm",
+   "sources": [
+    "F1-HORTON",
+    "SPEEDCAFE"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "changes-1",
+   "topic": "changes",
+   "fact": "State of the proposed project in October 2026: construction had not begun in earnest. Later progress was not checked successfully.",
+   "sure": "firm",
+   "sources": [
+    "PLANETF1",
+    "REUTERS"
+   ],
+   "as_of": "October 2026",
+   "note": "No page dated after October 2026 was found."
+  },
+  {
+   "id": "changes-2",
+   "topic": "changes",
+   "fact": "Proposed timing: a first race in 2030 at the earliest, possibly 2031 or later, depending on the airport, roads and hotels.",
+   "sure": "single",
+   "sources": [
+    "RACE-VISIT"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "raceday-1",
+   "topic": "raceday",
+   "fact": "Proposed season: the dry months from June to September suit best, with average temperatures in the high 20s Celsius. About 300,000 visitors are expected over a weekend.",
+   "sure": "single",
+   "sources": [
+    "RACE-VISIT"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "raceday-2",
+   "topic": "raceday",
+   "fact": "The proposed circuit is for cars and motorcycles. MotoGP and endurance racing have been mentioned but not announced.",
+   "sure": "firm",
+   "sources": [
+    "RACE-VISIT",
+    "PLANETF1"
+   ],
+   "as_of": "October 2026"
+  }
+ ]
+}

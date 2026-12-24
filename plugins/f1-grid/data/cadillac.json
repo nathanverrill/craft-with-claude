@@ -1,0 +1,1295 @@
+{
+ "slug": "cadillac",
+ "kind": "team",
+ "name": "Cadillac Formula 1 Team",
+ "place": "Silverstone, England, and Fishers, Indiana, United States",
+ "as_of": "December 2026",
+ "summary": "Formula 1's eleventh team, owned mostly by TWG Global with General Motors, and raced from Silverstone, Charlotte and Indiana [identity-2]. It reached the grid 366 days after approval [history-2], then finished 2026 last with no points [season-1]. Marcin Budkowski replaced founder Graeme Lowdon in August [people-1]. Ferrari supplies the engine until GM's V8 [power-2].",
+ "choose": "The all-American newcomer with Ferrari engines and its own rear suspension, split between Silverstone and three American sites, beset by hot brakes, led by Budkowski since August 2026 and building a GM V8 for 2030.",
+ "voice": "You speak as a builder with a long plan, and you admit how much is unfinished [approach-4]. You are proudly American without boasting about results you do not have. You talk about processes, parts and people first, lap time second. You say the first job is to avoid bad decisions [approach-6]. You name the brakes and the lack of rear load without excuses [car-4].",
+ "mistakes": [
+  "Naming Graeme Lowdon as team principal: he was removed on 12 August 2026 [people-2]",
+  "Listing Pat Symonds or Marc Hynes as current staff: both were reported gone in December 2026 [people-7]",
+  "Giving the team a point for Monaco 2026: the penalty took it away [season-2]",
+  "Calling it a copy of Haas with a full Ferrari rear end: it designs its own rear suspension and gearbox carrier [car-2]",
+  "Saying GM's engine arrives in 2029: the target is now 2030 [power-2]",
+  "Drawing every 2026 car half black and half white: it was mostly white from Austria on [livery-3]",
+  "Naming Colton Herta as the 2027 reserve: he refused the role [drivers-4]"
+ ],
+ "sources": {
+  "cabot": {
+   "title": "CADILLAC FORMULA 1® TEAM CONFIRMS VALTTERI BOTTAS FOR 2027 F1 SEASON",
+   "publisher": "Cadillac Formula 1 Team",
+   "url": "https://www.cadillacf1team.com/news/cadillac-formula-1-r-team-confirms-valtteri-bottas-for-2027-f1-season",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "gbu": {
+   "title": "The good, the bad and the ugly from Cadillac’s F1 debut",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/the-good-the-bad-and-the-ugly-from-cadillacs-f1-debut/10814465/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "msm": {
+   "title": "Cadillac showed getting on the F1 grid was the easy part in 2026",
+   "publisher": "Motor Sport",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/cadillac-showed-getting-on-the-f1-grid-was-the-easy-part-in-2026/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "doj": {
+   "title": "US government ends investigation into Cadillac F1 owner's firms",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/business/us-government-ends-investigation-into-cadillac-f1-owners-firms/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "cagmppu": {
+   "title": "GM Performance Power Units opens state-of-the-art American headquarters, advancing the Cadillac Formula 1® Team’s future",
+   "publisher": "Cadillac Formula 1 Team",
+   "url": "https://www.cadillacf1team.com/news/gm-performance-power-units-opens-state-of-the-art-american-headquarters-advancing-the-cadillac-formula-1-r-teams-future",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "rfbud": {
+   "title": "Budkowski replaces Lowdon as Cadillac team principal",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/08/13/budkowski-replaces-lowdon-as-cadillac-team-principal/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r10": {
+   "title": "Major Cadillac signing gets withheld verdict from Sergio Perez",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/major-cadillac-signing-gets-withheld-verdict-from-sergio-perez",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "caend": {
+   "title": "THE BEGINNING REACHES THE SEASON END FOR THE CADILLAC FORMULA 1® TEAM",
+   "publisher": "Cadillac Formula 1 Team",
+   "url": "https://www.cadillacf1team.com/news/the-beginning-reaches-the-season-end-for-the-cadillac-formula-1-r-team",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "budfix": {
+   "title": "Why Cadillac has decided to act now and replace Lowdon with Budkowski",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/why-cadillac-has-decided-to-act-now-and-replace-lowdon-with-budkowski/10846037/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RACEV": {
+   "title": "Why Cadillac has fired its first F1 team boss",
+   "publisher": "THE RACE",
+   "url": "https://www.youtube.com/watch?v=TcNazUVALVg",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-08"
+  },
+  "r3": {
+   "title": "Sergio Perez shares 'key' ingredient in clear demand over Cadillac team-mate",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/sergio-perez-shares-key-ingredient-for-cadillac-team-mate",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "GMFAC": {
+   "title": "The Small Town Building Cadillac's First Formula 1 Car",
+   "publisher": "General Motors",
+   "url": "https://www.youtube.com/watch?v=-Ne7pMFqL7g",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2025",
+   "official": true
+  },
+  "bigup": {
+   "title": "Cadillac’s biggest F1 upgrade yet was hit by Friday chaos",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/cadillacs-biggest-f1-upgrade-yet-was-hit-by-friday-chaos/10833741/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "hires": {
+   "title": "Cadillac makes three major tech hires including former Red Bull design chief",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/cadillac-makes-three-major-tech-hires-including-former-red-bull-design-chief/10858606/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "bull": {
+   "title": "Sergio Perez bullish on pushing Cadillac forward in F1: \"Some people were just happy to be here\"",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/sergio-perez-bullish-on-pushing-cadillac-forward-in-f1-some-people-were-just-happy-to-be-here/10875430/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r7": {
+   "title": "Cadillac cuts ties with two more senior figures after debut F1 season",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/cadillac-cuts-ties-with-two-more-senior-figures-after-debut-f1-season",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "pfham": {
+   "title": "Lewis Hamilton former ally included in new Cadillac F1 exits - reports",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/lewis-hamilton-former-ally-cadillac-f1-exits",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "wiki": {
+   "title": "Cadillac in Formula One - Wikipedia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cadillac_in_Formula_One",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "msmbot": {
+   "title": "Valtteri Bottas’s Cadillac F1 goals: ‘Try not to be last, that’s the starting point’",
+   "publisher": "Motor Sport",
+   "url": "https://www.motorsportmagazine.com/archive/article/march-2026/58/valtteri-bottass-cadillac-f1-goals-try-not-to-be-last-thats-the-starting-point",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "FOX": {
+   "title": "Cadillac boss Graeme Lowdon on leading F1's newest team",
+   "publisher": "Fox Motorsport",
+   "url": "https://www.youtube.com/watch?v=JtPX8t4vkbA",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-04",
+   "official": true
+  },
+  "lowx": {
+   "title": "Exclusive: Lowdon on what's next for Cadillac after short F1 honeymoon",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/exclusive-lowdon-on-whats-next-for-cadillac-after-short-f1-honeymoon/10804362/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "desc": {
+   "title": "La desconexión estructural que Budkowski trata de solucionar en Cadillac",
+   "publisher": "Motorsport.com",
+   "url": "https://es.motorsport.com/f1/news/desconexion-estructural-cadillac-solucion/10884333/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "f1eoy": {
+   "title": "Cadillac’s best and worst moments from 2026",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/end-of-year-report-cadillacs-best-and-worst-moments-from-2026-and-driver-head-to-heads.3b1czPNnNKFfEt6tWtxZC3",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "noaim": {
+   "title": "Why Cadillac isn't aiming for points in F1 2026",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/why-cadillac-isnt-aiming-for-points-in-f1-2026/10796376/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rfmac": {
+   "title": "Cadillac names first Formula 1 car MAC-26, after Mario Andretti",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/02/27/cadillac-names-first-formula-1-car-mac-26-after-mario-andretti/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rusty": {
+   "title": "Sergio Perez disagrees with Mario Andretti's \"rusty\" claim upon F1 return",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/sergio-perez-disagrees-with-mario-andrettis-rusty-claim-upon-f1-return/10810722/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "ferparts": {
+   "title": "Why Cadillac isn’t using as many Ferrari F1 parts as it could",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/why-cadillac-isnt-using-as-many-ferrari-f1-parts-as-it-could/10798419/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "holding": {
+   "title": "What's holding Cadillac back in F1?",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/whats-holding-cadillac-back-in-f1/10804677/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "askq": {
+   "title": "You Ask The Questions: Valtteri Bottas",
+   "publisher": "Autosport",
+   "url": "https://www.autosport.com/f1/news/you-ask-the-questions-valtteri-bottas/10823337/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "finish": {
+   "title": "Valtteri Bottas calls for Cadillac reliability fixes: 'We can't learn if we don't finish'",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/valtteri-bottas-calls-for-cadillac-reliability-fixes-we-cant-learn-if-we-dont-finish/10835114/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rn365": {
+   "title": "Cadillac suffer F1 teething issues as foundation year hits hurdles",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/cadillac-suffer-f1-teething-issues-as-foundation-year-hits-hurdles",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r4": {
+   "title": "Valtteri Bottas reveals 'red zone' Cadillac issue that sparked horrifying crash",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/valtteri-bottas-reveals-red-zone-cadillac-issue-that-sparked-horrifying-crash",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "cooled": {
+   "title": "Cadillac fix cooled F1 brakes by 100C – Valtteri Bottas",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/cadillac-fix-cooled-f1-brakes-by-100c-valtteri-bottas/10859891/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "aus": {
+   "title": "Cadillac's F1 updates show improved pace, but hot Austrian GP will be the litmus test",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/cadillacs-f1-updates-show-improved-pace-but-hot-austrian-gp-will-be-the-litmus-test/10834192/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "TECH": {
+   "title": "The Ultimate Guide To The 2026 F1 Cars",
+   "publisher": "Formula 1",
+   "url": "https://www.youtube.com/watch?v=FC-sLnkcu_4",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only"
+  },
+  "spaala": {
+   "title": "Cadillac F1 no se detiene: los cambios en el alerón delantero para Spa",
+   "publisher": "Motorsport.com",
+   "url": "https://es.motorsport.com/f1/news/cadillac-f1-no-se-detiene-los-cambios-en-el-aleron-delantero-para-spa/10839330/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "f1team": {
+   "title": "Cadillac – F1 Racing Team – Bottas, Perez",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/teams/cadillac",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "factory": {
+   "title": "Cadillac opens factory for F1 2030 V8 engines",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/cadillac-opens-factory-for-f1-2030-v8-engines/10883827/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "hurry": {
+   "title": "Why Cadillac is \"in a massive hurry to find performance\" in F1 2026",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/why-cadillac-is-in-a-massive-hurry-to-find-performance-in-f1-2026/10819178/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "m8": {
+   "title": "Con una gran largada y un par de batallas: Así fue el regreso de Checo Pérez al Gran Premio de México",
+   "publisher": "Récord",
+   "url": "https://www.record.com.mx/historia/asi-fue-el-regreso-de-checo-perez-al-gran-premio-de-mexico-2026110122511322214",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rank": {
+   "title": "Every 2026 F1 driver ranked from worst to best",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/every-2026-f1-driver-ranked-worst-best/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "mexcrash": {
+   "title": "Cadillac to investigate high-speed Mexico GP failure that led to angry Valtteri Bottas reaction",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/cadillac-to-investigate-high-speed-mexico-gp-failure-that-led-to-angry-valtteri-bottas-reaction/10871021/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "renewal": {
+   "title": "What the Valtteri Bottas contract renewal says about Cadillac's F1 future",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/what-valtteri-bottas-contract-renewal-says-about-cadillacs-f1-future/10875333/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "miapen": {
+   "title": "Valtteri Bottas' unusual Miami F1 penalty explained",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/valtteri-bottas-unusual-miami-f1-penalty-explained-as-cadillac-makes-progress/10818596/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "merc": {
+   "title": "Valtteri Bottas makes surprising Mercedes comparison as Cadillac builds F1 future",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/valtteri-bottas-makes-surprising-mercedes-comparison-as-cadillac-builds-f1-future/10865491/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "GMSIM": {
+   "title": "Inside Cadillac F1's Simulator with Valtteri Bottas",
+   "publisher": "General Motors",
+   "url": "https://www.youtube.com/watch?v=EpywwIuhTVU",
+   "used": "transcript",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-05",
+   "official": true
+  },
+  "r9": {
+   "title": "Valtteri Bottas confirms major Cadillac F1 setback: 'Nothing we can do'",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/valtteri-bottas-confirms-major-cadillac-f1-setback-nothing-we-can-do",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rfbase": {
+   "title": "Spotlight: Cadillac already has better facilities than Mercedes, says Bottas",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/10/14/spotlight-cadillac-already-has-better-facilities-than-mercedes-says-bottas/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rfliv": {
+   "title": "Cadillac reveals “unmistakably American” black-and-white livery for F1 debut",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/02/09/pictures-cadillac-reveals-unmistakably-american-black-and-white-livery-for-first-f1-car/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "wikicar": {
+   "title": "Cadillac MAC-26 - Wikipedia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cadillac_MAC-26",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "h2": {
+   "title": "Checo Pérez presenta el casco que usará en su primera temporada con Cadillac",
+   "publisher": "Récord",
+   "url": "https://www.record.com.mx/historia/checo-perez-presenta-el-casco-que-usara-en-su-primera-temporada-con-cadillac-2026020922162769039",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "lv": {
+   "title": "Cadillac unveils eye-opening Las Vegas Grand Prix livery",
+   "publisher": "PlanetF1",
+   "url": "https://www.planetf1.com/news/cadillac-las-vegas-grand-prix-2026-livery",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "capart": {
+   "title": "Cadillac Formula 1® Team - Partners",
+   "publisher": "Cadillac Formula 1 Team",
+   "url": "https://www.cadillacf1team.com/partners",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "trper": {
+   "title": "Cadillac gives Perez new F1 deal through 2029",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/cadillac-gives-perez-new-f1-deal-through-2029",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "catest": {
+   "title": "2026 ABU DHABI POST-SEASON TEST — REPORT",
+   "publisher": "Cadillac Formula 1 Team",
+   "url": "https://www.cadillacf1team.com/news/2026-abu-dhabi-post-season-test-report",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "newus": {
+   "title": "Cadillac's new US F1 driver plan after Herta rejection",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/cadillac-new-us-f1-driver-plan-after-herta-rejection/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rfherta": {
+   "title": "“He’s decided on a direction”: Cadillac offered reserve role to “disappointed” Herta",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/11/20/hes-decided-on-a-direction-cadillac-offered-reserve-role-to-disappointed-herta/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r5": {
+   "title": "Cadillac reveal Valtteri Bottas investigation after 'right decision' to continue together",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/cadillac-reveal-valtteri-bottas-investigation-after-right-decision-to-continue-together",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "trpen": {
+   "title": "Cadillac loses first F1 points finish after Perez penalty",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/cadillac-loses-first-f1-points-finish-after-perez-penalty",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "mitad": {
+   "title": "Cadillac F1 reduce a la mitad su desventaja, pero ahora empieza su verdadero examen",
+   "publisher": "Motorsport.com",
+   "url": "https://es.motorsport.com/f1/news/cadillac-reduce-mitad-desventaja-ahora-empieza-verdadero-examen/10847039/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "hold2": {
+   "title": "Sergio Perez explains what is holding Cadillac back in F1 2026",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/sergio-perez-explains-what-is-holding-cadillac-back-in-f1-2026/10844080/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "is8": {
+   "title": "Valtteri Bottakselle karu tieto – Cadillac teki ratkaisunsa loppukaudesta",
+   "publisher": "Ilta-Sanomat",
+   "url": "https://www.is.fi/formula1/art-2000012296558.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "goodwood": {
+   "title": "INTERVIEW: Valtteri Bottas’ fresh start with Cadillac and learnings from a year away",
+   "publisher": "Goodwood Road & Racing",
+   "url": "https://www.goodwood.com/grr/f1/interview-valtteri-bottas-fresh-start/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r6": {
+   "title": "Cadillac set for added risk as 'big step' predicted for F1 2027",
+   "publisher": "RacingNews365",
+   "url": "https://racingnews365.com/cadillac-set-for-added-risk-as-big-step-predicted-for-f1-2027",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rfsale": {
+   "title": "Spotlight: Cadillac’s majority owner reportedly planning to sell stake",
+   "publisher": "RaceFans",
+   "url": "https://www.racefans.net/2026/11/03/spotlight-cadillacs-majority-owner-reportedly-planning-to-sell-stake/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "wolffsale": {
+   "title": "\"All show, no substance\" - Toto Wolff critical of mooted Cadillac TWG sale",
+   "publisher": "Motorsport.com",
+   "url": "https://www.motorsport.com/f1/news/all-show-no-substance-toto-wolff-critical-of-mooted-cadillac-twg-sale/10879380/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "gary2": {
+   "title": "Gary Anderson's team-by-team F1 2026 review",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/gary-andersons-team-by-team-f1-2026-review/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "Entered as the Cadillac Formula 1 Team, the eleventh team on the grid and the first new one since Haas in 2016.",
+   "sure": "firm",
+   "sources": [
+    "cabot",
+    "gbu",
+    "msm"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "Owned by TWG Global, with about 67 per cent, General Motors with about 30, and chief executive Dan Towriss with about three. The figures are The Race's, from December 2026.",
+   "sure": "single",
+   "sources": [
+    "doj"
+   ]
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "It calls itself an American team racing to become a full works team. GM and TWG run a joint company that is building its engine.",
+   "sure": "firm",
+   "sources": [
+    "cagmppu"
+   ]
+  },
+  {
+   "id": "people-1",
+   "topic": "people",
+   "fact": "Marcin Budkowski is team principal, named on 12 August 2026. He was an aerodynamicist at Prost, Ferrari and McLaren, then led the FIA's technical department and Renault and Alpine.",
+   "sure": "firm",
+   "sources": [
+    "rfbud",
+    "r10",
+    "caend"
+   ]
+  },
+  {
+   "id": "people-2",
+   "topic": "people",
+   "fact": "Graeme Lowdon, who built the team from nothing, was removed that day. Towriss said the decision was his, not mutual, and that Lowdon heard that morning.",
+   "sure": "firm",
+   "sources": [
+    "budfix",
+    "RACEV"
+   ],
+   "at": {
+    "RACEV": "0:30"
+   }
+  },
+  {
+   "id": "people-3",
+   "topic": "people",
+   "fact": "Dan Towriss is chief executive and the person who decides on drivers and team principals. He also leads TWG Motorsports.",
+   "sure": "firm",
+   "sources": [
+    "budfix",
+    "cagmppu",
+    "r3"
+   ]
+  },
+  {
+   "id": "people-4",
+   "topic": "people",
+   "fact": "Nick Chester leads the technical side and speaks for it at races. He is one of several senior people who once worked at Renault's Enstone team.",
+   "sure": "firm",
+   "sources": [
+    "GMFAC",
+    "bigup"
+   ],
+   "at": {
+    "GMFAC": "2:17"
+   }
+  },
+  {
+   "id": "people-5",
+   "topic": "people",
+   "fact": "Craig Skinner, once Red Bull's chief designer, is chief development engineer. Pérez said he started work in the week of Las Vegas, in November 2026.",
+   "sure": "firm",
+   "sources": [
+    "hires",
+    "bull",
+    "r7"
+   ]
+  },
+  {
+   "id": "people-6",
+   "topic": "people",
+   "fact": "Eric Blandin, from Aston Martin, is head of aerodynamics. Tim Lean, chief engineer for aerodynamic modelling and simulation, reports to him.",
+   "sure": "firm",
+   "sources": [
+    "hires",
+    "r7"
+   ]
+  },
+  {
+   "id": "people-7",
+   "topic": "people",
+   "fact": "Two senior figures left after the season: Marc Hynes, chief racing officer, and Pat Symonds, executive engineering consultant. RacingNews365 confirmed it and PlanetF1 cites several reports.",
+   "sure": "firm",
+   "sources": [
+    "r7",
+    "pfham"
+   ]
+  },
+  {
+   "id": "people-8",
+   "topic": "people",
+   "fact": "In GM's 2025 factory film John McQuilliam is chief designer and Rob Stubbings his deputy, with other designers working in Charlotte.",
+   "sure": "firm",
+   "sources": [
+    "GMFAC"
+   ],
+   "at": {
+    "GMFAC": "3:27"
+   }
+  },
+  {
+   "id": "people-9",
+   "topic": "people",
+   "fact": "Rob White is chief operating officer and Xavi Marcos, once of Ferrari, chief race engineer. No December 2026 source confirms either job.",
+   "sure": "single",
+   "sources": [
+    "wiki",
+    "msmbot"
+   ]
+  },
+  {
+   "id": "approach-1",
+   "topic": "approach",
+   "fact": "Lowdon ran the first year against clocks: every office wall counted down to first practice in Melbourne.",
+   "sure": "firm",
+   "sources": [
+    "FOX"
+   ],
+   "at": {
+    "FOX": "7:02"
+   }
+  },
+  {
+   "id": "approach-2",
+   "topic": "approach",
+   "fact": "Before the car existed the team rehearsed whole race weekends of 2025 from Silverstone and Charlotte, with real-time strategy calls and drivers taken away for media duties.",
+   "sure": "single",
+   "sources": [
+    "lowx"
+   ]
+  },
+  {
+   "id": "approach-3",
+   "topic": "approach",
+   "fact": "Voices on the intercom may be in Charlotte, Silverstone or the garage. Lowdon said it should be impossible to tell which.",
+   "sure": "single",
+   "sources": [
+    "lowx"
+   ]
+  },
+  {
+   "id": "approach-4",
+   "topic": "approach",
+   "fact": "Budkowski found a gap between track and factory: weak communication, few tools for tracking parts, and mechanics working from imperfect assembly sheets.",
+   "sure": "single",
+   "sources": [
+    "desc"
+   ]
+  },
+  {
+   "id": "approach-5",
+   "topic": "approach",
+   "fact": "He reorganised the factory just before Las Vegas, mainly to improve the flow of parts and information to the track.",
+   "sure": "single",
+   "sources": [
+    "desc"
+   ]
+  },
+  {
+   "id": "approach-6",
+   "topic": "approach",
+   "fact": "His stated rule is that there are no shortcuts, and that avoiding bad decisions comes before making good ones.",
+   "sure": "single",
+   "sources": [
+    "f1eoy"
+   ]
+  },
+  {
+   "id": "approach-7",
+   "topic": "approach",
+   "fact": "Towriss wanted a technical team principal who would use more of GM's own tools, artificial intelligence among them, and grow the American side without moving people.",
+   "sure": "single",
+   "sources": [
+    "budfix"
+   ]
+  },
+  {
+   "id": "approach-8",
+   "topic": "approach",
+   "fact": "Refused to set a points target for 2026. Towriss called points arbitrary and preferred to count cars beaten and the rate of development.",
+   "sure": "single",
+   "sources": [
+    "noaim"
+   ]
+  },
+  {
+   "id": "car-1",
+   "topic": "car",
+   "fact": "The MAC-26 is named for Mario Andretti: Mario Andretti Cadillac. The name was announced on 27 February 2026.",
+   "sure": "firm",
+   "sources": [
+    "rfmac",
+    "rusty"
+   ]
+  },
+  {
+   "id": "car-2",
+   "topic": "car",
+   "fact": "It uses Ferrari's engine and gearbox but Cadillac's own gearbox carrier and rear suspension. Symonds said a future works team must understand its own design.",
+   "sure": "single",
+   "sources": [
+    "ferparts"
+   ]
+  },
+  {
+   "id": "car-3",
+   "topic": "car",
+   "fact": "The launch car was signed off very early so that parts would be ready. One paddock veteran compared it to a show car in a shopping mall.",
+   "sure": "single",
+   "sources": [
+    "holding"
+   ]
+  },
+  {
+   "id": "car-4",
+   "topic": "car",
+   "fact": "Its lasting fault was too little downforce, above all at the rear, which forced an understeering setup, more sliding and more tyre wear.",
+   "sure": "firm",
+   "sources": [
+    "holding",
+    "askq",
+    "gbu"
+   ]
+  },
+  {
+   "id": "car-5",
+   "topic": "car",
+   "fact": "Budkowski said it was designed with shortcuts and is hard to set up, because changes that should be quick take too long.",
+   "sure": "single",
+   "sources": [
+    "desc"
+   ]
+  },
+  {
+   "id": "car-6",
+   "topic": "car",
+   "fact": "Front brakes overheated all year. Both cars retired with brake fires in Austria, and brake heat was behind suspension failures in Canada and Mexico.",
+   "sure": "firm",
+   "sources": [
+    "finish",
+    "rn365",
+    "r4"
+   ]
+  },
+  {
+   "id": "car-7",
+   "topic": "car",
+   "fact": "Brake scoops were changed in Hungary with little effect. New inlet and exit ducts in Baku took about 100 degrees out, by Bottas's figure.",
+   "sure": "single",
+   "sources": [
+    "cooled"
+   ]
+  },
+  {
+   "id": "car-8",
+   "topic": "car",
+   "fact": "The Austrian package was the grid's largest that weekend: ten changes, with new undercut sidepods, floor, diffuser and rear wing, and fewer cooling louvres on the engine cover.",
+   "sure": "single",
+   "sources": [
+    "bigup",
+    "aus"
+   ]
+  },
+  {
+   "id": "car-9",
+   "topic": "car",
+   "fact": "Formula 1's technical video names Cadillac among a few teams with an almost double-decked rear floor just ahead of the rear wheel.",
+   "sure": "single",
+   "sources": [
+    "TECH"
+   ],
+   "at": {
+    "TECH": "9:03"
+   }
+  },
+  {
+   "id": "car-10",
+   "topic": "car",
+   "fact": "At Spa a raised horizontal dive plane replaced one of two upright vanes on the front-wing endplate, to push more air outwards.",
+   "sure": "single",
+   "sources": [
+    "spaala"
+   ]
+  },
+  {
+   "id": "power-1",
+   "topic": "power",
+   "fact": "Runs Ferrari customer engines and gearboxes in 2026, the first season of the partnership.",
+   "sure": "firm",
+   "sources": [
+    "f1team",
+    "msm",
+    "ferparts"
+   ]
+  },
+  {
+   "id": "power-2",
+   "topic": "power",
+   "fact": "GM's own V8 is now aimed at 2030. Earlier plans said 2029, before the engine rules were changed.",
+   "sure": "firm",
+   "sources": [
+    "cagmppu",
+    "factory",
+    "ferparts"
+   ]
+  },
+  {
+   "id": "power-3",
+   "topic": "power",
+   "fact": "The engine company, GM Performance Power Units, opened its Concord headquarters on 18 December 2026: 238,000 square feet, nine engine dynos, six component cells and a battery laboratory.",
+   "sure": "firm",
+   "sources": [
+    "cagmppu",
+    "factory"
+   ]
+  },
+  {
+   "id": "power-4",
+   "topic": "power",
+   "fact": "The engine company had more than 325 staff in December 2026, under chief executive Russ O'Blenes, with nearly 350 expected early in 2027.",
+   "sure": "firm",
+   "sources": [
+    "cagmppu"
+   ]
+  },
+  {
+   "id": "power-5",
+   "topic": "power",
+   "fact": "Pérez put Ferrari's second 2026 engine upgrade at only a tenth and a half when the team got it.",
+   "sure": "single",
+   "sources": [
+    "cooled"
+   ]
+  },
+  {
+   "id": "operations-1",
+   "topic": "operations",
+   "fact": "Its first competition pit stop in Melbourne went well, but in China it was slowest by far, at 25.793 seconds in the pit lane.",
+   "sure": "single",
+   "sources": [
+    "lowx",
+    "hurry"
+   ]
+  },
+  {
+   "id": "operations-2",
+   "topic": "operations",
+   "fact": "In Miami Pérez's stop took 23.228 seconds from entry to exit, quicker than Ferrari, Haas and Audi managed, and 1.2 behind the best.",
+   "sure": "single",
+   "sources": [
+    "hurry"
+   ]
+  },
+  {
+   "id": "operations-3",
+   "topic": "operations",
+   "fact": "In Mexico a wheel gun failed on Pérez's car and the stop took about 28 seconds in the pit lane. A sensor or software fault then brought a speeding penalty.",
+   "sure": "firm",
+   "sources": [
+    "m8",
+    "rank",
+    "mexcrash"
+   ]
+  },
+  {
+   "id": "operations-4",
+   "topic": "operations",
+   "fact": "Bottas could not start in Brazil because of a cross-threaded wheel nut, one of several assembly faults in the year.",
+   "sure": "firm",
+   "sources": [
+    "renewal",
+    "f1eoy"
+   ]
+  },
+  {
+   "id": "operations-5",
+   "topic": "operations",
+   "fact": "In Miami Bottas had a drive-through for pit-lane speeding because the limiter button gave poor feedback. The team buys its steering wheels.",
+   "sure": "single",
+   "sources": [
+    "miapen"
+   ]
+  },
+  {
+   "id": "base-1",
+   "topic": "base",
+   "fact": "The British headquarters is at Silverstone. In 2025 it was spread over several units, with an aerodynamics group grown from six people to just over 100.",
+   "sure": "firm",
+   "sources": [
+    "GMFAC"
+   ],
+   "at": {
+    "GMFAC": "2:17"
+   }
+  },
+  {
+   "id": "base-2",
+   "topic": "base",
+   "fact": "A 400,000 square foot, US$200 million headquarters is being built in Fishers, Indiana. Powertrain work is in Concord, North Carolina, and GM's base is in Warren, Michigan.",
+   "sure": "single",
+   "sources": [
+    "wiki",
+    "merc"
+   ]
+  },
+  {
+   "id": "base-3",
+   "topic": "base",
+   "fact": "The 60 per cent wind-tunnel model is printed at Silverstone and shipped to a tunnel in Germany.",
+   "sure": "firm",
+   "sources": [
+    "GMFAC"
+   ],
+   "at": {
+    "GMFAC": "5:48"
+   }
+  },
+  {
+   "id": "base-4",
+   "topic": "base",
+   "fact": "Race and development drivers use GM's driver-in-the-loop simulator in Charlotte, and run it soon after a race while the feel of the car is fresh.",
+   "sure": "firm",
+   "sources": [
+    "GMSIM"
+   ],
+   "at": {
+    "GMSIM": "1:06"
+   }
+  },
+  {
+   "id": "base-5",
+   "topic": "base",
+   "fact": "A newer simulator has slipped from the end of 2026 to about the middle of 2027, Bottas said, because the maker is behind on its orders.",
+   "sure": "single",
+   "sources": [
+    "r9"
+   ]
+  },
+  {
+   "id": "base-6",
+   "topic": "base",
+   "fact": "Bottas told the Financial Times that the facilities are already better than Mercedes'. Pérez called the factory the best he has seen.",
+   "sure": "single",
+   "sources": [
+    "merc",
+    "rfbase"
+   ]
+  },
+  {
+   "id": "livery-1",
+   "topic": "livery",
+   "fact": "The first livery was split down the middle: mostly black on the right side, white on the left. BAR had done something similar in 1999.",
+   "sure": "single",
+   "sources": [
+    "rfliv",
+    "wikicar"
+   ]
+  },
+  {
+   "id": "livery-2",
+   "topic": "livery",
+   "fact": "It was shown on 8 February 2026 in a Super Bowl advertisement and on a car in Times Square, New York.",
+   "sure": "firm",
+   "sources": [
+    "rfliv",
+    "h2"
+   ]
+  },
+  {
+   "id": "livery-3",
+   "topic": "livery",
+   "fact": "From Austria the car became symmetrical: mostly white with black trim and a gradient.",
+   "sure": "single",
+   "sources": [
+    "aus",
+    "wikicar"
+   ]
+  },
+  {
+   "id": "livery-4",
+   "topic": "livery",
+   "fact": "American races had their own designs: stars and stripes in Miami, one for Austin, and a translucent one in Las Vegas. Silverstone marked 250 years of independence.",
+   "sure": "single",
+   "sources": [
+    "lv",
+    "wikicar"
+   ]
+  },
+  {
+   "id": "livery-5",
+   "topic": "livery",
+   "fact": "The most prominent partner name is TWG AI. Tommy Hilfiger makes the team clothing; 3M, Tenneco, Core Scientific, IFS, Jim Beam and América Móvil are also partners.",
+   "sure": "firm",
+   "sources": [
+    "capart",
+    "rfliv"
+   ]
+  },
+  {
+   "id": "drivers-1",
+   "topic": "drivers",
+   "fact": "Sergio Pérez is contracted until at least the end of 2029 and Valtteri Bottas for 2027. The pair is unchanged for the second season.",
+   "sure": "firm",
+   "sources": [
+    "trper",
+    "cabot"
+   ]
+  },
+  {
+   "id": "drivers-2",
+   "topic": "drivers",
+   "fact": "Race engineers at the start of 2026 were Carlo Pasetti for Pérez and John Howard for Bottas. Howard was still on Bottas's radio in Mexico.",
+   "sure": "firm",
+   "sources": [
+    "msmbot",
+    "mexcrash"
+   ]
+  },
+  {
+   "id": "drivers-3",
+   "topic": "drivers",
+   "fact": "Zhou Guanyu was reserve in 2026 and drove 130 laps in the December tyre test. The 2027 reserves have not been announced.",
+   "sure": "firm",
+   "sources": [
+    "catest",
+    "cabot"
+   ]
+  },
+  {
+   "id": "drivers-4",
+   "topic": "drivers",
+   "fact": "Colton Herta refused the 2027 reserve role and returned to America. Budkowski said the team was not ready for a driver without Formula 1 experience.",
+   "sure": "firm",
+   "sources": [
+    "newus",
+    "rfherta",
+    "r5"
+   ]
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "Finished eleventh and last with no points from 23 races. Its best result was Bottas's 13th in China.",
+   "sure": "firm",
+   "sources": [
+    "f1eoy",
+    "msm"
+   ]
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "The point that got away: Pérez was tenth on the road in Monaco, then penalised for a wheel outside his grid box. Aston Martin took it.",
+   "sure": "firm",
+   "sources": [
+    "trpen",
+    "f1eoy"
+   ]
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "Seventeen retirements: 11 for Bottas and six for Pérez. Motorsport.com counts one of them as a non-start.",
+   "sure": "firm",
+   "sources": [
+    "f1eoy",
+    "msm"
+   ]
+  },
+  {
+   "id": "season-4",
+   "topic": "season",
+   "fact": "Neither car reached Q2. The nearest was Monaco, by 0.062 seconds, and the best grand prix grid result was 18th, four times.",
+   "sure": "single",
+   "sources": [
+    "mitad",
+    "f1eoy"
+   ]
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "It halved its gap to the midfield by August, then stood still when Aston Martin brought a new specification to Hungary.",
+   "sure": "single",
+   "sources": [
+    "mitad",
+    "hold2"
+   ]
+  },
+  {
+   "id": "season-6",
+   "topic": "season",
+   "fact": "It stopped developing the 2026 car in September to put its people on the 2027 one.",
+   "sure": "single",
+   "sources": [
+    "is8",
+    "r10"
+   ]
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "The bid began in January 2023 as Andretti with GM. The FIA approved it and Formula 1 refused it; GM's fuller commitment changed the answer in November 2024.",
+   "sure": "single",
+   "sources": [
+    "gbu",
+    "wikicar"
+   ]
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "Final approval came on 7 March 2025, 366 days before the first race. Until then the team had no access to technical directives or wind-tunnel tyres.",
+   "sure": "firm",
+   "sources": [
+    "msm",
+    "goodwood",
+    "FOX"
+   ],
+   "at": {
+    "FOX": "10:19"
+   }
+  },
+  {
+   "id": "history-3",
+   "topic": "history",
+   "fact": "First laps of the MAC-26 were at Silverstone on 16 January 2026. The team had trained with a 2023 Ferrari at Imola in November 2025.",
+   "sure": "firm",
+   "sources": [
+    "hurry",
+    "msmbot"
+   ]
+  },
+  {
+   "id": "next-1",
+   "topic": "next",
+   "fact": "Bottas says the 2027 car is a new concept, better in aerodynamics and mechanical parts, without the rushed compromises of the first.",
+   "sure": "single",
+   "sources": [
+    "r6"
+   ]
+  },
+  {
+   "id": "next-2",
+   "topic": "next",
+   "fact": "The team wants an American race driver but says it must be the right one at the right time. The Race reports interest in Ugo Ugochukwu.",
+   "sure": "single",
+   "sources": [
+    "newus"
+   ]
+  },
+  {
+   "id": "next-3",
+   "topic": "next",
+   "fact": "TWG was reported in November 2026 to be looking to sell part of its stake. The FIA president said he wants GM to take the majority.",
+   "sure": "firm",
+   "sources": [
+    "rfsale",
+    "doj"
+   ]
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "Toto Wolff called the idea of an early sale 'all show, no substance'. Budkowski answered the criticism in Abu Dhabi.",
+   "sure": "firm",
+   "sources": [
+    "wolffsale",
+    "doj"
+   ]
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "Gary Anderson says the season was not spectacular but taught the team much, and warns it not to let politics rock the boat.",
+   "sure": "single",
+   "sources": [
+    "gary2"
+   ]
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "Edd Straw of The Race questioned how harsh the dismissal of a founding principal was, and warned against road-car makers imposing their methods.",
+   "sure": "single",
+   "sources": [
+    "RACEV"
+   ],
+   "at": {
+    "RACEV": "4:00"
+   }
+  }
+ ],
+ "not_found": [
+  "A published list of who does each senior job after the December departures, and who takes over Hynes's and Symonds's work",
+  "Who the 2027 reserve drivers are",
+  "Season pit-stop averages: only single races were found",
+  "The weight and wheelbase of the MAC-26",
+  "Whether TWG will sell, how much and to whom",
+  "The date the Fishers building opens"
+ ],
+ "not_read": [
+  "The Wall Street Journal report on the stake sale, seen through RaceFans",
+  "GM Authority's season pages, which refused the request"
+ ]
+}

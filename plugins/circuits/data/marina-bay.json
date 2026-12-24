@@ -1,0 +1,1128 @@
+{
+ "slug": "marina-bay",
+ "name": "Marina Bay Street Circuit",
+ "place": "Marina Bay, Singapore",
+ "as_of": "December 2026",
+ "summary": "A 4.927 km anticlockwise street circuit through downtown Singapore, raced at night under temporary floodlights since 2008. The pit building and its straight beside the Singapore Flyer are permanent; the rest is city road. Since 2023 it has had 19 corners, with a straight where the lap used to run under a waterfront grandstand.",
+ "choose": "the anticlockwise night race on city streets round the Padang, over Anderson Bridge and the Esplanade Bridge, with the Turn 13 hairpin at the Fullerton Hotel, the pits by the Singapore Flyer, low truss-mounted floodlights and the 2023 Raffles Avenue straight.",
+ "voice": "You tell apart what is there all year (streets, bridges, pit building) and what is put up for the race (walls, lights, stands). People care most about the bridges, the hairpin, the Padang and the skyline. Ask which year is wanted: before 2023, now, or the unsettled layout to come. Be careful with corner numbers, which shifted in 2023, and with track widths and heights, which are mostly unsourced.",
+ "mistakes": [
+  "Taking the lap round and under the Bay Grandstand. Both have gone, and there is a straight there [changes-1].",
+  "Using 23 corners or old numbers. The final corner is now Turn 19 [identity-1].",
+  "Building the Singapore Sling chicane at Turn 10. It is a single left [corners-6].",
+  "Lighting the track from tall stadium masts. The lamps sit on trusses about 10 m high [lighting-1].",
+  "Driving the lap clockwise [identity-2].",
+  "Using both halves of Anderson Bridge. The lap keeps to the left-hand lanes [corners-7].",
+  "Showing NS Square finished. It is expected in 2027 [changes-2].",
+  "Placing Marina Bay Sands beside the track. It is across the water [landmarks-12]."
+ ],
+ "sources": {
+  "SGP-2022": {
+   "title": "Updates to the Marina Bay Street Circuit",
+   "publisher": "Singapore GP (race organiser)",
+   "url": "https://singaporegp.sg/news/22/2022-updates-to-the-marina-bay-street-circuit/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "STB-KIT": {
+   "title": "F1 Pit Building: guide to event space rental, from April 2026",
+   "publisher": "Singapore Tourism Board (building's owner)",
+   "url": "https://isomer-user-content.by.gov.sg/1/4b9ba3cb-4a16-4017-b673-a13a86e8727a/F1%20Pit%20Building%20Rental%20Info%20Kit%20-%20Effective%20April%202026.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "LTA-2026": {
+   "title": "Road access and public transport guide, 2026 Grand Prix",
+   "publisher": "Land Transport Authority, Singapore",
+   "url": "https://www.lta.gov.sg/content/dam/ltagov/news/press/2026/260904-lta-f1-26-brochure-AnnexB.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-2026": {
+   "title": "Singapore Grand Prix 2026, circuit page",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/racing/2026/singapore",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-GUIDE": {
+   "title": "Circuit guide: Marina Bay Street Circuit",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-marina-bay-street-circuit.3d9yfiqIKoQhcMnRLESWbz",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-2022": {
+   "title": "Singapore Grand Prix set to feature revised track layout in 2023",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/singapore-grand-prix-set-to-feature-revised-track-layout-in-2023.6KsrU6hQw3hxrVJ6zKeJ74",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RCI": {
+   "title": "Singapore: Marina Bay",
+   "publisher": "RacingCircuits.info",
+   "url": "https://racingcircuits.info/asia/singapore/marina-bay-singapore.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RACE": {
+   "title": "All you need to know about F1's new Singapore GP layout",
+   "publisher": "The Race",
+   "url": "https://the-race.com/formula-1/all-you-need-to-know-about-f1s-new-singapore-gp-layout/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "GPBLOG": {
+   "title": "Singapore set for 2027 layout change",
+   "publisher": "GPblog",
+   "url": "https://www.gpblog.com/en/news/singapore-set-for-2027-layout-change-but-not-the-one-hamilton-asked-for",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SPEEDCAFE": {
+   "title": "Singapore GP track changes to remain until 2027",
+   "publisher": "Speedcafe",
+   "url": "https://speedcafe.com/singapore-gp-track-changes-to-remain-until-2027/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SPEEDCAFE-2022": {
+   "title": "Revised Singapore GP layout revealed",
+   "publisher": "Speedcafe",
+   "url": "https://speedcafe.com/revised-singapore-gp-layout-revealed",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MSWEEK-2018": {
+   "title": "Singapore circuit: minor layout tweak",
+   "publisher": "Motorsport Week",
+   "url": "https://www.motorsportweek.com/?p=19841",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MCLAREN-2025": {
+   "title": "Singapore GP briefing",
+   "publisher": "McLaren Racing",
+   "url": "https://www.mclaren.com/racing/formula-1/2025/singapore-grand-prix/singapore-gp-briefing-powered-by-google-cloud/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "LUXUO": {
+   "title": "Nearly 20 years on, the Singapore Grand Prix keeps evolving",
+   "publisher": "Luxuo",
+   "url": "https://www.luxuo.com/motoring/f1/nearly-20-years-on-the-singapore-grand-prix-keeps-evolving.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "CNBC": {
+   "title": "Singapore F1 Grand Prix by the numbers",
+   "publisher": "CNBC",
+   "url": "https://www.cnbc.com/2015/09/18/singapore-f1-grand-prix-by-the-numbers.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SIGNIFY": {
+   "title": "Track lighting: the Marina Bay Street Circuit",
+   "publisher": "Signify (lamp maker)",
+   "url": "https://signify.com/global/our-company/blog/innovation/track-lighting",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "PEAK": {
+   "title": "How 1,600 industrial floodlights transform Singapore",
+   "publisher": "The Peak Singapore",
+   "url": "https://www.thepeakmagazine.com.sg/lifestyle/f1-lights-signify",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "TOPGEAR": {
+   "title": "Formula 1 tech spotlight: under the bright lights in Singapore",
+   "publisher": "Top Gear Philippines",
+   "url": "https://www.topgear.com.ph/news/racing-news/formula-1-tech-spotlight-under-the-bright-lights-in-singapore",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SKY": {
+   "title": "Singapore circuit guide",
+   "publisher": "Sky Sports",
+   "url": "https://www.skysports.com/f1/news/7450871/singapore-circuit-guide",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "PITPASS": {
+   "title": "Pit facility at Singapore completed",
+   "publisher": "Pitpass",
+   "url": "https://www.pitpass.com/35397/Pit-facility-at-Singapore-completed",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "CRASH-2007": {
+   "title": "Work begins on Singapore GP circuit",
+   "publisher": "Crash.net",
+   "url": "https://www.crash.net/f1/news/59742/1/work-begins-on-singapore-gp-circuit",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "TRAVELTIPS": {
+   "title": "Works on the Pit Building officially started",
+   "publisher": "Asia Travel Tips",
+   "url": "https://www.asiatraveltips.com/news07/49-SingaporeGrandPrix.shtml",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "NHB-BRIDGES": {
+   "title": "Singapore River Bridges: Cavenagh, Anderson and Elgin",
+   "publisher": "National Heritage Board, Singapore (Roots)",
+   "url": "https://www.roots.gov.sg/places/places-landing/Places/national-monuments/singapore-river-bridges",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "NHB-PADANG": {
+   "title": "The Padang",
+   "publisher": "National Heritage Board, Singapore (Roots)",
+   "url": "https://www.roots.gov.sg/places/places-landing/Places/national-monuments/the-padang",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "NHB-FULLERTON": {
+   "title": "Former Fullerton Building",
+   "publisher": "National Heritage Board, Singapore (Roots)",
+   "url": "https://www.roots.gov.sg/places/places-landing/Places/national-monuments/former-fullerton-building",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "NHB-CITYHALL": {
+   "title": "Former City Hall",
+   "publisher": "National Heritage Board, Singapore (Roots)",
+   "url": "https://www.roots.gov.sg/places/places-landing/Places/national-monuments/former-city-hall",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "NHB-MEMORIAL": {
+   "title": "Civilian War Memorial",
+   "publisher": "National Heritage Board, Singapore (Roots)",
+   "url": "https://www.roots.gov.sg/places/places-landing/Places/national-monuments/civilian-war-memorial",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "DPA": {
+   "title": "Esplanade - Theatres on the Bay",
+   "publisher": "DP Architects (architect)",
+   "url": "https://www.dpa.com.sg/projects/esplanade-theatres-on-the-bay/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "SAFDIE": {
+   "title": "Marina Bay Sands Integrated Resort",
+   "publisher": "Safdie Architects (architect)",
+   "url": "https://www.safdiearchitects.com/projects/marina-bay-sands-integrated-resort",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "POPULOUS": {
+   "title": "NS Square",
+   "publisher": "Populous (design partner)",
+   "url": "https://populous.com/project/ns-square",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "WIKI": {
+   "title": "Marina Bay Street Circuit",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/Marina_Bay_Street_Circuit",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-FLYER": {
+   "title": "Singapore Flyer",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/Singapore_Flyer",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-MBS": {
+   "title": "Marina Bay Sands",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/Marina_Bay_Sands",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-ESPBRIDGE": {
+   "title": "Esplanade Bridge",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/Esplanade_Bridge",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-ANDERSON": {
+   "title": "Anderson Bridge (Singapore)",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/Anderson_Bridge_(Singapore)",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-MERLION": {
+   "title": "Merlion",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/Merlion",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-FLOAT": {
+   "title": "The Float at Marina Bay",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/The_Float%40Marina_Bay",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-NS": {
+   "title": "NS Square",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/NS_Square",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "OSM": {
+   "title": "OpenStreetMap map data around Marina Bay",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "The lap has been 4.927 km with 19 corners in Formula 1's 2026 figures. The organiser's own announcement of the layout rounded it to 4.94 km.",
+   "sure": "firm",
+   "sources": [
+    "F1-2026",
+    "F1-GUIDE",
+    "SGP-2022"
+   ],
+   "as_of": "2026",
+   "note": "Other pages give 4.928 km. Before 2023 it was 5.063 km with 23 corners."
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "The lap runs anticlockwise.",
+   "sure": "single",
+   "sources": [
+    "CNBC"
+   ],
+   "note": "The map agrees: the race direction of the raceway ways turns left overall."
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "It is a temporary circuit on city streets, except for a purpose-built part of about 20 per cent: the pit straight and the link roads round the Singapore Flyer.",
+   "sure": "firm",
+   "sources": [
+    "CRASH-2007",
+    "RCI",
+    "SPEEDCAFE-2022"
+   ]
+  },
+  {
+   "id": "identity-4",
+   "topic": "identity",
+   "fact": "It held the first Formula 1 race run entirely at night, on 28 September 2008.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "F1-2026",
+    "CNBC",
+    "CRASH-2007"
+   ]
+  },
+  {
+   "id": "layout-1",
+   "topic": "layout",
+   "fact": "Lap order by street: pit straight, Republic Boulevard, Raffles Boulevard, Nicoll Highway, Stamford Road, St Andrew's Road, Anderson Bridge, Esplanade Drive, Raffles Avenue, then a purpose-built road back past the Flyer to the pits.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ],
+   "note": "Wikipedia gives the same streets, and Speedcafe the last part."
+  },
+  {
+   "id": "layout-2",
+   "topic": "layout",
+   "fact": "Corner numbers and streets: 1-3 by the pits, 5 on to Raffles Boulevard, 7 on to Nicoll Highway, 8 on to Stamford Road, 9 on to St Andrew's Road, 12 on to Anderson Bridge, 13 hairpin, 14 on to Raffles Avenue.",
+   "sure": "single",
+   "sources": [
+    "WIKI"
+   ],
+   "as_of": "since 2023",
+   "note": "Read together with the map."
+  },
+  {
+   "id": "layout-3",
+   "topic": "layout",
+   "fact": "The straight on Raffles Avenue that replaced old Turns 16 to 19 is 397.9 m long.",
+   "sure": "firm",
+   "sources": [
+    "SGP-2022",
+    "F1-2022",
+    "RCI"
+   ],
+   "as_of": "since 2023"
+  },
+  {
+   "id": "layout-4",
+   "topic": "layout",
+   "fact": "Raffles Avenue as raced, from the exit of Turn 14 to Turn 16, is about 690 m, with the slight left of Turn 15 early on. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "layout-5",
+   "topic": "layout",
+   "fact": "The pit straight runs almost due north, about 353 degrees; Raffles Boulevard runs west to north-west, about 270 to 300 degrees; Raffles Avenue returns east, about 93 degrees. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "layout-6",
+   "topic": "layout",
+   "fact": "Raffles Boulevard, from Turn 5 to Turn 7, is the fastest part of the lap, about 750 m long and bending slightly right at Turn 6.",
+   "sure": "inferred",
+   "sources": [
+    "WIKI",
+    "OSM"
+   ],
+   "note": "Length measured on the map; the bend and the speed are from Wikipedia."
+  },
+  {
+   "id": "corners-1",
+   "topic": "corners",
+   "fact": "Turns 1, 2 and 3 form an S: left, right, then a slow left on to Republic Boulevard.",
+   "sure": "single",
+   "sources": [
+    "WIKI"
+   ]
+  },
+  {
+   "id": "corners-2",
+   "topic": "corners",
+   "fact": "Turn 1 was tightened in 2009, when the pit exit was moved so that cars rejoin on the run to Turn 2.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ],
+   "as_of": "since 2009"
+  },
+  {
+   "id": "corners-3",
+   "topic": "corners",
+   "fact": "Three corners were named in a fans' competition in March 2009: Turn 1 Sheares, after President Benjamin Sheares; Turn 7 Memorial, after the nearby war memorial; Turn 10 Singapore Sling, after the drink.",
+   "sure": "single",
+   "sources": [
+    "WIKI"
+   ],
+   "note": "The drink as the source of the Sling's name is our reading; Wikipedia gives only the name."
+  },
+  {
+   "id": "corners-4",
+   "topic": "corners",
+   "fact": "Turn 5 is a right on to Raffles Boulevard, and Turn 7 a left of about 87 degrees at the end of it, with a straight-on escape road.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "SPEEDCAFE-2022",
+    "WIKI"
+   ],
+   "note": "The angle is measured on the map; Speedcafe mentions the escape at Turn 7."
+  },
+  {
+   "id": "corners-5",
+   "topic": "corners",
+   "fact": "Turn 8 is a tight right of about 107 degrees on to Stamford Road; Turn 9 is a left of about 89 degrees on to St Andrew's Road. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-6",
+   "topic": "corners",
+   "fact": "Turn 10 is a single-apex left. Until 2012 it was a three-part chicane with high kerbs, the Singapore Sling, removed for 2013.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "MSWEEK-2018",
+    "WIKI"
+   ],
+   "as_of": "since 2013"
+  },
+  {
+   "id": "corners-7",
+   "topic": "corners",
+   "fact": "Since 2015 the track kinks left at the entry to Turn 11, keeps to the left side of Fullerton Road and crosses Anderson Bridge in its left-hand lanes.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "MSWEEK-2018"
+   ],
+   "as_of": "since 2015"
+  },
+  {
+   "id": "corners-8",
+   "topic": "corners",
+   "fact": "Turn 13 is a very tight left hairpin in front of the Fullerton Hotel, widened by 1 m in 2015.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "MSWEEK-2018",
+    "WIKI"
+   ],
+   "as_of": "since 2015"
+  },
+  {
+   "id": "corners-9",
+   "topic": "corners",
+   "fact": "The Turn 13 hairpin turns through about 170 degrees, from Anderson Bridge back on to Esplanade Drive, with a centre-line radius near 12 m. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Traced from street centre lines, so the raced line is wider."
+  },
+  {
+   "id": "corners-10",
+   "topic": "corners",
+   "fact": "Turn 14 is a right of about 107 degrees from Esplanade Drive on to Raffles Avenue, in front of the Esplanade theatres.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "WIKI"
+   ]
+  },
+  {
+   "id": "corners-11",
+   "topic": "corners",
+   "fact": "Turn 16 is a tight right at the end of the long straight, followed at once by a left, Turn 17. Here the lap leaves public roads for the purpose-built part.",
+   "sure": "firm",
+   "sources": [
+    "SPEEDCAFE-2022",
+    "RACE"
+   ],
+   "as_of": "since 2023",
+   "note": "These were Turns 20 and 21 before 2023."
+  },
+  {
+   "id": "corners-12",
+   "topic": "corners",
+   "fact": "Turns 18 and 19 are two quick lefts round the foot of the Singapore Flyer on to the pit straight.",
+   "sure": "firm",
+   "sources": [
+    "RACE",
+    "RCI"
+   ],
+   "as_of": "since 2023",
+   "note": "The Flyer's position is from RacingCircuits.info, the two lefts from The Race."
+  },
+  {
+   "id": "elevation-1",
+   "topic": "elevation",
+   "fact": "The lap is nearly flat, on reclaimed and low riverside land, with the only clear humps at Anderson Bridge and the Esplanade Bridge.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Our reading of the map. The coarse terrain data picks up buildings here and was not used, so no height is given."
+  },
+  {
+   "id": "elevation-2",
+   "topic": "elevation",
+   "fact": "The streets are crowned to shed rain, so the road surface slopes both ways across the track.",
+   "sure": "single",
+   "sources": [
+    "MCLAREN-2025"
+   ],
+   "as_of": "2025"
+  },
+  {
+   "id": "start-pits-1",
+   "topic": "start-pits",
+   "fact": "The pit building stands on the inside of the lap, to the left of cars on the pit straight. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Way 49890775; pit lane way 100484287 is also on the left."
+  },
+  {
+   "id": "start-pits-2",
+   "topic": "start-pits",
+   "fact": "The pit exit joins after Turn 1, on the run to Turn 2, and has done since 2009.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ],
+   "as_of": "since 2009"
+  },
+  {
+   "id": "start-pits-3",
+   "topic": "start-pits",
+   "fact": "The pit entry has its own lane, made in 2009 by moving the wall inside the last corner. Cars peel off before the penultimate corner, now Turn 18.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ],
+   "as_of": "since 2009",
+   "note": "The corner number is ours, from the 19-corner layout."
+  },
+  {
+   "id": "start-pits-4",
+   "topic": "start-pits",
+   "fact": "The pit lane speed limit went up from 60 to 80 km/h in 2025.",
+   "sure": "single",
+   "sources": [
+    "LUXUO"
+   ],
+   "as_of": "since 2025"
+  },
+  {
+   "id": "surface-1",
+   "topic": "surface",
+   "fact": "Much of the lap was resurfaced in 2025, following work in 2024.",
+   "sure": "single",
+   "sources": [
+    "MCLAREN-2025"
+   ],
+   "as_of": "October 2025",
+   "note": "Which streets is not stated."
+  },
+  {
+   "id": "surface-2",
+   "topic": "surface",
+   "fact": "In 2018 the asphalt was renewed at Turn 1, between Turns 5 and 7, between old Turns 15 and 17 and around old Turn 23.",
+   "sure": "single",
+   "sources": [
+    "MSWEEK-2018"
+   ],
+   "as_of": "2018"
+  },
+  {
+   "id": "surface-3",
+   "topic": "surface",
+   "fact": "The track is known for bumps, worst on Raffles Boulevard between Turns 5 and 7.",
+   "sure": "single",
+   "sources": [
+    "WIKI"
+   ],
+   "note": "Said mostly of earlier years. Formula 1 still called the streets bumpy in 2026."
+  },
+  {
+   "id": "surface-4",
+   "topic": "surface",
+   "fact": "The streets are normally multi-lane: the map gives 5 to 6 lanes on Raffles Boulevard, 4 to 5 on Nicoll Highway and Stamford Road, 4 on Esplanade Drive, and 3 to 6 on Raffles Avenue.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Everyday lanes, not the width between the race barriers."
+  },
+  {
+   "id": "kerbs-1",
+   "topic": "kerbs",
+   "fact": "The old Turn 10 chicane kerbs were lowered several times on the first race weekend in 2008, and moved for 2009. They have been gone since 2013.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "MSWEEK-2018"
+   ],
+   "as_of": "2008 to 2012",
+   "note": "Wikipedia dates the move to 2010. MotorsportWeek confirms only the reprofiling and removal."
+  },
+  {
+   "id": "runoff-1",
+   "topic": "runoff",
+   "fact": "Walls and barriers stand close to the track for most of the lap, with short run-off areas.",
+   "sure": "single",
+   "sources": [
+    "F1-GUIDE"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "runoff-2",
+   "topic": "runoff",
+   "fact": "An extra layer of TecPro barrier was added at the end of the Turn 10 run-off in 2013, because the corner became faster.",
+   "sure": "single",
+   "sources": [
+    "WIKI"
+   ],
+   "as_of": "2013"
+  },
+  {
+   "id": "buildings-1",
+   "topic": "buildings",
+   "fact": "The pit building at 1 Republic Boulevard is permanent: three storeys, 24,220 m² of floor on a site of 20,392 m².",
+   "sure": "firm",
+   "sources": [
+    "STB-KIT"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "buildings-2",
+   "topic": "buildings",
+   "fact": "The pit building is about 350 m long with a glass front to the pit straight.",
+   "sure": "firm",
+   "sources": [
+    "PITPASS",
+    "CRASH-2007",
+    "TRAVELTIPS"
+   ],
+   "as_of": "2008",
+   "note": "The map gives 330 by 32 m and 15 m high."
+  },
+  {
+   "id": "buildings-3",
+   "topic": "buildings",
+   "fact": "It was designed by Architects 61 and built by Jurong Primewide in under a year, finished in 2008.",
+   "sure": "firm",
+   "sources": [
+    "PITPASS",
+    "TRAVELTIPS"
+   ],
+   "as_of": "2008"
+  },
+  {
+   "id": "buildings-4",
+   "topic": "buildings",
+   "fact": "The ground floor was planned with 36 garages for 12 teams, race control, podium and media centre on the second floor, and hospitality with a roof terrace on the third.",
+   "sure": "firm",
+   "sources": [
+    "CRASH-2007",
+    "TRAVELTIPS"
+   ],
+   "as_of": "2007",
+   "note": "A plan from 2007. The owner now lets the garages as four halls of about 1,130 m² each."
+  },
+  {
+   "id": "buildings-5",
+   "topic": "buildings",
+   "fact": "For the race the second and third floors hold nine hospitality suites, of roughly 1,200 to 1,500 m² each, and a media conference room.",
+   "sure": "firm",
+   "sources": [
+    "STB-KIT"
+   ],
+   "as_of": "2026",
+   "note": "Sizes are for the eight listed suites; an extension is 477 m²."
+  },
+  {
+   "id": "stands-1",
+   "topic": "stands",
+   "fact": "The Bay Grandstand, 27,000 seats, which the lap ran in front of and beneath, was demolished from March 2023.",
+   "sure": "firm",
+   "sources": [
+    "GPBLOG",
+    "F1-2022",
+    "WIKI-FLOAT"
+   ],
+   "as_of": "since 2023",
+   "note": "GPblog confirms the seats and the demolition; the month is from Wikipedia alone."
+  },
+  {
+   "id": "stands-2",
+   "topic": "stands",
+   "fact": "Losing it cut the circuit's capacity by about 25,000 seats, or 17 per cent.",
+   "sure": "single",
+   "sources": [
+    "GPBLOG"
+   ]
+  },
+  {
+   "id": "stands-3",
+   "topic": "stands",
+   "fact": "The other grandstands are put up for the race and taken down again. There is one at Turn 1 with a view back along the start.",
+   "sure": "inferred",
+   "sources": [
+    "F1-2026",
+    "LTA-2026"
+   ],
+   "as_of": "2026",
+   "note": "The Turn 1 stand is from Formula 1; that the race structures are temporary is from the transport authority's notice."
+  },
+  {
+   "id": "landmarks-1",
+   "topic": "landmarks",
+   "fact": "The Singapore Flyer, an observation wheel 165 m high with 28 capsules over a three-storey terminal, stands inside the lap beside the pit straight.",
+   "sure": "single",
+   "sources": [
+    "WIKI-FLYER"
+   ],
+   "note": "Its place beside the pits is confirmed by Formula 1 and the map."
+  },
+  {
+   "id": "landmarks-2",
+   "topic": "landmarks",
+   "fact": "The Benjamin Sheares Bridge, a high expressway bridge, crosses over the track after the pit straight.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ]
+  },
+  {
+   "id": "landmarks-3",
+   "topic": "landmarks",
+   "fact": "Anderson Bridge (1910) is a steel truss bridge of 61 to 62 m span, with two roadways side by side, each 31 ft 6 in (9.6 m) wide.",
+   "sure": "firm",
+   "sources": [
+    "NHB-BRIDGES"
+   ],
+   "as_of": "1910",
+   "note": "204 feet in the record. Its metric width is misprinted, so the 9.6 m is converted from the feet."
+  },
+  {
+   "id": "landmarks-4",
+   "topic": "landmarks",
+   "fact": "Anderson Bridge has diagonal steel members on its sides, cast-iron latticework, rough-cut granite archways over the footpaths, fluted piers and bronze lamps hung from the arches.",
+   "sure": "firm",
+   "sources": [
+    "NHB-BRIDGES"
+   ]
+  },
+  {
+   "id": "landmarks-5",
+   "topic": "landmarks",
+   "fact": "Anderson Bridge has been for pedestrians only outside the race since about 2021.",
+   "sure": "single",
+   "sources": [
+    "WIKI-ANDERSON"
+   ],
+   "note": "The map also marks the raced roads there as footways."
+  },
+  {
+   "id": "landmarks-6",
+   "topic": "landmarks",
+   "fact": "The Esplanade Bridge is a low concrete arched bridge of seven spans, with two four-lane carriageways and walkways. Its size is given as 261 by 70 m, or 280 by 46 m.",
+   "sure": "disputed",
+   "sources": [
+    "WIKI-ESPBRIDGE"
+   ],
+   "note": "Both sizes are in the same Wikipedia article, the first in its text and the second in its summary box."
+  },
+  {
+   "id": "landmarks-7",
+   "topic": "landmarks",
+   "fact": "The Fullerton Hotel, the former General Post Office of 1928, is a neoclassical block of reinforced concrete with a two-storey Doric colonnade, on the right at the Turn 13 hairpin.",
+   "sure": "firm",
+   "sources": [
+    "NHB-FULLERTON"
+   ],
+   "note": "The side is measured on the map: about 27 m from the lap's centre line."
+  },
+  {
+   "id": "landmarks-8",
+   "topic": "landmarks",
+   "fact": "The former City Hall (1929), with a grand stair, a row of giant Corinthian columns and a flat roof, faces the Padang from the right of the track on St Andrew's Road.",
+   "sure": "firm",
+   "sources": [
+    "NHB-CITYHALL"
+   ],
+   "note": "The side is measured on the map."
+  },
+  {
+   "id": "landmarks-9",
+   "topic": "landmarks",
+   "fact": "The Civilian War Memorial near Turn 7 is four white tapering columns 67 m high on a raised platform.",
+   "sure": "firm",
+   "sources": [
+    "NHB-MEMORIAL"
+   ],
+   "note": "That it stands by Turn 7 is from the map; it is on the right in War Memorial Park."
+  },
+  {
+   "id": "landmarks-10",
+   "topic": "landmarks",
+   "fact": "The Esplanade theatres have two rounded shells of curved steel frame, glazed in triangles and covered in champagne-coloured metal sunshades. Locals call them the Durian.",
+   "sure": "firm",
+   "sources": [
+    "DPA"
+   ],
+   "note": "On the right after the Esplanade Bridge and along Raffles Avenue. Mapped at 35 m high and about 96 by 63 m and 108 by 63 m."
+  },
+  {
+   "id": "landmarks-11",
+   "topic": "landmarks",
+   "fact": "The Merlion fountain, 8.6 m high, stands in Merlion Park on the right of Esplanade Drive, by the river mouth.",
+   "sure": "single",
+   "sources": [
+    "WIKI-MERLION"
+   ],
+   "note": "On the map it is about 58 m from the lap."
+  },
+  {
+   "id": "landmarks-12",
+   "topic": "landmarks",
+   "fact": "Marina Bay Sands, 460 m or more from the lap across the water, has three 55-storey towers capped by a 1.2-hectare roof garden.",
+   "sure": "firm",
+   "sources": [
+    "SAFDIE",
+    "WIKI-MBS"
+   ],
+   "note": "The distance is measured on the map. Wikipedia gives a height of about 200 m for the garden."
+  },
+  {
+   "id": "landscape-1",
+   "topic": "landscape",
+   "fact": "The Padang, a flat open sports field about 316 by 120 m, lies on the left of the track between St Andrew's Road and Connaught Drive.",
+   "sure": "inferred",
+   "sources": [
+    "NHB-PADANG",
+    "OSM"
+   ],
+   "note": "Size and side measured on the map; the use is from the heritage record."
+  },
+  {
+   "id": "landscape-2",
+   "topic": "landscape",
+   "fact": "The water in the bay and at the Flyer is Marina Reservoir. It lies outside the lap, to the south and east. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Relation 9542146."
+  },
+  {
+   "id": "landscape-3",
+   "topic": "landscape",
+   "fact": "Street trees line much of the route. The map has 106 within 40 m of the lap, which is far from complete.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "lighting-1",
+   "topic": "lighting",
+   "fact": "The track is lit by over 1,600 LED floodlights on trusses about 10 m high, not on tall masts, which keeps the skyline clear.",
+   "sure": "firm",
+   "sources": [
+    "SIGNIFY",
+    "PEAK"
+   ],
+   "as_of": "2025",
+   "note": "Neither page read says when LED replaced the earlier 2,000-watt metal-halide lamps."
+  },
+  {
+   "id": "lighting-2",
+   "topic": "lighting",
+   "fact": "The light is daylight white, 5,700 K. The whole system, with more than 220 km of cable, is put up from mid-June and first tested in late August.",
+   "sure": "firm",
+   "sources": [
+    "SIGNIFY",
+    "PEAK"
+   ],
+   "note": "The race now falls in October, so the dates may have moved."
+  },
+  {
+   "id": "lighting-3",
+   "topic": "lighting",
+   "fact": "In 2014 the lamps stood about 4 m apart on aluminium trusses, giving 3,000 lux on the track, from diesel generators.",
+   "sure": "single",
+   "sources": [
+    "TOPGEAR"
+   ],
+   "as_of": "2014"
+  },
+  {
+   "id": "lighting-4",
+   "topic": "lighting",
+   "fact": "An older count gives 240 steel pylons carrying about 1,600 lights.",
+   "sure": "single",
+   "sources": [
+    "SKY"
+   ],
+   "as_of": "about 2012",
+   "note": "The page is undated; it describes the lap with its old Turn 10 chicane."
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "The circuit was first planned by Hermann Tilke, then changed and designed in detail by KBR.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "F1-GUIDE",
+    "WIKI"
+   ],
+   "as_of": "2007 to 2008"
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "The race was announced in May 2007 and work on the pit building began that August.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "CRASH-2007"
+   ],
+   "as_of": "2007",
+   "note": "August is our reading of 'about three months' after 11 May."
+  },
+  {
+   "id": "changes-1",
+   "topic": "changes",
+   "fact": "2023: old Turns 16 to 19, round and under the Bay Grandstand, were cut out because the floating platform site is being rebuilt as NS Square. It was not done to improve racing.",
+   "sure": "firm",
+   "sources": [
+    "SGP-2022",
+    "RACE",
+    "GPBLOG"
+   ],
+   "as_of": "since 2023"
+  },
+  {
+   "id": "changes-2",
+   "topic": "changes",
+   "fact": "NS Square was due at the end of 2026 and is now expected in 2027. Until then the 2023 layout stays.",
+   "sure": "firm",
+   "sources": [
+    "SPEEDCAFE",
+    "GPBLOG",
+    "WIKI-NS"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "changes-3",
+   "topic": "changes",
+   "fact": "The layout for the 2027 race is not settled. The organiser has said the present one may stay for 2027, and that a later one may pass the new stand with faster corners than before.",
+   "sure": "single",
+   "sources": [
+    "GPBLOG"
+   ],
+   "as_of": "October 2026"
+  },
+  {
+   "id": "changes-4",
+   "topic": "changes",
+   "fact": "NS Square will have a round bowl of about 30,000 seats on the waterfront with roofs or tiers cantilevered up to 25 m, round a stage deck over the water.",
+   "sure": "firm",
+   "sources": [
+    "POPULOUS"
+   ],
+   "as_of": "planned for 2027",
+   "note": "The page says 'cantilevered structures' and does not say which parts."
+  },
+  {
+   "id": "changes-5",
+   "topic": "changes",
+   "fact": "In 2018 the track between old Turns 16 and 17 was straightened, cutting the lap by 2 m to 5.063 km. That section is no longer raced.",
+   "sure": "firm",
+   "sources": [
+    "MSWEEK-2018",
+    "F1-2022",
+    "WIKI"
+   ],
+   "as_of": "2018",
+   "note": "Formula 1 confirms only the 5.063 km."
+  },
+  {
+   "id": "raceday-1",
+   "topic": "raceday",
+   "fact": "In 2026 there were five Straight Mode zones: the pit straight, Turns 5 to 7, 9 to 10, 13 to 14, and 15 to 16. Overtake detection was at the exit of Turn 16, activation at the exit of Turn 17.",
+   "sure": "single",
+   "sources": [
+    "F1-GUIDE"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "raceday-2",
+   "topic": "raceday",
+   "fact": "The roads close in stages for the race and all reopen two days after it. In 2026 the guide ran from 7 to 13 October, for a race on 11 October.",
+   "sure": "firm",
+   "sources": [
+    "LTA-2026"
+   ],
+   "as_of": "2026"
+  }
+ ],
+ "not_found": [
+  "Track width between the walls at any point.",
+  "Kerb colours, shapes and sizes at any corner today.",
+  "Type, height and colour of the walls and fences (concrete, steel, mesh), and how many there are. The web search limit was reached before this could be looked for.",
+  "Colours and paint of run-off areas and sponsor boards.",
+  "The true size of the Esplanade Bridge.",
+  "Clearance under the Benjamin Sheares Bridge, and any surveyed height along the lap.",
+  "Which streets were resurfaced in 2024 and 2025.",
+  "Names, places, sizes and seat counts of the temporary grandstands in 2026.",
+  "The place of the start and finish lines and the side of pole position.",
+  "The pit building's height from its owner, and its colours.",
+  "Truss spacing and truss side (inner or outer wall) for today's LED lights.",
+  "The layout for 2027 and after.",
+  "The state of the NS Square site as seen from the track in late 2026."
+ ],
+ "not_read": [
+  "South China Morning Post, 'Singapore Grand Prix circuit', and WhichCar, '2017 Singapore F1 GP fast facts': refused automatic reading.",
+  "WOHA, the architect of NS Square: refused automatic reading.",
+  "DZ Engineering, the lighting contractor: no answer from its site.",
+  "The organiser's circuit park map: not at the address tried.",
+  "The transport authority's 2026 maps are pictures; only their text was read."
+ ]
+}

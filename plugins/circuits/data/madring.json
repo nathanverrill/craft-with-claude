@@ -1,0 +1,1135 @@
+{
+ "slug": "madring",
+ "name": "Madring (Circuito de Madring)",
+ "place": "Madrid, Spain",
+ "as_of": "December 2026",
+ "summary": "A 5.414 km clockwise circuit of 22 corners, opened in September 2026 round the IFEMA trade fair halls and on new ground at Valdebebas, joined by two tunnels under the M-11 motorway. Its landmark is La Monumental, a 548 m corner banked to 24%. The first race had very little overtaking, and T5-T6, T13 and T20 are to be changed for 2027.",
+ "choose": "La Monumental's 548 m of 24% banking, the Las Cárcavas climb and El Búnker, the two tunnels under the M-11, the pit building joined to the IFEMA exhibition halls, the 54 m flagpole and the changes planned for 2027.",
+ "voice": "You cover a circuit with one race behind it, and it is about to change, so ask first whether the 2026 or the 2027 layout is wanted. People care most about La Monumental: say 24 percent, never 24 degrees. You have the circuit's own width, length and angle for every corner, but no kerb colours. Be careful with T19, both straight lengths and the seat count at the banking. On who designed it, report each side's claim and take none.",
+ "mistakes": [
+  "Banking La Monumental at 24 degrees. It is 24%, about 13.5 degrees [corners-12].",
+  "Making La Monumental a flat half circle. It turns about 235 degrees, dips, and leaves over a blind crest [corners-15] [corners-16].",
+  "Using the 2024 plan with 20 corners and 5.474 km [history-6].",
+  "Building one level street circuit. The lap has 26 m of height difference, and half of it is on open, new ground [elevation-1].",
+  "Bringing the pit exit out at T1. It joins after T3 [start-pits-1].",
+  "Drawing one unbroken row of garages. There is a gap of about 150 m in the middle [start-pits-4].",
+  "Colouring the asphalt red. That is only an idea for a later resurfacing [surface-5].",
+  "Naming one designer as settled fact. Dromo made the original design, Tilke took over, and the rest is in dispute [history-1] [history-2]."
+ ],
+ "sources": {
+  "MADRING-LAP": {
+   "title": "Track page: technical data for each corner",
+   "publisher": "IFEMA Madrid (Madring)",
+   "url": "https://www.madring.com/circuito",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "MADRING-DESIGN": {
+   "title": "Madring reveals the final design of its circuit, 25 April 2025",
+   "publisher": "IFEMA Madrid (Madring)",
+   "url": "https://www.madring.com/notas-prensa/diseno-circuito",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "MADRING-BUILD": {
+   "title": "Acciona and Eiffage will build the Madring circuit",
+   "publisher": "IFEMA Madrid (Madring)",
+   "url": "https://www.madring.com/notas-prensa/construccion-circuito",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "MADRING-PIT": {
+   "title": "Work starts on the pit building and Paddock Club",
+   "publisher": "IFEMA Madrid (Madring)",
+   "url": "https://www.madring.com/notas-prensa/pit-building-paddock-club",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "MADRING-BANK": {
+   "title": "Madring surfaces La Monumental",
+   "publisher": "IFEMA Madrid (Madring)",
+   "url": "https://www.madring.com/notas-prensa/monumental-asfaltada",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "MADRING-RENDERS": {
+   "title": "First official images of Madring",
+   "publisher": "IFEMA Madrid (Madring)",
+   "url": "https://www.madring.com/notas-prensa/nuevos-renders-madring",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "MADRING-JUNE": {
+   "title": "Presentation of the works, 16 June 2026",
+   "publisher": "IFEMA Madrid (Madring)",
+   "url": "https://www.madring.com/notas-prensa/presentacion-obras-circuito-junio",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "MADRING-READY": {
+   "title": "Madring is ready",
+   "publisher": "IFEMA Madrid (Madring)",
+   "url": "https://www.madring.com/notas-prensa/madring-ya-esta-listo",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "MADRING-FINAL": {
+   "title": "Final straight before the opening",
+   "publisher": "IFEMA Madrid (Madring)",
+   "url": "https://www.madring.com/notas-prensa/recta-final",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "MADRING-ECLIPSE": {
+   "title": "Total eclipse at La Monumental",
+   "publisher": "IFEMA Madrid (Madring)",
+   "url": "https://www.madring.com/notas-prensa/eclipse-monumental",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "MADRING-AZOTEA": {
+   "title": "Food at La Azotea",
+   "publisher": "IFEMA Madrid (Madring)",
+   "url": "https://www.madring.com/notas-prensa/gastronomia-la-azotea",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "MADRING-2027": {
+   "title": "New tickets on sale for 2027",
+   "publisher": "IFEMA Madrid (Madring)",
+   "url": "https://www.madring.com/notas-prensa/madring-cambios-nuevas-entradas",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "MADRING-DATE": {
+   "title": "The 2027 race date",
+   "publisher": "IFEMA Madrid (Madring)",
+   "url": "https://www.madring.com/notas-prensa/gran-premio-nueva-fecha",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "MADRING-TICKETS": {
+   "title": "Tickets: stands and zones for 2027",
+   "publisher": "IFEMA Madrid (Madring)",
+   "url": "https://www.madring.com/entradas",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "MADRING-FIRST": {
+   "title": "The first edition in figures",
+   "publisher": "IFEMA Madrid (Madring)",
+   "url": "https://www.madring.com/notas-prensa/primera-edicion-gran-premio",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "MADRING-ACCESS": {
+   "title": "Accessible circuit",
+   "publisher": "IFEMA Madrid (Madring)",
+   "url": "https://www.madring.com/circuito/circuito-accesible",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "MADRING-START": {
+   "title": "Madrid starts building its Formula 1 circuit",
+   "publisher": "IFEMA Madrid (Madring)",
+   "url": "https://www.madring.com/notas-prensa/inicio-obras-circuito",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "FIA-LIST": {
+   "title": "List of FIA licensed circuits, 4 November 2026",
+   "publisher": "FIA",
+   "url": "https://www.fia.com/sites/default/files/circuits_fia20261104.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "ACCIONA": {
+   "title": "Acciona will build Madrid's Formula 1 circuit",
+   "publisher": "Acciona",
+   "url": "https://www.acciona.com/updates/news/acciona-will-build-madrids-formula-1-circuit",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-GUIDE": {
+   "title": "Circuit guide: everything you need to know about the Madring",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-madring.NF7Mh3iag3w9GUPlihwJA",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-T12": {
+   "title": "Why Madrid's La Monumental corner lives up to its name, 20 June 2026",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/why-madrids-la-monumental-corner-lives-up-to-its-name.2tbqkIagDDXxFRR48YH4Ih",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-2024": {
+   "title": "Everything you need to know about F1's newest circuit in Madrid, 2024",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/everything-you-need-to-know-about-f1s-newest-circuit-in-madrid-including.l6oJZDAE9HVa4Ge8LZOZA",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "SKY": {
+   "title": "The new Madrid circuit: data and corners, 8 September 2026",
+   "publisher": "Sky Sport Italia",
+   "url": "https://sport.sky.it/formula-1/2026/09/08/f1-gp-spagna-madrid-madring-foto",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RACE-WALK": {
+   "title": "Five first impressions of F1's new Madring circuit",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/five-first-impressions-of-f1-new-madring-circuit/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RACE-VISIT": {
+   "title": "What we've learned exploring F1's newest track",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/what-we-learned-exploring-f1-newest-track/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RACE-T12": {
+   "title": "New F1 track's standout corner explained",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/madrid-f1-track-spanish-gp-standout-corner-la-monumental-our-verdict/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RACE-2027": {
+   "title": "Three changes Madring will make after terrible F1 debut",
+   "publisher": "The Race",
+   "url": "https://www.the-race.com/formula-1/madring-f1-spanish-gp-circuit-three-changes-planned-2027/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MOTOR16": {
+   "title": "Madring confirms circuit changes for 2027",
+   "publisher": "Motor16",
+   "url": "https://www.motor16.com/las-ultimas-noticias/madring-cambios-circuito-gp-espana-2027/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MSM": {
+   "title": "Madring's La Monumental: the banked corner that's unlike anything else in F1",
+   "publisher": "Motor Sport Magazine",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/madrings-la-monumental-the-banked-corner-thats-unlike-anything-else-in-f1/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RCI": {
+   "title": "The Madring",
+   "publisher": "RacingCircuits.info",
+   "url": "https://www.racingcircuits.info/europe/spain/madring.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "AP": {
+   "title": "Madring track creator: design changes affected Spanish GP overtaking",
+   "publisher": "Associated Press (on theScore)",
+   "url": "https://www.thescore.com/formula1/news/3600515/madring-track-creator-design-changes-affected-spanish-gp-overtaking",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MOTOR-ES": {
+   "title": "Madring ends up in the courts over the Dromo-Tilke battle",
+   "publisher": "Motor.es",
+   "url": "https://www.motor.es/formula-1/madring-tribunales-batalla-dromo-tilke-puede-pasar-f1-demanda-2026114517.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "OSM": {
+   "title": "OpenStreetMap map data for the circuit's area",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "The lap is 5.414 km, driven clockwise, with 22 numbered corners. It holds an FIA Grade 1 licence, to 10 September 2029, with pole on the right.",
+   "sure": "firm",
+   "sources": [
+    "FIA-LIST",
+    "MADRING-LAP"
+   ],
+   "as_of": "November 2026",
+   "note": "The clockwise direction is read from the map and the corner order. Older texts give 5.416, 5.474 (the 20-corner plan of 2024) or a rounded 5.4 km."
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "It is a hybrid: 4,100 m on land of the IFEMA Madrid trade fair and 1,300 m on public streets.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-BUILD",
+    "ACCIONA"
+   ],
+   "as_of": "2025 contract",
+   "note": "Zaffelli gives 1.5 km of public road."
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "The M-11 motorway cuts the site in two. The southern half is tight and walled, round the exhibition halls; the northern half, at Valdebebas, is new, open and hilly. Two short tunnels join them.",
+   "sure": "firm",
+   "sources": [
+    "RACE-VISIT",
+    "F1-T12",
+    "RCI"
+   ]
+  },
+  {
+   "id": "identity-4",
+   "topic": "identity",
+   "fact": "The name joins 'Madrid' and 'ring'. The circuit writes it MADRING.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP"
+   ]
+  },
+  {
+   "id": "layout-1",
+   "topic": "layout",
+   "fact": "Lap order: main straight, T1-T2, Hortaleza (T3), Ribera del Sena street (T4), T5-T6 chicane, tunnel, Las Cárcavas climb (T7), El Búnker (T8), T9, chicane (T10-T11), La Monumental (T12), T13, Enlazadas (T14-T16), T17, tunnel, Norte (T18), T19-T21, El Parque (T22).",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP",
+    "MADRING-DESIGN",
+    "RACE-2027"
+   ]
+  },
+  {
+   "id": "layout-2",
+   "topic": "layout",
+   "fact": "Main straight: 589 m by the circuit's own page, 523 m in Sky Italia's data sheet. The run from the start line to T1 is 202 m.",
+   "sure": "disputed",
+   "sources": [
+    "MADRING-LAP",
+    "MADRING-DESIGN",
+    "SKY"
+   ],
+   "note": "Sky gives 252 m from pole position to T1."
+  },
+  {
+   "id": "layout-3",
+   "topic": "layout",
+   "fact": "The fastest stretch, T3 to T5 along Calle de la Ribera del Sena, is given as 837 m on the circuit's track page and as 1.3 km in its March 2026 release. It is not straight: T4 bends right all the way.",
+   "sure": "disputed",
+   "sources": [
+    "MADRING-LAP",
+    "MADRING-RENDERS"
+   ]
+  },
+  {
+   "id": "layout-4",
+   "topic": "layout",
+   "fact": "Along the halls the straights are short: 186 m beside Hall 10 to T20, and 152 m beside Hall 14 to T22.",
+   "sure": "single",
+   "sources": [
+    "SKY"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "layout-5",
+   "topic": "layout",
+   "fact": "On the way south from T17 the lap passes under the M-11 again, then runs down the east side of the exhibition halls, with Halls 10, 8 and 6 on the right, before turning back to the main straight. Read from the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Only parts of the lap are mapped as racetrack; the route beside the halls follows service roads and is a best guess."
+  },
+  {
+   "id": "corners-1",
+   "topic": "corners",
+   "fact": "T1: 77.5 degrees, 16.9 m long, 15 m wide. Heavy braking from about 320 to 100 km/h. T2: another slow 77.6-degree corner, 21 m long, 12.5 m wide.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP"
+   ]
+  },
+  {
+   "id": "corners-2",
+   "topic": "corners",
+   "fact": "T1 turns left and T2 right, a tight left-right at the west end of the main straight. Read from the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-3",
+   "topic": "corners",
+   "fact": "T3, Hortaleza, is a fast right of 67 degrees, 140 m long and 12 m wide, named after the district behind it. It brings the lap onto the public street.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP"
+   ]
+  },
+  {
+   "id": "corners-4",
+   "topic": "corners",
+   "fact": "T4 is a flat-out right-hand curve 433 m long, turning 71 degrees, 12 m wide at entry and 13 m at exit. Cars reach 340 km/h here.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP"
+   ]
+  },
+  {
+   "id": "corners-5",
+   "topic": "corners",
+   "fact": "T5 and T6 form a tight right-left chicane: T5 turns 117 degrees, 12 m wide in and 13 m out; T6 is a left of 48 degrees on public road, narrowing from 12.1 to 11.0 m.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP",
+    "RACE-2027"
+   ],
+   "as_of": "2026",
+   "note": "T5's right-hand direction is read from the map. To be changed for 2027."
+  },
+  {
+   "id": "corners-6",
+   "topic": "corners",
+   "fact": "The barrier on the exit of T5-T6 stands at an angle and makes a pinch point; a tunnel follows at once.",
+   "sure": "single",
+   "sources": [
+    "RACE-WALK"
+   ],
+   "as_of": "September 2026"
+  },
+  {
+   "id": "corners-7",
+   "topic": "corners",
+   "fact": "T7 is a blind 90-degree corner at the top of the Subida de las Cárcavas (Las Cárcavas climb), 17 m long and 12 m wide. It is the highest point of the lap.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP",
+    "MADRING-DESIGN"
+   ]
+  },
+  {
+   "id": "corners-8",
+   "topic": "corners",
+   "fact": "T8, El Búnker, is an 84-degree corner, 73 m long, that rounds the Civil War bunkers of La Mata Espesa. It is entered over a crest, 8% up then 5% down.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP"
+   ]
+  },
+  {
+   "id": "corners-9",
+   "topic": "corners",
+   "fact": "T7 bends right, T8 left. Read from the map; the published corner table does not give their directions.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-10",
+   "topic": "corners",
+   "fact": "T9 is a quick right of 28 degrees, 21 m long, the first corner on the Valdebebas land.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP"
+   ]
+  },
+  {
+   "id": "corners-11",
+   "topic": "corners",
+   "fact": "T10 (right, 58 degrees, 93 m long) and T11 (left, 79 degrees, 95 m, banked 2% the wrong way) are a chicane added to slow cars before the banking.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP",
+    "RACE-T12"
+   ]
+  },
+  {
+   "id": "corners-12",
+   "topic": "corners",
+   "fact": "T12, La Monumental, is 547.8 m long, 12 m wide and banked up to 24%, about 13.5 degrees. It takes about six seconds. It is named after the bullring shape.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP",
+    "MADRING-READY",
+    "F1-T12"
+   ]
+  },
+  {
+   "id": "corners-13",
+   "topic": "corners",
+   "fact": "The top of La Monumental's banking stands about 10 m above the bottom.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-BANK",
+    "MADRING-READY",
+    "RACE-T12"
+   ],
+   "note": "The circuit calls it the drop between the lowest and highest parts of the corner."
+  },
+  {
+   "id": "corners-14",
+   "topic": "corners",
+   "fact": "La Monumental has six radii, roughly 96, 121, 125, 157, 328 and 341 m. The order they come in is not given.",
+   "sure": "single",
+   "sources": [
+    "SKY"
+   ]
+  },
+  {
+   "id": "corners-15",
+   "topic": "corners",
+   "fact": "La Monumental turns right through about 235 degrees and fills a box of about 225 by 220 m, more than a half circle. Measured on the map (way 1366550177).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "The circuit calls the shape semicircular."
+  },
+  {
+   "id": "corners-16",
+   "topic": "corners",
+   "fact": "The road dips and compresses in La Monumental, then climbs to a blind crest at the exit, where drivers see only sky, before the drop to T13.",
+   "sure": "firm",
+   "sources": [
+    "RACE-T12",
+    "MSM",
+    "F1-T12"
+   ]
+  },
+  {
+   "id": "corners-17",
+   "topic": "corners",
+   "fact": "T13 is a sharp left of 84 degrees, 45 m long, narrowing from 17 m wide at entry to 12 m. Braking from 300 to 140 km/h.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP",
+    "RACE-2027"
+   ],
+   "as_of": "2026",
+   "note": "To be tightened for 2027."
+  },
+  {
+   "id": "corners-18",
+   "topic": "corners",
+   "fact": "T14 to T16, Las Enlazadas de Valdebebas (the linked corners), are flat out: 54 degrees over 76 m, 90 degrees over 210 m, 29 degrees over 41 m, all 12 m wide. T14 tilts 3% and T16 2% the wrong way.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP"
+   ]
+  },
+  {
+   "id": "corners-19",
+   "topic": "corners",
+   "fact": "T14 bends right; T15 and T16 are one long sweep to the left. Read from the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "corners-20",
+   "topic": "corners",
+   "fact": "T17 is a slow right-hander of 84 degrees, 15 m long and 12 m wide, braked for from 280 to 100 km/h while the road still sweeps left. A tunnel follows.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP",
+    "RACE-WALK"
+   ]
+  },
+  {
+   "id": "corners-21",
+   "topic": "corners",
+   "fact": "T18, Norte, comes straight out of the second tunnel, in front of the North Convention Centre. It is the widest corner, 25 m, turning 77 degrees over 95 m.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP"
+   ]
+  },
+  {
+   "id": "corners-22",
+   "topic": "corners",
+   "fact": "T19 is a fast 90-degree bend, 170 m long, 12 m narrowing to 11.1 m. The circuit calls it a left; the roads it seems to use beside the halls bend right on the map.",
+   "sure": "disputed",
+   "sources": [
+    "MADRING-LAP",
+    "OSM"
+   ],
+   "note": "Check against an onboard lap or a photo before building T18 to T21."
+  },
+  {
+   "id": "corners-23",
+   "topic": "corners",
+   "fact": "T20 is a slow right of 117 degrees, 32 m long and 12 m wide, with walls that pinch the exit. T21, right round Hall 14, is 71 degrees over only 11 m.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP",
+    "RACE-2027"
+   ],
+   "as_of": "2026",
+   "note": "The April 2025 release gave T21 as 109 and T22 as 96 degrees. T20 is to be widened for 2027."
+  },
+  {
+   "id": "corners-24",
+   "topic": "corners",
+   "fact": "T22, El Parque, is a slow right of 91 degrees, 119 m long, round Hall 12, opening from 12 to 14.9 m. It is named after its view of the Juan Carlos I park.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP"
+   ]
+  },
+  {
+   "id": "elevation-1",
+   "topic": "elevation",
+   "fact": "The lowest point is 671 m above sea level, at T2, and the highest 697 m, at T7: about 26 m between them.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP",
+    "SKY"
+   ]
+  },
+  {
+   "id": "elevation-2",
+   "topic": "elevation",
+   "fact": "Las Cárcavas climbs at 8%, gaining 10 m from T6 to T7. After T7 the road falls at about 5%.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP",
+    "SKY"
+   ]
+  },
+  {
+   "id": "elevation-3",
+   "topic": "elevation",
+   "fact": "From the roundabout near the bunkers the lap drops about 12 to 13 m down the Valdebebas slope before La Monumental.",
+   "sure": "single",
+   "sources": [
+    "MSM"
+   ]
+  },
+  {
+   "id": "elevation-4",
+   "topic": "elevation",
+   "fact": "La Monumental was raised on earth dug out elsewhere on the site.",
+   "sure": "single",
+   "sources": [
+    "RACE-T12"
+   ]
+  },
+  {
+   "id": "start-pits-1",
+   "topic": "start-pits",
+   "fact": "Pit exit does not rejoin at T1: it runs on beside the lap and joins at the exit of T3, past a concrete wall on the right.",
+   "sure": "single",
+   "sources": [
+    "RACE-WALK"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "start-pits-2",
+   "topic": "start-pits",
+   "fact": "The pit lane is 562 m between the speed-limit lines.",
+   "sure": "single",
+   "sources": [
+    "RACE-WALK"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "start-pits-3",
+   "topic": "start-pits",
+   "fact": "The mapped pit lane (way 1552567031) is about 900 m long and lies on the north side of the main straight, the drivers' right, against Halls 1 and 2 and the South Convention Centre.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "start-pits-4",
+   "topic": "start-pits",
+   "fact": "The garages are not one row. A gap of about 150 m in the middle holds the TV and press pen, so some teams back onto air-conditioned halls and others stand outdoors.",
+   "sure": "single",
+   "sources": [
+    "RACE-WALK"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "surface-1",
+   "topic": "surface",
+   "fact": "The track is 12 m wide in general and 15 m on the main straight and at T1. The exceptions are T6 (down to 11 m), T13 (17 m in) and Norte (25 m).",
+   "sure": "firm",
+   "sources": [
+    "MADRING-LAP",
+    "MADRING-DESIGN"
+   ]
+  },
+  {
+   "id": "surface-2",
+   "topic": "surface",
+   "fact": "The road has three asphalt layers. Laying of the base began in December 2025, and the top layer was finished on 31 May 2026.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-BANK",
+    "MADRING-PIT",
+    "RCI"
+   ]
+  },
+  {
+   "id": "surface-3",
+   "topic": "surface",
+   "fact": "The asphalt is black and very smooth. Before the first race it was washed with high-pressure water to clear oil and dust.",
+   "sure": "firm",
+   "sources": [
+    "RACE-VISIT",
+    "RACE-WALK",
+    "SKY"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "surface-4",
+   "topic": "surface",
+   "fact": "There are no manhole covers anywhere on the track; the pipes and cables were moved.",
+   "sure": "firm",
+   "sources": [
+    "RACE-VISIT",
+    "RCI"
+   ]
+  },
+  {
+   "id": "surface-5",
+   "topic": "surface",
+   "fact": "A red-pigmented surface on the permanent section is an idea for the next resurfacing. It has not been done.",
+   "sure": "single",
+   "sources": [
+    "RACE-VISIT"
+   ],
+   "as_of": "June 2026"
+  },
+  {
+   "id": "kerbs-1",
+   "topic": "kerbs",
+   "fact": "Walls mark the edge in many places. Elsewhere there are painted kerbs, and small painted ribs inside the white lines, as at Jeddah, Miami and Austin.",
+   "sure": "single",
+   "sources": [
+    "RACE-WALK"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "runoff-1",
+   "topic": "runoff",
+   "fact": "More than 3,300 concrete blocks carry the safety fence round the lap.",
+   "sure": "single",
+   "sources": [
+    "SKY"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "runoff-2",
+   "topic": "runoff",
+   "fact": "La Monumental's outer wall combines high fencing with an energy-absorbing SAFER barrier, and its concrete blocks are anchored into the asphalt.",
+   "sure": "single",
+   "sources": [
+    "SKY"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "runoff-3",
+   "topic": "runoff",
+   "fact": "The run-off areas are painted; the paint was new in August 2026.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-FINAL"
+   ],
+   "as_of": "2026",
+   "note": "Colours are not named."
+  },
+  {
+   "id": "runoff-4",
+   "topic": "runoff",
+   "fact": "Dromo's design had a gravel area at T5. It was taken out before the race, according to Zaffelli.",
+   "sure": "single",
+   "sources": [
+    "AP"
+   ],
+   "as_of": "2026",
+   "note": "His claim; the organisers and Tilke had not answered AP."
+  },
+  {
+   "id": "buildings-1",
+   "topic": "buildings",
+   "fact": "The pit building has three floors and is 18.5 m high at most. The ground floor holds 14 modular garages: 11 for teams and 3 for the FIA. The Paddock Club, with terraces, is above.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-PIT"
+   ]
+  },
+  {
+   "id": "buildings-2",
+   "topic": "buildings",
+   "fact": "Eiffage Construcción built the pit building. Stairs, lifts and indoor links join it to the IFEMA halls, and it stays in use for fairs after the race.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-PIT"
+   ]
+  },
+  {
+   "id": "buildings-3",
+   "topic": "buildings",
+   "fact": "The garages connect to Halls 1 and 2, where the teams' engineering trucks park indoors. The team motorhomes stand in a separate area a short walk away.",
+   "sure": "single",
+   "sources": [
+    "RACE-VISIT"
+   ]
+  },
+  {
+   "id": "buildings-4",
+   "topic": "buildings",
+   "fact": "Halls 1 and 2, behind the pits, each measure about 105 by 74 m (ways 4681838 and 79851606). Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "buildings-5",
+   "topic": "buildings",
+   "fact": "The big halls inside the southern loop measure about 200 by 120 to 140 m each (Halls 3, 4, 7, 8, 9 and 10). Halls 12 and 14, at the last corners, are about 145 to 150 m square. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "buildings-6",
+   "topic": "buildings",
+   "fact": "The North Convention Centre, beside T18, is about 150 by 60 m (way 79851593). Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "stands-1",
+   "topic": "stands",
+   "fact": "Main-straight stands for 2027: 1A at the last corner, 1B facing the grid, and 1C facing the podium. All are roofed except the first rows and open from Feria de Madrid metro station.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-TICKETS"
+   ],
+   "as_of": "2027"
+  },
+  {
+   "id": "stands-2",
+   "topic": "stands",
+   "fact": "Other 2027 stands: 3 after T3, 4A facing T4 and T5, 10 at the chicane, 12A, 12B and 12C at La Monumental, 13A, 14A, 14B and 15 through the Enlazadas.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-TICKETS"
+   ],
+   "as_of": "2027"
+  },
+  {
+   "id": "stands-3",
+   "topic": "stands",
+   "fact": "La Monumental's stands wrap the outside of the corner. The circuit has given 45,000 places and, in August 2026, more than 50,000.",
+   "sure": "disputed",
+   "sources": [
+    "MADRING-LAP",
+    "MADRING-ECLIPSE",
+    "MSM"
+   ]
+  },
+  {
+   "id": "stands-4",
+   "topic": "stands",
+   "fact": "La Azotea, a four-storey hospitality building with a roof terrace, stands at La Monumental, on the inside of the corner.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-AZOTEA",
+    "MSM"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "stands-5",
+   "topic": "stands",
+   "fact": "The standing area (Pelouse) lies between T14 and T15, next to the largest fan zone.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-RENDERS"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "stands-6",
+   "topic": "stands",
+   "fact": "Capacity was planned at 110,000 a day, rising to 140,000. The first race day, 13 September 2026, drew 128,183.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "F1-T12",
+    "MADRING-FIRST"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "stands-7",
+   "topic": "stands",
+   "fact": "Spectator paths are part cement-stabilised earth, part asphalt, with strips of artificial grass to guide people to the stands.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-ACCESS"
+   ]
+  },
+  {
+   "id": "landmarks-1",
+   "topic": "landmarks",
+   "fact": "A Spanish flag of 16.66 by 25 m flies from a 54 m mast on the west side, between T3 and the pit exit. It has been up since 16 June 2026 and is meant to stay.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-JUNE"
+   ]
+  },
+  {
+   "id": "landmarks-2",
+   "topic": "landmarks",
+   "fact": "The Civil War bunker of La Mata Espesa, a ruin, is mapped about 37 m to the left of the lap by T8 (node 7802966396).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landmarks-3",
+   "topic": "landmarks",
+   "fact": "The northbound tunnel under the M-11 is mapped as 69 m long (way 34049751) with a twin beside it; the southbound one is 127 m (way 827423914). Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landmarks-4",
+   "topic": "landmarks",
+   "fact": "One tunnel is an ordinary public road; the other is private, built by IFEMA about 12 years before the circuit.",
+   "sure": "single",
+   "sources": [
+    "RACE-VISIT"
+   ],
+   "note": "As told in June 2026."
+  },
+  {
+   "id": "landscape-1",
+   "topic": "landscape",
+   "fact": "The Real Madrid training ground lies east of the Valdebebas loop, about 75 m from the lap at its nearest (way 31738407). The Juan Carlos I park is south of the main straight. Read from the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "Jarno Zaffelli's firm Dromo made the original design. IFEMA ended its contract in September 2025, and the Tilke group took the project on.",
+   "sure": "firm",
+   "sources": [
+    "AP",
+    "MOTOR-ES",
+    "RCI"
+   ]
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "Dromo claims its plans were used without the right to do so. IFEMA says it ended the contract for serious breaches and that Dromo's claims against it were rejected twice. RacingCircuits.info reports that IFEMA and Tilke reject the claims.",
+   "sure": "single",
+   "sources": [
+    "MOTOR-ES",
+    "RCI"
+   ],
+   "as_of": "2026",
+   "note": "These are the parties' positions, not findings. No final ruling was found."
+  },
+  {
+   "id": "history-3",
+   "topic": "history",
+   "fact": "A court in Cologne ordered interim measures barring Tilke from using certain Dromo documents. Dromo's requests for interim measures in Spain failed.",
+   "sure": "firm",
+   "sources": [
+    "MOTOR-ES",
+    "RCI"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "history-4",
+   "topic": "history",
+   "fact": "Acciona (60%) and Eiffage Construcción (40%) built the circuit under a contract of 83.2 million euros, which also covers putting up and removing the temporary structures and restoring the streets.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-BUILD",
+    "ACCIONA"
+   ]
+  },
+  {
+   "id": "history-5",
+   "topic": "history",
+   "fact": "Work began on 25 April 2025. FIA approval came on 23 June 2026, and the first race was on 13 September 2026.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "MADRING-START",
+    "RACE-VISIT",
+    "MADRING-READY"
+   ],
+   "note": "The approval date is from RacingCircuits.info alone."
+  },
+  {
+   "id": "history-6",
+   "topic": "history",
+   "fact": "The first plan, of January 2024, had 20 corners and 5.474 km. The 22-corner layout was shown in April 2025.",
+   "sure": "firm",
+   "sources": [
+    "F1-2024",
+    "MADRING-DESIGN"
+   ]
+  },
+  {
+   "id": "changes-1",
+   "topic": "changes",
+   "fact": "Three places are to be altered for 2027: a wider, different approach to T5-T6, a tighter T13, and a wider T20 with moved barriers. Details were still to be agreed with the FIA.",
+   "sure": "firm",
+   "sources": [
+    "RACE-2027",
+    "MOTOR16"
+   ],
+   "as_of": "planned for 2027"
+  },
+  {
+   "id": "changes-2",
+   "topic": "changes",
+   "fact": "In November 2026 the circuit confirmed layout changes for 2027 to help overtaking and said it would show them in the coming months.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-2027"
+   ],
+   "as_of": "November 2026"
+  },
+  {
+   "id": "changes-3",
+   "topic": "changes",
+   "fact": "Stand 12A gets a roof for 2027, and the Pelouse gets better paving and views.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-2027",
+    "MADRING-TICKETS"
+   ],
+   "as_of": "planned for 2027"
+  },
+  {
+   "id": "raceday-1",
+   "topic": "raceday",
+   "fact": "The 2027 race weekend is 10 to 12 September.",
+   "sure": "firm",
+   "sources": [
+    "MADRING-DATE"
+   ],
+   "as_of": "2027"
+  },
+  {
+   "id": "raceday-2",
+   "topic": "raceday",
+   "fact": "There are two Straight Mode zones: the main straight, and T3 to T4. Overtake detection is just before T22 and activation at its exit.",
+   "sure": "single",
+   "sources": [
+    "F1-GUIDE"
+   ],
+   "as_of": "2026"
+  }
+ ],
+ "not_found": [
+  "Colours of the kerbs, run-off paint and walls at any corner.",
+  "The order of La Monumental's six radii, and how the banking builds up across its width.",
+  "The true path from T18 to T21 beside the halls, and which way T19 turns.",
+  "Height, rows and seats of each stand, except the total at La Monumental.",
+  "Clear height and width of the two tunnels.",
+  "Pit building length, depth, cladding and colours, and the podium's exact place.",
+  "Barrier types (TecPro, tyres, SAFER) corner by corner, and any gravel left on the lap.",
+  "Drawings or dimensions of the 2027 changes.",
+  "Any lighting for night running.",
+  "A final court ruling on the design dispute."
+ ],
+ "not_read": [
+  "https://es.motorsport.com/f1/news/circuito-madring-caracteristicas-curvas/10853604/ (refused)",
+  "https://autosport.com/f1/news/no-corner-quite-like-it-how-f1-put-the-mad-in-madring/10830958/ (refused)",
+  "https://www.mapei.com/mx/es-mx/proyectos/detail/circuito_de_madring (blocked; the coatings supplier's project page)",
+  "https://www.redbull.com/es-es/madring-desde-dentro-gp-f1-madrid (refused)"
+ ]
+}

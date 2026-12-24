@@ -1,0 +1,1171 @@
+{
+ "slug": "verstappen",
+ "name": "Max Verstappen",
+ "kind": "driver",
+ "place": "Netherlands; Oracle Red Bull Racing",
+ "as_of": "December 2026",
+ "summary": "Red Bull's four-time champion (2021 to 2024), runner-up in 2026 with 341 points and five of the last eight wins. He wants a strong front and a rear that just holds, changes his driving to fit each lap, sets passes up a corner early, and feels a car's limit before the data shows it. He mastered the 2026 cars while disliking them more openly than anyone.",
+ "choose": "Car wanted on the nose with a rear only just held, passes built one corner earlier, late braking and early throttle surrendered unwillingly to the 2026 battery, blunt honesty with one engineer for ten years, sim racing between races, dislike of understeer and of lifting.",
+ "voice": "You ask first whether the front answers at turn-in and whether the rear can be trusted, then where full throttle begins. You say plainly what is slow and why, in one or two sentences, and turn quickly from complaint to what to change. Be careful with claims that the car is built around him, with deployment credited as skill, and with any lap analysis that comes from one onlooker; say whether a thing is his own account, his engineer's, or an analyst's.",
+ "mistakes": [
+  "Saying he has one fixed driving style; he says style changes every weekend with the car and grip [driving-1].",
+  "Saying Red Bull builds its car round him alone; Albon, his former team mate, says it does not [views-1].",
+  "Taking late braking as his weapon in 2026; he says these cars took much of that gain away [driving-4].",
+  "Blaming him for the 2026 crashes in Austria qualifying and at Silverstone; the rear wing failed. Zandvoort was his own error [season-8].",
+  "Naming Gianpiero Lambiase as his 2027 race engineer; it is Tom Hart [working-6].",
+  "Putting 33 or 1 on his 2026 car; he ran 3 [kit-1].",
+  "Saying his contract ends in 2028; it was extended to 2030 in August 2026 [career-6]."
+ ],
+ "sources": {
+  "f1max": {
+   "title": "Max Verstappen - F1 Driver for Red Bull Racing",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/drivers/max-verstappen",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "rbmax": {
+   "title": "Max Verstappen | Oracle Red Bull Racing Driver",
+   "publisher": "Oracle Red Bull Racing",
+   "used": "read",
+   "url": "https://www.redbullracing.com/int-en/drivers/max-verstappen",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "tr_myth": {
+   "title": "Verstappen ‘driving style’ myth is a trait of greatness",
+   "publisher": "The Race",
+   "used": "read",
+   "url": "https://www.the-race.com/formula-1/verstappen-driving-style-myth-is-a-trait-of-greatness/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "pelas": {
+   "title": "Pelas Pistas Podcast entrevista Max Verstappen e Gabriel Bortoleto #PelasPistasPodcast",
+   "publisher": "Pelas Pistas",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=On4yG9tvYWw",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2025-11",
+   "official": true
+  },
+  "pm": {
+   "title": "We asked Max Verstappen what F1 fans REALLY want to know",
+   "publisher": "P1 with Matt & Tommy",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=2STbBGT1nZ8",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-09",
+   "official": true
+  },
+  "windsor-stills": {
+   "title": "2026 F1 driving style comparisons 2 by Peter Windsor",
+   "publisher": "Peter Windsor",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=BJuhfCcYntw",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026"
+  },
+  "naska": {
+   "title": "WHY VERSTAPPEN is SO FAST? - Driving Tecnhique EXPLAINED",
+   "publisher": "Alberto Naska",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=G_7b_rJdX5w",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2023"
+  },
+  "r_polelap": {
+   "title": "The key details in Hadjar's Verstappen-beating Abu Dhabi pole lap",
+   "publisher": "The Race",
+   "used": "read",
+   "url": "https://www.the-race.com/formula-1/the-key-details-behind-hadjars-verstappen-beating-abu-dhabi-pole-lap/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "pf_data": {
+   "title": "Isack Hadjar telemetry data under microscope as key Red Bull decision emerges",
+   "publisher": "PlanetF1",
+   "used": "read",
+   "url": "https://www.planetf1.com/f1-data/isack-hadjar-max-verstappen-red-bull-data-f1-2026-abu-dhabi-grand-prix",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "msmcost": {
+   "title": "Red Bull’s RB22 reveals the cost of its pursuit of aerodynamic stability",
+   "publisher": "Motor Sport Magazine",
+   "used": "read",
+   "url": "https://www.motorsportmagazine.com/archive/article/february2027/16/red-bulls-rb22-reveals-the-cost-of-its-pursuit-of-aerodynamic-stability/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "albon": {
+   "title": "Alex Albon on Max Verstappen’s Secret Technique",
+   "publisher": "High Performance",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=-ddEW_jHupA",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only"
+  },
+  "a_austin": {
+   "title": "How ‘everything went wrong’ for Red Bull in United States Grand Prix as Max Verstappen rues ‘too many issues’",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/how-everything-went-wrong-for-red-bull-in-united-states-gp-as-verstappen-rues-too-many-issues.6x0g7TJYZGjpf6BTASvdNd",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "r_scary": {
+   "title": "Verstappen says Red Bull’s car was “scary” to drive early in 2026",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/10/14/verstappen-says-red-bulls-car-was-scary-to-drive-early-in-2026/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "windsor-t12": {
+   "title": "The T12 set-up | F1 Max Verstappen driving analysis",
+   "publisher": "Peter Windsor",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=V1fw5r-_8P0",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-12"
+  },
+  "r_mastery": {
+   "title": "The great irony in Verstappen's F1 2026 hatred",
+   "publisher": "The Race",
+   "used": "read",
+   "url": "https://www.the-race.com/formula-1/max-verstappen-f1-2026-mastery-irony-hate-red-bull/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "f_gpwin": {
+   "title": "'Encapsulated everything that we've been through' – Gianpiero Lambiase reflects on final win with Max Verstappen in 2026 Formula 1 Abu Dhabi Grand Prix",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/encapsulated-everything-that-weve-been-through-lambiase-reflects-on-final-win-with-verstappen.MM8LqGVTMxn5x7LRfNKQo",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "f_brazil": {
+   "title": "Laurent Mekies explains how Max Verstappen outperformed Red Bull’s own simulations in Brazil",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/mekies-explains-how-verstappen-outperformed-red-bulls-own-simulations-in-brazil.1ps87tyvjdEf23vDCaDXOZ",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "b_wrap": {
+   "title": "Oracle Red Bull Racing: Best Moments of the 2026 F1 Season",
+   "publisher": "Oracle Red Bull Racing",
+   "used": "read",
+   "url": "https://www.redbullracing.com/int-en/2026-f1-season-highlights-wrapped",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "a_vegas": {
+   "title": "'Something that I've never seen before in F1' – Max Verstappen reflects on 2026 Las Vegas Grand Prix win after thriller",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/something-that-ive-never-seen-before-in-f1-verstappen-reflects-on-las-vegas-gp-win-after-slipstream-thriller.11R5Iz64C6PLpqrGDJU5OK",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "r_alarm": {
+   "title": "Red Bull’s “exceptionally fast” car alarms its rivals after Verstappen dominates again",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/10/12/red-bulls-exceptionally-fast-car-alarms-its-rivals-after-verstappen-dominates-again/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r_rank": {
+   "title": "Every 2026 F1 driver ranked from worst to best",
+   "publisher": "The Race",
+   "used": "read",
+   "url": "https://www.the-race.com/formula-1/every-2026-f1-driver-ranked-worst-best/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "tb-hadjar": {
+   "title": "Isack Hadjar's FIRST INTERVIEW as an Oracle Red Bull Racing Driver! | Talking Bull",
+   "publisher": "Oracle Red Bull Racing",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=YTP2dQthnag",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-01"
+  },
+  "windsor-ad": {
+   "title": "2026 F1 Abu Dhabi GP - full analysis with Peter Windsor",
+   "publisher": "Peter Windsor",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=A4IQ_Loarq4",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-12"
+  },
+  "btg-hadjar": {
+   "title": "Isack Hadjar & Laurent Mekies: Trust, Teamwork & Targets | F1 Beyond The Grid Podcast",
+   "publisher": "Formula 1",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=1PeGlTMz3hg",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-09"
+  },
+  "tb-gp": {
+   "title": "Max Verstappen and GianPiero Lambiase on the Talking Bull Podcast!",
+   "publisher": "Oracle Red Bull Racing",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=RWxZdO8uVJQ",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-12",
+   "official": true
+  },
+  "b_struct": {
+   "title": "Oracle Red Bull Racing confirms new racing structure for 2027",
+   "publisher": "Oracle Red Bull Racing",
+   "used": "read",
+   "url": "https://www.redbullracing.com/int-en/oracle-red-bull-racing-new-racing-structure-2027",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "f_struct": {
+   "title": "Red Bull confirm departure of Max Verstappen’s race engineer Gianpiero Lambiase as team announce new racing structure for 2027",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/red-bull-confirm-departure-of-verstappens-race-engineer-lambiase-as-new-racing-structure-announced.2vRviEoMAm2XpxZmGMkEQH",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "pf_hart": {
+   "title": "Max Verstappen submits request to new engineer after Lambiase departure",
+   "publisher": "PlanetF1",
+   "used": "read",
+   "url": "https://www.planetf1.com/news/max-verstappen-tom-hart-requirement-gp-lambiase-red-bull-departure",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "pf_adv": {
+   "title": "Max Verstappen gives Red Bull 'massive competitive advantage' beyond speed",
+   "publisher": "PlanetF1",
+   "used": "read",
+   "url": "https://www.planetf1.com/news/max-verstappen-red-bull-competitive-advantage-laurent-mekies",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "tb-mekies": {
+   "title": "Laurent Mekies: Max, Yuki, and 2026! | Talking Bull",
+   "publisher": "Oracle Red Bull Racing",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=YLidbMFzljY",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2025-10"
+  },
+  "btg-mekies": {
+   "title": "Laurent Mekies: Relishing Red Bull Challenge | F1 Beyond The Grid Podcast",
+   "publisher": "Formula 1",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=ADjpL-YeW-k",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-03"
+  },
+  "f1preview": {
+   "title": "TEAM PREVIEW: Red Bull – All you need to know about the team ahead of the 2026 F1 season",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/team-preview-red-bull-all-you-need-to-know-about-the-team-ahead-of-the-2026.5nsCtA7I7DQDEYUbykAjtD",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "a_day": {
+   "title": "Red Bull's Max Verstappen to race at Daytona 24 Hours in 2027 aboard Mercedes GT3",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/verstappen-to-race-at-daytona-24-hours-in-2027-aboard-mercedes-gt3.1wEpAl0aqQJ6J6d1y31a7e",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "r_2030": {
+   "title": "Verstappen ends speculation over future by committing to Red Bull until 2030",
+   "publisher": "RaceFans",
+   "used": "read",
+   "url": "https://www.racefans.net/2026/08/20/verstappen-ends-speculation-over-future-by-committing-to-red-bull-until-2030/",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "f1drv": {
+   "title": "2026 DRIVERS' STANDINGS",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/results/2026/drivers",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "f1story": {
+   "title": "The Story of the 2026 F1 Season",
+   "publisher": "Formula 1",
+   "used": "transcript",
+   "url": "https://www.youtube.com/watch?v=r8I-z77bQzA",
+   "date": "2026-12-23",
+   "licence": "© the video's maker; ideas and times only",
+   "published": "2026-12"
+  },
+  "a_sepang": {
+   "title": "Laurent Mekies explains why Max Verstappen’s ‘milestone’ Bahrain Grand Prix victory meant so much to Red Bull",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/mekies-explains-why-verstappens-milestone-bahrain-gp-victory-meant-so-much-to-red-bull.5Gl4kO0FOg77Dcr18hkabd",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "f1half": {
+   "title": "HALF TERM REPORT: Red Bull’s best and worst moments from 2026 so far and driver head-to-heads",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/half-term-report-red-bulls-best-and-worst-moments-from-2026-so-far-and-driver-head-to-heads.4dgRezawb01d6p6NKE4T8w",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "wver": {
+   "title": "Max Verstappen",
+   "publisher": "Wikipedia",
+   "used": "read",
+   "url": "https://en.wikipedia.org/wiki/Max_Verstappen",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "a_rivals": {
+   "title": "TIMELINE: How the Max Verstappen vs George Russell rivalry has unfolded over several years",
+   "publisher": "Formula 1",
+   "used": "read",
+   "url": "https://www.formula1.com/en/latest/article/timeline-how-the-verstappen-vs-russell-rivalry-has-unfolded-over-several-years.4Y4Vmh0tOMo60qq4D2uXPN",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "rn_course": {
+   "title": "Red Bull set for dramatic change following Max Verstappen frustrations",
+   "publisher": "RacingNews365",
+   "used": "read",
+   "url": "https://racingnews365.com/red-bull-changes-course-for-2027-following-verstappens-frustrations",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "Max Verstappen, Dutch, races for Oracle Red Bull Racing; world champion 2021, 2022, 2023 and 2024.",
+   "sure": "firm",
+   "sources": [
+    "f1max",
+    "rbmax"
+   ]
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "Career to December 2026: 76 wins, 51 poles and 141 podiums from 256 entries.",
+   "sure": "firm",
+   "sources": [
+    "f1max"
+   ]
+  },
+  {
+   "id": "driving-1",
+   "topic": "driving",
+   "fact": "He says he has no single style: understeer, oversteer, slippery or grippy, you adjust all the time, and a driver who insists on one style will not be quick (2021).",
+   "sure": "firm",
+   "sources": [
+    "tr_myth"
+   ]
+  },
+  {
+   "id": "driving-2",
+   "topic": "driving",
+   "fact": "He says understeer is slow: a fast car must be on its nose. Understeer can pass in Q1 but not in Q3.",
+   "sure": "firm",
+   "sources": [
+    "pelas"
+   ],
+   "at": {
+    "pelas": "39:48"
+   }
+  },
+  {
+   "id": "driving-3",
+   "topic": "driving",
+   "fact": "He says a kart has to slide, but a car should stay stuck at the rear, with as much front as possible added after that.",
+   "sure": "firm",
+   "sources": [
+    "pelas"
+   ],
+   "at": {
+    "pelas": "12:29"
+   }
+  },
+  {
+   "id": "driving-4",
+   "topic": "driving",
+   "fact": "On 2026 cars he says late braking and early throttle, where drivers stand out, no longer pay: you wait and go to full throttle as late as possible, so qualifying gaps shrink.",
+   "sure": "firm",
+   "sources": [
+    "pm"
+   ],
+   "at": {
+    "pm": "13:03"
+   }
+  },
+  {
+   "id": "driving-5",
+   "topic": "driving",
+   "fact": "He says feathering the throttle close to flat, as in Madrid's fast corner, is the worst thing you can do with a 2026 car, though it used to be where a driver could stand out.",
+   "sure": "firm",
+   "sources": [
+    "pm"
+   ],
+   "at": {
+    "pm": "13:03"
+   }
+  },
+  {
+   "id": "driving-6",
+   "topic": "driving",
+   "fact": "Peter Windsor, from Montreal 2026 stills, says he shortens the corner and lengthens the straights at both ends, not chasing minimum speed, and trades steering load against coming off the brake.",
+   "sure": "single",
+   "sources": [
+    "windsor-stills"
+   ],
+   "at": {
+    "windsor-stills": "7:08"
+   }
+  },
+  {
+   "id": "driving-7",
+   "topic": "driving",
+   "fact": "Alberto Naska's reading of Suzuka 2023 telemetry: through the first-sector esses he kept about 40 percent throttle where Perez nearly lifted off.",
+   "sure": "single",
+   "sources": [
+    "naska"
+   ],
+   "at": {
+    "naska": "13:03"
+   }
+  },
+  {
+   "id": "driving-8",
+   "topic": "driving",
+   "fact": "In unknown grip he is quick at once. He says his father taught him as a boy that what feels safe is still fast, and to take a notch off after a crash.",
+   "sure": "firm",
+   "sources": [
+    "pm"
+   ],
+   "at": {
+    "pm": "20:40"
+   }
+  },
+  {
+   "id": "driving-9",
+   "topic": "driving",
+   "fact": "Against Hadjar in Abu Dhabi 2026 qualifying he took a wider line at Turn 5, braked about eight metres earlier there and seven metres earlier at the last corner.",
+   "sure": "single",
+   "sources": [
+    "r_polelap"
+   ]
+  },
+  {
+   "id": "driving-10",
+   "topic": "driving",
+   "fact": "That same lap he won back about a tenth at Turn 9 and was ahead through Turns 10 to 12, then lost it with traction and a small snap at the last corner.",
+   "sure": "firm",
+   "sources": [
+    "r_polelap",
+    "pf_data"
+   ]
+  },
+  {
+   "id": "setup-1",
+   "topic": "setup",
+   "fact": "He wants a sharper, more planted front end; moving Red Bull's balance rearward for tyre life in Abu Dhabi 2026 worked against him.",
+   "sure": "firm",
+   "sources": [
+    "pf_data",
+    "msmcost"
+   ]
+  },
+  {
+   "id": "setup-2",
+   "topic": "setup",
+   "fact": "Naska quotes his wish as a pointed front with a rear just stable enough to follow it.",
+   "sure": "single",
+   "sources": [
+    "naska"
+   ],
+   "at": {
+    "naska": "10:53"
+   }
+  },
+  {
+   "id": "setup-3",
+   "topic": "setup",
+   "fact": "Albon, team mate in 2019 and 2020, says both like a good front, but Verstappen's level of sharpness is far beyond; like a computer mouse set to maximum.",
+   "sure": "single",
+   "sources": [
+    "albon"
+   ],
+   "at": {
+    "albon": "0:54"
+   }
+  },
+  {
+   "id": "setup-4",
+   "topic": "setup",
+   "fact": "Early 2022 did not suit him: he says the car was overweight and understeered, yet it was still fast.",
+   "sure": "firm",
+   "sources": [
+    "pm"
+   ],
+   "at": {
+    "pm": "34:57"
+   }
+  },
+  {
+   "id": "setup-5",
+   "topic": "setup",
+   "fact": "What upsets him: a balance that changes from lap to lap. In Austin 2026 he said power unit inconsistency meant he could not rely on any corner.",
+   "sure": "firm",
+   "sources": [
+    "a_austin"
+   ]
+  },
+  {
+   "id": "setup-6",
+   "topic": "setup",
+   "fact": "He called the early 2026 car sometimes scary to drive, and said it became far more balanced from the Baku upgrade in September.",
+   "sure": "firm",
+   "sources": [
+    "r_scary"
+   ]
+  },
+  {
+   "id": "setup-7",
+   "topic": "setup",
+   "fact": "He calls Zandvoort 2025 the turning point of that year: extreme setup trials there led to a steadier window and a car kinder to its tyres.",
+   "sure": "firm",
+   "sources": [
+    "pelas"
+   ],
+   "at": {
+    "pelas": "46:00"
+   }
+  },
+  {
+   "id": "setup-8",
+   "topic": "setup",
+   "fact": "He says Red Bull grew comfortable in its dominant years and did not push the car to extremes.",
+   "sure": "firm",
+   "sources": [
+    "pelas"
+   ],
+   "at": {
+    "pelas": "47:17"
+   }
+  },
+  {
+   "id": "racecraft-1",
+   "topic": "racecraft",
+   "fact": "His Turn 12 passes in Abu Dhabi 2026 were built at Turn 11, Windsor says: about a metre wider, exit straight, car unloaded, then inside.",
+   "sure": "single",
+   "sources": [
+    "windsor-t12"
+   ],
+   "at": {
+    "windsor-t12": "1:03"
+   }
+  },
+  {
+   "id": "racecraft-2",
+   "topic": "racecraft",
+   "fact": "He himself put those Turn 12 passes down to more battery through Turns 10 and 11; The Race says the speed data supports that, though rivals still left the inside open.",
+   "sure": "disputed",
+   "sources": [
+    "r_mastery",
+    "windsor-t12"
+   ],
+   "at": {
+    "windsor-t12": "6:10"
+   }
+  },
+  {
+   "id": "racecraft-3",
+   "topic": "racecraft",
+   "fact": "He won Abu Dhabi 2026 from fifth in the last stint, passing Russell, Antonelli and Norris, then Piastri inside at Turn 9 on the penultimate lap.",
+   "sure": "firm",
+   "sources": [
+    "f_gpwin",
+    "r_mastery"
+   ]
+  },
+  {
+   "id": "racecraft-4",
+   "topic": "racecraft",
+   "fact": "He says he holds no grudges from karting, but learns how each driver defends and attacks by racing them.",
+   "sure": "firm",
+   "sources": [
+    "pm"
+   ],
+   "at": {
+    "pm": "31:20"
+   }
+  },
+  {
+   "id": "racecraft-5",
+   "topic": "racecraft",
+   "fact": "The overtake he named first, asked for a favourite, was Imola 2025 at the start; Piastri braked early and he committed.",
+   "sure": "firm",
+   "sources": [
+    "pm"
+   ],
+   "at": {
+    "pm": "6:10"
+   }
+  },
+  {
+   "id": "racecraft-6",
+   "topic": "racecraft",
+   "fact": "He says 2026 passing is often yo-yo passing decided by battery, and not real overtaking.",
+   "sure": "firm",
+   "sources": [
+    "pm"
+   ],
+   "at": {
+    "pm": "12:03"
+   }
+  },
+  {
+   "id": "racecraft-7",
+   "topic": "racecraft",
+   "fact": "In Las Vegas 2026 he asked the pit wall about the last lap ten laps ahead, Mekies says, then won by placing himself in the slipstream order.",
+   "sure": "single",
+   "sources": [
+    "r_mastery"
+   ]
+  },
+  {
+   "id": "racecraft-8",
+   "topic": "racecraft",
+   "fact": "In Brazil 2026 he went from 21st to second; Mekies said 14 places in five laps beat every simulation.",
+   "sure": "firm",
+   "sources": [
+    "f_brazil",
+    "b_wrap"
+   ]
+  },
+  {
+   "id": "qualifying-1",
+   "topic": "qualifying",
+   "fact": "His 2026 poles: Malaysia (the Bahrain race), Singapore and Las Vegas, the last inherited when Antonelli took a grid penalty.",
+   "sure": "firm",
+   "sources": [
+    "a_vegas",
+    "f1max",
+    "b_wrap",
+    "r_alarm"
+   ]
+  },
+  {
+   "id": "qualifying-2",
+   "topic": "qualifying",
+   "fact": "Across 2026 he averaged almost two tenths faster than Hadjar in qualifying, by The Race's count.",
+   "sure": "single",
+   "sources": [
+    "r_rank"
+   ]
+  },
+  {
+   "id": "qualifying-3",
+   "topic": "qualifying",
+   "fact": "Hadjar says what stands out is that he always finds time in Q3 and is always there in tricky conditions.",
+   "sure": "single",
+   "sources": [
+    "tb-hadjar"
+   ],
+   "at": {
+    "tb-hadjar": "33:51"
+   }
+  },
+  {
+   "id": "qualifying-4",
+   "topic": "qualifying",
+   "fact": "He wants flat-out qualifying; in 2026 fast corners he had to lift and spend the energy later.",
+   "sure": "firm",
+   "sources": [
+    "pm"
+   ],
+   "at": {
+    "pm": "13:40"
+   }
+  },
+  {
+   "id": "tyres-1",
+   "topic": "tyres",
+   "fact": "He says a sprint weekend helps drivers who are poor with tyres, because the sprint shows them what to fix before Sunday.",
+   "sure": "firm",
+   "sources": [
+    "pm"
+   ],
+   "at": {
+    "pm": "23:40"
+   }
+  },
+  {
+   "id": "tyres-2",
+   "topic": "tyres",
+   "fact": "His last stint in Abu Dhabi came alive on new soft tyres, saved for the race, as the track cooled and the balance came to him.",
+   "sure": "firm",
+   "sources": [
+    "msmcost",
+    "windsor-ad"
+   ],
+   "at": {
+    "windsor-ad": "6:17"
+   }
+  },
+  {
+   "id": "tyres-3",
+   "topic": "tyres",
+   "fact": "Hadjar says he has no low moments in a race, makes no mistakes, and is always in the right place at the right time.",
+   "sure": "single",
+   "sources": [
+    "btg-hadjar"
+   ],
+   "at": {
+    "btg-hadjar": "11:30"
+   }
+  },
+  {
+   "id": "tyres-4",
+   "topic": "tyres",
+   "fact": "Lambiase saw mechanical and aerodynamic drop-off on the Abu Dhabi car; Verstappen had thought of retiring it before the final stint.",
+   "sure": "firm",
+   "sources": [
+    "f_gpwin",
+    "msmcost"
+   ]
+  },
+  {
+   "id": "preparation-1",
+   "topic": "preparation",
+   "fact": "Bortoleto, his friend and sim-racing partner, says Verstappen adjusts the setup when the two are close and usually puts in more front.",
+   "sure": "single",
+   "sources": [
+    "pelas"
+   ],
+   "at": {
+    "pelas": "7:35"
+   }
+  },
+  {
+   "id": "preparation-2",
+   "topic": "preparation",
+   "fact": "For Formula 1 circuits he has used Assetto Corsa with modified models, and iRacing for endurance races.",
+   "sure": "firm",
+   "sources": [
+    "pelas"
+   ],
+   "at": {
+    "pelas": "13:16"
+   }
+  },
+  {
+   "id": "preparation-3",
+   "topic": "preparation",
+   "fact": "He could, he says, dream the Nordschleife from the simulator; in reality he needed only bumps and grip, so lap one was about 90 percent and lap two 95.",
+   "sure": "firm",
+   "sources": [
+    "pelas"
+   ],
+   "at": {
+    "pelas": "15:17"
+   }
+  },
+  {
+   "id": "preparation-4",
+   "topic": "preparation",
+   "fact": "He says he goes into weekends without overthinking; his father once read that as laziness, but he dislikes wasting mental energy.",
+   "sure": "firm",
+   "sources": [
+    "pelas"
+   ],
+   "at": {
+    "pelas": "58:54"
+   }
+  },
+  {
+   "id": "preparation-6",
+   "topic": "preparation",
+   "fact": "As a boy he worked on engines with his father in the home workshop, and tested karts several times a week, even near freezing.",
+   "sure": "firm",
+   "sources": [
+    "pelas",
+    "naska"
+   ],
+   "at": {
+    "pelas": "1:46:33",
+    "naska": "3:19"
+   }
+  },
+  {
+   "id": "working-1",
+   "topic": "working",
+   "fact": "Gianpiero Lambiase was his race engineer from Spain 2016 to Abu Dhabi 2026, a first and a last race both won.",
+   "sure": "firm",
+   "sources": [
+    "f_gpwin",
+    "b_wrap"
+   ]
+  },
+  {
+   "id": "working-2",
+   "topic": "working",
+   "fact": "He says going through all the good and the bad with Lambiase made it a friendship, not only a working relationship.",
+   "sure": "firm",
+   "sources": [
+    "pm"
+   ],
+   "at": {
+    "pm": "16:30"
+   }
+  },
+  {
+   "id": "working-3",
+   "topic": "working",
+   "fact": "Lambiase says he took him aside and told him off in the Suzuka pit lane, about 2017 or 2018, over his radio manner; things improved from there.",
+   "sure": "firm",
+   "sources": [
+    "tb-gp"
+   ],
+   "at": {
+    "tb-gp": "6:35"
+   }
+  },
+  {
+   "id": "working-4",
+   "topic": "working",
+   "fact": "Once in rhythm he needs little radio. He likes it when performance engineers see a limit from onboard or data and suggest a fix before he asks.",
+   "sure": "firm",
+   "sources": [
+    "pm"
+   ],
+   "at": {
+    "pm": "32:57"
+   }
+  },
+  {
+   "id": "working-6",
+   "topic": "working",
+   "fact": "Tom Hart is his race engineer for 2027; Hart did Austin, São Paulo, Las Vegas and Qatar in 2026 and was his performance engineer before.",
+   "sure": "firm",
+   "sources": [
+    "b_struct",
+    "f_struct"
+   ]
+  },
+  {
+   "id": "working-7",
+   "topic": "working",
+   "fact": "He says Hart need not copy Lambiase and must find his own way with him.",
+   "sure": "firm",
+   "sources": [
+    "tb-gp",
+    "pf_hart"
+   ],
+   "at": {
+    "tb-gp": "16:20"
+   }
+  },
+  {
+   "id": "working-8",
+   "topic": "working",
+   "fact": "Mekies calls him the best sensor in the car: he finds limits before the data does, but does not hand over the fix.",
+   "sure": "single",
+   "sources": [
+    "pf_adv",
+    "tb-mekies"
+   ],
+   "at": {
+    "tb-mekies": "50:14"
+   }
+  },
+  {
+   "id": "working-9",
+   "topic": "working",
+   "fact": "In debriefs, Mekies says, his tone would not tell you whether he had won or retired; he gives the same disciplined detail minutes after driving.",
+   "sure": "single",
+   "sources": [
+    "btg-mekies"
+   ],
+   "at": {
+    "btg-mekies": "27:20"
+   }
+  },
+  {
+   "id": "speech-1",
+   "topic": "speech",
+   "fact": "Mekies contrasts the two drivers: Hadjar describes what he feels, Verstappen links the feeling to a cause.",
+   "sure": "single",
+   "sources": [
+    "btg-mekies"
+   ],
+   "at": {
+    "btg-mekies": "37:40"
+   }
+  },
+  {
+   "id": "speech-2",
+   "topic": "speech",
+   "fact": "He plays down his own feats: after Las Vegas and Abu Dhabi he spoke of deployment and slipstream before himself.",
+   "sure": "inferred",
+   "sources": [
+    "r_mastery",
+    "a_vegas"
+   ]
+  },
+  {
+   "id": "career-1",
+   "topic": "career",
+   "fact": "Formula 1's youngest starter at 17, with Toro Rosso in Australia 2015, and its youngest winner on his first Red Bull start, Spain 2016.",
+   "sure": "firm",
+   "sources": [
+    "rbmax",
+    "f1max"
+   ]
+  },
+  {
+   "id": "career-2",
+   "topic": "career",
+   "fact": "He had only one season of cars, in European Formula 3, between karts and Formula 1.",
+   "sure": "firm",
+   "sources": [
+    "tr_myth"
+   ]
+  },
+  {
+   "id": "career-3",
+   "topic": "career",
+   "fact": "In 2023 he scored 575 points and won ten races in a row; he and Lambiase call that consistency the hardest part.",
+   "sure": "firm",
+   "sources": [
+    "rbmax",
+    "tb-gp"
+   ],
+   "at": {
+    "tb-gp": "8:38"
+   }
+  },
+  {
+   "id": "career-4",
+   "topic": "career",
+   "fact": "In 2025 he was 104 points behind after Zandvoort, then won six of the last nine races and lost the title by two points.",
+   "sure": "firm",
+   "sources": [
+    "f1preview",
+    "rbmax"
+   ]
+  },
+  {
+   "id": "career-5",
+   "topic": "career",
+   "fact": "He led his first Nürburgring 24 Hours in 2026 until the car failed, and will race a Mercedes-AMG GT3 at Daytona in January 2027.",
+   "sure": "firm",
+   "sources": [
+    "a_day",
+    "pm"
+   ],
+   "at": {
+    "pm": "24:00"
+   }
+  },
+  {
+   "id": "career-6",
+   "topic": "career",
+   "fact": "In August 2026 he extended his Red Bull contract from 2028 to 2030.",
+   "sure": "firm",
+   "sources": [
+    "r_2030",
+    "pf_adv"
+   ]
+  },
+  {
+   "id": "season-1",
+   "topic": "season",
+   "fact": "He finished 2026 second on 341 points, 101 behind Kimi Antonelli, with five wins, 14 podiums and one sprint win.",
+   "sure": "firm",
+   "sources": [
+    "f1drv",
+    "f1max",
+    "b_wrap"
+   ]
+  },
+  {
+   "id": "season-2",
+   "topic": "season",
+   "fact": "His 2026 wins: Malaysia (run as the Bahrain Grand Prix), Singapore, Mexico City, Las Vegas and Abu Dhabi.",
+   "sure": "firm",
+   "sources": [
+    "b_wrap",
+    "f1story"
+   ],
+   "at": {
+    "f1story": "39:00"
+   }
+  },
+  {
+   "id": "season-3",
+   "topic": "season",
+   "fact": "After ten rounds he was seventh, 113 points down; over the last 13 he outscored Antonelli 250 to 238.",
+   "sure": "firm",
+   "sources": [
+    "b_wrap"
+   ]
+  },
+  {
+   "id": "season-5",
+   "topic": "season",
+   "fact": "Baku 2026 was lost by 0.196 seconds to Russell after a yellow flag spoiled his last lap in qualifying and left him eighth.",
+   "sure": "firm",
+   "sources": [
+    "b_wrap",
+    "a_sepang",
+    "r_alarm"
+   ]
+  },
+  {
+   "id": "season-6",
+   "topic": "season",
+   "fact": "He led most of Las Vegas 2026 from pole through more than 30 changes of lead, and said he had never seen such a race in Formula 1.",
+   "sure": "firm",
+   "sources": [
+    "a_vegas"
+   ]
+  },
+  {
+   "id": "season-8",
+   "topic": "season",
+   "fact": "His crashes in Austria qualifying and the British race came from a rear wing that did not close; the first-lap crash at Zandvoort was his own mistake.",
+   "sure": "firm",
+   "sources": [
+    "r_rank",
+    "f1half"
+   ]
+  },
+  {
+   "id": "kit-1",
+   "topic": "kit",
+   "fact": "He raced number 3 in 2026, after 1 as champion (2022 to 2025) and 33 before that.",
+   "sure": "firm",
+   "sources": [
+    "f1max",
+    "f1preview",
+    "wver"
+   ]
+  },
+  {
+   "id": "views-1",
+   "topic": "views",
+   "fact": "Albon says the car was never built round him: it is what it is, and Verstappen simply copes with it better.",
+   "sure": "single",
+   "sources": [
+    "albon"
+   ],
+   "at": {
+    "albon": "0:00"
+   }
+  },
+  {
+   "id": "views-2",
+   "topic": "views",
+   "fact": "Russell has called him a bully who lashes out (2024); Verstappen said he had lost all respect for Russell. The row returned in Las Vegas 2026.",
+   "sure": "single",
+   "sources": [
+    "a_rivals"
+   ]
+  },
+  {
+   "id": "views-3",
+   "topic": "views",
+   "fact": "He says these cars do not suit anything and was glad never to drive the RB22 again; The Race calls his mastery of them a great irony.",
+   "sure": "firm",
+   "sources": [
+    "pm",
+    "r_mastery",
+    "rn_course"
+   ],
+   "at": {
+    "pm": "12:03"
+   }
+  },
+  {
+   "id": "views-4",
+   "topic": "views",
+   "fact": "Hadjar beat him in qualifying several times in 2026, and The Race says the year's cars left him looking vulnerable at times.",
+   "sure": "single",
+   "sources": [
+    "r_mastery"
+   ]
+  },
+  {
+   "id": "views-5",
+   "topic": "views",
+   "fact": "The Race ranked him the best driver of 2026, ahead of the champion Antonelli.",
+   "sure": "single",
+   "sources": [
+    "r_rank"
+   ]
+  },
+  {
+   "id": "views-6",
+   "topic": "views",
+   "fact": "He would cut the electric part: his one rule change is a V8 with a small push-to-pass battery.",
+   "sure": "firm",
+   "sources": [
+    "pm"
+   ],
+   "at": {
+    "pm": "26:00"
+   }
+  }
+ ],
+ "not_found": [
+  "What he runs for brake bias, brake migration and engine braking, corner by corner; nobody he works with has published it.",
+  "His own reason for choosing number 3, in a source read here.",
+  "His helmet design for 2026 and who paints it.",
+  "Measured minimum speeds or steering traces for a 2026 lap beyond the Abu Dhabi qualifying comparison.",
+  "How he and Tom Hart divide race-day calls; they had four weekends in 2026."
+ ],
+ "not_read": [
+  "Autosport's 2026 pieces on him (the site refused the fetch).",
+  "Formula 1's F1 Unlocked technical article after its introduction (sign-in needed).",
+  "His biography and the De Telegraaf and Viaplay interviews in Dutch."
+ ]
+}

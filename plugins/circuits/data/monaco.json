@@ -1,0 +1,1288 @@
+{
+ "slug": "monaco",
+ "name": "Circuit de Monaco",
+ "place": "Monte Carlo and La Condamine, Monaco",
+ "as_of": "December 2026",
+ "summary": "A temporary 3.337 km, 19-corner clockwise lap on Monaco's streets and quays, first raced in 1929. It climbs about 42 m to Casino Square, drops to the sea, passes through a hotel tunnel and returns along the harbour. Resurfaced in part for 2026; a new platform over the harbour is being built for the 2027 paddock.",
+ "choose": "the clockwise street lap round Port Hercule, with Sainte-Dévote, the climb to Casino Square, the Fairmont hairpin, the tunnel, the Nouvelle Chicane, Tabac, the swimming pool, Rascasse, and garages that turn their backs to the start straight.",
+ "voice": "You first ask which Monaco is wanted: race week, with rails, fences, stands and a pit building on every quay, or an ordinary day, when almost all of that is gone. People care most about the hairpin, the tunnel, Casino Square and the harbour. Be careful with heights and lengths marked as measured, with rail and tyre totals from 2014, and with the pit building's floors, on which accounts differ.",
+ "mistakes": [
+  "Putting the garages on the start straight. They open on the harbour side and turn their backs to it [start-pits-1].",
+  "Bringing the pit exit out before Turn 1. It rejoins after Sainte-Dévote [start-pits-2].",
+  "Drawing the lap before 1973, with no pool section, or a gentle harbour chicane from before 1986 [history-3].",
+  "Counting 18 corners, or labelling Rascasse 17. The FIA map has 19, with a small bend before Rascasse [corners-15].",
+  "Making the hill gentle or the lap flat. It rises about 42 m, at 7 to 10 per cent [elevation-1].",
+  "Putting the small roundabout back inside Turn 1. It went before the 2003 race [kerbs-5].",
+  "Placing the paddock behind the garages. It is on Quai Antoine 1er, past Rascasse [buildings-3].",
+  "Leaving stands, rails, pit building and race control up in an ordinary-day scene. They are there only for the races [identity-2]."
+ ],
+ "sources": {
+  "FIA-NOTES-2026": {
+   "title": "2026 Monaco Grand Prix, Race Director's Competition Notes V3",
+   "publisher": "FIA",
+   "url": "https://www.fia.com/system/files/decision-document/2026_monaco_grand_prix_-_race_directors_competition_notes_v3.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "FIA-MAPS-2026": {
+   "title": "2026 Monaco Grand Prix, circuit map, pit lane drawing and emergency exits",
+   "publisher": "FIA",
+   "url": "https://www.fia.com/system/files/decision-document/2026_monaco_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "FIA-NOTES-2021": {
+   "title": "2021 Monaco Grand Prix, Race Director's Event Notes V3",
+   "publisher": "FIA",
+   "url": "https://www.fia.com/sites/default/files/decision-document/2021%20Monaco%20Grand%20Prix%20-%20Race%20Directors'%20Event%20Notes%20Version%203.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "FIA-LIST": {
+   "title": "List of FIA licensed circuits, 3 November 2025",
+   "publisher": "FIA",
+   "url": "https://www.fia.com/sites/default/files/circuits_fia20251103.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "ACM-2023": {
+   "title": "Circuit build-up and resurfacing, 2023",
+   "publisher": "Automobile Club de Monaco",
+   "url": "https://acm.mc/en/?p=10590213",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "ACM-2022": {
+   "title": "The Circuit is being coated!",
+   "publisher": "Automobile Club de Monaco",
+   "url": "https://acm.mc/en/?p=10581596",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "ACM-CLUB": {
+   "title": "L'Automobile Club de Monaco: history",
+   "publisher": "Automobile Club de Monaco",
+   "url": "https://acm.mc/en/automobile-club/the-club/lautomobile-club-de-monaco/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "ACM-DATES": {
+   "title": "Automobile Club de Monaco, list of coming events",
+   "publisher": "Automobile Club de Monaco",
+   "url": "https://acm.mc/en/?s=pit+lane",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-GUIDE": {
+   "title": "Circuit guide: Circuit de Monaco, 2026",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-circuit-de-monaco.vFsmfGHr6RWyLFtxi58wi",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-NAMES": {
+   "title": "How every Monaco corner got its name",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/explained-how-every-monaco-corner-got-its-name.5ClYqWmfpeUpsRJA6mDNaX",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1-BUILD": {
+   "title": "Monte Carlo's miracle: making Monaco race ready (Michel Ferry of the ACM), 2014",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/features/2014/5/Monte-Carlos-miracle---making-Monaco-race-ready.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "WILLIAMS": {
+   "title": "Technical Brief: Monaco, 2026",
+   "publisher": "Williams F1",
+   "url": "https://www.williamsf1.com/articles/12085eae-c996-436d-ba81-a11a4cfe8d17/technical-brief-monaco",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MERCEDES": {
+   "title": "How each of the iconic Monaco GP corners got its name",
+   "publisher": "Mercedes-AMG F1",
+   "url": "https://www.mercedesamgf1.com/news/f1-explained-how-each-of-the-iconic-monaco-gp-corners-got-its-name",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RCI": {
+   "title": "Monte Carlo",
+   "publisher": "RacingCircuits.info",
+   "url": "https://www.racingcircuits.info/europe/monaco/monte-carlo.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MOTORSPORT": {
+   "title": "Monaco Grand Prix circuit layout: how it's changed since 1929",
+   "publisher": "Motor Sport Magazine",
+   "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/monaco-grand-prix-circuit-layout-how-its-changed-since-1929",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "B1M": {
+   "title": "The Country That Becomes a Racetrack",
+   "publisher": "The B1M",
+   "url": "https://theb1m.com/video/the-country-that-becomes-a-racetrack",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "LETEMPS": {
+   "title": "Le temps d'un Grand Prix, Monaco se mue en vaste chantier (1998 race)",
+   "publisher": "Le Temps",
+   "url": "https://www.letemps.ch/sport/temps-dun-grand-prix-monaco-se-mue-vaste-chantier",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "NOS": {
+   "title": "De paddock in een parkeergarage (2024)",
+   "publisher": "NOS",
+   "url": "https://nos.nl/artikel/2521912-de-paddock-in-een-parkeergarage-en-overal-inschikken-racen-in-monaco-is-passen-en-meten",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "TOPGEAR": {
+   "title": "What does the Monaco GP track look like normally?",
+   "publisher": "Top Gear",
+   "url": "https://www.topgear.com/car-news/motorsport/monaco-gp-what-does-track-look-normally",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MOTORES": {
+   "title": "Mónaco se adapta a la F1 moderna: veremos cambios ya en 2027",
+   "publisher": "Motor.es",
+   "url": "https://www.motor.es/formula-1/monaco-f1-moderna-obras-2027-2026117279.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "GPBLOG": {
+   "title": "Monaco shuts the door on Leclerc's track idea",
+   "publisher": "GPblog",
+   "url": "https://www.gpblog.com/en/news/monaco-shuts-the-door-on-leclercs-track-idea-ahead-of-its-first-f1-sprint",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1DEST": {
+   "title": "Monaco Grand Prix logistics",
+   "publisher": "F1Destinations",
+   "url": "https://f1destinations.com/?p=92978",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "GPGT": {
+   "title": "Monaco F1 grandstand guide 2027",
+   "publisher": "Grand Prix Grand Tours",
+   "url": "https://www.grandprixgrandtours.com/?p=18807",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "ENTERF1": {
+   "title": "Where to sit at the Monaco Grand Prix, 2027",
+   "publisher": "EnterF1.com",
+   "url": "https://www.enterf1.com/monaco-grand-prix/where-to-sit-at-monaco",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "OVERSTEER": {
+   "title": "Grandstand L, Monaco Grand Prix guide",
+   "publisher": "Oversteer48",
+   "url": "https://oversteer48.com/grandstand-l-monaco-grand-prix-guide/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "TRIBUNE": {
+   "title": "Monaco Grand Prix 2026: best viewing spots",
+   "publisher": "Monaco Tribune",
+   "url": "https://www.monaco-tribune.com/en/2026/02/monaco-grand-prix-2026-best-viewing-spots-ticket-prices-and-insider-tips/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "ESPN": {
+   "title": "The experience of going trackside at Monaco (2019)",
+   "publisher": "ESPN",
+   "url": "https://africa.espn.com/f1/story/_/id/26812086/the-ridiculous-mind-boggling-experience-going-trackside-monaco",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "WIKI-EN": {
+   "title": "Circuit de Monaco",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/Circuit_de_Monaco",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-FR": {
+   "title": "Circuit de Monaco",
+   "publisher": "Wikipedia (French)",
+   "url": "https://fr.wikipedia.org/wiki/Circuit_de_Monaco",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-2015": {
+   "title": "2015 Monaco Grand Prix",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/2015_Monaco_Grand_Prix",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-CASINO": {
+   "title": "Monte Carlo Casino",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/Monte_Carlo_Casino",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-CHAPEL": {
+   "title": "Sainte-Dévote Chapel",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/Sainte-D%C3%A9vote_Chapel",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-FAIRMONT": {
+   "title": "Fairmont Monte Carlo",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/Fairmont_Monte_Carlo",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-PORT": {
+   "title": "Port Hercules",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/Port_Hercules",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "OSM": {
+   "title": "OpenStreetMap, Monaco",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/",
+   "used": "data",
+   "date": "2026-12-11",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  "IGN": {
+   "title": "LiDAR HD, ground and surface height models",
+   "publisher": "IGN (France)",
+   "url": "https://geoservices.ign.fr/lidarhd",
+   "used": "data",
+   "date": "2026-12-11",
+   "licence": "Etalab Open Licence 2.0",
+   "credit": "© IGN, LiDAR HD"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "A 3.337 km clockwise lap with 19 numbered corners on the ordinary streets and quays of Monte Carlo and La Condamine, round Port Hercule. It is the shortest lap in Formula 1.",
+   "sure": "firm",
+   "sources": [
+    "FIA-MAPS-2026",
+    "F1-GUIDE",
+    "FIA-LIST"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "Temporary: the streets carry traffic for the rest of the year. Building takes six to seven weeks and taking down about three.",
+   "sure": "firm",
+   "sources": [
+    "F1-BUILD",
+    "ACM-2023",
+    "B1M"
+   ]
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "FIA Grade 1. The licence list gives a reference width of 10 m, pole position on the right, and 3.34 km; the race map gives 3.337 km.",
+   "sure": "firm",
+   "sources": [
+    "FIA-LIST",
+    "FIA-MAPS-2026"
+   ],
+   "as_of": "November 2025"
+  },
+  {
+   "id": "identity-4",
+   "topic": "identity",
+   "fact": "Around each race weekend the roads reopen in the evening, so rails stay up while gates, final barriers and some fittings go in and out daily.",
+   "sure": "single",
+   "sources": [
+    "F1-BUILD",
+    "NOS",
+    "WILLIAMS"
+   ]
+  },
+  {
+   "id": "layout-1",
+   "topic": "layout",
+   "fact": "Lap order: Boulevard Albert 1er, Avenue d'Ostende uphill, Avenue de Monte-Carlo, Casino Square, Avenue des Spélugues downhill, Avenue Princesse Grace, Boulevard Louis II through the tunnel, Quai des États-Unis, Route de la Piscine, then Rascasse to Avenue du Port.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Street names read from the map along the lap."
+  },
+  {
+   "id": "layout-2",
+   "topic": "layout",
+   "fact": "Sectors: 1.051 km, 1.419 km and 0.867 km. Sector 1 ends 60 m before Turn 5, sector 2 ends 70 m before Turn 13. The speed trap is 190 m before Turn 10.",
+   "sure": "firm",
+   "sources": [
+    "FIA-MAPS-2026"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "layout-3",
+   "topic": "layout",
+   "fact": "The start straight runs roughly north and the harbour-side return runs roughly south beside it, with the pits and the pool complex between the two. Measured on the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "FIA-MAPS-2026"
+   ]
+  },
+  {
+   "id": "layout-4",
+   "topic": "layout",
+   "fact": "No Straight Mode zone at all in 2026. Overtake detection is 80 m after Turn 16; activation is 40 m after Turn 18.",
+   "sure": "firm",
+   "sources": [
+    "FIA-MAPS-2026",
+    "F1-GUIDE"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "corners-1",
+   "topic": "corners",
+   "fact": "Turn 1, Sainte-Dévote: a tight right of nearly 90 degrees, less than 150 m from the first grid slot, then straight into the climb. Named after the small chapel of Monaco's patron saint, behind the barriers.",
+   "sure": "firm",
+   "sources": [
+    "F1-NAMES",
+    "RCI",
+    "MERCEDES",
+    "WIKI-EN"
+   ]
+  },
+  {
+   "id": "corners-2",
+   "topic": "corners",
+   "fact": "Turn 2, Beau Rivage: hardly a corner, a slight bend on the long climb. The name means beautiful shore.",
+   "sure": "firm",
+   "sources": [
+    "F1-NAMES",
+    "MERCEDES"
+   ]
+  },
+  {
+   "id": "corners-3",
+   "topic": "corners",
+   "fact": "Turn 3, Massenet: a long left at the top of the hill, named after composer Jules Massenet, whose statue stands near the outside.",
+   "sure": "firm",
+   "sources": [
+    "F1-NAMES",
+    "MERCEDES"
+   ]
+  },
+  {
+   "id": "corners-4",
+   "topic": "corners",
+   "fact": "Turn 4, Casino: a right over a crest into Casino Square. On the outside after the crest there was, in 2019, no kerb and no tyre wall, only steel rail and chain-link fence.",
+   "sure": "single",
+   "sources": [
+    "ESPN",
+    "F1-NAMES"
+   ],
+   "note": "In 2026 the FIA listed a tyre barrier replacing TecPro on the left at Turn 4."
+  },
+  {
+   "id": "corners-5",
+   "topic": "corners",
+   "fact": "Between Casino and Mirabeau cars move right to avoid a hump in the road. For the rest of the year a restaurant terrace covers the spot.",
+   "sure": "single",
+   "sources": [
+    "TOPGEAR",
+    "WIKI-EN"
+   ]
+  },
+  {
+   "id": "corners-6",
+   "topic": "corners",
+   "fact": "Turn 5, Mirabeau Haute (Supérieur): a tight downhill right with an escape road straight ahead, named after a hotel that is now flats. That run-off was resurfaced for 2026.",
+   "sure": "firm",
+   "sources": [
+    "F1-NAMES",
+    "MERCEDES",
+    "FIA-NOTES-2026"
+   ]
+  },
+  {
+   "id": "corners-7",
+   "topic": "corners",
+   "fact": "Turn 6, the hairpin: a very slow left, about 45-48 km/h, the slowest corner in Formula 1. Its name follows the building there: Station, Loews, Grand Hotel, now Fairmont.",
+   "sure": "firm",
+   "sources": [
+    "F1-NAMES",
+    "MERCEDES",
+    "WIKI-EN"
+   ]
+  },
+  {
+   "id": "corners-8",
+   "topic": "corners",
+   "fact": "The hairpin turns about 200 degrees with a centre-line radius near 10 m, falling throughout. Measured on the map, so only a guide.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "IGN"
+   ]
+  },
+  {
+   "id": "corners-9",
+   "topic": "corners",
+   "fact": "Turn 7, Mirabeau Bas (Inférieur), and Turn 8, Portier, are two downhill rights. Portier, named after the seaside district, leads to the tunnel.",
+   "sure": "firm",
+   "sources": [
+    "F1-NAMES",
+    "MERCEDES",
+    "RCI"
+   ]
+  },
+  {
+   "id": "corners-10",
+   "topic": "corners",
+   "fact": "Turn 9 is the bend inside the tunnel: a gentle right taken flat out.",
+   "sure": "firm",
+   "sources": [
+    "F1-NAMES",
+    "MERCEDES"
+   ]
+  },
+  {
+   "id": "corners-11",
+   "topic": "corners",
+   "fact": "Turns 10 and 11, Nouvelle Chicane: a tight left then right after the tunnel, easing left again. Built in 1986 on a new piece of ground reaching into the harbour. Nouvelle means new.",
+   "sure": "firm",
+   "sources": [
+    "MOTORSPORT",
+    "RCI",
+    "F1-NAMES"
+   ],
+   "note": "The lap drawn on the map runs left, right, left here."
+  },
+  {
+   "id": "corners-12",
+   "topic": "corners",
+   "fact": "Turn 12, Tabac: a left on the harbour front, named after a tobacco shop at the corner.",
+   "sure": "firm",
+   "sources": [
+    "F1-NAMES",
+    "MERCEDES",
+    "MOTORSPORT"
+   ]
+  },
+  {
+   "id": "corners-13",
+   "topic": "corners",
+   "fact": "Turns 13 and 14, Louis Chiron: a fast left-right at the start of the pool section, redrawn in 1997 with the barriers set further back.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "MOTORSPORT",
+    "WIKI-FR"
+   ]
+  },
+  {
+   "id": "corners-14",
+   "topic": "corners",
+   "fact": "Turns 15 and 16, the second Piscine chicane: a slower right-left at the far end of the pool, tightened in 2003.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "ENTERF1",
+    "WIKI-EN"
+   ],
+   "note": "The left-right order of both chicanes is confirmed on the map."
+  },
+  {
+   "id": "corners-15",
+   "topic": "corners",
+   "fact": "Turn 17 is a small unnamed left bend after the pool. Turn 18, La Rascasse, is a very tight right round the restaurant of that name, called after a Mediterranean fish.",
+   "sure": "firm",
+   "sources": [
+    "F1-NAMES",
+    "MERCEDES",
+    "FIA-MAPS-2026"
+   ],
+   "note": "Some guides leave out the bend and call Rascasse 17 and the last corner 18. The FIA map counts 19."
+  },
+  {
+   "id": "corners-16",
+   "topic": "corners",
+   "fact": "Turn 19, Antony Noghès: a tight right back on to the start straight, named after the race's founder.",
+   "sure": "firm",
+   "sources": [
+    "F1-NAMES",
+    "MERCEDES"
+   ]
+  },
+  {
+   "id": "elevation-1",
+   "topic": "elevation",
+   "fact": "The lap spans about 42 m: from about 1 m above the sea on the quay between the pool and Rascasse to about 43 m in Casino Square. Read from laser-scan heights along the lap.",
+   "sure": "inferred",
+   "sources": [
+    "IGN",
+    "OSM"
+   ],
+   "note": "Wikipedia says the Casino section is 44 m above the lowest part."
+  },
+  {
+   "id": "elevation-2",
+   "topic": "elevation",
+   "fact": "Start straight about 4 m above the sea and nearly level.",
+   "sure": "inferred",
+   "sources": [
+    "IGN",
+    "OSM"
+   ]
+  },
+  {
+   "id": "elevation-3",
+   "topic": "elevation",
+   "fact": "The climb from Turn 1 to Massenet gains about 33 m in 440 m, 7 to 8 per cent on average and 9 to 10 per cent at its steepest, about halfway up.",
+   "sure": "inferred",
+   "sources": [
+    "IGN",
+    "OSM"
+   ],
+   "note": "Wikipedia gives about 12 per cent at most."
+  },
+  {
+   "id": "elevation-4",
+   "topic": "elevation",
+   "fact": "From Casino Square to Portier the road drops about 35 m in 560 m, a steady 7 to 8 per cent for most of the way, easing a little at the hairpin.",
+   "sure": "inferred",
+   "sources": [
+    "IGN",
+    "OSM"
+   ]
+  },
+  {
+   "id": "elevation-5",
+   "topic": "elevation",
+   "fact": "The road leaves the tunnel at about 7 m and reaches quay level, about 2.5 m, at the chicane. It stays between 1 and 3 m along the harbour, then climbs to about 5 m at the last corner.",
+   "sure": "inferred",
+   "sources": [
+    "IGN",
+    "OSM"
+   ]
+  },
+  {
+   "id": "start-pits-1",
+   "topic": "start-pits",
+   "fact": "The pit building separates the pit lane from the start straight. Garages open on the harbour side, on to the lane; their backs face the straight.",
+   "sure": "firm",
+   "sources": [
+    "FIA-MAPS-2026",
+    "F1DEST",
+    "WIKI-EN"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "start-pits-2",
+   "topic": "start-pits",
+   "fact": "Pit entry leaves the lap on the right between Rascasse and the last corner. The exit runs along the right of the start straight and joins after Turn 1.",
+   "sure": "firm",
+   "sources": [
+    "FIA-MAPS-2026",
+    "MOTORSPORT"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "start-pits-3",
+   "topic": "start-pits",
+   "fact": "Garages were numbered 1A to 13 from the pit entry in 2026. The first bays held the FIA and Formula 1's television; the eleven teams followed, from McLaren (nearest the entry) to Cadillac.",
+   "sure": "firm",
+   "sources": [
+    "FIA-MAPS-2026"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "start-pits-4",
+   "topic": "start-pits",
+   "fact": "No pit wall: the lane is too narrow, so engineers work on the floor above the garages.",
+   "sure": "single",
+   "sources": [
+    "F1DEST"
+   ]
+  },
+  {
+   "id": "start-pits-5",
+   "topic": "start-pits",
+   "fact": "Pit lane speed limit is 60 km/h, lower than the usual 80.",
+   "sure": "firm",
+   "sources": [
+    "FIA-NOTES-2026",
+    "FIA-MAPS-2026"
+   ],
+   "as_of": "2026",
+   "note": "The notes say the rule's figure is changed to 60 for this event; 80 is what the FIA's 2026 Hungarian pit drawing shows."
+  },
+  {
+   "id": "start-pits-6",
+   "topic": "start-pits",
+   "fact": "The pit lane is mapped as 357 m long, from after Rascasse to the start straight (way 850261588), with a separate 80 m exit lane inside Turn 1 (way 1388331347).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "start-pits-7",
+   "topic": "start-pits",
+   "fact": "Grid panels stand on the right. The grid has places marked to at least number 30. An entry gate stands by grid position 5.",
+   "sure": "firm",
+   "sources": [
+    "FIA-NOTES-2026"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "start-pits-8",
+   "topic": "start-pits",
+   "fact": "The start line and grid slots stay painted on Boulevard Albert 1er all year.",
+   "sure": "single",
+   "sources": [
+    "TOPGEAR"
+   ]
+  },
+  {
+   "id": "surface-1",
+   "topic": "surface",
+   "fact": "Ordinary city asphalt on nearly the whole lap: smooth in texture but bumpy and low in grip, with a patchwork of repairs.",
+   "sure": "firm",
+   "sources": [
+    "WILLIAMS",
+    "F1-GUIDE",
+    "OSM"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "surface-2",
+   "topic": "surface",
+   "fact": "Resurfaced for 2026: Turn 19 to Turn 1, Turn 7 to the tunnel entry, the pit entry and exit, and the Turn 5 run-off.",
+   "sure": "firm",
+   "sources": [
+    "FIA-NOTES-2026",
+    "WILLIAMS"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "surface-3",
+   "topic": "surface",
+   "fact": "2023: nearly 15,000 square metres, about 1,800 tonnes, relaid on Boulevard Albert 1er, in the tunnel and at the south harbour. 2022: about two-thirds of the circuit, over 2,754 tonnes.",
+   "sure": "firm",
+   "sources": [
+    "ACM-2023",
+    "ACM-2022"
+   ]
+  },
+  {
+   "id": "surface-4",
+   "topic": "surface",
+   "fact": "Work is done at night in two passes: the old top layer is planed off one night and new asphalt laid the next.",
+   "sure": "firm",
+   "sources": [
+    "ACM-2022",
+    "ACM-2023"
+   ]
+  },
+  {
+   "id": "surface-5",
+   "topic": "surface",
+   "fact": "The mapped lap uses a short stretch by the Hôtel de Paris in Casino Square that is tagged as paving stones (way 809470168).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Check a photo: the racing surface there is asphalt in race pictures."
+  },
+  {
+   "id": "kerbs-1",
+   "topic": "kerbs",
+   "fact": "For 2026 the raised sausage kerbs at Turn 10 and Turn 16 were lowered. Kerb ends were smoothed at the start of Turn 6 (left), the entry of Turn 7 (left) and the exit of Turn 19 (right).",
+   "sure": "firm",
+   "sources": [
+    "FIA-NOTES-2026"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "kerbs-2",
+   "topic": "kerbs",
+   "fact": "In 2021 the raised apex kerb at Turn 4 was replaced by a flat painted one, and the Turn 14 apex kerb went back to its 2018 place.",
+   "sure": "firm",
+   "sources": [
+    "FIA-NOTES-2021"
+   ],
+   "as_of": "2021"
+  },
+  {
+   "id": "kerbs-3",
+   "topic": "kerbs",
+   "fact": "The inside kerb of the hairpin was lowered and widened before 2007 so that cars could ride over it.",
+   "sure": "single",
+   "sources": [
+    "WIKI-EN"
+   ]
+  },
+  {
+   "id": "kerbs-4",
+   "topic": "kerbs",
+   "fact": "Many kerbs, including the one leaving Turn 1, stay in place all year.",
+   "sure": "single",
+   "sources": [
+    "TOPGEAR"
+   ]
+  },
+  {
+   "id": "kerbs-5",
+   "topic": "kerbs",
+   "fact": "At Sainte-Dévote only the kerb marks the inside of the corner. The small roundabout island that stood there was taken out before the 2003 race.",
+   "sure": "single",
+   "sources": [
+    "WIKI-EN"
+   ]
+  },
+  {
+   "id": "runoff-1",
+   "topic": "runoff",
+   "fact": "Steel rails line almost the whole lap. The ACM counted about 21 km of rail, 1 km of TecPro, 20,000 square metres of wire fence and 3,000 tyres in 2014.",
+   "sure": "firm",
+   "sources": [
+    "F1-BUILD",
+    "B1M"
+   ],
+   "as_of": "2014",
+   "note": "B1M confirms the rail and fence figures only."
+  },
+  {
+   "id": "runoff-2",
+   "topic": "runoff",
+   "fact": "The rail is three beams high. Its posts drop into small pits in the street, covered by metal plates for the rest of the year. In 1998 there were 5,000 rails and 120,000 bolts.",
+   "sure": "single",
+   "sources": [
+    "LETEMPS"
+   ],
+   "as_of": "1998"
+  },
+  {
+   "id": "runoff-3",
+   "topic": "runoff",
+   "fact": "Escape roads are few: Turn 5 straight on, and at the Turn 10-11 chicane, where drivers may rejoin only when a marshal's light turns green.",
+   "sure": "firm",
+   "sources": [
+    "FIA-NOTES-2026",
+    "F1-NAMES"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "runoff-4",
+   "topic": "runoff",
+   "fact": "2026 changes: tyre barrier instead of TecPro on the left at Turn 4, longer rails at Turns 3, 6, 10 and from 11 to 12, a smaller opening at Turn 10, and one more line of rail at pit entry.",
+   "sure": "firm",
+   "sources": [
+    "FIA-NOTES-2026"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "runoff-5",
+   "topic": "runoff",
+   "fact": "New or longer debris fences for 2026: right of the pit exit, left at Turns 1 and 3, right from Turn 4 to 5, the Turn 5 run-off, right at Turn 6, and both sides at Turn 10.",
+   "sure": "firm",
+   "sources": [
+    "FIA-NOTES-2026"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "runoff-6",
+   "topic": "runoff",
+   "fact": "Extinguishers are marked by white boards with a red extinguisher on the debris fence, about one every 15 m in 2014. Gaps for removing cars are marked in fluorescent orange on the barriers.",
+   "sure": "firm",
+   "sources": [
+    "FIA-NOTES-2026",
+    "F1-BUILD"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "buildings-1",
+   "topic": "buildings",
+   "fact": "The pit building is temporary: 120 modules craned in and assembled over 14 days, three floors for workshop, technical and guest rooms, about 450 square metres per team.",
+   "sure": "single",
+   "sources": [
+    "B1M"
+   ],
+   "as_of": "2021",
+   "note": "F1Destinations describes the garages as split over two storeys."
+  },
+  {
+   "id": "buildings-2",
+   "topic": "buildings",
+   "fact": "Race control is a temporary tower too: 77 modules, five levels, 17 m high, 1,500 square metres in all, with two control rooms.",
+   "sure": "firm",
+   "sources": [
+    "ACM-2023"
+   ],
+   "as_of": "2023"
+  },
+  {
+   "id": "buildings-3",
+   "topic": "buildings",
+   "fact": "The Formula 1 paddock is not behind the garages. It lines Quai Antoine 1er, south of Rascasse.",
+   "sure": "firm",
+   "sources": [
+    "F1DEST",
+    "NOS",
+    "MOTORES"
+   ],
+   "as_of": "2024"
+  },
+  {
+   "id": "buildings-4",
+   "topic": "buildings",
+   "fact": "Red Bull's hospitality house stands on a big pontoon in the harbour, towed from Italy at the start of race week.",
+   "sure": "single",
+   "sources": [
+    "NOS"
+   ],
+   "as_of": "2024"
+  },
+  {
+   "id": "buildings-5",
+   "topic": "buildings",
+   "fact": "Formula 2 uses a multi-storey car park as its paddock.",
+   "sure": "firm",
+   "sources": [
+    "F1DEST",
+    "NOS"
+   ],
+   "as_of": "2024"
+  },
+  {
+   "id": "buildings-6",
+   "topic": "buildings",
+   "fact": "The podium is a temporary structure on Boulevard Albert 1er in front of a plain block of flats.",
+   "sure": "single",
+   "sources": [
+    "TOPGEAR"
+   ]
+  },
+  {
+   "id": "buildings-7",
+   "topic": "buildings",
+   "fact": "Tall blocks close in the start straight on the left, with roofs up to about 60 m above the sea: Palais Héraclès (16 levels), Les Caravelles (16) and Ermanno Palace (18). Measured from laser-scan heights.",
+   "sure": "inferred",
+   "sources": [
+    "IGN",
+    "OSM"
+   ],
+   "note": "Ways 628296653, 94399684, 161880705. Floor counts are as mapped."
+  },
+  {
+   "id": "stands-1",
+   "topic": "stands",
+   "fact": "All stands are temporary steel, bolted together on streets, squares and quays. Official capacity is given as 37,000, plus balconies, terraces and yachts.",
+   "sure": "single",
+   "sources": [
+    "B1M",
+    "GPGT",
+    "WIKI-EN"
+   ]
+  },
+  {
+   "id": "stands-2",
+   "topic": "stands",
+   "fact": "The two biggest stands, K at Tabac and T by the pits, held more than 10,000 together in 2023.",
+   "sure": "firm",
+   "sources": [
+    "ACM-2023",
+    "ENTERF1"
+   ],
+   "as_of": "2023"
+  },
+  {
+   "id": "stands-3",
+   "topic": "stands",
+   "fact": "Stands by place: A at Turn 1, B in Casino Square, C at Portier, K at Tabac, L, N, O and P round the pool, T facing the pit lane, V at the last corner, X on the start straight.",
+   "sure": "firm",
+   "sources": [
+    "GPGT",
+    "ENTERF1",
+    "ACM-2023",
+    "TRIBUNE"
+   ],
+   "as_of": "2026-27"
+  },
+  {
+   "id": "stands-4",
+   "topic": "stands",
+   "fact": "T's upper part is covered. Guides call it the only covered stand.",
+   "sure": "single",
+   "sources": [
+    "GPGT"
+   ]
+  },
+  {
+   "id": "stands-5",
+   "topic": "stands",
+   "fact": "L is on the right of the track and backs on to the pool: benches without backs, seats 1 to 56, rows A to ZF.",
+   "sure": "single",
+   "sources": [
+    "OVERSTEER"
+   ]
+  },
+  {
+   "id": "stands-6",
+   "topic": "stands",
+   "fact": "The Secteur Rocher standing area is on the Rock's slope above Rascasse and the pit entry.",
+   "sure": "firm",
+   "sources": [
+    "TRIBUNE",
+    "GPGT"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "stands-7",
+   "topic": "stands",
+   "fact": "Temporary footbridges carry people over the track so the town stays connected.",
+   "sure": "single",
+   "sources": [
+    "B1M"
+   ]
+  },
+  {
+   "id": "landmarks-1",
+   "topic": "landmarks",
+   "fact": "The tunnel carries Boulevard Louis II below the Fairmont hotel and gardens on the seaward side. The main covered part is mapped as about 360 m long (ways 4230891 and 1230247123), after a short 18 m cover at Portier.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "landmarks-2",
+   "topic": "landmarks",
+   "fact": "The Monte Carlo Casino is on the right, the sea side, as the lap enters the square. The Hôtel de Paris is on the left. Read from the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Mercedes puts the casino on the drivers' left; the map does not agree."
+  },
+  {
+   "id": "landmarks-3",
+   "topic": "landmarks",
+   "fact": "The casino opened in the 1860s. It was enlarged in 1878-79 by Jules Dutrou and Charles Garnier, architect of the Paris opera.",
+   "sure": "single",
+   "sources": [
+    "WIKI-CASINO"
+   ]
+  },
+  {
+   "id": "landmarks-4",
+   "topic": "landmarks",
+   "fact": "The Fairmont hotel, once the Loews, was finished in the early 1970s on the site of the first railway station and built partly out over the coast.",
+   "sure": "single",
+   "sources": [
+    "WIKI-FAIRMONT",
+    "MOTORSPORT"
+   ]
+  },
+  {
+   "id": "landmarks-5",
+   "topic": "landmarks",
+   "fact": "Sainte-Dévote chapel stands behind the outside of Turn 1, under tall blocks, hidden on race days by barriers and signs. Its front was rebuilt in 1870 and refurbished in 1891.",
+   "sure": "single",
+   "sources": [
+    "WIKI-CHAPEL",
+    "MOTORSPORT"
+   ]
+  },
+  {
+   "id": "landmarks-6",
+   "topic": "landmarks",
+   "fact": "Le Mirabeau, on the slope left of the road to the hairpin, is a tower mapped with 26 levels and 81 m; laser-scan heights put its roof about 95 m above the sea (way 94399524).",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "IGN"
+   ]
+  },
+  {
+   "id": "landmarks-7",
+   "topic": "landmarks",
+   "fact": "The Yacht Club de Monaco is a long, thin building left of the road after the tunnel: about 170 by 21 m on the map, roof about 25 m above the sea (relation 8269572).",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "IGN"
+   ]
+  },
+  {
+   "id": "landmarks-8",
+   "topic": "landmarks",
+   "fact": "Statues by the track: William Grover-Williams, the 1929 winner, at Sainte-Dévote, and Juan Manuel Fangio at the last corner.",
+   "sure": "single",
+   "sources": [
+    "TOPGEAR"
+   ]
+  },
+  {
+   "id": "landmarks-9",
+   "topic": "landmarks",
+   "fact": "The Rainier III pool is inside the lap, on the right, between the two chicanes. The main pool is mapped as 50 by 19 m (way 167625723). In winter it becomes an ice rink.",
+   "sure": "single",
+   "sources": [
+    "TOPGEAR",
+    "OSM"
+   ],
+   "note": "The size is measured on the map."
+  },
+  {
+   "id": "landscape-1",
+   "topic": "landscape",
+   "fact": "Port Hercule fills the middle of the view: almost 40 acres (16 hectares), from about 7 m deep at normal berths to 40 m at the outer jetty.",
+   "sure": "single",
+   "sources": [
+    "WIKI-PORT"
+   ]
+  },
+  {
+   "id": "landscape-2",
+   "topic": "landscape",
+   "fact": "From the chicane to Rascasse the lap stays close to the water, in places only 8 to 20 m from the mapped shoreline. In 2024 three paving slabs were all that lay between rail and water at one spot.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "NOS"
+   ],
+   "note": "The distances are measured on the map; the paving slabs are from NOS."
+  },
+  {
+   "id": "landscape-3",
+   "topic": "landscape",
+   "fact": "Street trees stand by the lap: five to ten metres from the centre line on the right of the start straight, the left of Avenue de Monte-Carlo and the right of Quai des États-Unis. Read from the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "lighting-1",
+   "topic": "lighting",
+   "fact": "The tunnel is lit day and night, as mapped (way 4230891). Drivers still go from bright sun to much dimmer light and back at one of the fastest points of the lap.",
+   "sure": "single",
+   "sources": [
+    "OSM",
+    "F1-NAMES",
+    "WIKI-EN"
+   ]
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "Antony Noghès chose the route. Driver Louis Chiron and Jacques Taffe, for the technical side, were asked for their opinion. The first race was on 14 April 1929.",
+   "sure": "firm",
+   "sources": [
+    "ACM-CLUB",
+    "RCI"
+   ]
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "In 1929 there were steps between two quays, more by the gasworks, and cobbles and tram tracks up to the casino. The tram tracks were lifted and a smoother surface laid for 1932.",
+   "sure": "firm",
+   "sources": [
+    "ACM-CLUB",
+    "RCI"
+   ]
+  },
+  {
+   "id": "history-3",
+   "topic": "history",
+   "fact": "Until 1972 the lap ran straight from Tabac to a hairpin at the gasworks and back. There was no pool section and no Rascasse.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "MOTORSPORT",
+    "WIKI-EN"
+   ]
+  },
+  {
+   "id": "history-4",
+   "topic": "history",
+   "fact": "Steel barriers first appeared in 1969, at chosen points, with more in the following years.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ]
+  },
+  {
+   "id": "changes-1",
+   "topic": "changes",
+   "fact": "1973: the pool section on land won from the sea, Rascasse, a separate pit lane, and a longer tunnel under the new hotel. The lap grew to 3.278 km.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "MOTORSPORT",
+    "WIKI-FR"
+   ]
+  },
+  {
+   "id": "changes-2",
+   "topic": "changes",
+   "fact": "1976: Sainte-Dévote and Rascasse reworked to slow the cars, 3.312 km. 1986: Nouvelle Chicane, 3.328 km. 1997: first pool chicane redrawn, 3.367 km.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "MOTORSPORT",
+    "WIKI-FR"
+   ]
+  },
+  {
+   "id": "changes-3",
+   "topic": "changes",
+   "fact": "2003: about 5,000 square metres taken from the sea moved the track between the pool and Rascasse 10 m towards the harbour. 2004: a much bigger pit building on the old track line.",
+   "sure": "single",
+   "sources": [
+    "RCI",
+    "WIKI-FR"
+   ]
+  },
+  {
+   "id": "changes-4",
+   "topic": "changes",
+   "fact": "2015: Tabac moved about 2.5 m closer to the harbour, and the line was adjusted as far as the pool. The lap went from 3.340 to 3.337 km.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "MOTORSPORT",
+    "WIKI-2015"
+   ]
+  },
+  {
+   "id": "changes-5",
+   "topic": "changes",
+   "fact": "For 2027 a new concrete platform of about 2,500 square metres is being built over the water by the pool and Rascasse, mainly to give the paddock more room.",
+   "sure": "single",
+   "sources": [
+    "MOTORES"
+   ],
+   "as_of": "work under way in 2026"
+  },
+  {
+   "id": "changes-6",
+   "topic": "changes",
+   "fact": "The track itself is not due to change: the club's president has ruled out altering the layout.",
+   "sure": "single",
+   "sources": [
+    "GPBLOG"
+   ],
+   "as_of": "late 2026"
+  },
+  {
+   "id": "raceday-1",
+   "topic": "raceday",
+   "fact": "The 2027 Grand Prix meeting is on 3-6 June, after the Monaco E-Prix on 1-2 May. It is Monaco's first Sprint weekend.",
+   "sure": "firm",
+   "sources": [
+    "ACM-DATES",
+    "GPBLOG",
+    "GPGT"
+   ],
+   "as_of": "2027"
+  }
+ ],
+ "not_found": [
+  "Track width at any corner or on any street. The FIA list gives only one reference width, 10 m.",
+  "Kerb colours, widths, heights and profiles, corner by corner. The FIA notes say which changed, not their sizes.",
+  "Height of the rail, the debris fence and its posts, and the spacing of the posts.",
+  "The pit building's outside length, width, height and colours, and the width of garages and pit lane. Accounts of its floors differ (two or three).",
+  "The tunnel's clear height and width, its wall and ceiling finish, and the number and colour of its lights.",
+  "The exact position of the start line and of pole, and the design of the start gantry.",
+  "Seats in each stand other than K and T together, and any stand's height or footprint.",
+  "Positions, spans and clearances of the temporary footbridges.",
+  "Harbour platform for 2027: exact outline, height above the water and whether it is finished.",
+  "A dated list of which part of the lap has which age of asphalt.",
+  "The engineers and firms who designed the 1973, 1986, 1997 and 2003 changes."
+ ],
+ "not_read": [
+  "Monaco government pages on the 2026 build-up and on resurfacing: refused automatic reading.",
+  "Autosport's 'Postcard from Monaco' and pieces on the chicane escape road, and TNT Sports on the 2017 pool kerbs: refused.",
+  "Speedcafe, February 2021: read, but its two-metre pit lane widening seems to be about Melbourne, so it is not used for Monaco.",
+  "FIA competition notes for 2024 and 2025: not found at the addresses tried."
+ ]
+}

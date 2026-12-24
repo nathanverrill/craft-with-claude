@@ -1,0 +1,959 @@
+{
+ "slug": "portimao",
+ "name": "Autódromo Internacional do Algarve",
+ "place": "Portimão, Portugal",
+ "as_of": "December 2026",
+ "summary": "A 4.653 km clockwise circuit of 2008 thrown over the hills behind Portimão, with 15 corners, blind crests and drops of up to 12 per cent. The flat main straight has a long roofed stand and 42 garages; a VIP tower overlooks the Turn 5 hairpin. Formula 1 raced here in 2020 and 2021 and returns in June 2027.",
+ "choose": "the clockwise rollercoaster lap in the Algarve hills, with blind crests, a 12 per cent drop, a hairpin under a VIP tower, a long downhill last corner, gravel run-off, a long roofed main stand and 32 possible layouts.",
+ "voice": "You start with the ground, because the hills are the circuit: crests, drops, then the flat shelf of the main straight. People care about the blind entries, the VIP tower and the plunge out of Galp. Be careful with the 2027 safety works, which were announced but not finished, with sponsor names on corners and stands, and with heights, which come from coarse data.",
+ "mistakes": [
+  "Building it flat. Only the main straight, paddock and car parks are level; the lap spans about 32 m of height [elevation-3].",
+  "Adding the chicane at Turn 1. Formula 1 goes straight into the fast right [layout-4].",
+  "Using the motorcycle line at Turn 5. Cars go down to the hairpin [layout-5].",
+  "Making the track one width. The main straight is 18 m, the rest 14 m [layout-6].",
+  "Filling the run-off with painted asphalt. Much of it is gravel [runoff-1].",
+  "Naming one designer as certain. Pinheiro and Pina's studio both have a claim [history-1].",
+  "Showing the hotel in scenes from 2008 to 2015. It was finished in 2016 [buildings-9]."
+ ],
+ "sources": {
+  "AIA-TRACK": {
+   "title": "Racing track, technical characteristics",
+   "publisher": "Autódromo Internacional do Algarve",
+   "url": "https://autodromodoalgarve.com/the-park/racing-track/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "AIA-PARK": {
+   "title": "The motor park",
+   "publisher": "Autódromo Internacional do Algarve",
+   "url": "https://autodromodoalgarve.com/the-park/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "AIA-FACILITIES": {
+   "title": "Facilities: hotel, restaurant, apartments",
+   "publisher": "Autódromo Internacional do Algarve",
+   "url": "https://autodromodoalgarve.com/the-park/facilities/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "AIA-ROOMS": {
+   "title": "Corporate facilities: VIP Tower, race control, paddock",
+   "publisher": "Autódromo Internacional do Algarve",
+   "url": "https://autodromodoalgarve.com/corporate-experiences/facilities/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "AIA-KART": {
+   "title": "Kartódromo Internacional do Algarve",
+   "publisher": "Autódromo Internacional do Algarve",
+   "url": "https://autodromodoalgarve.com/the-park/kartodromo/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "AIA-OFFROAD": {
+   "title": "Off-road track",
+   "publisher": "Autódromo Internacional do Algarve",
+   "url": "https://autodromodoalgarve.com/the-park/off-road-track/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "AIA-GP": {
+   "title": "Formula 1 Portugal Grand Prix 2027",
+   "publisher": "Autódromo Internacional do Algarve",
+   "url": "https://autodromodoalgarve.com/race-calendar/formula-1-portugal-grand-prix-2027/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "AIA-MOTO": {
+   "title": "MotoGP Grand Prix of Portugal",
+   "publisher": "Autódromo Internacional do Algarve",
+   "url": "https://autodromodoalgarve.com/race-calendar/motogp-grand-prix-of-portugal-2026/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "FIA-LIST": {
+   "title": "List of FIA licensed circuits, 3 November 2025",
+   "publisher": "FIA",
+   "url": "https://www.fia.com/sites/default/files/circuits_fia20251103.pdf",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-RETURN": {
+   "title": "Formula 1 to return to Portugal in 2027 and 2028",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/formula-1-to-return-to-portugal-in-2027-and-2028.6kRRgAnvEoGiOkJMkzp1Cr",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only",
+   "official": true
+  },
+  "F1-PAGE": {
+   "title": "Portugal, circuit page 2027",
+   "publisher": "Formula 1",
+   "url": "https://www.formula1.com/en/racing/2027/portugal",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "AUTOSPORT-2026": {
+   "title": "F1 em Portugal: F2 e F3 quase garantidas (interview with the circuit's CEO)",
+   "publisher": "AutoSport (Portugal)",
+   "url": "https://www.autosport.pt/formula1/f1-em-portugal-f2-e-f3-quase-garantidas-eventos-em-todo-o-algarve-e-sinais-de-elevada-procura/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "AUTOSPORT-LED": {
+   "title": "AIA reforça equipa em 33% e consolida estratégia de sustentabilidade",
+   "publisher": "AutoSport (Portugal)",
+   "url": "https://www.autosport.pt/maismotores/autodromo-internacional-do-algarve-reforca-equipa-em-33-e-consolida-estrategia-de-sustentabilidade/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "AUTOSPORT-2018": {
+   "title": "A entrevista do 10º aniversário do AIA (Paulo Pinheiro)",
+   "publisher": "AutoSport (Portugal)",
+   "url": "https://www.autosport.pt/maismotores/a-entrevista-do-10o-aniversario-do-aia-o-nosso-circuito-e-uma-referencia-a-nivel-mundial/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "MOTORSPORT-2009": {
+   "title": "Paulo Pinheiro and the Algarve circuit, December 2009",
+   "publisher": "Motor Sport",
+   "url": "https://www.motorsportmagazine.com/archive/page/december-2009/96",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "POSTAL": {
+   "title": "Ateliê de Ricardo Pina edificou Autódromo Internacional do Algarve",
+   "publisher": "Postal do Algarve / Lusa",
+   "url": "https://postal.pt/desporto/motogp-portugal-atelie-de-ricardo-pina-edificou-autodromo-internacional-do-algarve/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "24NOTICIAS": {
+   "title": "Interview with Paulo Pinheiro, 2020",
+   "publisher": "24 Notícias / Lusa",
+   "url": "https://24noticias.sapo.pt/desporto/artigos/administrador-do-aia-acredita-que-miguel-oliveira-chegue-a-portimao-a-discutir-o-titulo-e-diz-que-nao-e-comparavel-publico-na-formula-1-e-no-futebol",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "GPBLOG": {
+   "title": "Portimao has met the challenge",
+   "publisher": "GPblog",
+   "url": "https://www.gpblog.com/en/news/portimao-has-met-the-challenge-had-to-meet-enormous-demands-.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "BIKESPORT": {
+   "title": "How Portimao landed the MotoGP, F1 and WorldSBK triple crown",
+   "publisher": "Bikesport News",
+   "url": "https://bikesportnews.com/features/how-portimao-finally-landed-the-motogp-f1-and-worldsbk-triple-crown/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "RCI": {
+   "title": "Algarve circuit",
+   "publisher": "RacingCircuits.info",
+   "url": "https://racingcircuits.info/europe/portugal/algarve-circuit.html",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "F1DEST": {
+   "title": "Portuguese Grand Prix travel guide",
+   "publisher": "F1Destinations",
+   "url": "https://f1destinations.com/portuguese-grand-prix/",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "all rights reserved; facts only"
+  },
+  "WIKI-EN": {
+   "title": "Algarve International Circuit",
+   "publisher": "Wikipedia (English)",
+   "url": "https://en.wikipedia.org/wiki/Algarve_International_Circuit",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-DE": {
+   "title": "Autódromo Internacional do Algarve",
+   "publisher": "Wikipedia (German)",
+   "url": "https://de.wikipedia.org/wiki/Aut%C3%B3dromo_Internacional_do_Algarve",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "WIKI-PT": {
+   "title": "Autódromo Internacional do Algarve",
+   "publisher": "Wikipedia (Portuguese)",
+   "url": "https://pt.wikipedia.org/wiki/Aut%C3%B3dromo_Internacional_do_Algarve",
+   "used": "read",
+   "date": "2026-12-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "OSM": {
+   "title": "OpenStreetMap, Mexilhoeira Grande",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  "TERRAIN": {
+   "title": "Ground heights, coarse (about 30 m source)",
+   "publisher": "Tilezen joerd",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "used": "data",
+   "date": "2026-12-12",
+   "licence": "per contributing source",
+   "credit": "Terrain: Tilezen joerd sources via AWS Open Data"
+  }
+ },
+ "facts": [
+  {
+   "id": "identity-1",
+   "topic": "identity",
+   "fact": "A 4.653 km clockwise lap with 15 corners in the hills of Mexilhoeira Grande, inland of Portimão in the Algarve. It opened on 2 November 2008.",
+   "sure": "single",
+   "sources": [
+    "WIKI-EN",
+    "AIA-MOTO",
+    "OSM"
+   ],
+   "note": "The opening date and place are the circuit's own. The length is Wikipedia's; the mapped lap measures 4.648 km. Formula 1 says 4.6 km."
+  },
+  {
+   "id": "identity-2",
+   "topic": "identity",
+   "fact": "It is known for constant climbs and drops, blind crests and blind corner entries: people call it a rollercoaster.",
+   "sure": "firm",
+   "sources": [
+    "F1-RETURN",
+    "RCI",
+    "BIKESPORT",
+    "POSTAL"
+   ]
+  },
+  {
+   "id": "identity-3",
+   "topic": "identity",
+   "fact": "Formula 1 raced here in 2020 and 2021 and comes back for 2027 and 2028.",
+   "sure": "firm",
+   "sources": [
+    "F1-RETURN",
+    "RCI"
+   ],
+   "as_of": "2027"
+  },
+  {
+   "id": "identity-4",
+   "topic": "identity",
+   "fact": "FIA Grade 1. The licence list gives a reference width of 14 m, pole position on the left and 4.684 km, the length of the version with the chicane.",
+   "sure": "firm",
+   "sources": [
+    "FIA-LIST"
+   ],
+   "as_of": "November 2025",
+   "note": "That licence ran to 31 January 2026. Wikipedia, citing the March 2026 list, still gives Grade 1."
+  },
+  {
+   "id": "identity-5",
+   "topic": "identity",
+   "fact": "The complex covers about 300 hectares: circuit, kart track, off-road park, hotel, apartments and a technology park.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "AUTOSPORT-2018",
+    "AIA-PARK",
+    "POSTAL"
+   ]
+  },
+  {
+   "id": "layout-1",
+   "topic": "layout",
+   "fact": "Direction and shape: the main straight runs a little west of north. The lap turns right at its end and winds back south through the hills to the east. Read from the map.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "layout-2",
+   "topic": "layout",
+   "fact": "Turning order: right, right, right (1-3), left, left, left (4-6), right, right (7-8), left (9), right, right (10-11), left, left (12-13), right, right (14-15). Nine rights, six lefts.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Measured on the map. The circuit's page counts 9 rights and 7 lefts for its 16-corner version."
+  },
+  {
+   "id": "layout-3",
+   "topic": "layout",
+   "fact": "There are 32 possible layouts, from 3.465 to 4.684 km. The longest has a chicane at Turn 1, making 16 corners.",
+   "sure": "firm",
+   "sources": [
+    "AIA-TRACK",
+    "MOTORSPORT-2009",
+    "WIKI-EN"
+   ]
+  },
+  {
+   "id": "layout-4",
+   "topic": "layout",
+   "fact": "Formula 1 uses the fast Turn 1 without the chicane. Only that line was resurfaced in 2020.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "24NOTICIAS",
+    "WIKI-DE"
+   ]
+  },
+  {
+   "id": "layout-5",
+   "topic": "layout",
+   "fact": "Motorcycles take a shorter Turn 5: 4.592 km in all. Cars go down to the hairpin below the VIP tower.",
+   "sure": "firm",
+   "sources": [
+    "24NOTICIAS",
+    "RCI",
+    "WIKI-DE"
+   ]
+  },
+  {
+   "id": "layout-6",
+   "topic": "layout",
+   "fact": "The main straight is 969 m long and 18 m wide. The rest of the track is 14 m wide.",
+   "sure": "firm",
+   "sources": [
+    "AIA-TRACK",
+    "OSM"
+   ]
+  },
+  {
+   "id": "layout-7",
+   "topic": "layout",
+   "fact": "Corner radii run from 18 to 160 m. About two thirds of the lap counts as straight.",
+   "sure": "firm",
+   "sources": [
+    "AIA-TRACK"
+   ],
+   "note": "Figures are for the 4.684 km version."
+  },
+  {
+   "id": "corners-1",
+   "topic": "corners",
+   "fact": "Turn 1: a downhill right of about 70 degrees at the end of the straight, the main passing place. Turn 2 is another right just after it.",
+   "sure": "firm",
+   "sources": [
+    "F1-PAGE",
+    "24NOTICIAS",
+    "OSM"
+   ],
+   "note": "Angle measured on the map; the drop is seen in coarse terrain data."
+  },
+  {
+   "id": "corners-2",
+   "topic": "corners",
+   "fact": "Turn 3, Lagos: a tight right of about 135 degrees, the slowest corner by the circuit's account. Turn 4 is a left right after it.",
+   "sure": "firm",
+   "sources": [
+    "AIA-TRACK",
+    "OSM"
+   ],
+   "note": "Angle measured on the map (way 511858150)."
+  },
+  {
+   "id": "corners-3",
+   "topic": "corners",
+   "fact": "Turn 5, Torre VIP: a left hairpin of about 160 degrees below the VIP tower, braked for downhill.",
+   "sure": "firm",
+   "sources": [
+    "AIA-TRACK",
+    "24NOTICIAS",
+    "OSM"
+   ],
+   "note": "Angle measured on the map (way 363133187)."
+  },
+  {
+   "id": "corners-4",
+   "topic": "corners",
+   "fact": "Turns 6 and 7: a slight left, then a right of about 70 degrees. Turn 8, Portimão 2, once Samsung: a right of about 130 degrees.",
+   "sure": "inferred",
+   "sources": [
+    "OSM",
+    "AIA-TRACK"
+   ],
+   "note": "Way 511858543 has the older name. The new one is on the circuit's page."
+  },
+  {
+   "id": "corners-5",
+   "topic": "corners",
+   "fact": "Turn 9, Craig Jones: a fast left of about 55 degrees, named after a motorcycle racer of the circuit's own team who died in 2008.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "WIKI-DE",
+    "OSM"
+   ],
+   "note": "Angle measured on the map (way 511859290)."
+  },
+  {
+   "id": "corners-6",
+   "topic": "corners",
+   "fact": "Turns 10 and 11, Portimão: one long, blind right with two apexes, about 135 degrees in all.",
+   "sure": "firm",
+   "sources": [
+    "AIA-TRACK",
+    "F1-PAGE",
+    "OSM"
+   ],
+   "note": "Angle measured on the map (way 363133193)."
+  },
+  {
+   "id": "corners-7",
+   "topic": "corners",
+   "fact": "Turns 12 and 13: two lefts, the second a hairpin of about 150 degrees. Turn 14, Sagres: a right of about 180 degrees.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Sagres is way 363133196. The circuit's page also uses the name."
+  },
+  {
+   "id": "corners-8",
+   "topic": "corners",
+   "fact": "Turn 15, Galp: a long, fast right with a blind entry that drops on to the main straight.",
+   "sure": "firm",
+   "sources": [
+    "F1-PAGE",
+    "AIA-TRACK",
+    "F1-RETURN"
+   ],
+   "note": "The circuit's page also calls it the South corner."
+  },
+  {
+   "id": "corners-9",
+   "topic": "corners",
+   "fact": "Cars are at full throttle from the exit of Turn 14 to the end of the main straight.",
+   "sure": "single",
+   "sources": [
+    "24NOTICIAS"
+   ],
+   "as_of": "2020"
+  },
+  {
+   "id": "elevation-1",
+   "topic": "elevation",
+   "fact": "Steepest drop 12 per cent, steepest climb 6.2 per cent.",
+   "sure": "firm",
+   "sources": [
+    "AIA-TRACK",
+    "WIKI-DE"
+   ]
+  },
+  {
+   "id": "elevation-2",
+   "topic": "elevation",
+   "fact": "Cross slope runs from 2 to 8 per cent.",
+   "sure": "firm",
+   "sources": [
+    "AIA-TRACK"
+   ],
+   "note": "The page says 'bank'. It does not say which corner has the 8 per cent."
+  },
+  {
+   "id": "elevation-3",
+   "topic": "elevation",
+   "fact": "The lap spans about 32 m of height: about 94 m above sea level at the south end of the main straight, 126 m at the top of Turn 11.",
+   "sure": "inferred",
+   "sources": [
+    "TERRAIN",
+    "OSM"
+   ],
+   "note": "From a coarse model: use the shape, not the exact metres."
+  },
+  {
+   "id": "elevation-4",
+   "topic": "elevation",
+   "fact": "Hills in order: down to Turn 1, up to a crest before Turn 5, down to the hairpin, up, a dip before Turn 10, the top at Turn 11, a steep drop to Turn 12, up to Turn 14, down to the straight.",
+   "sure": "inferred",
+   "sources": [
+    "TERRAIN",
+    "OSM"
+   ]
+  },
+  {
+   "id": "elevation-5",
+   "topic": "elevation",
+   "fact": "The main straight, paddock, main stand and car parks were levelled flat. Nearly everything else rises or falls.",
+   "sure": "single",
+   "sources": [
+    "POSTAL"
+   ]
+  },
+  {
+   "id": "start-pits-1",
+   "topic": "start-pits",
+   "fact": "The pits are on the right, inside the lap; the main stand is on the left.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Pit lane way 157790380; pit building way 38167081; main stand way 38166697."
+  },
+  {
+   "id": "start-pits-2",
+   "topic": "start-pits",
+   "fact": "The pit lane leaves on the right before Turn 15 and rejoins at the end of the straight, before Turn 1. It is mapped as 1,223 m long.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Way 157790380. A second entry road, way 511859459, leaves the start of the straight."
+  },
+  {
+   "id": "start-pits-3",
+   "topic": "start-pits",
+   "fact": "42 pit garages of 135 square metres each.",
+   "sure": "firm",
+   "sources": [
+    "AIA-TRACK"
+   ]
+  },
+  {
+   "id": "start-pits-4",
+   "topic": "start-pits",
+   "fact": "The paddock is a flat, open area right behind the garages, 72,000 to 80,000 square metres.",
+   "sure": "firm",
+   "sources": [
+    "AIA-TRACK",
+    "AIA-ROOMS"
+   ],
+   "note": "The circuit gives both figures on different pages."
+  },
+  {
+   "id": "surface-1",
+   "topic": "surface",
+   "fact": "The whole Formula 1 lap was resurfaced in August 2020 to remove bumps.",
+   "sure": "firm",
+   "sources": [
+    "RCI",
+    "GPBLOG"
+   ],
+   "as_of": "2020",
+   "note": "No later full resurfacing was found."
+  },
+  {
+   "id": "surface-2",
+   "topic": "surface",
+   "fact": "The new asphalt had very little grip at the 2020 race.",
+   "sure": "single",
+   "sources": [
+    "RCI"
+   ],
+   "as_of": "2020"
+  },
+  {
+   "id": "surface-3",
+   "topic": "surface",
+   "fact": "A built-in watering system can wet the track to imitate rain.",
+   "sure": "single",
+   "sources": [
+    "MOTORSPORT-2009"
+   ],
+   "as_of": "2009"
+  },
+  {
+   "id": "runoff-1",
+   "topic": "runoff",
+   "fact": "There is more gravel than asphalt run-off, unusual for a circuit of its age.",
+   "sure": "single",
+   "sources": [
+    "WIKI-DE",
+    "OSM"
+   ],
+   "note": "The map agrees: twelve gravel areas are drawn round the lap."
+  },
+  {
+   "id": "runoff-2",
+   "topic": "runoff",
+   "fact": "The largest gravel area drawn on the map is on the outside of Turns 14 and 15 and the start of the straight, about 3 hectares (way 512099355).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "runoff-3",
+   "topic": "runoff",
+   "fact": "Other gravel is drawn outside Turns 1 to 4 (ways 512007548 and 512003867), inside the climb after Turn 4 (512009383), outside Turn 5 (512001886) and outside Turn 11 (512025926).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "The map tags them as sand. Mapped before the 2027 works; check with a photograph."
+  },
+  {
+   "id": "runoff-4",
+   "topic": "runoff",
+   "fact": "Works for 2027 centre on safety, fences and track limits. No deep change to the circuit is planned.",
+   "sure": "single",
+   "sources": [
+    "AUTOSPORT-2026"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "buildings-1",
+   "topic": "buildings",
+   "fact": "The VIP tower stands in the middle of the circuit, on the outside of the lap by the Turn 5 hairpin. It has 48 private boxes, a restaurant, terraces and an open hall in the centre.",
+   "sure": "firm",
+   "sources": [
+    "AIA-ROOMS",
+    "MOTORSPORT-2009",
+    "OSM"
+   ],
+   "note": "Way 157736297; position read from the map."
+  },
+  {
+   "id": "buildings-2",
+   "topic": "buildings",
+   "fact": "The tower has four floors by the circuit's page and five levels on the map. Its outline there is about 47 by 47 m.",
+   "sure": "disputed",
+   "sources": [
+    "AIA-ROOMS",
+    "OSM"
+   ]
+  },
+  {
+   "id": "buildings-3",
+   "topic": "buildings",
+   "fact": "An underground road links the VIP tower to the paddock.",
+   "sure": "single",
+   "sources": [
+    "MOTORSPORT-2009"
+   ],
+   "note": "Two service tunnels under the track are mapped: ways 157736366 (start straight) and 157736334 (near Turn 11)."
+  },
+  {
+   "id": "buildings-4",
+   "topic": "buildings",
+   "fact": "The pit building is mapped as 365 by 23 m, right of the straight (way 38167081). A second block of about 50 by 24 m continues it towards Turn 1 (way 157790441).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "buildings-5",
+   "topic": "buildings",
+   "fact": "Race control is a building of its own name, with a function room and a wide terrace at its highest point, overlooking the finish line.",
+   "sure": "firm",
+   "sources": [
+    "AIA-ROOMS"
+   ]
+  },
+  {
+   "id": "buildings-6",
+   "topic": "buildings",
+   "fact": "The podium looks over the finish line, with the briefing room beside it. The press centre holds 400 journalists.",
+   "sure": "firm",
+   "sources": [
+    "AIA-ROOMS"
+   ]
+  },
+  {
+   "id": "buildings-7",
+   "topic": "buildings",
+   "fact": "Style: angular and modern.",
+   "sure": "single",
+   "sources": [
+    "BIKESPORT"
+   ]
+  },
+  {
+   "id": "buildings-8",
+   "topic": "buildings",
+   "fact": "The Five, a restaurant for 150 to 400 people, looks over the track. The map puts it behind the south end of the main stand (way 157736357).",
+   "sure": "firm",
+   "sources": [
+    "AIA-FACILITIES",
+    "OSM"
+   ],
+   "note": "The position is read from the map."
+  },
+  {
+   "id": "buildings-9",
+   "topic": "buildings",
+   "fact": "The hotel, Algarve Race Resort, overlooks the track. It was finished in 2016, years after the circuit. About 160 apartments stand nearby.",
+   "sure": "firm",
+   "sources": [
+    "AUTOSPORT-2018",
+    "RCI",
+    "AIA-FACILITIES"
+   ],
+   "note": "Room numbers differ: 75 on the circuit's page, 200 planned in the 2018 interview."
+  },
+  {
+   "id": "stands-1",
+   "topic": "stands",
+   "fact": "The main stand has 16,654 seats; the other stands together 56,288.",
+   "sure": "firm",
+   "sources": [
+    "AIA-TRACK"
+   ]
+  },
+  {
+   "id": "stands-2",
+   "topic": "stands",
+   "fact": "The main stand is roofed and runs along the left of the straight, about 375 by 24 m on the map (way 38166697).",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ]
+  },
+  {
+   "id": "stands-3",
+   "topic": "stands",
+   "fact": "Open stands are mapped on banks outside the lap: along the end of the straight, and by Turns 1-2, 3, 8, 10, 14 and 15.",
+   "sure": "inferred",
+   "sources": [
+    "OSM"
+   ],
+   "note": "Ways 511869629 to 511869635 and 511867033. They carry sponsor names (BCP, MEO, Lagos, Samsung, Portimão, Sagres, Solverde, Galp) that may have changed."
+  },
+  {
+   "id": "stands-4",
+   "topic": "stands",
+   "fact": "The plan for 2027 is about 70,000 seats, plus standing areas for 10,000 after the main straight and at Turn 15.",
+   "sure": "single",
+   "sources": [
+    "AUTOSPORT-2026"
+   ],
+   "as_of": "2027"
+  },
+  {
+   "id": "stands-5",
+   "topic": "stands",
+   "fact": "The stands see far across the circuit; its founder put it at 80 per cent of the track.",
+   "sure": "firm",
+   "sources": [
+    "AIA-TRACK",
+    "MOTORSPORT-2009"
+   ]
+  },
+  {
+   "id": "landmarks-1",
+   "topic": "landmarks",
+   "fact": "A life-size statue of Craig Jones on his motorcycle stands at the roundabout by the main entrance. The sculptor is Paula Hespanha.",
+   "sure": "single",
+   "sources": [
+    "RCI",
+    "WIKI-PT",
+    "WIKI-EN"
+   ],
+   "note": "Its landscaped setting, by Hespanha and architect Manuel Pedro Ferreira Chaves, stands for a finishing straight."
+  },
+  {
+   "id": "landmarks-2",
+   "topic": "landmarks",
+   "fact": "The kart track is 1.531 km long and 8 m wide, with 17 corners. It opened in 2010 and lies outside the north end of the main straight.",
+   "sure": "firm",
+   "sources": [
+    "AIA-KART",
+    "OSM"
+   ],
+   "note": "The position is read from the map."
+  },
+  {
+   "id": "landmarks-3",
+   "topic": "landmarks",
+   "fact": "The off-road park opened in June 2011: tracks 3.25 to 6.5 m wide, with stream crossings and built obstacles.",
+   "sure": "firm",
+   "sources": [
+    "AIA-OFFROAD"
+   ]
+  },
+  {
+   "id": "landmarks-4",
+   "topic": "landmarks",
+   "fact": "Solar farms belong to the site: five, with nearly 4 megawatts in all.",
+   "sure": "single",
+   "sources": [
+    "AUTOSPORT-2018"
+   ],
+   "as_of": "2018",
+   "note": "One is mapped about 250 m outside the lap near Turn 3 (way 363049714)."
+  },
+  {
+   "id": "landscape-1",
+   "topic": "landscape",
+   "fact": "It lies at the foot of the Monchique mountains, in hills with forest and farmland around, about 20 km from the coast towns by road.",
+   "sure": "firm",
+   "sources": [
+    "AIA-FACILITIES",
+    "F1DEST",
+    "POSTAL"
+   ],
+   "note": "The circuit gives a 15 minute drive to Portimão and Lagos."
+  },
+  {
+   "id": "landscape-2",
+   "topic": "landscape",
+   "fact": "The ground was far rougher before the work; more than two of the building months went on moving earth.",
+   "sure": "single",
+   "sources": [
+    "POSTAL"
+   ]
+  },
+  {
+   "id": "landscape-3",
+   "topic": "landscape",
+   "fact": "Many small ponds and reservoirs lie in the valleys around. The site has two private dams for watering its greenery.",
+   "sure": "single",
+   "sources": [
+    "AUTOSPORT-2018",
+    "OSM"
+   ],
+   "note": "The ponds are read from the map."
+  },
+  {
+   "id": "lighting-1",
+   "topic": "lighting",
+   "fact": "The circuit's lighting is being changed to LED. Nothing found says the track itself is lit for night racing.",
+   "sure": "single",
+   "sources": [
+    "AUTOSPORT-LED"
+   ],
+   "as_of": "2026"
+  },
+  {
+   "id": "history-1",
+   "topic": "history",
+   "fact": "Who designed the track is told two ways: founder Paulo Pinheiro said he drew it himself; architect Ricardo Pina's studio is credited by most sources and says it developed the track on his commission.",
+   "sure": "disputed",
+   "sources": [
+    "MOTORSPORT-2009",
+    "POSTAL",
+    "RCI",
+    "F1-PAGE",
+    "WIKI-EN"
+   ]
+  },
+  {
+   "id": "history-2",
+   "topic": "history",
+   "fact": "Pina worked with Jorge Guerreiro, Paulo Simões and Pascoal Santos. Pina's plans date back to 2001.",
+   "sure": "single",
+   "sources": [
+    "POSTAL"
+   ]
+  },
+  {
+   "id": "history-3",
+   "topic": "history",
+   "fact": "Building took 7, 8, 10 or 11 months in 2007 and 2008, depending on who tells it.",
+   "sure": "disputed",
+   "sources": [
+    "AIA-MOTO",
+    "AUTOSPORT-2018",
+    "MOTORSPORT-2009",
+    "POSTAL"
+   ]
+  },
+  {
+   "id": "history-4",
+   "topic": "history",
+   "fact": "Cost: 195 million euros by most accounts; the architect's interview gives a first investment of 115 million.",
+   "sure": "disputed",
+   "sources": [
+    "RCI",
+    "WIKI-EN",
+    "POSTAL"
+   ]
+  },
+  {
+   "id": "changes-1",
+   "topic": "changes",
+   "fact": "The line of the track has not changed since 2008. What changed is which version is raced: the chicane at Turn 1 was used by GP2 in 2009, never by the Grand Prix.",
+   "sure": "single",
+   "sources": [
+    "RCI",
+    "WIKI-EN",
+    "WIKI-DE"
+   ]
+  },
+  {
+   "id": "changes-2",
+   "topic": "changes",
+   "fact": "2010 kart track, 2011 off-road park, 2014 apartments, 2016 hotel, 2020 new asphalt.",
+   "sure": "firm",
+   "sources": [
+    "AIA-KART",
+    "AIA-OFFROAD",
+    "AUTOSPORT-2018",
+    "RCI"
+   ]
+  },
+  {
+   "id": "raceday-1",
+   "topic": "raceday",
+   "fact": "The 2027 Grand Prix is on 18 to 20 June, without a sprint. MotoGP follows on 1 to 3 October.",
+   "sure": "firm",
+   "sources": [
+    "AIA-GP",
+    "AIA-MOTO",
+    "AUTOSPORT-2026",
+    "F1DEST"
+   ],
+   "as_of": "2027"
+  }
+ ],
+ "not_found": [
+  "What the 2027 works change: which run-off, fences, kerbs and barriers, and where. Only their general aim was found.",
+  "Kerb types, widths, heights and colours at any corner.",
+  "A surveyed height profile. The circuit gives the steepest slopes but not where they are; the heights here come from a coarse model.",
+  "Which corner has the 8 per cent cross slope, and the slope at each other corner.",
+  "Heights, materials and colours of the main stand, pit building, race control and VIP tower.",
+  "Pit lane width and speed limit, start line position and start gantry design for 2027. No FIA event notes for Portimão could be read.",
+  "Current corner and stand names. The map and the circuit's page still carry older sponsor names.",
+  "Whether the track can be lit for night racing.",
+  "Seat colours, and rows of each open stand.",
+  "Named designers of the VIP tower and hotel. Sources name only Pina's studio for the whole."
+ ],
+ "not_read": [
+  "FIA race director's notes for Portugal 2020 and 2021, and the FIA licence list of March 2026: the site limited automatic reading.",
+  "Portugal Resident and Sul Informação, local papers that follow the 2027 preparations: refused automatic reading.",
+  "Ricardo Pina's own website: the page returned no text.",
+  "MotoGP's and WorldSBK's circuit pages: not found at the addresses tried."
+ ]
+}

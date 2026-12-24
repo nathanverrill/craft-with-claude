@@ -1,0 +1,6 @@
+{
+  "name": "circuits",
+  "description": "Reference agents for 25 Formula 1 circuits (the 2027 calendar and Rwanda's proposed Bugesera), for Craft with Claude: over 2,000 facts about corners, sizes, surfaces, buildings, stands, landmarks and changes, each with an id, how sure it is and its sources. A shared script turns the facts used into the list of sources for what was built.",
+  "version": "1.0.0",
+  "license": "MIT"
+}
