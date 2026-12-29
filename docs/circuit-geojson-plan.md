@@ -2,7 +2,7 @@
 
 > Craft with Claude · © 2026 Nathan Verrill · github.com/nathanverrill/craft-with-claude · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
-Written 24 December 2026. **Status, same day:** approved. Suzuka is built and waits for Nathan's review.
+Written 24 December 2026. **Status, same day:** approved. Suzuka is the baseline for the rest, set by Nathan on 29 December 2026 (tag `suzuka-baseline`).
 
 **Nathan's decisions:** use whatever is available free of charge. This is a proof of concept, not for
 distribution, so a licence is noted, not a reason to leave a source out. The plugins are installed.
@@ -186,5 +186,11 @@ photographs separately) → trace by eye on the strips → `circuit_geojson.py` 
 - The height zero, its accuracy and the inferred stretches are on the `circuit` feature and in `report.md`.
 - Stretches under 10 m wide are listed in `report.md` and looked at by eye; widths are not changed to fit.
 - Nothing is written if any source id is missing from `sources.json`.
+
+**The replay check** is `mvp/replay/on_map.py <session> <slug>`. It lays a recorded race on the map with one shift,
+turn and scale and snaps no car to the track, then writes the figures (`replay.md`) and a page to watch
+(`replay.html`) with every map feature in it. Suzuka, 2025 race: all 379,219 positions are on the track or in the
+pit lane, a middle 1.0 m from the centre line. It shows a map that is several metres wrong; it cannot show track
+width, pit boxes or cars running wide, because F1's positions keep every car on nearly one path.
 
 A new circuit needs `circuits/<slug>.toml`, `notes/<slug>.json` and its own trace.

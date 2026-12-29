@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>TITLE</title>
+<style>
+body{margin:0;font:14px system-ui,sans-serif;background:#23291f;color:#eee;display:flex;flex-direction:column;height:100vh}
+#mid{flex:1;min-height:0;display:flex}canvas{flex:1;min-width:0;height:100%;cursor:grab;display:block}
+aside{background:#1b2016;overflow:auto;padding:10px 12px;box-sizing:border-box}#layers{width:210px}#info{width:320px;overflow-wrap:anywhere}aside[hidden]{display:none}
+#layers label{display:flex;align-items:center;gap:7px;padding:2px 0}#layers i{width:13px;height:13px;border-radius:3px;flex:none}#layers span{flex:1}#layers b{font-weight:400;color:#aab29d}
+h2{font-size:15px;margin:0 0 6px}h3{font-size:12px;margin:12px 0 2px;color:#aab29d;font-weight:600}dl{margin:8px 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px}dt{color:#aab29d}dd{margin:0}#info p{line-height:1.4}
+#bar{display:flex;gap:10px;align-items:center;padding:8px 12px;background:#15180f;flex-wrap:wrap}
+#seek{flex:1;min-width:120px}button,select{font:inherit;background:#333a2c;color:#eee;border:1px solid #59634c;padding:4px 10px;border-radius:4px}
+#clock{font:600 16px ui-monospace,monospace;min-width:150px}small{color:#b5bda9}
+@media(max-width:700px){#mid{position:relative}aside{position:absolute;top:0;bottom:0;z-index:1}#info{right:0;width:75%}}
+</style></head><body>
+<div id="mid"><aside id="layers"><h2>Map layers</h2><button id="all">All</button> <button id="none">None</button> <button id="usual">Usual</button><div id="list"></div></aside>
+<canvas id="c"></canvas><aside id="info" hidden></aside></div>
+<div id="bar"><button id="play">Play</button><span id="clock"></span><input type="range" id="seek" min="-30" step="0.1" aria-label="Race time">
+<label>Speed <select id="speed"><option>1</option><option selected>4</option><option>10</option><option>30</option></select></label>
+<label>Follow <select id="follow"><option value="">whole circuit</option></select></label>
+<button id="side">Layers</button><button id="home">Whole circuit</button>
+<small>Click anything on the map to read about it. Dots are F1's recorded positions, not snapped to the track. Positions: OpenF1 (CC BY-NC-SA 4.0). Map: © OpenStreetMap contributors; traced from GSI and Esri photographs. Private, not for distribution.</small></div>
+<script>
+const D=/*DATA*/null, $=i=>document.getElementById(i), cv=$('c'), g=cv.getContext('2d');
+const dec=(b,A)=>new A(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer);
+for(const c of D.cars){c.t=dec(c.t,Int32Array);c.x=dec(c.x,Int16Array);c.y=dec(c.y,Int16Array)}
+// layer: [colour, line width in metres, off at first]; drawn in this order, the last on top
+const LAYERS={circuit:['rgba(255,255,255,.10)',.5,1],wood:['#2c4a2a',1],scrub:['#46552f',1],grass:['#4d6638',1],field:['#6d6a3e',1],water:['#3b6f9c',1],parking:['#454a50',1],road:['#7c7f80',3],rail:['#a58fb0',1],other_track:['#565a5e',7],
+ building:['#c3c8cc',1],wall:['#b0a48e',.4],fence:['#94a08a',.3],stand:['#8a7440',1],runoff:['#c9b076',1],pit_lane_area:['#5c6078',1],track_surface:['#6b6e70',1],kerb:['#d04a3a',1],track_edge:['#ffffff',.3],marking:['#e8e8e8',.3],
+ pit_lane:['#b9a4ff',.4],centreline:['#f4f4f4',.2,1],sector:['#59c3ff',.6,1],barrier:['#8fd6e8',.5],structure:['#7dff7a',.8],timing_line:['#ffe14a',.8],landmark:['#ff9ad5',1],station:['#ffffff',1,1],marshal_light:['#40a0ff',1],corner:['#ffe14a',1]};
+const RUN={asphalt:'#4a4d4a','painted asphalt':'#2f8f6b'}, title=k=>(k[0].toUpperCase()+k.slice(1)).replace(/_/g,' ');
+const F=D.features.map(([p,kind,rings,mid])=>{const f={p,kind,rings,mid,path:new Path2D()};if(kind!=='p')for(const q of rings){for(let i=0;i<q.length;i+=2)i?f.path.lineTo(q[i],q[i+1]):f.path.moveTo(q[i],q[i+1]);if(kind==='a')f.path.closePath()}return f});
+const by={},on={};for(const f of F){const k=f.p.layer;LAYERS[k]??=['#ffffff',1];(by[k]??=[]).push(f)}
+const order=Object.keys(LAYERS).filter(k=>by[k]), batch={};
+for(const k of order){on[k]=!LAYERS[k][2];batch[k]={};for(const f of by[k]){if(f.kind==='p')continue;const c=k==='runoff'&&RUN[f.p.surface]||LAYERS[k][0],b=batch[k][f.kind+c]??=[f.kind,c,new Path2D()];b[2].addPath(f.path)}}
+on.typical=true;const typ=new Path2D();D.typical.forEach((q,i)=>i?typ.lineTo(...q):typ.moveTo(...q));typ.closePath();
+const boxes={};function row(k,name,col,n){const l=document.createElement('label'),b=document.createElement('input'),i=document.createElement('i'),s=document.createElement('span'),m=document.createElement('b');b.type='checkbox';b.checked=on[k];b.onchange=()=>{on[k]=b.checked;draw()};i.style.background=col;s.textContent=name;m.textContent=n;l.append(b,i,s,m);boxes[k]=b;$('list').append(l)}
+function head(t){const h=document.createElement('h3');h.textContent=t;$('list').append(h)}
+head('Race');row('typical','Typical path','#ff5bd0','');
+for(const [t,file] of [['Circuit','circuit.geojson'],['Surroundings','surroundings.geojson']]){head(t);for(const k of [...order].reverse())if((by[k].some(f=>f.p.file==='circuit.geojson')?'circuit.geojson':'surroundings.geojson')===file)row(k,title(k),LAYERS[k][0],by[k].length)}
+const setAll=f=>{for(const k in boxes)boxes[k].checked=on[k]=f(k);draw()};$('all').onclick=()=>setAll(()=>true);$('none').onclick=()=>setAll(()=>false);$('usual').onclick=()=>setAll(k=>k==='typical'||!LAYERS[k][2]);
+let v={s:1,x:0,y:0},t=0,run=false,last=0,sel=null;const tMax=Math.max(...D.cars.map(c=>c.t[c.t.length-1]))/1000;$('seek').max=tMax;
+D.cars.forEach((c,i)=>$('follow').add(new Option(c.id,i)));
+function home(){let X=D.typical.map(p=>p[0]),Y=D.typical.map(p=>p[1]),a=Math.min(...X),b=Math.max(...X),c=Math.min(...Y),d=Math.max(...Y);v.s=.92*Math.min(cv.clientWidth/(b-a),cv.clientHeight/(d-c));v.x=(a+b)/2;v.y=(c+d)/2}
+function pos(c,t){const m=t*1000;let a=0,b=c.t.length-1;if(m<c.t[0]||m>c.t[b])return null;while(b-a>1){const k=(a+b)>>1;c.t[k]<=m?a=k:b=k}if(c.t[b]-c.t[a]>2000)return null;const u=(m-c.t[a])/(c.t[b]-c.t[a]);return [(c.x[a]+(c.x[b]-c.x[a])*u)/10,(c.y[a]+(c.y[b]-c.y[a])*u)/10]}
+const S=(x,y)=>[cv.clientWidth/2+v.s*(x-v.x),cv.clientHeight/2-v.s*(y-v.y)], thick=k=>Math.max(LAYERS[k][1],1/v.s), dotR={corner:4,landmark:5,marshal_light:3.5,station:2};
+function text(s,a,b,fill,edge,al){g.textAlign=al||'left';g.lineWidth=3;g.strokeStyle=edge;g.fillStyle=fill;g.strokeText(s,a,b);g.fillText(s,a,b)}
+function draw(){const r=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight,W=Math.round(w*r),H=Math.round(h*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ const f=$('follow').value;if(f!==''){const p=pos(D.cars[f],t);if(p)[v.x,v.y]=p}
+ const world=()=>g.setTransform(r*v.s,0,0,-r*v.s,r*(w/2-v.s*v.x),r*(h/2+v.s*v.y)), screen=()=>g.setTransform(r,0,0,r,0,0);
+ g.setTransform(1,0,0,1,0,0);g.fillStyle='#39432f';g.fillRect(0,0,W,H);world();
+ for(const k of order){if(!on[k])continue;for(const [kind,c,p] of Object.values(batch[k])){if(kind==='a'){g.globalAlpha=k==='structure'?.3:1;g.fillStyle=c;g.fill(p);g.globalAlpha=1;if(k==='building'||k==='circuit'){g.strokeStyle=k==='circuit'?'#fff':'#20251c';g.lineWidth=1/v.s;g.stroke(p)}}else{g.strokeStyle=c;g.lineWidth=thick(k);g.stroke(p)}}}
+ if(on.typical){g.strokeStyle='#ff5bd0';g.lineWidth=Math.max(.3,1/v.s);g.stroke(typ)}
+ if(sel&&sel.kind!=='p'){g.strokeStyle='#ff8a00';g.lineWidth=3/v.s;g.stroke(sel.path)}
+ screen();g.font='12px system-ui';
+ for(const k of order)if(on[k])for(const q of by[k])if(q.kind==='p'){if(k==='station'&&v.s<1)break;const [a,b]=S(...q.rings[0]);if(a<-9||b<-9||a>w+9||b>h+9)continue;g.beginPath();g.arc(a,b,dotR[k]||3,0,7);g.fillStyle=LAYERS[k][0];g.fill();if(k==='station'&&v.s>4&&q.p.lap_m%50===0)text(q.p.name,a+5,b+12,'#fff','#000')}
+ if(sel&&sel.kind==='p'){const [a,b]=S(...sel.rings[0]);g.beginPath();g.arc(a,b,9,0,7);g.strokeStyle='#ff8a00';g.lineWidth=3;g.stroke()}
+ for(const k of ['building','stand','water','landmark'])if(on[k])for(const q of by[k]||[]){const m=q.mid;if(q.p.name===title(k)||q.kind==='a'&&m[2]*v.s*v.s<(m[2]>10000?2500:1600)||q.kind!=='a'&&v.s<1)continue;const [a,b]=S(m[0],m[1]);if(a>-99&&b>-9&&a<w+99&&b<h+9)text(q.p.name,a,b+(q.kind==='p'?-9:4),'#111','#fff','center')}
+ if(on.corner)for(const q of by.corner||[]){const [a,b]=S(...q.rings[0]);text(v.s>2?q.p.name:'T'+q.p.number,a+10,b+16,'#ffe14a','#000')}
+ for(const c of D.cars){const p=pos(c,t);if(!p)continue;const [a,b]=S(...p);g.beginPath();g.arc(a,b,Math.max(5,v.s),0,7);g.fillStyle=c.col;g.lineWidth=1.5;g.strokeStyle='#fff';g.fill();g.stroke();if(v.s>1.2||f!=='')text(c.id,a+9,b-7,'#fff','#000')}
+ let lap=0;for(const c of D.cars)for(const [s,n] of c.laps)if(s<=t&&n>lap)lap=n;const z=Math.max(0,t);
+ $('clock').textContent=(lap?`Lap ${lap}  `:'Grid  ')+`${Math.floor(z/3600)}:${String(Math.floor(z%3600/60)).padStart(2,'0')}:${String(Math.floor(z%60)).padStart(2,'0')}`;$('seek').value=t}
+function pick(sx,sy){const x=(sx-cv.clientWidth/2)/v.s+v.x,y=(cv.clientHeight/2-sy)/v.s+v.y;g.setTransform(1,0,0,1,0,0);
+ for(const want of ['p','l','a'])for(const k of [...order].reverse()){if(!on[k]||k==='station'&&v.s<1)continue;for(const q of by[k]){if(q.kind!==want)continue;
+  if(want==='p'?Math.hypot(q.rings[0][0]-x,q.rings[0][1]-y)*v.s<9:want==='a'?g.isPointInPath(q.path,x,y):(g.lineWidth=Math.max(thick(k),8/v.s),g.isPointInStroke(q.path,x,y)))return q}}return null}
+function show(q){sel=q;const el=$('info');el.replaceChildren();el.hidden=!q;if(!q)return;const mk=(n,s)=>{const e=document.createElement(n);e.textContent=s;el.append(e);return e};
+ const x=mk('button','Close');x.style.float='right';x.onclick=()=>{show(null);draw()};mk('h2',q.p.name);mk('div',title(q.p.layer));if(q.p.note)mk('p',q.p.note);
+ const d=mk('dl','');for(const [k,s] of Object.entries(q.p)){if(['name','note','layer'].includes(k)||s===null||s==='')continue;const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k.replace(/_/g,' ');b.textContent=s;d.append(a,b)}}
+function tick(n){if(run){t=Math.min(tMax,t+(n-last)/1000*$('speed').value);draw()}last=n;requestAnimationFrame(tick)}
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'Pause':'Play'};$('seek').oninput=e=>{t=+e.target.value;draw()};
+$('follow').onchange=e=>{e.target.value===''?home():v.s=Math.max(v.s,5);draw()};$('home').onclick=()=>{$('follow').value='';home();draw()};$('side').onclick=()=>{$('layers').hidden=!$('layers').hidden};
+cv.addEventListener('wheel',e=>{e.preventDefault();const k=Math.exp(-e.deltaY*.0015),a=(e.offsetX-cv.clientWidth/2)/v.s,b=(cv.clientHeight/2-e.offsetY)/v.s;v.x+=a-a/k;v.y+=b-b/k;v.s*=k;draw()},{passive:false});
+let g0=null,far=0;cv.onpointerdown=e=>{g0=[e.clientX,e.clientY];far=0;cv.setPointerCapture(e.pointerId)};cv.onpointerup=e=>{if(g0&&far<5){show(pick(e.offsetX,e.offsetY));draw()}g0=null};
+cv.onpointermove=e=>{if(!g0)return;const a=e.clientX-g0[0],b=e.clientY-g0[1];far+=Math.hypot(a,b);if(far<5)return;$('follow').value='';v.x-=a/v.s;v.y+=b/v.s;g0=[e.clientX,e.clientY];draw()};
+new ResizeObserver(draw).observe(cv);
+if(innerWidth<700)$('layers').hidden=true;
+const h=new URLSearchParams(location.hash.slice(1));home();if(h.has('t'))t=+h.get('t');if(h.has('s')){v.s=+h.get('s');v.x=+h.get('x');v.y=+h.get('y')}draw();requestAnimationFrame(tick);
+</script></body></html>
