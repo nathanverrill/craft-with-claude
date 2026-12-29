@@ -443,9 +443,10 @@
    "sector",
    "End of sector 1",
    {
-    "at": 2184
+    "at": 2184,
+    "within": 3
    },
-   "placed by the FIA's sector length; also Intermediate 1, which the FIA puts 110 m before T8",
+   "placed by the FIA's sector length; its map marks the same place, where it also puts Intermediate 1, 110 m before its own T8 point",
    "taken from a drawing",
    [
     "fia_2026_map"
@@ -455,9 +456,10 @@
    "sector",
    "End of sector 2",
    {
-    "at": 4710
+    "at": 4710,
+    "within": 4
    },
-   "placed by the FIA's sector lengths; also Intermediate 2, which the FIA puts 270 m before T15",
+   "placed by the FIA's sector lengths; its map marks the same place within 3 m, where it also puts Intermediate 2, 270 m before its own T15 point",
    "taken from a drawing",
    [
     "fia_2026_map"
@@ -467,10 +469,10 @@
    "speed_trap",
    "Speed trap",
    {
-    "corner": 15,
-    "by": 70
+    "at": 5112,
+    "within": 5
    },
-   "70 m after T15",
+   "the FIA says 70 m after T15; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.2 m (middle)",
    "taken from a drawing",
    [
     "fia_2026_map"
@@ -480,10 +482,10 @@
    "overtake_detection",
    "Overtake detection",
    {
-    "corner": 17,
-    "by": 15
+    "at": 5484,
+    "within": 5
    },
-   "exit of T17; the exact distance is not given",
+   "the FIA says exit of T17; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.2 m (middle)",
    "taken from a drawing",
    [
     "fia_2026_map"
@@ -493,10 +495,10 @@
    "overtake_activation",
    "Overtake activation",
    {
-    "corner": 18,
-    "by": 0
+    "at": 5602,
+    "within": 5
    },
-   "apex of T18",
+   "the FIA says apex of T18; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.2 m (middle)",
    "taken from a drawing",
    [
     "fia_2026_map"
@@ -506,10 +508,10 @@
    "straight_mode",
    "Straight mode zone A1 begins, normal grip",
    {
-    "corner": 18,
-    "by": 40
+    "at": 5698,
+    "within": 5
    },
-   "the FIA says only: exit of T18",
+   "the FIA says exit of T18; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.2 m (middle)",
    "taken from a drawing",
    [
     "fia_2026_map"
@@ -519,10 +521,23 @@
    "straight_mode",
    "Straight mode zone A1 begins, low grip",
    {
-    "corner": 18,
-    "by": 100
+    "at": 5798,
+    "within": 5
    },
-   "100 m after T18",
+   "the FIA says 100 m after T18; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.2 m (middle)",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "straight_mode",
+   "Straight mode zone A1 ends",
+   {
+    "at": 538,
+    "within": 5
+   },
+   "no distance is stated; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.2 m (middle)",
    "taken from a drawing",
    [
     "fia_2026_map"
@@ -532,10 +547,10 @@
    "straight_mode",
    "Straight mode zone A2 begins, normal grip",
    {
-    "corner": 14,
-    "by": 30
+    "at": 4128,
+    "within": 5
    },
-   "the FIA says only: exit of T14",
+   "the FIA says exit of T14; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.2 m (middle)",
    "taken from a drawing",
    [
     "fia_2026_map"
@@ -545,10 +560,23 @@
    "straight_mode",
    "Straight mode zone A2 begins, low grip",
    {
-    "corner": 14,
-    "by": 70
+    "at": 4198,
+    "within": 5
    },
-   "70 m after T14",
+   "the FIA says 70 m after T14; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.2 m (middle)",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "straight_mode",
+   "Straight mode zone A2 ends",
+   {
+    "at": 4811,
+    "within": 5
+   },
+   "no distance is stated; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.2 m (middle)",
    "taken from a drawing",
    [
     "fia_2026_map"
@@ -617,7 +645,7 @@
   "text": "The road from T7 to T17 was relaid from December 2025 to February 2026, after this photograph."
  },
  "not_established": [
-  "Where the straight mode zones end: the FIA's drawing marks them but its text gives no distance.",
+  "Where the FIA's own corner points are: it measures from them, and they are not the sharpest spots marked here. Lines are placed from its drawing instead.",
   "Barrier make, tyre rows, fence heights and kerb profiles.",
   "Anything changed after 31 July 2025.",
   "Banking: the 5 m height grid is too coarse.",

@@ -3,7 +3,7 @@
 > Craft with Claude · © 2026 Nathan Verrill · github.com/nathanverrill/craft-with-claude · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
 How to go from nothing to `circuit.geojson` with a real race driving on it. Suzuka is the worked example (tag
-`suzuka-baseline`): when a format is unclear, look at its files. The reasons and the order of circuits are in
+`suzuka-baseline-2`): when a format is unclear, look at its files. The reasons and the order of circuits are in
 `circuit-geojson-plan.md`. Correct this guide whenever a circuit shows it to be wrong.
 
 **What is automatic and what is not.** Fetching, aligning, measuring white lines, building and checking are scripts.
@@ -34,9 +34,8 @@ Run in `mvp/geopackage`, with `PY=.venv/bin/python` and `C=circuits/<slug>.toml`
 5. **Straighten and measure:** `$PY strips.py $C`, then `$PY edges.py $C`. Now metre `s` and `offset` exist.
 6. **Look and trace** with `look.py` (next section). Write `trace.json` and `notes/<slug>.json`.
 7. **Build:** `$PY circuit_geojson.py $C`. Read `report.md`. It writes nothing if a source id is unknown.
-   Then `$PY fia_map.py $C`: **the FIA's circuit map is drawn to scale.** Fitted to the lap (0.5 m at Silverstone, 0.2 m at Suzuka) it gives
-   the lap metre of every line drawn across the track. Use those with `{"at": metre, "within": 5}`, not "x m after a corner":
-   the FIA measures from its own corner points, and lines placed from ours were up to 73 m out.
+   Then read the timing marks off the FIA's map with `$PY fia_map.py $C` ("The FIA circuit map" below), put them in the
+   notes and build again.
 8. **Draw and look:** `$PY draw.py $C OUT.png [west south east north] --scale 3`. Look at the whole lap, in pieces.
 9. **Race:** the session number is `session_key` in
    `https://api.openf1.org/v1/sessions?year=2025&session_name=Race`. From `mvp/`, `python3 acquire/openf1.py <session>`, then
@@ -80,12 +79,49 @@ Silverstone one gravel bed was first traced twice, from two sides of The Loop. U
 - **A fact that disagrees with the picture** goes in `not_established` with both figures, not on the feature.
 - **Pit lane:** trace it from `look.py $C OUT.png --pit SOURCE`, which pulls it straight. Traced from a wide view at Silverstone, it
   was 2 m off the painted lines, and the map's line was blamed for it.
-- **A hidden start line** follows from the race distance: laps x lap length, less the published distance, is how far it lies past the finish
-  line. Check it with the race: at Suzuka the pole car's standing position reads 2.7 m past the painted line, and the same holds at Silverstone.
 - **Names say inside or outside.** On a left-hander the right side is the outside. Check each against the corner's direction.
 - **Bridges and tunnels.** A ground scan sees only one of two roads. Give `crossover` and `passes_under` spans, and heights are
   carried across and marked inferred. Forgetting them showed as an 18% gradient.
 - **The pit entry and exit** are easy to leave unpaved. The report's "mapped pit lane with no surface under it" must be 0. More than 0 has meant a fault in the traced lane, not in the map.
+
+## The FIA circuit map
+
+The FIA publishes a "Circuit Map, Pit Lane Drawing..." document for each race. Ours are in `app/out/sources/fia/<slug>_<year>.pdf`:
+20 for 2026 and Jeddah for 2025. Bahrain, Istanbul Park and Portimão have none. All 21 are the same kind of line drawing, checked
+on Silverstone and Suzuka only.
+
+| Page | Use it for | Not for |
+|---|---|---|
+| 2, circuit map | **where the marks are**: finish line, sectors, speed trap, overtake and straight mode points. An independent check of the lap | start line, corner points, light panels, marshal posts: symbols beside the track |
+| 2, printed distances | sector lengths, lap length, what each mark is | placing a mark by "x m after T5" (see below) |
+| 3, pit lane | names and order of the lines, garages by team, photographs of the lines | shape or distances: it is a sketch |
+| 4, emergency exits (not Montreal or Jeddah) | which side each exit is on | not tried yet |
+
+```
+$PY fia_map.py $C [page]          needs a built circuit.geojson; prints, changes nothing
+```
+
+It fits the drawn track to the measured lap with one shift, turn and scale (the maps are often turned: Suzuka's by 19 degrees), then
+prints the lap metre of every line drawn across the track, by colour.
+
+1. **Is the fit good?** 0.5 m (middle) at Silverstone, 0.2 m at Suzuka. Several metres means a wrong page, another layout, or a fault in the lap.
+2. **Do the known marks land?** Black must give the finish line near 0 and both sector ends near the printed lengths. They were within 3 m.
+3. **Name the rest** by looking at the page. Black: finish, S1, S2, speed trap. Green: overtake detection, then activation. Red and blue:
+   straight mode at normal and low grip; a mark with a zone name is a start, one without is an end. A zone can end with no mark. A
+   negative metre is before the finish line: add the lap length.
+4. **Write them** in `lines` as `{"at": metre, "within": 5}`, evidence "taken from a drawing". Sector ends keep the printed length.
+
+**Do not place a mark from a corner.** "140 m before T15" counts from the FIA's own corner point, which is not the sharpest spot of the
+bend that we mark. Lines placed that way were up to 73 m out at Silverstone and 168 m at Suzuka. The printed text can also
+disagree with the drawing: Silverstone's says S2 is 50 m after T14 and the drawing shows about 95. The drawing agreed with the sector lengths.
+
+**The start line** is not on it. Use the paint if a photograph shows it. If not:
+
+- laps x lap length, less the published race distance, is how far it lies past the finish line (Silverstone: 134 m);
+- the front grid box ends 2 to 3 m behind it; boxes are 8 m apart;
+- in the race data, the pole car stands 2.7 m past the line. That was measured at Suzuka, where the line is visible, and held at Silverstone.
+
+**Licence:** the FIA's and Formula One's, all rights reserved. Private use here; permission is needed before any release.
 
 ## `circuits/<slug>.toml`
 
@@ -137,7 +173,7 @@ A point is `[s, offset]`, or `[x, y]` in grid metres (`runoff`, `barriers` and `
 | `apex` | per number: `[s, why]`, where the sharpest spot is not the numbered corner |
 | `place` | which fact goes on which feature: a layer, `way/<id>`, `stand:<name>`, `runoff:<name>` or a timing kind |
 | `names`, `say`, `landmarks`, `temporary` | by `way/<id>`: name, extra sentence, shown as a landmark, race weekend only |
-| `lines` | `[kind, name, {"at": lap m} or {"corner": n, "by": m}, note, evidence, [sources]]` |
+| `lines` | `[kind, name, {"at": lap m, "within": m}, note, evidence, [sources]]`; `{"corner": n, "by": m}` only where there is no FIA map |
 | `crossover`, `passes_under` | spans in `s` where the lap goes over or under itself, and over other ways |
 | `text` | sentences true of this circuit only: `left_edge`, `right_edge`, `kerb_lines`, `pit_lane_area`, `crossover`, `marshal_light` |
 | `event_season`, `sector_source`, `source_dates` | season and source of race weekend items; dates of sources that have their own |

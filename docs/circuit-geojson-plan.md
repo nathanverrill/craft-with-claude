@@ -2,7 +2,7 @@
 
 > Craft with Claude · © 2026 Nathan Verrill · github.com/nathanverrill/craft-with-claude · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
-Written 24 December 2026. **Status, same day:** approved. Suzuka is the baseline for the rest, set by Nathan on 29 December 2026 (tag `suzuka-baseline`).
+Written 24 December 2026. **Status, same day:** approved. Suzuka is the baseline for the rest, set by Nathan on 29 December 2026 (tag `suzuka-baseline`; corrected the same day as `suzuka-baseline-2`).
 
 **Sources:** free ones only. This is a private proof of concept: the maps, and what is traced from
 photographs, are not published. Each source's licence is recorded, and a release would first have to meet
@@ -26,7 +26,7 @@ Silverstone, Spa, Suzuka, Yas Marina. (Bugesera is in our data but not on the ca
 |---|---|---|
 | `plugins/circuits/data/*.json` | all 24; 66 to 100 sourced facts each | the annotations: names, sizes, surfaces, changes |
 | Saved OpenStreetMap (`app/out/geo/`) | all 24, uneven | lap route, buildings, water, some gravel and barriers |
-| FIA circuit maps | 20 for 2026, Jeddah for 2025; none for Bahrain, Istanbul Park, Portimão | corner numbers, sector lengths, timing points |
+| FIA circuit maps | 20 for 2026, Jeddah for 2025; none for Bahrain, Istanbul Park, Portimão | drawn to scale: exact timing marks, sector lengths, a check of the lap ([how](circuit-guide.md#the-fia-circuit-map)) |
 | MultiViewer outlines and corners | 21; not Istanbul Park, Madring, Portimão | checking only |
 | TUMFTM track widths | 14; Albert Park and Yas Marina are the old layouts | checking widths |
 | bacinger outlines | all 24 | rough check only |
