@@ -62,8 +62,8 @@ def get(url, path, **kw):
 
 def overpass(cfg, src, raw):
     w, s, e, n = cfg["circuit"]["bbox"]
-    q = (f"[out:json][timeout:180];(nwr({s},{w},{n},{e});rel({cfg['circuit']['osm_relation']}););"
-         "out meta geom;")
+    rel = cfg["circuit"].get("osm_relation")
+    q = (f"[out:json][timeout:180];(nwr({s},{w},{n},{e});" + (f"rel({rel});" if rel else "") + ");out meta geom;")
     p = raw / "overpass.json"
     if get("https://overpass-api.de/api/interpreter", p, method="POST", data={"data": q}):
         # Overpass answers 200 even when a query ran out of time or memory: the elements it had
@@ -231,7 +231,65 @@ def arcgis_tiles(cfg, src, raw):
     print(f"   {new} new tiles, {len(man)} listed")
 
 
-KINDS = {"overpass": overpass, "ign_lidar_hd": ign_lidar_hd, "wms": wms, "file": file, "http": http, "arcgis_tiles": arcgis_tiles}
+def xyz(cfg, src, raw):
+    """Picture or height tiles in the web map scheme, over the whole box: each tile kept as received,
+    then joined into one GeoTIFF (raw/<source>/joined.tif, web mercator)."""
+    import io, math
+    from concurrent.futures import ThreadPoolExecutor
+    import numpy as np, rasterio
+    from PIL import Image
+    w, s, e, n = cfg["circuit"]["bbox"]
+    z, size, half = src["zoom"], 256, 20037508.342789244
+    count = 2 ** z
+    col = lambda lon: int((lon + 180) / 360 * count)
+    row = lambda lat: int((1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * count)
+    cols, rows = range(col(w), col(e) + 1), range(row(n), row(s) + 1)
+    man_p = raw / "manifest.csv"
+
+    def one(rc):
+        r, c = rc
+        url, p = src["url"].format(z=z, x=c, y=r), raw / "tiles" / f"{z}_{r}_{c}.img"
+        if not p.exists():
+            resp = requests.get(url, headers=UA, timeout=60)
+            if resp.status_code == 404:
+                return r, c, url, None
+            resp.raise_for_status()
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(resp.content)
+            time.sleep(0.1)
+        return r, c, url, p
+
+    with ThreadPoolExecutor(4) as pool:
+        got = list(pool.map(one, [(r, c) for r in rows for c in cols]))
+    heights = src.get("heights")
+    out = np.full((1, len(rows) * size, len(cols) * size), np.nan, "float32") if heights else \
+        np.zeros((3, len(rows) * size, len(cols) * size), "uint8")
+    lines = ["tile,url,sha256"]
+    for r, c, url, p in got:
+        lines.append(f"{z}/{r}/{c},{url},{hashlib.sha256(p.read_bytes()).hexdigest() if p else 'absent'}")
+        if not p:
+            continue
+        a = np.asarray(Image.open(io.BytesIO(p.read_bytes())).convert("RGB")).transpose(2, 0, 1)
+        y, x = (r - rows[0]) * size, (c - cols[0]) * size
+        if heights == "gsi":          # 24-bit signed centimetres; 2^23 means no data
+            v = a[0].astype("int64") * 65536 + a[1].astype("int64") * 256 + a[2]
+            h = np.where(v == 1 << 23, np.nan, np.where(v > 1 << 23, v - (1 << 24), v) * 0.01)
+            out[0, y:y + size, x:x + size] = h
+        else:
+            out[:, y:y + size, x:x + size] = a
+    res = 2 * half / count / size
+    tf = rasterio.transform.from_origin(cols[0] * size * res - half, half - rows[0] * size * res, res, res)
+    with rasterio.open(raw / "joined.tif", "w", driver="GTiff", width=out.shape[2], height=out.shape[1],
+                       count=out.shape[0], dtype=out.dtype, crs="EPSG:3857", transform=tf, compress="deflate",
+                       tiled=True, nodata=np.nan if heights else None) as d:
+        d.write(out)
+    man_p.write_text("\n".join(lines) + "\n")
+    absent = sum(1 for g in got if not g[3])
+    record(cfg, src, man_p, src["url"], note=f"{len(got) - absent} tiles at zoom {z}, {absent} absent; checksums in this manifest")
+    print(f"   {len(got) - absent} tiles, {absent} absent")
+
+
+KINDS = {"xyz": xyz, "overpass": overpass, "ign_lidar_hd": ign_lidar_hd, "wms": wms, "file": file, "http": http, "arcgis_tiles": arcgis_tiles}
 
 if __name__ == "__main__":
     cfg = tomllib.loads(pathlib.Path(sys.argv[1]).read_text())

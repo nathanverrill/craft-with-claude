@@ -1,0 +1,685 @@
+{
+ "corners": {
+  "1": {
+   "name": "First Turn",
+   "names": "1コーナー",
+   "direction": "right",
+   "radius": "100 m",
+   "facts": [
+    "corners-1",
+    "layout-2",
+    "kerbs-3"
+   ]
+  },
+  "2": {
+   "name": "Second Turn",
+   "names": "2コーナー",
+   "direction": "right",
+   "radius": "60 m",
+   "facts": [
+    "corners-1",
+    "layout-2",
+    "kerbs-3",
+    "kerbs-4"
+   ]
+  },
+  "3": {
+   "name": "S Curves, first",
+   "names": "S字",
+   "direction": "left",
+   "radius": "70 m",
+   "facts": [
+    "corners-2",
+    "layout-2",
+    "surface-5"
+   ]
+  },
+  "4": {
+   "name": "S Curves, second",
+   "names": "S字",
+   "direction": "right",
+   "radius": "70 m",
+   "facts": [
+    "corners-2",
+    "layout-2"
+   ]
+  },
+  "5": {
+   "name": "S Curves, third",
+   "names": "S字",
+   "direction": "left",
+   "radius": "75 m",
+   "facts": [
+    "corners-2",
+    "layout-2"
+   ]
+  },
+  "6": {
+   "name": "Gyaku Bank",
+   "names": "逆バンク, Reverse Bank",
+   "direction": "right",
+   "radius": "85 m then 70 m",
+   "facts": [
+    "corners-3",
+    "layout-2"
+   ]
+  },
+  "7": {
+   "name": "NIPPO Corner",
+   "names": "Dunlop Corner (until early 2023)",
+   "direction": "left",
+   "radius": "77.5 m, then 210, 130 and 200 m",
+   "facts": [
+    "corners-4",
+    "corners-5",
+    "layout-2",
+    "elevation-3",
+    "surface-5"
+   ]
+  },
+  "8": {
+   "name": "Degner 1",
+   "names": "デグナー1",
+   "direction": "right",
+   "radius": "15 m",
+   "facts": [
+    "corners-6",
+    "corners-7",
+    "layout-2",
+    "kerbs-3"
+   ]
+  },
+  "9": {
+   "name": "Degner 2",
+   "names": "デグナー2",
+   "direction": "right",
+   "radius": "25 m",
+   "facts": [
+    "corners-6",
+    "corners-7",
+    "kerbs-1",
+    "kerbs-2",
+    "kerbs-3",
+    "layout-2"
+   ]
+  },
+  "10": {
+   "name": "110R",
+   "names": "",
+   "direction": "right",
+   "radius": "110 m",
+   "facts": [
+    "corners-8",
+    "layout-3"
+   ]
+  },
+  "11": {
+   "name": "NISSIN Brake Hairpin",
+   "names": "Hairpin",
+   "direction": "left",
+   "radius": "20 m",
+   "facts": [
+    "corners-9",
+    "corners-10",
+    "layout-3"
+   ]
+  },
+  "12": {
+   "name": "200R and 250R",
+   "names": "",
+   "direction": "right",
+   "radius": "200, 120, 300 then 250 m",
+   "facts": [
+    "corners-11",
+    "layout-3"
+   ]
+  },
+  "13": {
+   "name": "Spoon Curve, first",
+   "names": "スプーンカーブ",
+   "direction": "left",
+   "radius": "60 m, then 200 m",
+   "facts": [
+    "corners-12",
+    "layout-3"
+   ]
+  },
+  "14": {
+   "name": "Spoon Curve, second",
+   "names": "スプーンカーブ",
+   "direction": "left",
+   "radius": "60, 100 then 200 m",
+   "facts": [
+    "corners-12",
+    "layout-3",
+    "kerbs-3",
+    "kerbs-4"
+   ]
+  },
+  "15": {
+   "name": "Umamusume 130R",
+   "names": "130R",
+   "direction": "left",
+   "radius": "85 m then 340 m",
+   "facts": [
+    "corners-13",
+    "corners-14",
+    "corners-15",
+    "layout-3",
+    "kerbs-3",
+    "kerbs-4"
+   ]
+  },
+  "16": {
+   "name": "Astemo Chicane, entry",
+   "names": "Casio Triangle (1983), Hitachi Automotive Systems Chicane (2014), Hitachi Astemo Chicane (2021)",
+   "direction": "right",
+   "radius": "9.5 m",
+   "facts": [
+    "corners-16",
+    "corners-17",
+    "layout-3"
+   ]
+  },
+  "17": {
+   "name": "Astemo Chicane, exit",
+   "names": "Casio Triangle (1983), Hitachi Automotive Systems Chicane (2014), Hitachi Astemo Chicane (2021)",
+   "direction": "left",
+   "radius": "20 m",
+   "facts": [
+    "corners-16",
+    "corners-17",
+    "layout-3"
+   ]
+  },
+  "18": {
+   "name": "Last corner",
+   "names": "最終コーナー",
+   "direction": "right",
+   "radius": "115 m then 250 m",
+   "facts": [
+    "corners-18",
+    "layout-3"
+   ]
+  }
+ },
+ "place": {
+  "circuit": [
+   "identity-1",
+   "identity-2",
+   "identity-3",
+   "layout-1",
+   "surface-1",
+   "surface-3",
+   "surface-4",
+   "elevation-2",
+   "history-1",
+   "history-2",
+   "changes-1",
+   "changes-2",
+   "changes-3",
+   "raceday-1",
+   "raceday-2",
+   "landscape-4",
+   "lighting-1",
+   "stands-8",
+   "stands-7",
+   "runoff-3",
+   "buildings-5"
+  ],
+  "centreline": [
+   "layout-1",
+   "layout-4",
+   "layout-5",
+   "layout-6",
+   "elevation-1"
+  ],
+  "finish": [
+   "start-pits-1"
+  ],
+  "pit_lane": [
+   "start-pits-4",
+   "start-pits-5",
+   "start-pits-6"
+  ],
+  "pit_lane_area": [
+   "start-pits-2",
+   "start-pits-6"
+  ],
+  "crossover": [
+   "elevation-4",
+   "landmarks-3"
+  ],
+  "way/467945734": [
+   "landmarks-6"
+  ],
+  "Leader Tower": [
+   "landmarks-2"
+  ],
+  "straight_mode": [
+   "raceday-3"
+  ],
+  "runoff:outside T1 and T2": [
+   "runoff-1",
+   "runoff-2"
+  ],
+  "runoff:outside T2": [
+   "runoff-1"
+  ],
+  "runoff:right of T7, first bed": [
+   "runoff-4",
+   "runoff-5"
+  ],
+  "runoff:outside Degner (T8 and T9)": [
+   "runoff-2",
+   "runoff-4",
+   "runoff-5"
+  ],
+  "runoff:outside 130R (T15)": [
+   "runoff-5"
+  ],
+  "runoff:right of T17, chicane exit": [
+   "runoff-2"
+  ],
+  "runoff:outside Spoon (T13 to T14)": [
+   "runoff-2"
+  ],
+  "way/184422099": [
+   "buildings-1",
+   "buildings-2",
+   "buildings-3",
+   "start-pits-2",
+   "start-pits-3",
+   "landmarks-4"
+  ],
+  "way/184429429": [
+   "buildings-4"
+  ],
+  "way/184430907": [
+   "buildings-6",
+   "buildings-7"
+  ],
+  "way/184423963": [
+   "buildings-6",
+   "buildings-7"
+  ],
+  "way/184415318": [
+   "buildings-7",
+   "start-pits-5"
+  ],
+  "way/184107052": [
+   "stands-1",
+   "stands-3",
+   "stands-4"
+  ],
+  "way/183394522": [
+   "stands-1",
+   "stands-3",
+   "stands-4"
+  ],
+  "way/183394524": [
+   "stands-2",
+   "stands-3"
+  ],
+  "way/184143133": [
+   "stands-4",
+   "stands-5"
+  ],
+  "way/184143132": [
+   "stands-4",
+   "stands-5"
+  ],
+  "way/184143131": [
+   "stands-4"
+  ],
+  "way/184120096": [
+   "stands-4",
+   "stands-5"
+  ],
+  "stand:G": [
+   "stands-4",
+   "stands-7"
+  ],
+  "stand:M": [
+   "stands-4",
+   "stands-7"
+  ],
+  "stand:O": [
+   "stands-4",
+   "stands-7"
+  ],
+  "stand:P": [
+   "stands-4"
+  ],
+  "stand:Q1": [
+   "stands-4",
+   "stands-6"
+  ],
+  "stand:Q2": [
+   "stands-4",
+   "stands-6"
+  ],
+  "stand:R": [
+   "stands-4"
+  ],
+  "stand:S": [
+   "stands-4"
+  ],
+  "way/184107083": [
+   "landmarks-1",
+   "landscape-5"
+  ],
+  "way/184005565": [
+   "landscape-1",
+   "landscape-2"
+  ],
+  "way/469010267": [
+   "landmarks-6"
+  ],
+  "way/184004012": [
+   "stands-4"
+  ],
+  "way/183999763": [
+   "stands-4",
+   "stands-7"
+  ],
+  "way/183999779": [
+   "stands-4",
+   "stands-7"
+  ],
+  "way/184105033": [
+   "stands-4",
+   "stands-7"
+  ]
+ },
+ "names": {
+  "way/184422099": "Pit Building",
+  "way/184429429": "Medical Centre",
+  "way/184430907": "Center House",
+  "way/184423963": "Team offices",
+  "way/184430909": "Team offices",
+  "way/184430911": "Team offices",
+  "way/184415318": "West control tower",
+  "way/184107083": "Circuit Wheel (Ferris wheel)",
+  "way/183394524": "VIP Suite stand",
+  "way/184005565": "Infield pond",
+  "way/466005760": "Main Gate",
+  "way/184004012": "Stand H",
+  "way/183999763": "Stand I",
+  "way/183999779": "Stand I",
+  "way/184105033": "Stand I"
+ },
+ "landmarks": [
+  "way/184107083"
+ ],
+ "lines": [
+  [
+   "finish",
+   "Finish (control) line",
+   {
+    "at": 0
+   },
+   "painted right across the track and the pit lane",
+   "traced from a photograph",
+   [
+    "gsi_photo",
+    "esri"
+   ]
+  ],
+  [
+   "start",
+   "Start line",
+   {
+    "at": 300
+   },
+   "painted line at the front of the grid, 300 m after the finish line; this is why race distance is 0.3 km short of 53 full laps",
+   "traced from a photograph",
+   [
+    "gsi_photo",
+    "esri"
+   ]
+  ],
+  [
+   "sector",
+   "End of sector 1",
+   {
+    "at": 2184
+   },
+   "placed by the FIA's sector length; also Intermediate 1, which the FIA puts 110 m before T8",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "sector",
+   "End of sector 2",
+   {
+    "at": 4710
+   },
+   "placed by the FIA's sector lengths; also Intermediate 2, which the FIA puts 270 m before T15",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "speed_trap",
+   "Speed trap",
+   {
+    "corner": 15,
+    "by": 70
+   },
+   "70 m after T15",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "overtake_detection",
+   "Overtake detection",
+   {
+    "corner": 17,
+    "by": 15
+   },
+   "exit of T17; the exact distance is not given",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "overtake_activation",
+   "Overtake activation",
+   {
+    "corner": 18,
+    "by": 0
+   },
+   "apex of T18",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "straight_mode",
+   "Straight mode zone A1 begins, normal grip",
+   {
+    "corner": 18,
+    "by": 40
+   },
+   "the FIA says only: exit of T18",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "straight_mode",
+   "Straight mode zone A1 begins, low grip",
+   {
+    "corner": 18,
+    "by": 100
+   },
+   "100 m after T18",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "straight_mode",
+   "Straight mode zone A2 begins, normal grip",
+   {
+    "corner": 14,
+    "by": 30
+   },
+   "the FIA says only: exit of T14",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "straight_mode",
+   "Straight mode zone A2 begins, low grip",
+   {
+    "corner": 14,
+    "by": 70
+   },
+   "70 m after T14",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ]
+ ],
+ "crossover": {
+  "over": [
+   5058,
+   5109
+  ],
+  "under": [
+   2694,
+   2730
+  ]
+ },
+ "cite_only": [
+  "layout-2",
+  "layout-3",
+  "layout-1"
+ ],
+ "passes_under": [
+  [
+   478,
+   540
+  ],
+  [
+   2125,
+   2212
+  ],
+  [
+   5478,
+   5552
+  ]
+ ],
+ "apex": {
+  "7": [
+   2040,
+   "A long corner: the point is where F1's timing data puts its number, not the sharpest spot."
+  ],
+  "18": [
+   13,
+   "A long corner: the point is where F1's timing data puts its number, not the sharpest spot."
+  ]
+ },
+ "temporary": [
+  "way/183953761",
+  "way/184415310"
+ ],
+ "say": {
+  "way/183953758": "The letter comes only from the map; the circuit's own list does not have it.",
+  "way/184104828": "The letter comes only from the map; the circuit's own list does not have it.",
+  "way/469010267": "Probably the tunnel from GP Square to the Center House: judged from its place.",
+  "way/467945734": "The Gyaku Bank tunnel.",
+  "way/184004012": "No letter on the map: given from its place beside the hairpin and T10.",
+  "way/183999763": "No letter on the map: given from its place beside the hairpin and T10.",
+  "way/183999779": "No letter on the map: given from its place beside the hairpin and T10.",
+  "way/184105033": "No letter on the map: given from its place beside the hairpin and T10."
+ },
+ "source_dates": {
+  "fia_2026_map": "2026-03-26"
+ },
+ "caveat": {
+  "from": 1722,
+  "to": 5459,
+  "text": "The road from T7 to T17 was relaid from December 2025 to February 2026, after this photograph."
+ },
+ "not_established": [
+  "Where the straight mode zones end: the FIA's drawing marks them but its text gives no distance.",
+  "Barrier make, tyre rows, fence heights and kerb profiles.",
+  "Anything changed after 31 July 2025.",
+  "Banking: the 5 m height grid is too coarse.",
+  "Tagged track widths on the map (surface-2) are left off the centre line: on the West Straight the map says 14 m and the photographs show 9 to 9.5 m.",
+  "Whether the height tiles carry Japan's 2024 or 2011 height system. The difference at Suzuka was not found; it moves the whole circuit up or down together, not its shape."
+ ],
+ "width_review": [
+  [
+   1930,
+   1980,
+   "Real: the edges sit on both white lines in both photographs."
+  ],
+  [
+   2100,
+   2300,
+   "Real: the edges sit on both white lines in both photographs."
+  ],
+  [
+   2550,
+   2590,
+   "Real: the edges sit on both white lines in both photographs. For the first 20 m or so the bridge and its shadow hide the lines, so the edges there are carried across."
+  ],
+  [
+   2605,
+   2885,
+   "Real: the edges sit on both white lines in both photographs. The road narrows after the underpass between two guardrails."
+  ],
+  [
+   3020,
+   3210,
+   "Real: the edges sit on both white lines in both photographs."
+  ],
+  [
+   3445,
+   3530,
+   "Narrow in both, but the photographs disagree: about 9.8 m in the older, about 8.5 m in the newer. Position and width are left as they were; treat as uncertain by 1.3 m."
+  ],
+  [
+   3840,
+   3855,
+   "Real: just under 10 m for a few metres in Spoon."
+  ],
+  [
+   4110,
+   4965,
+   "Real: the whole West Straight and the bridge. Tree shadow covers the right line in places in the older photograph and tree crowns in the newer, but never at the same place in both for long; by the old pit exit the dashed line is the edge, with asphalt beyond it."
+  ],
+  [
+   5145,
+   5175,
+   "Real, marginal: 9.8 m in the older photograph, 9.2 m in the newer."
+  ],
+  [
+   5385,
+   5440,
+   "Real: the chicane. Edges set by hand, because painted run-off lies beside the line."
+  ],
+  [
+   5470,
+   5510,
+   "Real: the chicane exit. Edges set by hand."
+  ]
+ ],
+ "event_season": 2026
+}
