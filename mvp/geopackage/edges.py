@@ -8,7 +8,7 @@ Writes derived/edges.npz: <source>_left, <source>_right (offsets in metres) and 
 """
 import sys
 import numpy as np
-from scipy.ndimage import gaussian_filter1d, uniform_filter1d
+from scipy.ndimage import gaussian_filter1d, median_filter, uniform_filter1d
 import common, lap
 from strips import OFF, STEP
 
@@ -58,6 +58,25 @@ def measure(strip, guess):
         res[side] = OFF[j] + sign * STEP
         res[side + "_step"] = step[range(len(j)), j]
     return res
+
+
+def settled(cfg, trace):
+    """The edges as used: measured in the best-placed picture, fixed by hand where the trace says so, smoothed.
+    Also what to add, metre by metre, to an offset read in the traced picture to bring it to the best-placed one."""
+    E = np.load(cfg["dir"] / "derived" / "edges.npz")
+    pics = [s["id"] for s in cfg["source"] if s["kind"] == "xyz" and not s.get("heights")]
+    base, pic = cfg["circuit"].get("position_from", pics[0]), trace.get("picture", pics[0])
+    edge = {s: E[f"{base}_{s}"].astype(float).copy() for s in ("left", "right")}
+    n = len(edge["left"])
+    for side, fixes in trace.get("edge_fixes", {}).items():
+        for pts in fixes:
+            s, o = zip(*pts)
+            rows = np.arange(s[0], s[-1] + 1)
+            edge[side][rows % n] = np.interp(rows, s, o)
+    measured = {s: gaussian_filter1d(median_filter(edge[s], 7, mode="wrap"), 2, mode="wrap") for s in edge}
+    mid = lambda sid: (E[f"{sid}_left"] + E[f"{sid}_right"]) / 2
+    move = gaussian_filter1d(median_filter(mid(base) - mid(pic), 61, mode="wrap"), 10, mode="wrap")
+    return measured, move, E, base, pic
 
 
 if __name__ == "__main__":

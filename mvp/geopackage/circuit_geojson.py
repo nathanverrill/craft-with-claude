@@ -9,12 +9,12 @@ Everything is worked out in the circuit's metre grid; only the last step turns i
 import csv, json, math, sys
 import numpy as np, rasterio
 from pyproj import Transformer
-from scipy.ndimage import gaussian_filter1d, map_coordinates, median_filter
+from scipy.ndimage import gaussian_filter1d, map_coordinates
 from shapely import concave_hull, make_valid
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, mapping
 from shapely.geometry.polygon import orient
 from shapely.ops import transform as ops_transform, unary_union
-import common, lap
+import common, edges, lap
 
 
 cfg = common.load(sys.argv[1])
@@ -24,24 +24,15 @@ trace = json.loads((folder / "trace.json").read_text())        # private: drawn 
 notes = json.loads((common.HERE / "notes" / f"{cid}.json").read_text())
 ref = json.loads((common.REPO / "plugins/circuits/data" / f"{cid.replace('_', '-')}.json").read_text())
 facts = {f["id"]: f for f in ref["facts"]}
-E, R = np.load(D / "edges.npz"), np.load(D / "reference.npz")
+R = np.load(D / "reference.npz")
 P, RIGHT = R["p"], R["right"]
 N = len(P)
-PIC, BASE = trace["picture"], trace["position_from"]
+words = notes.get("text", {})                       # sentences that are true of this circuit only
 used, report = set(), []
 
 # ---- edges -------------------------------------------------------------------------------------
 
-edge = {s: E[f"{BASE}_{s}"].astype(float).copy() for s in ("left", "right")}
-for side, fixes in trace["edge_fixes"].items():
-    for pts in fixes:
-        s, o = zip(*pts)
-        rows = np.arange(s[0], s[-1] + 1)
-        edge[side][rows % N] = np.interp(rows, s, o)
-measured = {s: gaussian_filter1d(median_filter(edge[s], 7, mode="wrap"), 2, mode="wrap") for s in edge}
-# the traced picture against the well-placed one, metre by metre: what to add to a traced offset
-mid = lambda sid: (E[f"{sid}_left"] + E[f"{sid}_right"]) / 2
-move = gaussian_filter1d(median_filter(mid(BASE) - mid(PIC), 61, mode="wrap"), 10, mode="wrap")
+measured, move, E, BASE, PIC = edges.settled(cfg, trace)
 
 
 def at(s, off):
@@ -203,7 +194,7 @@ pics = [BASE, PIC]
 wide = measured["right"] - measured["left"]
 other = E[f"{PIC}_right"] - E[f"{PIC}_left"]
 fixed = np.zeros(N, bool)
-for fixes in trace["edge_fixes"].values():
+for fixes in trace.get("edge_fixes", {}).values():
     for pts in fixes:
         fixed[rng(pts[0][0], pts[-1][0])] = True
 agree = np.abs(wide - other)[~fixed]
@@ -232,14 +223,14 @@ for name, a, b, level in parts:
 for side in ("left", "right"):
     l = roll({"left": left, "right": right}[side])
     add("track_edge", LineString(np.vstack([l, l[:1]])), f"{side.title()} edge",
-        "The white line, or the foot of the pit wall along the pits." if side == "right" else "The white line.",
+        words.get(f"{side}_edge", "The white line."),
         pics, "traced from a photograph", edge_acc, side=side)
 event = {"status": "race weekend", "season": notes["event_season"]}
 for i, (a, b) in enumerate(zip(np.cumsum([0] + C["sector_lengths_m"][:-1]), np.cumsum(C["sector_lengths_m"]))):
     k0, k1 = rowof(float(a)), rowof(float(b)) if i < 2 else start
     k0, k1 = int(round(k0)), int(round(k1))
     k1 += N if k1 <= k0 else 0
-    add("sector", LineString(centre[rng(k0, k1)]), f"Sector {i + 1}", "Between the FIA's timing lines, by their stated lengths.", ["fia_2026_map"],
+    add("sector", LineString(centre[rng(k0, k1)]), f"Sector {i + 1}", "Between the FIA's timing lines, by their stated lengths.", notes["sector_source"],
         "taken from a drawing", None, length_m=C["sector_lengths_m"][i], **event)
 within = lambda k, span: bool(span) and span[0] <= k <= span[1]
 for d in range(0, int(true), 10):
@@ -255,7 +246,7 @@ for c in ordered:
 
 carved = track
 kerb_shapes = []
-for side, a, b, w in trace["kerbs"]:
+for side, a, b, w in trace.get("kerbs", []):
     e, sg = measured[side][rng(a, b)], -1 if side == "left" else 1
     g = clean(band(a, b, e, e + sg * w).difference(track), 1)
     kerb_shapes.append(g)
@@ -263,7 +254,7 @@ for side, a, b, w in trace["kerbs"]:
         corner=near(a, b), side=side, width_m=w, length_m=float(lapm(b) - lapm(a)) % true, colour="red and white" if w < 1.5 else "alternating blocks; colours not clear in the picture",
         lap_from_m=lapm(a), lap_to_m=lapm(b))
 taken = unary_union([track] + [k for k in kerb_shapes if k])
-for kind, colour, side, a, b, w in trace["beside"]:
+for kind, colour, side, a, b, w in trace.get("beside", []):
     e, sg = measured[side][rng(a, b)], -1 if side == "left" else 1
     g = clean(band(a, b, e, e + sg * w).difference(taken))
     taken = taken.union(g)
@@ -288,25 +279,26 @@ def pieces(pts):
 
 
 for name, pts in trace.get("kerb_lines", []):
-    add("kerb", LineString(traced(pts)).buffer(0.6, cap_style="flat"), name, "Used by motorcycles, not by the car lap. Width is approximate.", [PIC], "traced from a photograph", 1.5,
+    add("kerb", LineString(traced(pts)).buffer(0.6, cap_style="flat"), name, words.get("kerb_lines", "Width is approximate."), [PIC], "traced from a photograph", 1.5,
         width_m=1.2, colour="red and white", lap_from_m=lapm(pts[0][0]), lap_to_m=lapm(pts[-1][0]))
 for name, pts, note in trace.get("markings", []):
     d_ = dense(pts)
     add("marking", LineString(at(d_[:, 0], d_[:, 1])), name, note, pics, "traced from a photograph" if "Probably" not in note else "inferred", 1.0, lap_from_m=lapm(pts[0][0]))
-for kind, side, pts, level, placed in [(k, s_, q_, l_, pic) for k, s_, p_, *pic in trace["barriers"] for q_, l_ in pieces(p_)]:
+for kind, side, pts, level, placed in [(k, s_, q_, l_, pic) for k, s_, p_, *pic in trace.get("barriers", []) for q_, l_ in pieces(p_)]:
     d_ = dense(pts)                                  # a fourth entry names the well-placed picture: read there, so not moved
     l = LineString(at(d_[:, 0], d_[:, 1]) if placed else traced(pts)).simplify(0.1)
     add("barrier", l, f"{kind.capitalize()}, {side}", "The kind is judged from its width in the picture; the maker and rows are not known." if kind != "pit wall" else "",
         [*placed, PIC], "traced from a photograph", 1.5, kind=kind, side=side, corner=near(pts[0][0], pts[-1][0]), length_m=float(l.length), level=level)
 
+mapped_on = next(r["data_date"] for r in csv.DictReader((cfg["dir"] / "sources.csv").open()) if r["source"] == "osm")[:7]      # year and month
 osm_el = {f"{e['type']}/{e['id']}": e for e in common.osm(cfg)}
 proj = common.to_crs(cfg)
 way = lambda e: [(p["lon"], p["lat"]) for p in e["geometry"] if p]
-pits = [i for i, e in els.items() if e["tags"].get("name") == "Pit Lane"]
+pits = C["pit_lane_ways"]
 for i in pits:
-    l = proj(LineString(way(els[i])))
-    add("pit_lane", l, "Pit lane", "", ["osm"], "mapped", None, pl("pit_lane"), osm=f"way/{i}", length_m=float(common.true_length(cfg, l)), as_of="2026-12")
-add("pit_lane_area", pit, "Pit lane and working area", "From the pit entry by the chicane to the pit exit before T1.", [PIC], "traced from a photograph", 1.5,
+    l = proj(LineString(way(osm_el[f"way/{i}"])))
+    add("pit_lane", l, "Pit lane", "", ["osm"], "mapped", None, pl("pit_lane"), osm=f"way/{i}", length_m=float(common.true_length(cfg, l)), as_of=mapped_on)
+add("pit_lane_area", pit, "Pit lane and working area", words.get("pit_lane_area", ""), [PIC], "traced from a photograph", 1.5,
     pl("pit_lane_area"), area_m2=float(pit.area))
 for kind, name, w, note, ev, src in notes["lines"]:
     s_ = start + N * 0 if w.get("at") == 0 else rowof(float(w["at"])) if "at" in w else apex[w["corner"]] + w["by"]
@@ -322,16 +314,17 @@ for name, s_, o_, note in trace.get("landmarks", []):
 if over:
     a, b = over
     add("structure", clean(band(a, b, measured["left"][rng(a, b)] - 2, measured["right"][rng(a, b)] + 2)), "Crossover bridge",
-        "The West Straight passes over the road from Degner to 110R. The shape covers the bridge and its approaches between the barriers; the length in the fact below is the map's.", pics + ["osm"], "traced from a photograph", 2.0, pl("crossover"), kind="bridge", level=1)
+        words.get("crossover", "One part of the lap passes over another."), pics + ["osm"], "traced from a photograph", 2.0, pl("crossover"), kind="bridge", level=1)
 fr = json.loads((common.REPO / "app/generators/circuits" / cid / "frame.json").read_text()) if (cfg["dir"] / "raw/multiviewer").exists() else None
 if fr:       # the older pack gives positions in its own square grid of metres; its frame file says where that sits
+    lights = next(s["data_date"] for s in cfg["source"] if s["id"] == "multiviewer")
     mv = json.loads(next((cfg["dir"] / "raw/multiviewer").glob("*.json")).read_text())
     k = math.cos(math.radians(fr["lat0"])) * 111320 * fr["scale"]
     for m in mv["marshal_lights"]:
         x, y = m["xz"]
         p = proj(Point(fr["lon0"] + (x - fr["x0"]) / k, fr["lat0"] - (y - fr["z0"]) / (110940 * fr["scale"])))
-        add("marshal_light", p, f"Light panel {m['number']}", "Given as a point on the track, not where the panel stands. 2025 numbering; the FIA's 2026 drawing numbers more.",
-            ["multiviewer"], "taken from timing data", None, number=m["number"], as_of="2025", status="year-specific", season=2025)
+        add("marshal_light", p, f"Light panel {m['number']}", ("Given as a point on the track, not where the panel stands. " + words.get("marshal_light", "")).strip(),
+            ["multiviewer"], "taken from timing data", None, number=m["number"], as_of=lights, status="year-specific", season=int(lights[:4]))
 
 # ---- the map's own objects: stands and landmarks here, the rest in surroundings ------------------
 
@@ -372,7 +365,7 @@ for key, e in osm_el.items():
         if l_.intersects(track):
             x_ = l_.intersection(track.buffer(25 if l_.geom_type == "LineString" else 6))
             add("structure", clean(x_, 1) if l_.geom_type == "Polygon" else x_, "Way under the track: " + (label(t) or t["highway"]), "The part of it at the track: it passes below in a tunnel.", ["osm"], "mapped", None,
-                pl(key), kind="tunnel", level=-1, osm=key, as_of="2026-12")
+                pl(key), kind="tunnel", level=-1, osm=key, as_of=mapped_on)
     line = layer in ("road", "rail", "wall", "fence", "other_track")
     g = shape_of(e, not line)
     if g is None or g.is_empty:
@@ -390,7 +383,7 @@ for key, e in osm_el.items():
         if g.geom_type not in ("Polygon", "MultiPolygon", "LineString", "MultiLineString") or g.is_empty:
             continue
     name = notes["names"].get(key) or (f"Stand {t['name']}" if stand and t.get("name") else label(t)) or layer.replace("_", " ").capitalize()
-    extra = {"osm": key, "as_of": "2026-12", "tags": ", ".join(f"{k}={v}" for k, v in t.items() if k in (
+    extra = {"osm": key, "as_of": mapped_on, "tags": ", ".join(f"{k}={v}" for k, v in t.items() if k in (
         "building", "highway", "surface", "levels", "building:levels", "height", "layer", "tunnel", "bridge", "width", "water", "railway"))}
     if g.geom_type.endswith("Polygon"):
         extra["area_m2"] = float(g.area)
@@ -423,7 +416,7 @@ cited = {s for f in used for s in facts[f]["sources"]}
     "map_and_picture_sources": srcs, "fact_sources": {k: v for k, v in ref["sources"].items() if k in cited},
     "facts": {f: {"fact": facts[f]["fact"], "sure": facts[f]["sure"], "sources": facts[f]["sources"]} for f in sorted(used)}}, ensure_ascii=False, indent=1))
 
-lane = unary_union([proj(LineString(way(els[i]))) for i in pits]) if pits else LineString()
+lane = unary_union([proj(LineString(way(osm_el[f"way/{i}"]))) for i in pits]) if pits else LineString()
 bare = lane.difference(unary_union([track, pit]).buffer(0.05)).length
 runs = []                                            # stretches under 10 m, in lap order, joined across gaps under 15 m
 for k in ((start + i) % N for i in range(N)):

@@ -13,6 +13,7 @@ crs = "EPSG:6674"                  # JGD2011 / Japan Plane Rectangular CS VI: me
 vertical_datum = "Metres above mean sea level of Tokyo Bay (Japan's national heights), not above the WGS 84 ellipsoid. GSI revised its 5 m laser heights to JGD2024 on 31 July 2025; the tiles, fetched on 24 December 2026, do not say whether they carry JGD2024 or the earlier JGD2011 heights."
 height_accuracy = "GSI states a standard deviation of 0.3 m or better for a 5 m cell with laser ground points, and 2 m for a cell without. Heights here are read between cells and smoothed along the lap, so kerbs, bumps, crown and banking are not in them."
 bbox = [136.512, 34.830, 136.553, 34.855]  # west south east north, WGS84
+pit_lane_ways = [120917578]
 lap_first_way = 183391665        # main straight
 position_from = "gsi_photo"          # the best-placed picture; the traced one is moved to it
 corridor_m = 300

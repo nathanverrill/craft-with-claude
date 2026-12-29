@@ -24,6 +24,9 @@ Everything it reads and writes is under `mvp/data/geopackage/<circuit>/` (not in
 Set up once: `uv venv --python 3.13 .venv && uv pip install --python .venv/bin/python geopandas pyogrio
 rasterio pymupdf mapbox-vector-tile requests pillow scipy "laspy[lazrs]"`, and QGIS.
 
+The annotated GeoJSON maps are made by a second chain in this folder (`align.py`, `lap.py`, `strips.py`, `edges.py`,
+`look.py`, `circuit_geojson.py`, `draw.py`), step by step in `docs/circuit-guide.md`.
+
 ## What the layers mean
 
 | Layer | What it is | Lasting or race-day |

@@ -681,5 +681,15 @@
    "Real: the chicane exit. Edges set by hand."
   ]
  ],
- "event_season": 2026
+ "event_season": 2026,
+ "sector_source": [
+  "fia_2026_map"
+ ],
+ "text": {
+  "right_edge": "The white line, or the foot of the pit wall along the pits.",
+  "kerb_lines": "Used by motorcycles, not by the car lap. Width is approximate.",
+  "pit_lane_area": "From the pit entry by the chicane to the pit exit before T1.",
+  "crossover": "The West Straight passes over the road from Degner to 110R. The shape covers the bridge and its approaches between the barriers; the length in the fact below is the map's.",
+  "marshal_light": "2025 numbering; the FIA's 2026 drawing numbers more."
+ }
 }

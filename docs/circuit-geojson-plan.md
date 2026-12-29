@@ -194,4 +194,4 @@ turn and scale and snaps no car to the track, then writes the figures (`replay.m
 pit lane, a middle 1.0 m from the centre line. It shows a map that is several metres wrong; it cannot show track
 width, pit boxes or cars running wide, because F1's positions keep every car on nearly one path.
 
-A new circuit needs `circuits/<slug>.toml`, `notes/<slug>.json` and its own trace.
+To make another, follow `docs/circuit-guide.md`.
