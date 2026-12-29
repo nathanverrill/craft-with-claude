@@ -27,6 +27,7 @@ terms = "Open; credit and share-alike for derived databases."
 
 [[source]]
 id = "esri"
+short = "Esri"               # for the credit line on the replay page
 kind = "xyz"
 url = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
 zoom = 18
@@ -37,6 +38,7 @@ terms = "Needs Esri's permission to redistribute the pictures. Vectors traced fr
 
 [[source]]
 id = "gsi_photo"
+short = "GSI"               # for the credit line on the replay page
 kind = "xyz"
 url = "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg"
 zoom = 18

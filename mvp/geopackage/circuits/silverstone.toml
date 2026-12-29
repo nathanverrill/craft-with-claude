@@ -1,0 +1,79 @@
+# Everything that is specific to Silverstone. The scripts hold nothing about any one circuit.
+# Private proof of concept: the results are not published. Each source's licence is recorded, to be met or cleared before any release.
+
+[circuit]
+id = "silverstone"
+name = "Silverstone Circuit"
+layout_year = 2026
+direction = "clockwise"
+official_length_m = 5891
+official_corners = 18
+sector_lengths_m = [1823, 2464, 1604]     # FIA circuit map, version 2, 30 June 2026
+crs = "EPSG:27700"                 # OSGB36 / British National Grid: metres
+vertical_datum = "Metres above Ordnance Datum Newlyn (mean sea level at Newlyn), not above the WGS 84 ellipsoid."
+height_accuracy = "The Environment Agency states its laser scans are within 0.15 m (root mean square) in height. They are read here from Mapterhorn's tiles of its 1 m ground model, put on a 1 m grid and smoothed along the lap. The date flown differs across England and is not in the tiles."
+bbox = [-1.032, 52.059, -1.000, 52.085]  # west south east north, WGS84
+pit_lane_ways = [227902927]        # International pit lane, the one by the Wing
+lap_first_way = 55224167           # Hamilton Straight, from the exit of Club
+position_from = "bing"
+
+[[source]]
+id = "osm"
+kind = "overpass"
+licence = "ODbL 1.0"
+credit = "© OpenStreetMap contributors"
+terms = "Open; credit and share-alike for derived databases."
+
+[[source]]
+id = "esri"
+short = "Esri"               # for the credit line on the replay page
+kind = "xyz"
+url = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+zoom = 19
+data_date = "2025-06-18"           # from the service's identify answer; 0.34 m source, 8.5 m stated accuracy
+licence = "Esri Master Agreement / terms of use: proprietary"
+credit = "Esri, Vantor"
+terms = "Needs Esri's permission to redistribute the pictures. Vectors traced from them: check the terms before any release."
+
+[[source]]
+id = "bing"
+short = "Microsoft Bing"               # for the credit line on the replay page
+kind = "xyz"
+url = "https://ecn.t0.tiles.virtualearth.net/tiles/a{q}.jpeg?g=14000"
+zoom = 19
+data_date = "2022-08-10"           # capture dates 10 to 11 August 2022, from the tile's own header
+licence = "Microsoft Bing Maps terms of use: proprietary"
+credit = "Microsoft Bing Maps"
+terms = "Needs Microsoft's permission for any use in a release, vectors traced from it included."
+
+[[source]]
+id = "mapterhorn"
+kind = "xyz"
+url = "https://tiles.mapterhorn.com/{z}/{x}/{y}.webp"
+zoom = 16                          # 0.73 m a pixel here; the finest there is
+tile_size = 512
+heights = "terrarium"
+data_date = "taken into Mapterhorn in 2025; flight date not in the tiles"
+licence = "Open Government Licence v3.0"
+credit = "© Environment Agency (LIDAR Composite DTM, 1 m), tiles by Mapterhorn"
+terms = "Open; credit the Environment Agency and Mapterhorn."
+
+[[source]]
+id = "fia_2026_map"
+kind = "file"
+path = "app/out/sources/fia/silverstone_2026.pdf"
+url = "https://www.fia.com/documents (2026 British Grand Prix, document 6)"
+data_date = "2026-07-02"
+licence = "© FIA / Formula One World Championship Ltd, all rights reserved"
+credit = "FIA"
+terms = "Reference only. Needs permission for any release."
+
+[[source]]
+id = "multiviewer"
+kind = "file"
+path = "app/out/sim/silverstone/track.json"
+url = "https://api.multiviewer.app/api/v1/circuits"
+data_date = "2025"
+licence = "none stated; unofficial copy of F1 timing data"
+credit = "MultiViewer"
+terms = "Private use. Needs permission for any release."

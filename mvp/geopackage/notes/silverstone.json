@@ -1,0 +1,664 @@
+{
+ "corners": {
+  "1": {
+   "name": "Abbey",
+   "direction": "right",
+   "span": [
+    453,
+    560
+   ],
+   "facts": [
+    "corners-1",
+    "kerbs-2",
+    "surface-4",
+    "layout-2"
+   ]
+  },
+  "2": {
+   "name": "Farm",
+   "direction": "left",
+   "span": [
+    643,
+    768
+   ],
+   "facts": [
+    "corners-2",
+    "layout-2"
+   ]
+  },
+  "3": {
+   "name": "Village",
+   "direction": "right",
+   "span": [
+    931,
+    1016
+   ],
+   "facts": [
+    "corners-3",
+    "kerbs-3",
+    "layout-2"
+   ]
+  },
+  "4": {
+   "name": "The Loop",
+   "direction": "left",
+   "span": [
+    1079,
+    1178
+   ],
+   "facts": [
+    "corners-4",
+    "layout-2"
+   ]
+  },
+  "5": {
+   "name": "Aintree",
+   "direction": "left",
+   "span": [
+    1240,
+    1352
+   ],
+   "facts": [
+    "corners-5",
+    "layout-2"
+   ]
+  },
+  "6": {
+   "name": "Brooklands",
+   "direction": "left",
+   "span": [
+    1963,
+    2119
+   ],
+   "facts": [
+    "corners-6",
+    "kerbs-2",
+    "layout-2"
+   ]
+  },
+  "7": {
+   "name": "Luffield",
+   "direction": "right",
+   "span": [
+    2161,
+    2369
+   ],
+   "facts": [
+    "corners-7",
+    "kerbs-2",
+    "layout-2"
+   ]
+  },
+  "8": {
+   "name": "Woodcote",
+   "direction": "right",
+   "span": [
+    2485,
+    2700
+   ],
+   "facts": [
+    "corners-8",
+    "layout-2"
+   ]
+  },
+  "9": {
+   "name": "Copse",
+   "direction": "right",
+   "span": [
+    3101,
+    3230
+   ],
+   "facts": [
+    "corners-9",
+    "kerbs-2",
+    "layout-2"
+   ]
+  },
+  "10": {
+   "name": "Maggotts, first",
+   "direction": "left",
+   "span": [
+    3653,
+    3745
+   ],
+   "facts": [
+    "corners-10",
+    "layout-2"
+   ]
+  },
+  "11": {
+   "name": "Maggotts, second",
+   "direction": "right",
+   "span": [
+    3756,
+    3831
+   ],
+   "facts": [
+    "corners-10",
+    "kerbs-1",
+    "layout-2"
+   ]
+  },
+  "12": {
+   "name": "Becketts, first",
+   "direction": "left",
+   "span": [
+    3892,
+    4011
+   ],
+   "facts": [
+    "corners-10",
+    "corners-11",
+    "kerbs-1",
+    "layout-2"
+   ]
+  },
+  "13": {
+   "name": "Becketts, second",
+   "direction": "right",
+   "span": [
+    4033,
+    4168
+   ],
+   "facts": [
+    "corners-10",
+    "corners-11",
+    "kerbs-1",
+    "changes-5",
+    "layout-2"
+   ]
+  },
+  "14": {
+   "name": "Chapel",
+   "direction": "left",
+   "span": [
+    4227,
+    4298
+   ],
+   "facts": [
+    "corners-12",
+    "corners-11",
+    "kerbs-4",
+    "layout-2"
+   ]
+  },
+  "15": {
+   "name": "Stowe",
+   "direction": "right",
+   "span": [
+    5032,
+    5241
+   ],
+   "facts": [
+    "corners-13",
+    "layout-2"
+   ]
+  },
+  "16": {
+   "name": "Vale",
+   "direction": "left",
+   "span": [
+    5567,
+    5626
+   ],
+   "facts": [
+    "corners-14",
+    "kerbs-1",
+    "kerbs-3",
+    "layout-2"
+   ]
+  },
+  "17": {
+   "name": "Club, first",
+   "direction": "right",
+   "span": [
+    5631,
+    5720
+   ],
+   "facts": [
+    "corners-15",
+    "layout-2"
+   ]
+  },
+  "18": {
+   "name": "Club, second",
+   "direction": "right",
+   "span": [
+    5740,
+    5870
+   ],
+   "facts": [
+    "corners-15",
+    "layout-2"
+   ]
+  }
+ },
+ "apex": {
+  "7": [
+   2248,
+   "A long bend: the point is where F1's timing data puts its number, not the sharpest spot."
+  ],
+  "8": [
+   2594,
+   "A long bend: the point is where F1's timing data puts its number, not the sharpest spot."
+  ],
+  "18": [
+   5781,
+   "The end of one long bend that starts at T17: the point is where F1's timing data puts its number, not the sharpest spot."
+  ]
+ },
+ "cite_only": [
+  "corners-1",
+  "layout-1",
+  "layout-2",
+  "layout-7"
+ ],
+ "place": {
+  "circuit": [
+   "identity-1",
+   "identity-2",
+   "identity-3",
+   "layout-8",
+   "layout-9",
+   "surface-1",
+   "surface-2",
+   "elevation-1",
+   "landscape-1",
+   "history-1",
+   "history-2",
+   "history-3",
+   "changes-1",
+   "changes-2",
+   "buildings-7",
+   "stands-1",
+   "raceday-3"
+  ],
+  "centreline": [
+   "identity-1",
+   "layout-1",
+   "layout-3",
+   "layout-5",
+   "layout-6",
+   "layout-7",
+   "elevation-2",
+   "elevation-3"
+  ],
+  "start": [
+   "start-pits-6",
+   "changes-3",
+   "changes-4"
+  ],
+  "pit_lane": [
+   "start-pits-4",
+   "start-pits-5"
+  ],
+  "pit_lane_area": [
+   "start-pits-6"
+  ],
+  "way/227332429": [
+   "start-pits-1",
+   "start-pits-2",
+   "start-pits-3",
+   "buildings-1",
+   "buildings-2",
+   "buildings-3",
+   "landmarks-1"
+  ],
+  "way/227342443": [
+   "buildings-4"
+  ],
+  "way/360603862": [
+   "buildings-5"
+  ],
+  "way/169848883": [
+   "buildings-5"
+  ],
+  "way/437429280": [
+   "buildings-6"
+  ],
+  "way/359423684": [
+   "buildings-7"
+  ],
+  "way/437429286": [
+   "buildings-7"
+  ],
+  "way/1387956625": [
+   "stands-2"
+  ],
+  "way/227342458": [
+   "stands-2"
+  ],
+  "way/227342446": [
+   "stands-3"
+  ],
+  "way/227342456": [
+   "stands-4"
+  ],
+  "way/1560504709": [
+   "stands-4"
+  ],
+  "way/227342450": [
+   "stands-4"
+  ],
+  "way/227342459": [
+   "stands-4"
+  ],
+  "way/227342440": [
+   "stands-5"
+  ],
+  "way/227342441": [
+   "stands-5"
+  ],
+  "way/227342444": [
+   "stands-5"
+  ],
+  "way/1560504713": [
+   "stands-5"
+  ],
+  "way/227342453": [
+   "stands-6"
+  ],
+  "way/227342445": [
+   "stands-6"
+  ],
+  "way/227342448": [
+   "stands-6"
+  ],
+  "way/227342449": [
+   "raceday-1"
+  ],
+  "way/227838385": [
+   "start-pits-8"
+  ],
+  "way/3571477": [
+   "start-pits-8"
+  ],
+  "way/507989195": [
+   "landmarks-3"
+  ],
+  "way/126446849": [
+   "landmarks-3"
+  ],
+  "runoff:patch in the Abbey gravel": [
+   "runoff-4"
+  ],
+  "runoff:outside Luffield (T7)": [
+   "changes-6"
+  ],
+  "runoff:outside Stowe (T15)": [
+   "runoff-3"
+  ],
+  "runoff:left of Chapel (T13, T14)": [
+   "runoff-5"
+  ],
+  "runoff:outside Club (T17, T18)": [
+   "runoff-7"
+  ],
+  "runoff:between Vale and Club (T16, T17)": [
+   "runoff-5"
+  ]
+ },
+ "names": {
+  "way/227332429": "The Silverstone Wing (pit building)",
+  "way/156355633": "Silverstone Circuit grounds"
+ },
+ "stands": [
+  "way/227342442",
+  "way/227342445",
+  "way/227342448",
+  "way/227342451",
+  "way/227342453",
+  "way/227342460",
+  "way/227342461"
+ ],
+ "landmarks": [
+  "way/227332429",
+  "way/227342443",
+  "way/360603862",
+  "way/437429280"
+ ],
+ "temporary": [],
+ "say": {
+  "way/1387956625": "Longer in the 2025 picture than on the map.",
+  "way/227342448": "Longer in the 2025 picture than on the map."
+ },
+ "source_dates": {
+  "fia_2026_map": "2026-07-02"
+ },
+ "sector_source": [
+  "fia_2026_map"
+ ],
+ "event_season": 2026,
+ "lines": [
+  [
+   "finish",
+   "Finish (control) line",
+   {
+    "at": 0
+   },
+   "painted right across the track",
+   "traced from a photograph",
+   [
+    "bing",
+    "esri"
+   ]
+  ],
+  [
+   "start",
+   "Start line",
+   {
+    "at": 134,
+    "within": 2
+   },
+   "134 m after the finish line: hidden by the footbridge in both pictures, so taken from three things that agree. The published race distance (306.198 km, formula1.com) is 134 m short of 52 laps; the front visible grid box ends 2.4 m behind it; and the 2025 pole car stood where Suzuka's did against its painted start line",
+   "inferred",
+   [
+    "bing",
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "sector",
+   "End of sector 1",
+   {
+    "at": 1823,
+    "within": 3
+   },
+   "placed by the FIA's sector length; its map marks the same place, where it also puts Intermediate 1",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "sector",
+   "End of sector 2",
+   {
+    "at": 4287,
+    "within": 3
+   },
+   "placed by the FIA's sector lengths; its map marks the same place within 1 m, where it also puts Intermediate 2",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "speed_trap",
+   "Speed trap",
+   {
+    "at": 4845,
+    "within": 5
+   },
+   "the FIA says 140 m before T15; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.5 m (middle)",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "overtake_detection",
+   "Overtake detection",
+   {
+    "at": 5655,
+    "within": 5
+   },
+   "the FIA says exit of T17; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.5 m (middle)",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "overtake_activation",
+   "Overtake activation",
+   {
+    "at": 5711,
+    "within": 5
+   },
+   "the FIA says 95 m after T17; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.5 m (middle)",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "straight_mode",
+   "Straight mode zone A1 begins, normal grip",
+   {
+    "at": 5859,
+    "within": 5
+   },
+   "the FIA says 65 m after T18; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.5 m (middle)",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "straight_mode",
+   "Straight mode zone A1 begins, low grip",
+   {
+    "at": 19,
+    "within": 5
+   },
+   "the FIA says 115 m after T18; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.5 m (middle)",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "straight_mode",
+   "Straight mode zone A1 ends",
+   {
+    "at": 250,
+    "within": 5
+   },
+   "no distance is stated; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.5 m (middle)",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "straight_mode",
+   "Straight mode zone A2 begins, normal grip",
+   {
+    "at": 1319,
+    "within": 5
+   },
+   "the FIA says 55 m after T5; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.5 m (middle)",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "straight_mode",
+   "Straight mode zone A2 begins, low grip",
+   {
+    "at": 1379,
+    "within": 5
+   },
+   "the FIA says 115 m after T5; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.5 m (middle)",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "straight_mode",
+   "Straight mode zone A3 begins, normal grip",
+   {
+    "at": 2368,
+    "within": 5
+   },
+   "the FIA says 155 m after T7; not used at low grip; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.5 m (middle)",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "straight_mode",
+   "Straight mode zone A3 ends",
+   {
+    "at": 2905,
+    "within": 5
+   },
+   "no distance is stated; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.5 m (middle)",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "straight_mode",
+   "Straight mode zone A4 begins, normal grip",
+   {
+    "at": 4258,
+    "within": 5
+   },
+   "the FIA says 65 m after T14; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.5 m (middle)",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ],
+  [
+   "straight_mode",
+   "Straight mode zone A4 begins, low grip",
+   {
+    "at": 4318,
+    "within": 5
+   },
+   "the FIA says 125 m after T14; read off the FIA circuit map, which is drawn to scale and fits the measured lap to 0.5 m (middle)",
+   "taken from a drawing",
+   [
+    "fia_2026_map"
+   ]
+  ]
+ ],
+ "text": {
+  "right_edge": "The white line, or the foot of the pit wall along both pit straights.",
+  "pit_lane_area": "From the pit entry before Vale to the pit exit after Farm. By the garages it is taken to the edge of the building's roof, which hangs over the garage doors.",
+  "marshal_light": "2025 numbering."
+ },
+ "width_review": [],
+ "not_established": [
+  "Corner points: the FIA measures from its own, which are not the sharpest spots marked here. Its marks put T15 near lap 4985, T5 near 1264 and T14 near 4193. Its text puts Intermediate 2 50 m after T14, but its own drawing shows about 95 m; the drawing and the sector lengths agree, so they are used.",
+  "The asphalt left before the gravel (runoff-2 says 1.5 to 1.8 m). Measured here from white line to gravel: Copse 16 to 25 m, Stowe 7 to 23, Club 7 to 20, Becketts T11 2 to 3 at its closest. The fact may describe single places.",
+  "A 17 m wide grid (surface-3): the photographs give 14.0 to 14.2 m between the white line and the pit wall.",
+  "The gravel bed areas in runoff-1: the beds traced here differ, by up to half as much again.",
+  "Corner radii: the facts give one for the whole bend, tightest_20m_radius_m is the sharpest 20 m of the middle of the road, and is often much smaller. At Abbey, 200 m against about 52.",
+  "New walls and fence between T5 and T6 (runoff-8): drawn on the left from the 2025 picture through haze; which part is the new fence is not known.",
+  "Whether the painted strip at Luffield narrows the lap for Formula 1.",
+  "Where straight mode zones A2 and A4 end: the FIA's drawing has no cross mark there.",
+  "Barrier make, tyre rows, fence heights and kerb profiles.",
+  "Anything changed after 18 June 2025, and under the cloud in that picture anything changed after August 2022: Wellington Straight, Woodcote to the old pit straight, and part of the exit of Copse.",
+  "The start line itself: the footbridge hides it.",
+  "The Landostand (stands-7) and other stands put up only for the race: the map and pictures do not show which are temporary.",
+  "When the ground was flown for the height scan."
+ ]
+}

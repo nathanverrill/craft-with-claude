@@ -21,7 +21,9 @@ from shapely.ops import transform, unary_union
 M = Path(__file__).resolve().parents[1]
 key, cid = sys.argv[1], sys.argv[2]
 folder = M / "data/circuits" / cid
-crs = tomllib.loads((M / "geopackage/circuits" / f"{cid}.toml").read_text())["circuit"]["crs"]
+cfg = tomllib.loads((M / "geopackage/circuits" / f"{cid}.toml").read_text())
+crs = cfg["circuit"]["crs"]
+photos = " and ".join(s.get("short", s["credit"]) for s in reversed(cfg["source"]) if s["kind"] == "xyz" and not s.get("heights"))
 to = Transformer.from_crs(4326, crs, always_xy=True).transform
 feats = [(f["properties"], transform(to, shape(f["geometry"]))) for f in json.loads((folder / "circuit.geojson").read_text())["features"]]
 layer = lambda *names: [g for p, g in feats if p["layer"] in names]
@@ -140,11 +142,14 @@ for c in cars.values():
                     at = c["s"][k - 1] + step * (t - c["t"][k - 1]) / (c["t"][k] - c["t"][k - 1])
                     cross[name][1].append(((at - cross[name][0] + n / 2) % n - n / 2, step / (c["t"][k] - c["t"][k - 1])))
 pc = lambda a, q: float(np.percentile(a, q))
+# beside a kerb: outside the white line, and a kerb is at least as near as the track
+kerbs = unary_union(layer("kerb"))
+beside = shapely.distance(kerbs, pts[out > 0]) <= np.maximum(out[out > 0], 0.2)
 rep = [f"# Is the {pkg['drivers'][0].get('meeting_name', '')} race (session {key}) aligned with the {cid} map?".replace("  ", " "), "",
        f"{len(W):,} recorded positions of {len(cars)} cars from the start to the flag, pit stops included. One shift, turn ({np.degrees(np.angle(A)):.2f} degrees) and scale ({abs(A):.5f} m a unit); no car snapped to the track.", "",
        f"- On the track ({on.sum():,}): from the centre line, middle {np.median(abs(off[on])):.1f} m, 95% within {pc(abs(off[on]), 95):.1f}, 99% within {pc(abs(off[on]), 99):.1f} m.",
        f"- In the pit lane ({inpit.sum():,}, {stops} stops): from the mapped pit lane line, middle {np.median(to_lane[inpit]):.1f} m, 95% within {pc(to_lane[inpit], 95):.1f}, furthest {to_lane[inpit].max():.1f} m.",
-       f"- On neither the track nor the pit lane: {(out > 0).sum()} positions" + (f", the furthest by {out.max():.1f} m." if stray else "."),
+       f"- On neither the track nor the pit lane: {(out > 0).sum()} positions" + (f", the furthest by {out.max():.1f} m. {beside.mean():.0%} of them are on or beside a mapped kerb." if stray else "."),
        "- Would it show a bad match? The same race moved off by " + "; ".join(f"{m} m: {inside(m):.0%} on the road" for m in (2, 5, 10)) + ".", "",
        "| When F1's clock says a car crosses | Crossings | Middle distance past our line (m) | Middle half (m) | As time (s) |", "|---|---:|---:|---|---:|"]
 for name, (_, v) in cross.items():
@@ -180,4 +185,4 @@ for d, c in cars.items():
                          "x": b64(np.round(c["w"].real[k] * 10), "<i2"), "y": b64(np.round(c["w"].imag[k] * 10), "<i2"),
                          "laps": sorted([round(ts(l["date_start"]) - t0 - begin, 1), l["lap_number"]] for l in c["laps"])})
 page = (Path(__file__).parent / "on_map.html").read_text()
-(folder / "replay.html").write_text(page.replace("/*DATA*/null", json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")).replace("TITLE", f"{cid.replace('_', ' ').title()}: race {key} on the map"))
+(folder / "replay.html").write_text(page.replace("/*DATA*/null", json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")).replace("PHOTOS", photos).replace("TITLE", f"{cid.replace('_', ' ').title()}: race {key} on the map"))

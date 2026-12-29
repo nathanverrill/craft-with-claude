@@ -75,7 +75,10 @@ def settled(cfg, trace):
             edge[side][rows % n] = np.interp(rows, s, o)
     measured = {s: gaussian_filter1d(median_filter(edge[s], 7, mode="wrap"), 2, mode="wrap") for s in edge}
     mid = lambda sid: (E[f"{sid}_left"] + E[f"{sid}_right"]) / 2
-    move = gaussian_filter1d(median_filter(mid(base) - mid(pic), 61, mode="wrap"), 10, mode="wrap")
+    gap = mid(base) - mid(pic)
+    for a, b in trace.get("hidden", []) + trace.get("misread", []):      # cloud over the traced picture, or its edge found on some other line
+        gap[np.arange(a, b + 1) % n] = np.interp(np.arange(a, b + 1), [a, b], [np.median(gap[np.arange(a - 60, a) % n]), np.median(gap[np.arange(b, b + 60) % n])])
+    move = gaussian_filter1d(median_filter(gap, 61, mode="wrap"), 10, mode="wrap")
     return measured, move, E, base, pic
 
 

@@ -239,7 +239,7 @@ def xyz(cfg, src, raw):
     import numpy as np, rasterio
     from PIL import Image
     w, s, e, n = cfg["circuit"]["bbox"]
-    z, size, half = src["zoom"], 256, 20037508.342789244
+    z, size, half = src["zoom"], src.get("tile_size", 256), 20037508.342789244
     count = 2 ** z
     col = lambda lon: int((lon + 180) / 360 * count)
     row = lambda lat: int((1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * count)
@@ -248,7 +248,8 @@ def xyz(cfg, src, raw):
 
     def one(rc):
         r, c = rc
-        url, p = src["url"].format(z=z, x=c, y=r), raw / "tiles" / f"{z}_{r}_{c}.img"
+        q = "".join(str((c >> i & 1) | (r >> i & 1) << 1) for i in range(z - 1, -1, -1))      # the same tile as one number ({q})
+        url, p = src["url"].format(z=z, x=c, y=r, q=q), raw / "tiles" / f"{z}_{r}_{c}.img"
         if not p.exists():
             resp = requests.get(url, headers=UA, timeout=60)
             if resp.status_code == 404:
@@ -275,6 +276,8 @@ def xyz(cfg, src, raw):
             v = a[0].astype("int64") * 65536 + a[1].astype("int64") * 256 + a[2]
             h = np.where(v == 1 << 23, np.nan, np.where(v > 1 << 23, v - (1 << 24), v) * 0.01)
             out[0, y:y + size, x:x + size] = h
+        elif heights == "terrarium":  # metres = R * 256 + G + B / 256 - 32768
+            out[0, y:y + size, x:x + size] = a[0].astype("float64") * 256 + a[1] + a[2] / 256 - 32768
         else:
             out[:, y:y + size, x:x + size] = a
     res = 2 * half / count / size
@@ -289,7 +292,27 @@ def xyz(cfg, src, raw):
     print(f"   {len(got) - absent} tiles, {absent} absent")
 
 
-KINDS = {"xyz": xyz, "overpass": overpass, "ign_lidar_hd": ign_lidar_hd, "wms": wms, "file": file, "http": http, "arcgis_tiles": arcgis_tiles}
+def wcs(cfg, src, raw):
+    """A height grid from a WCS over the box, in the service's own metre grid, as raw/<source>/joined.tif."""
+    import numpy as np, rasterio
+    w, s, e, n = cfg["circuit"]["bbox"]
+    t = Transformer.from_crs(4326, src["crs"], always_xy=True)
+    xs, ys = zip(*(t.transform(x, y) for x, y in ((w, s), (e, s), (w, n), (e, n))))
+    url = (f"{src['url']}?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID={src['layer']}&FORMAT=image/tiff"
+           f"&SUBSET=E({int(min(xs)) - 5},{int(max(xs)) + 5})&SUBSET=N({int(min(ys)) - 5},{int(max(ys)) + 5})")
+    p = raw / "coverage.tif"
+    if get(url, p):
+        record(cfg, src, p, url)
+    with rasterio.open(p) as d:
+        a, prof = d.read(1).astype("float32"), d.profile
+        a[(a < -500) | (a > 9000) | (a == (d.nodata if d.nodata is not None else np.inf))] = np.nan
+    prof.update(driver="GTiff", dtype="float32", nodata=np.nan, count=1, crs=src["crs"], compress="deflate", tiled=True, blockxsize=256, blockysize=256)
+    with rasterio.open(raw / "joined.tif", "w", **prof) as o:
+        o.write(a, 1)
+    print("   heights", np.nanmin(a), "to", np.nanmax(a), "missing", f"{np.isnan(a).mean():.1%}")
+
+
+KINDS = {"xyz": xyz, "wcs": wcs, "overpass": overpass, "ign_lidar_hd": ign_lidar_hd, "wms": wms, "file": file, "http": http, "arcgis_tiles": arcgis_tiles}
 
 if __name__ == "__main__":
     cfg = tomllib.loads(pathlib.Path(sys.argv[1]).read_text())

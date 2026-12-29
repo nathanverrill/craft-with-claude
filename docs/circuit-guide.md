@@ -34,12 +34,15 @@ Run in `mvp/geopackage`, with `PY=.venv/bin/python` and `C=circuits/<slug>.toml`
 5. **Straighten and measure:** `$PY strips.py $C`, then `$PY edges.py $C`. Now metre `s` and `offset` exist.
 6. **Look and trace** with `look.py` (next section). Write `trace.json` and `notes/<slug>.json`.
 7. **Build:** `$PY circuit_geojson.py $C`. Read `report.md`. It writes nothing if a source id is unknown.
+   Then `$PY fia_map.py $C`: **the FIA's circuit map is drawn to scale.** Fitted to the lap (0.5 m at Silverstone, 0.2 m at Suzuka) it gives
+   the lap metre of every line drawn across the track. Use those with `{"at": metre, "within": 5}`, not "x m after a corner":
+   the FIA measures from its own corner points, and lines placed from ours were up to 73 m out.
 8. **Draw and look:** `$PY draw.py $C OUT.png [west south east north] --scale 3`. Look at the whole lap, in pieces.
 9. **Race:** the session number is `session_key` in
    `https://api.openf1.org/v1/sessions?year=2025&session_name=Race`. From `mvp/`, `python3 acquire/openf1.py <session>`, then
    `geopackage/.venv/bin/python replay/on_map.py <session> <slug>`. Read `replay.md`, open `replay.html`.
 10. **Independent look** by an agent that did not trace (`circuit-survey:circuit-inspector`), given the files and not
-    the conclusions. It found 17 faults at Suzuka. Fix, rebuild, and check that only what was meant to change did.
+    the conclusions. It found 17 faults at Suzuka, and at Silverstone a barrier that had been moved. Fix, rebuild, and check that only what was meant to change did.
 11. **Nathan's review,** then freeze: zip the map, raw, derived and race folders, checksums in the tag.
 
 ## Coordinates for tracing
@@ -57,7 +60,9 @@ $PY look.py $C --check                                          where to look fi
 $PY look.py $C OUT.png gsi_photo,2260,2460,-9,9,8 esri,2260,2460,-9,9,8
 ```
 
-`SOURCE,S0,S1,O0,O1,ZOOM`. Use ±9 m to judge an edge, ±45 m or more for barriers and run-off: some walls stand 60 m out.
+`SOURCE,S0,S1,O0,O1,ZOOM`. **On the inside of a tight bend the strip folds over itself** and shows the same ground twice, or
+smears. Look from above there instead (`look.py $C OUT.png --above SOURCE,X0,Y0,X1,Y1,ZOOM`) and trace in grid metres. At
+Silverstone one gravel bed was first traced twice, from two sides of The Loop. Use ±9 m to judge an edge, ±45 m or more for barriers and run-off: some walls stand 60 m out.
 
 - **An edge is right** when its ticks lie on the painted line in the best-placed picture. Fix it by hand when they do not:
   under bridges, tree shadow, painted run-off beside the line, pit exits, anywhere the line stops.
@@ -67,9 +72,20 @@ $PY look.py $C OUT.png gsi_photo,2260,2460,-9,9,8 esri,2260,2460,-9,9,8
   read barriers in the best-placed picture and give them its name as a fourth entry. At Suzuka a wall was 3 m out for this.
   Look at each side before moving anything: the other side was nearly right.
 - **Never state that a stretch was looked at until it was.** `report.md` says NOT REVIEWED where `width_review` is silent.
+- **Cloud** in the newer picture: list the stretches in `hidden`. The older picture is used there, and those features carry its date.
+- **New paint.** `look.py --check` lists where the two pictures disagree. At Luffield the newer one had a new painted strip inside
+  the white line, and the edge finder had taken it for the edge.
+- **Haze is not cloud.** Raise the contrast before using the older picture. A wall moved in 2023 was visible through haze at
+  Silverstone, and the old one had been drawn.
+- **A fact that disagrees with the picture** goes in `not_established` with both figures, not on the feature.
+- **Pit lane:** trace it from `look.py $C OUT.png --pit SOURCE`, which pulls it straight. Traced from a wide view at Silverstone, it
+  was 2 m off the painted lines, and the map's line was blamed for it.
+- **A hidden start line** follows from the race distance: laps x lap length, less the published distance, is how far it lies past the finish
+  line. Check it with the race: at Suzuka the pole car's standing position reads 2.7 m past the painted line, and the same holds at Silverstone.
+- **Names say inside or outside.** On a left-hander the right side is the outside. Check each against the corner's direction.
 - **Bridges and tunnels.** A ground scan sees only one of two roads. Give `crossover` and `passes_under` spans, and heights are
   carried across and marked inferred. Forgetting them showed as an 18% gradient.
-- **The pit entry and exit** are easy to leave unpaved. The report's "mapped pit lane with no surface under it" must be 0.
+- **The pit entry and exit** are easy to leave unpaved. The report's "mapped pit lane with no surface under it" must be 0. More than 0 has meant a fault in the traced lane, not in the map.
 
 ## `circuits/<slug>.toml`
 
@@ -83,23 +99,26 @@ $PY look.py $C OUT.png gsi_photo,2260,2460,-9,9,8 esri,2260,2460,-9,9,8
 | `lap_first_way`, `not_lap_ways` | OpenStreetMap way the lap starts in; ways the chain must not take |
 | `pit_lane_ways` | OpenStreetMap ways of the pit lane, in order |
 | `position_from` | the better-placed picture |
-| `[[source]]` | `id`, `kind`, its address (`url`, with `zoom` for tiles; `path` for a file already here), `data_date`, `licence`, `credit`, `terms`; `heights = "gsi"` for a height source |
+| `[[source]]` | `id`, `kind`, its address (`url`, with `zoom` for tiles; `path` for a file already here), `data_date`, `licence`, `credit`, `terms`; `heights` for a height source (`"gsi"` or `"terrarium"` tiles, or `"metres"`), `tile_size` if not 256; `short` for the replay page |
 
-Kinds: `overpass`, `xyz` (picture or height tiles), `wms`, `arcgis_tiles`, `ign_lidar_hd`, `http`, `file`. The first
+Kinds: `overpass`, `xyz` (picture or height tiles; `{q}` in the address for Bing), `wcs` (a height grid; also `layer`, `crs`), `wms`, `arcgis_tiles`, `ign_lidar_hd`, `http`, `file`. The first
 picture is the one traced. **Two pictures are needed.** Of the newest and the best placed, trace the newest. Check the date
 of each at the track itself, not on the service's front page.
 
 ## `trace.json`
 
-A point is `[s, offset]`. Frame N: newer picture. Frame B: best-placed picture. Frame E: follows the measured edge, so no frame.
+A point is `[s, offset]`, or `[x, y]` in grid metres (`runoff`, `barriers` and `pit_lane_area` only; not moved). Frame N: newer picture. Frame B: best-placed picture. Frame E: follows the measured edge, so no frame.
 
 | Key | Entry | Frame |
 |---|---|---|
 | `about` | free words on how it was traced | |
 | `picture`, `picture_date`, `position_from` | names of the two pictures, date of the newer | |
+| `position_date`, `hidden` | date of the best-placed picture; `[[s0, s1], ...]` where cloud covers the newer one | |
+| `misread` | `[[s0, s1], ...]` where the edge in the newer picture was found on some other line, so its shift there is not used | |
+| `stands` | `[name, points, note, {extra}]` for stands the map lacks; `{"status": "race weekend", "season": 2025}` if put up for one race | newer |
 | `finish_s`, `start_s` | whole metres of the finish and start lines | B |
 | `edge_fixes` | `{"left": [[points], ...], "right": ...}`; replaces the measured edge from first to last point | B |
-| `kerbs` | `[side, s0, s1, width]` | E |
+| `kerbs` | `[side, s0, s1, width]`, and a fifth entry for the colours | E |
 | `beside` | `[surface, colour, side, s0, s1, width]`: strips against the white line | E |
 | `kerb_lines` | `[name, points]`: kerbs that are not at the edge | N |
 | `runoff` | `[surface, name, points]`; a fourth entry `"open"` if the points are already a closed shape | N |
@@ -113,7 +132,8 @@ A point is `[s, offset]`. Frame N: newer picture. Frame B: best-placed picture. 
 
 | Key | Meaning |
 |---|---|
-| `corners` | per number: `name`, `names`, `direction`, `radius`, `facts` |
+| `corners` | per number: `name`, `direction`, `facts`; `names`, and `radius` if one is printed; `span` `[s0, s1]` to search for the sharpest spot, where the map does not number the corners |
+| `stands` | `way/<id>` of stands the map has only as buildings |
 | `apex` | per number: `[s, why]`, where the sharpest spot is not the numbered corner |
 | `place` | which fact goes on which feature: a layer, `way/<id>`, `stand:<name>`, `runoff:<name>` or a timing kind |
 | `names`, `say`, `landmarks`, `temporary` | by `way/<id>`: name, extra sentence, shown as a landmark, race weekend only |
@@ -134,9 +154,14 @@ F1's positions are laid on the map with one shift, turn and scale. No car is sna
 | Look at | Suzuka | A worry when |
 |---|---|---|
 | on neither track nor pit lane | 0 of 379,219 | a run of positions in one place: look there first |
-| from the centre line | middle 1.0 m, 95% within 3.3 | much more |
+| from the centre line | middle 1.0 m, 95% within 3.3 | much more **and** not a racing line |
+| outside the white lines | nowhere | the places have no kerb |
 | moved off by 5 m | drops to 81% | it hardly drops: the check cannot fail, so it proves nothing |
 | finish and sector lines, one clock offset removed | within 2 m | one line is off and the others are not |
+
+**Racing line or fault?** At Silverstone the cars are a middle 3.2 m from the centre line and 3% are just outside the white lines,
+yet the map is right: they go wide, tight, wide at every corner on the correct side, no shift would improve the fit, and they run
+wide only at kerbs. A fault would push cars to one side of the compass, or show where there is no kerb.
 
 **What it cannot show:** track width, cars running wide, pit boxes, or errors under about 2 m. F1's positions keep all cars on
 nearly one path. In tunnels they can be far out (Monaco: 16 m), and at Las Vegas and Casino Square they are locally wrong. So
@@ -149,5 +174,10 @@ Data starts in 2023. Istanbul Park has none until it races again. A layout chang
 - **Street circuits.** `lap.py` follows only ways tagged as raceway. Albert Park has none and Montreal two.
 - **No painted edge.** `edges.py` looks for a white line beside dark road. Between walls it may find the wall, or nothing.
 - **One picture only.** The scripts compare two and stop without a second.
-- **Heights:** only Japan's tile coding is read in this chain. Light panels need a `frame.json` in `app/generators/circuits/`.
+- **Heights:** read as Japan's tiles (`gsi`), metre grids from a WCS (`metres`), and `terrarium` tiles. For most countries
+  start with Mapterhorn (`tiles.mapterhorn.com`, `tile_size = 512`): it republishes national laser scans as plain tiles, and
+  `download.mapterhorn.com/attribution.json` names each. England's own service refused every request. **Shade the grid and look:**
+  banks and walls show in a real scan. The AWS terrain tiles named England's scan at Silverstone, but gave a blurred 30 m model,
+  up to 3.3 m away from the scan on the lap.
+- **Light panels** need a `frame.json` in `app/generators/circuits/`.
 - **Banking** needs a fine laser scan. Suzuka's 5 m grid could not show it.

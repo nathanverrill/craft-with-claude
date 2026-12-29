@@ -80,7 +80,7 @@ def correction(cfg):
 
 if __name__ == "__main__":
     cfg = common.load(sys.argv[1])
-    outs = [(s, warp(cfg, s)) for s in cfg["source"] if s["kind"] == "xyz"]
+    outs = [(s, warp(cfg, s)) for s in cfg["source"] if s["kind"] in ("xyz", "wcs")]
     pics = [p for s, p in outs if not s.get("heights")]
     base = edges(rasterio.open(pics[0]).read().mean(0))
     tf = rasterio.open(pics[0]).transform

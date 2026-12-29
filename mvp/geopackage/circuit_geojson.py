@@ -54,7 +54,28 @@ def dense(pts, closed=False):
     return np.array(out + [pts[-1]], float)
 
 
+def is_grid(pts):
+    """Points given as metres on the circuit's grid, read off the best-placed picture seen from above."""
+    return abs(pts[0][0]) > 4 * N
+
+
+def rows_of(pts):
+    """The least and greatest metre along the lap that a traced shape lies beside."""
+    if is_grid(pts):
+        s_ = [int(np.hypot(*(P - p).T).argmin()) for p in pts]
+        return min(s_), max(s_)
+    return min(p[0] for p in pts), max(p[0] for p in pts)
+
+
+def seen(s0, s1):
+    """Which picture a shape between two metres was read from: the older one where cloud hides the newer."""
+    m = (s0 + s1) / 2
+    return ([BASE], {"as_of": trace["position_date"]}) if any(a <= m <= b for a, b in trace.get("hidden", [])) else ([PIC], {})
+
+
 def traced(pts, closed=False):
+    if is_grid(pts):
+        return np.array(list(pts) + ([pts[0]] if closed else []), float)
     d = dense(pts, closed)
     return at(d[:, 0], d[:, 1] + move[np.round(d[:, 0]).astype(int) % N])
 
@@ -134,6 +155,9 @@ for i in order:
 from scipy.ndimage import uniform_filter1d
 bend = uniform_filter1d(curv, 20, mode="wrap")       # the average over 20 m, so one kink does not set a radius
 apex, tight = {}, {}
+for c, w in notes["corners"].items():              # where the map does not number the corners, the notes say between which metres
+    if "span" in w:
+        where[c] = tuple(w["span"])
 for c, (a, b) in where.items():
     want = -1 if notes["corners"][c]["direction"] == "right" else 1
     r_ = np.arange(int(a), int(b) + 1)
@@ -191,6 +215,7 @@ def add(layer, geom, name, note="", sources=(), evidence="", accuracy=None, fact
 
 pl = lambda k: notes["place"].get(k, [])
 pics = [BASE, PIC]
+measured_on = {"as_of": trace["position_date"]} if "position_date" in trace else {}      # the edges are measured in the best-placed picture
 wide = measured["right"] - measured["left"]
 other = E[f"{PIC}_right"] - E[f"{PIC}_left"]
 fixed = np.zeros(N, bool)
@@ -216,15 +241,15 @@ add("circuit", site, ref["name"], ref["summary"], ["facts"], "inferred", None, p
     vertical_datum=C.get("vertical_datum"), height_accuracy=C.get("height_accuracy"),
     height_inferred_lap_m="; ".join(f"{a:.0f} to {b:.0f}" for a, b in carried))
 add("centreline", LineString(ring), "Centre line", "Midway between the white lines, starting at the finish line, in race direction.", pics,
-    "traced from a photograph", edge_acc, pl("centreline"), measured_length_m=float(true), official_length_m=C["official_length_m"])
+    "traced from a photograph", edge_acc, pl("centreline"), **measured_on, measured_length_m=float(true), official_length_m=C["official_length_m"])
 for name, a, b, level in parts:
     add("track_surface", surface[name], f"Track, {name}", "Asphalt between the white lines.", pics, "traced from a photograph", edge_acc,
-        pl("crossover") if level else (), level=level, surface="asphalt", area_m2=float(surface[name].area))
+        pl("crossover") if level else (), **measured_on, level=level, surface="asphalt", area_m2=float(surface[name].area))
 for side in ("left", "right"):
     l = roll({"left": left, "right": right}[side])
     add("track_edge", LineString(np.vstack([l, l[:1]])), f"{side.title()} edge",
         words.get(f"{side}_edge", "The white line."),
-        pics, "traced from a photograph", edge_acc, side=side)
+        pics, "traced from a photograph", edge_acc, **measured_on, side=side)
 event = {"status": "race weekend", "season": notes["event_season"]}
 for i, (a, b) in enumerate(zip(np.cumsum([0] + C["sector_lengths_m"][:-1]), np.cumsum(C["sector_lengths_m"]))):
     k0, k1 = rowof(float(a)), rowof(float(b)) if i < 2 else start
@@ -240,25 +265,27 @@ for d in range(0, int(true), 10):
         height_evidence="inferred: carried across from the ground either side" if inferred[k] else "measured", lap_m=d, height_m=float(z[k]), gradient_pct=float(grad[k]), width_m=float(wide[k]))
 for c in ordered:
     k, w = apex[c] % N, notes["corners"][str(c)]
-    add("corner", Point(centre[k]), f"T{c} {w['name']}", f"A {w['direction']}-hander, printed radius {w['radius']}. {notes.get('apex', {}).get(str(c), ['', ''])[1]}".strip(), pics + ["facts"],
-        "traced from a photograph", 10, w["facts"], number=c, also_called=w["names"], direction=w["direction"], printed_radius=w["radius"],
+    add("corner", Point(centre[k]), f"T{c} {w['name']}", f"A {w['direction']}-hander{', printed radius ' + w['radius'] if w.get('radius') else ''}. {notes.get('apex', {}).get(str(c), ['', ''])[1]}".strip(), pics + ["facts"],
+        "traced from a photograph", 10, w["facts"], number=c, also_called=w.get("names"), direction=w["direction"], printed_radius=w.get("radius"),
         tightest_20m_radius_m=1 / tight[c], lap_m=float(lapm(k)), height_m=float(z[k]))
 
 carved = track
 kerb_shapes = []
-for side, a, b, w in trace.get("kerbs", []):
+for side, a, b, w, *colour in trace.get("kerbs", []):
+    pic_, more_ = seen(a, b)
     e, sg = measured[side][rng(a, b)], -1 if side == "left" else 1
     g = clean(band(a, b, e, e + sg * w).difference(track), 1)
     kerb_shapes.append(g)
-    add("kerb", g, f"Kerb, {side}, {near(a, b) or 'straight'}", "Width is approximate: the picture shows it as a few pixels.", [PIC], "traced from a photograph", 1.0,
-        corner=near(a, b), side=side, width_m=w, length_m=float(lapm(b) - lapm(a)) % true, colour="red and white" if w < 1.5 else "alternating blocks; colours not clear in the picture",
+    add("kerb", g, f"Kerb, {side}, {near(a, b) or 'straight'}", "Width is approximate: the picture shows it as a few pixels.", pic_, "traced from a photograph", 1.0, **more_,
+        corner=near(a, b), side=side, width_m=w, length_m=float(lapm(b) - lapm(a)) % true, colour=colour[0] if colour else "red and white" if w < 1.5 else "alternating blocks; colours not clear in the picture",
         lap_from_m=lapm(a), lap_to_m=lapm(b))
 taken = unary_union([track] + [k for k in kerb_shapes if k])
 for kind, colour, side, a, b, w in trace.get("beside", []):
+    pic_, more_ = seen(a, b)
     e, sg = measured[side][rng(a, b)], -1 if side == "left" else 1
     g = clean(band(a, b, e, e + sg * w).difference(taken))
     taken = taken.union(g)
-    add("runoff", g, f"Green strip, {side}, {near(a, b)}", "Painted or green-coated strip against the white line.", [PIC], "traced from a photograph", 1.0,
+    add("runoff", g, f"{colour.capitalize()} strip, {side}, {near(a, b)}", "Painted or green-coated strip against the white line.", pic_, "traced from a photograph", 1.0, **more_,
         surface=kind, colour=colour, corner=near(a, b), side=side, area_m2=float(g.area))
 pit = clean(Polygon(traced(trace["pit_lane_area"], True)).buffer(0).difference(track))
 taken = taken.union(pit)
@@ -266,29 +293,40 @@ beds = [(k, n, clean(Polygon(traced(p, not rest)).buffer(0))) for k, n, p, *rest
 for kind, name, g in sorted(beds, key=lambda b: b[0] == "gravel"):        # hard surfaces first, gravel fills what is left
     g = clean(g.difference(taken), 8)
     taken = taken.union(g)
-    s_ = [p[0] for k, n, p_, *_ in trace["runoff"] if n == name for p in p_]
-    add("runoff", g, f"{kind.capitalize()} {name}", "", [PIC], "traced from a photograph", 1.5, pl(f"runoff:{name}"), surface=kind,
-        corner=near(min(s_), max(s_)), area_m2=float(g.area))
+    ends = [rows_of(p_) for k, n, p_, *_ in trace["runoff"] if n == name]
+    ends = min(a for a, _ in ends), max(b for _, b in ends)
+    pic_, more_ = seen(*ends)
+    add("runoff", g, f"{kind.capitalize()} {name}", "", pic_, "traced from a photograph", 1.5, pl(f"runoff:{name}"), **more_, surface=kind,
+        corner=near(*ends), area_m2=float(g.area))
 def pieces(pts):
     """A barrier cut where it runs over the crossover, so that its bridge part can carry its level."""
-    if not over or not (pts[0][0] < over[0] and pts[-1][0] > over[1]):
+    if not over or is_grid(pts) or not (pts[0][0] < over[0] and pts[-1][0] > over[1]):
         return [(pts, 0)]
     at_ = lambda s_: [s_, float(np.interp(s_, [p[0] for p in pts], [p[1] for p in pts]))]
     a, b = at_(over[0]), at_(over[1])
     return [([p for p in pts if p[0] < a[0]] + [a], 0), ([a] + [p for p in pts if a[0] < p[0] < b[0]] + [b], 1), ([b] + [p for p in pts if p[0] > b[0]], 0)]
 
 
-for name, pts in trace.get("kerb_lines", []):
+for name, pts, *colour in trace.get("kerb_lines", []):
     add("kerb", LineString(traced(pts)).buffer(0.6, cap_style="flat"), name, words.get("kerb_lines", "Width is approximate."), [PIC], "traced from a photograph", 1.5,
-        width_m=1.2, colour="red and white", lap_from_m=lapm(pts[0][0]), lap_to_m=lapm(pts[-1][0]))
+        width_m=1.2, colour=colour[0] if colour else "red and white", lap_from_m=lapm(rows_of(pts)[0]), lap_to_m=lapm(rows_of(pts)[1]))
+for name, pts, note, *more_ in trace.get("stands", []):         # stands the map does not have; the last entry can say that they are for one race
+    add("stand", Polygon(traced(pts, True)), name, note, [PIC], "traced from a photograph", 2.0, **(more_[0] if more_ else {}))
 for name, pts, note in trace.get("markings", []):
     d_ = dense(pts)
     add("marking", LineString(at(d_[:, 0], d_[:, 1])), name, note, pics, "traced from a photograph" if "Probably" not in note else "inferred", 1.0, lap_from_m=lapm(pts[0][0]))
 for kind, side, pts, level, placed in [(k, s_, q_, l_, pic) for k, s_, p_, *pic in trace.get("barriers", []) for q_, l_ in pieces(p_)]:
-    d_ = dense(pts)                                  # a fourth entry names the well-placed picture: read there, so not moved
-    l = LineString(at(d_[:, 0], d_[:, 1]) if placed else traced(pts)).simplify(0.1)
+    ends = rows_of(pts) if is_grid(pts) else (pts[0][0], pts[-1][0])
+    pic_, more_ = seen(*ends)
+    if placed and placed != [PIC]:                   # read in the best-placed picture, so it is as old as that
+        pic_, more_ = [BASE, PIC], more_ or measured_on
+    elif placed:                                     # said to be from the newer picture, seen through haze
+        pic_, more_ = [PIC], {}
+    placed = [] if is_grid(pts) else placed
+    d_ = None if is_grid(pts) else dense(pts)        # a fourth entry names the well-placed picture: read there, so not moved
+    l = LineString(at(d_[:, 0], d_[:, 1]) if placed and not is_grid(pts) else traced(pts)).simplify(0.1)
     add("barrier", l, f"{kind.capitalize()}, {side}", "The kind is judged from its width in the picture; the maker and rows are not known." if kind != "pit wall" else "",
-        [*placed, PIC], "traced from a photograph", 1.5, kind=kind, side=side, corner=near(pts[0][0], pts[-1][0]), length_m=float(l.length), level=level)
+        pic_ if more_ or is_grid(pts) else [*placed, PIC], "traced from a photograph", 1.5, **more_, kind=kind, side=side, corner=near(*ends), length_m=float(l.length), level=level)
 
 mapped_on = next(r["data_date"] for r in csv.DictReader((cfg["dir"] / "sources.csv").open()) if r["source"] == "osm")[:7]      # year and month
 osm_el = {f"{e['type']}/{e['id']}": e for e in common.osm(cfg)}
@@ -298,16 +336,16 @@ pits = C["pit_lane_ways"]
 for i in pits:
     l = proj(LineString(way(osm_el[f"way/{i}"])))
     add("pit_lane", l, "Pit lane", "", ["osm"], "mapped", None, pl("pit_lane"), osm=f"way/{i}", length_m=float(common.true_length(cfg, l)), as_of=mapped_on)
-add("pit_lane_area", pit, "Pit lane and working area", words.get("pit_lane_area", ""), [PIC], "traced from a photograph", 1.5,
-    pl("pit_lane_area"), area_m2=float(pit.area))
+add("pit_lane_area", pit, "Pit lane and working area", words.get("pit_lane_area", ""), [BASE] if is_grid(trace["pit_lane_area"]) else [PIC], "traced from a photograph", 1.5,
+    pl("pit_lane_area"), **(measured_on if is_grid(trace["pit_lane_area"]) else {}), area_m2=float(pit.area))
 for kind, name, w, note, ev, src in notes["lines"]:
     s_ = start + N * 0 if w.get("at") == 0 else rowof(float(w["at"])) if "at" in w else apex[w["corner"]] + w["by"]
     if kind == "start":
         s_ = trace["start_s"]
     s_ = int(round(s_)) % N
-    add("timing_line", LineString([left[s_], right[s_]]), name, note + ".", src, ev, 1.0 if "photograph" in ev else 30, pl(kind), kind=kind, lap_m=lapm(s_),
+    add("timing_line", LineString([left[s_], right[s_]]), name, note + ".", src, ev, 1.0 if "photograph" in ev else w.get("within") or 30, pl(kind), kind=kind, lap_m=lapm(s_),
         **({} if kind in ("finish", "start") else event))
-for kind, name, pts, note in trace["features"]:
+for kind, name, pts, note in trace.get("features", []):
     add("structure", LineString(at([p[0] for p in pts], [p[1] for p in pts])), name, note.capitalize() + ".", pics, "traced from a photograph", 2.0, kind=kind, lap_m=lapm(pts[0][0]), level=1)
 for name, s_, o_, note in trace.get("landmarks", []):
     add("landmark", Point(at(s_, o_)), name, note, pics, "traced from a photograph", 3.0, pl(name), lap_m=lapm(s_))
@@ -353,8 +391,8 @@ for key, e in osm_el.items():
     t = e.get("tags") or {}
     if not t or e["type"] == "node" or e["id"] in lapset:
         continue
-    stand = t.get("grandstand") == "yes" or t.get("leisure") == "bleachers"
-    mark = key in notes["landmarks"]
+    stand = t.get("grandstand") == "yes" or t.get("leisure") == "bleachers" or t.get("building") == "grandstand" or key in notes.get("stands", [])
+    mark = key in notes.get("landmarks", [])
     raceway = t.get("highway") == "raceway" and t.get("sport") == "motor"
     layer = "stand" if stand else "landmark" if mark else "other_track" if raceway else next(
         (l for l, k in kinds if (t.get(k.split("=")[0]) == k.split("=")[1] if "=" in k else k in t)), None)
@@ -446,11 +484,11 @@ rep = [f"# {ref['name']}: what was made and how good it is", "", "Working report
        f"- Height: {z.min():.1f} to {z.max():.1f} m, range {np.ptp(z):.1f} m; steepest climb {grad.max():.1f}%, steepest fall {grad.min():.1f}%.",
        f"- Mapped pit lane with no surface under it: {bare:.1f} m.",
        f"- Source ids: every id on all {len(out + around)} features is in `sources.json`, and every fact leads to a listed source.",
-       f"- Stations by road level: {sum(f['properties'].get('level') == 1 for f in out if f['properties']['layer'] == 'station')} on the crossover bridge (level 1), the rest at level 0.",
+       *[f"- Stations by road level: {sum(f['properties'].get('level') == 1 for f in out if f['properties']['layer'] == 'station')} on the crossover bridge (level 1), the rest at level 0."][:1 if over else 0],
        "", "## Corners", "", "| Corner | Lap distance (m) | Printed radius | Radius of the tightest 20 m (m) | Height (m) |", "|---|---:|---|---:|---:|"]
 for c in ordered:
     k = apex[c] % N
-    rep.append(f"| T{c} {notes['corners'][str(c)]['name']} | {lapm(k):.0f} | {notes['corners'][str(c)]['radius']} | {1 / tight[c]:.0f} | {z[k]:.1f} |")
+    rep.append(f"| T{c} {notes['corners'][str(c)]['name']} | {lapm(k):.0f} | {notes['corners'][str(c)].get('radius', 'none')} | {1 / tight[c]:.0f} | {z[k]:.1f} |")
 rep += ["", "## Where the track measures under 10 m", "", "Looked at by eye in both photographs. No width was changed.", "",
         "| Lap (m) | Least (m) | Middle (m) | Middle in the newer photograph alone (m) | Finding |", "|---|---:|---:|---:|---|"]
 for r in runs:
@@ -458,7 +496,7 @@ for r in runs:
     say = next((t for x, y, t in notes.get("width_review", []) if x <= a and b <= y), "NOT REVIEWED")
     rep.append(f"| {a:.0f} to {b:.0f} | {wide[r].min():.1f} | {np.median(wide[r]):.1f} | {np.median(other[r]):.1f} | {say} |")
 rep += ["", "## Heights", "", f"- Zero: {C.get('vertical_datum', 'not recorded')}", f"- Accuracy: {C.get('height_accuracy', 'not recorded')}",
-        "- Inferred, not measured (the scan sees the road below or the bridge above, so the height is carried straight across): lap " + "; ".join(f"{a:.0f} to {b:.0f} m" for a, b in carried) + ". Stations there say so in `height_evidence`.",
+        *["- Inferred, not measured (the scan sees the road below or the bridge above, so the height is carried straight across): lap " + "; ".join(f"{a:.0f} to {b:.0f} m" for a, b in carried) + ". Stations there say so in `height_evidence`."][:1 if carried else 0],
         "", "## Permanent, race weekend, one season", "", "`status` keeps these apart; the last two carry `season`.", "", "| Status | Layer | Season | Count |", "|---|---|---|---:|"]
 tally = {}
 for f in out + around:
