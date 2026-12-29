@@ -4,8 +4,9 @@
 
 Written 24 December 2026. **Status, same day:** approved. Suzuka is the baseline for the rest, set by Nathan on 29 December 2026 (tag `suzuka-baseline`).
 
-**Nathan's decisions:** use whatever is available free of charge. This is a proof of concept, not for
-distribution, so a licence is noted, not a reason to leave a source out. The plugins are installed.
+**Sources:** free ones only. This is a private proof of concept: the maps, and what is traced from
+photographs, are not published. Each source's licence is recorded, and a release would first have to meet
+or clear every one of them (see Rights).
 
 ## Goal
 

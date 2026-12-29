@@ -1,5 +1,5 @@
 # Everything that is specific to Suzuka. The scripts hold nothing about any one circuit.
-# Proof of concept, not for distribution: each source's licence is noted, none is a bar to use here.
+# Private proof of concept: the results are not published. Each source's licence is recorded, to be met or cleared before any release.
 
 [circuit]
 id = "suzuka"
