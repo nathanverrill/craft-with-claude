@@ -1,0 +1,4 @@
+{"outside": "grass_block", "grass": "grass_block", "wood": "podzol", "scrub": "grass_block", "field": "coarse_dirt", "water": "water", "bare": "coarse_dirt",
+ "parking": "tuff", "road": "cyan_terracotta", "path": "dirt_path", "paved": "andesite", "kart": "cyan_terracotta", "runoff_asphalt": "gray_concrete",
+ "runoff_green": "green_concrete", "gravel": "dripstone_block", "pit": "light_gray_concrete", "track": "smooth_basalt", "kerb": "red_concrete",
+ "building": "smooth_stone", "stand": "smooth_stone"}
