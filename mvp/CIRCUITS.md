@@ -129,6 +129,9 @@ TUMFTM has no Monaco.
 
 ## 4. Suzuka
 
+**Superseded for geometry (29 December 2026).** Suzuka's surveyed map, with 5 m laser heights, kerbs, run-off and barriers, is
+`suzuka-baseline-2` (`docs/circuit-geojson-plan.md`). Use it for any build. What follows is the earlier, coarser version.
+
 **In hand** (private data repo, `circuits/suzuka` and `shared/`, not yet checked out here):
 - OpenStreetMap;
 - MultiViewer;

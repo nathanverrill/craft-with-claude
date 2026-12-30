@@ -3,7 +3,7 @@
 > Craft with Claude · © 2026 Nathan Verrill · github.com/nathanverrill/craft-with-claude · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
 How to go from nothing to `circuit.geojson` with a real race driving on it. Suzuka is the worked example (tag
-`suzuka-baseline-2`): when a format is unclear, look at its files. The reasons and the order of circuits are in
+`suzuka-baseline-2`) and Silverstone the second (`silverstone-baseline`): when a format is unclear, look at their files. The reasons and the order of circuits are in
 `circuit-geojson-plan.md`. Correct this guide whenever a circuit shows it to be wrong.
 
 **What is automatic and what is not.** Fetching, aligning, measuring white lines, building and checking are scripts.
@@ -42,7 +42,20 @@ Run in `mvp/geopackage`, with `PY=.venv/bin/python` and `C=circuits/<slug>.toml`
    `geopackage/.venv/bin/python replay/on_map.py <session> <slug>`. Read `replay.md`, open `replay.html`.
 10. **Independent look** by an agent that did not trace (`circuit-survey:circuit-inspector`), given the files and not
     the conclusions. It found 17 faults at Suzuka, and at Silverstone a barrier that had been moved. Fix, rebuild, and check that only what was meant to change did.
-11. **Nathan's review,** then freeze: zip the map, raw, derived and race folders, checksums in the tag.
+11. **Nathan's review,** then freeze it (next section).
+
+## Freezing a circuit
+
+1. **Build it again and compare.** Take checksums of `mvp/data/circuits/<slug>/`, run steps 7 and 9, and compare. Every file must be
+   identical, for this circuit and every one already frozen. Check that the files' times are new: a command that failed also
+   leaves them identical.
+2. **Zip,** from `mvp/data`: `zip -r -X baselines/<slug>-baseline.zip circuits/<slug> geopackage/<slug> raw/openf1/<session>`, then
+   `unzip -tq` it. About 1 GB.
+3. **Commit, then tag** `<slug>-baseline`, with the SHA-256 of the maps, trace, sources, replay, race file and zip in the message.
+   A later correction gets a new tag, `-2`; a tag is never moved.
+4. **Upload** the zip as a release of the same name in the private worlds repository, never in this public one, and compare the
+   checksum GitHub shows with your own.
+5. Add it to the table at the top of `circuit-geojson-plan.md`.
 
 ## Coordinates for tracing
 

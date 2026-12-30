@@ -2,7 +2,15 @@
 
 > Craft with Claude · © 2026 Nathan Verrill · github.com/nathanverrill/craft-with-claude · MIT License · Not affiliated with, endorsed by or supported by Anthropic, Microsoft or Mojang.
 
-Written 24 December 2026. **Status, same day:** approved. Suzuka is the baseline for the rest, set by Nathan on 29 December 2026 (tag `suzuka-baseline`; corrected the same day as `suzuka-baseline-2`).
+Written and approved 24 December 2026. **Status, 29 December 2026: 2 of 24 done and frozen.**
+
+| Circuit | Tag | Race it was checked with |
+|---|---|---|
+| Suzuka, the baseline for the rest | `suzuka-baseline-2` (`suzuka-baseline` has older timing marks) | 2025, session 10006 |
+| Silverstone | `silverstone-baseline` | 2025, session 9947 |
+
+Each tag's message has the checksums. The frozen files are private: `mvp/data/baselines/<tag>.zip`, and a release of
+the same name in the private worlds repository.
 
 **Sources:** free ones only. This is a private proof of concept: the maps, and what is traced from
 photographs, are not published. Each source's licence is recorded, and a release would first have to meet
@@ -32,13 +40,13 @@ Silverstone, Spa, Suzuka, Yas Marina. (Bugesera is in our data but not on the ca
 | bacinger outlines | all 24 | rough check only |
 | `mvp/geopackage/` | Monaco pilot | the pipeline to extend: fetch, build, check, QGIS project |
 
-**The gaps:**
+**The gaps when this was written:**
 
 - **Track edges and kerbs.** OpenStreetMap mostly has the track as a line. Only Suzuka (44 of 62
   raceway pieces) and Portimão (43 of 63) have many widths tagged. Edges and kerbs must be traced from
   aerial photographs. This is most of the work.
-- **Heights.** Outside Monaco we hold only coarse worldwide terrain tiles: enough for hills, not for
-  camber or banking.
+- **Heights.** Suzuka has Japan's 5 m laser grid and Silverstone England's 1 m one. The rest, outside Monaco, have only
+  coarse worldwide tiles so far. Start with Mapterhorn ([how](circuit-guide.md#not-solved-yet)).
 - **Thin places.** Istanbul Park has 439 mapped objects in all. Montreal has 2 raceway pieces and
   Albert Park has none, because their laps are mapped as ordinary roads.
 
@@ -104,18 +112,18 @@ Scripts do what follows from data. Agents look, judge and check.
 | 8. Export and check | script, with `wu-check` |
 | 9. Independent review | `circuit-inspector`, who made none of it |
 
-`gis` and `wu` work now. The others are in the `circuits`, `circuit-survey` and `open-data` plugins,
-which are in the repo but **not installed**.
+All of these agents are installed.
 
 ## Order
 
-1. **Suzuka, complete.** It is the best-documented lap, publishes its own radii and height profile, has
+1. **Suzuka: done.** It is the best-documented lap, publishes its own radii and height profile, has
    the most mapped widths, and crosses over itself, which tests levels. Settle the layers and wording on it.
-2. **Stop for Nathan's review**, over the aerial photograph.
+2. **Silverstone: done**, taken second at Nathan's choice. It showed the method works on another circuit with good data.
+   **Every circuit stops for Nathan's review** before it is frozen and the next one starts.
 3. **Two hard cases:** Baku (street circuit, no width data) and Istanbul Park (thin map, no FIA map
    here, being rebuilt). They show what the method gives where data is poor.
 4. **The rest, in batches of three or four**, best data first:
-   - Permanent: Silverstone, Spa, Monza, Red Bull Ring, Hungaroring, COTA, Interlagos, Mexico City,
+   - Permanent: Spa, Monza, Red Bull Ring, Hungaroring, COTA, Interlagos, Mexico City,
      Shanghai, Bahrain, Portimão, Lusail, Yas Marina.
    - Street and park: Montreal, Albert Park, Miami, Jeddah, Las Vegas, Marina Bay.
    - Last: Monaco (its GeoPackage pilot is only part of the lap) and Madring (awaiting its 2027 layout).
@@ -176,7 +184,7 @@ The scripts are in `mvp/geopackage/` and know nothing about any one circuit:
 `fetch.py` (sources) → `align.py` (moves the newer photograph onto the better-placed one) → `lap.py` (chains
 the lap) → `strips.py` (the track straightened, one row a metre) → `edges.py` (white lines measured in two
 photographs separately) → trace by eye on the strips → `circuit_geojson.py` (layers, facts, checks) →
-`draw.py` (the result over the photograph).
+`fia_map.py` (timing marks from the FIA's drawing) → `draw.py` (the result over the photograph).
 
 **What Suzuka's review settled, for every circuit:**
 
@@ -192,6 +200,7 @@ photographs separately) → trace by eye on the strips → `circuit_geojson.py` 
 turn and scale and snaps no car to the track, then writes the figures (`replay.md`) and a page to watch
 (`replay.html`) with every map feature in it. Suzuka, 2025 race: all 379,219 positions are on the track or in the
 pit lane, a middle 1.0 m from the centre line. It shows a map that is several metres wrong; it cannot show track
-width, pit boxes or cars running wide, because F1's positions keep every car on nearly one path.
+width, pit boxes or cars running wide, because F1's positions keep every car on nearly one path. Silverstone, 2025 race: a middle 3.2 m from the centre line; 3% of 357,341 positions are outside the white
+lines, by 2.5 m at most, 93% of them at a kerb.
 
 To make another, follow `docs/circuit-guide.md`.
