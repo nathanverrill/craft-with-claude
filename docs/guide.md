@@ -139,7 +139,7 @@ Consoles can't type a server address. [MCXboxBroadcast](https://github.com/MCXbo
 1. Create a spare Microsoft account (adult birth date) and give it an Xbox profile at xbox.com.
 2. Put `MCXboxBroadcastExtension.jar` (release 165 is tested) in `app/server/plugins/Geyser-Spigot/extensions/` and ask Claude to restart the server.
 3. Ask Claude for the sign-in link, open it, enter the code and sign in **as the spare account**.
-4. In `app/server/plugins/Geyser-Spigot/extensions/mcxboxbroadcast/config.yml`, set `remote-address` to your LAN IP and `remote-port` to `19132`, then restart.
+4. Ask Claude to restart the server once more. `app/patches/mcxboxbroadcast.json` points the broadcast at this server by itself (`auto`), so there is no address to type in or keep up to date.
 5. On the console, friend the spare account and join its game from the Friends tab.
 
 Nothing about the account is stored in this repo. Production needs its own spare account (one account shows one server). Put both names in `app/.env` as `DEV_GAMERTAG` and `APEX_GAMERTAG` so Claude can tell players which to add. To switch accounts, delete `.../mcxboxbroadcast/cache.json` and restart.

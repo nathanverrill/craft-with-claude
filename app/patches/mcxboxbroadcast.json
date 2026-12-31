@@ -1,0 +1,7 @@
+{
+  "file": "/data/plugins/Geyser-Spigot/extensions/mcxboxbroadcast/config.yml",
+  "ops": [
+    { "$set": { "path": "$.session['remote-address']", "value": "auto" } },
+    { "$set": { "path": "$.session['remote-port']", "value": "auto" } }
+  ]
+}
