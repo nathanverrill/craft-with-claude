@@ -130,7 +130,7 @@ Bedrock names start with a `.`.
 
 **iPhone/iPad:** if joining fails with "Terracotta", turn on **Settings → Privacy & Security → Local Network → Minecraft**.
 
-**If joining fails, check the address first.** Your router can give your computer a new address while the server runs, and the server keeps handing out the old one. An Xbox then says "Door"; a phone may still get in, slowly. Ask Claude to check the address and restart the server; it updates `app/JOIN.txt`. Reserving the address in your router avoids this. If it still fails, see [When players can't join](joining-problems.md).
+**If joining fails, check the address first.** Your router can give your computer a new address while the server runs, and the server keeps handing out the old one. An Xbox then says "Door"; a phone may still get in, slowly. Ask Claude to check the address and restart the server; it updates `app/JOIN.txt`. If it still fails, see [When players can't join](joining-problems.md).
 
 ### Consoles (optional)
 

@@ -32,7 +32,8 @@ connecting to the address directly worked.
 **2. Geyser gave players an old address.** The router gave the Mac a new address while the server was running. The
 server reads its address only when its container is created, so it kept giving out the old one. An iPhone still got in,
 after about 15 seconds; the Xbox did not. The phone probably used a connection the server opened out to it.
-*Fix:* step 1 above. *To prevent it:* reserve the computer's address in the router.
+*Fix:* step 1 above. `bridge play` checks and sets the address each time it starts the server; a change while the
+server is up is still a to-do (below).
 
 **3. Docker Desktop lost the server's replies.** With the address right, the Xbox's traffic reached Minecraft and
 Minecraft answered, but no reply left the Mac. Docker's setting **Use kernel networking for UDP** was on, which sends
@@ -54,6 +55,13 @@ Its disk file was fine both times. Choose **Quit** and open Docker again (or `do
 - **The compose file.** The Minecraft ports had not changed since the first commit.
 - **The Geyser and broadcast updates of 12 December.** The failures first appear in the log after them, but the
   same versions work now.
+
+## To do
+
+- **The address changes while the server is up.** Nothing notices by itself. The same goes for a server that Docker
+  starts again on its own, after the Mac or Docker restarts: it keeps the address it had. Until this is built, run
+  `python3 -m bridge setup` whenever someone can't join, and recreate the server if it says the address changed.
+  Reserving the address in the router was considered and decided against.
 
 ## Not explained
 
