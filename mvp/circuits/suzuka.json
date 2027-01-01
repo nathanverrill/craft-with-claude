@@ -1,5 +1,6 @@
 {
  "name": "Suzuka International Racing Course",
+ "reference_season": 2026,
  "osm": "osm.json",
  "trace": "multiviewer.json",
  "route": {
@@ -30,5 +31,93 @@
   "TUMFTM LGPL-3.0",
   "Terrarium (per source)",
   "MultiViewer private use"
- ]
+ ],
+ "reservation": {
+  "about": "the space that must stay free for vehicles (mvp/place/reservation_map.py): the approved map's own features as the foundation, and the areas drawn by eye in circuits/suzuka/reservation_design.geojson. The map is read only.",
+  "from_map": {
+   "file": "data/circuits/suzuka/circuit.geojson",
+   "baseline": "suzuka-baseline-2",
+   "sections": {
+    "circuit": [
+     "track_surface",
+     "kerb"
+    ],
+    "pit_lane": [
+     "pit_lane_area",
+     {
+      "layer": "pit_lane",
+      "width_m": 8,
+      "width_source": "the feature's own note: about 8 m wide"
+     }
+    ],
+    "garages": [
+     {
+      "layer": "building",
+      "ids": [
+       "building-2"
+      ]
+     }
+    ],
+    "other": [
+     "runoff"
+    ]
+   }
+  },
+  "close_m": 3.0,
+  "pocket_m2": 100,
+  "photo": "data/geopackage/suzuka/derived/esri.tif",
+  "photo_name": "Esri World Imagery, 2025-07-31",
+  "map": {
+   "geojson": "data/circuits/suzuka/surroundings.geojson",
+   "layers": {
+    "buildings": "building",
+    "roads": "road",
+    "water": "water"
+   }
+  },
+  "credits": [
+   "aerial photograph: Esri World Imagery (Esri, Vantor), 2025-07-31",
+   "map: © OpenStreetMap contributors (ODbL)"
+  ],
+  "sheet_pad_m": 110,
+  "sheet_lines": {
+   "barrier": "#00e5ff"
+  },
+  "made_by": "mvp/place/reservation_map.py from the approved map's features (circuit.geojson, baseline suzuka-baseline-2, unchanged) and the areas drawn by eye in reservation_design.geojson",
+  "sources_note": "circuit.geojson (its own sources per feature); GSI aerial photograph; © OpenStreetMap contributors (ODbL)",
+  "views": {
+   "pits_and_start": [
+    5350,
+    6500,
+    120
+   ],
+   "s_curves": [
+    950,
+    2000,
+    110
+   ],
+   "degner_crossover_hairpin": [
+    2150,
+    3250,
+    110
+   ],
+   "spoon": [
+    3650,
+    4550,
+    120
+   ],
+   "130r_and_chicane": [
+    4800,
+    5600,
+    120
+   ]
+  },
+  "photo_source": "esri, gsi_photo",
+  "photo_as_of": "2025-07-31",
+  "proposed_accuracy_m": 1.5,
+  "proposed_accuracy_note": "placed on Esri World Imagery (2025-07-31), checked against the GSI photograph; the two are registered to each other to about 0.5 to 1.3 m, which a 0.25 m pixel does not improve",
+  "primary_photo": "data/geopackage/suzuka/derived/esri.tif",
+  "primary_photo_credit": "aerial photograph: Esri World Imagery (Esri, Vantor), 2025-07-31",
+  "corroborating_photo": "data/geopackage/suzuka/derived/gsi_photo.tif"
+ }
 }

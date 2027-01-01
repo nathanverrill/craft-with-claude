@@ -67,8 +67,18 @@ class Place:
 
     def map_layers(self):
         import geopandas as gpd, shapely
-        g = MVP / self.cfg["reservation"]["map"]["gpkg"]
+        m = self.cfg["reservation"]["map"]
         out = {}
+        if "geojson" in m:                                  # a circuit's own map of its surroundings: a layer is a value of "layer"
+            from shapely.geometry import shape
+            fs = json.loads((MVP / m["geojson"]).read_text())["features"]
+            hw = lambda q: next((t.split("=")[1] for t in (q.get("tags") or "").split(", ") if t.startswith("highway=")), "")
+            for key, layer in m["layers"].items():
+                got = [f for f in fs if f["properties"]["layer"] == layer]
+                out[key] = gpd.GeoDataFrame({"highway": [hw(f["properties"]) for f in got]},
+                                            geometry=[shapely.transform(shape(f["geometry"]), self.en) for f in got])
+            return out
+        g = MVP / m["gpkg"]
         for key, layer in self.cfg["reservation"]["map"]["layers"].items():
             d = gpd.read_file(g, layer=layer).to_crs(4326)
             out[key] = gpd.GeoDataFrame(d.drop(columns="geometry"), geometry=[shapely.transform(x, self.en) for x in d.geometry])   # metres, no CRS
@@ -126,9 +136,13 @@ def draw(pl, box, path, base="photo", res=0.25, grid=False, title="", layers=Non
         else:
             gpd.GeoSeries([g]).plot(ax=ax, color=FILL[c], alpha=alpha, zorder=7)
     if grid:
+        for lay, col in pl.cfg["reservation"].get("sheet_lines", {}).items():      # the map's own lines, to judge by: barriers and the like
+            got = [g for q, g in pl.shapes(MVP / pl.cfg["reservation"]["from_map"]["file"]) if q["layer"] == lay]
+            if got:
+                gpd.GeoSeries(got).plot(ax=ax, color=col, linewidth=1.1, zorder=11)
         for props, g in pl.shapes(pl.design):
-            col = "#00ff66" if props["action"] == "add" else "#ff2020"
-            gpd.GeoSeries([g]).boundary.plot(ax=ax, color=col, linewidth=1.4, linestyle="--", zorder=10)
+            col = {"add": "#00ff66", "correct": "#ff00ff"}.get(props["action"], "#ff2020")
+            gpd.GeoSeries([g if g.geom_type == "LineString" else g.boundary]).plot(ax=ax, color=col, linewidth=1.4, linestyle="--", zorder=10)
         ax.set_xticks(np.arange(e0, e1 + 1, 20)); ax.set_yticks(np.arange(n0, n1 + 1, 20))
         ax.tick_params(labelsize=7, length=2, pad=1)
         ax.grid(True, color="white", linewidth=0.35, alpha=0.55)
@@ -149,22 +163,26 @@ def draw(pl, box, path, base="photo", res=0.25, grid=False, title="", layers=Non
 
 def cmd_sheets(pl, a):
     out = MVP.parent / "app" / "out" / "reservation" / "sheets"
+    if a.photo:                                             # the same sheets over another photograph, to check against
+        pl.cfg["reservation"]["photo"] = a.photo
+        out = out.with_name("sheets_" + Path(a.photo).stem)
     n, span = len(pl.P), 240
+    pad = pl.cfg["reservation"].get("sheet_pad_m", 50)
     made = []
     for k, s0 in enumerate(range(0, n, span)):
         nm = f"{k:02d}_s{s0}"
         if a.only and nm not in a.only and str(k) not in a.only:
             continue
-        draw(pl, window(pl, s0, min(s0 + span, n), 50), out / f"{nm}.png", grid=True, res=0.25,
+        draw(pl, window(pl, s0, min(s0 + span, n), pad), out / f"{nm}.png", grid=True, res=0.25,
              title=f"{pl.name} sheet {k}: lap {s0} to {min(s0 + span, n)} m. Grid 20 m, metres east (across) and north (up) of the origin")
         made.append(nm)
-    print(f"{pl.name}: {len(made)} working sheets in app/out/reservation/sheets/: " + " ".join(made))
+    print(f"{pl.name}: {len(made)} working sheets in app/out/reservation/{out.name}/: " + " ".join(made))
 
 
 def cmd_views(pl, a):
     out = MVP.parent / "app" / "out" / "reservation"
     layers = pl.map_layers()
-    credit = "aerial photograph: IGN (Etalab open licence)", "map: © OpenStreetMap contributors (ODbL)"
+    credit = pl.cfg["reservation"].get("credits", ["aerial photograph: IGN (Etalab open licence)", "map: © OpenStreetMap contributors (ODbL)"])
     whole = window(pl, 0, len(pl.P), 90)
     key = "yellow circuit, orange pit lane, magenta pit complex, blue run-off and escape roads, green race-weekend ground; white line: the reserved boundary"
     made = []
@@ -204,14 +222,15 @@ def cmd_save(pl, a):
     name = pl.cfg.get("name", pl.name)
     head = {"circuit": name, "frame": "WGS84 longitude, latitude", "made": __import__("time").strftime("%Y-%m-%d"),
             "rule": "land reserved for the circuit and what serves it on race weekend; anything else that overlaps it is cut off",
-            "made_by": "mvp/place/reservation.py from the measured corridor, the road's edges and the areas drawn by eye in reservation_design.geojson",
+            "made_by": pl.cfg["reservation"].get("made_by", "mvp/place/reservation.py from the measured corridor, the road's edges and the areas drawn by eye in reservation_design.geojson"),
             "sources": pl.cfg["reservation"].get("sources_note", "")}
     feats = []
     for c in FILL:
         if c in got and not got[c][1].is_empty:
             g = got[c][1]
             feats.append({"type": "Feature", "properties": {"section": c, "name": LABEL[c], "area_m2": round(g.area), "fill": FILL[c], "fill-opacity": 0.5,
-                                                            "stroke": FILL[c], "stroke-width": 1}, "geometry": geo(g)})
+                                                            "stroke": FILL[c], "stroke-width": 1}
+                          | ({"map_features": got[c][0]["made_of"]} if got[c][0].get("made_of") else {}), "geometry": geo(g)})
     pl.folder.mkdir(parents=True, exist_ok=True)
     one = pl.folder / "reservation_sections.geojson"
     one.write_text(json.dumps({"type": "FeatureCollection", "name": f"{pl.name}_reservation_sections", "about": head, "features": feats}, ensure_ascii=False) + "\n")
@@ -227,9 +246,11 @@ def cmd_save(pl, a):
 
 def cmd_edit(pl, a):
     from shapely.geometry import Polygon, mapping
+    from shapely.geometry import LineString
     pts = [tuple(float(v) for v in p.split(",")) for p in a.points]
-    g = Polygon(pts).buffer(0)
-    if g.is_empty or g.area < 1:
+    line = bool(getattr(a, "line", False))
+    g = LineString(pts) if line else Polygon(pts).buffer(0)
+    if not line and (g.is_empty or g.area < 1):
         raise SystemExit("That is not an area: give at least three corner points as east,north")
     lon, lat = pl.ll([p[0] for p in pts], [p[1] for p in pts])
     ring = [[round(float(x), 8), round(float(y), 8)] for x, y in zip(lon, lat)]
@@ -239,24 +260,48 @@ def cmd_edit(pl, a):
         "features": []}
     props = {"action": a.what, "name": a.name, "why": a.why, "by": a.by, "seen_on": pl.cfg["reservation"].get("photo_name", "aerial photograph"),
              "area_m2": round(g.area)}
+    # what is really there (a proposed addition to the circuit's map) is kept apart from space only held free ("reserve")
+    props["nature"] = "physical" if (a.what == "correct" or getattr(a, "feature", None)) else "reserve"
+    for k in ("feature", "kind", "surface", "confidence", "status", "as_of", "source", "use", "use_season", "use_source"):
+        if getattr(a, k, None):
+            props[k] = getattr(a, k)
+    if a.what == "correct":
+        props["corrects"] = a.feature_id
+    if line:
+        props["length_m"] = round(g.length)
     if a.what == "add":
         props["class"] = a.cls
         if a.land:
             props["limit"] = "land"
-    gj["features"].append({"type": "Feature", "properties": props, "geometry": {"type": "Polygon", "coordinates": [ring + ring[:1]]}})
+    gj["features"].append({"type": "Feature", "properties": props, "geometry": {"type": "LineString", "coordinates": ring} if line else {"type": "Polygon", "coordinates": [ring + ring[:1]]}})
     pl.design.write_text(json.dumps(gj, indent=1, ensure_ascii=False) + "\n")
-    print(f"{a.what} #{len(gj['features']) - 1}: {a.name}, {g.area:,.0f} m2")
+    print(f"{a.what} #{len(gj['features']) - 1}: {a.name}, {g.area:,.0f} m2, {props['nature']}")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("circuit")
     sub = ap.add_subparsers(dest="what", required=True)
-    p = sub.add_parser("sheets"); p.add_argument("--only", nargs="*")
+    p = sub.add_parser("sheets"); p.add_argument("--only", nargs="*"); p.add_argument("--photo", help="another photograph (path under mvp/) to draw the sheets over")
     sub.add_parser("views")
     p = sub.add_parser("add"); p.add_argument("cls", choices=list(FILL)); p.add_argument("name"); p.add_argument("why")
     p.add_argument("points", nargs="+"); p.add_argument("--by", default="claude")
     p.add_argument("--land", action="store_true", help="drawn out over the water: keep only the land in it, up to the quay's edge, without piers")
+    phys = lambda q: [q.add_argument("--feature", help="what is really there, as a layer of the circuit's map (runoff, verge, escape_road, service_road, apron, paved, barrier, ...): makes this a proposed addition to the map; without it the area is only space held free"),
+                      q.add_argument("--kind"), q.add_argument("--surface"), q.add_argument("--confidence", choices=["high", "medium", "low"]),
+                      q.add_argument("--status", choices=["permanent", "race weekend", "year-specific"], help="permanent unless said"), q.add_argument("--as-of", dest="as_of", help="the season or date it is true of"),
+                      q.add_argument("--use", help="what an event uses this ground for (e.g. 'Paddock A1'): kept apart from what the ground physically is"), q.add_argument("--use-season", dest="use_season"), q.add_argument("--use-source", dest="use_source"),
+                      q.add_argument("--source", help="source ids, e.g. 'fia_2026_map, esri': what it is from the first, where it is from the second"),
+                      q.add_argument("--line", action="store_true", help="the points are a line (a barrier), not an area: proposed for the map, not reserved")]
+    phys(p)
+    p = sub.add_parser("correct", help="a probable error in a feature of the circuit's map: the shape it should have, proposed, nothing changed")
+    p.add_argument("feature_id"); p.add_argument("name"); p.add_argument("why"); p.add_argument("points", nargs="+"); p.add_argument("--by", default="claude")
+    phys(p)
+    p = sub.add_parser("tag", help="say afterwards what an area already drawn really is"); p.add_argument("number", type=int)
+    p.add_argument("--feature"); p.add_argument("--kind"); p.add_argument("--surface"); p.add_argument("--confidence", choices=["high", "medium", "low"]); p.add_argument("--reserve", action="store_true")
+    p.add_argument("--status", choices=["permanent", "race weekend", "year-specific"]); p.add_argument("--as-of", dest="as_of"); p.add_argument("--source")
+    p.add_argument("--use"); p.add_argument("--use-season", dest="use_season"); p.add_argument("--use-source", dest="use_source")
+    p.add_argument("--approved", help="a correction Nathan approved: the date and his words"); p.add_argument("--rejected", help="a proposal Nathan rejected: the date and why; it stays on record and leaves the candidate")
     p = sub.add_parser("remove"); p.add_argument("name"); p.add_argument("why"); p.add_argument("points", nargs="+"); p.add_argument("--by", default="claude")
     sub.add_parser("list")
     sub.add_parser("save")
@@ -267,19 +312,28 @@ def main():
         cmd_sheets(pl, a)
     elif a.what == "views":
         cmd_views(pl, a)
-    elif a.what in ("add", "remove"):
+    elif a.what in ("add", "remove", "correct"):
         cmd_edit(pl, a)
     elif a.what == "save":
         cmd_save(pl, a)
     else:
         gj = json.loads(pl.design.read_text()) if pl.design.exists() else {"features": []}
+        if a.what == "tag":
+            q = gj["features"][a.number]["properties"]
+            for k in ("feature", "kind", "surface", "confidence", "status", "as_of", "source", "approved", "rejected", "use", "use_season", "use_source"):
+                if getattr(a, k):
+                    q[k] = getattr(a, k)
+            q["nature"] = "reserve" if a.reserve else ("physical" if q.get("feature") else q.get("nature", "reserve"))
+            if a.reserve:
+                [q.pop(k, None) for k in ("feature", "kind", "surface", "confidence")]
+            pl.design.write_text(json.dumps(gj, indent=1, ensure_ascii=False) + "\n")
         if a.what == "drop":
             gone = gj["features"].pop(a.number)
             pl.design.write_text(json.dumps(gj, indent=1, ensure_ascii=False) + "\n")
             print(f"dropped #{a.number}: {gone['properties']['name']}")
         for i, f in enumerate(gj["features"]):
             q = f["properties"]
-            print(f"#{i} {q['action']:6} {q.get('class', ''):9} {q['area_m2']:>6} m2  {q['name']}  ({q['by']}: {q['why']})")
+            print(f"#{i} {q['action']:7} {q.get('class', ''):9} {q['area_m2']:>6} m2  {q.get('nature', 'reserve'):8} {q.get('feature', ''):12} {q.get('confidence', ''):6} {q['name']}  ({q['by']}: {q['why']})")
 
 
 if __name__ == "__main__":
