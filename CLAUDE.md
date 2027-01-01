@@ -51,6 +51,8 @@ Runtime behaviour is set by environment variables in `app/.env` (the table is in
 
 "Let's rock", "let's play", "play", "start", "start the server", "set me up", "what do I need to do?": run `python3 -m bridge play` and nothing else first. It checks Docker, runs setup, starts the server, waits, does the first-run restart and says how to join; run again, it only says all is up. Relay what it prints in a sentence or two, mention the EULA the first time, and offer `open app/JOIN.txt` for Bedrock (it shows the address to them, not to you). If Docker is not running, that is the one thing they must do themselves. Java players add `dev.craftwithclaude.com`. The first player to join alone becomes "me". Suggest a first thing to say, such as "build a small stone tower in front of me".
 
+**Can't join? Check the address first.** Before looking at Docker, Geyser, ports or macOS, check that the address the server gives players is still this computer's: the router can change it while the server runs, and then Bedrock joins fail ("Door" on Xbox, "no network path" in the server log) or work on one device and not another. `python3 -m bridge setup` updates the saved address and says if it changed; then, with nobody online, `docker compose --project-directory app up -d` (a plain restart keeps the old address). Then compare a real failed join with a real good one in the server log before changing anything. If the address is right and it still fails, traffic comes in on UDP 19133 but none goes out when Docker Desktop's "Use kernel networking for UDP" is on: the person turns it off. The full account is `docs/joining-problems.md`.
+
 To stop: `docker compose --project-directory app down`.
 
 ## What stays on this computer
